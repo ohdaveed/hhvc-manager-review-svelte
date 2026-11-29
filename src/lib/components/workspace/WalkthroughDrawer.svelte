@@ -463,10 +463,7 @@
 		{#if unmappedGaps.length > 0}
 			<div class="gap page-gap gap-unmapped">
 				<p class="gap-title">No Karl field for this content</p>
-				<p class="gap-body gap-lede">
-					Nothing here has a field to be typed into. It is listed rather than dropped, because an
-					absence reads as “there was nothing there”.
-				</p>
+				<p class="gap-body gap-lede">Nothing here has a field to be typed into.</p>
 				{#each unmappedGaps as gap (gap.path)}
 					<p class="gap-body">{@render place(gap.path)} — {@render reasonText(gap.reason)}</p>
 				{/each}

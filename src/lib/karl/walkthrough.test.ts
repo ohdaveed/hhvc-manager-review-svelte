@@ -179,7 +179,7 @@ describe('buildWalkthrough', () => {
 			// The representation is what tells the editor WHERE it goes, so an
 			// unresolved one is as useless here as it is in the markdown.
 			expect(links.some((l) => l.representation.includes('Internal link'))).toBe(true);
-			expect(links.every((l) => !l.representation.includes('unresolved target'))).toBe(true);
+			expect(links.every((l) => !l.representation.includes('Unknown destination'))).toBe(true);
 		});
 
 		it('reports unmapped content as its own register, not as a flag', () => {

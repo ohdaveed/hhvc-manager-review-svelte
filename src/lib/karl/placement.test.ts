@@ -156,7 +156,9 @@ describe('what happens after you report (Information pilot)', () => {
 		const g = gap('afterReport');
 		const s = g.sections.get('how-a-report-moves-through-the-city');
 		expect(s?.status).toBe('unplaced');
-		expect(s?.reasons[0]).toBe('Steps on an Information page.');
+		expect(s?.reasons[0]).toBe(
+			'Steps on an Information page have no place in Karl: Information has no What to do container.'
+		);
 		expect(statusOf(g, 'sections.how-a-report-moves-through-the-city.heading')).toBe('unplaced');
 		const tray = g.unplaced.find((u) => u.subject.includes('How a report moves'));
 		expect(tray?.fieldIds[0]).toBe('sections.how-a-report-moves-through-the-city.heading');
@@ -731,7 +733,7 @@ describe('Agency', () => {
 		const g = gap('pestsTopic');
 		const f = g.fields.get('sections.if-you-rent.paragraphs.0');
 		expect(f?.status).toBe('unplaced');
-		expect(f?.reasons[0]).toMatch(/Title and a links list/);
+		expect(f?.reasons[0]).toMatch(/Title and a list of links/);
 		expect(g.sections.get('if-you-rent')?.status).toBe('placed');
 		expect(g.unplaced.map((u) => u.subject)).toEqual([
 			'“Get help with pests, mold, or trash”',
