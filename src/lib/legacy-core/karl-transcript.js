@@ -552,7 +552,7 @@ function emitPathPanel(context, panel, source) {
 	if (usedPath === 'partnerAgencies') {
 		entry.outcome = 'CHOOSE';
 		entry.notes.push(
-			'A page chooser restricted to Agency pages. These entries name real sf.gov department pages outside this mockup, so search Karl for each by title.'
+			'A page chooser restricted to Agency pages. These entries name real SF.gov department pages outside this mockup, so search Karl for each by title.'
 		);
 		for (const card of value) {
 			entry.choices.push({ label: card.title, pageKey: '', slug: card.url || '' });
