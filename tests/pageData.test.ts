@@ -340,3 +340,36 @@ describe('resolving an expired edit', () => {
 		expect(pageStore.unsavedChangeCount()).toBe(1);
 	});
 });
+
+describe('queue order', () => {
+	const reset = () => {
+		localStorage.clear();
+		pageStore.queueSectionOrder = null;
+	};
+	beforeEach(reset);
+	afterEach(reset);
+
+	it('saves the dragged order on this device, reloads it, and resets it', () => {
+		const order = { report: ['report-mold', 'report-rats-or-mice'] };
+		pageStore.setQueueSectionOrder(order);
+		expect(JSON.parse(localStorage.getItem('hhvc:queueOrder') ?? 'null')).toEqual(order);
+
+		pageStore.queueSectionOrder = null;
+		pageStore.loadQueueSectionOrder();
+		expect(pageStore.queueSectionOrder).toEqual(order);
+
+		pageStore.resetQueueSectionOrder();
+		expect(pageStore.queueSectionOrder).toBeNull();
+		expect(localStorage.getItem('hhvc:queueOrder')).toBeNull();
+	});
+
+	it('ignores a saved value that is not an order, and drops non-string paths', () => {
+		localStorage.setItem('hhvc:queueOrder', '["not-an-order"]');
+		pageStore.loadQueueSectionOrder();
+		expect(pageStore.queueSectionOrder).toBeNull();
+
+		localStorage.setItem('hhvc:queueOrder', '{"report":["report-mold",7,null]}');
+		pageStore.loadQueueSectionOrder();
+		expect(pageStore.queueSectionOrder).toEqual({ report: ['report-mold'] });
+	});
+});

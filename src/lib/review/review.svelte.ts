@@ -82,10 +82,13 @@ class Review {
 		return this.#rows.current.length > 0;
 	}
 
-	readonly #order = $derived(queueOrder(this.#reconciled.rows, this.#reconciled.unreviewed));
+	readonly #order = $derived(
+		queueOrder(this.#reconciled.rows, this.#reconciled.unreviewed, pageStore.queueSectionOrder)
+	);
 	/**
 	 * Every page a reviewer can open, in the order the queue lists them: the
-	 * rows under their themed headings, then the unreviewed pages. With no rows
+	 * rows under their themed headings, in the reviewer's dragged order where
+	 * there is one, then the unreviewed pages. With no rows
 	 * every corpus page is unreviewed, so this is corpus order -- what the queue
 	 * lists while browsing signed out. Previous and next step through it.
 	 * A fresh array on every store emission, equal contents or not: compare by
@@ -95,7 +98,9 @@ class Review {
 		return this.#order;
 	}
 
-	readonly #resume = $derived(resumePath(this.#reconciled.rows, this.#reconciled.unreviewed));
+	readonly #resume = $derived(
+		resumePath(this.#reconciled.rows, this.#reconciled.unreviewed, pageStore.queueSectionOrder)
+	);
 	/**
 	 * Where to pick the review back up: the first undecided page in `order`.
 	 * An unreviewed page is undecided, so this is `undefined` exactly when
@@ -113,7 +118,12 @@ class Review {
 	 * Never `current`, never a retired page's row.
 	 */
 	nextUndecided(current: string): string | undefined {
-		return nextUndecidedPath(this.#reconciled.rows, current, this.#reconciled.unreviewed);
+		return nextUndecidedPath(
+			this.#reconciled.rows,
+			current,
+			this.#reconciled.unreviewed,
+			pageStore.queueSectionOrder
+		);
 	}
 }
 

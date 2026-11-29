@@ -1,5 +1,5 @@
 import { isDraftPath } from '$lib/corpus/draftPath';
-import { groupPaths } from '$lib/landing/groups';
+import { groupPaths, type QueueSectionOrder } from '$lib/landing/groups';
 
 /**
  * Stepping through the queue: where a page sits in an order, and what is
@@ -40,13 +40,18 @@ export function stepAround<T>(
 
 /**
  * Which pages are in the queue, as one string: the rows in store order, then
- * the pages with no row. A decision, a note or a check changes none of it.
+ * the pages with no row, then the reviewer's dragged order. A decision, a note
+ * or a check changes none of it; a drag does, so `heldOrder` lets Previous /
+ * Next follow a row to where it was dropped.
  */
 export function queueMembership(
 	rowPaths: readonly string[],
-	unreviewed: readonly string[]
+	unreviewed: readonly string[],
+	saved: QueueSectionOrder | null = null
 ): string {
-	return rowPaths.join('\n') + '\n\n' + unreviewed.join('\n');
+	return (
+		rowPaths.join('\n') + '\n\n' + unreviewed.join('\n') + '\n\n' + JSON.stringify(saved ?? null)
+	);
 }
 
 /**
@@ -95,9 +100,15 @@ export interface BlueprintStep {
  */
 export function blueprintSteps(
 	order: readonly string[],
-	titleOf: (path: string) => string
+	titleOf: (path: string) => string,
+	saved: QueueSectionOrder | null = null
 ): BlueprintStep[] {
-	return groupPaths(order.filter((path) => !isDraftPath(path))).flatMap((section) =>
+	// `saved` again, not just `order`: regrouping `order` with the default would
+	// put a dragged row back in its default section and place.
+	return groupPaths(
+		order.filter((path) => !isDraftPath(path)),
+		saved
+	).flatMap((section) =>
 		section.paths.map((path, i) => ({
 			path,
 			title: titleOf(path),

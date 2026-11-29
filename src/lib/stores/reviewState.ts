@@ -2,7 +2,7 @@ import { writable, get } from 'svelte/store';
 import { supabase, ensureDevSession } from '$lib/supabase';
 import { loadDrafts } from './draftPages';
 import { isDraftPath } from '$lib/corpus/draftPath';
-import { groupPaths } from '$lib/landing/groups';
+import { groupPaths, type QueueSectionOrder } from '$lib/landing/groups';
 import { IN_FLIGHT_PREFIX } from '$lib/corpus/overlay';
 
 // Define the shape of our data
@@ -62,9 +62,24 @@ export const QUEUE_STATUS_ORDER = [
  * With no rows it is `unreviewed` alone: when no review is loaded that is every
  * corpus page in corpus order, which is what the queue lists while browsing
  * signed out.
+ *
+ * `saved` is the reviewer's own order from dragging rows in the queue
+ * (`pageStore.queueSectionOrder`). Every function here that walks the order
+ * takes it too, so a dragged row is where "next" goes as well as where it is
+ * drawn.
  */
-export function queueOrder(pages: ReviewPage[], unreviewed: readonly string[] = []): string[] {
-	return [...groupPaths(pages.map((p) => p.path)).flatMap((s) => s.paths), ...unreviewed];
+export function queueOrder(
+	pages: ReviewPage[],
+	unreviewed: readonly string[] = [],
+	saved: QueueSectionOrder | null = null
+): string[] {
+	return [
+		...groupPaths(
+			pages.map((p) => p.path),
+			saved
+		).flatMap((s) => s.paths),
+		...unreviewed
+	];
 }
 
 /**
@@ -109,10 +124,14 @@ export function reconcileReview(
  * that is no review loaded (signed out, or none exists), and with no review to
  * add a page to there is nothing to resume.
  */
-function undecidedInOrder(pages: ReviewPage[], unreviewed: readonly string[]): string[] {
+function undecidedInOrder(
+	pages: ReviewPage[],
+	unreviewed: readonly string[],
+	saved: QueueSectionOrder | null
+): string[] {
 	if (pages.length === 0) return [];
 	const awaiting = new Set(pages.filter((p) => p.status === 'needs-review').map((p) => p.path));
-	return [...queueOrder(pages).filter((path) => awaiting.has(path)), ...unreviewed];
+	return [...queueOrder(pages, [], saved).filter((path) => awaiting.has(path)), ...unreviewed];
 }
 
 /**
@@ -133,12 +152,13 @@ function undecidedInOrder(pages: ReviewPage[], unreviewed: readonly string[]): s
 export function nextUndecidedPath(
 	pages: ReviewPage[],
 	current: string,
-	unreviewed: readonly string[] = []
+	unreviewed: readonly string[] = [],
+	saved: QueueSectionOrder | null = null
 ): string | undefined {
-	const undecided = undecidedInOrder(pages, unreviewed);
+	const undecided = undecidedInOrder(pages, unreviewed, saved);
 	const rows = undecided.slice(0, undecided.length - unreviewed.length);
 	return (
-		firstAfter(queueOrder(pages), current, new Set(rows)) ??
+		firstAfter(queueOrder(pages, [], saved), current, new Set(rows)) ??
 		firstAfter(unreviewed, current, new Set(undecided.slice(rows.length)))
 	);
 }
@@ -166,9 +186,10 @@ function firstAfter(
  */
 export function resumePath(
 	pages: ReviewPage[],
-	unreviewed: readonly string[] = []
+	unreviewed: readonly string[] = [],
+	saved: QueueSectionOrder | null = null
 ): string | undefined {
-	return undecidedInOrder(pages, unreviewed)[0];
+	return undecidedInOrder(pages, unreviewed, saved)[0];
 }
 
 /**

@@ -78,6 +78,7 @@
 		"@lucide/svelte": "^1.78.0",
 		"@sentry/sveltekit": "^10",
 		"@supabase/supabase-js": "^2.112.3",
+		"@thisux/sveltednd": "^0.8.0",
 		"bits-ui": "^2.19.0",
 		"pg": "^8.23.0",
 		"zod": "3.24.1"

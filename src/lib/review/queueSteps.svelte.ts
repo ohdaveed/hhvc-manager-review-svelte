@@ -29,7 +29,8 @@ class QueueSteps {
 		this.#hold(
 			queueMembership(
 				review.rows.map((p) => p.path),
-				review.unreviewed
+				review.unreviewed,
+				pageStore.queueSectionOrder
 			),
 			review.order
 		)
@@ -54,7 +55,11 @@ class QueueSteps {
 	 * every path here is a corpus page, named by the copy as shown.
 	 */
 	readonly #blueprintPages = $derived(
-		blueprintSteps(this.#order, (path) => pageTitleFor(path, pageStore.pages, [], 'empty'))
+		blueprintSteps(
+			this.#order,
+			(path) => pageTitleFor(path, pageStore.pages, [], 'empty'),
+			pageStore.queueSectionOrder
+		)
 	);
 
 	/** The Build in Karl stepper's pages: the queue's order without the drafts. */

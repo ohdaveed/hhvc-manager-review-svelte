@@ -13,6 +13,7 @@ import {
 	type UnsavedChange
 } from '$lib/review/unsavedChange';
 import type { DraftPage } from './draftPages';
+import type { QueueSectionOrder } from '$lib/landing/groups';
 
 // The shapes and rules of an unsaved change and a suggestion live in
 // `$lib/review/unsavedChange`; this store is where they are kept.
@@ -132,6 +133,7 @@ export function fitFrame(paneWidth: number): { width: number; scale: number } | 
 }
 const COPIED_KEY = 'hhvc:walkthroughCopied';
 const BLUEPRINT_KEY = 'hhvc:blueprintProgress';
+const QUEUE_ORDER_KEY = 'hhvc:queueOrder';
 
 /** Blueprint build progress, per page: the Karl panels entered, and whether it is built. */
 export type BlueprintProgress = { entered: string[]; built: boolean };
@@ -962,6 +964,48 @@ class PageStore {
 		} catch {
 			// As `loadCopiedSteps`: progress is a convenience, not worth a failed load.
 		}
+	}
+
+	// ---- queue order ---------------------------------------------------------
+
+	/**
+	 * The reviewer's own page order, from dragging rows in the review queue, or
+	 * `null` for the default (`groupPaths`). Local for the same reasons as
+	 * `copiedSteps`. Every reader of the queue order takes it -- the sidebar,
+	 * previous/next, the next undecided page and the resume point -- so the
+	 * order on screen is the order "next" follows.
+	 */
+	queueSectionOrder = $state<QueueSectionOrder | null>(null);
+
+	/** Same reason as `loadRailState`: called from the layout, never on import. */
+	loadQueueSectionOrder() {
+		try {
+			const raw = localStorage.getItem(QUEUE_ORDER_KEY);
+			if (!raw) return;
+			const parsed = JSON.parse(raw);
+			if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return;
+			const out: QueueSectionOrder = {};
+			for (const [sectionId, paths] of Object.entries(parsed)) {
+				if (Array.isArray(paths)) out[sectionId] = paths.filter((p) => typeof p === 'string');
+			}
+			this.queueSectionOrder = out;
+		} catch {
+			// As `loadCopiedSteps`: an order is a convenience, not worth a failed load.
+		}
+	}
+
+	setQueueSectionOrder(next: QueueSectionOrder | null) {
+		this.queueSectionOrder = next;
+		try {
+			if (next === null) localStorage.removeItem(QUEUE_ORDER_KEY);
+			else localStorage.setItem(QUEUE_ORDER_KEY, JSON.stringify(next));
+		} catch {
+			// Storage unavailable: the order still holds for this session.
+		}
+	}
+
+	resetQueueSectionOrder() {
+		this.setQueueSectionOrder(null);
 	}
 
 	#saveBlueprintProgress(pageId: string, next: BlueprintProgress) {

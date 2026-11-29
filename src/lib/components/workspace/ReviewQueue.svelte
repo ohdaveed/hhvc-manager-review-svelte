@@ -2,7 +2,10 @@
 	import { page as routePage } from '$app/stores';
 	import { resolve } from '$app/paths';
 	import { pagesStore, addPageToReview } from '$lib/stores/reviewState';
-	import { groupPaths } from '$lib/landing/groups';
+	import { groupPaths, movePageInSections } from '$lib/landing/groups';
+	import { dndState, draggable, droppable, type DragDropState } from '@thisux/sveltednd';
+	import GripVertical from '@lucide/svelte/icons/grip-vertical';
+	import RotateCcw from '@lucide/svelte/icons/rotate-ccw';
 	import { review } from '$lib/review/review.svelte';
 	import { fieldCopy } from '$lib/review/fieldCopy.svelte';
 	import { pageStore } from '$lib/stores/pageData.svelte';
@@ -120,10 +123,18 @@
 	}
 
 	// Under the landing page's headings and in its order (`groupPaths`), so the
-	// two lists of the same pages read the same way. Signed out there are no
-	// rows, so the corpus is grouped instead, with the page type as the meta.
+	// two lists of the same pages read the same way -- with the reviewer's own
+	// order from dragging rows, which `review.order` (previous/next, the next
+	// undecided page, the resume point) takes too. Signed out there are no rows,
+	// so the corpus is grouped instead, with the page type as the meta.
 	type Row = { path: string; title: string; meta: string | undefined };
 	const rowsByPath = $derived(new Map(shown.map((p) => [p.path, p])));
+	const sections = $derived(
+		groupPaths(
+			browsing ? corpusShown.map((p) => p.id) : shown.map((p) => p.path),
+			pageStore.queueSectionOrder
+		)
+	);
 	const themed = $derived.by(() => {
 		const rowOf = (path: string): Row => {
 			const r = rowsByPath.get(path);
@@ -131,11 +142,46 @@
 				? { path, title: titleFor(path), meta: metaFor(r) }
 				: { path, title: titleFor(path), meta: joinMeta(pageFacts(path)) };
 		};
-		const paths = browsing ? corpusShown.map((p) => p.id) : shown.map((p) => p.path);
-		return groupPaths(paths)
-			.filter((section) => section.paths.length > 0)
+		// An empty section is a place to drop a page, so it shows while a row is
+		// being dragged and not otherwise.
+		const dropTargets = dndState.isDragging && !filtering;
+		return sections
+			.filter((section) => section.paths.length > 0 || dropTargets)
 			.map((section) => ({ ...section, rows: section.paths.map(rowOf) }));
 	});
+
+	// Dragging is off while the list is filtered: a drop between two visible rows
+	// would land among rows the filter is hiding, somewhere the reviewer cannot
+	// see. The saved order is kept, and returns when the filter is cleared.
+	const filtering = $derived(needle !== '' || proposedOnly);
+	const DRAG_GROUP = 'review-queue';
+	type DragItem = { path: string };
+
+	// Container ids are `section:<id>` for a section's list and
+	// `row:<sectionId>:<path>` for a row. A path can itself contain ':'
+	// (`draft:<uuid>`), so only the first ':' after the prefix separates them.
+	function dropOnQueue(state: DragDropState<DragItem>) {
+		const { draggedItem, targetContainer, dropPosition } = state;
+		if (filtering || !draggedItem?.path || !targetContainer) return;
+		let targetSectionId: string;
+		let targetPath: string | undefined;
+		if (targetContainer.startsWith('row:')) {
+			const rest = targetContainer.slice('row:'.length);
+			const sep = rest.indexOf(':');
+			if (sep === -1) return;
+			targetSectionId = rest.slice(0, sep);
+			targetPath = rest.slice(sep + 1);
+		} else if (targetContainer.startsWith('section:')) {
+			targetSectionId = targetContainer.slice('section:'.length);
+		} else return;
+		const next = movePageInSections(sections, {
+			path: draggedItem.path,
+			targetSectionId,
+			targetPath,
+			dropPosition
+		});
+		if (next) pageStore.setQueueSectionOrder(next);
+	}
 
 	// Keep the current row on screen. Without this, landing on a page near the
 	// bottom of the queue left the sidebar showing 30 other rows and not the one
@@ -256,17 +302,31 @@
 					autocomplete="off"
 					class="w-full rounded-[3px] border border-input bg-white px-2.5 py-1.5 text-[0.8125rem] text-sfds-black placeholder:text-sfds-slate-l3 focus:border-sfds-action focus:ring-1 focus:ring-sfds-action focus:outline-none max-lg:min-h-11"
 				/>
-				<label
-					class="mt-2 flex items-center gap-2 text-[0.8125rem] text-sfds-black max-lg:mt-1 max-lg:min-h-11"
-				>
-					<input
-						type="checkbox"
-						bind:checked={proposedOnly}
-						class="accent-sfds-action max-lg:size-5"
-					/>
-					Proposed pages only
-				</label>
+				<div class="mt-2 flex flex-wrap items-center justify-between gap-2 max-lg:mt-1">
+					<label class="flex items-center gap-2 text-[0.8125rem] text-sfds-black max-lg:min-h-11">
+						<input
+							type="checkbox"
+							bind:checked={proposedOnly}
+							class="accent-sfds-action max-lg:size-5"
+						/>
+						Proposed pages only
+					</label>
+					{#if pageStore.queueSectionOrder}
+						<button
+							type="button"
+							class="inline-flex items-center gap-1 text-xs font-medium text-sfds-action underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sfds-black max-lg:min-h-11"
+							onclick={() => pageStore.resetQueueSectionOrder()}
+						>
+							<RotateCcw class="size-3" aria-hidden="true" />
+							Reset order
+						</button>
+					{/if}
+				</div>
 			</div>
+			<p id="queue-reorder-help" class="sr-only">
+				Press Space to pick the page up, use the arrow keys to choose where it goes, then press
+				Space again. Escape cancels.
+			</p>
 		</div>
 		{#if (browsing ? corpusShown.length : shown.length + unreviewedShown.length) === 0}
 			<p role="status" class="text-sm text-sfds-slate-l3">
@@ -294,9 +354,64 @@
 					{section.rows.length}
 				</span>
 			</h3>
-			<ul class="space-y-0.5">
+			<ul
+				class="min-h-6 space-y-0.5 rounded-[3px]"
+				use:droppable={{
+					container: `section:${section.id}`,
+					containerGroup: DRAG_GROUP,
+					disabled: filtering,
+					attributes: {
+						dragOverClass: 'bg-sfds-blue-l1/40 outline-1 outline-dashed outline-sfds-action/60'
+					},
+					callbacks: { onDrop: dropOnQueue }
+				}}
+			>
+				{#if section.rows.length === 0}
+					<li
+						class="rounded-[3px] border border-dashed border-sfds-grey-l2 px-2.5 py-2 text-xs text-sfds-slate-l3"
+					>
+						Drop a page here
+					</li>
+				{/if}
 				{#each section.rows as row (row.path)}
-					<li>{@render queueLink(row.path, row.title, row.meta)}</li>
+					<!-- With `handle` set, the library makes the GRIP the keyboard target
+					     (tabindex 0, Space to grab), so the grip is a named control with the
+					     instructions attached -- not decoration. Hiding it from assistive tech
+					     put aria-hidden on a focusable element, which axe rejects. -->
+					<li
+						class="flex items-center gap-0.5 rounded-[3px]"
+						use:draggable={{
+							container: `row:${section.id}:${row.path}`,
+							containerGroup: DRAG_GROUP,
+							dragData: { path: row.path },
+							handle: '.queue-drag-handle',
+							disabled: filtering,
+							keyboard: !filtering,
+							attributes: { draggingClass: 'opacity-45 bg-sfds-blue-l1/50' }
+						}}
+						use:droppable={{
+							container: `row:${section.id}:${row.path}`,
+							containerGroup: DRAG_GROUP,
+							disabled: filtering,
+							attributes: { dragOverClass: 'bg-sfds-blue-l1/30' },
+							callbacks: { onDrop: dropOnQueue }
+						}}
+					>
+						{#if !filtering}
+							<span
+								class="queue-drag-handle flex size-6 flex-none cursor-grab items-center justify-center rounded-[3px] text-sfds-slate-l3 hover:bg-sfds-grey-l2/60 hover:text-sfds-black focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-sfds-black active:cursor-grabbing max-lg:size-9"
+								role="button"
+								aria-label={`Move “${row.title}”`}
+								aria-describedby="queue-reorder-help"
+								title="Drag to reorder, or to move to another section"
+							>
+								<GripVertical class="size-3.5" aria-hidden="true" />
+							</span>
+						{/if}
+						<div class="min-w-0 flex-1">
+							{@render queueLink(row.path, row.title, row.meta)}
+						</div>
+					</li>
 				{/each}
 			</ul>
 		</section>

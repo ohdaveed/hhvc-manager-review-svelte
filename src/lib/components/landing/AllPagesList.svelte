@@ -68,13 +68,14 @@
 	 * lists a corpus page no group claims under "Other pages" rather than
 	 * dropping it -- `groups.spec.ts` asserts there are none, but this component
 	 * must not depend on an invariant enforced in a different file: a page nobody
-	 * can see is a page nobody decides. The review queue sorts by the same helper.
+	 * can see is a page nobody decides. The review queue sorts by the same helper,
+	 * with the same saved order, so a row dragged in the queue moves here too.
 	 */
 	const sections = $derived(
-		groupPaths([
-			...pageStore.pages.map((p) => p.id).filter((id) => !isDraftPath(id)),
-			...draftPaths
-		])
+		groupPaths(
+			[...pageStore.pages.map((p) => p.id).filter((id) => !isDraftPath(id)), ...draftPaths],
+			pageStore.queueSectionOrder
+		)
 	);
 
 	// Review data is `TO authenticated`, so signed out there is no status to show

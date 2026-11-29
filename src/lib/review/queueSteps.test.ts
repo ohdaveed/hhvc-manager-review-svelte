@@ -101,6 +101,19 @@ describe('heldOrder', () => {
 	it('keeps rows apart from unreviewed pages in the membership', () => {
 		expect(queueMembership(['a', 'b'], [])).not.toBe(queueMembership(['a'], ['b']));
 	});
+
+	it('lets a drag move Previous / Next: a new saved order is a new membership', () => {
+		// Found in the browser: with the order held on rows alone, dragging a row
+		// redrew the sidebar while Previous / Next kept the old order.
+		const hold = heldOrder();
+		const rows = ['a', 'b'];
+		const first = hold(queueMembership(rows, [], null), ['a', 'b']);
+		const dragged = hold(queueMembership(rows, [], { report: ['b', 'a'] }), ['b', 'a']);
+		expect(dragged).not.toBe(first);
+		expect(stepAround(dragged, 'a', id)).toEqual({ at: 1, prev: 'b', next: undefined });
+		// The same saved order again (a decision, a note) still holds it.
+		expect(hold(queueMembership(rows, [], { report: ['b', 'a'] }), ['b', 'a'])).toBe(dragged);
+	});
 });
 
 describe('blueprintSteps', () => {
