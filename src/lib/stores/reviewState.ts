@@ -59,8 +59,9 @@ export const QUEUE_STATUS_ORDER = [
  * "next" is always the row below the current one on screen. A decision does
  * not change it, because the groups are themes rather than statuses.
  *
- * Empty when no review is loaded; callers fall back to corpus order, which is
- * what the queue lists while browsing signed out.
+ * With no rows it is `unreviewed` alone: when no review is loaded that is every
+ * corpus page in corpus order, which is what the queue lists while browsing
+ * signed out.
  */
 export function queueOrder(pages: ReviewPage[], unreviewed: readonly string[] = []): string[] {
 	return [...groupPaths(pages.map((p) => p.path)).flatMap((s) => s.paths), ...unreviewed];
@@ -104,14 +105,31 @@ export function reconcileReview(
  * every page has a decision.
  */
 export function nextUndecidedPath(pages: ReviewPage[], current: string): string | undefined {
-	const statusOf = new Map(pages.map((p) => [p.path, p.status]));
+	const undecided = undecidedPaths(pages);
 	const order = queueOrder(pages);
 	const start = order.indexOf(current) + 1;
 	for (let i = 0; i < order.length; i++) {
 		const path = order[(start + i) % order.length];
-		if (statusOf.get(path) === 'needs-review' && path !== current) return path;
+		if (undecided.has(path) && path !== current) return path;
 	}
 	return undefined;
+}
+
+/**
+ * Where a reviewer picks the review back up: the first undecided page in
+ * `queueOrder`, from the top. A different question from `nextUndecidedPath`,
+ * which starts below the page a reviewer is on; both answer it over the same
+ * order and the same idea of "undecided". `undefined` once every page has a
+ * decision, and when no review is loaded.
+ */
+export function resumePath(pages: ReviewPage[]): string | undefined {
+	const undecided = undecidedPaths(pages);
+	return queueOrder(pages).find((path) => undecided.has(path));
+}
+
+/** The paths with no decision. `needs-review` is the seeded status, not a decision. */
+function undecidedPaths(pages: ReviewPage[]): Set<string> {
+	return new Set(pages.filter((p) => p.status === 'needs-review').map((p) => p.path));
 }
 
 export const pagesStore = writable<ReviewPage[]>([]);

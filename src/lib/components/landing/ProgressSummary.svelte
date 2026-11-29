@@ -105,7 +105,7 @@
 		{/if}
 
 		<!-- `nextHref` is undefined only when every page IN THE REVIEW (every
-		     row) has a decision, because `reviewProgress` picks the first
+		     row) has a decision, because `review.resume` is the first
 		     `needs-review` row rather than the queue's first row. The header then
 		     has no Continue button, so the card says why. Pages with no row
 		     (`unreviewed`) are in `total` but undecidable, so the message names
