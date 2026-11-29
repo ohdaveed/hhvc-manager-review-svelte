@@ -1,10 +1,14 @@
-import { env } from '$env/dynamic/private';
-import { SVELTE_PUBLIC_SUPABASE_ANON_KEY, SVELTE_PUBLIC_SUPABASE_URL } from '$env/static/public';
 import { error, json } from '@sveltejs/kit';
-import { createClient } from '@supabase/supabase-js';
 import { draftPathFor, MAX_DESCRIPTION_CHARS } from '$lib/corpus/draftPath';
 import { allPages } from '$lib/data';
 import { routableId } from '$lib/corpus/pageId';
+import {
+	isPlainObject,
+	readJsonObject,
+	requireUser,
+	rethrowHttpError,
+	serviceRoleClient
+} from '$lib/server/apiRequest';
 
 /**
  * Creates and finalizes AI-drafted pages (POST, PATCH), and adds a corpus page
@@ -20,24 +24,6 @@ import { routableId } from '$lib/corpus/pageId';
  * `pages`, because a decision is a property of the page rather than of whoever
  * recorded it -- and is why this route does not scope by `created_by`.
  */
-async function requireUser(request: Request) {
-	const header = request.headers.get('Authorization');
-	const token = header?.startsWith('Bearer ') ? header.slice('Bearer '.length) : null;
-	if (!token) throw error(401, 'Unauthorized');
-
-	// Per-request client: no session is persisted or refreshed on the server.
-	const supabase = createClient(SVELTE_PUBLIC_SUPABASE_URL, SVELTE_PUBLIC_SUPABASE_ANON_KEY, {
-		auth: { persistSession: false, autoRefreshToken: false }
-	});
-
-	const {
-		data: { user },
-		error: authError
-	} = await supabase.auth.getUser(token);
-	if (authError || !user) throw error(401, 'Unauthorized');
-
-	return user;
-}
 
 /** Bounds the request before it is parsed. */
 const MAX_BODY_BYTES = 64 * 1024;
@@ -45,34 +31,6 @@ const MAX_BODY_BYTES = 64 * 1024;
 const MAX_TITLE_CHARS = 80;
 
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-
-/** Checked before the client is built so an unset variable reads as what it is. */
-function adminClient() {
-	const serviceRoleKey = env.SUPABASE_SERVICE_ROLE_KEY;
-	if (!serviceRoleKey) {
-		throw error(500, 'SUPABASE_SERVICE_ROLE_KEY is not set for this deploy context');
-	}
-	return createClient(SVELTE_PUBLIC_SUPABASE_URL, serviceRoleKey, {
-		auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }
-	});
-}
-
-async function readJsonObject(request: Request): Promise<Record<string, unknown>> {
-	const raw = await request.text();
-	if (new TextEncoder().encode(raw).length > MAX_BODY_BYTES) {
-		throw error(413, 'Request body too large');
-	}
-	let payload: unknown;
-	try {
-		payload = JSON.parse(raw);
-	} catch {
-		throw error(400, 'Invalid JSON body');
-	}
-	if (!isPlainObject(payload)) {
-		throw error(400, 'Body must be a JSON object');
-	}
-	return payload;
-}
 
 /**
  * The reviewer's own words, cut at a word boundary so it fits a queue row.
@@ -94,25 +52,13 @@ function titleFrom(description: string): string {
 	return `${cut.trimEnd().replace(/[\s,;:.-]+$/, '')}…`;
 }
 
-function isPlainObject(value: unknown): value is Record<string, unknown> {
-	return typeof value === 'object' && value !== null && !Array.isArray(value);
-}
-
-function handleUnexpected(err: unknown, label: string): never {
-	// Rethrow deliberate HTTP errors so upstream status codes survive.
-	if (typeof err === 'object' && err !== null && 'status' in err) throw err;
-	// Generic on purpose: echoing err.message could leak a network address.
-	console.error(`${label}:`, err);
-	throw error(500, 'Could not complete the request');
-}
-
 export async function POST({ request }) {
 	// Outside the try: a thrown HttpError is not an Error instance, so the
 	// catch below would otherwise flatten this 401 into a 500.
 	const caller = await requireUser(request);
 
 	try {
-		const payload = await readJsonObject(request);
+		const payload = await readJsonObject(request, MAX_BODY_BYTES);
 
 		// Trimmed BEFORE validating: whitespace alone must not create a row.
 		const description = typeof payload.description === 'string' ? payload.description.trim() : '';
@@ -123,7 +69,7 @@ export async function POST({ request }) {
 			throw error(400, `description must be at most ${MAX_DESCRIPTION_CHARS} characters`);
 		}
 
-		const admin = adminClient();
+		const admin = serviceRoleClient();
 
 		// The newest review, exactly as `loadReview()` picks it: a draft has to
 		// join the review the app actually loaded.
@@ -166,7 +112,7 @@ export async function POST({ request }) {
 
 		return json({ id, path, title, state: 'drafting' }, { status: 201 });
 	} catch (err) {
-		handleUnexpected(err, 'Draft create failed');
+		rethrowHttpError(err, 'Draft create failed');
 	}
 }
 
@@ -191,14 +137,14 @@ export async function PUT({ request }) {
 	await requireUser(request);
 
 	try {
-		const payload = await readJsonObject(request);
+		const payload = await readJsonObject(request, MAX_BODY_BYTES);
 
 		if (typeof payload.path !== 'string' || !CORPUS_IDS.has(payload.path)) {
 			throw error(400, 'path must be the id of a page in the mockups');
 		}
 		const path = payload.path;
 
-		const admin = adminClient();
+		const admin = serviceRoleClient();
 
 		// The newest review, exactly as `loadReview()` picks it, as POST does.
 		const { data: reviews, error: reviewError } = await admin
@@ -233,7 +179,7 @@ export async function PUT({ request }) {
 
 		return json(row);
 	} catch (err) {
-		handleUnexpected(err, 'Page add failed');
+		rethrowHttpError(err, 'Page add failed');
 	}
 }
 
@@ -241,7 +187,7 @@ export async function PATCH({ request }) {
 	await requireUser(request);
 
 	try {
-		const payload = await readJsonObject(request);
+		const payload = await readJsonObject(request, MAX_BODY_BYTES);
 
 		// Shape-checked so a malformed id is a 400, not a Postgres cast error.
 		if (typeof payload.id !== 'string' || !UUID_PATTERN.test(payload.id)) {
@@ -299,7 +245,7 @@ export async function PATCH({ request }) {
 			if (payload.model !== undefined) patch.model = payload.model;
 		}
 
-		const admin = adminClient();
+		const admin = serviceRoleClient();
 		const { data, error: updateError } = await admin
 			.from('draft_pages')
 			.update(patch)
@@ -310,6 +256,6 @@ export async function PATCH({ request }) {
 
 		return json({ ok: true });
 	} catch (err) {
-		handleUnexpected(err, 'Draft update failed');
+		rethrowHttpError(err, 'Draft update failed');
 	}
 }
