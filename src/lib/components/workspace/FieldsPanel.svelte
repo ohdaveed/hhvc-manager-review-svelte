@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { tick } from 'svelte';
 	/**
 	 * The Fields tab: what the reviewer does with a selection.
 	 *
@@ -15,7 +16,6 @@
 	import { pageStore } from '$lib/stores/pageData.svelte';
 	import { fieldCopy } from '$lib/review/fieldCopy.svelte';
 	import { unsavedChange } from '$lib/review/unsavedChange.svelte';
-	import { MAX_INSTRUCTION_CHARS } from '$lib/review/unsavedChange';
 	import { sessionStore } from '$lib/stores/session.svelte';
 	import { resolve } from '$app/paths';
 
@@ -89,8 +89,30 @@
 		})),
 		pageOnScreen: () => pageId
 	});
-	const rewrite = (instruction: string) =>
-		unsavedChange.rewrite({ ...assistantRequest(), instruction });
+	let suggestionsEl = $state<HTMLElement | null>(null);
+
+	/**
+	 * After a rewrite, bring its result into view and put focus on it: the
+	 * Suggestions block renders below the fold, so a finished rewrite (or its
+	 * error) otherwise looked like nothing had happened. Scrolls the panel's
+	 * own scroller by offset, not `scrollIntoView`, which can scroll the whole
+	 * app shell (see WalkthroughDrawer's note 3).
+	 */
+	async function revealSuggestions() {
+		await tick();
+		const el = suggestionsEl;
+		if (!el) return;
+		let box = el.parentElement;
+		while (box && !/(auto|scroll)/.test(getComputedStyle(box).overflowY)) box = box.parentElement;
+		if (box) box.scrollTop += el.getBoundingClientRect().top - box.getBoundingClientRect().top - 12;
+		el.focus({ preventScroll: true });
+	}
+
+	const rewrite = async (instruction: string) => {
+		await unsavedChange.rewrite({ ...assistantRequest(), instruction });
+		// A rejected instruction is reported beside the button, not below.
+		if (!unsavedChange.instructionError) await revealSuggestions();
+	};
 	const recommend = () => unsavedChange.recommend(assistantRequest());
 
 	function onChangeKeydown(e: KeyboardEvent, fieldId: string) {
@@ -109,7 +131,9 @@
 </script>
 
 <div class="flex h-full min-h-0 flex-col">
-	<div class="min-h-0 flex-1 overflow-y-auto">
+	<!-- Bottom padding the height of the save bar, so the last control (the
+	     Rewrite button) can always scroll fully clear of the panel's edge. -->
+	<div class="min-h-0 flex-1 scroll-pb-16 overflow-y-auto pb-16">
 		<!-- Typing is never thrown away by moving the selection. Edits whose field
 		     is no longer selected wait here, still on the mockup, until they are
 		     saved or discarded. -->
@@ -179,8 +203,14 @@
 			</p>
 		{/if}
 		{#if selected.length === 0}
+			<!-- Below 1024px this panel is a sheet over the page, so it has to be
+			     closed first; beside the page it does not. -->
 			<p class="px-4 pb-4 text-xs leading-5 text-sfds-slate-l3">
-				Click any piece of copy on the mockup to edit or rewrite it.
+				<span class="lg:hidden"
+					>Close this panel, then tap any piece of copy on the page to edit or rewrite it.</span
+				><span class="hidden lg:inline"
+					>Click any piece of copy on the page to edit or rewrite it.</span
+				>
 			</p>
 		{:else}
 			<Separator />
@@ -388,7 +418,6 @@
 					bind:value={pageStore.rewriteInstruction}
 					rows={2}
 					class="mt-2 text-[0.8125rem]"
-					maxlength={MAX_INSTRUCTION_CHARS}
 					aria-label="Rewrite instruction"
 					placeholder="Or describe the change in your own words…"
 				/>
@@ -416,7 +445,12 @@
 
 			<!-- Suggestions -->
 			{#if cards.length > 0}
-				<section class="mt-5" aria-label="Suggestions">
+				<section
+					class="mt-5 focus:outline-none"
+					aria-label="Suggestions"
+					tabindex="-1"
+					bind:this={suggestionsEl}
+				>
 					<div class="flex items-center justify-between px-5">
 						<span class="text-xs font-bold tracking-[0.06em] text-sfds-black uppercase">
 							Suggestions
