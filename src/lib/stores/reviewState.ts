@@ -392,13 +392,15 @@ export async function updatePageNotes(pageId: string, notes: string): Promise<bo
 }
 
 /**
- * Saves an inline text edit optimistically.
+ * Saves one edit, holding an optimistic row in `editsStore` (id prefixed
+ * `IN_FLIGHT_PREFIX`) until the insert answers.
  *
- * Returns whether the row actually reached the database. Both failure paths
- * below roll the optimistic entry back, and before this returned a boolean they
- * did so silently: `saveAccepted` treated the resolved promise as a save, wrote
- * the rewrite into the corpus and dropped the suggestion, so a reviewer was told
- * an edit was saved that no longer existed anywhere and had no retry path.
+ * Returns whether the row reached the database, and never throws: a refusal, no
+ * session and a thrown client error all answer false, for the caller to keep
+ * the unsaved change and offer a retry. The optimistic row is this function's
+ * alone to manage -- appended beside the field's older rows, swapped for the
+ * confirmed row on success, and taken back by id on every other way out.
+ * `tests/saveInlineEdit.spec.ts` pins each of those.
  */
 export async function saveInlineEdit(
 	pageId: string,
@@ -472,8 +474,15 @@ export async function saveInlineEdit(
 		}
 
 		if (data) {
-			// Swap temporary ID with real database ID
-			editsStore.update((edits) => edits.map((e) => (e.id === optimisticEdit.id ? data : e)));
+			// The optimistic row becomes the confirmed one. The realtime echo of this
+			// insert can arrive before the insert's own answer, and it is filed under
+			// the real id, which the optimistic row never had -- so if the confirmed
+			// row is already here, the optimistic one just leaves.
+			editsStore.update((edits) =>
+				edits.some((e) => e.id === data.id)
+					? edits.filter((e) => e.id !== optimisticEdit.id)
+					: edits.map((e) => (e.id === optimisticEdit.id ? data : e))
+			);
 			confirmed = true;
 		}
 		return true;

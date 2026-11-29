@@ -173,7 +173,7 @@ describe('saveInlineEdit', () => {
 		expect(get(editsStore)).toContainEqual(elsewhere);
 	});
 
-	describe('defects, pinned as they behave today', () => {
+	describe('the optimistic row beside other rows', () => {
 		it('keeps the older confirmed edit in the store while a newer save is in flight', async () => {
 			const b = confirmed('e-b', 'title', 'B', '2026-01-01T00:00:00.000Z');
 			editsStore.set([b]);
@@ -256,7 +256,7 @@ describe('saveInlineEdit', () => {
 			expect(get(editsStore)).toEqual([]);
 		});
 
-		it("DEFECT 4: this tab's own realtime echo, arriving first, leaves the row in twice", async () => {
+		it("holds the row once when this tab's own realtime echo arrives before the insert answers", async () => {
 			const stop = await loadReview();
 			const onEditInsert = db.listeners.find(
 				(l) => l.filter.table === 'edits' && l.filter.event === 'INSERT'
@@ -271,7 +271,11 @@ describe('saveInlineEdit', () => {
 			insert.answer({ data: row, error: null });
 			expect(await saving).toBe(true);
 
-			expect(get(editsStore).map((e) => e.id)).toEqual([row.id, row.id]);
+			expect(get(editsStore)).toEqual([row]);
+
+			// And an echo arriving after the answer is still recognised by its id.
+			onEditInsert?.handle({ new: row });
+			expect(get(editsStore)).toEqual([row]);
 			stop();
 		});
 	});
