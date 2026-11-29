@@ -88,6 +88,8 @@ class Review {
 	 * rows under their themed headings, then the unreviewed pages. With no rows
 	 * every corpus page is unreviewed, so this is corpus order -- what the queue
 	 * lists while browsing signed out. Previous and next step through it.
+	 * A fresh array on every store emission, equal contents or not: compare by
+	 * value before deriving anything expensive from it.
 	 */
 	get order(): string[] {
 		return this.#order;
@@ -106,9 +108,9 @@ class Review {
 	}
 
 	/**
-	 * The undecided page after `current` in `order`, wrapping; an unreviewed
-	 * page counts, as it does for `resume`. Never `current`, never a retired
-	 * page's row.
+	 * The next undecided page after `current`: undecided rows first, wrapping,
+	 * then the unreviewed pages, so it agrees with `resume` about what is left.
+	 * Never `current`, never a retired page's row.
 	 */
 	nextUndecided(current: string): string | undefined {
 		return nextUndecidedPath(this.#reconciled.rows, current, this.#reconciled.unreviewed);

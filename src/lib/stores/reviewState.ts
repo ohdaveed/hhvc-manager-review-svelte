@@ -119,24 +119,40 @@ function undecidedInOrder(pages: ReviewPage[], unreviewed: readonly string[]): s
  * The page after `current` that still has no decision, so a reviewer can move on
  * without going back to the sidebar.
  *
- * Searches in `queueOrder` -- the order the sidebar renders -- starting after
- * `current` and wrapping round, so it names the next undecided page below the
- * current one on screen. Deciding `current` does not move it, so "next" still
- * means the page that came after it. Never returns `current`; `undefined` once
- * every page has a decision. "Undecided" is `undecidedInOrder`'s, unreviewed
- * pages included.
+ * Undecided rows first: the next `needs-review` row below `current` in
+ * `queueOrder`, wrapping round to the rows above it. Deciding `current` does
+ * not move it, so "next" still means the row that came after it. Only when no
+ * other row is undecided does it name an unreviewed page -- the one after
+ * `current` if `current` is itself unreviewed, wrapping among them -- so the
+ * unreviewed pages are reached only after every undecided row, as they are for
+ * `resumePath`. A `current` that is not in the order searches from the top.
+ *
+ * Never returns `current`; `undefined` once every other page has a decision,
+ * and when the review has no rows (see `undecidedInOrder`).
  */
 export function nextUndecidedPath(
 	pages: ReviewPage[],
 	current: string,
 	unreviewed: readonly string[] = []
 ): string | undefined {
-	const undecided = new Set(undecidedInOrder(pages, unreviewed));
-	const order = queueOrder(pages, unreviewed);
+	const undecided = undecidedInOrder(pages, unreviewed);
+	const rows = undecided.slice(0, undecided.length - unreviewed.length);
+	return (
+		firstAfter(queueOrder(pages), current, new Set(rows)) ??
+		firstAfter(unreviewed, current, new Set(undecided.slice(rows.length)))
+	);
+}
+
+/** The first of `wanted` after `current` in `order`, wrapping; from the top when `current` is not in it. Never `current`. */
+function firstAfter(
+	order: readonly string[],
+	current: string,
+	wanted: ReadonlySet<string>
+): string | undefined {
 	const start = order.indexOf(current) + 1;
 	for (let i = 0; i < order.length; i++) {
 		const path = order[(start + i) % order.length];
-		if (undecided.has(path) && path !== current) return path;
+		if (wanted.has(path) && path !== current) return path;
 	}
 	return undefined;
 }

@@ -115,11 +115,55 @@ describe('a review whose every row is decided, with pages still unreviewed', () 
 		expect(nextUndecidedPath(review.rows, MOLD, review.unreviewed)).toBe(BED_BUGS);
 		expect(nextUndecidedPath(review.rows, BED_BUGS, review.unreviewed)).toBe(MOLD);
 	});
+});
 
-	it('reaches the unreviewed pages only after every undecided row', () => {
-		const partWay = reconcileReview([row(ABOUT), row(RATS, 'approved')], CORPUS);
-		expect(resumePath(partWay.rows, partWay.unreviewed)).toBe(ABOUT);
-		expect(nextUndecidedPath(partWay.rows, ABOUT, partWay.unreviewed)).toBe(MOLD);
+describe('next undecided reaches the unreviewed pages only after every undecided row', () => {
+	// Queue order: RATS, ABOUT, then the unreviewed MOLD and BED_BUGS.
+	const UNREVIEWED = [MOLD, BED_BUGS];
+
+	it('wraps to an undecided row above the current one before any unreviewed page', () => {
+		// The reviewer skipped RATS, worked down and decided the last row.
+		const rows = [row(RATS), row(ABOUT, 'approved')];
+		expect(nextUndecidedPath(rows, ABOUT, UNREVIEWED)).toBe(RATS);
+		expect(resumePath(rows, UNREVIEWED)).toBe(RATS);
+	});
+
+	it('does the same from an undecided last row', () => {
+		expect(nextUndecidedPath([row(RATS), row(ABOUT)], ABOUT, UNREVIEWED)).toBe(RATS);
+	});
+
+	it('names the first unreviewed page from the one undecided row left', () => {
+		const rows = [row(RATS, 'approved'), row(ABOUT)];
+		expect(nextUndecidedPath(rows, ABOUT, UNREVIEWED)).toBe(MOLD);
+	});
+
+	it('names the first unreviewed page once every row is decided', () => {
+		const rows = [row(RATS, 'approved'), row(ABOUT, 'blocked')];
+		expect(nextUndecidedPath(rows, ABOUT, UNREVIEWED)).toBe(MOLD);
+		expect(nextUndecidedPath(rows, RATS, UNREVIEWED)).toBe(MOLD);
+	});
+
+	it('goes back to an undecided row from an unreviewed page', () => {
+		const rows = [row(RATS, 'approved'), row(ABOUT)];
+		expect(nextUndecidedPath(rows, MOLD, UNREVIEWED)).toBe(ABOUT);
+		expect(nextUndecidedPath(rows, BED_BUGS, UNREVIEWED)).toBe(ABOUT);
+	});
+
+	it('steps among the unreviewed pages, wrapping, once every row is decided', () => {
+		const rows = [row(RATS, 'approved'), row(ABOUT, 'revise')];
+		expect(nextUndecidedPath(rows, MOLD, UNREVIEWED)).toBe(BED_BUGS);
+		expect(nextUndecidedPath(rows, BED_BUGS, UNREVIEWED)).toBe(MOLD);
+	});
+
+	it('is undefined on the last unreviewed page left with every row decided', () => {
+		expect(nextUndecidedPath([row(RATS, 'approved')], MOLD, [MOLD])).toBeUndefined();
+	});
+
+	it('starts from the top when the current page is not in the order', () => {
+		expect(nextUndecidedPath([row(RATS, 'approved'), row(ABOUT)], 'elsewhere', UNREVIEWED)).toBe(
+			ABOUT
+		);
+		expect(nextUndecidedPath([row(RATS, 'approved')], 'elsewhere', UNREVIEWED)).toBe(MOLD);
 	});
 });
 
