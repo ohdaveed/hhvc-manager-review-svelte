@@ -20,7 +20,7 @@ Wave 1 (parallel):
       cap (413) then JSON parse (400), and the service-role client; `api/ai/generate`, `api/pages` and
       `api/invite` use it and keep no copy. 401/413 are tested once against the module; invite gains a
       413 case.
-- [ ] **D2. `rethink-removal`.** `requestRethink`, `rethink/diff`, the op state on `pageStore`
+- [x] **D2. `rethink-removal`.** (#302; `prompt.ts` keeps `MAX_PROMPT_CHARS` until the API test stops importing it.) `requestRethink`, `rethink/diff`, the op state on `pageStore`
       (`rethink`, `isOpAccepted`, `setOpAccepted`, `acceptedOpCount`) and their tests are gone;
       anything still used (`selectSection`, page suggestions) stays. `CLAUDE.md` no longer describes a
       section Rethink as shipped.
