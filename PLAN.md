@@ -260,7 +260,17 @@ task 3's draft-state blocker is fixed (`20261127100100_grant_service_role_privil
       removing copy is a product call. Open it as a docs-only PR, then go through it with the user
       and record a verdict per row (approve / reject / change to "…") in the doc. Done = every row has
       a verdict, and the PR is merged.
-- [ ] **7. Fixes (approved rows only).** One branch / PR per surface, in this order: errors (fewest
+- [x] **7. Fixes (approved rows only).** All 79 approved findings were merged on 2026-11-29, in
+      five PRs: errors #318, drafts #316, landing #317, walkthrough #319 and workspace #320. Each was
+      green in CI and checked live. Where a finding was narrowed against the code, the PR says why:
+      - F002: "Use Rethink section" was dropped, because section mode sends the whole page too.
+      - F073: only "Check" became "Open".
+      - F061 / F078: the bracketed names remain in the off-limits `components/blocks/**`.
+      - F062: the "close this panel" wording shows below 1024 px only.
+      - **Still open:** the 413 message has no next step. Sending less in section mode is a product
+        call. The landing and queue load-failed states were never shot.
+
+      Original wording of this step: One branch / PR per surface, in this order: errors (fewest
       tests touched), drafts, landing, walkthrough, review workspace (most tests touched).
   - Each PR changes its tests in the same commit as the copy.
   - Each PR passes unit and e2e tests, plus `check:ratchet`, `lint:ratchet` and `format:ratchet`,
