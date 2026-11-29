@@ -185,7 +185,7 @@
 		class="flex flex-col gap-2.5 rounded-xl bg-white p-3.5 shadow-[0_0_0_1px_var(--color-sfds-grey-l2)]"
 	>
 		<div class="flex items-baseline justify-between gap-2">
-			<label for="notes" class="font-semibold">Feedback</label>
+			<label for="notes" class="font-semibold">Notes</label>
 			<span class="flex items-baseline gap-2">
 				{#if missing}
 					<span class="text-[0.8125rem] font-semibold text-sfds-red">Required to send back</span>

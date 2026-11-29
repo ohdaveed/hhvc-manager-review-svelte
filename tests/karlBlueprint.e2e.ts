@@ -261,14 +261,14 @@ test.describe('Blueprint', () => {
 		await expect(page.locator('#reviewPanel')).toBeHidden();
 		const picker = page.getByLabel('Page', { exact: true });
 		await expect(picker.locator('option:checked')).toHaveText(
-			/^Report a problem · \d+ of \d+ — Report rats or mice$/
+			/^Report rats or mice \(Report a problem · \d+ of \d+\)$/
 		);
 
 		// Next is a link to the next page, and the view survives the navigation.
 		await page.getByRole('link', { name: /^Next page: / }).click();
 		await expect(page).not.toHaveURL(/\/review\/report-rats-or-mice$/);
 		await expect(page.getByRole('heading', { name: 'Build in Karl', level: 2 })).toBeVisible();
-		await expect(picker.locator('option:checked')).not.toHaveText(/Report rats or mice$/);
+		await expect(picker.locator('option:checked')).not.toHaveText(/^Report rats or mice \(/);
 
 		// The picker jumps anywhere in the queue.
 		await picker.selectOption('report-rats-or-mice');
@@ -391,9 +391,11 @@ test.describe('Blueprint', () => {
 		const boxes = page.getByRole('checkbox', { name: 'Entered in Karl' });
 		const total = await boxes.count();
 		expect(total).toBeGreaterThan(0);
-		await expect(page.getByText(`0 of ${total} entered in Karl`)).toBeVisible();
+		await expect(page.getByText(`0 of ${total} panels with copy entered in Karl`)).toBeVisible();
 		for (let i = 0; i < total; i++) await boxes.nth(i).check();
-		await expect(page.getByText(`${total} of ${total} entered in Karl`)).toBeVisible();
+		await expect(
+			page.getByText(`${total} of ${total} panels with copy entered in Karl`)
+		).toBeVisible();
 		await mark.click();
 		await expect(page.getByText('Built in Karl. Marked on this device.')).toBeVisible();
 		await shootViewport(page, 'karl-blueprint-built-1440');
@@ -410,7 +412,7 @@ test.describe('Blueprint', () => {
 		await gotoSignedIn(page, '/review/property-owner-responsibilities-hhvc');
 		await openBlueprint(page);
 		await expect(page.getByRole('note')).toContainText(
-			'Not approved yet This page is Needs revision in the review'
+			'Not approved yet This page is marked “Needs revision” in the review'
 		);
 		await gotoSignedIn(page, '/review/step-by-step-report-a-pest-problem');
 		await openBlueprint(page);

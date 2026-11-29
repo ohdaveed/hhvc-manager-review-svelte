@@ -203,7 +203,7 @@ export type AssistantRequest = {
 const MESSAGES = {
 	fieldGone: 'This field is no longer on the page, so the change was not applied.',
 	notInReview:
-		'This page is not part of a loaded review, so the change can only be shown, not saved.',
+		'This page isn’t in the review yet, so the change can’t be saved. Add it to the review first.',
 	noBaseCopy: 'This field has no base copy on record, so the change cannot be saved against it.',
 	retry: 'The change could not be saved. It is still here to retry.'
 };
@@ -509,7 +509,7 @@ export function createUnsavedChanges(deps: UnsavedChangeDeps) {
 							fieldText: value,
 							...(instruction ? { instruction } : {})
 						});
-						const suggested = rewrittenText(data, 'The backend returned no rewritten text.');
+						const suggested = rewrittenText(data, 'The assistant returned no rewrite. Try again.');
 						file(fieldId, { original: value, suggested, status: 'pending' });
 					} catch (e) {
 						failed(fieldId, value, e instanceof Error ? e.message : 'Rewrite failed.');
@@ -544,7 +544,7 @@ export function createUnsavedChanges(deps: UnsavedChangeDeps) {
 		if (fieldText.length > MAX_FIELD_TEXT_CHARS) {
 			book.setAgentRec({
 				state: 'error',
-				text: `That selection is ${fieldText.length.toLocaleString()} characters together; the assistant reads at most ${MAX_FIELD_TEXT_CHARS.toLocaleString()}. Select fewer fields.`
+				text: `That selection is ${fieldText.length.toLocaleString()} characters; the assistant reads at most ${MAX_FIELD_TEXT_CHARS.toLocaleString()}. Select fewer fields, or shorten the text by hand first.`
 			});
 			return;
 		}

@@ -99,7 +99,7 @@
 			STATUS_LABELS[p.status]?.label,
 			...pageFacts(p.path),
 			edits > 0 && `${edits} edited ${edits === 1 ? 'field' : 'fields'}`,
-			p.manager_notes?.trim() && 'has notes'
+			p.manager_notes?.trim() && 'has a note'
 		]);
 	};
 
@@ -322,7 +322,7 @@
 				</span>
 			</h3>
 			<p class="mb-2 text-xs text-sfds-slate-l3">
-				These pages have no review record yet. Add one to a page to decide it.
+				These pages are not in the review yet. Add one to decide it.
 			</p>
 			<ul class="space-y-1.5">
 				{#each unreviewedShown as id (id)}
@@ -354,8 +354,13 @@
 	{#if review.retired.length > 0}
 		<p class="text-xs text-sfds-slate-l3" data-testid="queue-retired">
 			{review.retired.length}
-			{review.retired.length === 1 ? 'review record belongs' : 'review records belong'} to pages no longer
-			in the mockups, and {review.retired.length === 1 ? 'is' : 'are'} left out of the count:
+			{review.retired.length === 1
+				? 'review record belongs to a page'
+				: 'review records belong to pages'}
+			that {review.retired.length === 1 ? 'has' : 'have'} been removed, so {review.retired
+				.length === 1
+				? 'it is'
+				: 'they are'} left out of the count:
 			{review.retired.map((p) => p.path).join(', ')}.
 		</p>
 	{/if}

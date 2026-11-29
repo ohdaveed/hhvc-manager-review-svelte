@@ -850,7 +850,7 @@
 							<span
 								class="text-[0.6875rem] font-semibold text-sfds-slate-l3 tabular-nums"
 								data-testid="preview-width"
-								title="Rendered at {frameWidth}px: the sf.gov {previewBand(
+								title="Rendered at {frameWidth}px: the SF.gov {previewBand(
 									frameWidth
 								).toLowerCase()} layout"
 							>
@@ -971,7 +971,7 @@
 				</nav>
 			{/if}
 
-			<div class="relative flex min-h-0 flex-1 overflow-hidden">
+			<div class="canvas-row relative flex min-h-0 flex-1 overflow-hidden">
 				{#if outlinePlacements}
 					<!-- The outline paints the canvas, but its switch lives in the review
 					     panel. With that panel collapsed (or off screen below 1024px) a
@@ -1272,6 +1272,24 @@
 	@media (max-width: 1024px) {
 		.karl-outline-pill {
 			display: flex;
+		}
+
+		/* Floating over the bottom-right corner, the pill sat on the mockup's
+		   own text at 390. Here it docks as a bar above the canvas instead, so
+		   nothing scrolls under it. Not while the walkthrough drawer shares the
+		   row: that row stays a row. */
+		.canvas-row:has(> .karl-outline-pill):not(:has(> :global(.drawer))) {
+			flex-direction: column;
+		}
+
+		.canvas-row:has(> .karl-outline-pill):not(:has(> :global(.drawer))) > .karl-outline-pill {
+			position: static;
+			flex: none;
+			justify-content: space-between;
+			border-width: 0 0 1px;
+			border-radius: 0;
+			box-shadow: none;
+			padding: 0.375rem 0.75rem;
 		}
 	}
 

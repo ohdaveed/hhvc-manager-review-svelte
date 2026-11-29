@@ -224,8 +224,8 @@
 	const nextLabel = $derived(
 		status === 'approved'
 			? 'Approved, next page'
-			: sendingBack
-				? 'Send back, next page'
+			: sendingBack && status
+				? `${STATUS_LABELS[status].label}, next page`
 				: 'Skip for now'
 	);
 	// White on each fill: green 5.4:1, action blue 5.5:1.
@@ -268,7 +268,7 @@
 			     that `draft:<uuid>` does exist -- and claiming otherwise would be
 			     false. With no page to name, say nothing: the draft banner above
 			     already explains the state. -->
-			<span>No review record exists for this page</span>
+			<span>This page is not in the review yet.</span>
 		{:else if liveRecord}
 			<!-- The keys, and their off switch in one control: the label is the
 			     hint. A checkbox, not a line of text, because a single-key
@@ -331,11 +331,7 @@
 				<li><span class="font-semibold text-sfds-black">Karl:</span> {karlReadiness}</li>
 			{/if}
 			{#if unsavedHere}
-				<li>
-					<span class="font-semibold text-sfds-black"
-						>{plural(unsavedHere, 'unsaved change', 'unsaved changes')}</span
-					> on this page. Save or discard on the Fix tab, under Fields, first.
-				</li>
+				<li>Save or discard your {unsavedHere === 1 ? 'change' : 'changes'} before deciding.</li>
 			{/if}
 			{#if expiredHere}
 				<li>
@@ -382,7 +378,7 @@
 			onclick={onWriteFeedback}
 			class="{PRIMARY} bg-sfds-action text-white hover:bg-sfds-blue-dark"
 		>
-			Write feedback to send back
+			Write a note to send back
 		</button>
 	{:else if nextPath}
 		<!-- The visible words start the name, which adds where it goes

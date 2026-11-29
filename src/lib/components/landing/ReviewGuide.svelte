@@ -119,7 +119,7 @@
 					</li>
 					<li>
 						Fix anything flagged <strong class="font-semibold">Resolve before saving</strong> or
-						<strong class="font-semibold">No Karl field for this content</strong> before you publish.
+						<strong class="font-semibold">Won’t carry over to Karl</strong> before you publish.
 					</li>
 				</ol>
 			</div>

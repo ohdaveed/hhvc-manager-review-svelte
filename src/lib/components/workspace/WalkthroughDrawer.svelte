@@ -462,7 +462,7 @@
 
 		{#if unmappedGaps.length > 0}
 			<div class="gap page-gap gap-unmapped">
-				<p class="gap-title">No Karl field for this content</p>
+				<p class="gap-title">Won’t carry over to Karl</p>
 				<p class="gap-body gap-lede">Nothing here has a field to be typed into.</p>
 				{#each unmappedGaps as gap (gap.path)}
 					<p class="gap-body">{@render place(gap.path)} — {@render reasonText(gap.reason)}</p>

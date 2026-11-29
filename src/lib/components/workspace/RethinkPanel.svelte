@@ -30,12 +30,18 @@
 	const CATEGORIES: { key: SuggestionCategory; label: string }[] = [
 		{ key: 'plainLanguage', label: 'Plain language' },
 		{ key: 'structure', label: 'Structure' },
-		{ key: 'codeAndScope', label: 'Code & scope' }
+		{ key: 'codeAndScope', label: 'Karl scope' }
 	];
 
 	let controller: AbortController | undefined;
 	let sendingCategory = $state<SuggestionCategory | null>(null);
 	let sendError = $state('');
+	/**
+	 * Pages whose last failure retrying cannot fix: 501 (the assistant is not
+	 * configured) and 413 (the page is too large to send). Try again is hidden
+	 * for those; a timeout or a dead upstream can succeed on a retry.
+	 */
+	let noRetry = $state<Record<string, boolean>>({});
 
 	async function generate(force = false) {
 		if (!pageId || !pageData || typeof pageData !== 'object') return;
@@ -86,6 +92,8 @@
 				}
 				return;
 			}
+			const status = (err as { status?: unknown } | null)?.status;
+			noRetry[requestPageId] = status === 501 || status === 413;
 			pageStore.setPageSuggestions(requestPageId, {
 				status: 'error',
 				message: err instanceof Error ? err.message : 'Could not reach the assistant.'
@@ -158,14 +166,16 @@
 		{:else if suggestionState.status === 'error'}
 			<div class="rounded-lg border border-sfds-red bg-sfds-red-l1 p-4">
 				<p class="text-xs leading-5 text-sfds-red" role="alert">{suggestionState.message}</p>
-				<Button
-					variant="outline"
-					size="sm"
-					class="mt-3 h-7 bg-background text-xs"
-					onclick={() => generate(true)}
-				>
-					Try again
-				</Button>
+				{#if !(pageId && noRetry[pageId])}
+					<Button
+						variant="outline"
+						size="sm"
+						class="mt-3 h-7 bg-background text-xs"
+						onclick={() => generate(true)}
+					>
+						Try again
+					</Button>
+				{/if}
 			</div>
 		{:else if suggestionState.status === 'idle'}
 			<div class="rounded-lg border border-border bg-background p-4">
@@ -228,7 +238,8 @@
 
 			{#if !liveRecord}
 				<p class="text-xs text-sfds-slate-l3">
-					No review record loaded — open a review session to send suggestions to Notes.
+					This page isn’t in the review yet, so suggestions can’t be sent to Notes. Add it to the
+					review first.
 				</p>
 			{/if}
 

@@ -24,7 +24,7 @@
 
 /** A resolved field: what to show, what it currently says, how to change it. */
 export type ResolvedField = {
-	/** Human-facing label, e.g. `Who we are · Paragraph [2]`. Display only. */
+	/** Human-facing label, e.g. `Who we are · Paragraph 2`. Display only. */
 	name: string;
 	value: string;
 	set: (next: string) => void;
@@ -179,10 +179,10 @@ export function resolveField(
 	// Flat page-level strings with no nested path — mirrors the `set(...)`
 	// calls at the bottom of `extractCopy`.
 	const TOP_LEVEL_STRINGS: Record<string, string> = {
-		metaDescription: 'Meta Description',
-		reportDate: 'Report Date',
-		seoTitle: 'SEO Title',
-		topicTag: 'Topic Tag'
+		metaDescription: 'Meta description',
+		reportDate: 'Report date',
+		seoTitle: 'SEO title',
+		topicTag: 'Topic tag'
 	};
 	if (Object.hasOwn(TOP_LEVEL_STRINGS, fieldId)) {
 		return stringField(page, fieldId, TOP_LEVEL_STRINGS[fieldId]);
@@ -194,8 +194,8 @@ export function resolveField(
 		const sub = parts[1];
 		if (sub !== 'phone' && sub !== 'email' && sub !== 'other') return null;
 		const i = Number(parts[2]);
-		const kind = sub === 'phone' ? 'Phone' : sub === 'email' ? 'Email' : 'Other';
-		return arrayStringField(page.contact?.[sub], i, `Contact ${kind} [${i + 1}]`);
+		const kind = sub === 'phone' ? 'phone' : sub === 'email' ? 'email' : 'other';
+		return arrayStringField(page.contact?.[sub], i, `Contact ${kind} ${i + 1}`);
 	}
 
 	if (parts[0] === 'partnerAgencies' && parts.length === 3) {
@@ -203,19 +203,19 @@ export function resolveField(
 		const i = Number(parts[1]);
 		const agency = Array.isArray(page.partnerAgencies) ? page.partnerAgencies[i] : undefined;
 		const kind = parts[2] === 'title' ? 'Title' : 'URL';
-		return stringField(agency, parts[2], `Partner Agency [${i + 1}] ${kind}`);
+		return stringField(agency, parts[2], `Partner agency ${i + 1} · ${kind}`);
 	}
 
 	if (parts[0] === 'spotlight') {
 		if (parts.length === 3 && parts[1] === 'paragraphs') {
 			const i = Number(parts[2]);
-			return arrayStringField(page.spotlight?.paragraphs, i, `Spotlight Paragraph [${i + 1}]`);
+			return arrayStringField(page.spotlight?.paragraphs, i, `Spotlight paragraph ${i + 1}`);
 		}
 		if (parts.length === 2) {
 			const SPOTLIGHT_NAMES: Record<string, string> = {
-				title: 'Spotlight Title',
-				button: 'Spotlight Button',
-				buttonUrl: 'Spotlight Button URL'
+				title: 'Spotlight title',
+				button: 'Spotlight button',
+				buttonUrl: 'Spotlight button URL'
 			};
 			const name = SPOTLIGHT_NAMES[parts[1]];
 			if (!name) return null;
@@ -232,13 +232,13 @@ export function resolveField(
 			const list = page.whatToKnow?.thingsToKnow;
 			if (parts.length === 3) {
 				const i = Number(parts[2]);
-				return arrayStringField(list, i, `Thing To Know [${i + 1}]`);
+				return arrayStringField(list, i, `Thing to know ${i + 1}`);
 			}
 			if (parts.length === 4 && (parts[3] === 'label' || parts[3] === 'text')) {
 				const i = Number(parts[2]);
 				const item = Array.isArray(list) ? list[i] : undefined;
 				const kind = parts[3] === 'label' ? 'Label' : 'Text';
-				return stringField(item, parts[3], `Thing To Know [${i + 1}] ${kind}`);
+				return stringField(item, parts[3], `Thing to know ${i + 1} · ${kind}`);
 			}
 		}
 		return null;
@@ -275,7 +275,7 @@ export function resolveField(
 		if (!entry) return null;
 		const kind = rest[0] === 'paragraphs' ? 'Paragraph' : 'Bullet';
 		return {
-			name: `${label} · ${kind} [${i + 1}]`,
+			name: `${label} · ${kind} ${i + 1}`,
 			value: entry.text,
 			set: (v) => writeEntry(list, i, v),
 			unverified: entry.unverified,
@@ -286,7 +286,7 @@ export function resolveField(
 	if (rest.length === 2 && rest[0] === 'callout' && (rest[1] === 'title' || rest[1] === 'text')) {
 		const callout = section.callout;
 		if (!callout || typeof callout[rest[1]] !== 'string') return null;
-		const kind = rest[1] === 'title' ? 'Callout Title' : 'Callout Text';
+		const kind = rest[1] === 'title' ? 'Callout title' : 'Callout text';
 		return {
 			name: kind,
 			value: callout[rest[1]],
@@ -300,7 +300,7 @@ export function resolveField(
 	}
 
 	if (rest.length === 2 && rest[0] === 'image' && rest[1] === 'alt') {
-		return stringField(section.image, 'alt', `${label} · Image Alt Text`);
+		return stringField(section.image, 'alt', `${label} · Image alt text`);
 	}
 
 	if (rest.length === 3 && rest[0] === 'cards') {
@@ -309,14 +309,14 @@ export function resolveField(
 		if (!kind) return null;
 		const i = Number(rest[1]);
 		const card = Array.isArray(section.cards) ? section.cards[i] : undefined;
-		return stringField(card, rest[2], `${label} · Card [${i + 1}] ${kind}`);
+		return stringField(card, rest[2], `${label} · Card ${i + 1} · ${kind}`);
 	}
 
 	if (rest.length === 3 && rest[0] === 'facts' && (rest[2] === 'label' || rest[2] === 'text')) {
 		const i = Number(rest[1]);
 		const fact = Array.isArray(section.facts) ? section.facts[i] : undefined;
 		const kind = rest[2] === 'label' ? 'Label' : 'Text';
-		const field = stringField(fact, rest[2], `${label} · Fact [${i + 1}] ${kind}`);
+		const field = stringField(fact, rest[2], `${label} · Fact ${i + 1} · ${kind}`);
 		if (!field || rest[2] === 'label') return field;
 
 		// A fact carries `unverified`/`unverifiedReason` as SIBLINGS of `text`,
@@ -337,13 +337,13 @@ export function resolveField(
 		const r = Number(rest[1]);
 		const c = Number(rest[2]);
 		const row = Array.isArray(section.table) ? section.table[r] : undefined;
-		return arrayStringField(row, c, `${label} · Table [${r + 1},${c + 1}]`);
+		return arrayStringField(row, c, `${label} · Table ${r + 1},${c + 1}`);
 	}
 
 	if (rest[0] === 'steps' && rest.length >= 3) {
 		const i = Number(rest[1]);
 		const step = Array.isArray(section.steps) ? section.steps[i] : undefined;
-		const stepLabel = `${label} · Step [${i + 1}]`;
+		const stepLabel = `${label} · Step ${i + 1}`;
 
 		if (rest.length === 3) {
 			const STEP_NAMES: Record<string, string> = {
@@ -353,7 +353,7 @@ export function resolveField(
 			};
 			const kind = STEP_NAMES[rest[2]];
 			if (!kind) return null;
-			return stringField(step, rest[2], `${stepLabel} ${kind}`);
+			return stringField(step, rest[2], `${stepLabel} · ${kind}`);
 		}
 
 		if (rest.length === 4 && (rest[2] === 'text' || rest[2] === 'bullets' || rest[2] === 'after')) {
@@ -364,7 +364,7 @@ export function resolveField(
 			if (!entry) return null;
 			const kind = { text: 'Text', bullets: 'Bullet', after: 'After button' }[rest[2]];
 			return {
-				name: `${stepLabel} ${kind} [${j + 1}]`,
+				name: `${stepLabel} · ${kind} ${j + 1}`,
 				value: entry.text,
 				set: (v) => writeEntry(list, j, v),
 				unverified: entry.unverified,
@@ -373,8 +373,8 @@ export function resolveField(
 		}
 
 		if (rest.length === 4 && rest[2] === 'callout' && (rest[3] === 'title' || rest[3] === 'text')) {
-			const kind = rest[3] === 'title' ? 'Callout Title' : 'Callout Text';
-			return stringField(step?.callout, rest[3], `${stepLabel} ${kind}`);
+			const kind = rest[3] === 'title' ? 'Callout title' : 'Callout text';
+			return stringField(step?.callout, rest[3], `${stepLabel} · ${kind}`);
 		}
 
 		return null;

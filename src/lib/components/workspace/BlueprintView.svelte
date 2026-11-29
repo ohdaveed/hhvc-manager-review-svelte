@@ -112,7 +112,7 @@
 	const at = $derived(step.at);
 	const prev = $derived(step.prev);
 	const next = $derived(step.next);
-	const stepLabel = (p: BlueprintStep) => `${p.section} · ${p.n} of ${p.of} — ${p.title}`;
+	const stepLabel = (p: BlueprintStep) => `${p.title} (${p.section} · ${p.n} of ${p.of})`;
 
 	// ---- which panel is picked ---------------------------------------------
 
@@ -313,11 +313,13 @@
 		</div>
 
 		<div class="bp-progress">
-			<span class="bp-progress-text">{enteredCount} of {filled.length} entered in Karl</span>
+			<span class="bp-progress-text"
+				>{enteredCount} of {filled.length} panels with copy entered in Karl</span
+			>
 			<span
 				class="bp-meter"
 				role="img"
-				aria-label={`${enteredCount} of ${filled.length} panels entered in Karl`}
+				aria-label={`${enteredCount} of ${filled.length} panels with copy entered in Karl`}
 			>
 				<span
 					class="bp-meter-fill"
@@ -333,7 +335,7 @@
 			<strong class="bp-approval-title">Not approved yet</strong>
 			<span class="bp-approval-text">
 				{status
-					? `This page is ${STATUS_LABELS[status].label} in the review`
+					? `This page is marked “${STATUS_LABELS[status].label}” in the review`
 					: 'This page has no review decision yet'}{fixCount
 					? ` and ${fixCount} Karl ${fixCount === 1 ? 'panel needs' : 'panels need'} a fix`
 					: ''}. Don’t publish it in Karl until it’s approved.
@@ -580,7 +582,11 @@
 				{/each}
 			</ol>
 
-			<section class="bp-tray" aria-labelledby="bp-tray-title">
+			<section
+				class="bp-tray"
+				class:bp-tray-clear={placements.unplaced.length === 0}
+				aria-labelledby="bp-tray-title"
+			>
 				<h3 id="bp-tray-title" class="bp-tray-title">Won’t carry over to Karl</h3>
 				{#if placements.unplaced.length === 0}
 					<p class="bp-tray-empty">Everything on this page has a Karl panel.</p>
@@ -1317,6 +1323,16 @@
 		font-size: 0.9375rem;
 		font-weight: 700;
 		color: #8c1d18;
+	}
+
+	/* Nothing left out is good news, not an alert: a neutral note, no red. */
+	.bp-tray-clear {
+		border: 1px solid var(--sfds-color-grey-l2, #d3d3d3);
+		background: #f7f7f7;
+	}
+
+	.bp-tray-clear .bp-tray-title {
+		color: #1c2b39;
 	}
 
 	.bp-tray-empty,

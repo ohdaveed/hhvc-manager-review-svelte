@@ -464,15 +464,16 @@ describe('step count', () => {
 });
 
 describe('status labels', () => {
-	// The visible wording on each surface, pinned. Three statuses are called
-	// different things on different surfaces; that is recorded here, not settled.
+	// The visible wording on each surface, pinned. The chip and the readiness
+	// badge were three different words apart until the 2026-11-29 copy review
+	// settled them (F079, F080); this keeps them agreed.
 	it('keeps every surface’s wording', () => {
 		expect(PLACEMENT_LABELS).toEqual({
 			placed: {
 				chip: 'Goes into Karl',
 				counted: ['goes into Karl', 'go into Karl'],
-				readiness: 'Mapped to Karl',
-				spoken: 'placed'
+				readiness: 'Goes into Karl',
+				spoken: 'goes into Karl'
 			},
 			'needs-fix': {
 				chip: 'Needs a fix',
@@ -483,13 +484,13 @@ describe('status labels', () => {
 			unconfirmed: {
 				chip: 'Karl’s rule unconfirmed',
 				counted: ['unconfirmed', 'unconfirmed'],
-				readiness: 'Unconfirmed',
+				readiness: 'Karl’s rule unconfirmed',
 				spoken: 'unconfirmed'
 			},
 			unplaced: {
 				chip: 'Won’t carry over to Karl',
 				counted: ['thing won’t carry over to Karl', 'things won’t carry over to Karl'],
-				readiness: 'Unmapped',
+				readiness: 'Won’t carry over to Karl',
 				spoken: 'will not carry over'
 			}
 		});
