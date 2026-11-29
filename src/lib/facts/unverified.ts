@@ -9,8 +9,8 @@
  */
 
 /* eslint-disable-next-line @typescript-eslint/no-explicit-any --
-   corpus modules are plain untyped objects; same scoped boundary as
-   $lib/analysis/karlComponentChecks.ts. */
+   corpus modules are plain untyped objects, so this boundary is scoped to the
+   one alias. */
 type AnyNode = any;
 
 export type UnverifiedEntry = {
