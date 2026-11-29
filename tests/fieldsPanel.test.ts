@@ -266,6 +266,47 @@ describe('FieldsPanel', () => {
 		});
 	});
 
+	it('Ask reads the whole selection in one request and shows what the assistant would change', async () => {
+		pageStore.selectedFieldIds = ['title', 'summary'];
+		let answer!: (data: unknown) => void;
+		requestGeneration.mockReturnValue(new Promise((resolve) => (answer = resolve)));
+		render(FieldsPanel, { props: { pageData: fixture() } });
+		const reading = screen.getByRole('region', { name: 'Assistant recommendation' });
+
+		await fireEvent.click(screen.getByRole('button', { name: 'Ask' }));
+
+		// While it is out: said, and not askable twice.
+		expect(await screen.findByText('Reading the selection…')).toBeTruthy();
+		expect(screen.getByRole('button', { name: 'Reading…' }).hasAttribute('disabled')).toBe(true);
+		expect(requestGeneration).toHaveBeenCalledTimes(1);
+		expect(requestGeneration).toHaveBeenCalledWith(
+			expect.objectContaining({
+				task: 'rewrite-field',
+				fieldText: 'Title: About vector control\n\nSummary: What the program does.',
+				instruction: expect.stringMatching(/^Do not rewrite this text\./)
+			})
+		);
+
+		answer({ result: { rewrittenText: 'Lead with what the reader can do.' } });
+		await vi.waitFor(() =>
+			expect(reading.textContent).toContain('Lead with what the reader can do.')
+		);
+		expect(screen.getByRole('button', { name: 'Ask' }).hasAttribute('disabled')).toBe(false);
+		// Advice, not a rewrite: no suggestion card comes of it.
+		expect(pageStore.suggestions).toEqual({});
+	});
+
+	it('Ask shows a failure in the same place, as an alert', async () => {
+		pageStore.selectedFieldIds = ['title'];
+		requestGeneration.mockRejectedValue(new Error('The assistant timed out.'));
+		render(FieldsPanel, { props: { pageData: fixture() } });
+
+		await fireEvent.click(screen.getByRole('button', { name: 'Ask' }));
+
+		const alert = await screen.findByRole('alert');
+		expect(alert.textContent).toContain('The assistant timed out.');
+	});
+
 	it('reverses an acceptance until Save records it', async () => {
 		const page = storePage();
 		pageStore.selectedFieldIds = ['title', 'summary'];
