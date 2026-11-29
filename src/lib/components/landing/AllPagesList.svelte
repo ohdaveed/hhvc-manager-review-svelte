@@ -255,7 +255,7 @@
 	// columns left the title about 100px.
 	const columns = $derived(
 		hasReview
-			? '@3xl:grid-cols-[minmax(0,1fr)_8.5rem_8.5rem_4rem_8.5rem]'
+			? '@3xl:grid-cols-[minmax(0,1fr)_8.5rem_8.5rem_4rem_10.5rem]'
 			: '@3xl:grid-cols-[minmax(0,1fr)_8.5rem]'
 	);
 
@@ -406,7 +406,7 @@
 				{@const title = titleFor(path)}
 				<!-- The stretched link: ONE anchor whose `::after` covers the row, so
 				     the hit area is the row and not the words, and a list of 39 pages
-				     is 39 tab stops. Only the Move to Karl link sits above it
+				     is 39 tab stops. Only the Karl walkthrough link sits above it
 				     (`relative z-10`) -- a second, different destination. -->
 				<li
 					class="relative flex flex-col gap-2 border-t border-sfds-grey-l2 px-4 py-3 transition-colors hover:bg-sfds-blue-l1/60 sm:px-5 @3xl:grid @3xl:items-center @3xl:gap-4 {columns} {m.tone ===
@@ -481,10 +481,10 @@
 								<Button
 									href="{resolve(reviewHrefFor(path))}{WALKTHROUGH_QUERY}"
 									size="sm"
-									aria-label="Move to Karl: {title}"
+									aria-label="Karl walkthrough: {title}"
 									class="relative z-10 justify-self-start"
 								>
-									Move to Karl
+									Karl walkthrough
 									<ArrowRight aria-hidden="true" data-icon="inline-end" />
 								</Button>
 							{:else}

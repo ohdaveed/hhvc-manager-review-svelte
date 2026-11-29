@@ -202,7 +202,7 @@
 		</div>
 		<!-- Screen-reader-only: the navy bar above shows the title and the copied
 		     count, and repeating both here pushed the step list down. -->
-		<h2 class="sr-only">Rebuild {walkthrough.title} in Karl</h2>
+		<h2 class="sr-only">Karl walkthrough: {walkthrough.title}</h2>
 		<p class="drawer-sub">
 			<!-- Over all steps, not "N of copyableCount": the badged rows are the
 			     rest, so the two numbers and the list agree. -->

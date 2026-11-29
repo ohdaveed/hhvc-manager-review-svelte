@@ -176,7 +176,7 @@ test.describe('signed out', () => {
 		// The review's own furniture is for signed-in reviewers; a visitor gets
 		// the sign-in card and then the pages.
 		await expect(
-			page.getByRole('heading', { name: 'Review guide and moving pages into Karl' })
+			page.getByRole('heading', { name: 'Review guide and Karl walkthrough' })
 		).toHaveCount(0);
 		await expect(page.getByRole('button', { name: 'Propose a page' })).toHaveCount(0);
 		await expect(page.getByRole('heading', { name: 'All pages' })).toBeVisible();

@@ -104,14 +104,14 @@
 	{/if}
 
 	<!-- The way into the walkthrough, and its only entry besides the landing
-	     list's Move to Karl. It says what it is for, because a button name alone
+	     list's Karl walkthrough link. It says what it is for, because a button name alone
 	     did not tell anyone the transfer step existed. -->
 	<section
 		class="space-y-3 rounded-xl bg-white p-3.5 shadow-[0_0_0_1px_var(--color-sfds-grey-l2)]"
 		aria-labelledby="karl-handoff"
 	>
 		<div class="flex items-baseline justify-between gap-2">
-			<h3 id="karl-handoff" class="text-sm font-bold">Move it into Karl</h3>
+			<h3 id="karl-handoff" class="text-sm font-bold">Karl walkthrough</h3>
 			{#if approved}
 				<span class="text-xs font-semibold text-sfds-green">Ready to move</span>
 			{/if}

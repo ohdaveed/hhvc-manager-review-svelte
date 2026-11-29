@@ -46,7 +46,7 @@ test('the home page links an approved page straight into its walkthrough', async
 	// `decidedFirst`: the default fixture has no approved pages to link.
 	await gotoSignedIn(page, '/', { decidedFirst: true });
 	const list = page.getByRole('region', { name: 'All pages' });
-	const first = list.getByRole('link', { name: /^Move to Karl: / }).first();
+	const first = list.getByRole('link', { name: /^Karl walkthrough: / }).first();
 	await expect(first).toBeVisible();
 	await first.click();
 	await expect(page).toHaveURL(/\/review\/.+\?view=walkthrough$/);

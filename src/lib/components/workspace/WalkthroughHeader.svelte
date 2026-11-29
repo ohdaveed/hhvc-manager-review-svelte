@@ -71,7 +71,7 @@
 
 <nav class="wt-header" aria-label="Walkthrough">
 	<div class="wt-left">
-		<span class="wt-title">Rebuild in Karl</span>
+		<span class="wt-title">Karl walkthrough</span>
 		<span class="wt-page">{walkthrough.title} · {walkthrough.type}</span>
 	</div>
 	<div class="wt-right">

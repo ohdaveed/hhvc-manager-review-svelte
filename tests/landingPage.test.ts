@@ -109,9 +109,7 @@ describe('landing page', () => {
 		expect(warnSpy).toHaveBeenCalledOnce();
 		expect(errorSpy).not.toHaveBeenCalled();
 		// Everything else on the page is unaffected.
-		expect(
-			screen.getByRole('heading', { name: 'Review guide and moving pages into Karl' })
-		).toBeTruthy();
+		expect(screen.getByRole('heading', { name: 'Review guide and Karl walkthrough' })).toBeTruthy();
 		expect(screen.getByRole('region', { name: 'All pages' })).toBeTruthy();
 	});
 
@@ -318,10 +316,10 @@ describe('landing page', () => {
 			'About vector control, Approved, About us'
 		);
 		// The Karl column: straight into the walkthrough, through reviewHrefFor.
-		const karl = list.getByRole('link', { name: 'Move to Karl: About vector control' });
+		const karl = list.getByRole('link', { name: 'Karl walkthrough: About vector control' });
 		expect(karl.getAttribute('href')).toBe('/review/topic-x--about?view=walkthrough');
 		// Only approved pages are ready to move.
-		expect(list.queryByRole('link', { name: 'Move to Karl: Report a problem' })).toBeNull();
+		expect(list.queryByRole('link', { name: 'Karl walkthrough: Report a problem' })).toBeNull();
 	});
 
 	it('filters by template, and says which when nothing matches', async () => {
@@ -418,7 +416,7 @@ describe('landing page', () => {
 			render(Page);
 			expect(screen.queryByRole('button', { name: 'Propose a page' })).toBeNull();
 			expect(
-				screen.queryByRole('heading', { name: 'Review guide and moving pages into Karl' })
+				screen.queryByRole('heading', { name: 'Review guide and Karl walkthrough' })
 			).toBeNull();
 		} finally {
 			Object.assign(session, { knownSignedOut: undefined });
