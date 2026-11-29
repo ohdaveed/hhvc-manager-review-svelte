@@ -171,6 +171,16 @@ export function resumePath(
 	return undecidedInOrder(pages, unreviewed)[0];
 }
 
+/**
+ * The live rows and the live edits of the loaded review.
+ *
+ * NEVER MUTATE EITHER IN PLACE. Every write replaces the array (`set`, or an
+ * `update` that returns a new one) and replaces any row it changes.
+ * `fieldCopy` (`$lib/review/fieldCopy.svelte`) folds the review once and keeps
+ * the fold for as long as these two values are the same objects, so a `push`
+ * or an assignment to a row would leave every reader on a stale fold, silently.
+ * `tests/reviewStoreIdentity.spec.ts` walks the writers.
+ */
 export const pagesStore = writable<ReviewPage[]>([]);
 export const editsStore = writable<Edit[]>([]);
 /**
@@ -482,14 +492,7 @@ export async function saveInlineEdit(
 	const rollBack = () =>
 		editsStore.update((edits) => edits.filter((e) => e.id !== optimisticEdit.id));
 
-	// 1. Optimistic Update
-	// Appended, never swapped in for the field's older rows. `edits` is
-	// append-only and every reader folds to the newest row, so an older confirmed
-	// edit stays what the database says until this insert answers. Removing it
-	// here left the field with no saved edit for as long as the request took.
-	editsStore.update((edits) => [...edits, optimisticEdit]);
-
-	// 2. Background Sync
+	// 2. Background Sync (step 1, the optimistic row, is the first thing in the `try`)
 	// user_id has to be set explicitly, and once was not -- every insert failed
 	// regardless of session. What refuses an unauthored row is now the `edits`
 	// INSERT policy, `WITH CHECK ((select auth.uid()) = user_id)`: NULL = uid()
@@ -499,9 +502,19 @@ export async function saveInlineEdit(
 	//
 	// `confirmed` is what `finally` goes by: whatever ends this function without
 	// a row from the database -- a refusal, no session, a throw from the client
-	// -- takes the optimistic row back, so nothing can strand it in the store.
+	// or from a store subscriber -- takes the optimistic row back, so nothing
+	// can strand it in the store.
 	let confirmed = false;
 	try {
+		// 1. Optimistic Update
+		// Appended, never swapped in for the field's older rows. `edits` is
+		// append-only and every reader folds to the newest row, so an older
+		// confirmed edit stays what the database says until this insert answers.
+		// Removing it here left the field with no saved edit for as long as the
+		// request took. Inside the `try`, because a subscriber can throw on it:
+		// outside, that throw escaped with the row already in the store.
+		editsStore.update((edits) => [...edits, optimisticEdit]);
+
 		const {
 			data: { user }
 		} = await supabase.auth.getUser();
@@ -536,9 +549,12 @@ export async function saveInlineEdit(
 			// the real id, which the optimistic row never had -- so if the confirmed
 			// row is already here, the optimistic one just leaves.
 			// Set before the store is touched: the row is in the database from here
-			// on, whatever a subscriber does with the news. A subscriber that threw
-			// used to land in `catch` with this still false, report a save that had
-			// persisted as failed, and take back a row the database holds.
+			// on. A subscriber that threw during the update below used to land in
+			// `catch` with this still false, report a save that had persisted as
+			// failed, and take back a row the database holds. What this guarantees
+			// is the answer and the store's VALUE. It does not repair the store's
+			// notifications: after a subscriber throws, `svelte/store` leaves its
+			// subscriber queue wedged and later updates notify nobody until reload.
 			confirmed = true;
 			editsStore.update((edits) =>
 				edits.some((e) => e.id === data.id)

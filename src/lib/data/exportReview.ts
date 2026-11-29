@@ -43,8 +43,8 @@ export interface CorpusExportItem {
  * happens to hold -- it also keeps the rows its own saves and other reviewers'
  * have superseded since it loaded, so a dump of them made two exports of one
  * review differ by how long each tab had been open. A row still in flight is
- * not saved and is never exported. Ordered by page row, then field, so the
- * same review always exports the same file.
+ * not saved and is never exported. Ordered by `page_id`, then `field_id`, so
+ * the same review always exports the same file.
  */
 export function buildReviewExport(
 	corpusPages: CorpusExportItem[],

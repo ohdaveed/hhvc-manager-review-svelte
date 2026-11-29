@@ -51,6 +51,12 @@ class FieldCopy {
 	 * answer below reads this, so a page of edit targets, the queue's rows and
 	 * the transcript share one fold instead of sorting the edits each. Reading
 	 * it reads both stores, which is what makes each answer follow them.
+	 *
+	 * Kept by IDENTITY: the fold is redone when either store holds a different
+	 * array, and only then. That is right only while every write to the stores
+	 * replaces the array rather than mutating it -- the invariant stated where
+	 * `pagesStore` and `editsStore` are declared, and walked writer by writer in
+	 * `tests/reviewStoreIdentity.spec.ts`.
 	 */
 	get #folded(): FoldedEdits {
 		const rows = this.#rows.current;

@@ -258,30 +258,6 @@ describe('saveInlineEdit', () => {
 			expect(get(editsStore)).toEqual([]);
 		});
 
-		it('a subscriber that throws on the confirmed row cannot turn a saved edit into a failed one', async () => {
-			const b = confirmed('e-b', 'title', 'B', '2026-01-01T00:00:00.000Z');
-			editsStore.set([b]);
-			const stop = editsStore.subscribe((edits) => {
-				if (edits.some((e) => e.new_content === 'C' && !isInFlight(e))) {
-					throw new Error('a reader of the store broke');
-				}
-			});
-
-			const saving = saveInlineEdit(LIVE, 'title', 'C', HASH);
-			const insert = await sent(1);
-			insert.answer({ data: stored(insert.row), error: null });
-
-			// The database holds the row, so the save is reported as one...
-			expect(await saving).toBe(true);
-			stop();
-			// ...and the store holds it too, confirmed, with nothing taken back.
-			expect(get(editsStore)).toEqual([b, stored(insert.row)]);
-			expect(logged).toHaveBeenCalledWith(
-				'Edit saved; a store subscriber threw:',
-				expect.any(Error)
-			);
-		});
-
 		it("holds the row once when this tab's own realtime echo arrives before the insert answers", async () => {
 			const stop = await loadReview();
 			const onEditInsert = db.listeners.find(

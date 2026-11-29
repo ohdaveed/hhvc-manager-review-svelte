@@ -16,6 +16,14 @@ import { resolveField } from './fieldResolver';
 export type EditRow = { field_id: string; new_content: string; created_at?: string | null };
 
 /**
+ * A Postgres `timestamptz` as text, in any form the server or a driver prints:
+ * `T` or a space between date and time, any number of fractional digits, and
+ * an offset written `Z`, `+00`, `+0000`, `+00:00`, or not at all.
+ */
+const TIMESTAMP =
+	/^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2}):(\d{2})(?:\.(\d+))?\s*(?:Z|([+-])(\d{2})(?::?(\d{2}))?)?$/i;
+
+/**
  * When a row was saved, as the two numbers the fold orders by: milliseconds,
  * then the microseconds below them.
  *
@@ -24,16 +32,33 @@ export type EditRow = { field_id: string; new_content: string; created_at?: stri
  * strings the whole second sorts AFTER its own half second. It also keeps
  * microseconds, which a `Date` drops, so they are read from the text.
  *
- * A row with no `created_at`, or one that does not parse, is older than every
- * row that has one. No confirmed row lacks it (the column is NOT NULL DEFAULT
- * now(), and both the insert and `latest_edits` return it); the rule is stated
- * so that a hand-built row loses to a real one rather than winning by accident.
+ * Parsed here rather than by `Date.parse`, which is stricter than Postgres is
+ * varied: V8 answers NaN for the short offset (`+00`), and reads a timestamp
+ * with no offset as LOCAL time. A `timestamptz` is an instant, never local, so
+ * a missing offset is UTC. Anything this does not recognise is left to
+ * `Date.parse` (a bare date, say).
+ *
+ * A row with no `created_at`, or one that does not parse at all, is older than
+ * every row that has one. No confirmed row lacks it (the column is NOT NULL
+ * DEFAULT now(), and both the insert and `latest_edits` return it); the rule is
+ * stated so that a hand-built row loses to a real one rather than winning by
+ * accident.
  */
 function savedAt(createdAt: string | null | undefined): [ms: number, micros: number] {
-	const ms = createdAt ? Date.parse(createdAt) : NaN;
-	if (Number.isNaN(ms)) return [-Infinity, 0];
-	const fraction = /\.(\d+)/.exec(createdAt as string)?.[1] ?? '';
-	return [ms, Number(fraction.padEnd(6, '0').slice(3, 6))];
+	if (!createdAt) return [-Infinity, 0];
+	const parts = TIMESTAMP.exec(createdAt.trim());
+	if (!parts) {
+		const ms = Date.parse(createdAt);
+		return [Number.isNaN(ms) ? -Infinity : ms, 0];
+	}
+	const [, year, month, day, hour, minute, second, fraction = '', sign, offHours, offMinutes] =
+		parts;
+	const digits = fraction.padEnd(6, '0');
+	const offset = (sign === '-' ? -1 : 1) * (Number(offHours ?? 0) * 60 + Number(offMinutes ?? 0));
+	const ms =
+		Date.UTC(+year, +month - 1, +day, +hour, +minute, +second, Number(digits.slice(0, 3))) -
+		offset * 60_000;
+	return [ms, Number(digits.slice(3, 6))];
 }
 
 /**
