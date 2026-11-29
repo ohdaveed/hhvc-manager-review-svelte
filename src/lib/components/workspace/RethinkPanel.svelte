@@ -2,9 +2,9 @@
 <script lang="ts">
 	/**
 	 * The Rethink tab: AI-generated page suggestions grouped into Plain language,
-	 * Structure, and Code & scope cards, each sendable to Decision notes.
+	 * Structure, and Code & scope cards, each sendable to the page's Notes.
 	 */
-	import { ArrowRight, RotateCw } from '@lucide/svelte';
+	import { RotateCw } from '@lucide/svelte';
 	import { untrack } from 'svelte';
 	import { resolve } from '$app/paths';
 	import { Button } from '$lib/components/ui/button/index.js';
@@ -15,12 +15,10 @@
 
 	let {
 		pageData,
-		active = true,
-		onGoToDecision
+		active = true
 	}: {
 		pageData: unknown;
 		active?: boolean;
-		onGoToDecision?: () => void;
 	} = $props();
 
 	const pageId = $derived((pageData as { id?: string } | undefined)?.id);
@@ -127,7 +125,7 @@
 		if (saved) {
 			pageStore.markSuggestionSent(pageId, category);
 		} else {
-			sendError = 'Could not save to Decision notes. Try again.';
+			sendError = 'Could not save to Notes. Try again.';
 		}
 	}
 </script>
@@ -218,9 +216,9 @@
 							{#if sendingCategory === cat.key}
 								Sending…
 							{:else if sent}
-								Sent to Decision notes
+								Sent to Notes
 							{:else}
-								Send to Decision notes
+								Send to Notes
 							{/if}
 						</Button>
 					</div>
@@ -229,7 +227,7 @@
 
 			{#if !liveRecord}
 				<p class="text-xs text-sfds-slate-l3">
-					No review record loaded — open a review session to send suggestions to Decision notes.
+					No review record loaded — open a review session to send suggestions to Notes.
 				</p>
 			{/if}
 
@@ -240,19 +238,4 @@
 			{/if}
 		{/if}
 	</div>
-
-	<!-- Only where the decision is somewhere else to go to. In the workspace it
-	     is pinned under the tabs, so there the panel is handed no callback. -->
-	{#if onGoToDecision}
-		<div class="flex-none border-t border-border bg-background px-4 py-3">
-			<button
-				type="button"
-				class="flex w-full items-center justify-between gap-2 text-sm font-semibold text-sfds-black hover:text-sfds-action"
-				onclick={onGoToDecision}
-			>
-				<span>Go to Decision</span>
-				<ArrowRight class="size-4 shrink-0" aria-hidden="true" />
-			</button>
-		</div>
-	{/if}
 </div>

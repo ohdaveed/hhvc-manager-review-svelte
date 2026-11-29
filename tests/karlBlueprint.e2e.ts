@@ -205,9 +205,8 @@ test.describe('Blueprint', () => {
 
 	// The Karl views were a strip of their own under the tabs, which read as a
 	// second tab bar. They are buttons in the Karl tab now, beside the
-	// walkthrough -- so no other tab carries that group (Fields has its own
-	// pair in the Karl Readiness card), and nothing sits between the tab strip
-	// and the tab's content.
+	// walkthrough, with the Karl Readiness list -- so no other tab carries any
+	// Karl control, and nothing sits between the tab strip and the tab's content.
 	test('the Karl views are buttons in the Karl tab, not a strip under the tabs', async ({
 		page
 	}) => {
@@ -235,6 +234,7 @@ test.describe('Blueprint', () => {
 			karl.getByRole('button', { name: /^(Start|Resume) the Karl walkthrough$/ })
 		).toBeVisible();
 		await expect(views).toHaveCount(1);
+		await expect(karl.getByRole('heading', { name: 'Karl Readiness' })).toBeVisible();
 
 		for (const tab of [/^Fix/, /^Notes/]) {
 			await page.getByRole('tab', { name: tab }).click();
@@ -242,10 +242,11 @@ test.describe('Blueprint', () => {
 			await expect(views).toBeHidden();
 		}
 
-		// Fields keeps its own switch, in the Karl Readiness card.
+		// Fields is for editing copy: it has no second set of Karl controls.
 		await page.getByRole('tab', { name: /^Fix/ }).click();
 		await page.getByRole('radio', { name: /Fields/ }).click();
-		await expect(page.getByRole('switch', { name: 'Show Karl fields' })).toBeVisible();
+		await expect(page.getByRole('switch', { name: 'Show Karl fields' })).toHaveCount(0);
+		await expect(page.getByRole('heading', { name: 'Karl Readiness' })).toHaveCount(0);
 	});
 
 	test('the top bar steps between pages without leaving the view, and Review leaves it', async ({

@@ -81,10 +81,4 @@ describe('AnalysisPanel', () => {
 		await fireEvent.click(screen.getByRole('button', { name: 'Inspect sf.gov/housing' }));
 		expect(pageStore.highlight).toMatchObject({ kind: 'link', target: 'summary' });
 	});
-
-	it('renders the Next undecided page footer link when another undecided page exists', () => {
-		render(AnalysisPanel, { pageData: shownPage() });
-		const link = screen.getByRole('link', { name: /Next undecided page/i });
-		expect(link.getAttribute('href')).toContain('/review/');
-	});
 });

@@ -6,15 +6,38 @@
 	import { Button } from '$lib/components/ui/button/index.js';
 	import { pageStore } from '$lib/stores/pageData.svelte';
 	import { pagesStore } from '$lib/stores/reviewState';
+	import { pagesByKey } from '$lib/data';
+	import { buildReadinessSummary, type ReadinessBadge } from '$lib/karl/readinessRows';
 
 	let {
 		pageId,
+		pageData,
 		views = true
 	}: {
 		pageId?: string;
+		/** The page as shown, for the readiness list. */
+		pageData?: unknown;
 		/** Offer the three canvas views. Off on drafts, which have no Karl outline. */
 		views?: boolean;
 	} = $props();
+
+	// How much of the page has a home in Karl, row by row. It sat in the Fields
+	// tool with its own outline switch and view buttons, a second copy of the
+	// views below; here it is beside the one set of controls that act on it.
+	const readiness = $derived(
+		pageData
+			? buildReadinessSummary(pageData as never, null, pagesByKey, { isDraft: !views })
+			: null
+	);
+
+	const BADGE_CLASSES: Record<ReadinessBadge, string> = {
+		populated: 'bg-sfds-green-l1 text-sfds-green',
+		'ai-drafted': 'bg-sfds-blue-l1 text-sfds-action',
+		mapped: 'bg-sfds-blue-l1 text-sfds-slate-l3',
+		'needs-fix': 'bg-sfds-amber-l1 text-sfds-amber',
+		unconfirmed: 'bg-muted text-sfds-slate-l3',
+		unmapped: 'bg-muted text-sfds-slate-l3'
+	};
 
 	const approved = $derived($pagesStore.find((p) => p.path === pageId)?.status === 'approved');
 
@@ -109,4 +132,54 @@
 			</p>
 		{/if}
 	</section>
+
+	<!-- Last: reference for the two actions above, and as long as the page. -->
+	{#if readiness}
+		<section
+			class="overflow-hidden rounded-xl bg-white shadow-[0_0_0_1px_var(--color-sfds-grey-l2)]"
+			aria-labelledby="karl-readiness"
+		>
+			<div class="px-3.5 pt-3.5 pb-3">
+				<h3 id="karl-readiness" class="text-sm font-bold">Karl Readiness</h3>
+				{#if !views}
+					<p class="mt-1.5 text-xs text-sfds-slate-l3">
+						Draft page — Karl mapping applies once saved to the corpus.
+					</p>
+				{/if}
+			</div>
+			<div
+				class="border-y border-border bg-muted/40 px-3.5 py-2 text-xs font-medium text-sfds-slate-l3"
+			>
+				{readiness.inKarlCount} of {readiness.totalCount}
+				{readiness.unit} in Karl
+			</div>
+			{#if readiness.rows.length > 0}
+				<ul class="divide-y divide-border" aria-label="Karl readiness items">
+					{#each readiness.rows as row (row.id)}
+						<li class="flex items-center justify-between gap-3 px-3.5 py-2.5">
+							<div class="min-w-0">
+								<p class="truncate text-[0.8125rem] font-medium text-sfds-black">{row.label}</p>
+								<span
+									class="mt-1 inline-flex items-center rounded-full px-2 py-0.5 text-[0.6875rem] font-semibold {BADGE_CLASSES[
+										row.badge
+									]}"
+								>
+									{row.badgeLabel}
+								</span>
+							</div>
+							<Button
+								variant="outline"
+								size="sm"
+								class="h-7 flex-none px-2.5 text-xs"
+								aria-label="Highlight {row.label} on page"
+								onclick={() => pageStore.highlightTarget(row.highlightKind, row.highlightTarget)}
+							>
+								Highlight
+							</Button>
+						</li>
+					{/each}
+				</ul>
+			{/if}
+		</section>
+	{/if}
 </div>
