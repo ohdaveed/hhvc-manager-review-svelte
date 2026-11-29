@@ -437,40 +437,52 @@ export async function saveInlineEdit(
 	// is NULL rather than true. It used to be the column's own NOT NULL, which
 	// 20260827100000 dropped so that deleting a reviewer nulls their edits
 	// instead of cascading them away.
-	const {
-		data: { user }
-	} = await supabase.auth.getUser();
+	//
+	// `confirmed` is what `finally` goes by: whatever ends this function without
+	// a row from the database -- a refusal, no session, a throw from the client
+	// -- takes the optimistic row back, so nothing can strand it in the store.
+	let confirmed = false;
+	try {
+		const {
+			data: { user }
+		} = await supabase.auth.getUser();
 
-	if (!user) {
-		console.error('Cannot save edit: no authenticated user.');
-		rollBack();
+		if (!user) {
+			console.error('Cannot save edit: no authenticated user.');
+			return false;
+		}
+
+		ownEditIds.add(editId);
+		const { data, error } = await supabase
+			.from('edits')
+			.insert({
+				id: editId,
+				page_id: pageId,
+				field_id: fieldId,
+				new_content: newContent,
+				base_hash: baseHash,
+				user_id: user.id
+			})
+			.select()
+			.single();
+
+		if (error) {
+			console.error('Failed to save edit:', error);
+			return false;
+		}
+
+		if (data) {
+			// Swap temporary ID with real database ID
+			editsStore.update((edits) => edits.map((e) => (e.id === optimisticEdit.id ? data : e)));
+			confirmed = true;
+		}
+		return true;
+	} catch (thrown) {
+		// A throw is a save that did not happen, reported like any other: the
+		// caller keeps the unsaved change and offers a retry.
+		console.error('Failed to save edit:', thrown);
 		return false;
+	} finally {
+		if (!confirmed) rollBack();
 	}
-
-	ownEditIds.add(editId);
-	const { data, error } = await supabase
-		.from('edits')
-		.insert({
-			id: editId,
-			page_id: pageId,
-			field_id: fieldId,
-			new_content: newContent,
-			base_hash: baseHash,
-			user_id: user.id
-		})
-		.select()
-		.single();
-
-	// 3. Rollback or confirm
-	if (error) {
-		console.error('Failed to save edit:', error);
-		rollBack();
-		return false;
-	}
-
-	if (data) {
-		// Swap temporary ID with real database ID
-		editsStore.update((edits) => edits.map((e) => (e.id === optimisticEdit.id ? data : e)));
-	}
-	return true;
 }

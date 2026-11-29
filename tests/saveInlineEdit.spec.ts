@@ -238,21 +238,22 @@ describe('saveInlineEdit', () => {
 			expect(contents()).toEqual(['summary=S']);
 		});
 
-		it('DEFECT 3: a throw while saving strands the in-flight row', async () => {
+		it('a throw while saving answers false and takes the in-flight row back', async () => {
+			const b = confirmed('e-b', 'title', 'B', '2026-01-01T00:00:00.000Z');
+			editsStore.set([b]);
 			db.getUser = () => Promise.reject(new Error('network down'));
 
-			await expect(saveInlineEdit(LIVE, 'title', 'C', HASH)).rejects.toThrow('network down');
-			expect(get(editsStore)).toHaveLength(1);
-			expect(isInFlight(get(editsStore)[0])).toBe(true);
+			expect(await saveInlineEdit(LIVE, 'title', 'C', HASH)).toBe(false);
+			expect(get(editsStore)).toEqual([b]);
+			expect(logged).toHaveBeenCalledWith('Failed to save edit:', expect.any(Error));
 		});
 
-		it('DEFECT 3: a throw from the insert strands the in-flight row too', async () => {
+		it('a throw from the insert answers false and takes the in-flight row back too', async () => {
 			const saving = saveInlineEdit(LIVE, 'title', 'C', HASH);
 			(await sent(1)).fail(new Error('fetch failed'));
 
-			await expect(saving).rejects.toThrow('fetch failed');
-			expect(get(editsStore)).toHaveLength(1);
-			expect(isInFlight(get(editsStore)[0])).toBe(true);
+			expect(await saving).toBe(false);
+			expect(get(editsStore)).toEqual([]);
 		});
 
 		it("DEFECT 4: this tab's own realtime echo, arriving first, leaves the row in twice", async () => {
