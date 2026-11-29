@@ -189,7 +189,7 @@
 		if (isStaleDraft(draft)) return { meta: 'Drafting stalled — open to retry', tone: 'danger' };
 		if (draft.state === 'drafting')
 			return { meta: 'Drafting, about a minute. Safe to keep reviewing.', tone: 'progress' };
-		return { meta: 'Draft ready', tone: 'default' };
+		return { meta: 'Draft ready — needs edits', tone: 'default' };
 	};
 
 	/** The columns in words, for the row link's name: ", Approved, Transaction, has a note". */
