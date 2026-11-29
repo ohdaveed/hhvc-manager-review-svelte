@@ -336,7 +336,9 @@ describe('saving', () => {
 		changes.type(PAGE, 'title', 'Preview only');
 		expect(await changes.save(PAGE, 'title', undefined)).toBe(false);
 		expect(persist).not.toHaveBeenCalled();
-		expect(changes.errorOf(PAGE, 'title')).toMatch(/can only be shown, not saved/);
+		expect(changes.errorOf(PAGE, 'title')).toMatch(
+			/isn’t in the review yet, so the change can’t be saved/
+		);
 		expect(pageStore.getChange(PAGE, 'title')?.value).toBe('Preview only');
 	});
 
