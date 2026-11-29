@@ -14,11 +14,9 @@ and the transcript Decision line saying "Needs review" where the interface says 
 Known collision: PR #289 (`ux-ui-improvements`) and `wt-karl-sidebar-ux` touch the same workspace
 components. Whichever lands second resolves the conflicts.
 
-Handoff (2026-11-28, session stopped at a usage limit): D1-D3 are merged here. D4 was in progress in
-`../wt-field-copy` on `feat/field-copy` with no PR yet; check `git status` and `git log` there before
-resuming, since its implementer may have been cut off mid-edit. Its full brief is step 1 characterise,
-step 2 one module for the join, step 3 the two bug fixes as separate commits. Not started: D5, D6, D7,
-D8. Open owner questions from D3: which callout rule is right for Campaign pages; one wording per
+Status (2026-11-28): D1-D4 are merged here. D5 and D6 run in parallel in `../wt-unsaved-change` and
+`../wt-review-progress`; both edit `reviewState.ts`, D5 only `saveInlineEdit` and D6 only the queue
+functions. Not started: D7, D8. Open owner questions from D3: which callout rule is right for Campaign pages; one wording per
 placement status. Follow-up sweep: stale Rethink comments in `schemas.js`, `ai/generate.ts`,
 `gemini.ts`, `pageCopy.ts`, `app.css`, and `src/lib/rethink/prompt.ts` (test-only constant).
 
@@ -40,7 +38,7 @@ Wave 1 (parallel):
 
 Wave 2:
 
-- [ ] **D4. `field-copy`.** One module answers copy as shown, copy as recorded, field status and the
+- [x] **D4. `field-copy`.** (#305; `src/lib/review/fieldCopy`. In the save window copy as recorded reads base copy, because `saveInlineEdit` discards the older row; D5 changes that.) One module answers copy as shown, copy as recorded, field status and the
       review record; no component reads both state systems to assemble them. One key function, one
       latest-edit fold with one in-flight rule. Both bugs above fixed with tests.
 
@@ -48,7 +46,9 @@ Wave 3 (parallel):
 
 - [ ] **D5. `unsaved-change`.** Accept, save (guard, base-copy anchor per ADR-0001, persist,
       reconcile) and cancel live in a module tested without mounting a component; `FieldsPanel` calls
-      it. Does not edit `reviewState.ts`.
+      it. Owns the optimistic row's lifecycle in `reviewState.ts` `saveInlineEdit` (append, rollback by
+      id, try/finally), after which copy as recorded reads the newest CONFIRMED edit during a save.
+      `ReviewQueue.editCount`, the JSON export and `EditTarget` read through `fieldCopy`.
 - [ ] **D6. `review-progress`.** Resume point and "next undecided" have one definition on the review
       module; `landing/progress.ts` is gone; `routes/+page.svelte` no longer overwrites a total.
 
