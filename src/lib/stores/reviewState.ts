@@ -482,14 +482,7 @@ export async function saveInlineEdit(
 	const rollBack = () =>
 		editsStore.update((edits) => edits.filter((e) => e.id !== optimisticEdit.id));
 
-	// 1. Optimistic Update
-	// Appended, never swapped in for the field's older rows. `edits` is
-	// append-only and every reader folds to the newest row, so an older confirmed
-	// edit stays what the database says until this insert answers. Removing it
-	// here left the field with no saved edit for as long as the request took.
-	editsStore.update((edits) => [...edits, optimisticEdit]);
-
-	// 2. Background Sync
+	// 2. Background Sync (step 1, the optimistic row, is the first thing in the `try`)
 	// user_id has to be set explicitly, and once was not -- every insert failed
 	// regardless of session. What refuses an unauthored row is now the `edits`
 	// INSERT policy, `WITH CHECK ((select auth.uid()) = user_id)`: NULL = uid()
@@ -499,9 +492,19 @@ export async function saveInlineEdit(
 	//
 	// `confirmed` is what `finally` goes by: whatever ends this function without
 	// a row from the database -- a refusal, no session, a throw from the client
-	// -- takes the optimistic row back, so nothing can strand it in the store.
+	// or from a store subscriber -- takes the optimistic row back, so nothing
+	// can strand it in the store.
 	let confirmed = false;
 	try {
+		// 1. Optimistic Update
+		// Appended, never swapped in for the field's older rows. `edits` is
+		// append-only and every reader folds to the newest row, so an older
+		// confirmed edit stays what the database says until this insert answers.
+		// Removing it here left the field with no saved edit for as long as the
+		// request took. Inside the `try`, because a subscriber can throw on it:
+		// outside, that throw escaped with the row already in the store.
+		editsStore.update((edits) => [...edits, optimisticEdit]);
+
 		const {
 			data: { user }
 		} = await supabase.auth.getUser();
