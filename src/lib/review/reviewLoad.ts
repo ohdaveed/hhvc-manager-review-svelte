@@ -15,6 +15,12 @@
  * the load already running -- and nothing here retries on its own. Do not add
  * a way to reload a review that is `ready`.
  *
+ * The guard is PER MOUNT, not per session. `pagesStore` and `editsStore` are
+ * module singletons and every mount (the review layout, the landing page)
+ * still calls `loadReview`, so navigating between the two while a save is in
+ * flight can still drop the confirmed row until the realtime echo or a reload
+ * restores it.
+ *
  * An empty review means three different things -- still loading, the load
  * failed, or a review with no pages -- so the state is kept apart from the
  * rows: `loading` -> `ready` | `failed`, and `failed` -> `retrying` -> `ready`
@@ -59,19 +65,26 @@ export function createReviewLoad(deps: ReviewLoadDeps): ReviewLoadLifecycle {
 	};
 
 	const run = () => {
+		// Two arguments to one `then`, not `then().catch()`: only a rejected LOAD is
+		// a failed load. A throw from the success handler -- after the teardown is
+		// stored and the channel is live -- rejects the returned promise instead of
+		// reaching the failure handler, which would report `failed` over a live
+		// channel and let Try again load a second time.
 		const settled = deps
 			.load()
-			.then((fn) => {
-				if (disposed) fn();
-				else cleanup = fn;
-				set('ready');
-			})
-			.catch((err: unknown) => {
-				// A rejection means the load returned no teardown, so there is none to
-				// store and nothing believed subscribed.
-				deps.onError(err);
-				set('failed');
-			})
+			.then(
+				(fn) => {
+					if (disposed) fn();
+					else cleanup = fn;
+					set('ready');
+				},
+				(err: unknown) => {
+					// A rejection means the load returned no teardown, so there is none to
+					// store and nothing believed subscribed.
+					deps.onError(err);
+					set('failed');
+				}
+			)
 			.finally(() => {
 				pending = undefined;
 			});

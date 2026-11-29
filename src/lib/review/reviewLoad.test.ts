@@ -147,6 +147,47 @@ describe('createReviewLoad', () => {
 		expect(errors).toHaveLength(2);
 	});
 
+	it('does not call a load failed because the ready handler threw', async () => {
+		const calls: { resolve: (fn: () => void) => void; reject: (err: unknown) => void }[] = [];
+		const states: ReviewLoadState[] = [];
+		const errors: unknown[] = [];
+		let thrown = false;
+		const lifecycle = createReviewLoad({
+			load: () =>
+				new Promise<() => void>((resolve, reject) => {
+					calls.push({ resolve, reject });
+				}),
+			setState: (s) => {
+				states.push(s);
+				if (s === 'ready' && !thrown) {
+					thrown = true;
+					throw new Error('subscriber threw');
+				}
+			},
+			onError: (e) => errors.push(e)
+		});
+		const cleanup = vi.fn();
+		const teardown = lifecycle.start();
+		calls[0].reject(new Error('first'));
+		await settle();
+
+		// Through `retry`, which hands back the promise, so the throw is seen here
+		// rather than as an unhandled rejection.
+		const retried = lifecycle.retry();
+		calls[1].resolve(cleanup);
+		await expect(retried).rejects.toThrow('subscriber threw');
+
+		// The load worked: its channel is live, so it is not a failed load.
+		expect(states).toEqual(['failed', 'retrying', 'ready']);
+		expect(errors).toHaveLength(1);
+		await lifecycle.retry();
+		expect(calls).toHaveLength(2);
+
+		expect(cleanup).not.toHaveBeenCalled();
+		teardown();
+		expect(cleanup).toHaveBeenCalledTimes(1);
+	});
+
 	it('is not re-entrant: a second Try again joins the retry already out', async () => {
 		const { calls, lifecycle } = harness();
 		lifecycle.start();
