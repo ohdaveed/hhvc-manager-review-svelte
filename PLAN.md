@@ -241,12 +241,20 @@ task 3's draft-state blocker is fixed (`20261127100100_grant_service_role_privil
   - Severity: **blocks understanding** means a reviewer can't tell what to do or what happened.
     **Noise** means it costs reading time and adds nothing. **Polish** covers the rest.
   - Done = every row has every column filled, and the count per severity is recorded here.
-- [ ] **5. Guard check.** For each row with an action other than "keep", search for the exact string
+- [x] **5. Guard check.** Of the 82 findings, 47 touch no test. The rest touch tests: the transcript
+      snapshot (8 findings), `reviewQueue` (5) and `karlBlueprint.e2e` (5) most often. Seven
+      proposed actions conflicted with behaviour that tests pin on purpose, so 3 were withdrawn and
+      4 narrowed. The detail is in the findings CSV's `tests` / `guard_notes` / `status` columns.
+
+      Original wording of this step: For each row with an action other than "keep", search for the exact string
       in `tests/**`, `**/*.e2e.ts` and `src/**/*.test.ts`. Search for literals and for
       `getByText` / `getByRole({ name })` / `toHaveText` patterns. Also flag a string that is an
       element's accessible name, because the axe specs in `tests/accessibility*.e2e.ts` and role
       queries depend on it. Done = every row says either "tests: none" or names the tests that change.
-- [ ] **6. Report.** Write `docs/reviews/<date>-ui-copy-review.md`: counts by severity and surface,
+- [ ] **6. Report: written, verdicts pending.** `docs/reviews/2026-11-29-ui-copy-review.md` holds 79
+      findings to decide, with the deletions listed together. Tick this once every row has a verdict.
+
+      Original wording of this step: Write `docs/reviews/<date>-ui-copy-review.md`: counts by severity and surface,
       then one section per surface with the most severe first. Each row cites its CSV row and shot
       path; shots are not committed. Deletions are listed under "Decisions needed", because
       removing copy is a product call. Open it as a docs-only PR, then go through it with the user
