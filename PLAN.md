@@ -251,7 +251,7 @@ task 3's draft-state blocker is fixed (`20261127100100_grant_service_role_privil
       `getByText` / `getByRole({ name })` / `toHaveText` patterns. Also flag a string that is an
       element's accessible name, because the axe specs in `tests/accessibility*.e2e.ts` and role
       queries depend on it. Done = every row says either "tests: none" or names the tests that change.
-- [ ] **6. Report: written, verdicts pending.** `docs/reviews/2026-11-29-ui-copy-review.md` holds 79
+- [x] **6. Report: written; all 79 findings approved 2026-11-29**, merges with #315. `docs/reviews/2026-11-29-ui-copy-review.md` holds 79
       findings to decide, with the deletions listed together. Tick this once every row has a verdict.
 
       Original wording of this step: Write `docs/reviews/<date>-ui-copy-review.md`: counts by severity and surface,
