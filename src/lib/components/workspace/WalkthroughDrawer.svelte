@@ -443,7 +443,9 @@
 <style>
 	.drawer {
 		flex: none;
-		width: 440px;
+		/* Never wider than the screen: at 390 a fixed 440px clipped the step
+		   count, the actions and the badges at the right edge. */
+		width: min(440px, 100%);
 		background: #ffffff;
 		border-right: 1px solid var(--sfds-color-grey-l2);
 		box-shadow: 4px 0 12px rgba(12, 20, 100, 0.06);
