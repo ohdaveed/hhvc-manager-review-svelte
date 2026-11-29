@@ -171,6 +171,16 @@ export function resumePath(
 	return undecidedInOrder(pages, unreviewed)[0];
 }
 
+/**
+ * The live rows and the live edits of the loaded review.
+ *
+ * NEVER MUTATE EITHER IN PLACE. Every write replaces the array (`set`, or an
+ * `update` that returns a new one) and replaces any row it changes.
+ * `fieldCopy` (`$lib/review/fieldCopy.svelte`) folds the review once and keeps
+ * the fold for as long as these two values are the same objects, so a `push`
+ * or an assignment to a row would leave every reader on a stale fold, silently.
+ * `tests/reviewStoreIdentity.spec.ts` walks the writers.
+ */
 export const pagesStore = writable<ReviewPage[]>([]);
 export const editsStore = writable<Edit[]>([]);
 /**
