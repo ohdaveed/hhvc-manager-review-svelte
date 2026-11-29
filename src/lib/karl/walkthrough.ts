@@ -350,7 +350,7 @@ function finding(
  *
  * @param page the copy as recorded (`CONTEXT.md`): the page the reviewer
  *   approved, saved edits applied and unsaved changes left out --
- *   `pageStore.recordedPage`. The page carries the copy; see `./transcript`.
+ *   `fieldCopy.recordedPage`. The page carries the copy; see `./transcript`.
  * @param pages the full corpus keyed by page key (`pagesByKey`), which
  *   `buildTranscript` needs to resolve the page's own key and its
  *   cross-references.

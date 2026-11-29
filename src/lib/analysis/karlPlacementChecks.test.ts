@@ -201,7 +201,7 @@ describe('articles in the slug', () => {
 				summary: 'S',
 				sections: []
 			} as never,
-			{ section_edits: {}, decision: 'Needs review', url_slug: 'sf.gov/report-a-pest-problem' }
+			{ section_edits: {}, decision: 'Undecided', url_slug: 'sf.gov/report-a-pest-problem' }
 		).find((x) => x.id === 'karl-url-pattern')!;
 		expect(f.status).toBe('issue');
 	});

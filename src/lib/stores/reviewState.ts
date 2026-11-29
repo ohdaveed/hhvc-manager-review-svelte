@@ -202,7 +202,8 @@ export const isOwnEdit = (id: string) => ownEditIds.has(id);
 
 /**
  * Loads all pages for the most recent review and initializes realtime.
- * Call this once from the review layout's onMount.
+ * Called by the `ReviewLoad` instances in `$lib/review/reviewLoad.svelte`
+ * (the review layout's and the landing page's), once per mount.
  * Returns the unsubscribe cleanup function.
  *
  * REJECTS when a query fails, and resolves with a no-op cleanup when no review
