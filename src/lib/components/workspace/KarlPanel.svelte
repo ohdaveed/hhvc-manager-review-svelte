@@ -131,7 +131,7 @@
 		{#if copiedHere > 0}
 			<p class="text-xs text-sfds-slate-l3">
 				{copiedHere}
-				{copiedHere === 1 ? 'field' : 'fields'} copied so far on this device.
+				{copiedHere === 1 ? 'step' : 'steps'} copied so far on this device.
 			</p>
 		{/if}
 	</section>
@@ -143,10 +143,10 @@
 			aria-labelledby="karl-readiness"
 		>
 			<div class="px-3.5 pt-3.5 pb-3">
-				<h3 id="karl-readiness" class="text-sm font-bold">Karl Readiness</h3>
+				<h3 id="karl-readiness" class="text-sm font-bold">Karl readiness</h3>
 				{#if !views}
 					<p class="mt-1.5 text-xs text-sfds-slate-l3">
-						Draft page — Karl mapping applies once saved to the corpus.
+						This is an AI draft, so it has no Karl mapping yet.
 					</p>
 				{/if}
 			</div>
@@ -154,7 +154,7 @@
 				class="border-y border-border bg-muted/40 px-3.5 py-2 text-xs font-medium text-sfds-slate-l3"
 			>
 				{readiness.inKarlCount} of {readiness.totalCount}
-				{readiness.unit} in Karl
+				{readiness.totalCount === 1 ? 'item has' : 'items have'} a Karl field
 			</div>
 			{#if readiness.rows.length > 0}
 				<ul class="divide-y divide-border" aria-label="Karl readiness items">

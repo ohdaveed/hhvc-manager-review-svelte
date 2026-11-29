@@ -56,19 +56,23 @@ describe('AnalysisPanel', () => {
 		]);
 	});
 
-	it('renders Reading Level with Highlight on page trigger', async () => {
+	it('renders Reading level with Highlight on page trigger', async () => {
 		render(AnalysisPanel, { pageData: shownPage() });
-		expect(screen.getByRole('heading', { name: 'Reading Level' })).toBeTruthy();
+		expect(screen.getByRole('heading', { name: 'Reading level' })).toBeTruthy();
 		expect(screen.getByText(/^Grade \d/)).toBeTruthy();
 
 		await fireEvent.click(screen.getByRole('button', { name: 'Highlight on page' }));
 		expect(pageStore.highlight).toMatchObject({ kind: 'readability', target: 'page' });
 	});
 
-	it('lists Link Targets, filters by All / External / Internal, and inspects a link', async () => {
+	it('lists Link targets, filters by All / External / Internal, and inspects a link', async () => {
 		render(AnalysisPanel, { pageData: shownPage() });
-		expect(screen.getByRole('heading', { name: 'Link Targets' })).toBeTruthy();
-		expect(screen.getByText('3 checked · 2 external')).toBeTruthy();
+		expect(screen.getByRole('heading', { name: 'Link targets' })).toBeTruthy();
+		// The counts are the filter chips'; the separate "3 checked · 2 external"
+		// line that repeated them is gone (F024).
+		expect(screen.getByRole('button', { name: 'All 3' })).toBeTruthy();
+		expect(screen.getByRole('button', { name: 'External 2' })).toBeTruthy();
+		expect(screen.queryByText(/checked ·/)).toBeNull();
 
 		await fireEvent.click(screen.getByRole('button', { name: /External/i }));
 		expect(screen.getByText('cdc.gov/rodents/index.html')).toBeTruthy();
