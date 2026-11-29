@@ -16,16 +16,45 @@ import { resolveField } from './fieldResolver';
 export type EditRow = { field_id: string; new_content: string; created_at?: string | null };
 
 /**
+ * When a row was saved, as the two numbers the fold orders by: milliseconds,
+ * then the microseconds below them.
+ *
+ * Parsed, not compared as text. Postgres prints a timestamp with only the
+ * fractional digits it needs -- `10:00:00+00:00`, `10:00:00.5+00:00` -- and as
+ * strings the whole second sorts AFTER its own half second. It also keeps
+ * microseconds, which a `Date` drops, so they are read from the text.
+ *
+ * A row with no `created_at`, or one that does not parse, is older than every
+ * row that has one. No confirmed row lacks it (the column is NOT NULL DEFAULT
+ * now(), and both the insert and `latest_edits` return it); the rule is stated
+ * so that a hand-built row loses to a real one rather than winning by accident.
+ */
+function savedAt(createdAt: string | null | undefined): [ms: number, micros: number] {
+	const ms = createdAt ? Date.parse(createdAt) : NaN;
+	if (Number.isNaN(ms)) return [-Infinity, 0];
+	const fraction = /\.(\d+)/.exec(createdAt as string)?.[1] ?? '';
+	return [ms, Number(fraction.padEnd(6, '0').slice(3, 6))];
+}
+
+/**
  * The newest row per key. Rows `keyOf` maps to `undefined` are dropped, as are
  * rows whose `new_content` is not a string.
+ *
+ * Newest by `created_at` (`savedAt`), and between two rows saved at the same
+ * instant, the one with the greater `id` -- the order of the `latest_edits`
+ * view (`created_at DESC, id DESC`), so a tab that folds its own rows and a
+ * tab that has just loaded the view name the same edit.
  */
-export function latestBy<T extends { new_content: unknown; created_at?: string | null }>(
-	rows: readonly T[],
-	keyOf: (row: T) => string | undefined
-): Map<string, T> {
+export function latestBy<
+	T extends { new_content: unknown; created_at?: string | null; id?: string }
+>(rows: readonly T[], keyOf: (row: T) => string | undefined): Map<string, T> {
 	const latest = new Map<string, T>();
-	const ordered = [...rows].sort((a, b) => (a.created_at ?? '').localeCompare(b.created_at ?? ''));
-	for (const row of ordered) {
+	const ordered = rows
+		.map((row) => ({ row, at: savedAt(row.created_at), id: row.id ?? '' }))
+		.sort(
+			(a, b) => a.at[0] - b.at[0] || a.at[1] - b.at[1] || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0)
+		);
+	for (const { row } of ordered) {
 		const key = keyOf(row);
 		if (key === undefined || typeof row.new_content !== 'string') continue;
 		latest.set(key, row);
