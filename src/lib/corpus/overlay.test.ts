@@ -32,6 +32,72 @@ describe('latestByField', () => {
 });
 
 describe('latestBy', () => {
+	/** A row as PostgREST returns one: a timestamptz with only the digits it needs. */
+	const saved = (id: string, text: string, created_at?: string) => ({
+		id,
+		field_id: 'title',
+		new_content: text,
+		...(created_at === undefined ? {} : { created_at })
+	});
+	const newest = (rows: ReturnType<typeof saved>[]) =>
+		latestBy(rows, (r) => r.field_id).get('title')?.new_content;
+	const bothOrders = (rows: ReturnType<typeof saved>[]) => [
+		newest(rows),
+		newest([...rows].reverse())
+	];
+
+	it('orders by the instant, not by the text: a whole second is before its own half second', () => {
+		const rows = [
+			saved('a', 'on the second', '2026-11-27T10:00:00+00:00'),
+			saved('b', 'half a second later', '2026-11-27T10:00:00.5+00:00')
+		];
+		// `localeCompare`, which the fold used, sorts '+' after '.': the older row won.
+		expect(
+			'2026-11-27T10:00:00+00:00'.localeCompare('2026-11-27T10:00:00.5+00:00')
+		).toBeGreaterThan(0);
+		expect(bothOrders(rows)).toEqual(['half a second later', 'half a second later']);
+	});
+
+	it('compares instants across offsets and across the Z form', () => {
+		const rows = [
+			saved('a', 'later, written in another offset', '2026-11-27T03:00:01-08:00'),
+			saved('b', 'earlier', '2026-11-27T11:00:00Z')
+		];
+		expect(bothOrders(rows)).toEqual([
+			'later, written in another offset',
+			'later, written in another offset'
+		]);
+	});
+
+	it('keeps microseconds apart, which a Date alone would merge', () => {
+		const rows = [
+			saved('z', 'first', '2026-11-27T10:00:00.123456+00:00'),
+			saved('a', 'a microsecond later', '2026-11-27T10:00:00.123457+00:00')
+		];
+		expect(bothOrders(rows)).toEqual(['a microsecond later', 'a microsecond later']);
+	});
+
+	it('breaks a tie on the instant by the greater id, as the latest_edits view does', () => {
+		// `ORDER BY page_id, field_id, created_at DESC, id DESC` keeps the first row.
+		const rows = [
+			saved('00000000-0000-4000-8000-00000000000a', 'lower id', '2026-11-27T10:00:00+00:00'),
+			saved(
+				'00000000-0000-4000-8000-00000000000b',
+				'greater id',
+				'2026-11-27T10:00:00.000000+00:00'
+			)
+		];
+		expect(bothOrders(rows)).toEqual(['greater id', 'greater id']);
+	});
+
+	it('treats a row with no created_at as older than every row that has one', () => {
+		const rows = [
+			saved('z', 'no timestamp'),
+			saved('a', 'the oldest real row', '2000-01-01T00:00:00+00:00')
+		];
+		expect(bothOrders(rows)).toEqual(['the oldest real row', 'the oldest real row']);
+	});
+
 	it('drops rows the key function maps to undefined', () => {
 		const rows = [
 			{ k: 'a', new_content: 'x' },
@@ -133,14 +199,30 @@ describe('overlayEdits', () => {
 		created_at
 	});
 
-	it('drops a field whose newest edit is in flight, rather than fall back to an older row', () => {
+	it('keeps the confirmed edit under a row in flight: that is still what the database says', () => {
 		const rows = [
 			row('e1', 'title', 'Confirmed', '2026-11-26T01:00:00Z'),
 			row('temp-1', 'title', 'In flight', '2026-11-26T02:00:00Z'),
 			row('e2', 'summary', 'Confirmed summary', '2026-11-26T01:00:00Z')
 		];
-		expect([...overlayEdits(live, rows).keys()]).toEqual([pageFieldKey('page-a', 'summary')]);
-		expect([...overlayOn('page-a', live, rows).keys()]).toEqual(['summary']);
+		expect(overlayEdits(live, rows).get(pageFieldKey('page-a', 'title'))?.id).toBe('e1');
+		expect(overlayOn('page-a', live, rows).get('title')?.new_content).toBe('Confirmed');
+		expect([...overlayOn('page-a', live, rows).keys()].sort()).toEqual(['summary', 'title']);
+	});
+
+	it('has nothing for a field whose only edit is in flight', () => {
+		const rows = [row('temp-1', 'title', 'In flight', '2026-11-26T02:00:00Z')];
+		expect(overlayEdits(live, rows).size).toBe(0);
+		expect(latestEdits(live, rows).size).toBe(1);
+	});
+
+	it('folds several confirmed rows under a row in flight to the newest confirmed one', () => {
+		const rows = [
+			row('e1', 'title', 'First', '2026-11-26T01:00:00Z'),
+			row('e2', 'title', 'Second', '2026-11-26T02:00:00Z'),
+			row('temp-1', 'title', 'In flight', '2026-11-26T03:00:00Z')
+		];
+		expect(overlayOn('page-a', live, rows).get('title')?.id).toBe('e2');
 	});
 
 	it('keeps a confirmed edit that is newer than a row in flight', () => {

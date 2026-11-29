@@ -14,7 +14,7 @@
  *
  * 1. **Last write wins, by `created_at`.** `edits` is append-only and a field
  *    can hold several rows; the fold is `overlayOn` in `$lib/corpus/overlay`,
- *    which also leaves out a field whose newest edit is still in flight.
+ *    which counts confirmed rows only: an edit still in flight is not recorded.
  * 2. **`title`, `summary` and `slug` are page fields, not sections.**
  *    `resolveValue` in `karl-transcript.js` reads them under those names
  *    (`edited_title`, `edited_summary`, `url_slug`); everything else is a

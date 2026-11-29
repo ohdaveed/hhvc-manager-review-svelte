@@ -39,7 +39,7 @@ const expiredEdit: Edit = {
 
 describe('an effect that starts a syncStatus pass', () => {
 	afterEach(() => {
-		pageStore.editStatus = {};
+		fieldCopy.stale = {};
 		pagesStore.set([]);
 		editsStore.set([]);
 	});

@@ -69,7 +69,7 @@ describe('fieldCopy.recordedPage', () => {
 
 describe('the recorded page and its review record', () => {
 	afterEach(() => {
-		pageStore.editStatus = {};
+		fieldCopy.stale = {};
 		editsStore.set([]);
 	});
 	const base = pageStore.baseCopyOf(page.id, paragraph)!;
@@ -85,7 +85,7 @@ describe('the recorded page and its review record', () => {
 		expect(record?.expired?.[paragraph]).toEqual({ accepted: body, base });
 	});
 
-	it('agree while a newer save is in flight: neither carries the older wording nor the unconfirmed one', async () => {
+	it('agree while a newer save is in flight: both still carry the confirmed edit, flagged, and neither the unconfirmed one', async () => {
 		const inFlight = {
 			...saved('temp-1', 'Not confirmed.'),
 			created_at: '2026-11-27T00:00:01Z',
@@ -94,9 +94,10 @@ describe('the recorded page and its review record', () => {
 		editsStore.set([expired, inFlight]);
 		await fieldCopy.syncStatus(hash);
 		const record = fieldCopy.reviewRecord(page.id);
-		expect(extractCopy(fieldCopy.recordedPage(page.id) as never)[paragraph]).toBe(base);
-		expect(record?.section_edits[paragraph]).toBeUndefined();
-		expect(record?.expired).toBeUndefined();
+		const body = extractCopy(fieldCopy.recordedPage(page.id) as never)[paragraph];
+		expect(body).toBe('Saved against older copy.');
+		expect(record?.section_edits[paragraph]).toBe(body);
+		expect(record?.expired?.[paragraph]).toEqual({ accepted: body, base });
 	});
 });
 

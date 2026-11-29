@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { pageStore } from '$lib/stores/pageData.svelte';
+	import { fieldCopy } from '$lib/review/fieldCopy.svelte';
 	import { sessionStore } from '$lib/stores/session.svelte';
 	import MarkdownText from './MarkdownText.svelte';
 	import KarlChip from './KarlChip.svelte';
@@ -96,7 +97,7 @@
 	const badgeName = $derived(name.includes(' · ') ? name.slice(name.lastIndexOf(' · ') + 3) : name);
 	// A saved edit whose base copy has moved since (ADR 0001): still shown, never
 	// passed off as current. Resolved from the Fields panel.
-	const expired = $derived(pageStore.editStatusOf(pageStore.activePageId, fieldId) === 'expired');
+	const expired = $derived(fieldCopy.staleStatusOf(pageStore.activePageId, fieldId) === 'expired');
 
 	function select(event: MouseEvent | KeyboardEvent) {
 		event.stopPropagation();

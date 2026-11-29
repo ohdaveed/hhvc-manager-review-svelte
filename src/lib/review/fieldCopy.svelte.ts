@@ -2,15 +2,19 @@ import { fromStore } from 'svelte/store';
 import { pageStore } from '$lib/stores/pageData.svelte';
 import { editsStore, pagesStore, type Edit, type ReviewPage } from '$lib/stores/reviewState';
 import type { ReviewRecord, StaleEdits } from '$lib/karl/reviewRecord';
-import { overlayOn } from '$lib/corpus/overlay';
 import {
 	classifyStale,
 	fieldStatus,
+	foldReview,
 	liveRowFor,
 	recordedPage,
 	reviewRecord,
+	savedEditsOn,
 	staleEditsOn,
-	type FieldStatus
+	staleStatusOf,
+	type FieldStatus,
+	type FoldedEdits,
+	type StaleMap
 } from './fieldCopy';
 
 /**
@@ -30,17 +34,45 @@ class FieldCopy {
 	readonly #rows = fromStore(pagesStore);
 	readonly #edits = fromStore(editsStore);
 
+	/**
+	 * Saved edits that no longer answer their field's base copy, keyed by
+	 * `pageFieldKey(pageId, fieldId)`: `expired` or `orphaned`. A key's absence
+	 * means current. The last finished `syncStatus` pass; nothing else writes it
+	 * outside a test, and every reader goes through `statusOf`, `staleEditsOn`
+	 * or `reviewRecord`.
+	 */
+	stale = $state<StaleMap>({});
+
+	/** The last fold, and the two store values it was made from. */
+	#memo: { rows: readonly ReviewPage[]; edits: readonly Edit[]; folded: FoldedEdits } | undefined;
+
+	/**
+	 * The review's edits folded, once per change to either review store. Every
+	 * answer below reads this, so a page of edit targets, the queue's rows and
+	 * the transcript share one fold instead of sorting the edits each. Reading
+	 * it reads both stores, which is what makes each answer follow them.
+	 */
+	get #folded(): FoldedEdits {
+		const rows = this.#rows.current;
+		const edits = this.#edits.current;
+		if (this.#memo?.rows !== rows || this.#memo.edits !== edits) {
+			this.#memo = { rows, edits, folded: foldReview(rows, edits) };
+		}
+		return this.#memo.folded;
+	}
+
 	get #sources() {
+		const lastPass = () => this.stale;
 		return {
 			livePages: this.#rows.current,
-			edits: this.#edits.current,
+			folded: this.#folded,
 			basePageOf: (pageId: string) => pageStore.basePageOf(pageId),
 			baseCopyOf: (pageId: string, fieldId: string) => pageStore.baseCopyOf(pageId, fieldId),
 			unsavedValueOf: (pageId: string, fieldId: string) =>
 				pageStore.getChange(pageId, fieldId)?.value,
 			// A getter: `syncStatus` writes this, so it must not read it on the way in.
 			get stale() {
-				return pageStore.editStatus;
+				return lastPass();
 			}
 		};
 	}
@@ -68,9 +100,20 @@ class FieldCopy {
 		return staleEditsOn(this.#sources, pageId);
 	}
 
+	/**
+	 * Whether one field's saved edit is `expired` or `orphaned`; undefined when
+	 * it is current or the field has none. What an edit target reads: unlike
+	 * `statusOf` it does not follow the unsaved changes, so typing in one field
+	 * leaves every other field's answer standing.
+	 */
+	staleStatusOf(pageId: string | undefined, fieldId: string): 'expired' | 'orphaned' | undefined {
+		if (pageId === undefined) return undefined;
+		return staleStatusOf({ folded: this.#folded, stale: this.stale }, pageId, fieldId);
+	}
+
 	/** One page's overlay: the newest confirmed edit of each field, keyed by field id. */
-	savedEditsOn(pageId: string): Map<string, Edit> {
-		return overlayOn(pageId, this.#rows.current, this.#edits.current);
+	savedEditsOn(pageId: string): ReadonlyMap<string, Edit> {
+		return savedEditsOn(this.#folded, pageId);
 	}
 
 	/** One page's review record for the transcript, or `null` when nothing is recorded. */
@@ -94,7 +137,7 @@ class FieldCopy {
 	async syncStatus(hash?: (text: string) => Promise<string>): Promise<void> {
 		const pass = ++this.#statusPass;
 		const stale = await classifyStale(this.#sources, hash);
-		if (pass === this.#statusPass) pageStore.editStatus = { ...stale };
+		if (pass === this.#statusPass) this.stale = { ...stale };
 	}
 }
 

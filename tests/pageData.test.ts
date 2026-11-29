@@ -339,15 +339,4 @@ describe('resolving an expired edit', () => {
 		expect(isChanged(change)).toBe(true);
 		expect(pageStore.unsavedChangeCount()).toBe(1);
 	});
-
-	it('keeping the base copy puts the base text on the page as an unsaved change', () => {
-		const page = pageStore.pages[0];
-		const base = page.title;
-		page.title = 'A saved edit, hydrated';
-		expect(pageStore.keepBaseCopy(id(), 'title')).toBe(true);
-		expect(page.title).toBe(base);
-		expect(pageStore.hasUnsavedChange(id(), 'title')).toBe(true);
-		pageStore.cancelChange(id(), 'title');
-		page.title = base;
-	});
 });

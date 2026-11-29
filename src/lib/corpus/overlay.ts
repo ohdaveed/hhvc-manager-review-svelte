@@ -16,16 +16,45 @@ import { resolveField } from './fieldResolver';
 export type EditRow = { field_id: string; new_content: string; created_at?: string | null };
 
 /**
+ * When a row was saved, as the two numbers the fold orders by: milliseconds,
+ * then the microseconds below them.
+ *
+ * Parsed, not compared as text. Postgres prints a timestamp with only the
+ * fractional digits it needs -- `10:00:00+00:00`, `10:00:00.5+00:00` -- and as
+ * strings the whole second sorts AFTER its own half second. It also keeps
+ * microseconds, which a `Date` drops, so they are read from the text.
+ *
+ * A row with no `created_at`, or one that does not parse, is older than every
+ * row that has one. No confirmed row lacks it (the column is NOT NULL DEFAULT
+ * now(), and both the insert and `latest_edits` return it); the rule is stated
+ * so that a hand-built row loses to a real one rather than winning by accident.
+ */
+function savedAt(createdAt: string | null | undefined): [ms: number, micros: number] {
+	const ms = createdAt ? Date.parse(createdAt) : NaN;
+	if (Number.isNaN(ms)) return [-Infinity, 0];
+	const fraction = /\.(\d+)/.exec(createdAt as string)?.[1] ?? '';
+	return [ms, Number(fraction.padEnd(6, '0').slice(3, 6))];
+}
+
+/**
  * The newest row per key. Rows `keyOf` maps to `undefined` are dropped, as are
  * rows whose `new_content` is not a string.
+ *
+ * Newest by `created_at` (`savedAt`), and between two rows saved at the same
+ * instant, the one with the greater `id` -- the order of the `latest_edits`
+ * view (`created_at DESC, id DESC`), so a tab that folds its own rows and a
+ * tab that has just loaded the view name the same edit.
  */
-export function latestBy<T extends { new_content: unknown; created_at?: string | null }>(
-	rows: readonly T[],
-	keyOf: (row: T) => string | undefined
-): Map<string, T> {
+export function latestBy<
+	T extends { new_content: unknown; created_at?: string | null; id?: string }
+>(rows: readonly T[], keyOf: (row: T) => string | undefined): Map<string, T> {
 	const latest = new Map<string, T>();
-	const ordered = [...rows].sort((a, b) => (a.created_at ?? '').localeCompare(b.created_at ?? ''));
-	for (const row of ordered) {
+	const ordered = rows
+		.map((row) => ({ row, at: savedAt(row.created_at), id: row.id ?? '' }))
+		.sort(
+			(a, b) => a.at[0] - b.at[0] || a.at[1] - b.at[1] || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0)
+		);
+	for (const { row } of ordered) {
 		const key = keyOf(row);
 		if (key === undefined || typeof row.new_content !== 'string') continue;
 		latest.set(key, row);
@@ -64,8 +93,8 @@ export function liveRowFor<R extends { path: string }>(
  * The newest edit per field across every page, keyed by `pageFieldKey`, each
  * carrying its page id as `path`. Rows for a page with no live row are dropped.
  * In-flight rows are folded like any other: this is "the newest row", which
- * is what stamps an unsaved change and what says a field is in flight. What the
- * review has RECORDED is `overlayEdits`.
+ * is what says a field is in flight. What the review has RECORDED, and what an
+ * unsaved change is stamped with, is `overlayEdits`.
  */
 export function latestEdits<E extends OverlayRow>(
 	livePages: readonly { id: string; path: string }[],
@@ -93,25 +122,31 @@ export function latestEditsOn<E extends OverlayRow>(
 }
 
 /**
- * The overlay proper: the newest edit per field, MINUS every field whose
- * newest edit is still in flight. The one in-flight rule, for every reader --
- * the mockup, the copy as recorded, the review record and the expired/orphaned
- * classification.
+ * The overlay proper: the newest CONFIRMED edit per field. The one in-flight
+ * rule, for every reader of what the review has recorded -- the copy as
+ * recorded, the review record, the expired/orphaned classification and
+ * hydration.
  *
- * Such a field has no saved edit yet. Its in-flight row may be rolled back, so
- * it is not recorded; and an older confirmed row is not fallen back to, because
- * the reviewer has just replaced that wording and showing it again would put
- * stale copy back. So the field reads its base copy until the database answers.
- * (`saveInlineEdit` already drops the older row from the store when it adds the
- * optimistic one, so this is also what a reviewer's own tab holds.)
+ * An in-flight row is not a saved edit: its insert may yet be refused and the
+ * row taken back, so nothing is recorded from it. The field's older confirmed
+ * edit, if it has one, is still what the database says, and so still what the
+ * review says: a save in flight changes the record when it lands, not when it
+ * leaves. A field with only an in-flight row has no saved edit and reads its
+ * base copy.
+ *
+ * The MOCKUP is a different question -- it shows the copy as shown -- and it is
+ * kept off the older edit by the unsaved change, not by this function: the
+ * change stays on its field until its save settles, and `applySavedEdits`
+ * holds back every field that has one.
  */
 export function overlayEdits<E extends OverlayRow>(
 	livePages: readonly { id: string; path: string }[],
 	edits: readonly E[]
 ): Map<string, E & { path: string }> {
-	const overlay = latestEdits(livePages, edits);
-	for (const [key, edit] of overlay) if (isInFlight(edit)) overlay.delete(key);
-	return overlay;
+	return latestEdits(
+		livePages,
+		edits.filter((edit) => !isInFlight(edit))
+	);
 }
 
 /** `overlayEdits` for one page, keyed by field id. */

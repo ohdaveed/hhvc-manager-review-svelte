@@ -178,6 +178,44 @@ describe('ReviewQueue', () => {
 		expect(screen.getByText('Undecided · About us · 2 edited fields')).toBeTruthy();
 	});
 
+	it('counts a field once however many times it was saved, and not a save still in flight', () => {
+		pagesStore.set([row('topic-x--about', 'needs-review')]);
+		const at = (n: number) => `2026-11-27T00:00:0${n}Z`;
+		editsStore.set([
+			{
+				id: 'e1',
+				page_id: 'id-topic-x--about',
+				field_id: 'title',
+				new_content: 'a',
+				created_at: at(1)
+			},
+			{
+				id: 'e2',
+				page_id: 'id-topic-x--about',
+				field_id: 'title',
+				new_content: 'b',
+				created_at: at(2)
+			},
+			{
+				id: 'temp-1',
+				page_id: 'id-topic-x--about',
+				field_id: 'title',
+				new_content: 'c',
+				created_at: at(3)
+			},
+			{
+				id: 'temp-2',
+				page_id: 'id-topic-x--about',
+				field_id: 'summary',
+				new_content: 'd',
+				created_at: at(3)
+			}
+		]);
+		render(ReviewQueue);
+
+		expect(screen.getByText('Undecided · About us · 1 edited field')).toBeTruthy();
+	});
+
 	it('marks the page being reviewed as the current one', () => {
 		pagesStore.set([row('topic-x--about', 'needs-review'), row('topic-x--report', 'needs-review')]);
 		render(ReviewQueue);

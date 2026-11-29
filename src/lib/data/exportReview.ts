@@ -1,4 +1,4 @@
-import { liveRowFor } from '$lib/review/fieldCopy';
+import { foldReview, liveRowFor } from '$lib/review/fieldCopy';
 import type { ReviewPage, Edit } from '$lib/stores/reviewState';
 
 export interface ExportedPageEntry {
@@ -37,6 +37,14 @@ export interface CorpusExportItem {
 /**
  * Compiles static corpus pages and live review decisions/edits into a
  * structured, portable JSON representation.
+ *
+ * `edits` is the overlay: the newest confirmed edit of each field, which is
+ * what a tab that has just loaded the review holds. Not every row this tab
+ * happens to hold -- it also keeps the rows its own saves and other reviewers'
+ * have superseded since it loaded, so a dump of them made two exports of one
+ * review differ by how long each tab had been open. A row still in flight is
+ * not saved and is never exported. Ordered by page row, then field, so the
+ * same review always exports the same file.
  */
 export function buildReviewExport(
 	corpusPages: CorpusExportItem[],
@@ -61,15 +69,20 @@ export function buildReviewExport(
 		totalPages: pages.length,
 		decidedCount: pages.filter((p) => p.status !== 'needs-review').length,
 		pages,
-		edits: edits.map((e) => ({
-			id: e.id,
-			pageId: e.page_id,
-			fieldId: e.field_id,
-			newContent: e.new_content,
-			createdAt: e.created_at
-		}))
+		edits: [...foldReview(livePages, edits).overlay.values()]
+			.sort((a, b) => order(a.page_id, b.page_id) || order(a.field_id, b.field_id))
+			.map((e) => ({
+				id: e.id,
+				pageId: e.page_id,
+				fieldId: e.field_id,
+				newContent: e.new_content,
+				createdAt: e.created_at
+			}))
 	};
 }
+
+/** Code-unit order: the same on every machine, which a locale's is not. */
+const order = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 0);
 
 /**
  * Triggers a client-side JSON download of the active review data.
