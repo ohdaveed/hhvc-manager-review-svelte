@@ -75,6 +75,18 @@ describe('review', () => {
 		expect(review.resume).toBeUndefined();
 	});
 
+	it('counts an unreviewed page as undecided, after every row', () => {
+		// c has no row: it is in the total, so it is somewhere left to go.
+		pagesStore.set([row('a', 'approved'), row('b')]);
+		expect(review.resume).toBe('b');
+		expect(review.nextUndecided('b')).toBe('c');
+		pagesStore.set([row('a', 'approved'), row('b', 'revise')]);
+		expect(review.decided).toBeLessThan(review.total);
+		expect(review.resume).toBe('c');
+		expect(review.nextUndecided('b')).toBe('c');
+		expect(review.nextUndecided('c')).toBeUndefined();
+	});
+
 	it('never resumes at a retired page', () => {
 		pagesStore.set([row('gone-page'), row('a', 'approved'), row('b', 'approved'), row('c')]);
 		expect(review.resume).toBe('c');

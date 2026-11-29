@@ -93,19 +93,25 @@ class Review {
 		return this.#order;
 	}
 
-	readonly #resume = $derived(resumePath(this.#reconciled.rows));
+	readonly #resume = $derived(resumePath(this.#reconciled.rows, this.#reconciled.unreviewed));
 	/**
 	 * Where to pick the review back up: the first undecided page in `order`.
-	 * `undefined` once every page has a decision, and before a review loads.
+	 * An unreviewed page is undecided, so this is `undefined` exactly when
+	 * `decided === total` -- and before a review loads, when there is none to
+	 * resume.
 	 * A `pages.path`, so a link to it goes through `reviewHrefFor`.
 	 */
 	get resume(): string | undefined {
 		return this.#resume;
 	}
 
-	/** The undecided page after `current` in `order`, wrapping; never `current`, never a retired page's row. */
+	/**
+	 * The undecided page after `current` in `order`, wrapping; an unreviewed
+	 * page counts, as it does for `resume`. Never `current`, never a retired
+	 * page's row.
+	 */
 	nextUndecided(current: string): string | undefined {
-		return nextUndecidedPath(this.#reconciled.rows, current);
+		return nextUndecidedPath(this.#reconciled.rows, current, this.#reconciled.unreviewed);
 	}
 }
 

@@ -26,8 +26,8 @@
 		 */
 		nextHref: `/review/${string}` | undefined;
 		/**
-		 * Corpus pages with no review row. They are in `total` but can never be
-		 * decided here, so "every page has a decision" must not be said over them.
+		 * Corpus pages with no review row. They are in `total` and undecided until
+		 * a reviewer adds them to the review, so the count names them.
 		 */
 		unreviewed?: number;
 		/** Show the All pages list filtered to one status. */
@@ -104,25 +104,15 @@
 			</ul>
 		{/if}
 
-		<!-- `nextHref` is undefined only when every page IN THE REVIEW (every
-		     row) has a decision, because `review.resume` is the first
-		     `needs-review` row rather than the queue's first row. The header then
-		     has no Continue button, so the card says why. Pages with no row
-		     (`unreviewed`) are in `total` but undecidable, so the message names
-		     them rather than claim every page is done over a count that says
-		     otherwise. -->
+		<!-- `nextHref` is undefined only when every page has a decision: an
+		     unreviewed page counts as undecided (`review.resume`), so while one is
+		     left the header's Continue button leads to it. With nothing left the
+		     header has no button, and the card says why. -->
 		{#if !nextHref}
 			<div
 				class="flex flex-col gap-3 border-t border-sfds-grey-l2 pt-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6"
 			>
-				<p class="font-medium text-slate-800">
-					{#if unreviewed > 0}
-						Every page in the review has a decision. {unreviewed}
-						{unreviewed === 1 ? 'page is' : 'pages are'} not in the review yet.
-					{:else}
-						Every page has a decision.
-					{/if}
-				</p>
+				<p class="font-medium text-slate-800">Every page has a decision.</p>
 				{#if blocked > 0}
 					<Button
 						variant="outline"

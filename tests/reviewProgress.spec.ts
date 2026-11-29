@@ -95,7 +95,7 @@ describe('resumePath', () => {
 	});
 });
 
-describe('a review whose every row is decided, with a page still unreviewed', () => {
+describe('a review whose every row is decided, with pages still unreviewed', () => {
 	const review = reconcileReview(
 		[row(ABOUT, 'approved'), row(DRAFT, 'revise'), row(RATS, 'blocked')],
 		CORPUS
@@ -106,21 +106,36 @@ describe('a review whose every row is decided, with a page still unreviewed', ()
 		expect(review.total).toBe(5);
 	});
 
-	it('has nowhere to resume and no next undecided page', () => {
-		// DISAGREEMENT with the count above and with the order below: two of the
-		// five pages have no decision, and neither computation names one.
-		expect(resumePath(review.rows)).toBeUndefined();
-		expect(nextUndecidedPath(review.rows, DRAFT)).toBeUndefined();
+	it('resumes at the first unreviewed page, because the count says two are left', () => {
+		expect(resumePath(review.rows, review.unreviewed)).toBe(MOLD);
 	});
 
-	it('still orders the unreviewed pages after the rows, for previous and next', () => {
-		expect(queueOrder(review.rows, review.unreviewed)).toEqual([
-			RATS,
-			ABOUT,
-			DRAFT,
-			MOLD,
-			BED_BUGS
-		]);
+	it('names an unreviewed page as the next undecided one, and wraps among them', () => {
+		expect(nextUndecidedPath(review.rows, DRAFT, review.unreviewed)).toBe(MOLD);
+		expect(nextUndecidedPath(review.rows, MOLD, review.unreviewed)).toBe(BED_BUGS);
+		expect(nextUndecidedPath(review.rows, BED_BUGS, review.unreviewed)).toBe(MOLD);
+	});
+
+	it('reaches the unreviewed pages only after every undecided row', () => {
+		const partWay = reconcileReview([row(ABOUT), row(RATS, 'approved')], CORPUS);
+		expect(resumePath(partWay.rows, partWay.unreviewed)).toBe(ABOUT);
+		expect(nextUndecidedPath(partWay.rows, ABOUT, partWay.unreviewed)).toBe(MOLD);
+	});
+});
+
+describe('resume point and count cannot contradict each other', () => {
+	const decide = (paths: string[], decided: number) =>
+		paths.map((path, i) => row(path, i < decided ? 'approved' : 'needs-review'));
+
+	it('has somewhere to resume exactly when fewer pages are decided than counted', () => {
+		for (const rowed of [[RATS], [RATS, ABOUT, DRAFT], [...CORPUS, DRAFT]]) {
+			for (let decided = 0; decided <= rowed.length; decided++) {
+				const review = reconcileReview(decide(rowed, decided), CORPUS);
+				expect(resumePath(review.rows, review.unreviewed) !== undefined).toBe(
+					decided < review.total
+				);
+			}
+		}
 	});
 });
 
@@ -128,8 +143,10 @@ describe('no review loaded', () => {
 	const review = reconcileReview([], CORPUS);
 
 	it('has nothing to resume, and the order is the corpus order', () => {
-		expect(resumePath(review.rows)).toBeUndefined();
-		expect(nextUndecidedPath(review.rows, RATS)).toBeUndefined();
+		// Every corpus page is unreviewed here, but there is no review to add one
+		// to: signed out, the footer and the landing page offer no next page.
+		expect(resumePath(review.rows, review.unreviewed)).toBeUndefined();
+		expect(nextUndecidedPath(review.rows, RATS, review.unreviewed)).toBeUndefined();
 		expect(queueOrder(review.rows, review.unreviewed)).toEqual(CORPUS);
 	});
 });

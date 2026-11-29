@@ -230,6 +230,18 @@ describe('landing page', () => {
 		).toBe('/review/draft/abc');
 	});
 
+	it('continues to an unreviewed page once every row is decided', async () => {
+		session.signedIn = true;
+		// 1 of 2 decided: `topic-x--report` has no row, so the count says a page
+		// is left and Continue has to lead to it.
+		pagesStore.set([row('topic-x--about', 'approved')]);
+		render(Page);
+		expect(await screen.findByText(/1 of 2 decided/i)).toBeTruthy();
+		const cont = screen.getByRole('link', { name: /^continue: report a problem/i });
+		expect(cont.getAttribute('href')).toBe('/review/topic-x--report');
+		expect(screen.queryByText(/^Every page.* has a decision/i)).toBeNull();
+	});
+
 	it('counts drafts in the total', async () => {
 		session.signedIn = true;
 		pagesStore.set([row('topic-x--about', 'approved'), row('draft:abc', 'needs-review')]);

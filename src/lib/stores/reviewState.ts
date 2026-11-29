@@ -95,18 +95,44 @@ export function reconcileReview(
 }
 
 /**
+ * The pages with no decision, in `queueOrder`: every `needs-review` row, then
+ * every unreviewed page.
+ *
+ * An unreviewed page counts. It is in `reconcileReview`'s `total` and can
+ * never be in the decided count, so leaving it out here let the progress line
+ * read "3 of 5 decided" beside a resume point that said nothing was left.
+ * Counting it makes the two inseparable: there is an undecided page exactly
+ * when fewer pages are decided than `total`. Opening one offers "Add to
+ * review", which is the work it still needs.
+ *
+ * Empty when the review has no rows. Every corpus page is unreviewed then, but
+ * that is no review loaded (signed out, or none exists), and with no review to
+ * add a page to there is nothing to resume.
+ */
+function undecidedInOrder(pages: ReviewPage[], unreviewed: readonly string[]): string[] {
+	if (pages.length === 0) return [];
+	const awaiting = new Set(pages.filter((p) => p.status === 'needs-review').map((p) => p.path));
+	return [...queueOrder(pages).filter((path) => awaiting.has(path)), ...unreviewed];
+}
+
+/**
  * The page after `current` that still has no decision, so a reviewer can move on
  * without going back to the sidebar.
  *
  * Searches in `queueOrder` -- the order the sidebar renders -- starting after
- * `current` and wrapping round, so it names the next undecided row below the
+ * `current` and wrapping round, so it names the next undecided page below the
  * current one on screen. Deciding `current` does not move it, so "next" still
- * means the row that came after it. Never returns `current`; `undefined` once
- * every page has a decision.
+ * means the page that came after it. Never returns `current`; `undefined` once
+ * every page has a decision. "Undecided" is `undecidedInOrder`'s, unreviewed
+ * pages included.
  */
-export function nextUndecidedPath(pages: ReviewPage[], current: string): string | undefined {
-	const undecided = undecidedPaths(pages);
-	const order = queueOrder(pages);
+export function nextUndecidedPath(
+	pages: ReviewPage[],
+	current: string,
+	unreviewed: readonly string[] = []
+): string | undefined {
+	const undecided = new Set(undecidedInOrder(pages, unreviewed));
+	const order = queueOrder(pages, unreviewed);
 	const start = order.indexOf(current) + 1;
 	for (let i = 0; i < order.length; i++) {
 		const path = order[(start + i) % order.length];
@@ -119,17 +145,14 @@ export function nextUndecidedPath(pages: ReviewPage[], current: string): string 
  * Where a reviewer picks the review back up: the first undecided page in
  * `queueOrder`, from the top. A different question from `nextUndecidedPath`,
  * which starts below the page a reviewer is on; both answer it over the same
- * order and the same idea of "undecided". `undefined` once every page has a
- * decision, and when no review is loaded.
+ * order and the same idea of "undecided" (`undecidedInOrder`). `undefined`
+ * once every page has a decision, and when no review is loaded.
  */
-export function resumePath(pages: ReviewPage[]): string | undefined {
-	const undecided = undecidedPaths(pages);
-	return queueOrder(pages).find((path) => undecided.has(path));
-}
-
-/** The paths with no decision. `needs-review` is the seeded status, not a decision. */
-function undecidedPaths(pages: ReviewPage[]): Set<string> {
-	return new Set(pages.filter((p) => p.status === 'needs-review').map((p) => p.path));
+export function resumePath(
+	pages: ReviewPage[],
+	unreviewed: readonly string[] = []
+): string | undefined {
+	return undecidedInOrder(pages, unreviewed)[0];
 }
 
 export const pagesStore = writable<ReviewPage[]>([]);
