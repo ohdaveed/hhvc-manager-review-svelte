@@ -665,7 +665,7 @@
 				class="border-b border-sfds-amber bg-sfds-amber-l1 px-4 py-2 text-sm text-sfds-black"
 				role="status"
 			>
-				<strong class="font-semibold">Viewing signed out.</strong> You can read every mockup, but
+				<strong class="font-semibold">Viewing signed out.</strong> You can read every page, but
 				editing is disabled because edits cannot be saved without an account.
 				<a href={resolve('/login')} class="font-semibold underline underline-offset-2">Sign in</a> to
 				edit.
