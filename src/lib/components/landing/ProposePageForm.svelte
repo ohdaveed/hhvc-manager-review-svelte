@@ -39,11 +39,12 @@
 	const canSubmit = $derived(!busy && description.trim().length > 0 && over <= 0);
 	const invalid = $derived(over > 0 || error !== '');
 
+	const left = $derived(MAX_DESCRIPTION_CHARS - request.length);
 	// The count is read on demand (aria-describedby), never live-announced.
 	const countText = $derived(
 		over > 0
 			? `${over} ${over === 1 ? 'character' : 'characters'} over the ${MAX_DESCRIPTION_CHARS.toLocaleString('en-US')} character limit. Shorten it to continue.`
-			: `${(MAX_DESCRIPTION_CHARS - request.length).toLocaleString('en-US')} characters left`
+			: `${left.toLocaleString('en-US')} ${left === 1 ? 'character' : 'characters'} left`
 	);
 
 	// Each submission takes a number; only the latest may write form state. An
@@ -166,9 +167,8 @@
 			/>
 			<p id="propose-count" class="text-sm text-slate-700">{countText}</p>
 			{#if over > 0}
-				<p id="propose-over" role="alert" class="text-sm font-semibold text-site-danger">
-					Too long
-				</p>
+				<!-- Announced, not shown: the count line above already says it is over. -->
+				<p id="propose-over" role="alert" class="sr-only">Too long</p>
 			{/if}
 			{#if error}
 				<p id="propose-error" role="alert" class="text-sm font-semibold text-site-danger">
@@ -224,7 +224,7 @@
 		<div class="flex flex-col gap-1.5">
 			<label for="propose-path" class="font-semibold text-slate-900">Suggested path</label>
 			<p id="propose-path-help" class="text-sm text-slate-700">
-				Optional. Leave it blank and the drafter suggests one.
+				Optional. Leave it blank and the AI suggests one.
 			</p>
 			<div
 				class="flex h-11 items-center rounded-[4px] border border-slate-300 bg-slate-50 focus-within:border-sfds-action focus-within:ring-1 focus-within:ring-sfds-action"
@@ -238,7 +238,7 @@
 					spellcheck="false"
 					placeholder="report-dead-animal"
 					aria-describedby="propose-path-help"
-					class="h-full min-w-0 flex-1 bg-transparent pr-3 font-mono text-sm text-sfds-black placeholder:text-sfds-slate-l3 focus:outline-none"
+					class="h-full min-w-0 flex-1 bg-transparent pr-3 font-mono text-sm text-sfds-black placeholder:text-sfds-slate-l3 placeholder:italic focus:outline-none"
 				/>
 			</div>
 		</div>
