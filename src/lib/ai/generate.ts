@@ -61,7 +61,8 @@ export async function requestGeneration(payload: Record<string, unknown>, signal
 				: '';
 		throw new GenerationError(
 			res.status,
-			backendMessage || `Request failed with status ${res.status}.`
+			backendMessage ||
+				`The assistant couldn’t answer (status ${res.status}). Try again in a minute.`
 		);
 	}
 	return res.json();
