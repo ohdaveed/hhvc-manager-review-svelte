@@ -104,21 +104,80 @@ PLAN in git history).
       (Fields, Rethink, Analysis, Review, queue, site map, blueprint), the Karl walkthrough, a draft in
       each state (drafting / ready / failed / stale), `/review/<bad-slug>` (404), an empty queue, an AI
       error (501 with no key; 400 over-length). Screenshot each; done when every state has a shot.
-- [ ] **4. Classify.** One row per finding: surface, `file:line`, current text, category, severity
-      (blocks understanding / noise / polish), proposed action (delete, rewrite to X, move to tooltip or
-      `sr-only`). Wrapping and clipping come from task 3 only — the CSV cannot see them.
-- [ ] **5. Guard check.** For each proposed change, grep `tests/**` and `**/*.e2e.ts` for the string
-      (`getByText`, `getByRole({ name })`); note which tests must change with it.
-- [ ] **6. Report.** Findings in `docs/reviews/<date>-ui-copy-review.md`, grouped by surface, highest
-      severity first; screenshots referenced, not committed. Reviewed with the user before any fix.
-- [ ] **7. Fixes (after approval).** One branch / PR per surface (landing, review workspace, walkthrough,
-      drafts, errors). Each PR: unit + e2e green, `check:ratchet`, `lint:ratchet`, `format:ratchet`,
-      and before/after screenshots of the changed states.
+### Re-baseline before task 4 (measured 2026-11-29)
+
+Tasks 2–3 no longer hold, for three reasons. Since `f9f54b8`, 18 commits have changed in-scope UI:
+the right-sidebar redesign, the Karl panel, the toolbar More menu and the review-panel split. Two
+open PRs change it again: #314 (deepening) and #289 (`ux-ui-improvements`). The 615-row CSV and the
+78 shots lived in a scratchpad that is gone, and `../wt-ui-copy-review` has been removed. One gain:
+task 3's draft-state blocker is fixed (`20261127100100_grant_service_role_privileges.sql` grants
+`SELECT ON reviews TO service_role`), so all four draft states can now be shot.
+
+- [ ] **P1. Settle the UI that is in flight.** Merge #314. Merge or close #289 (decide first whether its
+      uncommitted work in `../wt-ux-ui-improvements` is still wanted). Done = neither PR is open, and
+      the new `main` SHA is recorded here as the baseline.
+- [ ] **P2. Re-run the inventory on the new baseline.** Same extraction as task 2, plus the gap that
+      task 2 recorded: reviewer-visible strings in `src/lib/{analysis,karl}/**`, `Section.svelte` and
+      `WhatToKnow.svelte`. This time, commit the CSV as `docs/reviews/<date>-ui-copy-inventory.csv` so
+      task 4 rows can cite it. The script stays in the scratchpad. Done = row count recorded, and every
+      in-scope file appears at least once or is listed as having no fixed copy.
+- [ ] **P3. Re-shoot the rendered walk** at 1440 px and 390 px, using a local stack and a dev server on
+      a free port. Save shots outside the repo, in `~/hhvc-copy-review/<sha>/`, so a cleanup can't take
+      them again. Surfaces, named the way the current code names them:
+  - Landing: signed-out `/`, `/login`, and signed-in `/` (`StatusCard`, `ProgressSummary`,
+    `ProposePageForm`, `ReviewGuide`, `AllPagesList`).
+  - Workspace: on `/review/<slug>`, each panel (`FieldsPanel`, `RethinkPanel`, `AnalysisPanel`,
+    `KarlPanel`, `NotesPanel`, `PageChecks`), plus `DecisionFooter`, the toolbar More menu,
+    `ReviewQueue`, `SiteMapView`, `BlueprintView` and `StatusBar`.
+  - Walkthrough: `WalkthroughHeader` and `WalkthroughDrawer`.
+  - Drafts: one draft in each state (drafting / ready / stale / failed), under `DraftBanner`.
+  - Errors: `/review/<bad-slug>` (404), an empty queue, AI 501 (no key), and AI 400 (over-length). For
+    the 400, set a dummy `GEMINI_API_KEY` and point `GEMINI_BASE_URL` at a dead stub. The request is
+    rejected before any model call.
+
+  Done = every surface above has a shot at both widths, or a note saying why it can't be reached.
+
+### Tasks 4–7
+
+- [ ] **4. Classify.** Do this in two passes, into one table. Columns: id, surface, `file:line` (CSV
+      row), current text, category (Format / Redundant / Internal / Dead end / Inconsistent), severity,
+      proposed action (delete / rewrite to "…" / move to tooltip or `sr-only`), and shot.
+  - **4a. Text pass, over the CSV:** Redundant, Internal and Inconsistent findings, plus Format
+    findings that are visible in the string itself (`1 pages`, `(0)`, case, `…`/`...`, `→`/`->`).
+  - **4b. Shot pass, over P3:** wrap, clipping and overflow, plus Dead end states. Neither can be seen
+    in the CSV.
+  - Severity: **blocks understanding** means a reviewer can't tell what to do or what happened.
+    **Noise** means it costs reading time and adds nothing. **Polish** covers the rest.
+  - Done = every row has every column filled, and the count per severity is recorded here.
+- [ ] **5. Guard check.** For each row with an action other than "keep", search for the exact string
+      in `tests/**`, `**/*.e2e.ts` and `src/**/*.test.ts`. Search for literals and for
+      `getByText` / `getByRole({ name })` / `toHaveText` patterns. Also flag a string that is an
+      element's accessible name, because the axe specs in `tests/accessibility*.e2e.ts` and role
+      queries depend on it. Done = every row says either "tests: none" or names the tests that change.
+- [ ] **6. Report.** Write `docs/reviews/<date>-ui-copy-review.md`: counts by severity and surface,
+      then one section per surface with the most severe first. Each row cites its CSV row and shot
+      path; shots are not committed. Deletions are listed under "Decisions needed", because
+      removing copy is a product call. Open it as a docs-only PR, then go through it with the user
+      and record a verdict per row (approve / reject / change to "…") in the doc. Done = every row has
+      a verdict, and the PR is merged.
+- [ ] **7. Fixes (approved rows only).** One branch / PR per surface, in this order: errors (fewest
+      tests touched), drafts, landing, walkthrough, review workspace (most tests touched).
+  - Each PR changes its tests in the same commit as the copy.
+  - Each PR passes unit and e2e tests, plus `check:ratchet`, `lint:ratchet` and `format:ratchet`,
+    and carries before/after shots of each changed state.
+  - Server messages in `src/routes/api/**` keep their status codes, because the panels key on
+    status. The generic 500 stays generic.
+  - Nothing in `src/lib/data/**`, `src/lib/components/{sfgov,blocks}/**` or
+    `src/lib/server/ai/vendor/**` changes.
+  - Merging to `main` publishes production, so each merge is asked for first.
+  - Done = every approved row is in a merged PR, and this box links the PRs.
 
 ## Decisions
 
 - Review first, fix later: deleting copy is a product call, so nothing is removed on the strength of
   the inventory alone.
+- (2026-11-29) The inventory CSV is committed and the shots are kept outside the scratchpad, because
+  the first set was lost to a scratchpad cleanup.
 
 ## Leg 3 — architecture deepening (review of 2026-11-26)
 
