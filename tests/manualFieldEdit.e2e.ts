@@ -122,7 +122,13 @@ test('Enter saves instead of breaking the line', async ({ page }) => {
 		return route.fulfill({
 			status: 201,
 			contentType: 'application/json',
-			body: JSON.stringify({ id: '00000000-0000-4000-8000-000000000301', ...body })
+			// The whole row, as PostgREST returns it: `created_at` is what the fold
+			// orders by, and the fixture already holds an older edit of this field.
+			body: JSON.stringify({
+				id: '00000000-0000-4000-8000-000000000301',
+				created_at: '2026-11-26T01:00:00Z',
+				...body
+			})
 		});
 	});
 	await page.goto(PAGE);
