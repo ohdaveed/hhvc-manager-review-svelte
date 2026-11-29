@@ -195,8 +195,8 @@ export async function loadReview(): Promise<() => void> {
 	// builds a Karl walkthrough with none of the reviewer's previous edits in it.
 	//
 	// Read `latest_edits`, not `edits`. The view is one row per
-	// (page_id, field_id), which is what this store holds anyway --
-	// saveInlineEdit filters that pair out before appending. Querying the table
+	// (page_id, field_id), the newest, which is all any reader folds to
+	// (`$lib/corpus/overlay`). Querying the table
 	// meant fetching an unbounded append-only history, and PostgREST truncates
 	// at max_rows (1000) without erroring: ascending order plus a
 	// last-write-wins fold made the silently dropped rows the NEWEST ones. See
@@ -418,12 +418,11 @@ export async function saveInlineEdit(
 
 	// 1. Optimistic Update
 	const previousEdits = get(editsStore);
-	editsStore.update((edits) => {
-		// Replace if editing the same field ON THIS PAGE, otherwise append. Filtering
-		// on field_id alone dropped other pages' edits for the same field name.
-		const filtered = edits.filter((e) => !(e.page_id === pageId && e.field_id === fieldId));
-		return [...filtered, optimisticEdit];
-	});
+	// Appended, never swapped in for the field's older rows. `edits` is
+	// append-only and every reader folds to the newest row, so an older confirmed
+	// edit stays what the database says until this insert answers. Removing it
+	// here left the field with no saved edit for as long as the request took.
+	editsStore.update((edits) => [...edits, optimisticEdit]);
 
 	// 2. Background Sync
 	// user_id has to be set explicitly, and once was not -- every insert failed

@@ -182,20 +182,35 @@ describe('saveInlineEdit', () => {
 		});
 		afterEach(() => clock.mockRestore());
 
-		it('DEFECT 1: the older confirmed edit leaves the store while a newer save is in flight', async () => {
+		it('keeps the older confirmed edit in the store while a newer save is in flight', async () => {
 			const b = confirmed('e-b', 'title', 'B', '2026-01-01T00:00:00.000Z');
 			editsStore.set([b]);
 
 			const saving = saveInlineEdit(LIVE, 'title', 'C', HASH);
 			const insert = await sent(1);
 
-			// The database still says B. The store no longer holds it, so the copy as
-			// recorded has no saved edit for the field and reads the base copy.
-			expect(contents()).toEqual(['title=C']);
+			// The database still says B, and so does the store: C is beside it, in flight.
+			expect(contents()).toEqual(['title=B', 'title=C']);
+			// DEFECT 1, the reader's half: the overlay still drops a field whose newest
+			// row is in flight, so the copy as recorded reads the base copy, not B.
 			expect(overlayOn(PAGE, LIVE_PAGES, get(editsStore)).has('title')).toBe(false);
 
 			insert.answer({ data: stored(insert.row), error: null });
-			await saving;
+			expect(await saving).toBe(true);
+			// Both confirmed rows stay; the newest is what readers fold to.
+			expect(contents()).toEqual(['title=B', 'title=C']);
+			expect(overlayOn(PAGE, LIVE_PAGES, get(editsStore)).get('title')?.new_content).toBe('C');
+		});
+
+		it('a refused save leaves the older confirmed edit as it was', async () => {
+			const b = confirmed('e-b', 'title', 'B', '2026-01-01T00:00:00.000Z');
+			editsStore.set([b]);
+
+			const saving = saveInlineEdit(LIVE, 'title', 'C', HASH);
+			(await sent(1)).answer({ data: null, error: { message: 'refused' } });
+
+			expect(await saving).toBe(false);
+			expect(get(editsStore)).toEqual([b]);
 		});
 
 		it("DEFECT 2: a failed save rolls another field's confirmed save back with it", async () => {
