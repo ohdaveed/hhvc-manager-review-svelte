@@ -51,4 +51,31 @@ describe('buildReviewExport', () => {
 		expect(exportData.edits[0].fieldId).toBe('heading-1');
 		expect(exportData.edits[0].newContent).toBe('Updated Heading');
 	});
+
+	it('exports every confirmed edit, superseded ones included, and never one still in flight', () => {
+		const livePages: ReviewPage[] = [
+			{
+				id: 'live-1',
+				review_id: 'rev-1',
+				path: 'page-1',
+				status: 'needs-review',
+				manager_notes: null,
+				page_checks: null
+			}
+		];
+		const row = (id: string, text: string, at: string): Edit => ({
+			id,
+			page_id: 'live-1',
+			field_id: 'title',
+			new_content: text,
+			created_at: at
+		});
+		const exportData = buildReviewExport([{ id: 'page-1', title: 'Page 1' }], livePages, [
+			row('edit-1', 'First', '2026-11-22T05:10:00Z'),
+			row('edit-2', 'Second', '2026-11-22T05:11:00Z'),
+			row('temp-8d1f', 'Saving', '2026-11-22T05:12:00Z')
+		]);
+
+		expect(exportData.edits.map((e) => e.id)).toEqual(['edit-1', 'edit-2']);
+	});
 });

@@ -1,4 +1,4 @@
-import { liveRowFor } from '$lib/review/fieldCopy';
+import { isInFlight, liveRowFor } from '$lib/review/fieldCopy';
 import type { ReviewPage, Edit } from '$lib/stores/reviewState';
 
 export interface ExportedPageEntry {
@@ -37,6 +37,10 @@ export interface CorpusExportItem {
 /**
  * Compiles static corpus pages and live review decisions/edits into a
  * structured, portable JSON representation.
+ *
+ * `edits` is every CONFIRMED row handed in, superseded ones included -- the
+ * table is append-only and the export is a dump of it, not a fold. A row still
+ * in flight is left out: it has no database id and may yet be taken back.
  */
 export function buildReviewExport(
 	corpusPages: CorpusExportItem[],
@@ -61,13 +65,15 @@ export function buildReviewExport(
 		totalPages: pages.length,
 		decidedCount: pages.filter((p) => p.status !== 'needs-review').length,
 		pages,
-		edits: edits.map((e) => ({
-			id: e.id,
-			pageId: e.page_id,
-			fieldId: e.field_id,
-			newContent: e.new_content,
-			createdAt: e.created_at
-		}))
+		edits: edits
+			.filter((e) => !isInFlight(e))
+			.map((e) => ({
+				id: e.id,
+				pageId: e.page_id,
+				fieldId: e.field_id,
+				newContent: e.new_content,
+				createdAt: e.created_at
+			}))
 	};
 }
 
