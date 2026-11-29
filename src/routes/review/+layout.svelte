@@ -22,6 +22,7 @@
 		ChevronRight,
 		ChevronsLeft,
 		Download,
+		Ellipsis,
 		List,
 		Maximize2,
 		Monitor,
@@ -330,6 +331,20 @@
 		wide.addEventListener('change', onChange);
 		return () => wide.removeEventListener('change', onChange);
 	});
+
+	/**
+	 * The "More" menu is a native popover, so the browser owns its open state,
+	 * light dismiss and Escape. It is top-layer and so not positioned by its
+	 * parent: on opening it is put under the button that opened it.
+	 */
+	const placeMore = (event: ToggleEvent) => {
+		if (event.newState !== 'open') return;
+		const menu = event.currentTarget as HTMLElement;
+		const opener = document.getElementById('toolbarMoreButton')?.getBoundingClientRect();
+		if (!opener) return;
+		menu.style.top = `${opener.bottom + 6}px`;
+		menu.style.right = `${Math.max(8, window.innerWidth - opener.right)}px`;
+	};
 
 	const previewOptions: { value: PreviewWidth; label: string; icon: typeof Monitor }[] = [
 		{ value: 'fit', label: 'Fit to pane', icon: Maximize2 },
@@ -886,9 +901,69 @@
 							>
 								<Presentation class="size-3.5" aria-hidden="true" />
 							</Button>
+							<!-- Site map, the export and the account live in the queue rail,
+							     and the queue opens collapsed: until it was opened there was
+							     no sign any of the three existed. While it is collapsed they
+							     are one click away here. `wide-only`: up to 1024px the Queue
+							     button opens the sheet, which carries them. -->
+							{#if pageStore.railCollapsed.queue}
+								<Button
+									id="toolbarMoreButton"
+									variant="outline"
+									size="icon-sm"
+									class="wide-only size-7"
+									aria-label="More"
+									title="Site map, export and account"
+									popovertarget="toolbarMore"
+									data-testid="toolbar-more"
+								>
+									<Ellipsis class="size-3.5" aria-hidden="true" />
+								</Button>
+								<div
+									id="toolbarMore"
+									popover
+									ontoggle={placeMore}
+									class="fixed inset-auto m-0 w-60 rounded-md border border-border bg-background p-1.5 text-sm text-sfds-black shadow-lg"
+								>
+									<button
+										type="button"
+										class="flex min-h-9 w-full items-center rounded px-2.5 text-left font-medium hover:bg-muted focus-visible:outline-2 focus-visible:outline-sfds-black"
+										popovertarget="toolbarMore"
+										popovertargetaction="hide"
+										onclick={() => pageStore.showSitemap()}>Site map</button
+									>
+									<button
+										type="button"
+										class="flex min-h-9 w-full items-center gap-2 rounded px-2.5 text-left font-medium hover:bg-muted focus-visible:outline-2 focus-visible:outline-sfds-black"
+										popovertarget="toolbarMore"
+										popovertargetaction="hide"
+										onclick={() =>
+											triggerReviewExportDownload(pageStore.pages, $pagesStore, $editsStore)}
+									>
+										<Download class="size-3.5" aria-hidden="true" />
+										Export review data
+									</button>
+									{#if sessionStore.signedIn && sessionStore.email}
+										<Separator class="my-1.5" />
+										<p
+											class="truncate px-2.5 pt-1 text-xs text-sfds-slate-l3"
+											title={sessionStore.email}
+										>
+											{sessionStore.email}
+										</p>
+										<button
+											type="button"
+											class="flex min-h-9 w-full items-center rounded px-2.5 text-left font-semibold text-sfds-action hover:bg-muted focus-visible:outline-2 focus-visible:outline-sfds-black"
+											popovertarget="toolbarMore"
+											popovertargetaction="hide"
+											onclick={signOut}>Sign out</button
+										>
+									{/if}
+								</div>
+							{/if}
 						</div>
 						<!-- Canvas controls only. The Karl walkthrough, the Karl field
-						     outline and Build in Karl live in the review panel's Decision tab
+						     outline and Build in Karl live in the review panel's Karl tab
 						     (2026-11-26 layout review): the bar had two jobs, and the black
 						     walkthrough button was the heaviest thing on screen while the same
 						     entry sat in the panel. -->
@@ -1065,9 +1140,6 @@
 				{livePageId}
 				{karlReadiness}
 				karlViews={!onDraft}
-				{prevPath}
-				{nextPath}
-				{titleOf}
 				collapseLabel={pageStore.mobileSheet === 'panel'
 					? 'Close review panel'
 					: 'Collapse review panel'}

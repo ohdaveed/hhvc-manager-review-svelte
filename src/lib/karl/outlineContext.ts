@@ -26,7 +26,7 @@ export type OutlineContext = {
 	readonly always?: PagePlacements | null;
 	/**
 	 * The placements of the page under review, for the readers that are not the
-	 * outline: the Fields tab's Karl Readiness and the Analysis tab. Unlike the
+	 * outline: the Karl tab's Readiness list and the Analysis tab. Unlike the
 	 * two above it is set on a draft route too -- both tabs show a draft -- and
 	 * does not follow the outline's switch.
 	 */
