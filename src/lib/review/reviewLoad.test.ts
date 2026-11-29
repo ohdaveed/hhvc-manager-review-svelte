@@ -3,8 +3,8 @@
  * teardown that runs once however the timing falls, and Try again only after
  * a failure.
  */
-import { describe, it, expect, vi } from 'vitest';
-import { createReviewLoad, type ReviewLoadState } from './reviewLoad';
+import { afterEach, describe, it, expect, vi } from 'vitest';
+import { createReviewLoad, READER_THREW, type ReviewLoadState } from './reviewLoad';
 
 /** A load whose outcome the test decides, one call at a time. */
 function harness() {
@@ -23,6 +23,34 @@ function harness() {
 }
 
 const settle = () => new Promise((r) => setTimeout(r, 0));
+
+/** A lifecycle whose `setState` throws the first time it is told `ready`. */
+function throwingHarness() {
+	const calls: { resolve: (fn: () => void) => void; reject: (err: unknown) => void }[] = [];
+	const states: ReviewLoadState[] = [];
+	const errors: unknown[] = [];
+	const boom = new Error('subscriber threw');
+	let thrown = false;
+	const lifecycle = createReviewLoad({
+		load: () =>
+			new Promise<() => void>((resolve, reject) => {
+				calls.push({ resolve, reject });
+			}),
+		setState: (s) => {
+			states.push(s);
+			if (s === 'ready' && !thrown) {
+				thrown = true;
+				throw boom;
+			}
+		},
+		onError: (e) => errors.push(e)
+	});
+	return { calls, states, errors, boom, lifecycle };
+}
+
+afterEach(() => {
+	vi.restoreAllMocks();
+});
 
 describe('createReviewLoad', () => {
 	it('goes from the first load to ready and keeps the teardown', async () => {
@@ -147,37 +175,49 @@ describe('createReviewLoad', () => {
 		expect(errors).toHaveLength(2);
 	});
 
-	it('does not call a load failed because the ready handler threw', async () => {
-		const calls: { resolve: (fn: () => void) => void; reject: (err: unknown) => void }[] = [];
-		const states: ReviewLoadState[] = [];
-		const errors: unknown[] = [];
-		let thrown = false;
-		const lifecycle = createReviewLoad({
-			load: () =>
-				new Promise<() => void>((resolve, reject) => {
-					calls.push({ resolve, reject });
-				}),
-			setState: (s) => {
-				states.push(s);
-				if (s === 'ready' && !thrown) {
-					thrown = true;
-					throw new Error('subscriber threw');
-				}
-			},
-			onError: (e) => errors.push(e)
-		});
+	it('logs a throw from the ready handler on the first load, and rejects nothing', async () => {
+		const logged = vi.spyOn(console, 'error').mockImplementation(() => {});
+		const unhandled = vi.fn();
+		process.on('unhandledRejection', unhandled);
+		try {
+			const { calls, states, errors, boom, lifecycle } = throwingHarness();
+			const cleanup = vi.fn();
+			const teardown = lifecycle.start();
+			calls[0].resolve(cleanup);
+			await settle();
+			await settle();
+
+			expect(unhandled).not.toHaveBeenCalled();
+			expect(logged).toHaveBeenCalledTimes(1);
+			expect(logged).toHaveBeenCalledWith(READER_THREW, boom);
+			// The load worked: its channel is live, so it is not a failed load.
+			expect(states).toEqual(['ready']);
+			expect(errors).toEqual([]);
+			await lifecycle.retry();
+			expect(calls).toHaveLength(1);
+
+			expect(cleanup).not.toHaveBeenCalled();
+			teardown();
+			expect(cleanup).toHaveBeenCalledTimes(1);
+		} finally {
+			process.off('unhandledRejection', unhandled);
+		}
+	});
+
+	it('does not call a retry failed because the ready handler threw', async () => {
+		const logged = vi.spyOn(console, 'error').mockImplementation(() => {});
+		const { calls, states, errors, boom, lifecycle } = throwingHarness();
 		const cleanup = vi.fn();
 		const teardown = lifecycle.start();
 		calls[0].reject(new Error('first'));
 		await settle();
 
-		// Through `retry`, which hands back the promise, so the throw is seen here
-		// rather than as an unhandled rejection.
 		const retried = lifecycle.retry();
 		calls[1].resolve(cleanup);
-		await expect(retried).rejects.toThrow('subscriber threw');
+		await expect(retried).resolves.toBeUndefined();
 
-		// The load worked: its channel is live, so it is not a failed load.
+		expect(logged).toHaveBeenCalledTimes(1);
+		expect(logged).toHaveBeenCalledWith(READER_THREW, boom);
 		expect(states).toEqual(['failed', 'retrying', 'ready']);
 		expect(errors).toHaveLength(1);
 		await lifecycle.retry();
