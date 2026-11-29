@@ -16,7 +16,7 @@ components. Whichever lands second resolves the conflicts.
 
 Wave 1 (parallel):
 
-- [ ] **D1. `api-preamble`.** One server module does bearer verification (401, outside any try), body
+- [x] **D1. `api-preamble`.** (#303; `serviceRoleClient` also requires the verified caller.) One server module does bearer verification (401, outside any try), body
       cap (413) then JSON parse (400), and the service-role client; `api/ai/generate`, `api/pages` and
       `api/invite` use it and keep no copy. 401/413 are tested once against the module; invite gains a
       413 case.
