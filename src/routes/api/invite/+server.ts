@@ -95,7 +95,10 @@ export async function POST({ request, url }) {
 			// prevent -- and the likelier of the two once the variable is set.
 			if (inviteError.status === 401 || inviteError.status === 403) {
 				console.error('Invite rejected by Supabase admin API:', inviteError.message);
-				throw error(500, 'The invite service is misconfigured for this deploy.');
+				throw error(
+					500,
+					'Invitations aren’t working on this site right now. Ask whoever runs this tool to check its settings.'
+				);
 			}
 
 			// The hourly cap is shared with sign-in links, so a reviewer who sends
@@ -104,7 +107,7 @@ export async function POST({ request, url }) {
 			if (inviteError.code === 'over_email_send_rate_limit') {
 				throw error(
 					429,
-					`${inviteError.message} — this project’s hourly email cap is shared with sign-in links. Wait and try again.`
+					'Too many sign-in and invite links were requested in the last hour. Wait an hour and try again.'
 				);
 			}
 
@@ -126,7 +129,7 @@ export async function POST({ request, url }) {
 			// No link and no error should be impossible, but a silent 200 with
 			// nothing to deliver would leave the caller believing an invitation
 			// went out.
-			throw error(500, 'Supabase returned no invite link.');
+			throw error(500, 'The invite link wasn’t created. Try again.');
 		}
 
 		// WHO asked and FOR WHOM -- never the link itself, which is a credential
