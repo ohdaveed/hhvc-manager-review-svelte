@@ -972,7 +972,7 @@
 							</Button>
 						</div>
 						<!-- Canvas controls only. The Karl walkthrough, the Karl field
-						     outline and Build in Karl live in the review panel's Decision tab
+						     outline and Build in Karl live in the review panel's Karl tab
 						     (2026-11-26 layout review): the bar had two jobs, and the black
 						     walkthrough button was the heaviest thing on screen while the same
 						     entry sat in the panel. -->
@@ -1149,9 +1149,6 @@
 				{livePageId}
 				{karlReadiness}
 				karlViews={!onDraft}
-				{prevPath}
-				{nextPath}
-				{titleOf}
 				collapseLabel={pageStore.mobileSheet === 'panel'
 					? 'Close review panel'
 					: 'Collapse review panel'}

@@ -2,10 +2,8 @@
 	import * as Tabs from '$lib/components/ui/tabs/index.js';
 	import * as ToggleGroup from '$lib/components/ui/toggle-group/index.js';
 	import { Button } from '$lib/components/ui/button/index.js';
-	import { ChevronLeft, ChevronRight, ChevronsRight } from '@lucide/svelte';
+	import { ChevronsRight } from '@lucide/svelte';
 	import { tick } from 'svelte';
-	import { resolve } from '$app/paths';
-	import { reviewHrefFor } from '$lib/corpus/draftPath';
 	import DecisionFooter from './DecisionFooter.svelte';
 	import NotesPanel from './NotesPanel.svelte';
 	import KarlPanel from './KarlPanel.svelte';
@@ -21,9 +19,6 @@
 		livePageId,
 		karlReadiness = null,
 		karlViews = false,
-		prevPath,
-		nextPath,
-		titleOf = (path: string) => path,
 		collapseLabel = 'Collapse review panel',
 		onCollapse
 	}: {
@@ -35,10 +30,6 @@
 		karlReadiness?: string | null;
 		/** Offer the Karl tab's canvas views. Off on drafts (decision 12). */
 		karlViews?: boolean;
-		/** The pages either side of this one in queue order, for the header's arrows. */
-		prevPath?: string;
-		nextPath?: string;
-		titleOf?: (path: string) => string;
 		onCollapse?: () => void;
 	} = $props();
 
@@ -85,6 +76,20 @@
 		}
 	});
 
+	// An approval opens the Karl tab (`onDecided`, below). The layout keeps this
+	// panel mounted from page to page, so without this the NEXT page opened on
+	// Karl too, and every page after it. Only that jump is undone: a tab the
+	// reviewer chose themselves is theirs to keep across pages.
+	let karlOpenedByApproval = false;
+	let lastPageId: string | undefined;
+	$effect(() => {
+		const id = page?.id;
+		if (id === lastPageId) return;
+		lastPageId = id;
+		if (karlOpenedByApproval && activeTab === 'karl') activeTab = 'fix';
+		karlOpenedByApproval = false;
+	});
+
 	// The mockup shows its "Rethink section" buttons at rest while Rethink is
 	// the tool open; otherwise they wait for the pointer.
 	$effect(() => {
@@ -126,8 +131,6 @@
 	const NEUTRAL = 'bg-sfds-grey-l2 text-sfds-black';
 	const TRIGGER =
 		'min-h-11 flex-1 px-2 text-sm data-active:font-semibold data-active:text-sfds-blue-dark after:h-[3px]! after:bg-sfds-action!';
-	const ARROW =
-		'flex size-10 flex-none items-center justify-center rounded-full bg-muted text-slate-700 hover:bg-sfds-blue-l1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sfds-black';
 </script>
 
 <Tabs.Root
@@ -136,47 +139,50 @@
 	class="review-workspace flex h-full min-h-0 flex-col gap-0 bg-slate-50"
 	aria-label="Review workspace"
 >
+	<!-- The tabs and the collapse button share the panel's top row. The page
+	     title and the previous / next arrows that sat above them were a second
+	     copy of the canvas toolbar's, a few pixels to the left. The heading
+	     stays for a screen reader, and shows where the panel is a sheet over
+	     the toolbar (up to 1024px), which would otherwise name no page. -->
 	<header class="flex-none border-b border-sfds-grey-l2 bg-background">
-		<!-- The page on review, and the pages either side of it in queue order.
-		     An end of the queue renders an inert placeholder of the same size,
-		     so the title beside the arrows does not shift from page to page. -->
-		<div class="flex min-h-12 items-center gap-1.5 pt-2 pr-2 pb-1 pl-4">
-			<h2 class="min-w-0 flex-1 truncate text-[1.0625rem] font-bold tracking-[-0.01em]" {title}>
-				{title || 'Review'}
-			</h2>
-			{#if prevPath}
-				<a
-					href={resolve(reviewHrefFor(prevPath))}
-					class={ARROW}
-					aria-label="Previous page: {titleOf(prevPath)}"
-					title="Previous page: {titleOf(prevPath)}"
-				>
-					<ChevronLeft class="size-[1.125rem]" aria-hidden="true" />
-				</a>
-			{:else}
-				<span class="flex size-10 flex-none items-center justify-center text-sfds-grey-l2">
-					<ChevronLeft class="size-[1.125rem]" aria-hidden="true" />
-				</span>
-			{/if}
-			{#if nextPath}
-				<a
-					href={resolve(reviewHrefFor(nextPath))}
-					class={ARROW}
-					aria-label="Next page: {titleOf(nextPath)}"
-					title="Next page: {titleOf(nextPath)}"
-				>
-					<ChevronRight class="size-[1.125rem]" aria-hidden="true" />
-				</a>
-			{:else}
-				<span class="flex size-10 flex-none items-center justify-center text-sfds-grey-l2">
-					<ChevronRight class="size-[1.125rem]" aria-hidden="true" />
-				</span>
-			{/if}
+		<h2
+			class="sr-only max-lg:not-sr-only max-lg:truncate max-lg:px-4 max-lg:pt-3 max-lg:text-[1.0625rem] max-lg:font-bold"
+			{title}
+		>
+			{title || 'Review'}
+		</h2>
+		<div class="flex items-center gap-1 pr-2">
+			<Tabs.List
+				variant="line"
+				class="h-auto! min-w-0 flex-1 gap-0 border-0 bg-transparent px-2 pb-[5px]"
+			>
+				<Tabs.Trigger value="fix" class={TRIGGER}>
+					Fix
+					{#if openIssues}
+						<span class="{BADGE} {WARN}">
+							{openIssues}<span class="sr-only"> to fix</span>
+						</span>
+					{/if}
+				</Tabs.Trigger>
+				<Tabs.Trigger value="notes" class={TRIGGER}>
+					Notes
+					{#if hasNotes}
+						<span class="{BADGE} {NEUTRAL}">
+							<span aria-hidden="true">✓</span><span class="sr-only">written</span>
+						</span>
+					{:else if missingNote}
+						<span class="{BADGE} {WARN}">
+							<span aria-hidden="true">!</span><span class="sr-only">needed</span>
+						</span>
+					{/if}
+				</Tabs.Trigger>
+				<Tabs.Trigger value="karl" class={TRIGGER}>Karl</Tabs.Trigger>
+			</Tabs.List>
 			{#if onCollapse}
 				<Button
 					variant="outline"
 					size="icon"
-					class="size-7 flex-none"
+					class="size-7 flex-none max-lg:size-11"
 					title={collapseLabel}
 					aria-label={collapseLabel}
 					onclick={onCollapse}
@@ -185,34 +191,6 @@
 				</Button>
 			{/if}
 		</div>
-
-		<!-- Three equal triggers, so they fit one row at any root font size --
-		     the four before them wrapped at a 20px root. `h-auto!` because the
-		     `line` variant pins the list to `h-8`, and `pb-[5px]` keeps the
-		     active underline, which sits 5px below its trigger, inside the band. -->
-		<Tabs.List variant="line" class="h-auto! w-full gap-0 border-0 bg-transparent px-2 pb-[5px]">
-			<Tabs.Trigger value="fix" class={TRIGGER}>
-				Fix
-				{#if openIssues}
-					<span class="{BADGE} {WARN}">
-						{openIssues}<span class="sr-only"> to fix</span>
-					</span>
-				{/if}
-			</Tabs.Trigger>
-			<Tabs.Trigger value="notes" class={TRIGGER}>
-				Notes
-				{#if hasNotes}
-					<span class="{BADGE} {NEUTRAL}">
-						<span aria-hidden="true">✓</span><span class="sr-only">written</span>
-					</span>
-				{:else if missingNote}
-					<span class="{BADGE} {WARN}">
-						<span aria-hidden="true">!</span><span class="sr-only">needed</span>
-					</span>
-				{/if}
-			</Tabs.Trigger>
-			<Tabs.Trigger value="karl" class={TRIGGER}>Karl</Tabs.Trigger>
-		</Tabs.List>
 	</header>
 
 	<!-- The tab panel is the scroller for Checks, so it is the focusable scroll
@@ -258,11 +236,11 @@
 			     `page_checks` rows synced into Supabase. Two sources with two
 			     owners -- a synced check is someone's recorded judgement, the rest
 			     is this session's measurement -- in one place to read. -->
-			<AnalysisPanel {pageData} embedded />
 			<PageChecks pageId={page?.id} />
+			<AnalysisPanel {pageData} />
 		{:else if tool === 'fields'}
 			<div class="mt-3 min-h-0 flex-1 overflow-hidden border-t border-sfds-grey-l2 bg-background">
-				<FieldsPanel {pageData} {livePageId} {karlViews} />
+				<FieldsPanel {pageData} {livePageId} />
 			</div>
 		{:else}
 			<div class="mt-3 min-h-0 flex-1 overflow-hidden border-t border-sfds-grey-l2 bg-background">
@@ -274,7 +252,7 @@
 		<NotesPanel pageData={page} {openIssues} />
 	</Tabs.Content>
 	<Tabs.Content value="karl" class="min-h-0 flex-1 overflow-y-auto">
-		<KarlPanel pageId={page?.id} views={karlViews} />
+		<KarlPanel pageId={page?.id} {pageData} views={karlViews} />
 	</Tabs.Content>
 
 	<DecisionFooter
@@ -282,7 +260,10 @@
 		{karlReadiness}
 		onDecided={(status) => {
 			// An approved page's next step is Karl, so the panel goes there.
-			if (status === 'approved') activeTab = 'karl';
+			if (status === 'approved') {
+				activeTab = 'karl';
+				karlOpenedByApproval = true;
+			}
 		}}
 		onWriteFeedback={writeFeedback}
 	/>

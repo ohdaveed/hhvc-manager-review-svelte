@@ -84,11 +84,11 @@ describe('RethinkPanel', () => {
 		expect(requestGeneration).toHaveBeenCalledTimes(1);
 	});
 
-	it('sends a suggestion to Decision notes and marks the card as sent', async () => {
+	it('sends a suggestion to Notes and marks the card as sent', async () => {
 		requestGeneration.mockResolvedValueOnce(sampleReply);
 		render(RethinkPanel, { props: { pageData } });
 
-		const sendButtons = await screen.findAllByRole('button', { name: 'Send to Decision notes' });
+		const sendButtons = await screen.findAllByRole('button', { name: 'Send to Notes' });
 		await fireEvent.click(sendButtons[0]);
 
 		expect(updatePageNotes).toHaveBeenCalledWith(
@@ -96,7 +96,7 @@ describe('RethinkPanel', () => {
 			'Existing note.\n\n[Plain language] Shorten the opening paragraph to two short sentences.'
 		);
 		await waitFor(() => {
-			expect(screen.getByRole('button', { name: 'Sent to Decision notes' })).toBeTruthy();
+			expect(screen.getByRole('button', { name: 'Sent to Notes' })).toBeTruthy();
 		});
 	});
 
@@ -109,14 +109,5 @@ describe('RethinkPanel', () => {
 		requestGeneration.mockResolvedValueOnce(sampleReply);
 		await fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
 		expect(await screen.findByText('Plain language')).toBeTruthy();
-	});
-
-	it('invokes onGoToDecision from the footer button', async () => {
-		requestGeneration.mockResolvedValueOnce(sampleReply);
-		const onGoToDecision = vi.fn();
-		render(RethinkPanel, { props: { pageData, onGoToDecision } });
-
-		await fireEvent.click(screen.getByRole('button', { name: /Go to Decision/i }));
-		expect(onGoToDecision).toHaveBeenCalledTimes(1);
 	});
 });

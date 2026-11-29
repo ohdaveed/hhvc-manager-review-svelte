@@ -16,7 +16,7 @@
      under the decision; they are on the Fix tab now, with the other things to
      put right before deciding. Nothing renders when a page has none. -->
 {#if checks.length > 0}
-	<section class="space-y-3 px-4 pb-4" aria-labelledby="page-checks">
+	<section class="space-y-3 px-4 pt-4" aria-labelledby="page-checks">
 		<h3 id="page-checks" class="text-sm font-bold">Page checks</h3>
 		{#each checks as [checkId, raw] (checkId)}
 			{@const check = raw as PageCheck}
