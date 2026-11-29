@@ -14,9 +14,6 @@
  * actually approving. `extractCopy` already resolves every reader-visible string
  * (it feeds `content_hash`), so this module classifies its output rather than
  * walking the page a third time.
- *
- * Heading nesting, alt text, tables and videos stay on the DOM — see
- * `domChecks.ts`. Those are properties of markup, not of copy.
  */
 
 import { extractCopy, type CorpusPage } from '$lib/corpus/fields';

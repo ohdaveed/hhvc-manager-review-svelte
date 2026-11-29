@@ -1,3 +1,20 @@
+# PLAN — Remove the dead analysis checks (2026-11-29)
+
+Branch `chore/remove-dead-analysis-checks`. Since #306 the Analysis panel calls only
+`analyzeReadability` and `extractLinkTargets`, so `analyzePage` and the checks under it have no
+production caller. Owner chose deletion over wiring them back into a panel.
+
+Kept on purpose: `analyzeReadability`, `readability.ts`, `pageCopy.ts`, `linkTargets.ts`;
+`$lib/karl/contentTypeRules.ts` (read by `karl/schema.ts`); `$lib/corpus/sectionImage.ts` and
+`oneToOne.ts` (their tests assert the whole corpus is clean, so they are CI content gates).
+
+- [x] `src/lib/analysis/index.ts` exports only what the Analysis panel uses (readability API and types)
+- [x] Deleted: `textChecks`, `domChecks`, `karlComponentChecks`, `karlContentTypeChecks`,
+      `karlPlacementChecks`, `karlHelp`, their tests, `emptyDenominator.test.ts`, `tests/analysisDom.test.ts`
+- [x] No comment names a removed module (`Section.svelte`, `facts/unverified.ts`, `TableBlock.svelte`,
+      `placement.test.ts`)
+- [x] `verify`, `check:ratchet`, `lint:ratchet`, `format:ratchet` and e2e green; PR open
+
 # PLAN — Deepening refactor (2026-11-28)
 
 Integration branch `refactor/deepening`, cut from `origin/main` (`6529e8b`), in worktree
