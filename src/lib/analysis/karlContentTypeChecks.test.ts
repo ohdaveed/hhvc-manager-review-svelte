@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { allPages, pagesByKey } from '$lib/data/index';
 import { CONTENT_TYPE_RULES, STEP_LIMIT } from '$lib/karl/contentTypeRules';
+import { placementsFor } from '$lib/karl/placement';
 import { karlContentTypeFindings } from './karlContentTypeChecks';
 import { analyzePage } from './index';
 
@@ -81,6 +82,26 @@ describe('Step by step', () => {
 			]
 		};
 		expect(byId(page, 'karl-step-count')?.summary).toMatch(/^6 steps/);
+	});
+
+	// The outline's section reason and this finding read one judgement, so they
+	// cannot call the same page over the limit in one place and fine in another.
+	it('agrees with the placement about a page whose steps are split across sections', () => {
+		const page = {
+			type: 'Step by step',
+			sections: [
+				{ heading: 'A', steps: steps(8) },
+				{ heading: 'B', steps: steps(8) }
+			]
+		};
+		const finding = byId(page, 'karl-step-count');
+		expect(finding?.status).toBe('issue');
+		expect(finding?.summary).toBe(`16 steps; Karl allows ${STEP_LIMIT}.`);
+		const placements = placementsFor(page as never, null, pagesByKey);
+		expect(placements.stepCount?.verdict).toBe('over-limit');
+		expect(placements.sections.get('a')?.reasons).toContain(
+			`This page has 16 steps; Karl allows up to ${STEP_LIMIT}.`
+		);
 	});
 
 	it('reports unavailable, not pass, with no steps', () => {

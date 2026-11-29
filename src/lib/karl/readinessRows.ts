@@ -1,7 +1,12 @@
 import { deriveFieldKey } from '$lib/corpus/fieldKey';
 import { sectionDisplayLabel } from '$lib/corpus/fieldResolver';
 import type { CorpusPage } from '$lib/corpus/fields';
-import { placementsFor, type PagePlacements, type PlacementStatus } from './placement';
+import {
+	PLACEMENT_LABELS,
+	placementsFor,
+	type PagePlacements,
+	type PlacementStatus
+} from './placement';
 import type { ReviewRecord } from './reviewRecord';
 
 export type ReadinessBadge =
@@ -42,10 +47,10 @@ type PageShape = CorpusPage & {
 const BADGE_LABEL: Record<ReadinessBadge, string> = {
 	populated: 'Populated',
 	'ai-drafted': 'AI-drafted',
-	mapped: 'Mapped to Karl',
-	'needs-fix': 'Needs a fix',
-	unconfirmed: 'Unconfirmed',
-	unmapped: 'Unmapped'
+	mapped: PLACEMENT_LABELS.placed.readiness,
+	'needs-fix': PLACEMENT_LABELS['needs-fix'].readiness,
+	unconfirmed: PLACEMENT_LABELS.unconfirmed.readiness,
+	unmapped: PLACEMENT_LABELS.unplaced.readiness
 };
 
 function mapFieldBadge(

@@ -3,6 +3,7 @@
 	import { sessionStore } from '$lib/stores/session.svelte';
 	import MarkdownText from './MarkdownText.svelte';
 	import KarlChip from './KarlChip.svelte';
+	import { sectionKeyOf } from '$lib/corpus/fieldKey';
 	import { outlineContext } from '$lib/karl/outlineContext';
 	import { isMockupReadonly } from './mockupReadonly';
 
@@ -74,8 +75,7 @@
 	// Inside an unplaced SECTION the section's own outline and chip already say
 	// it; outlining every string again only buries the page in red.
 	const sectionUnplaced = $derived(
-		outline?.placements?.sections.get(fieldId.match(/^sections\.([^.]+)\./)?.[1] ?? '')?.status ===
-			'unplaced'
+		outline?.placements?.sections.get(sectionKeyOf(fieldId) ?? '')?.status === 'unplaced'
 	);
 	const karlFlag = $derived(
 		chip || (karlStatus === 'unplaced' && !sectionUnplaced) ? '' : undefined

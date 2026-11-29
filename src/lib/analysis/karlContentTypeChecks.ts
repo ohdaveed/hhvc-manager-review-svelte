@@ -14,12 +14,7 @@
  * shape Karl associates with action: steps (which an Information section has
  * no field for) and headings numbered as a sequence.
  */
-import {
-	CONTENT_TYPE_RULES,
-	STEP_LIMIT,
-	STEP_TARGET,
-	type ContentTypeRuleKey
-} from '$lib/karl/contentTypeRules';
+import { CONTENT_TYPE_RULES, type ContentTypeRuleKey } from '$lib/karl/contentTypeRules';
 import { pagesByKey } from '$lib/data';
 import { placementsFor } from '$lib/karl/placement';
 import type { KarlHelpLink } from './karlHelp';
@@ -68,41 +63,48 @@ function stepByStepFindings(page: AnyPage): ComponentFinding[] {
 	}
 
 	const n = steps.length;
-	const count: ComponentFinding =
-		n > STEP_LIMIT
+	// The judgement is the placement's, not a second one made here: the outline's
+	// section reason and this finding once each compared the count to the limit.
+	const judged = placementsFor(page as never, null, pagesByKey).stepCount;
+	const base = { id: 'karl-step-count', title: 'Number of steps', help: help('stepCount') };
+	const count: ComponentFinding = !judged
+		? {
+				...base,
+				status: 'unavailable',
+				summary: `None of this page’s ${plural(n, 'step')} land in Karl’s Steps panel, so there is no count to judge.`,
+				items: []
+			}
+		: judged.verdict === 'over-limit'
 			? {
-					id: 'karl-step-count',
-					title: 'Number of steps',
+					...base,
 					status: 'issue',
-					summary: `${plural(n, 'step')}; Karl allows ${STEP_LIMIT}.`,
-					help: help('stepCount'),
+					summary: `${plural(judged.count, 'step')}; Karl allows ${judged.limit}.`,
 					items: [
 						{
-							text: plural(n, 'step'),
-							detail: `Karl will not accept more than ${STEP_LIMIT}. Merge steps, or move detail onto the Transaction or Information page each step links to.`
+							text: plural(judged.count, 'step'),
+							detail: `Karl will not accept more than ${judged.limit}. Merge steps, or move detail onto the Transaction or Information page each step links to.`
 						}
 					]
 				}
-			: n > STEP_TARGET
+			: judged.verdict === 'over-target'
 				? {
-						id: 'karl-step-count',
-						title: 'Number of steps',
+						...base,
 						status: 'issue',
-						summary: `${plural(n, 'step')}; Karl recommends no more than ${STEP_TARGET}.`,
-						help: help('stepCount'),
+						summary: `${plural(judged.count, 'step')}; Karl recommends no more than ${judged.target}.`,
 						items: [
 							{
-								text: plural(n, 'step'),
-								detail: `Within Karl’s limit of ${STEP_LIMIT}, but over the ${STEP_TARGET} it says to aim for. Consider merging steps that happen together, or using an “and”/“or” step.`
+								text: plural(judged.count, 'step'),
+								detail: `Within Karl’s limit of ${judged.limit}, but over the ${judged.target} it says to aim for. Consider merging steps that happen together, or using an “and”/“or” step.`
 							}
 						]
 					}
 				: {
-						id: 'karl-step-count',
-						title: 'Number of steps',
+						...base,
 						status: 'pass',
-						summary: `${plural(n, 'step')}, within Karl’s recommended ${STEP_TARGET}.`,
-						help: help('stepCount'),
+						summary:
+							judged.target === null
+								? `${plural(judged.count, 'step')}, within Karl’s limit of ${judged.limit}.`
+								: `${plural(judged.count, 'step')}, within Karl’s recommended ${judged.target}.`,
 						items: []
 					};
 
