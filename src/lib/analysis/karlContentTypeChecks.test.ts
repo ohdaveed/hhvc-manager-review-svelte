@@ -88,6 +88,61 @@ describe('Step by step', () => {
 		expect(byId(page, 'karl-step-count')?.summary).toMatch(/^6 steps/);
 	});
 
+	// The count is of steps that land in Karl's Steps panel, read off the
+	// placement -- not of every step on the page, which is what this finding
+	// counted before it read the placement. A section tagged `intro` goes into
+	// Intro whole, steps included, so its eight are not Steps-panel steps: this
+	// page was "18 steps; Karl allows 15" and is now ten.
+	it('counts only the steps that land in the Steps panel', () => {
+		const page = {
+			type: 'Step by step',
+			sections: [
+				{ heading: 'A', steps: steps(10) },
+				{ heading: 'B', component: 'intro', paragraphs: ['First.'], steps: steps(8) }
+			]
+		};
+		const placements = placementsFor(page as never, null, pagesByKey);
+		expect(placements.sections.get('b')?.rawName).toBe('intro');
+		expect(placements.stepCount?.count).toBe(10);
+		expect(byId(page, 'karl-step-count')?.summary).toBe(
+			'10 steps; Karl recommends no more than 5.'
+		);
+	});
+
+	it('reports unavailable when none of the steps land in the Steps panel', () => {
+		const page = {
+			type: 'Step by step',
+			sections: [{ heading: 'B', component: 'intro', paragraphs: ['First.'], steps: steps(8) }]
+		};
+		const f = byId(page, 'karl-step-count');
+		expect(f?.status).toBe('unavailable');
+		expect(f?.summary).toBe(
+			'None of this page’s 8 steps land in Karl’s Steps panel, so there is no count to judge.'
+		);
+		expect(f?.items).toEqual([]);
+	});
+
+	// The Step by step schema always states a number to aim for, so the branch
+	// without one is reached only by placements handed in.
+	describe('given a judged step count', () => {
+		const page = stepPage(3);
+		const given = (stepCount: ReturnType<typeof placementsFor>['stepCount']) =>
+			findingsGiven(page, { ...placementsFor(page as never, null, pagesByKey), stepCount }).find(
+				(f) => f.id === 'karl-step-count'
+			);
+
+		it('reports the count the placement judged', () => {
+			const f = given({ count: 2, limit: 15, target: 5, verdict: 'within' });
+			expect(f?.summary).toBe('2 steps, within Karl’s recommended 5.');
+		});
+
+		it('names the limit where Karl states no number to aim for', () => {
+			const f = given({ count: 3, limit: 15, target: null, verdict: 'within' });
+			expect(f?.status).toBe('pass');
+			expect(f?.summary).toBe('3 steps, within Karl’s limit of 15.');
+		});
+	});
+
 	// The outline's section reason and this finding read one judgement, so they
 	// cannot call the same page over the limit in one place and fine in another.
 	it('agrees with the placement about a page whose steps are split across sections', () => {

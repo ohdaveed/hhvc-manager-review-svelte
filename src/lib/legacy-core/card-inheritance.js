@@ -21,8 +21,8 @@
    inferred by regex from the section's Karl mapping (`section.karl`), which is
    commentary written by a person -- so rewording a note could move a card
    section to a different Karl panel with no test noticing.
-   `$lib/karl/cardClassMigration.test.ts` pins every authored value to what
-   those regexes returned on the day they were removed.
+   `$lib/karl/cardClassMigration.test.ts` holds every class the regexes had
+   decided on the day they were removed, so one does not change unnoticed.
 
    The mockup renderer does NOT consult it. In the vanilla app this was ported
    from, the renderer read it too and drew inherited cards as Karl would; no

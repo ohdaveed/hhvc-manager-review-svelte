@@ -443,10 +443,16 @@ export function placementsFor(
 		const steps = (section as { steps?: unknown[] }).steps;
 		return Array.isArray(steps) ? steps.length : 0;
 	};
-	// Steps are judged per panel, over every section it takes: see `StepCount`.
+	// The panel a section's steps land in, read off the claim on the steps
+	// themselves rather than on whatever part of the section was claimed first.
+	const stepsPanelOf = (key: string): string | null =>
+		claims.find(([id]) => id === `sections.${key}.steps`)?.[1] ?? null;
+	// Steps are judged per panel, over every section whose steps it takes: see
+	// `StepCount`. Steps that land anywhere else are not counted against it: a
+	// Step by step section tagged `intro` takes its steps into Intro with it.
 	const stepsIn = new Map<string, number>();
 	sections.forEach((section, index) => {
-		const raw = claimantOf(keyOf(index));
+		const raw = stepsPanelOf(keyOf(index));
 		if (raw) stepsIn.set(raw, (stepsIn.get(raw) ?? 0) + stepsOf(section));
 	});
 	const stepCountIn = new Map<string, StepCount | null>(
@@ -507,7 +513,7 @@ export function placementsFor(
 			// Step count and step titles: judged on the section, since a missing
 			// title has no string of its own to hang a chip on.
 			const stepCount = stepsOf(section);
-			const judged = stepCount ? (stepCountIn.get(claimant) ?? null) : null;
+			const judged = stepCount ? (stepCountIn.get(stepsPanelOf(key) ?? '') ?? null) : null;
 			for (const rule of rulesOf(claimant)) {
 				// A block-count limit, e.g. Topic's one spotlight: count this page's
 				// sections of that kind, and mark each of them.
@@ -862,6 +868,9 @@ export function placementsFor(
 		sections: sectionPlacements,
 		whatToKnow,
 		unplaced: unplacedItems,
+		// At most one panel per content type limits its items without scoping the
+		// limit to a block or a step, so there is one judgement to find;
+		// `schema.test.ts` fails if a second such panel is ever declared.
 		stepCount: [...stepCountIn.values()].find((judged) => judged !== null) ?? null,
 		panels,
 		pageCaveats: (schema?.pageCaveats ?? []).map((caveat) => caveat.plain),
