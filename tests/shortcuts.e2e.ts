@@ -46,7 +46,7 @@ test('A, R, B and U record the decision, shown in the panel and the toolbar', as
 
 test('typing, and keys meant for the browser, never record a decision', async ({ page }) => {
 	await page.getByRole('tab', { name: /^Notes/ }).click();
-	const notes = page.getByRole('textbox', { name: 'Feedback' });
+	const notes = page.getByRole('textbox', { name: 'Notes' });
 	await notes.click();
 	await page.keyboard.type('a bar');
 	await expect(notes).toHaveValue('a bar');

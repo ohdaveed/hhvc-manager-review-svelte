@@ -10,8 +10,8 @@
  * `buttonTarget`, `card.target` -- and a target is a `pagesByKey` key
  * (`afterReport`), the vocabulary `src/lib/data/index.ts` documents. So nothing
  * resolved: measured on `article-11-compliance-for-property-owners`, all four
- * internal links read "unresolved target — neither a page key in this corpus
- * nor an http(s) URL" where they should read `Internal link -> "<title>"`.
+ * internal links read "unresolved target" (now "Unknown destination") where
+ * they should read `Internal link → “<title>”`.
  */
 import { describe, it, expect } from 'vitest';
 import {
@@ -37,7 +37,7 @@ describe('the map buildTranscript is given', () => {
 	it('resolves internal links when keyed by pagesByKey', () => {
 		const markdown = transcriptFor(pageWithInternalLinks, pagesByKey as Record<string, object>);
 		expect(markdown).toContain('Internal link');
-		expect(markdown).not.toContain('unresolved target');
+		expect(markdown).not.toContain('Unknown destination');
 	});
 
 	it('resolves none of them when keyed by routable id — the shape that was passed', () => {
@@ -46,7 +46,7 @@ describe('the map buildTranscript is given', () => {
 			byRoutableId[routableId(p as never)] = p as object;
 
 		const markdown = transcriptFor(pageWithInternalLinks, byRoutableId);
-		expect(markdown).toContain('unresolved target');
+		expect(markdown).toContain('Unknown destination');
 		expect(markdown).not.toContain('Internal link');
 	});
 
@@ -58,7 +58,9 @@ describe('the map buildTranscript is given', () => {
 				markdownLinksIn(text).some((l) => l.url in pagesByKey)
 			);
 			if (!hasInternal) continue;
-			if (transcriptFor(page, pagesByKey as Record<string, object>).includes('unresolved target')) {
+			if (
+				transcriptFor(page, pagesByKey as Record<string, object>).includes('Unknown destination')
+			) {
 				unresolved.push(String(page.slug));
 			}
 		}
@@ -81,7 +83,7 @@ describe('the map buildWalkthrough is given', () => {
 			buildWalkthrough(page, pagesByKey as Record<string, object>).steps.flatMap((s) => s.links)
 		);
 		expect(links.length).toBeGreaterThan(0);
-		expect(links.every((l) => !l.representation.includes('unresolved target'))).toBe(true);
+		expect(links.every((l) => !l.representation.includes('Unknown destination'))).toBe(true);
 	});
 
 	it('resolves none of them when keyed by routable id — the shape that was passed', () => {
@@ -92,7 +94,7 @@ describe('the map buildWalkthrough is given', () => {
 		const links = (allPages as Record<string, unknown>[]).flatMap((page) =>
 			buildWalkthrough(page, byRoutableId).steps.flatMap((s) => s.links)
 		);
-		expect(links.some((l) => l.representation.includes('unresolved target'))).toBe(true);
+		expect(links.some((l) => l.representation.includes('Unknown destination'))).toBe(true);
 	});
 
 	it('resolves every chooser label to a title rather than a bare page key', () => {

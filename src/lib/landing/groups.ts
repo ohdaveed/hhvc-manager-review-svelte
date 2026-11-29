@@ -107,7 +107,7 @@ export type PageSection = { id: string; heading: string; paths: string[] };
 /**
  * Sorts `paths` under the landing page's headings, in its order: the themes of
  * `PAGE_GROUPS` (each in its authored order), then "Other pages" for a corpus
- * page no group claims, then "Proposed pages" for AI drafts, which carry no
+ * page no group claims, then "AI-drafted pages" for AI drafts, which carry no
  * theme. A path not in `paths` is left out, and every path in `paths` lands
  * somewhere -- an unclaimed page is listed rather than dropped.
  *
@@ -129,6 +129,6 @@ export function groupPaths(paths: readonly string[]): PageSection[] {
 		...(ungrouped.length > 0
 			? [{ id: 'ungrouped', heading: 'Other pages', paths: ungrouped }]
 			: []),
-		...(drafts.length > 0 ? [{ id: 'drafts', heading: 'Proposed pages', paths: drafts }] : [])
+		...(drafts.length > 0 ? [{ id: 'drafts', heading: 'AI-drafted pages', paths: drafts }] : [])
 	];
 }

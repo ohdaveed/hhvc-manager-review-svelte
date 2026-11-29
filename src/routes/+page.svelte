@@ -159,7 +159,7 @@
 				</h1>
 				<!-- What the pages ARE, for anyone opening this to look at them -- the
 			     manager first. Everything else on the page is about the review. -->
-				<p class="text-white">
+				<p class="text-balance text-white">
 					Proposed SF.gov pages for Healthy Housing and Vector Control, shown the way they would
 					appear on SF.gov.
 				</p>

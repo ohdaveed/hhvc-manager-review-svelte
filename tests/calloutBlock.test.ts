@@ -47,8 +47,8 @@ describe('CalloutBlock', () => {
 	it('keeps every callout field id and panel name', () => {
 		const { container } = render(Page, { props: { page: structuredClone(page) } });
 		expect(fields(container)).toEqual([
-			['sections.before.callout.title', 'Callout Title'],
-			['sections.before.callout.text', 'Callout Text'],
+			['sections.before.callout.title', 'Callout title'],
+			['sections.before.callout.text', 'Callout text'],
 			['sections.what.steps.0.callout.title', 'What to do · Step [1] Callout Title'],
 			['sections.what.steps.0.callout.text', 'What to do · Step [1] Callout Text'],
 			['sections.what.steps.1.callout.text', 'What to do · Step [2] Callout Text']

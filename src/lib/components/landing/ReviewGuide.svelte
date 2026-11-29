@@ -22,8 +22,7 @@
 		'Open a page from the queue. Each mockup renders the way it would appear on SF.gov.',
 		'Read it and edit the copy inline. An AI rewrite can suggest alternatives for any field.',
 		'Record a decision: approved, needs revision or blocked, with a note for the content team.',
-		'Move on to the next undecided page until every page has a decision.',
-		'Once a page is approved, open its Karl walkthrough to rebuild it in Karl field by field.'
+		'Move on to the next undecided page until every page has a decision.'
 	];
 
 	/**
@@ -79,7 +78,7 @@
 				: 'rounded-[4px]'}"
 		>
 			<h2 id="review-guide" class="font-medium text-slate-900">
-				Review guide and moving pages into Karl
+				Review guide and Karl walkthrough
 			</h2>
 			<ChevronDown
 				class="size-4 shrink-0 text-sfds-slate-l3 transition-transform group-open:rotate-180"
@@ -96,11 +95,11 @@
 				</ol>
 			</div>
 			<div>
-				<h3 class="font-semibold text-slate-900">Move a page into Karl</h3>
+				<h3 class="font-semibold text-slate-900">Karl walkthrough</h3>
 				<p class="mt-2 text-sm text-slate-800">
 					The Karl walkthrough rebuilds a page in Karl, SF.gov’s content system, one field at a
 					time, so nothing is retyped and nothing is missed. Approved pages have a
-					<strong class="font-semibold">Move to Karl</strong> link in the list below.
+					<strong class="font-semibold">Karl walkthrough</strong> link in the list below.
 				</p>
 				<ol class="mt-3 list-decimal space-y-2 pl-5 text-sm text-slate-800">
 					<li>Open a page, ideally an approved one.</li>
@@ -120,7 +119,7 @@
 					</li>
 					<li>
 						Fix anything flagged <strong class="font-semibold">Resolve before saving</strong> or
-						<strong class="font-semibold">No Karl field for this content</strong> before you publish.
+						<strong class="font-semibold">Won’t carry over to Karl</strong> before you publish.
 					</li>
 				</ol>
 			</div>

@@ -28,6 +28,9 @@
 	);
 	const externalCount = $derived(links.filter((l) => l.kind === 'external').length);
 	const internalCount = $derived(links.filter((l) => l.kind === 'internal').length);
+	/** Targets longer than this keep their last `TAIL` characters on screen. */
+	const TAIL_FROM = 32;
+	const TAIL = 16;
 	const filteredLinks = $derived(
 		linkFilter === 'all' ? links : links.filter((l) => l.kind === linkFilter)
 	);
@@ -36,16 +39,16 @@
 <div>
 	<div class="space-y-4 p-4">
 		{#if !analysis}
-			<p class="text-sm text-sfds-slate-l3">No page selected.</p>
+			<p class="text-sm text-sfds-slate-l3">Checks run once this page has content.</p>
 		{:else}
-			<!-- Reading Level card -->
+			<!-- Reading level card -->
 			<section
 				class="overflow-hidden rounded-lg border border-border bg-background"
 				aria-labelledby="analysis-reading-level"
 			>
 				<div class="p-4">
 					<h2 id="analysis-reading-level" class="text-sm font-semibold text-sfds-black">
-						Reading Level
+						Reading level
 					</h2>
 					{#if !analysis.readability.hasContent}
 						<p class="mt-2 text-xs text-sfds-slate-l3">Not enough text on this page to score.</p>
@@ -88,18 +91,15 @@
 				{/if}
 			</section>
 
-			<!-- Link Targets card -->
+			<!-- Link targets card -->
 			<section
 				class="overflow-hidden rounded-lg border border-border bg-background"
 				aria-labelledby="analysis-link-targets"
 			>
 				<div class="p-4 pb-3">
 					<h2 id="analysis-link-targets" class="text-sm font-semibold text-sfds-black">
-						Link Targets
+						Link targets
 					</h2>
-					<p class="mt-0.5 text-xs text-sfds-slate-l3">
-						{links.length} checked · {externalCount} external
-					</p>
 
 					<div class="mt-3 flex flex-wrap gap-1.5" role="group" aria-label="Filter link targets">
 						{#each [{ key: 'all', label: 'All', count: links.length }, { key: 'external', label: 'External', count: externalCount }, { key: 'internal', label: 'Internal', count: internalCount }] as const as tab (tab.key)}
@@ -133,12 +133,24 @@
 					<ul class="divide-y divide-border border-t border-border" aria-label="Link targets">
 						{#each filteredLinks as link (link.id)}
 							<li class="flex items-center justify-between gap-2 px-4 py-2.5">
-								<span
-									class="min-w-0 flex-1 truncate font-mono text-xs text-sfds-black"
-									title={link.rawTarget}
-								>
-									{link.displayUrl}
-								</span>
+								<!-- A long target is cut in the MIDDLE: its end is the part that
+								     tells two sf.gov paths apart. A short one is one text node. -->
+								{#if link.displayUrl.length > TAIL_FROM}
+									<span
+										class="flex min-w-0 flex-1 font-mono text-xs text-sfds-black"
+										title={link.rawTarget}
+									>
+										<span class="truncate">{link.displayUrl.slice(0, -TAIL)}</span>
+										<span class="flex-none">{link.displayUrl.slice(-TAIL)}</span>
+									</span>
+								{:else}
+									<span
+										class="min-w-0 flex-1 truncate font-mono text-xs text-sfds-black"
+										title={link.rawTarget}
+									>
+										{link.displayUrl}
+									</span>
+								{/if}
 								<Button
 									variant="outline"
 									size="sm"

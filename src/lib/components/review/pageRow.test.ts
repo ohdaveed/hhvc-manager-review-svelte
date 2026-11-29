@@ -62,11 +62,11 @@ describe.each(['compact', 'comfortable'] as const)('PageRow (%s)', (density) => 
 	});
 
 	it('renders the meta line when there is one', () => {
-		const meta = row({ meta: 'Information · has notes' }).querySelector(
+		const meta = row({ meta: 'Information · has a note' }).querySelector(
 			'a [data-slot="page-row-meta"]'
 		);
 
-		expect(meta?.textContent?.trim()).toBe('Information · has notes');
+		expect(meta?.textContent?.trim()).toBe('Information · has a note');
 	});
 
 	it.each([undefined, ''])('omits the meta line when it is %j', (meta) => {

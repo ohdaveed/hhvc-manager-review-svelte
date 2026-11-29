@@ -52,11 +52,19 @@ export async function requireUser(request: Request): Promise<User> {
  *
  * Returns whatever JSON value was sent. A route that validates the whole body
  * against its own schema wants this; every other route wants `readJsonObject`.
+ *
+ * `tooLargeMessage` lets a route say what is too large in its own terms. It
+ * defaults to generic wording because this helper serves every API route, and
+ * one route's explanation would be wrong on the others.
  */
-export async function readJsonBody(request: Request, maxBytes: number): Promise<unknown> {
+export async function readJsonBody(
+	request: Request,
+	maxBytes: number,
+	tooLargeMessage = 'Request body too large'
+): Promise<unknown> {
 	const raw = await request.text();
 	if (new TextEncoder().encode(raw).length > maxBytes) {
-		throw error(413, 'Request body too large');
+		throw error(413, tooLargeMessage);
 	}
 	try {
 		return JSON.parse(raw);

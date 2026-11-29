@@ -9,7 +9,7 @@
  * The server titles a draft from the FIRST paragraph only, so they never leak
  * into the queue row's title.
  *
- * Nothing places a draft by its section: drafts stay under "Proposed pages",
+ * Nothing places a draft by its section: drafts stay under "AI-drafted pages",
  * because `groupPaths` sorts by `PAGE_GROUPS`, which can only name corpus ids.
  */
 

@@ -30,10 +30,27 @@
 	/** What Karl does with the card text the referring page wrote. */
 	const PUBLISHES: Record<Publishes, string> = {
 		authored: 'Your card text publishes',
-		'title-only': "Karl prints the destination's title; your card text is dropped",
-		inherits: "Karl prints the destination's title and summary; your card text is dropped",
-		unknown: 'Undecided — resolve before typing anything from these cards'
+		'title-only': 'Karl prints the destination’s title; your card text is dropped',
+		inherits: 'Karl prints the destination’s title and summary; your card text is dropped',
+		unknown: 'Not settled — check with the content team before typing anything from these cards'
 	};
+
+	/** The card's distinct rules, each naming its sections when they differ: "Report pests: …". */
+	function cardRules(links: { sectionHeading: string; publishes: Publishes }[]): string[] {
+		const sections: { heading: string; rule: Publishes }[] = [];
+		for (const link of links)
+			if (!sections.some((s) => s.heading === link.sectionHeading))
+				sections.push({ heading: link.sectionHeading, rule: link.publishes });
+		const rules = [...new Set(sections.map((s) => s.rule))];
+		return rules.map((rule) =>
+			rules.length > 1
+				? `${sections
+						.filter((s) => s.rule === rule)
+						.map((s) => s.heading)
+						.join(', ')}: ${PUBLISHES[rule]}`
+				: PUBLISHES[rule]
+		);
+	}
 
 	function open(id: string | undefined) {
 		if (!id) return;
@@ -71,6 +88,11 @@
 							</button>
 						</h3>
 						<p class="card-slug">{entry.slug}</p>
+						<!-- What Karl does with this card's link text, said once here rather
+						     than under every link: per section, since the rule is. -->
+						{#each cardRules(entry.outgoing) as rule (rule)}
+							<p class="card-rule">{rule}</p>
+						{/each}
 					</header>
 
 					{#if entry.outgoing.length > 0}
@@ -85,7 +107,7 @@
 									>
 										<span class="link-title" class:link-dead={!link.live}>{link.title}</span>
 										<span class="link-meta">
-											{link.sectionHeading} — {PUBLISHES[link.publishes]}
+											{link.sectionHeading}
 										</span>
 									</button>
 								</li>
@@ -109,28 +131,26 @@
 	}
 
 	.sm-header {
-		height: 48px;
+		min-height: 48px;
 		flex: none;
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
 		gap: 16px;
-		padding: 0 20px;
+		padding: 6px 20px;
 		background: #ffffff;
 		border-bottom: 1px solid var(--sfds-color-grey-l2);
 	}
 
 	.sm-head-left {
 		display: flex;
-		align-items: baseline;
-		gap: 12px;
+		flex-direction: column;
+		gap: 2px;
 		min-width: 0;
 	}
 
-	/* `flex: none` + `nowrap`: as a shrinkable flex item the title gave its
-	   width to the long breakdown beside it and wrapped onto two lines, which
-	   overflowed the 48px band the queue and panel tops share. The breakdown is
-	   the part that truncates (full text in its tooltip). */
+	/* `nowrap`: the title stays one line; the breakdown below it is the part
+	   that wraps. The header grows past 48px when it does. */
 	.sm-title {
 		flex: none;
 		white-space: nowrap;
@@ -140,13 +160,12 @@
 		font-weight: 700;
 	}
 
+	/* Wraps under the heading rather than being cut off: the breakdown is
+	   the point of the line, and an ellipsis hid its last types. */
 	.sm-meta {
 		margin: 0;
 		font-size: 0.8125rem;
 		color: var(--color-sfds-slate-l3);
-		overflow: hidden;
-		text-overflow: ellipsis;
-		white-space: nowrap;
 	}
 
 	.sm-exit {
@@ -289,6 +308,13 @@
 	.link-dead {
 		color: var(--color-sfds-slate-l3);
 		text-decoration: none;
+	}
+
+	.card-rule {
+		margin: 6px 0 0;
+		font-size: 0.75rem;
+		line-height: 1.0625rem;
+		color: var(--color-sfds-slate-l3);
 	}
 
 	.link-meta {

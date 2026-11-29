@@ -65,7 +65,7 @@ Healthy Housing and Vector Control is part of the Environmental Health branch of
 
 ### Resources — \`resources\` [CHOOSE] — page not approved
 
-_This block publishes the destination page’s title AND its summary. Choose the page and type no description — anything typed here cannot appear._
+_This block publishes the destination page’s title and its summary. Choose the page and type no description — anything typed here cannot appear._
 
 1. Choose page: "Learn what Healthy Housing and Vector Control can inspect" (\`scopeInfo\` → /sf.gov/information/learn-what-hhvc-can-inspect)
 2. Choose page: "Health Code Article 11 in plain language" (\`article11Guide\` → /sf.gov/report/health-code-article-11-plain-language)
@@ -74,7 +74,7 @@ _This block publishes the destination page’s title AND its summary. Choose the
 
 ### Promote → For search engines — \`promote\` [TYPE] — page not approved
 
-_The slug is REQUIRED and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
+_The slug is required and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
 
 **Slug (\`slug\`):**
 
@@ -145,7 +145,7 @@ Anyone can report a housing or pest problem to 311.
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "Tenant rights when reporting housing conditions" → shape 5 — rich text Link tool → Internal link → "Tenant rights when reporting housing conditions"
+- "Tenant rights when reporting housing conditions" → Internal link → “Tenant rights when reporting housing conditions”
 
 ### Information section — \`information_section\` [TYPE] — page not approved
 
@@ -163,7 +163,7 @@ How a report moves through the City
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "Report a pest problem, start to finish" → shape 5 — rich text Link tool → Internal link → "Report a pest problem, start to finish"
+- "Report a pest problem, start to finish" → Internal link → “Report a pest problem, start to finish”
 
 ### Information section — \`information_section\` [TYPE] — page not approved
 
@@ -196,7 +196,7 @@ Worried your landlord will retaliate? The tenant rights page explains what retal
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "Tenant rights and reporting" → shape 5 — rich text Link tool → Internal link → "Tenant rights when reporting housing conditions"
+- "Tenant rights and reporting" → Internal link → “Tenant rights when reporting housing conditions”
 
 ### Information section — \`information_section\` [TYPE] — page not approved
 
@@ -242,14 +242,14 @@ _topicTag is unmapped metadata — the stored values are Agency labels, not Topi
 
 ### Related — \`related\` [CHOOSE] — page not approved
 
-_This block publishes the destination page’s title and a link, and NOTHING else. Choose the page and type no description._
+_This block publishes the destination page’s title and a link, and nothing else. Choose the page and type no description._
 
 1. Choose page: "Learn what Healthy Housing and Vector Control can inspect" (\`scopeInfo\` → /sf.gov/information/learn-what-hhvc-can-inspect)
 2. Choose page: "Tenant rights when reporting housing conditions" (\`tenantRights\` → /sf.gov/information/tenant-rights-and-reporting-housing-conditions)
 
 ### Promote → For search engines — \`promote\` [TYPE] — page not approved
 
-_The slug is REQUIRED and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
+_The slug is required and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
 
 **Slug (\`slug\`):**
 
@@ -318,13 +318,13 @@ Raccoon feces can carry roundworm eggs that cause severe brain, eye, or organ da
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "CDC: About raccoon roundworm" → shape 5 — rich text Link tool → External link
+- "CDC: About raccoon roundworm" → External link
 
 ### What to Do — \`what_to_do\` [TYPE] — page not approved
 
-_The mockup heading "What to do" is not typed anywhere — Karl's What to Do panel carries its own label. Each step below becomes one Section block._
+_The mockup heading “What to do” is not typed anywhere — Karl’s What to Do panel carries its own label. Each step below becomes one Section block._
 
-_A step with text, a button and a callout becomes ONE Section block whose Section specifics holds a Text, a Button link and a Callout as siblings — not fields on the step._
+_A step with text, a button and a callout becomes one Section block whose Section specifics holds a Text, a Button link and a Callout as siblings — not fields on the step._
 
 **Section 1 — Section title:**
 
@@ -382,9 +382,9 @@ Download our mobile app to report a problem and track your request. Available on
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "Health Code" → shape 5 — rich text Link tool → External link
-- "Report pigeon droppings, nesting, or feeding" → shape 5 — rich text Link tool → Internal link → "Report pigeon droppings, nesting, or feeding"
-- "Learn more about the SF311 mobile app" → shape 5 — rich text Link tool → External link
+- "Health Code" → External link
+- "Report pigeon droppings, nesting, or feeding" → Internal link → “Report pigeon droppings, nesting, or feeding”
+- "Learn more about the SF311 mobile app" → External link
 
 ### Accordion title and text — \`supporting_information\` [TYPE] — page not approved
 
@@ -419,13 +419,13 @@ The eggs take 2 to 4 weeks to become harmful and can live in soil for years. Onc
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "CDC: Preventing raccoon roundworm" → shape 5 — rich text Link tool → External link
-- "CDC: Raccoon latrines identification and clean-up (PDF)" → shape 5 — rich text Link tool → External link
-- "CDC: About raccoon roundworm" → shape 5 — rich text Link tool → External link
+- "CDC: Preventing raccoon roundworm" → External link
+- "CDC: Raccoon latrines identification and clean-up (PDF)" → External link
+- "CDC: About raccoon roundworm" → External link
 
 ### Related — \`related\` [CHOOSE] — page not approved
 
-_This block publishes the destination page’s title and a link, and NOTHING else. Choose the page and type no description._
+_This block publishes the destination page’s title and a link, and nothing else. Choose the page and type no description._
 
 1. Choose page: "What happens after you report a housing or pest problem" (\`afterReport\` → /sf.gov/information/what-happens-after-you-report-housing-pest-problem)
 2. Choose page: "Report pigeon droppings, nesting, or feeding" (\`pigeonReport\` → /sf.gov/report-pigeon-droppings-nesting-or-feeding)
@@ -450,7 +450,7 @@ TDD/TTY 711 if you are deaf, hard of hearing, or have a speech disability
 
 ### Partner agencies — \`partner_agencies\` [CHOOSE] — page not approved
 
-_A page chooser restricted to Agency pages. These entries name real sf.gov department pages outside this mockup, so search Karl for each by title._
+_A page chooser restricted to Agency pages. These entries name real SF.gov department pages outside this mockup, so search Karl for each by title._
 
 1. Choose page: "311 Customer Service Center"
 2. Choose page: "Environmental Health"
@@ -465,7 +465,7 @@ _Disabled by design — a ConditionalReadOnlyFieldPanel. Never type into it._
 
 ### Promote → For search engines — \`promote\` [TYPE] — page not approved
 
-_The slug is REQUIRED and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
+_The slug is required and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
 
 **Slug (\`slug\`):**
 
@@ -538,9 +538,9 @@ The correction deadline on your notice still applies while you are asking about 
 
 ### What to Do — \`what_to_do\` [TYPE] — page not approved
 
-_The mockup heading "What to do" is not typed anywhere — Karl's What to Do panel carries its own label. Each step below becomes one Section block._
+_The mockup heading “What to do” is not typed anywhere — Karl’s What to Do panel carries its own label. Each step below becomes one Section block._
 
-_A step with text, a button and a callout becomes ONE Section block whose Section specifics holds a Text, a Button link and a Callout as siblings — not fields on the step._
+_A step with text, a button and a callout becomes one Section block whose Section specifics holds a Text, a Button link and a Callout as siblings — not fields on the step._
 
 **Section 1 — Section title:**
 
@@ -578,12 +578,12 @@ A notice can cite several conditions. Questioning one does not put the others on
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "Health Code Article 11 in plain language" → shape 5 — rich text Link tool → Internal link → "Health Code Article 11 in plain language"
-- "Correct a violation and close your case" → shape 5 — rich text Link tool → Internal link → "Correct a violation and close your case"
+- "Health Code Article 11 in plain language" → Internal link → “Health Code Article 11 in plain language”
+- "Correct a violation and close your case" → Internal link → “Correct a violation and close your case”
 
 ### Related — \`related\` [CHOOSE] — page not approved
 
-_This block publishes the destination page’s title and a link, and NOTHING else. Choose the page and type no description._
+_This block publishes the destination page’s title and a link, and nothing else. Choose the page and type no description._
 
 1. Choose page: "Pay a Healthy Housing citation" (\`payCitation\` → /sf.gov/pay-healthy-housing-citation)
 2. Choose page: "Tenant rights when reporting housing conditions" (\`tenantRights\` → /sf.gov/information/tenant-rights-and-reporting-housing-conditions)
@@ -610,7 +610,7 @@ Environmental Health — Healthy Housing and Vector Control
 
 ### Partner agencies — \`partner_agencies\` [CHOOSE] — page not approved
 
-_A page chooser restricted to Agency pages. These entries name real sf.gov department pages outside this mockup, so search Karl for each by title._
+_A page chooser restricted to Agency pages. These entries name real SF.gov department pages outside this mockup, so search Karl for each by title._
 
 1. Choose page: "Environmental Health"
 
@@ -624,7 +624,7 @@ _Disabled by design — a ConditionalReadOnlyFieldPanel. Never type into it._
 
 ### Promote → For search engines — \`promote\` [TYPE] — page not approved
 
-_The slug is REQUIRED and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
+_The slug is required and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
 
 **Slug (\`slug\`):**
 
@@ -704,8 +704,8 @@ If Environmental Health finds a violation, they issue a notice of violation (NOV
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "Correct a violation and close your case" → shape 5 — rich text Link tool → Internal link → "Correct a violation and close your case"
-- "What happens after you report" → shape 5 — rich text Link tool → Internal link → "What happens after you report a housing or pest problem"
+- "Correct a violation and close your case" → Internal link → “Correct a violation and close your case”
+- "What happens after you report" → Internal link → “What happens after you report a housing or pest problem”
 
 ### Information section — \`information_section\` [TYPE] — page not approved
 
@@ -740,7 +740,7 @@ These requirements come from Article 11 and the San Francisco Department of Publ
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "complaint forms and log template" → shape 5 — rich text Link tool → External link
+- "complaint forms and log template" → External link
 
 ### Information section — \`information_section\` [TYPE] — page not approved
 
@@ -756,7 +756,7 @@ Keep records and stay in compliance
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "See the full owner-responsibility table" → shape 5 — rich text Link tool → Internal link → "Health Code Article 11 in plain language"
+- "See the full owner-responsibility table" → Internal link → “Health Code Article 11 in plain language”
 
 ### Information section — \`information_section\` [TYPE] — page not approved
 
@@ -774,9 +774,9 @@ Buildings with 3 or more rental units pay an annual Healthy Housing fee. Current
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "See the full fee schedule for exact tier amounts and reinspection rates" → shape 5 — rich text Link tool → Internal link → "Pay your annual Healthy Housing fee for apartment buildings"
-- "See the full Article 11 guide for the complete section-by-section mapping" → shape 5 — rich text Link tool → Internal link → "Health Code Article 11 in plain language"
-- "See all property owner responsibilities" → shape 5 — rich text Link tool → Internal link → "Property owner responsibilities"
+- "See the full fee schedule for exact tier amounts and reinspection rates" → Internal link → “Pay your annual Healthy Housing fee for apartment buildings”
+- "See the full Article 11 guide for the complete section-by-section mapping" → Internal link → “Health Code Article 11 in plain language”
+- "See all property owner responsibilities" → Internal link → “Property owner responsibilities”
 
 ### Information section — \`information_section\` [TYPE] — page not approved
 
@@ -796,8 +796,8 @@ Article 11 defines these requirements and how HHVC enforces them.
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "View Health Code Article 11 on municode" → shape 5 — rich text Link tool → External link
-- "See the full section-by-section mapping" → shape 5 — rich text Link tool → Internal link → "Health Code Article 11 in plain language"
+- "View Health Code Article 11 on municode" → External link
+- "See the full section-by-section mapping" → Internal link → “Health Code Article 11 in plain language”
 
 ### Information section — \`information_section\` [TYPE] — page not approved
 
@@ -817,7 +817,7 @@ _topicTag is unmapped metadata — the stored values are Agency labels, not Topi
 
 ### Related — \`related\` [CHOOSE] — page not approved
 
-_This block publishes the destination page’s title and a link, and NOTHING else. Choose the page and type no description._
+_This block publishes the destination page’s title and a link, and nothing else. Choose the page and type no description._
 
 1. Choose page: "Integrated pest management for property owners and managers" (\`ownerGuidance\` → /sf.gov/information/integrated-pest-management-for-property-owners-and-managers)
 2. Choose page: "Learn what Healthy Housing and Vector Control can inspect" (\`scopeInfo\` → /sf.gov/information/learn-what-hhvc-can-inspect)
@@ -825,7 +825,7 @@ _This block publishes the destination page’s title and a link, and NOTHING els
 
 ### Promote → For search engines — \`promote\` [TYPE] — page not approved
 
-_The slug is REQUIRED and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
+_The slug is required and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
 
 **Slug (\`slug\`):**
 
@@ -892,7 +892,7 @@ External URL → https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_h
 
 ### Content — \`content\` [TYPE] — page not approved
 
-_Every Body block on this page can live in ONE Body field: Heading 2 auto-generates the table of contents and Heading 3 appears under "See all sections". Do not use Heading 4, 5 or 6 — they never render._
+_Every Body block on this page can go in one Body field: Heading 2 auto-generates the table of contents and Heading 3 appears under "See all sections". Do not use Heading 4, 5 or 6 — they never render._
 
 **Body — Heading 2:**
 
@@ -910,9 +910,9 @@ The left column names the code section. The right column explains what that rule
 
 ### Content — \`content\` [TYPE] — page not approved
 
-_Every Body block on this page can live in ONE Body field: Heading 2 auto-generates the table of contents and Heading 3 appears under "See all sections". Do not use Heading 4, 5 or 6 — they never render._
+_Every Body block on this page can go in one Body field: Heading 2 auto-generates the table of contents and Heading 3 appears under "See all sections". Do not use Heading 4, 5 or 6 — they never render._
 
-_Table block: choose the header option first, then add a column per heading. Use 2 or 3 columns — more forces horizontal scrolling on a phone — and note that text inside a table is NOT machine translated while the rest of sf.gov is._
+_Table block: choose the header option first, then add a column per heading. Use 2 or 3 columns — more forces horizontal scrolling on a phone — and note that text inside a table is not machine translated while the rest of sf.gov is._
 
 **Body — Heading 2:**
 
@@ -929,9 +929,9 @@ Article 11 sections at a glance
 
 ### Content — \`content\` [TYPE] — page not approved
 
-_Every Body block on this page can live in ONE Body field: Heading 2 auto-generates the table of contents and Heading 3 appears under "See all sections". Do not use Heading 4, 5 or 6 — they never render._
+_Every Body block on this page can go in one Body field: Heading 2 auto-generates the table of contents and Heading 3 appears under "See all sections". Do not use Heading 4, 5 or 6 — they never render._
 
-_Table block: choose the header option first, then add a column per heading. Use 2 or 3 columns — more forces horizontal scrolling on a phone — and note that text inside a table is NOT machine translated while the rest of sf.gov is._
+_Table block: choose the header option first, then add a column per heading. Use 2 or 3 columns — more forces horizontal scrolling on a phone — and note that text inside a table is not machine translated while the rest of sf.gov is._
 
 **Body — Heading 2:**
 
@@ -949,14 +949,14 @@ Report trash or animal waste using [Report garbage, clutter, or overgrown plants
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "Report garbage, clutter, or overgrown plants" → shape 5 — rich text Link tool → Internal link → "Report garbage, clutter, or overgrown plants"
-- "Report animal waste on a property" → shape 5 — rich text Link tool → Internal link → "Report animal waste on a property"
+- "Report garbage, clutter, or overgrown plants" → Internal link → “Report garbage, clutter, or overgrown plants”
+- "Report animal waste on a property" → Internal link → “Report animal waste on a property”
 
 ### Content — \`content\` [TYPE] — page not approved
 
-_Every Body block on this page can live in ONE Body field: Heading 2 auto-generates the table of contents and Heading 3 appears under "See all sections". Do not use Heading 4, 5 or 6 — they never render._
+_Every Body block on this page can go in one Body field: Heading 2 auto-generates the table of contents and Heading 3 appears under "See all sections". Do not use Heading 4, 5 or 6 — they never render._
 
-_Table block: choose the header option first, then add a column per heading. Use 2 or 3 columns — more forces horizontal scrolling on a phone — and note that text inside a table is NOT machine translated while the rest of sf.gov is._
+_Table block: choose the header option first, then add a column per heading. Use 2 or 3 columns — more forces horizontal scrolling on a phone — and note that text inside a table is not machine translated while the rest of sf.gov is._
 
 **Body — Heading 2:**
 
@@ -974,13 +974,13 @@ Report overgrown vegetation using [Report garbage, clutter, or overgrown plants]
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "Report garbage, clutter, or overgrown plants" → shape 5 — rich text Link tool → Internal link → "Report garbage, clutter, or overgrown plants"
+- "Report garbage, clutter, or overgrown plants" → Internal link → “Report garbage, clutter, or overgrown plants”
 
 ### Content — \`content\` [TYPE] — page not approved
 
-_Table block: choose the header option first, then add a column per heading. Use 2 or 3 columns — more forces horizontal scrolling on a phone — and note that text inside a table is NOT machine translated while the rest of sf.gov is._
+_Table block: choose the header option first, then add a column per heading. Use 2 or 3 columns — more forces horizontal scrolling on a phone — and note that text inside a table is not machine translated while the rest of sf.gov is._
 
-_Report has no page-card block (U15) — each of these becomes a hyperlink inside the Body rich text, and the card’s own description is dropped._
+_Report has no page-card block — each of these becomes a hyperlink inside the Body rich text, and the card’s own description is dropped._
 
 **Body — Heading 2:**
 
@@ -993,14 +993,14 @@ Mold and lead hazards
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "Report mold" → shape 5 — rich text Link tool → Internal link → "Report mold"
-- "Find Citywide healthy housing services" → shape 5 — rich text Link tool → External link
+- "Report mold" → Internal link → “Report mold”
+- "Find Citywide healthy housing services" → External link
 
 ### Content — \`content\` [TYPE] — page not approved
 
-_Table block: choose the header option first, then add a column per heading. Use 2 or 3 columns — more forces horizontal scrolling on a phone — and note that text inside a table is NOT machine translated while the rest of sf.gov is._
+_Table block: choose the header option first, then add a column per heading. Use 2 or 3 columns — more forces horizontal scrolling on a phone — and note that text inside a table is not machine translated while the rest of sf.gov is._
 
-_Report has no page-card block (U15) — each of these becomes a hyperlink inside the Body rich text, and the card’s own description is dropped._
+_Report has no page-card block — each of these becomes a hyperlink inside the Body rich text, and the card’s own description is dropped._
 
 **Body — Heading 2:**
 
@@ -1015,14 +1015,14 @@ Pests, rodents, and noxious insects
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "Report rats or mice" → shape 5 — rich text Link tool → Internal link → "Report rats or mice"
-- "Report cockroaches or other insects" → shape 5 — rich text Link tool → Internal link → "Report cockroaches or other insects"
+- "Report rats or mice" → Internal link → “Report rats or mice”
+- "Report cockroaches or other insects" → Internal link → “Report cockroaches or other insects”
 
 ### Content — \`content\` [TYPE] — page not approved
 
-_Every Body block on this page can live in ONE Body field: Heading 2 auto-generates the table of contents and Heading 3 appears under "See all sections". Do not use Heading 4, 5 or 6 — they never render._
+_Every Body block on this page can go in one Body field: Heading 2 auto-generates the table of contents and Heading 3 appears under "See all sections". Do not use Heading 4, 5 or 6 — they never render._
 
-_Table block: choose the header option first, then add a column per heading. Use 2 or 3 columns — more forces horizontal scrolling on a phone — and note that text inside a table is NOT machine translated while the rest of sf.gov is._
+_Table block: choose the header option first, then add a column per heading. Use 2 or 3 columns — more forces horizontal scrolling on a phone — and note that text inside a table is not machine translated while the rest of sf.gov is._
 
 **Body — Heading 2:**
 
@@ -1039,13 +1039,13 @@ Learn more about what conditions HHVC can inspect at [Find out if HHVC can inspe
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "Find out if HHVC can inspect the problem" → shape 5 — rich text Link tool → Internal link → "Learn what Healthy Housing and Vector Control can inspect"
+- "Find out if HHVC can inspect the problem" → Internal link → “Learn what Healthy Housing and Vector Control can inspect”
 
 ### Content — \`content\` [TYPE] — page not approved
 
-_Table block: choose the header option first, then add a column per heading. Use 2 or 3 columns — more forces horizontal scrolling on a phone — and note that text inside a table is NOT machine translated while the rest of sf.gov is._
+_Table block: choose the header option first, then add a column per heading. Use 2 or 3 columns — more forces horizontal scrolling on a phone — and note that text inside a table is not machine translated while the rest of sf.gov is._
 
-_Report has no page-card block (U15) — each of these becomes a hyperlink inside the Body rich text, and the card’s own description is dropped._
+_Report has no page-card block — each of these becomes a hyperlink inside the Body rich text, and the card’s own description is dropped._
 
 **Body — Heading 2:**
 
@@ -1069,12 +1069,12 @@ The notice for a specific case identifies:
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "Correct a violation and close your case" → shape 5 — rich text Link tool → Internal link → "Correct a violation and close your case"
-- "What happens after you report" → shape 5 — rich text Link tool → Internal link → "What happens after you report a housing or pest problem"
+- "Correct a violation and close your case" → Internal link → “Correct a violation and close your case”
+- "What happens after you report" → Internal link → “What happens after you report a housing or pest problem”
 
 ### Content — \`content\` [TYPE] — page not approved
 
-_Every Body block on this page can live in ONE Body field: Heading 2 auto-generates the table of contents and Heading 3 appears under "See all sections". Do not use Heading 4, 5 or 6 — they never render._
+_Every Body block on this page can go in one Body field: Heading 2 auto-generates the table of contents and Heading 3 appears under "See all sections". Do not use Heading 4, 5 or 6 — they never render._
 
 **Body — Heading 2:**
 
@@ -1086,11 +1086,11 @@ Section 609 establishes the Healthy Housing inspection program fee for eligible 
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "pay your Healthy Housing fee" → shape 5 — rich text Link tool → Internal link → "Pay your annual Healthy Housing fee for apartment buildings"
+- "pay your Healthy Housing fee" → Internal link → “Pay your annual Healthy Housing fee for apartment buildings”
 
 ### Promote → For search engines — \`promote\` [TYPE] — page not approved
 
-_The slug is REQUIRED and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
+_The slug is required and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
 
 **Slug (\`slug\`):**
 
@@ -1106,7 +1106,7 @@ Plain-language explanations of San Francisco Health Code Article 11 rules for ga
 
 ## Flags — resolve before saving — page not approved
 
-- \`sections.0.callout.text\` — U18 — Report’s content chooser offers Body and Table only, so this callout has no block of its own. Fold it into the Body rich text as a bolded lead-in; the component matrix claiming Callout: Yes for Report is wrong (O11).
+- \`sections.0.callout.text\` — Report’s content chooser offers Body and Table only, so this callout has no block of its own. Fold it into the Body rich text as a bolded lead-in.
 "
 `;
 
@@ -1155,9 +1155,9 @@ We never share your name or contact information.
 
 ### What to Do — \`what_to_do\` [TYPE] — page not approved
 
-_The mockup heading "What to do" is not typed anywhere — Karl's What to Do panel carries its own label. Each step below becomes one Section block._
+_The mockup heading “What to do” is not typed anywhere — Karl’s What to Do panel carries its own label. Each step below becomes one Section block._
 
-_A step with text, a button and a callout becomes ONE Section block whose Section specifics holds a Text, a Button link and a Callout as siblings — not fields on the step._
+_A step with text, a button and a callout becomes one Section block whose Section specifics holds a Text, a Button link and a Callout as siblings — not fields on the step._
 
 **Section 1 — Section title:**
 
@@ -1220,8 +1220,8 @@ Download our mobile app to report a problem and track your request. Available on
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "Health Code" → shape 5 — rich text Link tool → External link
-- "Learn more about the SF311 mobile app" → shape 5 — rich text Link tool → External link
+- "Health Code" → External link
+- "Learn more about the SF311 mobile app" → External link
 
 ### Accordion title and text — \`supporting_information\` [TYPE] — page not approved
 
@@ -1239,11 +1239,11 @@ It may take us a few weekdays to get back to you.
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "Bed bugs: prevent them, find them, and get ready for treatment" → shape 5 — rich text Link tool → Internal link → "Bed bugs: prevent them, find them, and get ready for treatment"
+- "Bed bugs: prevent them, find them, and get ready for treatment" → Internal link → “Bed bugs: prevent them, find them, and get ready for treatment”
 
 ### Related — \`related\` [CHOOSE] — page not approved
 
-_This block publishes the destination page’s title and a link, and NOTHING else. Choose the page and type no description._
+_This block publishes the destination page’s title and a link, and nothing else. Choose the page and type no description._
 
 1. Choose page: "What happens after you report a housing or pest problem" (\`afterReport\` → /sf.gov/information/what-happens-after-you-report-housing-pest-problem)
 2. Choose page: "Tenant rights when reporting housing conditions" (\`tenantRights\` → /sf.gov/information/tenant-rights-and-reporting-housing-conditions)
@@ -1269,7 +1269,7 @@ TDD/TTY 711 if you are deaf, hard of hearing, or have a speech disability
 
 ### Partner agencies — \`partner_agencies\` [CHOOSE] — page not approved
 
-_A page chooser restricted to Agency pages. These entries name real sf.gov department pages outside this mockup, so search Karl for each by title._
+_A page chooser restricted to Agency pages. These entries name real SF.gov department pages outside this mockup, so search Karl for each by title._
 
 1. Choose page: "311 Customer Service Center"
 2. Choose page: "Environmental Health"
@@ -1284,7 +1284,7 @@ _Disabled by design — a ConditionalReadOnlyFieldPanel. Never type into it._
 
 ### Promote → For search engines — \`promote\` [TYPE] — page not approved
 
-_The slug is REQUIRED and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
+_The slug is required and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
 
 **Slug (\`slug\`):**
 
@@ -1438,7 +1438,7 @@ If you rent, tell your landlord or building manager in writing right away. Bed b
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "Report bed bugs" → shape 5 — rich text Link tool → Internal link → "Report bed bugs"
+- "Report bed bugs" → Internal link → “Report bed bugs”
 
 ### Information section — \`information_section\` [TYPE] — page not approved
 
@@ -1462,7 +1462,7 @@ If you cannot do these steps because of a disability or a medical need, tell you
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "What to expect when your building is treated for pests" → shape 5 — rich text Link tool → Internal link → "What to expect when your building is treated for pests"
+- "What to expect when your building is treated for pests" → Internal link → “What to expect when your building is treated for pests”
 
 ### Information section — \`information_section\` [TYPE] — page not approved
 
@@ -1481,7 +1481,7 @@ Owners have more to do for bed bugs than for other pests. The duties for every t
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "What to expect when your building is treated for pests" → shape 5 — rich text Link tool → Internal link → "What to expect when your building is treated for pests"
+- "What to expect when your building is treated for pests" → Internal link → “What to expect when your building is treated for pests”
 
 ### Information section — \`information_section\` [TYPE] — page not approved
 
@@ -1502,12 +1502,12 @@ These guides come from the University of California Statewide Integrated Pest Ma
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "UC IPM: Bed bugs" → shape 5 — rich text Link tool → External link
-- "CDC: About bed bugs" → shape 5 — rich text Link tool → External link
-- "EPA: Bed bugs" → shape 5 — rich text Link tool → External link
-- "UC IPM: Hiring a pest control company" → shape 5 — rich text Link tool → External link
-- "SF Environment: Pest management in your home (PDF)" → shape 5 — rich text Link tool → External link
-- "UC IPM: Recursos en español" → shape 5 — rich text Link tool → External link
+- "UC IPM: Bed bugs" → External link
+- "CDC: About bed bugs" → External link
+- "EPA: Bed bugs" → External link
+- "UC IPM: Hiring a pest control company" → External link
+- "SF Environment: Pest management in your home (PDF)" → External link
+- "UC IPM: Recursos en español" → External link
 
 ### Topics — \`topics\` [TYPE] — page not approved
 
@@ -1515,7 +1515,7 @@ _topicTag is unmapped metadata — the stored values are Agency labels, not Topi
 
 ### Related — \`related\` [CHOOSE] — page not approved
 
-_This block publishes the destination page’s title and a link, and NOTHING else. Choose the page and type no description._
+_This block publishes the destination page’s title and a link, and nothing else. Choose the page and type no description._
 
 1. Choose page: "Report bed bugs" (\`bedBugReport\` → /sf.gov/report-bed-bugs)
 2. Choose page: "What to expect when your building is treated for pests" (\`pestTreatmentInfo\` → /sf.gov/information/what-to-expect-when-your-building-is-treated-for-pests)
@@ -1523,7 +1523,7 @@ _This block publishes the destination page’s title and a link, and NOTHING els
 
 ### Promote → For search engines — \`promote\` [TYPE] — page not approved
 
-_The slug is REQUIRED and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
+_The slug is required and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
 
 **Slug (\`slug\`):**
 
@@ -1675,7 +1675,7 @@ Owners must keep buildings free of pests and seal the gaps cockroaches use. Cock
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "Report cockroaches or other insects" → shape 5 — rich text Link tool → Internal link → "Report cockroaches or other insects"
+- "Report cockroaches or other insects" → Internal link → “Report cockroaches or other insects”
 
 ### Information section — \`information_section\` [TYPE] — page not approved
 
@@ -1695,11 +1695,11 @@ These guides come from the University of California Statewide Integrated Pest Ma
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "UC IPM: Cockroaches" → shape 5 — rich text Link tool → External link
-- "UC IPM: Understanding pesticides" → shape 5 — rich text Link tool → External link
-- "SF Environment: How can I control insect pests in my house?" → shape 5 — rich text Link tool → External link
-- "SF Environment: Pest management in your home (PDF)" → shape 5 — rich text Link tool → External link
-- "UC IPM: Recursos en español" → shape 5 — rich text Link tool → External link
+- "UC IPM: Cockroaches" → External link
+- "UC IPM: Understanding pesticides" → External link
+- "SF Environment: How can I control insect pests in my house?" → External link
+- "SF Environment: Pest management in your home (PDF)" → External link
+- "UC IPM: Recursos en español" → External link
 
 ### Topics — \`topics\` [TYPE] — page not approved
 
@@ -1707,7 +1707,7 @@ _topicTag is unmapped metadata — the stored values are Agency labels, not Topi
 
 ### Related — \`related\` [CHOOSE] — page not approved
 
-_This block publishes the destination page’s title and a link, and NOTHING else. Choose the page and type no description._
+_This block publishes the destination page’s title and a link, and nothing else. Choose the page and type no description._
 
 1. Choose page: "Report cockroaches or other insects" (\`insectsReport\` → /sf.gov/report-cockroaches-or-other-insects)
 2. Choose page: "Free IPM education workshop" (\`ipmEducation\` → /sf.gov/integrated-pest-management-education)
@@ -1715,7 +1715,7 @@ _This block publishes the destination page’s title and a link, and NOTHING els
 
 ### Promote → For search engines — \`promote\` [TYPE] — page not approved
 
-_The slug is REQUIRED and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
+_The slug is required and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
 
 **Slug (\`slug\`):**
 
@@ -1764,7 +1764,7 @@ Visit, mail, or call the Healthy Housing and Vector Control team.
 
 ⚠ Inferred mapping — verify the destination before saving.
 
-_Inferred mapping — the field map documents this panel only for supporting/flat sections. Transaction has no generic body stream and this is its only repeatable Title-and-text panel, so verify the destination before saving._
+_Inferred mapping — the field map documents this panel only for supporting sections. A Transaction page has no general body, and this is its only repeatable Title-and-text panel, so verify the destination before saving._
 
 **Title:**
 
@@ -1781,15 +1781,15 @@ Reporting a problem, checking a record, and paying a fee are all quicker without
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "Report garbage, clutter, or overgrown plants" → shape 5 — rich text Link tool → Internal link → "Report garbage, clutter, or overgrown plants"
-- "Find complaints and inspection records" → shape 5 — rich text Link tool → Internal link → "Find complaints and inspection records"
-- "Pay your annual Healthy Housing fee for apartment buildings" → shape 5 — rich text Link tool → Internal link → "Pay your annual Healthy Housing fee for apartment buildings"
+- "Report garbage, clutter, or overgrown plants" → Internal link → “Report garbage, clutter, or overgrown plants”
+- "Find complaints and inspection records" → Internal link → “Find complaints and inspection records”
+- "Pay your annual Healthy Housing fee for apartment buildings" → Internal link → “Pay your annual Healthy Housing fee for apartment buildings”
 
 ### Body — \`body\` [TYPE] — page not approved
 
 ⚠ Inferred mapping — verify the destination before saving.
 
-_Inferred mapping — the field map documents this panel only for supporting/flat sections. Transaction has no generic body stream and this is its only repeatable Title-and-text panel, so verify the destination before saving._
+_Inferred mapping — the field map documents this panel only for supporting sections. A Transaction page has no general body, and this is its only repeatable Title-and-text panel, so verify the destination before saving._
 
 **Title:**
 
@@ -1808,9 +1808,9 @@ PLACEHOLDER: the street address, floor, and public counter hours are not confirm
 
 ⚠ Inferred mapping — verify the destination before saving.
 
-_Inferred mapping — the field map documents this panel only for supporting/flat sections. Transaction has no generic body stream and this is its only repeatable Title-and-text panel, so verify the destination before saving._
+_Inferred mapping — the field map documents this panel only for supporting sections. A Transaction page has no general body, and this is its only repeatable Title-and-text panel, so verify the destination before saving._
 
-_This block publishes the destination page’s title and a link, and NOTHING else. Choose the page and type no description._
+_This block publishes the destination page’s title and a link, and nothing else. Choose the page and type no description._
 
 1. Choose page: "About Healthy Housing and Vector Control" (\`aboutHhvcTeam\` → /sf.gov/departments--healthy-housing-and-vector-control--about)
 2. Choose page: "Learn what Healthy Housing and Vector Control can inspect" (\`scopeInfo\` → /sf.gov/information/learn-what-hhvc-can-inspect)
@@ -1819,7 +1819,7 @@ _This block publishes the destination page’s title and a link, and NOTHING els
 
 ⚠ Inferred mapping — verify the destination before saving.
 
-_Inferred mapping — the field map documents this panel only for supporting/flat sections. Transaction has no generic body stream and this is its only repeatable Title-and-text panel, so verify the destination before saving._
+_Inferred mapping — the field map documents this panel only for supporting sections. A Transaction page has no general body, and this is its only repeatable Title-and-text panel, so verify the destination before saving._
 
 **Title:**
 
@@ -1839,7 +1839,7 @@ Most Healthy Housing services do not need a visit. Report a problem through 311,
 
 _Location has its own services field, like Agency — the field map calls that out specifically._
 
-_Inferred mapping — the field map documents this panel only for supporting/flat sections. Transaction has no generic body stream and this is its only repeatable Title-and-text panel, so verify the destination before saving._
+_Inferred mapping — the field map documents this panel only for supporting sections. A Transaction page has no general body, and this is its only repeatable Title-and-text panel, so verify the destination before saving._
 
 **Title:**
 
@@ -1847,7 +1847,7 @@ What you can do here
 
 ### Partner agencies — \`partner_agencies\` [CHOOSE] — page not approved
 
-_A page chooser restricted to Agency pages. These entries name real sf.gov department pages outside this mockup, so search Karl for each by title._
+_A page chooser restricted to Agency pages. These entries name real SF.gov department pages outside this mockup, so search Karl for each by title._
 
 1. Choose page: "Environmental Health"
 2. Choose page: "311 Customer Service Center"
@@ -1874,7 +1874,7 @@ Environmental Health — Healthy Housing and Vector Control
 
 ### Promote → For search engines — \`promote\` [TYPE] — page not approved
 
-_The slug is REQUIRED and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
+_The slug is required and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
 
 **Slug (\`slug\`):**
 
@@ -1890,7 +1890,7 @@ Visit, mail, or call the Healthy Housing and Vector Control team.
 
 ## Flags — resolve before saving — page not approved
 
-- \`sections.3.cards\` — The card-inheritance classifier returns "unknown" for this section, so whether these cards publish their own words or the destination page's is undecided. Its karl note reads: "Maps to the Services panel. Location has its own services field, like Agency — the field map calls that out specifically, which is why this is a Services sectio". Resolve it before typing anything from them.
+- \`sections.3.cards\` — It isn’t settled whether these cards publish their own text or the linked page’s. Ask the content team before typing anything from them.
 "
 `;
 
@@ -1951,9 +1951,9 @@ The link opens on the Department of Public Health website. You will leave SF.gov
 
 ### What to Do — \`what_to_do\` [TYPE] — page not approved
 
-_The mockup heading "What to do" is not typed anywhere — Karl's What to Do panel carries its own label. Each step below becomes one Section block._
+_The mockup heading “What to do” is not typed anywhere — Karl’s What to Do panel carries its own label. Each step below becomes one Section block._
 
-_A step with text, a button and a callout becomes ONE Section block whose Section specifics holds a Text, a Button link and a Callout as siblings — not fields on the step._
+_A step with text, a button and a callout becomes one Section block whose Section specifics holds a Text, a Button link and a Callout as siblings — not fields on the step._
 
 **Section 1 — Section title:**
 
@@ -1975,7 +1975,7 @@ External URL → https://sfdph.org/dph/EH/ResidentialHotels/default.asp
 
 ⚠ Inferred mapping — verify the destination before saving.
 
-_Inferred mapping — the field map documents this panel only for supporting/flat sections. Transaction has no generic body stream and this is its only repeatable Title-and-text panel, so verify the destination before saving._
+_Inferred mapping — the field map documents this panel only for supporting sections. A Transaction page has no general body, and this is its only repeatable Title-and-text panel, so verify the destination before saving._
 
 **Title:**
 
@@ -1991,7 +1991,7 @@ Use this page for records about a residential hotel, SRO, or shelter. For a stan
 
 ### Related — \`related\` [CHOOSE] — page not approved
 
-_This block publishes the destination page’s title and a link, and NOTHING else. Choose the page and type no description._
+_This block publishes the destination page’s title and a link, and nothing else. Choose the page and type no description._
 
 1. Choose page: "Find complaints and inspection records" (\`findRecords\` → /sf.gov/find-complaints-and-inspection-records)
 2. Choose page: "Healthy housing conditions" (\`healthyHousingTopic\` → /sf.gov/topics--healthy-housing-conditions)
@@ -2000,7 +2000,7 @@ _This block publishes the destination page’s title and a link, and NOTHING els
 
 ### Partner agencies — \`partner_agencies\` [CHOOSE] — page not approved
 
-_A page chooser restricted to Agency pages. These entries name real sf.gov department pages outside this mockup, so search Karl for each by title._
+_A page chooser restricted to Agency pages. These entries name real SF.gov department pages outside this mockup, so search Karl for each by title._
 
 1. Choose page: "Department of Public Health"
 
@@ -2014,7 +2014,7 @@ _Disabled by design — a ConditionalReadOnlyFieldPanel. Never type into it._
 
 ### Promote → For search engines — \`promote\` [TYPE] — page not approved
 
-_The slug is REQUIRED and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
+_The slug is required and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
 
 **Slug (\`slug\`):**
 
@@ -2087,9 +2087,9 @@ The link opens on the Department of Public Health website. You will leave SF.gov
 
 ### What to Do — \`what_to_do\` [TYPE] — page not approved
 
-_The mockup heading "What to do" is not typed anywhere — Karl's What to Do panel carries its own label. Each step below becomes one Section block._
+_The mockup heading “What to do” is not typed anywhere — Karl’s What to Do panel carries its own label. Each step below becomes one Section block._
 
-_A step with text, a button and a callout becomes ONE Section block whose Section specifics holds a Text, a Button link and a Callout as siblings — not fields on the step._
+_A step with text, a button and a callout becomes one Section block whose Section specifics holds a Text, a Button link and a Callout as siblings — not fields on the step._
 
 **Section 1 — Section title:**
 
@@ -2111,13 +2111,13 @@ External URL → https://xnet.sfdph.org:8443/ords/eeop/f?p=119:1
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "Healthy Housing and Vector Control" → shape 5 — rich text Link tool → Internal link → "Healthy Housing and Vector Control"
+- "Healthy Housing and Vector Control" → Internal link → “Healthy Housing and Vector Control”
 
 ### Custom Section — \`custom_section\` [TYPE] — page not approved
 
 ⚠ Inferred mapping — verify the destination before saving.
 
-_Inferred mapping — the field map documents this panel only for supporting/flat sections. Transaction has no generic body stream and this is its only repeatable Title-and-text panel, so verify the destination before saving._
+_Inferred mapping — the field map documents this panel only for supporting sections. A Transaction page has no general body, and this is its only repeatable Title-and-text panel, so verify the destination before saving._
 
 **Title:**
 
@@ -2136,21 +2136,21 @@ The tool shows about five years of investigated complaint and inspection activit
 
 ### Related — \`related\` [CHOOSE] — page not approved
 
-_This block publishes the destination page’s title and a link, and NOTHING else. Choose the page and type no description._
+_This block publishes the destination page’s title and a link, and nothing else. Choose the page and type no description._
 
 1. Choose page: "Report rats or mice" (\`rodentsReport\` → /sf.gov/report-rats-or-mice)
 2. Choose page: "What happens after you report a housing or pest problem" (\`afterReport\` → /sf.gov/information/what-happens-after-you-report-housing-pest-problem)
 
 ### Related — \`related\` [CHOOSE] — page not approved
 
-_This block publishes the destination page’s title and a link, and NOTHING else. Choose the page and type no description._
+_This block publishes the destination page’s title and a link, and nothing else. Choose the page and type no description._
 
 1. Choose page: "Healthy housing conditions" (\`healthyHousingTopic\` → /sf.gov/topics--healthy-housing-conditions)
 2. Choose page: "Find residential hotel and shelter records" (\`findHotelRecords\` → /sf.gov/find-residential-hotel-and-shelter-records)
 
 ### Partner agencies — \`partner_agencies\` [CHOOSE] — page not approved
 
-_A page chooser restricted to Agency pages. These entries name real sf.gov department pages outside this mockup, so search Karl for each by title._
+_A page chooser restricted to Agency pages. These entries name real SF.gov department pages outside this mockup, so search Karl for each by title._
 
 1. Choose page: "Department of Public Health"
 
@@ -2164,7 +2164,7 @@ _Disabled by design — a ConditionalReadOnlyFieldPanel. Never type into it._
 
 ### Promote → For search engines — \`promote\` [TYPE] — page not approved
 
-_The slug is REQUIRED and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
+_The slug is required and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
 
 **Slug (\`slug\`):**
 
@@ -2233,14 +2233,14 @@ If stored items block an exit or could start a fire, the Fire Marshal can help m
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "Get help from Adult Protective Services" → shape 5 — rich text Link tool → External link
-- "Report a fire safety concern" → shape 5 — rich text Link tool → External link
+- "Get help from Adult Protective Services" → External link
+- "Report a fire safety concern" → External link
 
 ### What to Do — \`what_to_do\` [TYPE] — page not approved
 
-_The mockup heading "What to do" is not typed anywhere — Karl's What to Do panel carries its own label. Each step below becomes one Section block._
+_The mockup heading “What to do” is not typed anywhere — Karl’s What to Do panel carries its own label. Each step below becomes one Section block._
 
-_A step with text, a button and a callout becomes ONE Section block whose Section specifics holds a Text, a Button link and a Callout as siblings — not fields on the step._
+_A step with text, a button and a callout becomes one Section block whose Section specifics holds a Text, a Button link and a Callout as siblings — not fields on the step._
 
 **Section 1 — Section title:**
 
@@ -2297,8 +2297,8 @@ Download our mobile app to report a problem and track your request. Available on
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "Health Code" → shape 5 — rich text Link tool → External link
-- "Learn more about the SF311 mobile app" → shape 5 — rich text Link tool → External link
+- "Health Code" → External link
+- "Learn more about the SF311 mobile app" → External link
 
 ### Accordion title and text — \`supporting_information\` [TYPE] — page not approved
 
@@ -2316,7 +2316,7 @@ It may take us a few weekdays to get back to you.
 
 ### Related — \`related\` [CHOOSE] — page not approved
 
-_This block publishes the destination page’s title and a link, and NOTHING else. Choose the page and type no description._
+_This block publishes the destination page’s title and a link, and nothing else. Choose the page and type no description._
 
 1. Choose page: "What happens after you report a housing or pest problem" (\`afterReport\` → /sf.gov/information/what-happens-after-you-report-housing-pest-problem)
 2. Choose page: "Tenant rights when reporting housing conditions" (\`tenantRights\` → /sf.gov/information/tenant-rights-and-reporting-housing-conditions)
@@ -2341,7 +2341,7 @@ TDD/TTY 711 if you are deaf, hard of hearing, or have a speech disability
 
 ### Partner agencies — \`partner_agencies\` [CHOOSE] — page not approved
 
-_A page chooser restricted to Agency pages. These entries name real sf.gov department pages outside this mockup, so search Karl for each by title._
+_A page chooser restricted to Agency pages. These entries name real SF.gov department pages outside this mockup, so search Karl for each by title._
 
 1. Choose page: "311 Customer Service Center"
 2. Choose page: "Environmental Health"
@@ -2356,7 +2356,7 @@ _Disabled by design — a ConditionalReadOnlyFieldPanel. Never type into it._
 
 ### Promote → For search engines — \`promote\` [TYPE] — page not approved
 
-_The slug is REQUIRED and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
+_The slug is required and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
 
 **Slug (\`slug\`):**
 
@@ -2477,14 +2477,14 @@ Guides and forms
 
 ### Partner agencies — \`partner_agencies\` [CHOOSE] — page not approved
 
-_A page chooser restricted to Agency pages. These entries name real sf.gov department pages outside this mockup, so search Karl for each by title._
+_A page chooser restricted to Agency pages. These entries name real SF.gov department pages outside this mockup, so search Karl for each by title._
 
 1. Choose page: "Department of Public Health"
 2. Choose page: "Environmental Health"
 
 ### Promote → For search engines — \`promote\` [TYPE] — page not approved
 
-_The slug is REQUIRED and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
+_The slug is required and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
 
 **Slug (\`slug\`):**
 
@@ -2500,15 +2500,15 @@ Report housing health problems in San Francisco, look up records, and find guide
 
 ## Flags — resolve before saving — page not approved
 
-- \`sections.1.cards\` — The card-inheritance classifier returns "unknown" for this section, so whether these cards publish their own words or the destination page's is undecided. Its karl note reads: "Maps to a Services block (Title = this heading, Links = the cards). The Pests half of the report group (Decided): the 5 pest condition pages (report regroup, co". Resolve it before typing anything from them.
-- \`sections.2.cards\` — The card-inheritance classifier returns "unknown" for this section, so whether these cards publish their own words or the destination page's is undecided. Its karl note reads: "Maps to a Services block. The Sanitation half of the report group (Decided): the 4 sanitation condition pages (report regroup, completed 2026-11-25). Animal was". Resolve it before typing anything from them.
-- \`sections.3.cards\` — The card-inheritance classifier returns "unknown" for this section, so whether these cards publish their own words or the destination page's is undecided. Its karl note reads: "Maps to a Services block. Topic tab, suggested structure item 2, with the tenant Information page added beside the owner steps.". Resolve it before typing anything from them.
-- \`sections.4.cards\` — The card-inheritance classifier returns "unknown" for this section, so whether these cards publish their own words or the destination page's is undecided. Its karl note reads: "Maps to a Services block. Topic tab, suggested structure item 3. The owner-duty pages are listed separately until their merge is decided.". Resolve it before typing anything from them.
-- \`sections.5.cards\` — The card-inheritance classifier returns "unknown" for this section, so whether these cards publish their own words or the destination page's is undecided. Its karl note reads: "Maps to a Services block. Holds what the retired Look up building records Resource Collection listed: the three lookup Transactions and the public records reque". Resolve it before typing anything from them.
-- \`sections.6.cards\` — The card-inheritance classifier returns "unknown" for this section, so whether these cards publish their own words or the destination page's is undecided. Its karl note reads: "Maps to a Resources block. Topic tab, suggested structure item 5: the pages that explain how reporting works. Cut from 10 cards to 5 on 2026-11-26 (page review)". Resolve it before typing anything from them.
-- \`sections.7.cards\` — The card-inheritance classifier returns "unknown" for this section, so whether these cards publish their own words or the destination page's is undecided. Its karl note reads: "Maps to a Resources block (Title = this heading, Links = the cards). Split out of Learn more on 2026-11-26 (page review): the two programs and two free workshop". Resolve it before typing anything from them.
-- \`sections.8.cards\` — The card-inheritance classifier returns "unknown" for this section, so whether these cards publish their own words or the destination page's is undecided. Its karl note reads: "Maps to a Resources block (Title = this heading, Links = the cards). The five community-education Information pages ported from HHVC_manager_review_current_tool". Resolve it before typing anything from them.
-- \`sections.9.cards\` — The card-inheritance classifier returns "unknown" for this section, so whether these cards publish their own words or the destination page's is undecided. Its karl note reads: "Maps to a Resources block of External links. Carries every outside document and site the retired Healthy housing and pest resources collection linked, so the fo". Resolve it before typing anything from them.
+- \`sections.1.cards\` — It isn’t settled whether these cards publish their own text or the linked page’s. Ask the content team before typing anything from them.
+- \`sections.2.cards\` — It isn’t settled whether these cards publish their own text or the linked page’s. Ask the content team before typing anything from them.
+- \`sections.3.cards\` — It isn’t settled whether these cards publish their own text or the linked page’s. Ask the content team before typing anything from them.
+- \`sections.4.cards\` — It isn’t settled whether these cards publish their own text or the linked page’s. Ask the content team before typing anything from them.
+- \`sections.5.cards\` — It isn’t settled whether these cards publish their own text or the linked page’s. Ask the content team before typing anything from them.
+- \`sections.6.cards\` — It isn’t settled whether these cards publish their own text or the linked page’s. Ask the content team before typing anything from them.
+- \`sections.7.cards\` — It isn’t settled whether these cards publish their own text or the linked page’s. Ask the content team before typing anything from them.
+- \`sections.8.cards\` — It isn’t settled whether these cards publish their own text or the linked page’s. Ask the content team before typing anything from them.
+- \`sections.9.cards\` — It isn’t settled whether these cards publish their own text or the linked page’s. Ask the content team before typing anything from them.
 "
 `;
 
@@ -2565,16 +2565,16 @@ Mites often come with rats, mice, or pigeons. If you see those too, use [Report 
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "Report garbage, clutter, or overgrown plants" → shape 5 — rich text Link tool → Internal link → "Report garbage, clutter, or overgrown plants"
-- "Report animal waste on a property" → shape 5 — rich text Link tool → Internal link → "Report animal waste on a property"
-- "Report rats or mice" → shape 5 — rich text Link tool → Internal link → "Report rats or mice"
-- "Report pigeon droppings, nesting, or feeding" → shape 5 — rich text Link tool → Internal link → "Report pigeon droppings, nesting, or feeding"
+- "Report garbage, clutter, or overgrown plants" → Internal link → “Report garbage, clutter, or overgrown plants”
+- "Report animal waste on a property" → Internal link → “Report animal waste on a property”
+- "Report rats or mice" → Internal link → “Report rats or mice”
+- "Report pigeon droppings, nesting, or feeding" → Internal link → “Report pigeon droppings, nesting, or feeding”
 
 ### What to Do — \`what_to_do\` [TYPE] — page not approved
 
-_The mockup heading "What to do" is not typed anywhere — Karl's What to Do panel carries its own label. Each step below becomes one Section block._
+_The mockup heading “What to do” is not typed anywhere — Karl’s What to Do panel carries its own label. Each step below becomes one Section block._
 
-_A step with text, a button and a callout becomes ONE Section block whose Section specifics holds a Text, a Button link and a Callout as siblings — not fields on the step._
+_A step with text, a button and a callout becomes one Section block whose Section specifics holds a Text, a Button link and a Callout as siblings — not fields on the step._
 
 **Section 1 — Section title:**
 
@@ -2642,10 +2642,10 @@ PLACEHOLDER: what happens when the nest is on private property.
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "Health Code" → shape 5 — rich text Link tool → External link
-- "Report bed bugs" → shape 5 — rich text Link tool → Internal link → "Report bed bugs"
-- "Report mosquitoes or standing water" → shape 5 — rich text Link tool → Internal link → "Report mosquitoes or standing water"
-- "Learn more about the SF311 mobile app" → shape 5 — rich text Link tool → External link
+- "Health Code" → External link
+- "Report bed bugs" → Internal link → “Report bed bugs”
+- "Report mosquitoes or standing water" → Internal link → “Report mosquitoes or standing water”
+- "Learn more about the SF311 mobile app" → External link
 
 ### Accordion title and text — \`supporting_information\` [TYPE] — page not approved
 
@@ -2662,7 +2662,7 @@ It may take us a few weekdays to get back to you.
 
 ### Related — \`related\` [CHOOSE] — page not approved
 
-_This block publishes the destination page’s title and a link, and NOTHING else. Choose the page and type no description._
+_This block publishes the destination page’s title and a link, and nothing else. Choose the page and type no description._
 
 1. Choose page: "What happens after you report a housing or pest problem" (\`afterReport\` → /sf.gov/information/what-happens-after-you-report-housing-pest-problem)
 2. Choose page: "Tenant rights when reporting housing conditions" (\`tenantRights\` → /sf.gov/information/tenant-rights-and-reporting-housing-conditions)
@@ -2687,7 +2687,7 @@ TDD/TTY 711 if you are deaf, hard of hearing, or have a speech disability
 
 ### Partner agencies — \`partner_agencies\` [CHOOSE] — page not approved
 
-_A page chooser restricted to Agency pages. These entries name real sf.gov department pages outside this mockup, so search Karl for each by title._
+_A page chooser restricted to Agency pages. These entries name real SF.gov department pages outside this mockup, so search Karl for each by title._
 
 1. Choose page: "311 Customer Service Center"
 2. Choose page: "Environmental Health"
@@ -2702,7 +2702,7 @@ _Disabled by design — a ConditionalReadOnlyFieldPanel. Never type into it._
 
 ### Promote → For search engines — \`promote\` [TYPE] — page not approved
 
-_The slug is REQUIRED and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
+_The slug is required and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
 
 **Slug (\`slug\`):**
 
@@ -2741,7 +2741,7 @@ _U6 — supply the parent Agency page by hand; the mockup has no field for it._
 
 ### Content — \`content\` [TYPE] — page not approved
 
-_Every Body block on this page can live in ONE Body field: Heading 2 auto-generates the table of contents and Heading 3 appears under "See all sections". Do not use Heading 4, 5 or 6 — they never render._
+_Every Body block on this page can go in one Body field: Heading 2 auto-generates the table of contents and Heading 3 appears under "See all sections". Do not use Heading 4, 5 or 6 — they never render._
 
 **Body — Heading 2:**
 
@@ -2757,9 +2757,9 @@ This summary covers Healthy Housing and Vector Control inspections carried out u
 
 ### Content — \`content\` [TYPE] — page not approved
 
-_Every Body block on this page can live in ONE Body field: Heading 2 auto-generates the table of contents and Heading 3 appears under "See all sections". Do not use Heading 4, 5 or 6 — they never render._
+_Every Body block on this page can go in one Body field: Heading 2 auto-generates the table of contents and Heading 3 appears under "See all sections". Do not use Heading 4, 5 or 6 — they never render._
 
-_Table block: choose the header option first, then add a column per heading. Use 2 or 3 columns — more forces horizontal scrolling on a phone — and note that text inside a table is NOT machine translated while the rest of sf.gov is._
+_Table block: choose the header option first, then add a column per heading. Use 2 or 3 columns — more forces horizontal scrolling on a phone — and note that text inside a table is not machine translated while the rest of sf.gov is._
 
 **Body — Heading 2:**
 
@@ -2774,9 +2774,9 @@ Inspections by outcome
 
 ### Content — \`content\` [TYPE] — page not approved
 
-_Every Body block on this page can live in ONE Body field: Heading 2 auto-generates the table of contents and Heading 3 appears under "See all sections". Do not use Heading 4, 5 or 6 — they never render._
+_Every Body block on this page can go in one Body field: Heading 2 auto-generates the table of contents and Heading 3 appears under "See all sections". Do not use Heading 4, 5 or 6 — they never render._
 
-_Table block: choose the header option first, then add a column per heading. Use 2 or 3 columns — more forces horizontal scrolling on a phone — and note that text inside a table is NOT machine translated while the rest of sf.gov is._
+_Table block: choose the header option first, then add a column per heading. Use 2 or 3 columns — more forces horizontal scrolling on a phone — and note that text inside a table is not machine translated while the rest of sf.gov is._
 
 **Body — Heading 2:**
 
@@ -2792,9 +2792,9 @@ Violations by condition
 
 ### Content — \`content\` [TYPE] — page not approved
 
-_Every Body block on this page can live in ONE Body field: Heading 2 auto-generates the table of contents and Heading 3 appears under "See all sections". Do not use Heading 4, 5 or 6 — they never render._
+_Every Body block on this page can go in one Body field: Heading 2 auto-generates the table of contents and Heading 3 appears under "See all sections". Do not use Heading 4, 5 or 6 — they never render._
 
-_Table block: choose the header option first, then add a column per heading. Use 2 or 3 columns — more forces horizontal scrolling on a phone — and note that text inside a table is NOT machine translated while the rest of sf.gov is._
+_Table block: choose the header option first, then add a column per heading. Use 2 or 3 columns — more forces horizontal scrolling on a phone — and note that text inside a table is not machine translated while the rest of sf.gov is._
 
 **Body — Heading 2:**
 
@@ -2806,7 +2806,7 @@ Where inspections happened
 
 ### Content — \`content\` [TYPE] — page not approved
 
-_Every Body block on this page can live in ONE Body field: Heading 2 auto-generates the table of contents and Heading 3 appears under "See all sections". Do not use Heading 4, 5 or 6 — they never render._
+_Every Body block on this page can go in one Body field: Heading 2 auto-generates the table of contents and Heading 3 appears under "See all sections". Do not use Heading 4, 5 or 6 — they never render._
 
 **Body — Heading 2:**
 
@@ -2823,12 +2823,12 @@ A rise in violations can mean conditions worsened, or that more people reported 
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "Find complaints and inspection records" → shape 5 — rich text Link tool → Internal link → "Find complaints and inspection records"
-- "Make a public records request" → shape 5 — rich text Link tool → Internal link → "Make a public records request"
+- "Find complaints and inspection records" → Internal link → “Find complaints and inspection records”
+- "Make a public records request" → Internal link → “Make a public records request”
 
 ### Content — \`content\` [TYPE] — page not approved
 
-_Report has no page-card block (U15) — each of these becomes a hyperlink inside the Body rich text, and the card’s own description is dropped._
+_Report has no page-card block — each of these becomes a hyperlink inside the Body rich text, and the card’s own description is dropped._
 
 **Body — Heading 2:**
 
@@ -2836,19 +2836,19 @@ Related pages
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "Health Code Article 11 in plain language" → shape 5 — rich text Link tool → Internal link → "Health Code Article 11 in plain language"
-- "Find complaints and inspection records" → shape 5 — rich text Link tool → Internal link → "Find complaints and inspection records"
-- "Learn what Healthy Housing and Vector Control can inspect" → shape 5 — rich text Link tool → Internal link → "Learn what Healthy Housing and Vector Control can inspect"
+- "Health Code Article 11 in plain language" → Internal link → “Health Code Article 11 in plain language”
+- "Find complaints and inspection records" → Internal link → “Find complaints and inspection records”
+- "Learn what Healthy Housing and Vector Control can inspect" → Internal link → “Learn what Healthy Housing and Vector Control can inspect”
 
 ### Partner agencies — \`partner_agencies\` [CHOOSE] — page not approved
 
-_A page chooser restricted to Agency pages. These entries name real sf.gov department pages outside this mockup, so search Karl for each by title._
+_A page chooser restricted to Agency pages. These entries name real SF.gov department pages outside this mockup, so search Karl for each by title._
 
 1. Choose page: "Environmental Health"
 
 ### Promote → For search engines — \`promote\` [TYPE] — page not approved
 
-_The slug is REQUIRED and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
+_The slug is required and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
 
 **Slug (\`slug\`):**
 
@@ -2913,9 +2913,9 @@ The exact lookup tool and destination have not been confirmed yet.
 
 ### What to Do — \`what_to_do\` [TYPE] — page not approved
 
-_The mockup heading "What to do" is not typed anywhere — Karl's What to Do panel carries its own label. Each step below becomes one Section block._
+_The mockup heading “What to do” is not typed anywhere — Karl’s What to Do panel carries its own label. Each step below becomes one Section block._
 
-_A step with text, a button and a callout becomes ONE Section block whose Section specifics holds a Text, a Button link and a Callout as siblings — not fields on the step._
+_A step with text, a button and a callout becomes one Section block whose Section specifics holds a Text, a Button link and a Callout as siblings — not fields on the step._
 
 **Section 1 — Section title:**
 
@@ -2941,13 +2941,13 @@ This button is a placeholder until HHVC confirms the real lookup tool and entry 
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "Healthy Housing and Vector Control" → shape 5 — rich text Link tool → Internal link → "Healthy Housing and Vector Control"
+- "Healthy Housing and Vector Control" → Internal link → “Healthy Housing and Vector Control”
 
 ### Custom Section — \`custom_section\` [TYPE] — page not approved
 
 ⚠ Inferred mapping — verify the destination before saving.
 
-_Inferred mapping — the field map documents this panel only for supporting/flat sections. Transaction has no generic body stream and this is its only repeatable Title-and-text panel, so verify the destination before saving._
+_Inferred mapping — the field map documents this panel only for supporting sections. A Transaction page has no general body, and this is its only repeatable Title-and-text panel, so verify the destination before saving._
 
 **Title:**
 
@@ -2959,7 +2959,7 @@ Healthy Housing and Vector Control assigns inspectors by neighborhood. Find cont
 
 ### Related — \`related\` [CHOOSE] — page not approved
 
-_This block publishes the destination page’s title and a link, and NOTHING else. Choose the page and type no description._
+_This block publishes the destination page’s title and a link, and nothing else. Choose the page and type no description._
 
 1. Choose page: "Healthy housing conditions" (\`healthyHousingTopic\` → /sf.gov/topics--healthy-housing-conditions)
 2. Choose page: "Find complaints and inspection records" (\`findRecords\` → /sf.gov/find-complaints-and-inspection-records)
@@ -2974,7 +2974,7 @@ _Disabled by design — a ConditionalReadOnlyFieldPanel. Never type into it._
 
 ### Promote → For search engines — \`promote\` [TYPE] — page not approved
 
-_The slug is REQUIRED and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
+_The slug is required and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
 
 **Slug (\`slug\`):**
 
@@ -3059,7 +3059,7 @@ External URL → https://www.sf311.org/
 
 ### Top facts — \`facts_title + fact_items\` [TYPE] — page not approved
 
-_Fact items carry no reviewer overlay — this tool records no edit for them, so these are the authored values rather than reviewed ones._
+_Fact items can’t be edited in this review, so these are the authored values rather than reviewed ones._
 
 **Facts title:**
 
@@ -3118,7 +3118,7 @@ Sessions are for adult residents and community members. [Healthy Housing and Vec
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "Healthy Housing and Vector Control" → shape 5 — rich text Link tool → Internal link → "Healthy Housing and Vector Control"
+- "Healthy Housing and Vector Control" → Internal link → “Healthy Housing and Vector Control”
 
 ### Additional content — \`additional_content\` [TYPE] — page not approved
 
@@ -3157,11 +3157,11 @@ See [Integrated pest management for property owners and managers](ownerGuidance)
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "Integrated pest management for property owners and managers" → shape 5 — rich text Link tool → Internal link → "Integrated pest management for property owners and managers"
+- "Integrated pest management for property owners and managers" → Internal link → “Integrated pest management for property owners and managers”
 
 ### Related — \`related_links\` [CHOOSE] — page not approved
 
-_This block publishes the destination page’s title and a link, and NOTHING else. Choose the page and type no description._
+_This block publishes the destination page’s title and a link, and nothing else. Choose the page and type no description._
 
 1. Choose page: "Integrated pest management for property owners and managers" (\`ownerGuidance\` → /sf.gov/information/integrated-pest-management-for-property-owners-and-managers)
 2. Choose page: "Free mosquito education workshop" (\`mosquitoWorkshop\` → /sf.gov/mosquito-education-workshop)
@@ -3185,7 +3185,7 @@ Environmental Health — Healthy Housing and Vector Control
 
 ### Promote → For search engines — \`promote\` [TYPE] — page not approved
 
-_The slug is REQUIRED and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
+_The slug is required and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
 
 **Slug (\`slug\`):**
 
@@ -3254,7 +3254,7 @@ You do not need a written guide to get help. Interpretation is available when yo
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "Tenant rights when reporting housing conditions" → shape 5 — rich text Link tool → Internal link → "Tenant rights when reporting housing conditions"
+- "Tenant rights when reporting housing conditions" → Internal link → “Tenant rights when reporting housing conditions”
 
 ### Body — \`body\` [TYPE] — page not approved
 
@@ -3306,14 +3306,14 @@ _topicTag is unmapped metadata — the stored values are Agency labels, not Topi
 
 ### Partner agencies — \`partner_agencies\` [CHOOSE] — page not approved
 
-_A page chooser restricted to Agency pages. These entries name real sf.gov department pages outside this mockup, so search Karl for each by title._
+_A page chooser restricted to Agency pages. These entries name real SF.gov department pages outside this mockup, so search Karl for each by title._
 
 1. Choose page: "311 Customer Service Center"
 2. Choose page: "Environmental Health"
 
 ### Promote → For search engines — \`promote\` [TYPE] — page not approved
 
-_The slug is REQUIRED and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
+_The slug is required and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
 
 **Slug (\`slug\`):**
 
@@ -3329,7 +3329,7 @@ Get pest, mold, and tenant rights guides in a language besides English.
 
 ## Flags — resolve before saving — page not approved
 
-- \`sections.4.cards\` — The card-inheritance classifier returns "unknown" for this section, so whether these cards publish their own words or the destination page's is undecided. Its karl note reads: "Maps to the Custom section or to Related, depending on how Digital Services renders a card group here. Cards publish the destination page’s own title.". Resolve it before typing anything from them.
+- \`sections.4.cards\` — It isn’t settled whether these cards publish their own text or the linked page’s. Ask the content team before typing anything from them.
 "
 `;
 
@@ -3386,9 +3386,9 @@ The Department of Building Inspection handles mold caused by a leak from a pipe,
 
 ### What to Do — \`what_to_do\` [TYPE] — page not approved
 
-_The mockup heading "What to do" is not typed anywhere — Karl's What to Do panel carries its own label. Each step below becomes one Section block._
+_The mockup heading “What to do” is not typed anywhere — Karl’s What to Do panel carries its own label. Each step below becomes one Section block._
 
-_A step with text, a button and a callout becomes ONE Section block whose Section specifics holds a Text, a Button link and a Callout as siblings — not fields on the step._
+_A step with text, a button and a callout becomes one Section block whose Section specifics holds a Text, a Button link and a Callout as siblings — not fields on the step._
 
 **Section 1 — Section title:**
 
@@ -3472,8 +3472,8 @@ Download our mobile app to report a problem and track your request. Available on
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "Health Code" → shape 5 — rich text Link tool → External link
-- "Learn more about the SF311 mobile app" → shape 5 — rich text Link tool → External link
+- "Health Code" → External link
+- "Learn more about the SF311 mobile app" → External link
 
 ### Accordion title and text — \`supporting_information\` [TYPE] — page not approved
 
@@ -3489,7 +3489,7 @@ It may take us a few weekdays to get back to you.
 
 ### Related — \`related\` [CHOOSE] — page not approved
 
-_This block publishes the destination page’s title and a link, and NOTHING else. Choose the page and type no description._
+_This block publishes the destination page’s title and a link, and nothing else. Choose the page and type no description._
 
 1. Choose page: "What happens after you report a housing or pest problem" (\`afterReport\` → /sf.gov/information/what-happens-after-you-report-housing-pest-problem)
 2. Choose page: "Tenant rights when reporting housing conditions" (\`tenantRights\` → /sf.gov/information/tenant-rights-and-reporting-housing-conditions)
@@ -3514,7 +3514,7 @@ TDD/TTY 711 if you are deaf, hard of hearing, or have a speech disability
 
 ### Partner agencies — \`partner_agencies\` [CHOOSE] — page not approved
 
-_A page chooser restricted to Agency pages. These entries name real sf.gov department pages outside this mockup, so search Karl for each by title._
+_A page chooser restricted to Agency pages. These entries name real SF.gov department pages outside this mockup, so search Karl for each by title._
 
 1. Choose page: "311 Customer Service Center"
 2. Choose page: "Environmental Health"
@@ -3529,7 +3529,7 @@ _Disabled by design — a ConditionalReadOnlyFieldPanel. Never type into it._
 
 ### Promote → For search engines — \`promote\` [TYPE] — page not approved
 
-_The slug is REQUIRED and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
+_The slug is required and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
 
 **Slug (\`slug\`):**
 
@@ -3600,14 +3600,14 @@ _topicTag is unmapped metadata — the stored values are Agency labels, not Topi
 
 ### Related — \`related\` [CHOOSE] — page not approved
 
-_This block publishes the destination page’s title and a link, and NOTHING else. Choose the page and type no description._
+_This block publishes the destination page’s title and a link, and nothing else. Choose the page and type no description._
 
 1. Choose page: "Free mosquito education workshop" (\`mosquitoWorkshop\` → /sf.gov/mosquito-education-workshop)
 2. Choose page: "Report mosquitoes or standing water" (\`mosquitoReport\` → /sf.gov/report-mosquitoes-or-standing-water)
 
 ### Promote → For search engines — \`promote\` [TYPE] — page not approved
 
-_The slug is REQUIRED and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
+_The slug is required and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
 
 **Slug (\`slug\`):**
 
@@ -3623,9 +3623,9 @@ San Francisco mosquito control, catch-basin treatment, and how to report standin
 
 ## Unmapped — no documented Karl destination
 
-Nothing below has a field to be typed into. It is listed rather than dropped, because an absence reads as "there was nothing there".
+Nothing below has a field to be typed into.
 
-- \`sections.2.cards\` — \`cards\` on this section reached no panel in the Information inventory.
+- \`sections.2.cards\` — This part of the section has no panel on Information pages.
 "
 `;
 
@@ -3682,9 +3682,9 @@ To find the water source, an inspector may need to enter a yard or property. Inc
 
 ### What to Do — \`what_to_do\` [TYPE] — page not approved
 
-_The mockup heading "What to do" is not typed anywhere — Karl's What to Do panel carries its own label. Each step below becomes one Section block._
+_The mockup heading “What to do” is not typed anywhere — Karl’s What to Do panel carries its own label. Each step below becomes one Section block._
 
-_A step with text, a button and a callout becomes ONE Section block whose Section specifics holds a Text, a Button link and a Callout as siblings — not fields on the step._
+_A step with text, a button and a callout becomes one Section block whose Section specifics holds a Text, a Button link and a Callout as siblings — not fields on the step._
 
 **Section 1 — Section title:**
 
@@ -3754,8 +3754,8 @@ External URL → https://westnile.ca.gov/report
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "Health Code" → shape 5 — rich text Link tool → External link
-- "Learn more about the SF311 mobile app" → shape 5 — rich text Link tool → External link
+- "Health Code" → External link
+- "Learn more about the SF311 mobile app" → External link
 
 ### Accordion title and text — \`supporting_information\` [TYPE] — page not approved
 
@@ -3773,7 +3773,7 @@ It may take us a few weekdays to get back to you.
 
 ### Related — \`related\` [CHOOSE] — page not approved
 
-_This block publishes the destination page’s title and a link, and NOTHING else. Choose the page and type no description._
+_This block publishes the destination page’s title and a link, and nothing else. Choose the page and type no description._
 
 1. Choose page: "Mosquito Control Program" (\`mosquitoControl\` → /sf.gov/mosquito-control-program)
 2. Choose page: "What happens after you report a housing or pest problem" (\`afterReport\` → /sf.gov/information/what-happens-after-you-report-housing-pest-problem)
@@ -3798,7 +3798,7 @@ TDD/TTY 711 if you are deaf, hard of hearing, or have a speech disability
 
 ### Partner agencies — \`partner_agencies\` [CHOOSE] — page not approved
 
-_A page chooser restricted to Agency pages. These entries name real sf.gov department pages outside this mockup, so search Karl for each by title._
+_A page chooser restricted to Agency pages. These entries name real SF.gov department pages outside this mockup, so search Karl for each by title._
 
 1. Choose page: "311 Customer Service Center"
 2. Choose page: "Environmental Health"
@@ -3813,7 +3813,7 @@ _Disabled by design — a ConditionalReadOnlyFieldPanel. Never type into it._
 
 ### Promote → For search engines — \`promote\` [TYPE] — page not approved
 
-_The slug is REQUIRED and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
+_The slug is required and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
 
 **Slug (\`slug\`):**
 
@@ -3910,7 +3910,7 @@ External URL → https://forms.fillout.com/t/REPLACE-WITH-REAL-FORM-ID
 
 ### Top facts — \`facts_title + fact_items\` [TYPE] — page not approved
 
-_Fact items carry no reviewer overlay — this tool records no edit for them, so these are the authored values rather than reviewed ones._
+_Fact items can’t be edited in this review, so these are the authored values rather than reviewed ones._
 
 **Facts title:**
 
@@ -3969,7 +3969,7 @@ Workshops are for elementary and middle school students. [Healthy Housing and Ve
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "Healthy Housing and Vector Control" → shape 5 — rich text Link tool → Internal link → "Healthy Housing and Vector Control"
+- "Healthy Housing and Vector Control" → Internal link → “Healthy Housing and Vector Control”
 
 ### Additional content — \`additional_content\` [TYPE] — page not approved
 
@@ -4010,7 +4010,7 @@ Teachers can ask HHVC for a summary of which standards the workshop covers.
 
 ### Related — \`related_links\` [CHOOSE] — page not approved
 
-_This block publishes the destination page’s title and a link, and NOTHING else. Choose the page and type no description._
+_This block publishes the destination page’s title and a link, and nothing else. Choose the page and type no description._
 
 **External link 2 — Title:**
 
@@ -4032,7 +4032,7 @@ https://westnile.ca.gov/report
 
 ### Promote → For search engines — \`promote\` [TYPE] — page not approved
 
-_The slug is REQUIRED and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
+_The slug is required and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
 
 **Slug (\`slug\`):**
 
@@ -4170,7 +4170,7 @@ Conditions outside and in shared areas that attract pests
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "Report animal waste on a property" → shape 5 — rich text Link tool → Internal link → "Report animal waste on a property"
+- "Report animal waste on a property" → Internal link → “Report animal waste on a property”
 
 ### Information section — \`information_section\` [TYPE] — page not approved
 
@@ -4195,7 +4195,7 @@ See fees, violation response, and other Article 11 obligations on SF.gov.
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "Article 11 compliance for property owners" → shape 5 — rich text Link tool → Internal link → "Article 11 compliance for property owners"
+- "Article 11 compliance for property owners" → Internal link → “Article 11 compliance for property owners”
 
 ### Information section — \`information_section\` [TYPE] — page not approved
 
@@ -4216,7 +4216,7 @@ Put pest prevention expectations in building policies, written plans, staff proc
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "UC IPM: Policies, plans, and templates" → shape 5 — rich text Link tool → External link
+- "UC IPM: Policies, plans, and templates" → External link
 
 ### Information section — \`information_section\` [TYPE] — page not approved
 
@@ -4238,8 +4238,8 @@ Prevent pest problems by fixing the conditions that let pests enter, hide, feed,
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "UC IPM: Pest prevention" → shape 5 — rich text Link tool → External link
-- "SF Environment: Pest Prevention by Design" → shape 5 — rich text Link tool → External link
+- "UC IPM: Pest prevention" → External link
+- "SF Environment: Pest Prevention by Design" → External link
 
 ### Information section — \`information_section\` [TYPE] — page not approved
 
@@ -4261,8 +4261,8 @@ Track pest activity so you can see patterns and respond before problems spread.
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "UC IPM: Pest monitoring and recordkeeping" → shape 5 — rich text Link tool → External link
-- "Article 11 compliance for property owners" → shape 5 — rich text Link tool → Internal link → "Article 11 compliance for property owners"
+- "UC IPM: Pest monitoring and recordkeeping" → External link
+- "Article 11 compliance for property owners" → Internal link → “Article 11 compliance for property owners”
 
 ### Information section — \`information_section\` [TYPE] — page not approved
 
@@ -4283,7 +4283,7 @@ Tenant cooperation is important, but pest prevention cannot depend on tenants al
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "UC IPM: Outreach to residents" → shape 5 — rich text Link tool → External link
+- "UC IPM: Outreach to residents" → External link
 
 ### Information section — \`information_section\` [TYPE] — page not approved
 
@@ -4303,14 +4303,14 @@ _topicTag is unmapped metadata — the stored values are Agency labels, not Topi
 
 ### Related — \`related\` [CHOOSE] — page not approved
 
-_This block publishes the destination page’s title and a link, and NOTHING else. Choose the page and type no description._
+_This block publishes the destination page’s title and a link, and nothing else. Choose the page and type no description._
 
 1. Choose page: "Report rats or mice" (\`rodentsReport\` → /sf.gov/report-rats-or-mice)
 2. Choose page: "Learn what Healthy Housing and Vector Control can inspect" (\`scopeInfo\` → /sf.gov/information/learn-what-hhvc-can-inspect)
 
 ### Promote → For search engines — \`promote\` [TYPE] — page not approved
 
-_The slug is REQUIRED and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
+_The slug is required and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
 
 **Slug (\`slug\`):**
 
@@ -4369,7 +4369,7 @@ Use these pages to meet program requirements, respond to enforcement, and preven
 
 ### Body — \`body\` [CHOOSE] — page not approved
 
-_This block publishes the destination page’s title and a link, and NOTHING else. Choose the page and type no description._
+_This block publishes the destination page’s title and a link, and nothing else. Choose the page and type no description._
 
 **Resource section — Title:**
 
@@ -4383,7 +4383,7 @@ Owner obligations
 
 ### Body — \`body\` [CHOOSE] — page not approved
 
-_This block publishes the destination page’s title and a link, and NOTHING else. Choose the page and type no description._
+_This block publishes the destination page’s title and a link, and nothing else. Choose the page and type no description._
 
 **Resource section — Title:**
 
@@ -4398,7 +4398,7 @@ _topicTag is unmapped metadata — the stored values are Agency labels, not Topi
 
 ### Promote → For search engines — \`promote\` [TYPE] — page not approved
 
-_The slug is REQUIRED and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
+_The slug is required and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
 
 **Slug (\`slug\`):**
 
@@ -4414,7 +4414,7 @@ Owner and manager duties for pests, vectors, and housing health under San Franci
 
 ## Flags — resolve before saving — page not approved
 
-- \`sections.2.cards\` — The card-inheritance classifier returns "unknown" for this section, so whether these cards publish their own words or the destination page's is undecided. Its karl note reads: "Maps to Body → Documents → one "Document section" item (Title = "Fee schedule"), the block type distinct from the "Resources" (SF.gov page link) sections above ". Resolve it before typing anything from them.
+- \`sections.2.cards\` — It isn’t settled whether these cards publish their own text or the linked page’s. Ask the content team before typing anything from them.
 "
 `;
 
@@ -4475,9 +4475,9 @@ A citation is a penalty. Paying it does not correct the cited condition or close
 
 ### What to Do — \`what_to_do\` [TYPE] — page not approved
 
-_The mockup heading "What to do" is not typed anywhere — Karl's What to Do panel carries its own label. Each step below becomes one Section block._
+_The mockup heading “What to do” is not typed anywhere — Karl’s What to Do panel carries its own label. Each step below becomes one Section block._
 
-_A step with text, a button and a callout becomes ONE Section block whose Section specifics holds a Text, a Button link and a Callout as siblings — not fields on the step._
+_A step with text, a button and a callout becomes one Section block whose Section specifics holds a Text, a Button link and a Callout as siblings — not fields on the step._
 
 **Section 1 — Section title:**
 
@@ -4526,14 +4526,14 @@ Contact the investigator named on your notice if you disagree. Do not simply wit
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "Environmental Health office" → shape 5 — rich text Link tool → Internal link → "Environmental Health office"
-- "Correct a violation and close your case" → shape 5 — rich text Link tool → Internal link → "Correct a violation and close your case"
-- "Correct a violation and close your case" → shape 5 — rich text Link tool → Internal link → "Correct a violation and close your case"
-- "Question a Notice of Violation" → shape 5 — rich text Link tool → Internal link → "Question a Notice of Violation"
+- "Environmental Health office" → Internal link → “Environmental Health office”
+- "Correct a violation and close your case" → Internal link → “Correct a violation and close your case”
+- "Correct a violation and close your case" → Internal link → “Correct a violation and close your case”
+- "Question a Notice of Violation" → Internal link → “Question a Notice of Violation”
 
 ### Related — \`related\` [CHOOSE] — page not approved
 
-_This block publishes the destination page’s title and a link, and NOTHING else. Choose the page and type no description._
+_This block publishes the destination page’s title and a link, and nothing else. Choose the page and type no description._
 
 1. Choose page: "Pay your annual Healthy Housing fee for apartment buildings" (\`payFee\` → /sf.gov/pay-your-annual-healthy-housing-fee-apartment-buildings)
 2. Choose page: "Question a Notice of Violation" (\`appealNotice\` → /sf.gov/question-notice-of-violation)
@@ -4541,7 +4541,7 @@ _This block publishes the destination page’s title and a link, and NOTHING els
 
 ### Partner agencies — \`partner_agencies\` [CHOOSE] — page not approved
 
-_A page chooser restricted to Agency pages. These entries name real sf.gov department pages outside this mockup, so search Karl for each by title._
+_A page chooser restricted to Agency pages. These entries name real SF.gov department pages outside this mockup, so search Karl for each by title._
 
 1. Choose page: "Environmental Health"
 
@@ -4555,7 +4555,7 @@ _Disabled by design — a ConditionalReadOnlyFieldPanel. Never type into it._
 
 ### Promote → For search engines — \`promote\` [TYPE] — page not approved
 
-_The slug is REQUIRED and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
+_The slug is required and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
 
 **Slug (\`slug\`):**
 
@@ -4630,9 +4630,9 @@ The annual fee is separate from reinspection fees, which only apply if an inspec
 
 ### What to Do — \`what_to_do\` [TYPE] — page not approved
 
-_The mockup heading "What to do" is not typed anywhere — Karl's What to Do panel carries its own label. Each step below becomes one Section block._
+_The mockup heading “What to do” is not typed anywhere — Karl’s What to Do panel carries its own label. Each step below becomes one Section block._
 
-_A step with text, a button and a callout becomes ONE Section block whose Section specifics holds a Text, a Button link and a Callout as siblings — not fields on the step._
+_A step with text, a button and a callout becomes one Section block whose Section specifics holds a Text, a Button link and a Callout as siblings — not fields on the step._
 
 **Section 1 — Section title:**
 
@@ -4717,17 +4717,17 @@ Pay within 30 days of the invoice due date. Keep your invoice number or property
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "Property owner responsibilities" → shape 5 — rich text Link tool → Internal link → "Property owner responsibilities"
+- "Property owner responsibilities" → Internal link → “Property owner responsibilities”
 
 ### Related — \`related\` [CHOOSE] — page not approved
 
-_This block publishes the destination page’s title and a link, and NOTHING else. Choose the page and type no description._
+_This block publishes the destination page’s title and a link, and nothing else. Choose the page and type no description._
 
 1. Choose page: "Healthy housing conditions" (\`healthyHousingTopic\` → /sf.gov/topics--healthy-housing-conditions)
 
 ### Partner agencies — \`partner_agencies\` [CHOOSE] — page not approved
 
-_A page chooser restricted to Agency pages. These entries name real sf.gov department pages outside this mockup, so search Karl for each by title._
+_A page chooser restricted to Agency pages. These entries name real SF.gov department pages outside this mockup, so search Karl for each by title._
 
 1. Choose page: "Environmental Health"
 
@@ -4741,7 +4741,7 @@ _Disabled by design — a ConditionalReadOnlyFieldPanel. Never type into it._
 
 ### Promote → For search engines — \`promote\` [TYPE] — page not approved
 
-_The slug is REQUIRED and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
+_The slug is required and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
 
 **Slug (\`slug\`):**
 
@@ -4852,7 +4852,7 @@ Your checklist comes first. These steps are common for most treatments.
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "Bed bugs: prevent them, find them, and get ready for treatment" → shape 5 — rich text Link tool → Internal link → "Bed bugs: prevent them, find them, and get ready for treatment"
+- "Bed bugs: prevent them, find them, and get ready for treatment" → Internal link → “Bed bugs: prevent them, find them, and get ready for treatment”
 
 ### Information section — \`information_section\` [TYPE] — page not approved
 
@@ -4889,9 +4889,9 @@ Tell your landlord in writing that pests are still there. If the problem continu
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "Report rats or mice" → shape 5 — rich text Link tool → Internal link → "Report rats or mice"
-- "Report cockroaches or other insects" → shape 5 — rich text Link tool → Internal link → "Report cockroaches or other insects"
-- "Learn what happens after you report" → shape 5 — rich text Link tool → Internal link → "What happens after you report a housing or pest problem"
+- "Report rats or mice" → Internal link → “Report rats or mice”
+- "Report cockroaches or other insects" → Internal link → “Report cockroaches or other insects”
+- "Learn what happens after you report" → Internal link → “What happens after you report a housing or pest problem”
 
 ### Information section — \`information_section\` [TYPE] — page not approved
 
@@ -4911,11 +4911,11 @@ These guides come from the University of California Statewide Integrated Pest Ma
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "UC IPM: Hiring a pest control company" → shape 5 — rich text Link tool → External link
-- "UC IPM: Understanding pesticides" → shape 5 — rich text Link tool → External link
-- "UC IPM: Resources for multi-unit housing managers" → shape 5 — rich text Link tool → External link
-- "California Structural Pest Control Board" → shape 5 — rich text Link tool → External link
-- "SF Environment: Choosing a pest control company" → shape 5 — rich text Link tool → External link
+- "UC IPM: Hiring a pest control company" → External link
+- "UC IPM: Understanding pesticides" → External link
+- "UC IPM: Resources for multi-unit housing managers" → External link
+- "California Structural Pest Control Board" → External link
+- "SF Environment: Choosing a pest control company" → External link
 
 ### Topics — \`topics\` [TYPE] — page not approved
 
@@ -4923,7 +4923,7 @@ _topicTag is unmapped metadata — the stored values are Agency labels, not Topi
 
 ### Related — \`related\` [CHOOSE] — page not approved
 
-_This block publishes the destination page’s title and a link, and NOTHING else. Choose the page and type no description._
+_This block publishes the destination page’s title and a link, and nothing else. Choose the page and type no description._
 
 1. Choose page: "Bed bugs: prevent them, find them, and get ready for treatment" (\`bedBugsInfo\` → /sf.gov/information/bed-bugs-prevent-find-and-prepare-for-treatment)
 2. Choose page: "Get rid of cockroaches without heavy pesticides" (\`cockroachesPrevention\` → /sf.gov/information/get-rid-of-cockroaches-without-heavy-pesticides)
@@ -4932,7 +4932,7 @@ _This block publishes the destination page’s title and a link, and NOTHING els
 
 ### Promote → For search engines — \`promote\` [TYPE] — page not approved
 
-_The slug is REQUIRED and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
+_The slug is required and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
 
 **Slug (\`slug\`):**
 
@@ -4981,7 +4981,7 @@ Services
 
 ### Subsection — \`services\` [TYPE] — page not approved
 
-_This block publishes the destination page’s title AND its summary. Choose the page and type no description — anything typed here cannot appear._
+_This block publishes the destination page’s title and its summary. Choose the page and type no description — anything typed here cannot appear._
 
 **Subsection — Title:**
 
@@ -5022,7 +5022,7 @@ Resources
 
 ### Subsection — \`resources\` [CHOOSE] — page not approved
 
-_This block publishes the destination page’s title AND its summary. Choose the page and type no description — anything typed here cannot appear._
+_This block publishes the destination page’s title and its summary. Choose the page and type no description — anything typed here cannot appear._
 
 **Subsection — Title:**
 
@@ -5034,7 +5034,7 @@ If you rent
 
 ### Subsection — \`resources\` [CHOOSE] — page not approved
 
-_This block publishes the destination page’s title AND its summary. Choose the page and type no description — anything typed here cannot appear._
+_This block publishes the destination page’s title and its summary. Choose the page and type no description — anything typed here cannot appear._
 
 **Subsection — Title:**
 
@@ -5046,7 +5046,7 @@ If you own or manage a building
 
 ### Subsection — \`resources\` [CHOOSE] — page not approved
 
-_This block publishes the destination page’s title AND its summary. Choose the page and type no description — anything typed here cannot appear._
+_This block publishes the destination page’s title and its summary. Choose the page and type no description — anything typed here cannot appear._
 
 **Subsection — Title:**
 
@@ -5082,7 +5082,7 @@ Read the City rules on communicable-disease prevention and rodent control.
 
 ### Subsection — \`resources\` [TYPE] — page not approved
 
-_This block publishes the destination page’s title AND its summary. Choose the page and type no description — anything typed here cannot appear._
+_This block publishes the destination page’s title and its summary. Choose the page and type no description — anything typed here cannot appear._
 
 **Subsection — Title:**
 
@@ -5140,7 +5140,7 @@ Lead safety, water service, noise, asbestos, and structural construction concern
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "About Healthy Housing and Vector Control" → shape 5 — rich text Link tool → Internal link → "About Healthy Housing and Vector Control"
+- "About Healthy Housing and Vector Control" → Internal link → “About Healthy Housing and Vector Control”
 
 ### Public records — \`public_records\` [FLAG] — page not approved
 
@@ -5156,7 +5156,7 @@ _topicTag is unmapped metadata — the stored values are Agency labels, not Topi
 
 ### Promote → For search engines — \`promote\` [TYPE] — page not approved
 
-_The slug is REQUIRED and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
+_The slug is required and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
 
 **Slug (\`slug\`):**
 
@@ -5225,9 +5225,9 @@ Tiny biting mites often come with nesting pigeons. Report them here too.
 
 ### What to Do — \`what_to_do\` [TYPE] — page not approved
 
-_The mockup heading "What to do" is not typed anywhere — Karl's What to Do panel carries its own label. Each step below becomes one Section block._
+_The mockup heading “What to do” is not typed anywhere — Karl’s What to Do panel carries its own label. Each step below becomes one Section block._
 
-_A step with text, a button and a callout becomes ONE Section block whose Section specifics holds a Text, a Button link and a Callout as siblings — not fields on the step._
+_A step with text, a button and a callout becomes one Section block whose Section specifics holds a Text, a Button link and a Callout as siblings — not fields on the step._
 
 **Section 1 — Section title:**
 
@@ -5291,8 +5291,8 @@ PLACEHOLDER: what HHVC does when the person feeding pigeons is not the property 
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "Health Code" → shape 5 — rich text Link tool → External link
-- "Learn more about the SF311 mobile app" → shape 5 — rich text Link tool → External link
+- "Health Code" → External link
+- "Learn more about the SF311 mobile app" → External link
 
 ### Accordion title and text — \`supporting_information\` [TYPE] — page not approved
 
@@ -5309,7 +5309,7 @@ It may take us a few weekdays to get back to you.
 
 ### Related — \`related\` [CHOOSE] — page not approved
 
-_This block publishes the destination page’s title and a link, and NOTHING else. Choose the page and type no description._
+_This block publishes the destination page’s title and a link, and nothing else. Choose the page and type no description._
 
 1. Choose page: "What happens after you report a housing or pest problem" (\`afterReport\` → /sf.gov/information/what-happens-after-you-report-housing-pest-problem)
 2. Choose page: "Report animal waste on a property" (\`animalWasteReport\` → /sf.gov/report-animal-waste-on-property)
@@ -5334,7 +5334,7 @@ TDD/TTY 711 if you are deaf, hard of hearing, or have a speech disability
 
 ### Partner agencies — \`partner_agencies\` [CHOOSE] — page not approved
 
-_A page chooser restricted to Agency pages. These entries name real sf.gov department pages outside this mockup, so search Karl for each by title._
+_A page chooser restricted to Agency pages. These entries name real SF.gov department pages outside this mockup, so search Karl for each by title._
 
 1. Choose page: "311 Customer Service Center"
 2. Choose page: "Environmental Health"
@@ -5349,7 +5349,7 @@ _Disabled by design — a ConditionalReadOnlyFieldPanel. Never type into it._
 
 ### Promote → For search engines — \`promote\` [TYPE] — page not approved
 
-_The slug is REQUIRED and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
+_The slug is required and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
 
 **Slug (\`slug\`):**
 
@@ -5422,9 +5422,9 @@ You make requests through the citywide San Francisco NextRequest portal. You wil
 
 ### What to Do — \`what_to_do\` [TYPE] — page not approved
 
-_The mockup heading "What to do" is not typed anywhere — Karl's What to Do panel carries its own label. Each step below becomes one Section block._
+_The mockup heading “What to do” is not typed anywhere — Karl’s What to Do panel carries its own label. Each step below becomes one Section block._
 
-_A step with text, a button and a callout becomes ONE Section block whose Section specifics holds a Text, a Button link and a Callout as siblings — not fields on the step._
+_A step with text, a button and a callout becomes one Section block whose Section specifics holds a Text, a Button link and a Callout as siblings — not fields on the step._
 
 **Section 1 — Section title:**
 
@@ -5446,7 +5446,7 @@ External URL → https://sanfrancisco.nextrequest.com/requests/new
 
 ⚠ Inferred mapping — verify the destination before saving.
 
-_Inferred mapping — the field map documents this panel only for supporting/flat sections. Transaction has no generic body stream and this is its only repeatable Title-and-text panel, so verify the destination before saving._
+_Inferred mapping — the field map documents this panel only for supporting sections. A Transaction page has no general body, and this is its only repeatable Title-and-text panel, so verify the destination before saving._
 
 **Title:**
 
@@ -5464,14 +5464,14 @@ Use a formal public records request for certified copies or a broader record set
 
 ### Related — \`related\` [CHOOSE] — page not approved
 
-_This block publishes the destination page’s title and a link, and NOTHING else. Choose the page and type no description._
+_This block publishes the destination page’s title and a link, and nothing else. Choose the page and type no description._
 
 1. Choose page: "Find complaints and inspection records" (\`findRecords\` → /sf.gov/find-complaints-and-inspection-records)
 2. Choose page: "Healthy housing conditions" (\`healthyHousingTopic\` → /sf.gov/topics--healthy-housing-conditions)
 
 ### Partner agencies — \`partner_agencies\` [CHOOSE] — page not approved
 
-_A page chooser restricted to Agency pages. These entries name real sf.gov department pages outside this mockup, so search Karl for each by title._
+_A page chooser restricted to Agency pages. These entries name real SF.gov department pages outside this mockup, so search Karl for each by title._
 
 1. Choose page: "Environmental Health"
 
@@ -5485,7 +5485,7 @@ _Disabled by design — a ConditionalReadOnlyFieldPanel. Never type into it._
 
 ### Promote → For search engines — \`promote\` [TYPE] — page not approved
 
-_The slug is REQUIRED and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
+_The slug is required and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
 
 **Slug (\`slug\`):**
 
@@ -5570,7 +5570,7 @@ SF.gov page → "Property owner responsibilities"
 
 ### Top facts — \`facts_title + fact_items\` [TYPE] — page not approved
 
-_Fact items carry no reviewer overlay — this tool records no edit for them, so these are the authored values rather than reviewed ones._
+_Fact items can’t be edited in this review, so these are the authored values rather than reviewed ones._
 
 **Facts title:**
 
@@ -5625,9 +5625,9 @@ A week when the whole block cleans up together does more than properties acting 
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "rats or mice" → shape 5 — rich text Link tool → Internal link → "Report rats or mice"
-- "animal waste" → shape 5 — rich text Link tool → Internal link → "Report animal waste on a property"
-- "garbage, clutter, or overgrown plants" → shape 5 — rich text Link tool → Internal link → "Report garbage, clutter, or overgrown plants"
+- "rats or mice" → Internal link → “Report rats or mice”
+- "animal waste" → Internal link → “Report animal waste on a property”
+- "garbage, clutter, or overgrown plants" → Internal link → “Report garbage, clutter, or overgrown plants”
 
 ### About — \`about_campaign\` [TYPE] — page not approved
 
@@ -5643,14 +5643,14 @@ PLACEHOLDER: which neighborhoods, over what period, and with which partners. Non
 
 ### Partner agencies — \`partner_agencies\` [CHOOSE] — page not approved
 
-_A page chooser restricted to Agency pages. These entries name real sf.gov department pages outside this mockup, so search Karl for each by title._
+_A page chooser restricted to Agency pages. These entries name real SF.gov department pages outside this mockup, so search Karl for each by title._
 
 1. Choose page: "Environmental Health"
 2. Choose page: "311 Customer Service Center"
 
 ### Related — \`related_links\` [CHOOSE] — page not approved
 
-_This block publishes the destination page’s title and a link, and NOTHING else. Choose the page and type no description._
+_This block publishes the destination page’s title and a link, and nothing else. Choose the page and type no description._
 
 1. Choose page: "Integrated pest management for property owners and managers" (\`ownerGuidance\` → /sf.gov/information/integrated-pest-management-for-property-owners-and-managers)
 2. Choose page: "Free IPM education workshop" (\`ipmEducation\` → /sf.gov/integrated-pest-management-education)
@@ -5658,7 +5658,7 @@ _This block publishes the destination page’s title and a link, and NOTHING els
 
 ### Promote → For search engines — \`promote\` [TYPE] — page not approved
 
-_The slug is REQUIRED and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
+_The slug is required and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
 
 **Slug (\`slug\`):**
 
@@ -5825,8 +5825,8 @@ Tell your landlord first, in writing. If your landlord does not fix a leak or a 
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "Report mold" → shape 5 — rich text Link tool → Internal link → "Report mold"
-- "Health Code Article 11 in plain language" → shape 5 — rich text Link tool → Internal link → "Health Code Article 11 in plain language"
+- "Report mold" → Internal link → “Report mold”
+- "Health Code Article 11 in plain language" → Internal link → “Health Code Article 11 in plain language”
 
 ### Information section — \`information_section\` [TYPE] — page not approved
 
@@ -5845,10 +5845,10 @@ Damp homes also attract pests that need water to survive. These guides explain h
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "CDC: Mold" → shape 5 — rich text Link tool → External link
-- "EPA: A brief guide to mold, moisture, and your home" → shape 5 — rich text Link tool → External link
-- "UC IPM: Cockroaches" → shape 5 — rich text Link tool → External link
-- "UC IPM: Moth or drain flies" → shape 5 — rich text Link tool → External link
+- "CDC: Mold" → External link
+- "EPA: A brief guide to mold, moisture, and your home" → External link
+- "UC IPM: Cockroaches" → External link
+- "UC IPM: Moth or drain flies" → External link
 
 ### Topics — \`topics\` [TYPE] — page not approved
 
@@ -5856,14 +5856,14 @@ _topicTag is unmapped metadata — the stored values are Agency labels, not Topi
 
 ### Related — \`related\` [CHOOSE] — page not approved
 
-_This block publishes the destination page’s title and a link, and NOTHING else. Choose the page and type no description._
+_This block publishes the destination page’s title and a link, and nothing else. Choose the page and type no description._
 
 1. Choose page: "Report mold" (\`moldReport\` → /sf.gov/report-mold)
 2. Choose page: "Tenant rights when reporting housing conditions" (\`tenantRights\` → /sf.gov/information/tenant-rights-and-reporting-housing-conditions)
 
 ### Promote → For search engines — \`promote\` [TYPE] — page not approved
 
-_The slug is REQUIRED and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
+_The slug is required and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
 
 **Slug (\`slug\`):**
 
@@ -5952,7 +5952,7 @@ Signs of rats and mice
 
 A brown rat eats crumbs on a brick sidewalk next to a building wall.
 
-**Then add an Image block — attribution (REQUIRED by the licence):**
+**Then add an Image block — attribution (required by the licence):**
 
 “Brown Rat” by oatsy40, CC BY 2.0 — https://www.flickr.com/photos/68089229@N06/7832536462
 
@@ -6019,7 +6019,7 @@ You can report anonymously. We never share your name or contact information.
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "Report rats or mice" → shape 5 — rich text Link tool → Internal link → "Report rats or mice"
+- "Report rats or mice" → Internal link → “Report rats or mice”
 
 ### Information section — \`information_section\` [TYPE] — page not approved
 
@@ -6067,11 +6067,11 @@ These guides come from the University of California Statewide Integrated Pest Ma
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "UC IPM: Rats" → shape 5 — rich text Link tool → External link
-- "UC IPM: House mouse" → shape 5 — rich text Link tool → External link
-- "CDC: How to clean up after rodents" → shape 5 — rich text Link tool → External link
-- "SF Environment: Managing pest problems without toxics" → shape 5 — rich text Link tool → External link
-- "UC IPM: Recursos en español" → shape 5 — rich text Link tool → External link
+- "UC IPM: Rats" → External link
+- "UC IPM: House mouse" → External link
+- "CDC: How to clean up after rodents" → External link
+- "SF Environment: Managing pest problems without toxics" → External link
+- "UC IPM: Recursos en español" → External link
 
 ### Topics — \`topics\` [TYPE] — page not approved
 
@@ -6079,7 +6079,7 @@ _topicTag is unmapped metadata — the stored values are Agency labels, not Topi
 
 ### Related — \`related\` [CHOOSE] — page not approved
 
-_This block publishes the destination page’s title and a link, and NOTHING else. Choose the page and type no description._
+_This block publishes the destination page’s title and a link, and nothing else. Choose the page and type no description._
 
 1. Choose page: "Report rats or mice" (\`rodentsReport\` → /sf.gov/report-rats-or-mice)
 2. Choose page: "Free IPM education workshop" (\`ipmEducation\` → /sf.gov/integrated-pest-management-education)
@@ -6088,7 +6088,7 @@ _This block publishes the destination page’s title and a link, and NOTHING els
 
 ### Promote → For search engines — \`promote\` [TYPE] — page not approved
 
-_The slug is REQUIRED and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
+_The slug is required and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
 
 **Slug (\`slug\`):**
 
@@ -6157,14 +6157,14 @@ You can report a problem in your home, a shared area, or at work, or report for 
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "Health Code" → shape 5 — rich text Link tool → External link
-- "Tenant rights when reporting housing conditions" → shape 5 — rich text Link tool → Internal link → "Tenant rights when reporting housing conditions"
+- "Health Code" → External link
+- "Tenant rights when reporting housing conditions" → Internal link → “Tenant rights when reporting housing conditions”
 
 ### What to Do — \`what_to_do\` [TYPE] — page not approved
 
-_The mockup heading "What to do" is not typed anywhere — Karl's What to Do panel carries its own label. Each step below becomes one Section block._
+_The mockup heading “What to do” is not typed anywhere — Karl’s What to Do panel carries its own label. Each step below becomes one Section block._
 
-_A step with text, a button and a callout becomes ONE Section block whose Section specifics holds a Text, a Button link and a Callout as siblings — not fields on the step._
+_A step with text, a button and a callout becomes one Section block whose Section specifics holds a Text, a Button link and a Callout as siblings — not fields on the step._
 
 **Section 1 — Section title:**
 
@@ -6218,7 +6218,7 @@ Download our mobile app to report a problem and track your request. Available on
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "Learn more about the SF311 mobile app" → shape 5 — rich text Link tool → External link
+- "Learn more about the SF311 mobile app" → External link
 
 ### Accordion title and text — \`supporting_information\` [TYPE] — page not approved
 
@@ -6237,11 +6237,11 @@ It may take us a few weekdays to get back to you.
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "Report animal waste on a property" → shape 5 — rich text Link tool → Internal link → "Report animal waste on a property"
+- "Report animal waste on a property" → Internal link → “Report animal waste on a property”
 
 ### Related — \`related\` [CHOOSE] — page not approved
 
-_This block publishes the destination page’s title and a link, and NOTHING else. Choose the page and type no description._
+_This block publishes the destination page’s title and a link, and nothing else. Choose the page and type no description._
 
 1. Choose page: "What happens after you report a housing or pest problem" (\`afterReport\` → /sf.gov/information/what-happens-after-you-report-housing-pest-problem)
 2. Choose page: "Tenant rights when reporting housing conditions" (\`tenantRights\` → /sf.gov/information/tenant-rights-and-reporting-housing-conditions)
@@ -6268,7 +6268,7 @@ TDD/TTY 711 if you are deaf, hard of hearing, or have a speech disability
 
 ### Partner agencies — \`partner_agencies\` [CHOOSE] — page not approved
 
-_A page chooser restricted to Agency pages. These entries name real sf.gov department pages outside this mockup, so search Karl for each by title._
+_A page chooser restricted to Agency pages. These entries name real SF.gov department pages outside this mockup, so search Karl for each by title._
 
 1. Choose page: "311 Customer Service Center"
 2. Choose page: "Environmental Health"
@@ -6283,7 +6283,7 @@ _Disabled by design — a ConditionalReadOnlyFieldPanel. Never type into it._
 
 ### Promote → For search engines — \`promote\` [TYPE] — page not approved
 
-_The slug is REQUIRED and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
+_The slug is required and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
 
 **Slug (\`slug\`):**
 
@@ -6382,11 +6382,11 @@ Pests HHVC can inspect
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "Report rats or mice" → shape 5 — rich text Link tool → Internal link → "Report rats or mice"
-- "Report bed bugs" → shape 5 — rich text Link tool → Internal link → "Report bed bugs"
-- "Report cockroaches or other insects" → shape 5 — rich text Link tool → Internal link → "Report cockroaches or other insects"
-- "Report mosquitoes or standing water" → shape 5 — rich text Link tool → Internal link → "Report mosquitoes or standing water"
-- "Report pigeon droppings, nesting, or feeding" → shape 5 — rich text Link tool → Internal link → "Report pigeon droppings, nesting, or feeding"
+- "Report rats or mice" → Internal link → “Report rats or mice”
+- "Report bed bugs" → Internal link → “Report bed bugs”
+- "Report cockroaches or other insects" → Internal link → “Report cockroaches or other insects”
+- "Report mosquitoes or standing water" → Internal link → “Report mosquitoes or standing water”
+- "Report pigeon droppings, nesting, or feeding" → Internal link → “Report pigeon droppings, nesting, or feeding”
 
 ### Information section — \`information_section\` [TYPE] — page not approved
 
@@ -6403,10 +6403,10 @@ Sanitation and moisture problems HHVC can inspect
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "Report garbage, clutter, or overgrown plants" → shape 5 — rich text Link tool → Internal link → "Report garbage, clutter, or overgrown plants"
-- "Report animal waste on a property" → shape 5 — rich text Link tool → Internal link → "Report animal waste on a property"
-- "Report mold" → shape 5 — rich text Link tool → Internal link → "Report mold"
-- "Report a sewage leak or backup" → shape 5 — rich text Link tool → Internal link → "Report a sewage leak or backup"
+- "Report garbage, clutter, or overgrown plants" → Internal link → “Report garbage, clutter, or overgrown plants”
+- "Report animal waste on a property" → Internal link → “Report animal waste on a property”
+- "Report mold" → Internal link → “Report mold”
+- "Report a sewage leak or backup" → Internal link → “Report a sewage leak or backup”
 
 ### Information section — \`information_section\` [TYPE] — page not approved
 
@@ -6434,9 +6434,9 @@ Other places to report or learn more
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "Report a dead bird to the State West Nile virus program" → shape 5 — rich text Link tool → External link
-- "Read Article 11 in plain language" → shape 5 — rich text Link tool → Internal link → "Health Code Article 11 in plain language"
-- "Healthy Housing and Vector Control" → shape 5 — rich text Link tool → Internal link → "Healthy Housing and Vector Control"
+- "Report a dead bird to the State West Nile virus program" → External link
+- "Read Article 11 in plain language" → Internal link → “Health Code Article 11 in plain language”
+- "Healthy Housing and Vector Control" → Internal link → “Healthy Housing and Vector Control”
 
 ### Information section — \`information_section\` [TYPE] — page not approved
 
@@ -6453,8 +6453,8 @@ If your problem is not listed
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "Department of Building Inspection (DBI)" → no destination — the mockup uses \`#\` as an inert sentinel; resolve it before typing
-- "Citywide health nuisance and hazards reporting service" → shape 5 — rich text Link tool → External link
+- "Department of Building Inspection (DBI)" → No destination yet
+- "Citywide health nuisance and hazards reporting service" → External link
 
 ### Information section — \`information_section\` [TYPE] — page not approved
 
@@ -6472,7 +6472,7 @@ A building can have problems belonging to two offices at once. Report each one t
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "What happens after you report a housing or pest problem" → shape 5 — rich text Link tool → Internal link → "What happens after you report a housing or pest problem"
+- "What happens after you report a housing or pest problem" → Internal link → “What happens after you report a housing or pest problem”
 
 ### Topics — \`topics\` [TYPE] — page not approved
 
@@ -6480,14 +6480,14 @@ _topicTag is unmapped metadata — the stored values are Agency labels, not Topi
 
 ### Related — \`related\` [CHOOSE] — page not approved
 
-_This block publishes the destination page’s title and a link, and NOTHING else. Choose the page and type no description._
+_This block publishes the destination page’s title and a link, and nothing else. Choose the page and type no description._
 
 1. Choose page: "What happens after you report a housing or pest problem" (\`afterReport\` → /sf.gov/information/what-happens-after-you-report-housing-pest-problem)
 2. Choose page: "Tenant rights when reporting housing conditions" (\`tenantRights\` → /sf.gov/information/tenant-rights-and-reporting-housing-conditions)
 
 ### Promote → For search engines — \`promote\` [TYPE] — page not approved
 
-_The slug is REQUIRED and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
+_The slug is required and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
 
 **Slug (\`slug\`):**
 
@@ -6556,13 +6556,13 @@ A leaking pipe with no sewage goes to the Department of Building Inspection. [Re
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "Report a building concern to DBI" → shape 5 — rich text Link tool → External link
+- "Report a building concern to DBI" → External link
 
 ### What to Do — \`what_to_do\` [TYPE] — page not approved
 
-_The mockup heading "What to do" is not typed anywhere — Karl's What to Do panel carries its own label. Each step below becomes one Section block._
+_The mockup heading “What to do” is not typed anywhere — Karl’s What to Do panel carries its own label. Each step below becomes one Section block._
 
-_A step with text, a button and a callout becomes ONE Section block whose Section specifics holds a Text, a Button link and a Callout as siblings — not fields on the step._
+_A step with text, a button and a callout becomes one Section block whose Section specifics holds a Text, a Button link and a Callout as siblings — not fields on the step._
 
 **Section 1 — Section title:**
 
@@ -6623,7 +6623,7 @@ The property owner must hire a plumber to fix the problem. We check that the sew
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "Learn more about the SF311 mobile app" → shape 5 — rich text Link tool → External link
+- "Learn more about the SF311 mobile app" → External link
 
 ### Accordion title and text — \`supporting_information\` [TYPE] — page not approved
 
@@ -6638,7 +6638,7 @@ While you wait: tips to stay safe
 
 ### Related — \`related\` [CHOOSE] — page not approved
 
-_This block publishes the destination page’s title and a link, and NOTHING else. Choose the page and type no description._
+_This block publishes the destination page’s title and a link, and nothing else. Choose the page and type no description._
 
 1. Choose page: "What happens after you report a housing or pest problem" (\`afterReport\` → /sf.gov/information/what-happens-after-you-report-housing-pest-problem)
 2. Choose page: "Tenant rights when reporting housing conditions" (\`tenantRights\` → /sf.gov/information/tenant-rights-and-reporting-housing-conditions)
@@ -6662,7 +6662,7 @@ TDD/TTY 711 if you are deaf, hard of hearing, or have a speech disability
 
 ### Partner agencies — \`partner_agencies\` [CHOOSE] — page not approved
 
-_A page chooser restricted to Agency pages. These entries name real sf.gov department pages outside this mockup, so search Karl for each by title._
+_A page chooser restricted to Agency pages. These entries name real SF.gov department pages outside this mockup, so search Karl for each by title._
 
 1. Choose page: "311 Customer Service Center"
 2. Choose page: "Environmental Health"
@@ -6677,7 +6677,7 @@ _Disabled by design — a ConditionalReadOnlyFieldPanel. Never type into it._
 
 ### Promote → For search engines — \`promote\` [TYPE] — page not approved
 
-_The slug is REQUIRED and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
+_The slug is required and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
 
 **Slug (\`slug\`):**
 
@@ -6726,7 +6726,7 @@ The steps from a Notice of Violation to a passed re-inspection, and who is respo
 
 _Step by step has no things_to_know and no page-level cost, so a Transaction page's whatToKnow has nowhere to go here. Intro is the one free-text slot before the steps, which makes it where an audience line ("Who this information is for") belongs on this type._
 
-_Inferred mapping — the field map documents this panel only for supporting/flat sections. Transaction has no generic body stream and this is its only repeatable Title-and-text panel, so verify the destination before saving._
+_Inferred mapping — the field map documents this panel only for supporting sections. A Transaction page has no general body, and this is its only repeatable Title-and-text panel, so verify the destination before saving._
 
 **Title:**
 
@@ -6744,7 +6744,7 @@ These steps follow one case, from the day the notice arrives to the day the case
 
 _The block 27 mockup karl notes were describing. Unlike Transaction's what_to_do Section, a Step carries its own cost and time, and a Transaction link chooser — which is how a Step by step points at the Transaction pages holding the detail._
 
-_The mockup heading "What to do" is not typed anywhere — Karl's What to Do panel carries its own label. Each step below becomes one Section block._
+_The mockup heading “What to do” is not typed anywhere — Karl’s What to Do panel carries its own label. Each step below becomes one Section block._
 
 _Each step is one Step block: its Title, then its Step description (text and bullets together). A step can link to one Transaction page or none, chosen with the page chooser rather than typed._
 
@@ -6840,16 +6840,16 @@ Follow the instructions and deadlines in any later notice you receive.
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "Health Code Article 11 in plain language" → shape 5 — rich text Link tool → Internal link → "Health Code Article 11 in plain language"
-- "Property owner responsibilities" → shape 5 — rich text Link tool → Internal link → "Property owner responsibilities"
-- "Integrated pest management for property owners and managers" → shape 5 — rich text Link tool → Internal link → "Integrated pest management for property owners and managers"
-- "Article 11 compliance for property owners" → shape 5 — rich text Link tool → Internal link → "Article 11 compliance for property owners"
-- "What to expect when your building is treated for pests" → shape 5 — rich text Link tool → Internal link → "What to expect when your building is treated for pests"
-- "What tenants need to do after a Notice of Violation" → shape 5 — rich text Link tool → Internal link → "What tenants need to do after a Notice of Violation"
-- "Tenant rights when reporting housing conditions" → shape 5 — rich text Link tool → Internal link → "Tenant rights when reporting housing conditions"
-- "Question a Notice of Violation" → shape 5 — rich text Link tool → Internal link → "Question a Notice of Violation"
-- "Pay a Healthy Housing citation" → shape 5 — rich text Link tool → Internal link → "Pay a Healthy Housing citation"
-- "What happens after you report a housing or pest problem" → shape 5 — rich text Link tool → Internal link → "What happens after you report a housing or pest problem"
+- "Health Code Article 11 in plain language" → Internal link → “Health Code Article 11 in plain language”
+- "Property owner responsibilities" → Internal link → “Property owner responsibilities”
+- "Integrated pest management for property owners and managers" → Internal link → “Integrated pest management for property owners and managers”
+- "Article 11 compliance for property owners" → Internal link → “Article 11 compliance for property owners”
+- "What to expect when your building is treated for pests" → Internal link → “What to expect when your building is treated for pests”
+- "What tenants need to do after a Notice of Violation" → Internal link → “What tenants need to do after a Notice of Violation”
+- "Tenant rights when reporting housing conditions" → Internal link → “Tenant rights when reporting housing conditions”
+- "Question a Notice of Violation" → Internal link → “Question a Notice of Violation”
+- "Pay a Healthy Housing citation" → Internal link → “Pay a Healthy Housing citation”
+- "What happens after you report a housing or pest problem" → Internal link → “What happens after you report a housing or pest problem”
 
 ### Topics — \`topics\` [TYPE] — page not approved
 
@@ -6857,13 +6857,13 @@ _topicTag is unmapped metadata — the stored values are Agency labels, not Topi
 
 ### Partner agencies — \`partner_agencies\` [CHOOSE] — page not approved
 
-_A page chooser restricted to Agency pages. These entries name real sf.gov department pages outside this mockup, so search Karl for each by title._
+_A page chooser restricted to Agency pages. These entries name real SF.gov department pages outside this mockup, so search Karl for each by title._
 
 1. Choose page: "Environmental Health"
 
 ### Promote → For search engines — \`promote\` [TYPE] — page not approved
 
-_The slug is REQUIRED and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
+_The slug is required and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
 
 **Slug (\`slug\`):**
 
@@ -6912,7 +6912,7 @@ Follow a 311 report from filing through inspection, notice, and re-inspection.
 
 _Step by step has no things_to_know and no page-level cost, so a Transaction page's whatToKnow has nowhere to go here. Intro is the one free-text slot before the steps, which makes it where an audience line ("Who this information is for") belongs on this type._
 
-_Inferred mapping — the field map documents this panel only for supporting/flat sections. Transaction has no generic body stream and this is its only repeatable Title-and-text panel, so verify the destination before saving._
+_Inferred mapping — the field map documents this panel only for supporting sections. A Transaction page has no general body, and this is its only repeatable Title-and-text panel, so verify the destination before saving._
 
 **Title:**
 
@@ -6930,7 +6930,7 @@ Follow one pest report from the day you file it until the case closes. Each stag
 
 _The block 27 mockup karl notes were describing. Unlike Transaction's what_to_do Section, a Step carries its own cost and time, and a Transaction link chooser — which is how a Step by step points at the Transaction pages holding the detail._
 
-_The mockup heading "What to do" is not typed anywhere — Karl's What to Do panel carries its own label. Each step below becomes one Section block._
+_The mockup heading “What to do” is not typed anywhere — Karl’s What to Do panel carries its own label. Each step below becomes one Section block._
 
 _Each step is one Step block: its Title, then its Step description (text and bullets together). A step can link to one Transaction page or none, chosen with the page chooser rather than typed._
 
@@ -7016,23 +7016,23 @@ A case closes when the cited conditions are corrected and that has been confirme
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "Report rats or mice" → shape 5 — rich text Link tool → Internal link → "Report rats or mice"
-- "Report animal waste on a property" → shape 5 — rich text Link tool → Internal link → "Report animal waste on a property"
-- "Report bed bugs" → shape 5 — rich text Link tool → Internal link → "Report bed bugs"
-- "Report cockroaches or other insects" → shape 5 — rich text Link tool → Internal link → "Report cockroaches or other insects"
-- "Report mosquitoes or standing water" → shape 5 — rich text Link tool → Internal link → "Report mosquitoes or standing water"
-- "Report pigeon droppings, nesting, or feeding" → shape 5 — rich text Link tool → Internal link → "Report pigeon droppings, nesting, or feeding"
-- "Report a sewage leak or backup" → shape 5 — rich text Link tool → Internal link → "Report a sewage leak or backup"
-- "Report mold" → shape 5 — rich text Link tool → Internal link → "Report mold"
-- "Report garbage, clutter, or overgrown plants" → shape 5 — rich text Link tool → Internal link → "Report garbage, clutter, or overgrown plants"
-- "Tenant rights when reporting housing conditions" → shape 5 — rich text Link tool → Internal link → "Tenant rights when reporting housing conditions"
-- "Learn what Healthy Housing and Vector Control can inspect" → shape 5 — rich text Link tool → Internal link → "Learn what Healthy Housing and Vector Control can inspect"
-- "Find your Healthy Housing inspector by neighborhood" → shape 5 — rich text Link tool → Internal link → "Find your Healthy Housing inspector by neighborhood"
-- "What happens after you report a housing or pest problem" → shape 5 — rich text Link tool → Internal link → "What happens after you report a housing or pest problem"
-- "Health Code Article 11 in plain language" → shape 5 — rich text Link tool → Internal link → "Health Code Article 11 in plain language"
-- "Correct a violation and close your case" → shape 5 — rich text Link tool → Internal link → "Correct a violation and close your case"
-- "What tenants need to do after a Notice of Violation" → shape 5 — rich text Link tool → Internal link → "What tenants need to do after a Notice of Violation"
-- "Correct a violation and close your case" → shape 5 — rich text Link tool → Internal link → "Correct a violation and close your case"
+- "Report rats or mice" → Internal link → “Report rats or mice”
+- "Report animal waste on a property" → Internal link → “Report animal waste on a property”
+- "Report bed bugs" → Internal link → “Report bed bugs”
+- "Report cockroaches or other insects" → Internal link → “Report cockroaches or other insects”
+- "Report mosquitoes or standing water" → Internal link → “Report mosquitoes or standing water”
+- "Report pigeon droppings, nesting, or feeding" → Internal link → “Report pigeon droppings, nesting, or feeding”
+- "Report a sewage leak or backup" → Internal link → “Report a sewage leak or backup”
+- "Report mold" → Internal link → “Report mold”
+- "Report garbage, clutter, or overgrown plants" → Internal link → “Report garbage, clutter, or overgrown plants”
+- "Tenant rights when reporting housing conditions" → Internal link → “Tenant rights when reporting housing conditions”
+- "Learn what Healthy Housing and Vector Control can inspect" → Internal link → “Learn what Healthy Housing and Vector Control can inspect”
+- "Find your Healthy Housing inspector by neighborhood" → Internal link → “Find your Healthy Housing inspector by neighborhood”
+- "What happens after you report a housing or pest problem" → Internal link → “What happens after you report a housing or pest problem”
+- "Health Code Article 11 in plain language" → Internal link → “Health Code Article 11 in plain language”
+- "Correct a violation and close your case" → Internal link → “Correct a violation and close your case”
+- "What tenants need to do after a Notice of Violation" → Internal link → “What tenants need to do after a Notice of Violation”
+- "Correct a violation and close your case" → Internal link → “Correct a violation and close your case”
 
 ### Topics — \`topics\` [TYPE] — page not approved
 
@@ -7040,14 +7040,14 @@ _topicTag is unmapped metadata — the stored values are Agency labels, not Topi
 
 ### Partner agencies — \`partner_agencies\` [CHOOSE] — page not approved
 
-_A page chooser restricted to Agency pages. These entries name real sf.gov department pages outside this mockup, so search Karl for each by title._
+_A page chooser restricted to Agency pages. These entries name real SF.gov department pages outside this mockup, so search Karl for each by title._
 
 1. Choose page: "311 Customer Service Center"
 2. Choose page: "Environmental Health"
 
 ### Promote → For search engines — \`promote\` [TYPE] — page not approved
 
-_The slug is REQUIRED and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
+_The slug is required and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
 
 **Slug (\`slug\`):**
 
@@ -7132,7 +7132,7 @@ A property owner or manager cannot retaliate against you for reporting a conditi
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "Tenant rights when reporting housing conditions" → shape 5 — rich text Link tool → Internal link → "Tenant rights when reporting housing conditions"
+- "Tenant rights when reporting housing conditions" → Internal link → “Tenant rights when reporting housing conditions”
 
 ### Information section — \`information_section\` [TYPE] — page not approved
 
@@ -7149,8 +7149,8 @@ Contact the investigator named on your notice if the property owner or manager h
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "What happens after you report a housing or pest problem" → shape 5 — rich text Link tool → Internal link → "What happens after you report a housing or pest problem"
-- "Correct a violation and close your case" → shape 5 — rich text Link tool → Internal link → "Correct a violation and close your case"
+- "What happens after you report a housing or pest problem" → Internal link → “What happens after you report a housing or pest problem”
+- "Correct a violation and close your case" → Internal link → “Correct a violation and close your case”
 
 ### Topics — \`topics\` [TYPE] — page not approved
 
@@ -7158,14 +7158,14 @@ _topicTag is unmapped metadata — the stored values are Agency labels, not Topi
 
 ### Related — \`related\` [CHOOSE] — page not approved
 
-_This block publishes the destination page’s title and a link, and NOTHING else. Choose the page and type no description._
+_This block publishes the destination page’s title and a link, and nothing else. Choose the page and type no description._
 
 1. Choose page: "Tenant rights when reporting housing conditions" (\`tenantRights\` → /sf.gov/information/tenant-rights-and-reporting-housing-conditions)
 2. Choose page: "What happens after you report a housing or pest problem" (\`afterReport\` → /sf.gov/information/what-happens-after-you-report-housing-pest-problem)
 
 ### Promote → For search engines — \`promote\` [TYPE] — page not approved
 
-_The slug is REQUIRED and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
+_The slug is required and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
 
 **Slug (\`slug\`):**
 
@@ -7314,14 +7314,14 @@ _topicTag is unmapped metadata — the stored values are Agency labels, not Topi
 
 ### Related — \`related\` [CHOOSE] — page not approved
 
-_This block publishes the destination page’s title and a link, and NOTHING else. Choose the page and type no description._
+_This block publishes the destination page’s title and a link, and nothing else. Choose the page and type no description._
 
 1. Choose page: "What happens after you report a housing or pest problem" (\`afterReport\` → /sf.gov/information/what-happens-after-you-report-housing-pest-problem)
 2. Choose page: "Learn what Healthy Housing and Vector Control can inspect" (\`scopeInfo\` → /sf.gov/information/learn-what-hhvc-can-inspect)
 
 ### Promote → For search engines — \`promote\` [TYPE] — page not approved
 
-_The slug is REQUIRED and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
+_The slug is required and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
 
 **Slug (\`slug\`):**
 

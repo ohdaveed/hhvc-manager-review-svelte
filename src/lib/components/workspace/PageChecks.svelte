@@ -8,6 +8,21 @@
 	let { pageId }: { pageId?: string } = $props();
 
 	const checks = $derived(Object.entries(fieldCopy.liveRow(pageId)?.page_checks ?? {}));
+
+	/** Each check's title, written out; `scripts/sync-checks.ts` records these two. */
+	const CHECK_TITLES: Record<string, string> = {
+		readingLevel: 'Reading level',
+		linkTargets: 'Link targets'
+	};
+	/** An unlisted id still reads as words: `someCheck` -> "Some check". */
+	const titleOf = (checkId: string) => {
+		if (CHECK_TITLES[checkId]) return CHECK_TITLES[checkId];
+		const words = checkId
+			.replace(/([A-Z])/g, ' $1')
+			.trim()
+			.toLowerCase();
+		return words.charAt(0).toUpperCase() + words.slice(1);
+	};
 </script>
 
 <!-- The synced `page_checks` rows: someone's recorded judgement, as opposed to
@@ -32,12 +47,10 @@
 						{:else}
 							<CircleAlert class="size-3" aria-hidden="true" />
 						{/if}
-						{check.status === 'pass' ? 'Pass' : 'Check'}
+						{check.status === 'pass' ? 'Pass' : 'Open'}
 					</Badge>
 					<div>
-						<p class="text-sm font-medium capitalize">
-							{checkId.replace(/([A-Z])/g, ' $1').trim()}
-						</p>
+						<p class="text-sm font-medium">{titleOf(checkId)}</p>
 						<p class="mt-1 text-xs text-sfds-slate-l3">{check.message}</p>
 					</div>
 				</Card.Content>

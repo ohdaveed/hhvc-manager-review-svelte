@@ -53,11 +53,11 @@ describe('groupPaths', () => {
 		expect(sections.find((s) => s.id === 'records')?.paths).toEqual([]);
 	});
 
-	it('lists an unclaimed page under Other pages and a draft under Proposed pages, last', () => {
+	it('lists an unclaimed page under Other pages and a draft under AI-drafted pages, last', () => {
 		const sections = groupPaths(['draft:abc', 'not-a-themed-page', 'report-mold']);
 		expect(sections.slice(-2)).toEqual([
 			{ id: 'ungrouped', heading: 'Other pages', paths: ['not-a-themed-page'] },
-			{ id: 'drafts', heading: 'Proposed pages', paths: ['draft:abc'] }
+			{ id: 'drafts', heading: 'AI-drafted pages', paths: ['draft:abc'] }
 		]);
 	});
 });

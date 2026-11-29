@@ -257,7 +257,7 @@ describe('ReviewQueue', () => {
 		]);
 		const { container } = render(ReviewQueue);
 
-		expect(screen.getByText('Undecided · About us · has notes')).toBeTruthy();
+		expect(screen.getByText('Undecided · About us · has a note')).toBeTruthy();
 		// Whitespace-only notes are not notes.
 		expect(screen.getByText('Undecided · Transaction')).toBeTruthy();
 		// The per-row status dot only repeated the group's colour; it is gone.
@@ -277,7 +277,7 @@ describe('ReviewQueue', () => {
 			expect(screen.getByText('1 of 2 decided')).toBeTruthy();
 			const group = screen.getByTestId('queue-unreviewed');
 			expect(group.textContent).toContain('Not in the review yet');
-			expect(group.textContent).toMatch(/no review record yet/);
+			expect(group.textContent).toMatch(/not in the review yet\. Add one to decide it\./);
 			expect(screen.getByRole('link', { name: /Report a problem/ }).getAttribute('href')).toBe(
 				'/review/topic-x--report'
 			);
@@ -344,7 +344,7 @@ describe('ReviewQueue', () => {
 				await fireEvent.click(
 					screen.getByRole('button', { name: 'Add “Report a problem” to the review' })
 				);
-				expect((await screen.findByRole('alert')).textContent).toMatch(/Couldn't add it/);
+				expect((await screen.findByRole('alert')).textContent).toMatch(/Couldn’t add it/);
 				expect(screen.getByTestId('queue-unreviewed')).toBeTruthy();
 				expect(screen.getByText('1 of 2 decided')).toBeTruthy();
 			} finally {
@@ -533,7 +533,7 @@ describe('ReviewQueue', () => {
 			const onRetry = vi.fn(async () => {});
 			render(ReviewQueue, { loadState: 'failed', onRetry });
 
-			expect(screen.getByRole('alert').textContent).toMatch(/The queue didn't load/);
+			expect(screen.getByRole('alert').textContent).toMatch(/The queue didn’t load/);
 			expect(screen.queryByText(/no pages yet/)).toBeNull();
 			await fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
 			expect(onRetry).toHaveBeenCalledOnce();

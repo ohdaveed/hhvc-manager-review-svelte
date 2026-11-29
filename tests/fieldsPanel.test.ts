@@ -113,8 +113,15 @@ describe('FieldsPanel', () => {
 
 	it('shows the selection guidance when nothing is selected', () => {
 		render(FieldsPanel, { props: { pageData: fixture() } });
-		expect(screen.queryByRole('heading', { name: 'Karl Readiness' })).toBeNull();
-		expect(screen.getByText(/Click any piece of copy on the mockup/i)).toBeTruthy();
+		expect(screen.queryByRole('heading', { name: 'Karl readiness' })).toBeNull();
+		expect(
+			screen.getByText(
+				'Close this panel, then tap any piece of copy on the page to edit or rewrite it.'
+			)
+		).toBeTruthy();
+		expect(
+			screen.getByText('Click any piece of copy on the page to edit or rewrite it.')
+		).toBeTruthy();
 	});
 
 	it('numbers the selection in the order it was picked', () => {

@@ -231,7 +231,7 @@ export type SignedInOptions = {
 	/**
 	 * Add the drafts and decide every corpus row, so the first undecided page is a
 	 * draft. Store order cannot do this: the queue lists drafts last, under
-	 * "Proposed pages", whatever order the rows arrive in.
+	 * "AI-drafted pages", whatever order the rows arrive in.
 	 */
 	corpusDecided?: boolean;
 	/**

@@ -34,17 +34,16 @@ const PRECEDENCE: readonly PlacementStatus[] = ['unplaced', 'needs-fix', 'unconf
 /**
  * What each status is called, on every surface that names one.
  *
- * One table, so a status cannot be renamed on one surface and not another. The
- * surfaces do not all use the same words, and this keeps each one's as it was:
+ * One table, so a status cannot be renamed on one surface and not another:
  *
  * - `chip`: the chip over a field or section on the mockup (`KarlChip`).
  * - `counted`: one and many of them, in the outline's summary line.
- * - `readiness`: a section's badge in the Fields tab's Karl Readiness list.
+ * - `readiness`: a section's badge in the Karl tab's Karl readiness list.
  * - `spoken`: the Build in Karl view's "Show on page" accessible name.
  *
- * Where two columns differ for the same status (placed, unconfirmed and
- * unplaced all do), that is a wording question for whoever owns the interface
- * copy, not something this table settles.
+ * The chip and the readiness badge say the same words for every status, as
+ * settled by the 2026-11-29 copy review (F079, F080). `spoken` stays short
+ * because it follows the subject in an accessible name.
  */
 export const PLACEMENT_LABELS: Record<
 	PlacementStatus,
@@ -53,8 +52,8 @@ export const PLACEMENT_LABELS: Record<
 	placed: {
 		chip: 'Goes into Karl',
 		counted: ['goes into Karl', 'go into Karl'],
-		readiness: 'Mapped to Karl',
-		spoken: 'placed'
+		readiness: 'Goes into Karl',
+		spoken: 'goes into Karl'
 	},
 	'needs-fix': {
 		chip: 'Needs a fix',
@@ -65,13 +64,13 @@ export const PLACEMENT_LABELS: Record<
 	unconfirmed: {
 		chip: 'Karl’s rule unconfirmed',
 		counted: ['unconfirmed', 'unconfirmed'],
-		readiness: 'Unconfirmed',
+		readiness: 'Karl’s rule unconfirmed',
 		spoken: 'unconfirmed'
 	},
 	unplaced: {
 		chip: 'Won’t carry over to Karl',
 		counted: ['thing won’t carry over to Karl', 'things won’t carry over to Karl'],
-		readiness: 'Unmapped',
+		readiness: 'Won’t carry over to Karl',
 		spoken: 'will not carry over'
 	}
 };
@@ -308,7 +307,7 @@ export const RELATED_HEADING = /^\s*related\b/i;
 const RELATED_PANELS = new Set(['related', 'related_links']);
 
 /** "a Campaign page", "an Information page". */
-const aPage = (type: string) => `${/^[aeiou]/i.test(type) ? 'an' : 'a'} ${type} page`;
+export const aPage = (type: string) => `${/^[aeiou]/i.test(type) ? 'an' : 'a'} ${type} page`;
 
 /** Section tags that name a Karl component, judged against the page's type. */
 const SECTION_COMPONENTS: Record<string, KarlComponent> = {

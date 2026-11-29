@@ -176,7 +176,7 @@ test.describe('signed out', () => {
 		// The review's own furniture is for signed-in reviewers; a visitor gets
 		// the sign-in card and then the pages.
 		await expect(
-			page.getByRole('heading', { name: 'Review guide and moving pages into Karl' })
+			page.getByRole('heading', { name: 'Review guide and Karl walkthrough' })
 		).toHaveCount(0);
 		await expect(page.getByRole('button', { name: 'Propose a page' })).toHaveCount(0);
 		await expect(page.getByRole('heading', { name: 'All pages' })).toBeVisible();
@@ -211,11 +211,11 @@ test.describe('status card', () => {
 
 		// Before `loadReview` rejected on error, this state was unreachable and the
 		// card said "Loading your progress…" forever.
-		await expect(page.getByText("Your progress didn't load")).toBeVisible();
+		await expect(page.getByText('Your progress didn’t load')).toBeVisible();
 		await page.getByRole('button', { name: 'Try again' }).click();
 		await expect(
 			page.getByRole('region', { name: 'Your progress' }).getByText(/^\d+ of \d+ decided$/)
 		).toBeVisible();
-		await expect(page.getByText("Your progress didn't load")).toHaveCount(0);
+		await expect(page.getByText('Your progress didn’t load')).toHaveCount(0);
 	});
 });

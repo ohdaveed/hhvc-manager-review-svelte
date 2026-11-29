@@ -156,7 +156,9 @@ describe('what happens after you report (Information pilot)', () => {
 		const g = gap('afterReport');
 		const s = g.sections.get('how-a-report-moves-through-the-city');
 		expect(s?.status).toBe('unplaced');
-		expect(s?.reasons[0]).toBe('Steps on an Information page.');
+		expect(s?.reasons[0]).toBe(
+			'Steps on an Information page have no place in Karl: Information has no What to do container.'
+		);
 		expect(statusOf(g, 'sections.how-a-report-moves-through-the-city.heading')).toBe('unplaced');
 		const tray = g.unplaced.find((u) => u.subject.includes('How a report moves'));
 		expect(tray?.fieldIds[0]).toBe('sections.how-a-report-moves-through-the-city.heading');
@@ -462,15 +464,16 @@ describe('step count', () => {
 });
 
 describe('status labels', () => {
-	// The visible wording on each surface, pinned. Three statuses are called
-	// different things on different surfaces; that is recorded here, not settled.
+	// The visible wording on each surface, pinned. The chip and the readiness
+	// badge were three different words apart until the 2026-11-29 copy review
+	// settled them (F079, F080); this keeps them agreed.
 	it('keeps every surface’s wording', () => {
 		expect(PLACEMENT_LABELS).toEqual({
 			placed: {
 				chip: 'Goes into Karl',
 				counted: ['goes into Karl', 'go into Karl'],
-				readiness: 'Mapped to Karl',
-				spoken: 'placed'
+				readiness: 'Goes into Karl',
+				spoken: 'goes into Karl'
 			},
 			'needs-fix': {
 				chip: 'Needs a fix',
@@ -481,13 +484,13 @@ describe('status labels', () => {
 			unconfirmed: {
 				chip: 'Karl’s rule unconfirmed',
 				counted: ['unconfirmed', 'unconfirmed'],
-				readiness: 'Unconfirmed',
+				readiness: 'Karl’s rule unconfirmed',
 				spoken: 'unconfirmed'
 			},
 			unplaced: {
 				chip: 'Won’t carry over to Karl',
 				counted: ['thing won’t carry over to Karl', 'things won’t carry over to Karl'],
-				readiness: 'Unmapped',
+				readiness: 'Won’t carry over to Karl',
 				spoken: 'will not carry over'
 			}
 		});
@@ -731,7 +734,7 @@ describe('Agency', () => {
 		const g = gap('pestsTopic');
 		const f = g.fields.get('sections.if-you-rent.paragraphs.0');
 		expect(f?.status).toBe('unplaced');
-		expect(f?.reasons[0]).toMatch(/Title and a links list/);
+		expect(f?.reasons[0]).toMatch(/Title and a list of links/);
 		expect(g.sections.get('if-you-rent')?.status).toBe('placed');
 		expect(g.unplaced.map((u) => u.subject)).toEqual([
 			'“Get help with pests, mold, or trash”',

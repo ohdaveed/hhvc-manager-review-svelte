@@ -77,13 +77,13 @@ describe('ReviewWorkspace', () => {
 		await waitFor(() => expect(selected(/^Fix/)).toBe(true));
 	});
 
-	it('lists Karl Readiness in the Karl tab, and its Highlight reaches the mockup', async () => {
+	it('lists Karl readiness in the Karl tab, and its Highlight reaches the mockup', async () => {
 		const { pageStore } = await import('$lib/stores/pageData.svelte');
 		pageStore.highlight = null;
 		const { rerender } = render(ReviewWorkspace, { props: { pageData: FIRST } });
 		await fireEvent.click(screen.getByRole('radio', { name: 'Approved' }));
 		await waitFor(() => expect(selected(/^Karl/)).toBe(true));
-		expect(screen.getByRole('heading', { name: 'Karl Readiness' })).toBeTruthy();
+		expect(screen.getByRole('heading', { name: 'Karl readiness' })).toBeTruthy();
 		await fireEvent.click(screen.getByRole('button', { name: 'Highlight Title / H1 on page' }));
 		expect(pageStore.highlight).toMatchObject({ kind: 'field', target: 'title' });
 		await rerender({ pageData: FIRST });
