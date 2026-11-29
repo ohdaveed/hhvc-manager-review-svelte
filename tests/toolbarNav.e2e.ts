@@ -94,3 +94,31 @@ test('renders the export review data button in the queue footer', async ({ page 
 	await expect(exportBtn).toBeVisible();
 	await expect(exportBtn).toHaveText('Export review data');
 });
+
+test('offers the site map, the export and sign out while the queue is collapsed', async ({
+	page
+}) => {
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await gotoSignedIn(page, FIRST);
+
+	// Collapsed when the workspace opens, so the rail's own controls are not drawn.
+	await expect(page.getByTestId('export-review-data')).toBeHidden();
+	await page.getByTestId('toolbar-more').click();
+	const menu = page.locator('#toolbarMore');
+	await expect(menu.getByRole('button', { name: 'Export review data' })).toBeVisible();
+	await expect(menu.getByRole('button', { name: 'Sign out' })).toBeVisible();
+
+	await menu.getByRole('button', { name: 'Site map' }).click();
+	await expect(menu).toBeHidden();
+	await expect(page.getByRole('heading', { name: 'Site map' })).toBeVisible();
+});
+
+test('drops the More menu once the queue is open, where the same controls are', async ({
+	page
+}) => {
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await page.goto(FIRST);
+	await page.getByTestId('open-queue').click();
+	await expect(page.getByTestId('toolbar-more')).toHaveCount(0);
+	await expect(page.getByTestId('export-review-data')).toBeVisible();
+});

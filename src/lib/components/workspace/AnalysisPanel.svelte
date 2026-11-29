@@ -1,13 +1,9 @@
 <script lang="ts">
-	import { tick } from 'svelte';
 	import { Button } from '$lib/components/ui/button/index.js';
-	import { analyzePage, SFGOV_READING_GUIDELINE } from '$lib/analysis';
-	import { MOCKUP_ROOT_SELECTOR } from '$lib/analysis/domChecks';
+	import { analyzeReadability, SFGOV_READING_GUIDELINE } from '$lib/analysis';
 	import { extractLinkTargets } from '$lib/analysis/linkTargets';
 	import { pagesByKey } from '$lib/data';
-	import { reviewRecordFor } from '$lib/karl/reviewRecord';
 	import { pageStore } from '$lib/stores/pageData.svelte';
-	import { editsStore, pagesStore } from '$lib/stores/reviewState';
 
 	// Rendered inside the Fix tab, which scrolls it; the decision pinned under
 	// the tabs offers the next undecided page, so this panel does neither.
@@ -16,34 +12,16 @@
 	const page = $derived(
 		pageData && typeof pageData === 'object' ? (pageData as Record<string, unknown>) : undefined
 	);
-	const pageId = $derived(typeof page?.id === 'string' ? page.id : undefined);
 
-	let mockupRoot = $state<ParentNode | null>(null);
 	let linkFilter = $state<'all' | 'external' | 'internal'>('all');
 
+	// A filter belongs to the page it was chosen on.
 	$effect(() => {
-		const id = page?.id;
+		void page?.id;
 		linkFilter = 'all';
-		let cancelled = false;
-		tick().then(() => {
-			if (cancelled) return;
-			void id;
-			mockupRoot = document.querySelector(MOCKUP_ROOT_SELECTOR);
-		});
-		return () => {
-			cancelled = true;
-		};
 	});
 
-	const record = $derived(
-		pageId
-			? reviewRecordFor(pageId, $pagesStore, $editsStore, pageStore.staleEditsOn(pageId))
-			: null
-	);
-
-	const analysis = $derived(
-		page ? analyzePage({ page: page as never, record, root: mockupRoot }) : null
-	);
+	const analysis = $derived(page ? analyzeReadability(page as never) : null);
 
 	const links = $derived(
 		extractLinkTargets(page, pagesByKey as unknown as Record<string, Record<string, unknown>>)
