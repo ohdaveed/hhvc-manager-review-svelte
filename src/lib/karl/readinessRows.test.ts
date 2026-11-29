@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { pagesByKey } from '$lib/data';
+import { placementsFor } from './placement';
 import { buildReadinessSummary } from './readinessRows';
 
 const sampleTransactionPage = {
@@ -38,8 +39,10 @@ const sampleTransactionPage = {
 };
 
 describe('buildReadinessSummary', () => {
+	const placements = placementsFor(sampleTransactionPage as never, null, pagesByKey);
+
 	it('returns an empty summary when no page is given', () => {
-		expect(buildReadinessSummary(null, null, pagesByKey)).toEqual({
+		expect(buildReadinessSummary(null, null)).toEqual({
 			inKarlCount: 0,
 			totalCount: 0,
 			unit: 'items',
@@ -48,7 +51,7 @@ describe('buildReadinessSummary', () => {
 	});
 
 	it('lists Title, Summary, What to know, and each section with Karl statuses', () => {
-		const summary = buildReadinessSummary(sampleTransactionPage, null, pagesByKey);
+		const summary = buildReadinessSummary(sampleTransactionPage, placements);
 		expect(summary.unit).toBe('sections');
 		expect(summary.totalCount).toBe(2);
 		expect(summary.rows.map((r) => r.label)).toEqual([
@@ -66,9 +69,7 @@ describe('buildReadinessSummary', () => {
 	});
 
 	it('marks Title and Summary as ai-drafted on draft pages', () => {
-		const summary = buildReadinessSummary(sampleTransactionPage, null, pagesByKey, {
-			isDraft: true
-		});
+		const summary = buildReadinessSummary(sampleTransactionPage, placements, { isDraft: true });
 		expect(summary.rows[0].badge).toBe('ai-drafted');
 		expect(summary.rows[0].badgeLabel).toBe('AI-drafted');
 		expect(summary.rows[1].badge).toBe('ai-drafted');

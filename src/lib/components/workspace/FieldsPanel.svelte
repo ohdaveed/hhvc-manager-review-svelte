@@ -13,7 +13,7 @@
 	import { Switch } from '$lib/components/ui/switch/index.js';
 	import { Textarea } from '$lib/components/ui/textarea/index.js';
 	import { requestGeneration } from '$lib/ai/generate';
-	import { pagesByKey } from '$lib/data';
+	import { outlineContext, pagePlacements } from '$lib/karl/outlineContext';
 	import { buildReadinessSummary, type ReadinessBadge } from '$lib/karl/readinessRows';
 	import { resolveFields } from '$lib/corpus/fieldResolver';
 	import { hashTextBrowser } from '$lib/corpus/hashBrowser';
@@ -29,8 +29,11 @@
 	}: { pageData: unknown; livePageId?: string; karlViews?: boolean } = $props();
 	const uid = $props.id();
 
+	const outline = outlineContext();
 	const readiness = $derived(
-		buildReadinessSummary(pageData as never, null, pagesByKey, { isDraft: !karlViews })
+		buildReadinessSummary(pageData as never, pagePlacements(outline, pageData as never), {
+			isDraft: !karlViews
+		})
 	);
 
 	const BADGE_CLASSES: Record<ReadinessBadge, string> = {

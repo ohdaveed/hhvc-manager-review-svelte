@@ -344,6 +344,14 @@ export function plainReason(reason: string): string {
  * so its badges describe the wording under them. To judge a pristine corpus
  * page with its saved edits, apply them to the page before calling.
  *
+ * In the review workspace this is called once per page, by the review layout,
+ * and every Karl reader takes that value: the outline and the Blueprint as
+ * props, the Fields and Analysis tabs through `pagePlacements` in
+ * `./outlineContext`. A reader that computes its own is a second answer to
+ * "where does this land", free to drift from the first.
+ *
+ * @param record the page's review record, handed on to the transcript. No
+ *   placement or status depends on it today (`placementRecord.test.ts`).
  * @param pages the corpus KEYED BY PAGE KEY (`pagesByKey`), which the
  *   transcript needs to resolve link targets -- not the `allPages` array.
  */

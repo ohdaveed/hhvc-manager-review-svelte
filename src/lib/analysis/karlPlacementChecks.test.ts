@@ -2,10 +2,15 @@ import { describe, expect, it } from 'vitest';
 import { pagesByKey } from '$lib/data/index';
 import { gapPages } from '$lib/karl/gapFixtures';
 import { copyAsRecorded, type EditRow } from '$lib/corpus/overlay';
-import { karlPlacementFindings } from './karlPlacementChecks';
+import { placementsFor } from '$lib/karl/placement';
+import type { ReviewRecord } from '$lib/karl/reviewRecord';
+import { karlPlacementFindings as findingsGiven } from './karlPlacementChecks';
 import { analyzePage } from './index';
 
 const page = (key: string) => (pagesByKey as Record<string, object>)[key];
+/** The findings for `p`, over placements computed the way the review layout does. */
+const karlPlacementFindings = (p: object, record: ReviewRecord | null = null) =>
+	findingsGiven(p as never, placementsFor(p as never, record, pagesByKey), record);
 /** Findings for a corpus page with `edits` saved on it: the copy as recorded. */
 const byId = (key: string, id: string, edits: EditRow[] = []) =>
 	karlPlacementFindings(copyAsRecorded(page(key), edits) as never).find((f) => f.id === id)!;

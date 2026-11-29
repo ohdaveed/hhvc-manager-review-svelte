@@ -2,10 +2,14 @@ import { describe, expect, it } from 'vitest';
 import { allPages, pagesByKey } from '$lib/data/index';
 import { CONTENT_TYPE_RULES, STEP_LIMIT } from '$lib/karl/contentTypeRules';
 import { placementsFor } from '$lib/karl/placement';
-import { karlContentTypeFindings } from './karlContentTypeChecks';
+import { karlContentTypeFindings as findingsGiven } from './karlContentTypeChecks';
 import { analyzePage } from './index';
 
 const pages = allPages as Record<string, unknown>[];
+
+/** The findings for `page`, over placements computed the way a caller would. */
+const karlContentTypeFindings = (page: Record<string, unknown>) =>
+	findingsGiven(page, placementsFor(page as never, null, pagesByKey));
 
 /** `slug / finding id / item text` for every issue in the corpus. */
 function corpusIssues(): string[] {

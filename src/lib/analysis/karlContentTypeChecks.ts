@@ -15,8 +15,7 @@
  * no field for) and headings numbered as a sequence.
  */
 import { CONTENT_TYPE_RULES, type ContentTypeRuleKey } from '$lib/karl/contentTypeRules';
-import { pagesByKey } from '$lib/data';
-import { placementsFor } from '$lib/karl/placement';
+import type { PagePlacements } from '$lib/karl/placement';
 import type { KarlHelpLink } from './karlHelp';
 import type { ComponentFinding } from './karlComponentChecks';
 import type { FindingItem } from './index';
@@ -38,7 +37,7 @@ const NUMBERED_HEADING = /^\s*\d+[.)]\s+\S/;
 
 /** A section the corpus maps onto Karl's What to do panel. */
 
-function stepByStepFindings(page: AnyPage): ComponentFinding[] {
+function stepByStepFindings(page: AnyPage, placements: PagePlacements): ComponentFinding[] {
 	const steps: { title: string; where: string }[] = [];
 	for (const section of page.sections ?? []) {
 		for (const step of section.steps ?? []) {
@@ -65,7 +64,7 @@ function stepByStepFindings(page: AnyPage): ComponentFinding[] {
 	const n = steps.length;
 	// The judgement is the placement's, not a second one made here: the outline's
 	// section reason and this finding once each compared the count to the limit.
-	const judged = placementsFor(page as never, null, pagesByKey).stepCount;
+	const judged = placements.stepCount;
 	const base = { id: 'karl-step-count', title: 'Number of steps', help: help('stepCount') };
 	const count: ComponentFinding = !judged
 		? {
@@ -140,8 +139,7 @@ function stepByStepFindings(page: AnyPage): ComponentFinding[] {
  * Now a section counts only when the transcript places it in `what_to_do`, and
  * its heading must be the "What to do" Karl hard-codes there.
  */
-function transactionFindings(page: AnyPage): ComponentFinding[] {
-	const placements = placementsFor(page as never, null, pagesByKey);
+function transactionFindings(page: AnyPage, placements: PagePlacements): ComponentFinding[] {
 	const whatToDo = [...placements.sections.values()].filter((s) => s.rawName === 'what_to_do');
 	const items: FindingItem[] = [];
 	if (whatToDo.length === 0) {
@@ -241,12 +239,19 @@ function informationFindings(page: AnyPage): ComponentFinding[] {
 	];
 }
 
-export function karlContentTypeFindings(page: AnyPage): ComponentFinding[] {
+/**
+ * @param placements `page`'s placements (`placementsFor`), computed by the
+ *   caller so every Karl check on a page reads the same ones.
+ */
+export function karlContentTypeFindings(
+	page: AnyPage,
+	placements: PagePlacements
+): ComponentFinding[] {
 	switch (String(page.type ?? '')) {
 		case 'Step by step':
-			return stepByStepFindings(page);
+			return stepByStepFindings(page, placements);
 		case 'Transaction':
-			return transactionFindings(page);
+			return transactionFindings(page, placements);
 		case 'Information':
 			return informationFindings(page);
 		default:

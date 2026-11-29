@@ -1,13 +1,7 @@
 import { deriveFieldKey } from '$lib/corpus/fieldKey';
 import { sectionDisplayLabel } from '$lib/corpus/fieldResolver';
 import type { CorpusPage } from '$lib/corpus/fields';
-import {
-	PLACEMENT_LABELS,
-	placementsFor,
-	type PagePlacements,
-	type PlacementStatus
-} from './placement';
-import type { ReviewRecord } from './reviewRecord';
+import { PLACEMENT_LABELS, type PagePlacements, type PlacementStatus } from './placement';
 
 export type ReadinessBadge =
 	'populated' | 'ai-drafted' | 'mapped' | 'needs-fix' | 'unconfirmed' | 'unmapped';
@@ -74,20 +68,22 @@ function mapSectionBadge(status: PlacementStatus | undefined): ReadinessBadge {
 
 /**
  * Derives the ordered Karl Readiness rows shown in the Fields tab from the
- * page's live copy and computed Karl placements.
+ * page's live copy and its Karl placements.
+ *
+ * @param placements `page`'s placements (`placementsFor`), computed by the
+ *   caller: the same ones the Karl outline draws, so a row here cannot say
+ *   something the outline over the same copy does not.
  */
 export function buildReadinessSummary(
 	page: PageShape | null | undefined,
-	record: ReviewRecord | null,
-	pagesByKey: object,
+	placements: PagePlacements | null | undefined,
 	options: { isDraft?: boolean } = {}
 ): ReadinessSummary {
-	if (!page) {
+	if (!page || !placements) {
 		return { inKarlCount: 0, totalCount: 0, unit: 'items', rows: [] };
 	}
 
 	const isDraft = options.isDraft === true;
-	const placements: PagePlacements = placementsFor(page, record, pagesByKey);
 	const rows: ReadinessRow[] = [];
 
 	const titleText = typeof page.title === 'string' ? page.title.trim() : '';
