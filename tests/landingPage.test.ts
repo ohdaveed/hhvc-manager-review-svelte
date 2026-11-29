@@ -281,7 +281,7 @@ describe('landing page', () => {
 		).toBe('/review/draft/abc');
 	});
 
-	it('keeps a READY draft under Proposed pages, not Other pages', () => {
+	it('keeps a READY draft under AI-drafted pages, not Other pages', () => {
 		session.signedIn = false;
 		pageStore.pages = [
 			...pageStore.pages,
@@ -290,7 +290,7 @@ describe('landing page', () => {
 		render(Page);
 		const link = screen.getByRole('link', { name: /^Report a noisy site/ });
 		expect(link.closest('details')?.querySelector('summary')?.textContent).toMatch(
-			/Proposed pages/
+			/AI-drafted pages/
 		);
 	});
 
