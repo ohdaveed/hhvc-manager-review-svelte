@@ -14,7 +14,7 @@ and the transcript Decision line saying "Needs review" where the interface says 
 Known collision: PR #289 (`ux-ui-improvements`) and `wt-karl-sidebar-ux` touch the same workspace
 components. Whichever lands second resolves the conflicts.
 
-Status (2026-11-29): D1-D6 are merged here. D7 runs in `../wt-review-session`. Not started: D8. Open owner questions from D3: which callout rule is right for Campaign pages; one wording per
+Status (2026-11-29): D1-D7 are merged here. A comment and dead-code sweep runs in `../wt-deepening-sweep`; then D8. Open owner questions from D3: which callout rule is right for Campaign pages; one wording per
 placement status. Follow-up sweep: stale Rethink comments in `schemas.js`, `ai/generate.ts`,
 `gemini.ts`, `pageCopy.ts`, `app.css`, and `src/lib/rethink/prompt.ts` (test-only constant).
 
@@ -52,7 +52,7 @@ Wave 3 (parallel):
 
 Wave 4:
 
-- [ ] **D7. `review-session`.** Review load lifecycle, queue order and stepping, and the walkthrough
+- [x] **D7. `review-session`.** (#311; three modules: `queueSteps`, `ReviewLoad`, `WalkthroughDeepLink`.) Review load lifecycle, queue order and stepping, and the walkthrough
       deep-link handshake live in a module with unit tests; the review layout keeps DOM effects and
       markup; `routes/+page.svelte` and `BlueprintView` reuse it.
 - [ ] **D8. Final gate.** `bun run verify`, `check:ratchet`, `lint:ratchet`, `format:ratchet` and
