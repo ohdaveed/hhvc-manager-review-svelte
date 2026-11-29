@@ -264,9 +264,9 @@ class PageStore {
 	}
 
 	/**
-	 * Resolving an expired edit by re-confirming its wording: an unsaved change
-	 * carrying the same text, marked so that Save records it -- a new edit,
-	 * anchored to the base copy now.
+	 * An unsaved change carrying the text the field already shows, marked so
+	 * that Save records it. How `unsavedChange.reconfirm` resolves an expired
+	 * edit; components go through that.
 	 */
 	reconfirmChange(pageId: string, fieldId: string): boolean {
 		const field = this.resolveOn(pageId, fieldId);
@@ -277,12 +277,6 @@ class PageStore {
 			[key]: { ...this.unsavedChanges[key], reconfirm: true }
 		};
 		return true;
-	}
-
-	/** Resolving an expired edit by keeping the base copy: an unsaved change to it. */
-	keepBaseCopy(pageId: string, fieldId: string): boolean {
-		const base = this.baseCopyOf(pageId, fieldId);
-		return base === undefined ? false : this.setChange(pageId, fieldId, base);
 	}
 
 	/** The base copy of one field, or undefined when the page has no such field. */

@@ -198,6 +198,68 @@ describe('accepting, rejecting and undoing a suggestion', () => {
 	});
 });
 
+describe('resolving an expired edit', () => {
+	// A saved edit is on the mockup, and the base copy under it has since moved.
+	beforeEach(() => {
+		pageOf(PAGE).title = 'Wording saved last week';
+	});
+
+	it('re-confirming is an unsaved change worth saving although the wording is the same', async () => {
+		expect(changes.reconfirm(PAGE, 'title')).toBe(true);
+		expect(pageOf(PAGE).title).toBe('Wording saved last week');
+		expect(pageStore.hasUnsavedChange(PAGE, 'title')).toBe(true);
+		expect(persist).not.toHaveBeenCalled();
+
+		expect(await changes.save(PAGE, 'title', LIVE)).toBe(true);
+		// A new edit, anchored to the base copy as it is now.
+		expect(persist).toHaveBeenCalledWith(LIVE, 'title', 'Wording saved last week', `h:${TITLE}`);
+	});
+
+	it('keeping the base copy puts the base text on the mockup, unsaved until Save', async () => {
+		expect(changes.keepBaseCopy(PAGE, 'title')).toBe(true);
+		expect(pageOf(PAGE).title).toBe(TITLE);
+		expect(pageStore.getChange(PAGE, 'title')).toMatchObject({
+			original: 'Wording saved last week',
+			value: TITLE
+		});
+		expect(persist).not.toHaveBeenCalled();
+
+		await changes.save(PAGE, 'title', LIVE);
+		expect(persist).toHaveBeenCalledWith(LIVE, 'title', TITLE, `h:${TITLE}`);
+	});
+
+	it('cancelling either puts the saved wording back', () => {
+		changes.keepBaseCopy(PAGE, 'title');
+		changes.cancel(PAGE, 'title');
+		expect(pageOf(PAGE).title).toBe('Wording saved last week');
+
+		changes.reconfirm(PAGE, 'title');
+		changes.cancel(PAGE, 'title');
+		expect(pageStore.getChange(PAGE, 'title')).toBeUndefined();
+	});
+
+	it('says so for a field that is no longer on the page', () => {
+		expect(changes.reconfirm(PAGE, 'sections.gone.heading')).toBe(false);
+		expect(changes.keepBaseCopy(PAGE, 'sections.gone.heading')).toBe(false);
+		expect(changes.errorOf(PAGE, 'sections.gone.heading')).toMatch(/no longer on the page/);
+	});
+
+	it('is refused while the field is being saved', async () => {
+		const insert = deferred<boolean>();
+		persist.mockReturnValueOnce(insert.promise);
+		changes.type(PAGE, 'title', 'New wording');
+		const saving = changes.save(PAGE, 'title', LIVE);
+		await vi.waitFor(() => expect(persist).toHaveBeenCalledTimes(1));
+
+		expect(changes.keepBaseCopy(PAGE, 'title')).toBe(false);
+		expect(changes.reconfirm(PAGE, 'title')).toBe(false);
+		expect(pageOf(PAGE).title).toBe('New wording');
+
+		insert.resolve(true);
+		expect(await saving).toBe(true);
+	});
+});
+
 describe('cancelling', () => {
 	it('restores what the field said before', () => {
 		changes.type(PAGE, 'title', 'Typed');
@@ -252,7 +314,7 @@ describe('saving', () => {
 
 	it('saves the same wording again when it is a re-confirmation', async () => {
 		pageOf(PAGE).title = 'Wording saved last week';
-		pageStore.reconfirmChange(PAGE, 'title');
+		changes.reconfirm(PAGE, 'title');
 		expect(await changes.save(PAGE, 'title', LIVE)).toBe(true);
 		expect(persist).toHaveBeenCalledWith(LIVE, 'title', 'Wording saved last week', `h:${TITLE}`);
 	});
@@ -675,6 +737,8 @@ function bookOf() {
 			pageStore.setChange(pageId, fieldId, value),
 		cancelChange: (pageId: string, fieldId: string) => pageStore.cancelChange(pageId, fieldId),
 		forgetChange: (pageId: string, fieldId: string) => pageStore.forgetChange(pageId, fieldId),
+		reconfirmChange: (pageId: string, fieldId: string) =>
+			pageStore.reconfirmChange(pageId, fieldId),
 		rebaseChange: (pageId: string, fieldId: string, saved: string) =>
 			pageStore.rebaseChange(pageId, fieldId, saved),
 		putSuggestion: (fieldId: string, s: Suggestion) => pageStore.putSuggestion(fieldId, s),

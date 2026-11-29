@@ -373,13 +373,13 @@
 										variant="ghost"
 										size="sm"
 										class="h-7 px-2 text-xs"
-										onclick={() => pageId && pageStore.keepBaseCopy(pageId, fieldId)}
+										onclick={() => unsavedChange.keepBaseCopy(pageId, fieldId)}
 										>Use the base copy</Button
 									>
 									<Button
 										size="sm"
 										class="h-7 px-2 text-xs"
-										onclick={() => pageId && pageStore.reconfirmChange(pageId, fieldId)}
+										onclick={() => unsavedChange.reconfirm(pageId, fieldId)}
 										>Re-confirm wording</Button
 									>
 								</div>

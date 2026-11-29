@@ -123,6 +123,11 @@ export type ChangeBook = {
 	cancelChange(pageId: string, fieldId: string): void;
 	/** Ends a change whose wording is now saved. The mockup keeps it. */
 	forgetChange(pageId: string, fieldId: string): void;
+	/**
+	 * Starts a change that says what the field already shows, marked so that
+	 * saving records it. False when the field is gone.
+	 */
+	reconfirmChange(pageId: string, fieldId: string): boolean;
 	/** Makes `saved` what a change that kept moving now cancels back to. */
 	rebaseChange(pageId: string, fieldId: string, saved: string): void;
 	putSuggestion(fieldId: string, suggestion: Suggestion): void;
@@ -241,6 +246,32 @@ export function createUnsavedChanges(deps: UnsavedChangeDeps) {
 			setError(key, MESSAGES.fieldGone);
 		}
 	}
+
+	/**
+	 * The two ways to resolve an expired edit without rewording it (`CONTEXT.md`).
+	 * Each is an unsaved change until saved, and saving records a new edit
+	 * anchored to the base copy as it is now -- which is what un-expires the field.
+	 * Typing new wording is the third way, and is `type`.
+	 *
+	 * Refused while the field's save is out, like every other change to it.
+	 */
+	function resolve(pageId: string | undefined, fieldId: string, start: () => boolean): boolean {
+		if (!pageId || isSaving(pageId, fieldId)) return false;
+		const started = start();
+		setError(pageFieldKey(pageId, fieldId), started ? '' : MESSAGES.fieldGone);
+		return started;
+	}
+
+	/** Re-confirms the saved wording: the same text, saved again against the base copy now. */
+	const reconfirm = (pageId: string | undefined, fieldId: string): boolean =>
+		resolve(pageId, fieldId, () => book.reconfirmChange(pageId as string, fieldId));
+
+	/** Keeps the base copy: an unsaved change that puts the base text back on the mockup. */
+	const keepBaseCopy = (pageId: string | undefined, fieldId: string): boolean =>
+		resolve(pageId, fieldId, () => {
+			const base = book.baseCopyOf(pageId as string, fieldId);
+			return base !== undefined && book.setChange(pageId as string, fieldId, base);
+		});
 
 	/**
 	 * Cancels an unsaved change: the field says what it said before, and a
@@ -556,6 +587,8 @@ export function createUnsavedChanges(deps: UnsavedChangeDeps) {
 	return {
 		forgetNotices,
 		type,
+		reconfirm,
+		keepBaseCopy,
 		cancel,
 		accept,
 		reject,
