@@ -7,6 +7,7 @@ import { describe, expect, it } from 'vitest';
 import {
 	classifyStale,
 	fieldStatus,
+	foldReview,
 	liveRowFor,
 	pageFieldKey,
 	recordedPage,
@@ -52,7 +53,7 @@ const sources = (
 	unsaved: Record<string, string> = {}
 ): FieldCopySources<typeof base> => ({
 	livePages,
-	edits,
+	folded: foldReview(livePages, edits),
 	basePageOf: (pageId) => (pageId === PAGE ? base : undefined),
 	baseCopyOf: (pageId, fieldId) => (pageId === PAGE ? copy[fieldId] : undefined),
 	unsavedValueOf: (_pageId, fieldId) => unsaved[fieldId],
