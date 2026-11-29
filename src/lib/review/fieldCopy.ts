@@ -18,6 +18,7 @@ import {
 	isInFlight,
 	latestEditsOn,
 	liveRowFor,
+	overlayOn,
 	pageFieldKey
 } from '$lib/corpus/overlay';
 import { reviewRecordFor, type ReviewRecord, type StaleEdits } from '$lib/karl/reviewRecord';
@@ -61,8 +62,10 @@ export function classifyStale(
  * The copy as recorded for one page: its base copy with the saved edits
  * applied and none of the unsaved changes. Undefined for a page with no base.
  *
- * Only edits the database has confirmed: an in-flight row may yet be rolled
- * back.
+ * A field whose newest edit is in flight reads its base copy (`overlayEdits`):
+ * never the unconfirmed wording, never an older edit the reviewer has replaced.
+ * The review record follows the same rule, so the page body and the record's
+ * flags always come from the same rows.
  */
 export function recordedPage<P extends object>(
 	sources: Pick<FieldCopySources<P>, 'livePages' | 'edits' | 'basePageOf'>,
@@ -70,8 +73,7 @@ export function recordedPage<P extends object>(
 ): P | undefined {
 	const base = sources.basePageOf(pageId);
 	if (!base) return undefined;
-	const confirmed = sources.edits.filter((edit) => !isInFlight(edit));
-	return copyAsRecorded(base, [...latestEditsOn(pageId, sources.livePages, confirmed).values()]);
+	return copyAsRecorded(base, [...overlayOn(pageId, sources.livePages, sources.edits).values()]);
 }
 
 /**
@@ -114,7 +116,8 @@ export function reviewRecord(
  * - `current`: its newest edit answers the base copy as it is now.
  * - `expired`: the base copy has changed since that edit was saved.
  * - `orphaned`: the edit's field no longer exists on the page.
- * - `in-flight`: its newest edit is saved but not yet confirmed.
+ * - `in-flight`: its newest edit is saved but not yet confirmed. Until it is,
+ *   the field has no saved edit: it is neither recorded nor expired.
  */
 export type FieldStatus = {
 	status: 'unedited' | 'current' | 'expired' | 'orphaned' | 'in-flight';

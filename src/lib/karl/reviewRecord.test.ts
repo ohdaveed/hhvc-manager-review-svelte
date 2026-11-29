@@ -101,6 +101,37 @@ describe('reviewRecordFor', () => {
 	});
 });
 
+describe('reviewRecordFor with an edit in flight', () => {
+	const inFlight = (field_id: string, created_at: string): Edit => ({
+		...edit(field_id, 'Not confirmed.', created_at),
+		id: 'temp-1795'
+	});
+
+	it('carries nothing for a field whose newest edit is in flight, not even an older confirmed one', () => {
+		const record = reviewRecordFor(
+			'about-hhvc',
+			[page({ status: 'approved' })],
+			[
+				edit('title', 'Confirmed title.', '2026-11-26T00:00:00Z'),
+				inFlight('title', '2026-11-26T01:00:00Z'),
+				edit('summary', 'Confirmed summary.', '2026-11-26T00:00:00Z')
+			]
+		);
+		expect(record?.edited_title).toBeUndefined();
+		expect(record?.edited_summary).toBe('Confirmed summary.');
+	});
+
+	it('does not flag a field in flight as expired', () => {
+		const record = reviewRecordFor(
+			'about-hhvc',
+			[page()],
+			[inFlight('title', '2026-11-26T01:00:00Z')],
+			{ expired: { title: 'Base title' }, orphaned: [] }
+		);
+		expect(record?.expired).toBeUndefined();
+	});
+});
+
 describe('reviewRecordFor stale edits', () => {
 	it('carries the newest wording of expired and orphaned fields, with the base copy for expired', () => {
 		const record = reviewRecordFor(

@@ -88,6 +88,14 @@ describe('recordedPage', () => {
 		expect(recordedPage(sources([other]), PAGE)?.title).toBe('Base title');
 	});
 
+	it('reads the base copy while the newest edit is in flight, not an older confirmed one', () => {
+		const recorded = recordedPage(
+			sources([edit('e1', 'title', 'Confirmed.', '01'), edit('temp-1', 'title', 'Saving.', '02')]),
+			PAGE
+		);
+		expect(recorded?.title).toBe('Base title');
+	});
+
 	it('is undefined for a page with no base', () => {
 		expect(recordedPage(sources([]), 'no-such-page')).toBeUndefined();
 	});
@@ -104,6 +112,14 @@ describe('classifyStale and staleEditsOn', () => {
 			expired: { summary: 'Base summary.' },
 			orphaned: ['sections.gone.heading']
 		});
+	});
+
+	it('does not classify a field whose newest edit is in flight', async () => {
+		const s = await classified([
+			edit('e1', 'title', 'Saved against older copy.', '01', 'An older title'),
+			edit('temp-1', 'title', 'Saving.', '02')
+		]);
+		expect(staleEditsOn(s, PAGE)).toEqual({ expired: {}, orphaned: [] });
 	});
 
 	it('answers only for the page asked about', async () => {
@@ -173,5 +189,13 @@ describe('reviewRecord', () => {
 			edited_summary: 'Saved against older copy.',
 			expired: { summary: { accepted: 'Saved against older copy.', base: 'Base summary.' } }
 		});
+	});
+
+	it('carries nothing for a field whose newest edit is in flight', async () => {
+		const s = await classified([
+			edit('e1', 'title', 'Confirmed.', '01'),
+			edit('temp-1', 'title', 'Saving.', '02')
+		]);
+		expect(reviewRecord(s, PAGE)?.edited_title).toBeUndefined();
 	});
 });

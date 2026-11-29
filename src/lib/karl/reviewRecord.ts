@@ -13,7 +13,8 @@
  * bearing rather than incidental:
  *
  * 1. **Last write wins, by `created_at`.** `edits` is append-only and a field
- *    can hold several rows; the fold is `latestEditsOn` in `$lib/corpus/overlay`.
+ *    can hold several rows; the fold is `overlayOn` in `$lib/corpus/overlay`,
+ *    which also leaves out a field whose newest edit is still in flight.
  * 2. **`title`, `summary` and `slug` are page fields, not sections.**
  *    `resolveValue` in `karl-transcript.js` reads them under those names
  *    (`edited_title`, `edited_summary`, `url_slug`); everything else is a
@@ -23,7 +24,7 @@
  *    empty object would report a review that never happened -- and the
  *    transcript's "NOT APPROVED" banner reads differently for the two.
  */
-import { latestEditsOn, liveRowFor } from '$lib/corpus/overlay';
+import { liveRowFor, overlayOn } from '$lib/corpus/overlay';
 import type { Edit, ReviewPage } from '$lib/stores/reviewState';
 
 /**
@@ -91,7 +92,7 @@ export function reviewRecordFor(
 	if (!pageId) return null;
 
 	const livePage = liveRowFor(pages, pageId);
-	const latest = latestEditsOn(pageId, pages, edits);
+	const latest = overlayOn(pageId, pages, edits);
 
 	if (latest.size === 0 && !livePage?.status) return null;
 

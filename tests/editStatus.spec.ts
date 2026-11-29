@@ -66,4 +66,12 @@ describe('classifyLatestEdits', () => {
 		expect(await run({ title: 'Title, changed' }, edits)).not.toEqual({});
 		expect(await run({ title: 'Title' }, edits)).toEqual({});
 	});
+
+	it('leaves a field whose newest edit is in flight unclassified', async () => {
+		const out = await run({ title: 'Title, reworded' }, [
+			edit('title', 'Title', '2026-11-26T00:00:00Z'),
+			{ ...edit('title', 'Title', '2026-11-26T01:00:00Z'), id: 'temp-1795' }
+		]);
+		expect(out).toEqual({});
+	});
 });

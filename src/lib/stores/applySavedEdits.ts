@@ -18,7 +18,7 @@
  * and replacing it with another reviewer's save would throw the typing away.
  */
 import { resolveField } from '$lib/corpus/fieldResolver';
-import { isInFlight, latestEdits, pageFieldKey, type OverlayRow } from '$lib/corpus/overlay';
+import { latestEdits, overlayEdits, pageFieldKey, type OverlayRow } from '$lib/corpus/overlay';
 
 export type EditLike = OverlayRow & {
 	/** Who saved it. Lets a held-back save be told apart from the reviewer's own. */
@@ -45,10 +45,9 @@ export function applySavedEdits(
 	onHeldBack?: (pageId: string, fieldId: string, edit: EditLike) => void
 ): number {
 	let changed = 0;
-	for (const edit of latestEdits(livePages, edits).values()) {
-		// The newest row is still in flight: skip the field rather than fall back
-		// to an older confirmed row, which would put stale copy back.
-		if (isInFlight(edit)) continue;
+	// `overlayEdits`, so a field whose newest row is still in flight is skipped
+	// rather than given an older confirmed row, which would put stale copy back.
+	for (const edit of overlayEdits(livePages, edits).values()) {
 		if (hasUnsavedChange(edit.path, edit.field_id)) {
 			onHeldBack?.(edit.path, edit.field_id, edit);
 			continue;

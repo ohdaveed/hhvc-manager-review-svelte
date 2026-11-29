@@ -5,11 +5,12 @@
  *
  * - copy as shown: the page object after `pageStore.hydrate`
  * - copy as recorded: `fieldCopy.recordedPage`
- * - field status: `fieldCopy.syncStatus`, then the flag the mockup reads
+ * - field status: `fieldCopy.syncStatus`, then `fieldCopy.statusOf` and the
+ *   flag the mockup reads
  * - the review record: `fieldCopy.reviewRecord`
  *
- * The four answers treat a row still in flight (`saveInlineEdit`'s optimistic
- * `temp-` row) differently. The cases named DISAGREEMENT pin where they part.
+ * A field whose newest edit is still in flight (`saveInlineEdit`'s optimistic
+ * `temp-` row) has, for all four, no saved edit yet: see "an edit in flight".
  */
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { extractCopy } from '../src/lib/corpus/fields';
@@ -100,7 +101,8 @@ async function answers(edits: Edit[], typed?: string) {
 	return {
 		shown: extractCopy(shownPage as never)[FIELD],
 		recorded: extractCopy(recordedPage as never)[FIELD],
-		status: pageStore.editStatusOf(PAGE, FIELD),
+		status: fieldCopy.statusOf(PAGE, FIELD).status,
+		flag: pageStore.editStatusOf(PAGE, FIELD),
 		recordSays: record?.edited_summary,
 		expired: record?.expired,
 		orphaned: record?.orphaned
@@ -115,7 +117,8 @@ describe('the join on one field', () => {
 		expect(await answers([])).toEqual({
 			shown: BASE,
 			recorded: BASE,
-			status: undefined,
+			status: 'unedited',
+			flag: undefined,
 			recordSays: undefined,
 			expired: undefined,
 			orphaned: undefined
@@ -126,7 +129,8 @@ describe('the join on one field', () => {
 		expect(await answers([row('e1', 'First saved.', '01')])).toEqual({
 			shown: 'First saved.',
 			recorded: 'First saved.',
-			status: undefined,
+			status: 'current',
+			flag: undefined,
 			recordSays: 'First saved.',
 			expired: undefined,
 			orphaned: undefined
@@ -138,7 +142,7 @@ describe('the join on one field', () => {
 		expect(await answers(edits)).toMatchObject({
 			shown: 'Second saved.',
 			recorded: 'Second saved.',
-			status: undefined,
+			status: 'current',
 			recordSays: 'Second saved.'
 		});
 	});
@@ -149,6 +153,7 @@ describe('the join on one field', () => {
 			shown: 'Saved against older copy.',
 			recorded: 'Saved against older copy.',
 			status: 'expired',
+			flag: 'expired',
 			recordSays: 'Saved against older copy.',
 			expired: { [FIELD]: { accepted: 'Saved against older copy.', base: BASE } },
 			orphaned: undefined
@@ -158,7 +163,8 @@ describe('the join on one field', () => {
 	it('an orphaned edit: on neither page, listed in the record', async () => {
 		const edits = [row('e1', 'Saved on a field that is gone.', '01', { field_id: GONE })];
 		const got = await answers(edits);
-		expect(got).toMatchObject({ shown: BASE, recorded: BASE, status: undefined });
+		expect(got).toMatchObject({ shown: BASE, recorded: BASE, status: 'unedited' });
+		expect(fieldCopy.statusOf(PAGE, GONE)).toMatchObject({ status: 'orphaned', base: undefined });
 		expect(pageStore.editStatusOf(PAGE, GONE)).toBe('orphaned');
 		expect(got.orphaned).toEqual({ [GONE]: 'Saved on a field that is gone.' });
 		expect(got.expired).toBeUndefined();
@@ -184,47 +190,69 @@ describe('the join on one field', () => {
 	});
 });
 
+/**
+ * The in-flight rule, one for every reader: while a field's newest edit is in
+ * flight the field has NO saved edit. Not the unconfirmed wording, which may
+ * yet be rolled back, and not an older confirmed row, which the reviewer has
+ * just replaced -- so the copy as recorded reads the base copy, the record
+ * carries nothing for the field, and nothing about it is expired. The mockup
+ * still shows the reviewer's wording, as the unsaved change it remains until
+ * the save returns.
+ */
 describe('the join on one field: an edit in flight', () => {
 	beforeEach(resetPage);
 	afterEach(clearReview);
 
-	it('DISAGREEMENT only an edit in flight: the pages say the base copy, the record says the unconfirmed wording', async () => {
-		const got = await answers([row('temp-1', 'Still in flight.', '01')]);
-		expect(got.shown).toBe(BASE);
-		expect(got.recorded).toBe(BASE);
-		expect(got.recordSays).toBe('Still in flight.');
+	const nothingSavedYet = {
+		shown: BASE,
+		recorded: BASE,
+		status: 'in-flight',
+		flag: undefined,
+		recordSays: undefined,
+		expired: undefined,
+		orphaned: undefined
+	};
+
+	it('only an edit in flight: the base copy, and nothing in the record', async () => {
+		expect(await answers([row('temp-1', 'Still in flight.', '01')])).toEqual(nothingSavedYet);
 	});
 
-	it('DISAGREEMENT newest in flight over a confirmed edit: three answers for one field', async () => {
+	it('newest in flight over a confirmed edit: no falling back to the older wording', async () => {
 		const edits = [row('e1', 'First saved.', '01'), row('temp-1', 'Still in flight.', '02')];
-		const got = await answers(edits);
-		// The mockup skips the field rather than fall back to the older row.
-		expect(got.shown).toBe(BASE);
-		// The copy as recorded does fall back to it.
-		expect(got.recorded).toBe('First saved.');
-		// The record carries the unconfirmed wording.
-		expect(got.recordSays).toBe('Still in flight.');
+		expect(await answers(edits)).toEqual(nothingSavedYet);
 	});
 
-	it('DISAGREEMENT a row in flight is classified, so the record flags wording the recorded page does not carry', async () => {
+	it('a row in flight is not classified, whatever its anchor says', async () => {
 		const edits = [
 			row('e1', 'First saved.', '01'),
 			row('temp-1', 'Still in flight.', '02', { base_hash: MOVED })
 		];
-		const got = await answers(edits);
-		expect(got.status).toBe('expired');
-		expect(got.expired).toEqual({ [FIELD]: { accepted: 'Still in flight.', base: BASE } });
-		expect(got.recorded).toBe('First saved.');
+		expect(await answers(edits)).toEqual(nothingSavedYet);
 	});
 
-	it('DISAGREEMENT an expired edit under a row in flight reads as current, while the recorded page still carries it', async () => {
+	it('an expired edit under a row in flight is not flagged, and not on the recorded page either', async () => {
 		const edits = [
 			row('e1', 'Saved against older copy.', '01', { base_hash: MOVED }),
 			row('temp-1', 'Still in flight.', '02')
 		];
-		const got = await answers(edits);
-		expect(got.status).toBeUndefined();
-		expect(got.expired).toBeUndefined();
-		expect(got.recorded).toBe('Saved against older copy.');
+		expect(await answers(edits)).toEqual(nothingSavedYet);
+	});
+
+	it('the mockup shows the wording being saved, as the unsaved change it still is', async () => {
+		const edits = [row('e1', 'First saved.', '01'), row('temp-1', 'Still in flight.', '02')];
+		expect(await answers(edits, 'Still in flight.')).toEqual({
+			...nothingSavedYet,
+			shown: 'Still in flight.'
+		});
+	});
+
+	it('once confirmed, the same wording is everywhere', async () => {
+		const edits = [row('e1', 'First saved.', '01'), row('e2', 'Still in flight.', '02')];
+		expect(await answers(edits)).toMatchObject({
+			shown: 'Still in flight.',
+			recorded: 'Still in flight.',
+			status: 'current',
+			recordSays: 'Still in flight.'
+		});
 	});
 });

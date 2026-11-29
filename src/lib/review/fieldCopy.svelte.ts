@@ -2,7 +2,7 @@ import { fromStore } from 'svelte/store';
 import { pageStore } from '$lib/stores/pageData.svelte';
 import { editsStore, pagesStore, type Edit, type ReviewPage } from '$lib/stores/reviewState';
 import type { ReviewRecord, StaleEdits } from '$lib/karl/reviewRecord';
-import { latestEditsOn } from '$lib/corpus/overlay';
+import { overlayOn } from '$lib/corpus/overlay';
 import {
 	classifyStale,
 	fieldStatus,
@@ -68,9 +68,9 @@ class FieldCopy {
 		return staleEditsOn(this.#sources, pageId);
 	}
 
-	/** The newest saved edit of each field on one page, keyed by field id. */
+	/** One page's overlay: the newest confirmed edit of each field, keyed by field id. */
 	savedEditsOn(pageId: string): Map<string, Edit> {
-		return latestEditsOn(pageId, this.#rows.current, this.#edits.current);
+		return overlayOn(pageId, this.#rows.current, this.#edits.current);
 	}
 
 	/** One page's review record for the transcript, or `null` when nothing is recorded. */

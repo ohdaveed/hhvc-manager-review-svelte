@@ -8,6 +8,8 @@ import {
 	latestByField,
 	latestEdits,
 	latestEditsOn,
+	overlayEdits,
+	overlayOn,
 	liveRowFor,
 	pageFieldKey
 } from './overlay';
@@ -118,5 +120,34 @@ describe('isInFlight', () => {
 		expect(isInFlight({ id: 'temp-1795' })).toBe(true);
 		expect(isInFlight({ id: '0f3c' })).toBe(false);
 		expect(isInFlight({})).toBe(false);
+	});
+});
+
+describe('overlayEdits', () => {
+	const live = [{ id: 'row-1', path: 'page-a' }];
+	const row = (id: string, field_id: string, new_content: string, created_at: string) => ({
+		id,
+		page_id: 'row-1',
+		field_id,
+		new_content,
+		created_at
+	});
+
+	it('drops a field whose newest edit is in flight, rather than fall back to an older row', () => {
+		const rows = [
+			row('e1', 'title', 'Confirmed', '2026-11-26T01:00:00Z'),
+			row('temp-1', 'title', 'In flight', '2026-11-26T02:00:00Z'),
+			row('e2', 'summary', 'Confirmed summary', '2026-11-26T01:00:00Z')
+		];
+		expect([...overlayEdits(live, rows).keys()]).toEqual([pageFieldKey('page-a', 'summary')]);
+		expect([...overlayOn('page-a', live, rows).keys()]).toEqual(['summary']);
+	});
+
+	it('keeps a confirmed edit that is newer than a row in flight', () => {
+		const rows = [
+			row('temp-1', 'title', 'In flight', '2026-11-26T01:00:00Z'),
+			row('e1', 'title', 'Confirmed later', '2026-11-26T02:00:00Z')
+		];
+		expect(overlayOn('page-a', live, rows).get('title')?.new_content).toBe('Confirmed later');
 	});
 });

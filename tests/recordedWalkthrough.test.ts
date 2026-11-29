@@ -67,6 +67,39 @@ describe('fieldCopy.recordedPage', () => {
 	});
 });
 
+describe('the recorded page and its review record', () => {
+	afterEach(() => {
+		pageStore.editStatus = {};
+		editsStore.set([]);
+	});
+	const base = pageStore.baseCopyOf(page.id, paragraph)!;
+	const hash = async (text: string) => `h:${text}`;
+	const expired = { ...saved('e1', 'Saved against older copy.'), base_hash: 'h:an older base' };
+
+	it('take an expired edit from the same row: the page body carries the wording the record flags', async () => {
+		editsStore.set([expired]);
+		await fieldCopy.syncStatus(hash);
+		const body = extractCopy(fieldCopy.recordedPage(page.id) as never)[paragraph];
+		const record = fieldCopy.reviewRecord(page.id);
+		expect(body).toBe('Saved against older copy.');
+		expect(record?.expired?.[paragraph]).toEqual({ accepted: body, base });
+	});
+
+	it('agree while a newer save is in flight: neither carries the older wording nor the unconfirmed one', async () => {
+		const inFlight = {
+			...saved('temp-1', 'Not confirmed.'),
+			created_at: '2026-11-27T00:00:01Z',
+			base_hash: `h:${base}`
+		};
+		editsStore.set([expired, inFlight]);
+		await fieldCopy.syncStatus(hash);
+		const record = fieldCopy.reviewRecord(page.id);
+		expect(extractCopy(fieldCopy.recordedPage(page.id) as never)[paragraph]).toBe(base);
+		expect(record?.section_edits[paragraph]).toBeUndefined();
+		expect(record?.expired).toBeUndefined();
+	});
+});
+
 describe('the walkthrough of the recorded page', () => {
 	afterEach(() => pageStore.cancelChange(page.id, paragraph));
 
