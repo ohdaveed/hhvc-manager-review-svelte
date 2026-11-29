@@ -375,7 +375,10 @@ describe('POST /api/ai/generate', () => {
 		const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
 		fetchMock.mockRejectedValue(new Error('connect ECONNREFUSED 10.0.0.4:8080'));
 		const res = await call({ task: 'rewrite-field', fieldText: 'Report rats.' });
-		expect(res).toEqual({ status: 500, body: { message: 'Internal Server Error' } });
+		expect(res).toEqual({
+			status: 500,
+			body: { message: 'The assistant couldn’t answer (status 500). Try again in a minute.' }
+		});
 		consoleError.mockRestore();
 	});
 

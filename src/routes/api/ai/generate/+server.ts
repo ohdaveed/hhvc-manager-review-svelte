@@ -46,13 +46,17 @@ function generationError(err: unknown, signal: AbortSignal): never {
 	if (name === 'TimeoutError') throw error(504, 'Generation timed out.');
 	if (err instanceof ProviderHttpError) {
 		console.error(`Gemini returned ${err.status}:`, err.message);
-		throw error(502, `The model provider returned ${err.status}.`);
+		throw error(
+			502,
+			`The assistant couldn’t answer (status ${err.status}). Try again in a minute.`
+		);
 	}
 	if (err instanceof ModelOutputError) throw error(502, err.message);
 	// Anything else -- a network failure, a bug -- can carry an internal
 	// address or detail, so it is logged here and never echoed to the caller.
+	// The message is a fixed literal for the same reason.
 	console.error('AI generate error:', err);
-	throw error(500, 'Internal Server Error');
+	throw error(500, 'The assistant couldn’t answer (status 500). Try again in a minute.');
 }
 
 export async function POST({ request }) {
