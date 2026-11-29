@@ -407,17 +407,23 @@ export async function saveInlineEdit(
 	/** sha256 of the field's base copy as the reviewer saw it -- the edit's anchor. */
 	baseHash: string
 ): Promise<boolean> {
+	// The id the row will have in the database, chosen here: it names the
+	// optimistic row too, so two saves can never share one.
+	const editId = crypto.randomUUID();
 	const optimisticEdit: Edit = {
-		id: IN_FLIGHT_PREFIX + Date.now(),
+		id: IN_FLIGHT_PREFIX + editId,
 		page_id: pageId,
 		field_id: fieldId,
 		new_content: newContent,
 		base_hash: baseHash,
 		created_at: new Date().toISOString()
 	};
+	// Takes back this save's row and nothing else. Restoring a snapshot of the
+	// whole store undid every save that had confirmed since it was taken.
+	const rollBack = () =>
+		editsStore.update((edits) => edits.filter((e) => e.id !== optimisticEdit.id));
 
 	// 1. Optimistic Update
-	const previousEdits = get(editsStore);
 	// Appended, never swapped in for the field's older rows. `edits` is
 	// append-only and every reader folds to the newest row, so an older confirmed
 	// edit stays what the database says until this insert answers. Removing it
@@ -437,11 +443,10 @@ export async function saveInlineEdit(
 
 	if (!user) {
 		console.error('Cannot save edit: no authenticated user.');
-		editsStore.set(previousEdits);
+		rollBack();
 		return false;
 	}
 
-	const editId = crypto.randomUUID();
 	ownEditIds.add(editId);
 	const { data, error } = await supabase
 		.from('edits')
@@ -459,7 +464,7 @@ export async function saveInlineEdit(
 	// 3. Rollback or confirm
 	if (error) {
 		console.error('Failed to save edit:', error);
-		editsStore.set(previousEdits);
+		rollBack();
 		return false;
 	}
 

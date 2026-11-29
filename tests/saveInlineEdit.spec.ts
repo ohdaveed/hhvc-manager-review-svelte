@@ -174,14 +174,6 @@ describe('saveInlineEdit', () => {
 	});
 
 	describe('defects, pinned as they behave today', () => {
-		/** `temp-<ms>` ids collide for two saves in one millisecond; keep them apart. */
-		let clock: ReturnType<typeof vi.spyOn>;
-		beforeEach(() => {
-			let ms = 1_800_000_000_000;
-			clock = vi.spyOn(Date, 'now').mockImplementation(() => ms++);
-		});
-		afterEach(() => clock.mockRestore());
-
 		it('keeps the older confirmed edit in the store while a newer save is in flight', async () => {
 			const b = confirmed('e-b', 'title', 'B', '2026-01-01T00:00:00.000Z');
 			editsStore.set([b]);
@@ -213,7 +205,7 @@ describe('saveInlineEdit', () => {
 			expect(get(editsStore)).toEqual([b]);
 		});
 
-		it("DEFECT 2: a failed save rolls another field's confirmed save back with it", async () => {
+		it("a failed save takes back its own row and leaves another field's confirmed save", async () => {
 			const olderSummary = confirmed('e-s0', 'summary', 'Summary, old', '2026-01-01T00:00:00.000Z');
 			editsStore.set([olderSummary]);
 
@@ -223,13 +215,27 @@ describe('saveInlineEdit', () => {
 			const summaryInsert = await sent(2);
 			summaryInsert.answer({ data: stored(summaryInsert.row), error: null });
 			expect(await second).toBe(true);
-			expect(contents()).toContain('summary=Summary, new');
 
 			titleInsert.answer({ data: null, error: { message: 'timeout' } });
 			expect(await first).toBe(false);
 
-			// The snapshot the title's save restores predates the summary's save.
-			expect(contents()).toEqual(['summary=Summary, old']);
+			// Only the title's in-flight row is gone. The summary saved meanwhile stays.
+			expect(contents()).toEqual(['summary=Summary, old', 'summary=Summary, new']);
+			expect(overlayOn(PAGE, LIVE_PAGES, get(editsStore)).get('summary')?.id).toBe(
+				summaryInsert.row.id
+			);
+		});
+
+		it('gives two saves started in the same millisecond rows of their own', async () => {
+			const first = saveInlineEdit(LIVE, 'title', 'T', HASH);
+			const second = saveInlineEdit(LIVE, 'summary', 'S', HASH);
+			await sent(2);
+			expect(new Set(get(editsStore).map((e) => e.id)).size).toBe(2);
+
+			db.inserts[0].answer({ data: null, error: { message: 'refused' } });
+			db.inserts[1].answer({ data: stored(db.inserts[1].row), error: null });
+			await Promise.all([first, second]);
+			expect(contents()).toEqual(['summary=S']);
 		});
 
 		it('DEFECT 3: a throw while saving strands the in-flight row', async () => {
