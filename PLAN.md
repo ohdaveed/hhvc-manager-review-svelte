@@ -216,7 +216,22 @@ task 3's draft-state blocker is fixed (`20261127100100_grant_service_role_privil
 
 ### Tasks 4–7
 
-- [ ] **4. Classify.** Do this in two passes, into one table. Columns: id, surface, `file:line` (CSV
+- [x] **4. Classify.** **82 findings**: 12 blocks understanding, 16 noise and 54 polish. By
+      category: Format 21, Inconsistent 20, Internal 16, Dead end 13, Redundant 12. They are in
+      `docs/reviews/2026-11-29-ui-copy-findings.csv` (branch `docs/ui-copy-inventory`). The table
+      merges the text pass (47) and the shot pass (41), with 6 duplicates folded together. Its
+      `sources` column keeps the T/S ids.
+  - **Copy no reviewer can see.** About 300 inventory rows never render:
+    - `analyzePage` has no caller outside `src/lib/analysis`. The Analysis panel only calls
+      `analyzeReadability`.
+    - `findImageIssues` and `oneToOne` are reached only from tests.
+    - The citation-only strings in `schema.ts` are never read.
+    - The `/api/pages` error bodies are dropped, because `authedFetch` discards the body.
+    - These rows are not findings. They show where copy has outlived its UI.
+  - **Still open from P3.** The landing and queue load-failed states were caught mid-retry. A 503
+    is retried, so they need a re-shoot with a status that is not retried.
+
+      Original wording of this step: Do this in two passes, into one table. Columns: id, surface, `file:line` (CSV
       row), current text, category (Format / Redundant / Internal / Dead end / Inconsistent), severity,
       proposed action (delete / rewrite to "…" / move to tooltip or `sr-only`), and shot.
   - **4a. Text pass, over the CSV:** Redundant, Internal and Inconsistent findings, plus Format
