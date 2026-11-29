@@ -15,7 +15,8 @@
  * claim about copy nobody recorded.
  */
 import { hashTextBrowser } from '$lib/corpus/hashBrowser';
-import { editKey, latestEdits, type EditLike } from './applySavedEdits';
+import { latestEdits, pageFieldKey } from '$lib/corpus/overlay';
+import type { EditLike } from './applySavedEdits';
 
 export type EditStatus = 'current' | 'expired' | 'orphaned';
 
@@ -30,7 +31,7 @@ export function classifyEdit(
 }
 
 /**
- * Classifies the newest edit of every field, keyed by `editKey(path, fieldId)`.
+ * Classifies the newest edit of every field, keyed by `pageFieldKey(path, fieldId)`.
  * Only fields that are not current are returned -- the common case stays out of
  * the map, and a key's absence means current.
  *
@@ -48,7 +49,7 @@ export async function classifyLatestEdits(
 	for (const edit of latestEdits(livePages, edits).values()) {
 		const base = baseCopyOf(edit.path, edit.field_id);
 		const status = classifyEdit(edit, base === undefined ? undefined : await hash(base));
-		if (status !== 'current') out[editKey(edit.path, edit.field_id)] = status;
+		if (status !== 'current') out[pageFieldKey(edit.path, edit.field_id)] = status;
 	}
 	return out;
 }

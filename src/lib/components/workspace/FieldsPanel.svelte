@@ -17,7 +17,9 @@
 	import { buildReadinessSummary, type ReadinessBadge } from '$lib/karl/readinessRows';
 	import { resolveFields } from '$lib/corpus/fieldResolver';
 	import { hashTextBrowser } from '$lib/corpus/hashBrowser';
-	import { changeKey, isChanged, pageStore, type Suggestion } from '$lib/stores/pageData.svelte';
+	import { isChanged, pageStore, type Suggestion } from '$lib/stores/pageData.svelte';
+	import { fieldCopy } from '$lib/review/fieldCopy.svelte';
+	import { pageFieldKey } from '$lib/review/fieldCopy';
 	import { saveInlineEdit } from '$lib/stores/reviewState';
 	import { sessionStore } from '$lib/stores/session.svelte';
 	import { resolve } from '$app/paths';
@@ -102,7 +104,7 @@
 	let saveError = $state('');
 
 	/**
-	 * Per-change state for the edit controls, keyed by `changeKey` -- a
+	 * Per-change state for the edit controls, keyed by `pageFieldKey` -- a
 	 * field id alone names a field on every page, and unsaved changes outlive navigation.
 	 */
 	let changeErrors = $state<Record<string, string>>({});
@@ -114,9 +116,9 @@
 	);
 	const changesElsewhere = $derived(pageStore.unsavedChangesElsewhere(pageId));
 
-	const errorFor = (fieldId: string) => (pageId ? changeErrors[changeKey(pageId, fieldId)] : '');
+	const errorFor = (fieldId: string) => (pageId ? changeErrors[pageFieldKey(pageId, fieldId)] : '');
 	const isSavingChange = (fieldId: string) =>
-		pageId ? savingChanges[changeKey(pageId, fieldId)] === true : false;
+		pageId ? savingChanges[pageFieldKey(pageId, fieldId)] === true : false;
 
 	function setChangeError(key: string, message: string) {
 		const next = { ...changeErrors };
@@ -132,7 +134,7 @@
 	 */
 	function typeChange(fieldId: string, value: string) {
 		if (!pageId) return;
-		const key = changeKey(pageId, fieldId);
+		const key = pageFieldKey(pageId, fieldId);
 		setChangeError(key, '');
 		if (!pageStore.setChange(pageId, fieldId, value.replace(/\s*[\r\n]+\s*/g, ' '))) {
 			setChangeError(key, 'This field is no longer on the page, so the change was not applied.');
@@ -145,7 +147,7 @@
 	 */
 	function cancelChange(fieldId: string) {
 		if (!pageId || isSavingChange(fieldId)) return;
-		setChangeError(changeKey(pageId, fieldId), '');
+		setChangeError(pageFieldKey(pageId, fieldId), '');
 		pageStore.cancelChange(pageId, fieldId);
 	}
 
@@ -179,7 +181,7 @@
 	): Promise<boolean> {
 		const change = pageStore.getChange(changePageId, fieldId);
 		if (!changePageId || !change) return true;
-		const key = changeKey(changePageId, fieldId);
+		const key = pageFieldKey(changePageId, fieldId);
 		if (savingChanges[key]) return false;
 		if (!isChanged(change)) {
 			pageStore.forgetChange(changePageId, fieldId);
@@ -682,7 +684,7 @@
 						<!-- An expired edit (ADR 0001): its wording stays on the mockup, marked,
 						     and the base copy now is one step away. Each action starts an unsaved
 						     change; Save records it as a new edit anchored to the base now. -->
-						{#if !dirty && pageId && pageStore.editStatusOf(pageId, fieldId) === 'expired'}
+						{#if !dirty && pageId && fieldCopy.statusOf(pageId, fieldId).status === 'expired'}
 							<div
 								class="mt-1.5 rounded-[4px] border border-sfds-amber bg-sfds-amber-l1 px-2 py-1.5 text-xs leading-[1.0625rem] text-sfds-black"
 								role="group"

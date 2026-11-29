@@ -13,7 +13,7 @@
  * bearing rather than incidental:
  *
  * 1. **Last write wins, by `created_at`.** `edits` is append-only and a field
- *    can hold several rows; the fold is `latestByField` in `$lib/corpus/overlay`.
+ *    can hold several rows; the fold is `latestEditsOn` in `$lib/corpus/overlay`.
  * 2. **`title`, `summary` and `slug` are page fields, not sections.**
  *    `resolveValue` in `karl-transcript.js` reads them under those names
  *    (`edited_title`, `edited_summary`, `url_slug`); everything else is a
@@ -23,7 +23,7 @@
  *    empty object would report a review that never happened -- and the
  *    transcript's "NOT APPROVED" banner reads differently for the two.
  */
-import { latestByField } from '$lib/corpus/overlay';
+import { latestEditsOn, liveRowFor } from '$lib/corpus/overlay';
 import type { Edit, ReviewPage } from '$lib/stores/reviewState';
 
 /**
@@ -73,22 +73,25 @@ const STATUS_LABELS: Record<ReviewPage['status'], string> = {
 /**
  * The review record for one corpus page, or `null` if nothing is recorded.
  *
- * @param pageId the routable corpus id (`pageData.id`), matched against
- *   `pages.path` -- the same lookup the layout and the Fields tab use.
+ * Components do not call this: `fieldCopy.reviewRecord(pageId)` in
+ * `$lib/review/fieldCopy.svelte` does, with the stores and the stale flags.
+ *
+ * @param pageId the routable page id (`pageData.id`), matched against
+ *   `pages.path` by `liveRowFor`.
  * @param pages the live `pages` rows for the loaded review.
  * @param edits the live `edits` rows (`latest_edits`, one per field, but this
  *   folds a full history correctly either way).
  */
 export function reviewRecordFor(
 	pageId: string | undefined,
-	pages: ReviewPage[],
-	edits: Edit[],
+	pages: readonly ReviewPage[],
+	edits: readonly Edit[],
 	stale?: StaleEdits
 ): ReviewRecord | null {
 	if (!pageId) return null;
 
-	const livePage = pages.find((p) => p.path === pageId);
-	const latest = latestByField(edits.filter((e) => e.page_id === livePage?.id));
+	const livePage = liveRowFor(pages, pageId);
+	const latest = latestEditsOn(pageId, pages, edits);
 
 	if (latest.size === 0 && !livePage?.status) return null;
 

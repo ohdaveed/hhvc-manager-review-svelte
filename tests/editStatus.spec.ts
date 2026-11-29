@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { hashText } from '../src/lib/corpus/hash';
-import { editKey } from '../src/lib/stores/applySavedEdits';
+import { pageFieldKey } from '../src/lib/corpus/overlay';
 import { classifyEdit, classifyLatestEdits } from '../src/lib/stores/editStatus';
 
 const h = hashText;
@@ -48,8 +48,8 @@ describe('classifyLatestEdits', () => {
 			edit('sections.gone.heading', 'Heading')
 		]);
 		expect(out).toEqual({
-			[editKey('topic-x--about', 'summary')]: 'expired',
-			[editKey('topic-x--about', 'sections.gone.heading')]: 'orphaned'
+			[pageFieldKey('topic-x--about', 'summary')]: 'expired',
+			[pageFieldKey('topic-x--about', 'sections.gone.heading')]: 'orphaned'
 		});
 	});
 

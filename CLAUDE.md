@@ -112,10 +112,12 @@ Page content lives as plain TypeScript modules in `src/lib/data/`, one per mocku
 
 ### Two parallel state systems
 
-These are unrelated and easy to confuse:
+These are separate and easy to confuse:
 
-- **`$lib/stores/pageData.svelte.ts`** — Svelte 5 runes class (`pageStore`). Holds the static mockup corpus and `activeField` (the inline-edit target). No persistence.
+- **`$lib/stores/pageData.svelte.ts`** — Svelte 5 runes class (`pageStore`). Holds the mockup pages as shown (base copy, with saved edits hydrated in and unsaved changes typed on top), each page's base copy, the selection and the unsaved changes. None of that review data is persisted from here; what it does keep in `localStorage` is per-device chrome and progress: collapsed rails, shortcuts on/off, preview width, the Karl outline switch, copied walkthrough steps and blueprint progress.
 - **`$lib/stores/reviewState.ts`** — Svelte 4 `writable` stores (`pagesStore`, `editsStore`) backed by Supabase, with realtime channels and optimistic-update-then-rollback. This is the persistent side.
+
+**The join between them lives in `$lib/review/fieldCopy`**, and nowhere else. "What does this field show and why" and "what does the saved review say this page reads" need both systems, and each component used to assemble the answer itself from `$pagesStore` and `$editsStore`. Ask `fieldCopy` (`$lib/review/fieldCopy.svelte.ts`, the reactive face) by page id and field id instead: `liveRow`, `recordedPage` (the copy as recorded), `statusOf` (unedited, current, expired, orphaned or in flight), `staleEditsOn`, `savedEditsOn`, `reviewRecord` (what the transcript takes) and `syncStatus`. The rules are the pure functions in `$lib/review/fieldCopy.ts`, built on the primitives in `$lib/corpus/overlay.ts`: one key (`pageFieldKey`), one live-row lookup (`liveRowFor`) and one newest-edit-per-field fold (`latestEdits`). Do not pass the two stores into a helper from a component, and do not write a second key or fold.
 
 ### AI proxy
 

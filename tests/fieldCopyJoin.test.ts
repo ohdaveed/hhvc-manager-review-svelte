@@ -1,23 +1,36 @@
 /**
  * The join behind "what does this field show right now, and why?" -- pinned
- * case by case on ONE field, through the four functions that each answer part
- * of it:
+ * case by case on ONE field, with the rows in the review stores as a
+ * reviewer's tab holds them:
  *
  * - copy as shown: the page object after `pageStore.hydrate`
- * - copy as recorded: `pageStore.recordedPage`
- * - field status: `pageStore.syncEditStatus` then `editStatusOf`
- * - the review record: `reviewRecordFor` with `pageStore.staleEditsOn`
+ * - copy as recorded: `fieldCopy.recordedPage`
+ * - field status: `fieldCopy.syncStatus`, then the flag the mockup reads
+ * - the review record: `fieldCopy.reviewRecord`
  *
- * The four fold "the newest edit per field" separately and treat a row still
- * in flight (`saveInlineEdit`'s optimistic `temp-` row) differently. The cases
- * named DISAGREEMENT pin where their answers part.
+ * The four answers treat a row still in flight (`saveInlineEdit`'s optimistic
+ * `temp-` row) differently. The cases named DISAGREEMENT pin where they part.
  */
-import { describe, it, expect, beforeEach, afterEach } from 'vitest';
-import { pageStore } from '../src/lib/stores/pageData.svelte.js';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { extractCopy } from '../src/lib/corpus/fields';
-import { reviewRecordFor } from '../src/lib/karl/reviewRecord';
-import type { Edit, ReviewPage } from '../src/lib/stores/reviewState';
-import type { DraftPage } from '../src/lib/stores/draftPages';
+import type { Edit, ReviewPage } from '$lib/stores/reviewState';
+import type { DraftPage } from '$lib/stores/draftPages';
+
+vi.mock('$lib/supabase', () => ({
+	ensureDevSession: async () => {},
+	supabase: {
+		auth: {
+			getSession: async () => ({ data: { session: null } }),
+			onAuthStateChange: () => ({ data: { subscription: { unsubscribe: () => {} } } })
+		},
+		from: () => ({}),
+		channel: () => ({ on: () => ({ subscribe: () => ({}) }) })
+	}
+}));
+
+const { pageStore } = await import('$lib/stores/pageData.svelte');
+const { editsStore, pagesStore } = await import('$lib/stores/reviewState');
+const { fieldCopy } = await import('$lib/review/fieldCopy.svelte');
 
 const PAGE = 'draft:field-copy-join';
 const FIELD = 'summary';
@@ -30,12 +43,6 @@ const content = {
 	summary: BASE,
 	sections: [{ heading: 'One section', paragraphs: ['A paragraph.'] }]
 };
-/** A fresh page object and base copy, as a re-merged draft gives. */
-const resetPage = () =>
-	pageStore.mergeDraftPages([
-		{ path: PAGE, state: 'ready', content: structuredClone(content) } as unknown as DraftPage
-	]);
-
 const livePages: ReviewPage[] = [
 	{
 		id: 'row-1',
@@ -46,6 +53,20 @@ const livePages: ReviewPage[] = [
 		page_checks: null
 	}
 ];
+
+/** A fresh page object and base copy, as a re-merged draft gives. */
+const resetPage = () => {
+	pagesStore.set(livePages);
+	pageStore.mergeDraftPages([
+		{ path: PAGE, state: 'ready', content: structuredClone(content) } as unknown as DraftPage
+	]);
+};
+const clearReview = () => {
+	pageStore.unsavedChanges = {};
+	pageStore.editStatus = {};
+	pagesStore.set([]);
+	editsStore.set([]);
+};
 
 /** A stand-in for SHA-256: equal text, equal hash. */
 const hash = async (text: string) => `h:${text}`;
@@ -70,11 +91,12 @@ const row = (
 /** Every answer about FIELD, from the rows a reviewer's tab would hold. */
 async function answers(edits: Edit[], typed?: string) {
 	if (typed !== undefined) pageStore.setChange(PAGE, FIELD, typed);
+	editsStore.set(edits);
 	pageStore.hydrate({ livePages, edits, editsLoaded: true, isOwnEdit: () => true });
-	await pageStore.syncEditStatus(livePages, edits, hash);
-	const record = reviewRecordFor(PAGE, livePages, edits, pageStore.staleEditsOn(PAGE));
+	await fieldCopy.syncStatus(hash);
+	const record = fieldCopy.reviewRecord(PAGE);
 	const shownPage = pageStore.pages.find((p) => p.id === PAGE);
-	const recordedPage = pageStore.recordedPage(PAGE, livePages, edits);
+	const recordedPage = fieldCopy.recordedPage(PAGE);
 	return {
 		shown: extractCopy(shownPage as never)[FIELD],
 		recorded: extractCopy(recordedPage as never)[FIELD],
@@ -87,10 +109,7 @@ async function answers(edits: Edit[], typed?: string) {
 
 describe('the join on one field', () => {
 	beforeEach(resetPage);
-	afterEach(() => {
-		pageStore.unsavedChanges = {};
-		pageStore.editStatus = {};
-	});
+	afterEach(clearReview);
 
 	it('no edits: the base copy everywhere, and nothing flagged', async () => {
 		expect(await answers([])).toEqual({
@@ -167,10 +186,7 @@ describe('the join on one field', () => {
 
 describe('the join on one field: an edit in flight', () => {
 	beforeEach(resetPage);
-	afterEach(() => {
-		pageStore.unsavedChanges = {};
-		pageStore.editStatus = {};
-	});
+	afterEach(clearReview);
 
 	it('DISAGREEMENT only an edit in flight: the pages say the base copy, the record says the unconfirmed wording', async () => {
 		const got = await answers([row('temp-1', 'Still in flight.', '01')]);

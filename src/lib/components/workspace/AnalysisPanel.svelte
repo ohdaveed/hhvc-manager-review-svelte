@@ -10,11 +10,10 @@
 	import { pageTitleFor } from '$lib/corpus/pageTitle';
 	import { pagesByKey } from '$lib/data';
 	import { outlineContext, pagePlacements } from '$lib/karl/outlineContext';
-	import { reviewRecordFor } from '$lib/karl/reviewRecord';
+	import { fieldCopy } from '$lib/review/fieldCopy.svelte';
 	import { review } from '$lib/review/review.svelte';
 	import { draftsStore } from '$lib/stores/draftPages';
 	import { pageStore } from '$lib/stores/pageData.svelte';
-	import { editsStore, pagesStore } from '$lib/stores/reviewState';
 
 	let {
 		pageData,
@@ -48,11 +47,7 @@
 		};
 	});
 
-	const record = $derived(
-		pageId
-			? reviewRecordFor(pageId, $pagesStore, $editsStore, pageStore.staleEditsOn(pageId))
-			: null
-	);
+	const record = $derived(fieldCopy.reviewRecord(pageId));
 
 	const outline = outlineContext();
 	const analysis = $derived(
@@ -75,7 +70,7 @@
 		linkFilter === 'all' ? links : links.filter((l) => l.kind === linkFilter)
 	);
 
-	const liveRecord = $derived(pageId ? $pagesStore.find((p) => p.path === pageId) : undefined);
+	const liveRecord = $derived(fieldCopy.liveRow(pageId));
 	const nextPath = $derived(pageId ? review.nextUndecided(pageId) : undefined);
 	const nextTitle = $derived(
 		nextPath ? pageTitleFor(nextPath, pageStore.pages, $draftsStore, 'empty') : ''

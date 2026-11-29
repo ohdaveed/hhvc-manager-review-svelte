@@ -10,7 +10,8 @@
 	import { Button } from '$lib/components/ui/button/index.js';
 	import { requestGeneration } from '$lib/ai/generate';
 	import { pageStore, type SuggestionCategory } from '$lib/stores/pageData.svelte';
-	import { pagesStore, updatePageNotes } from '$lib/stores/reviewState';
+	import { fieldCopy } from '$lib/review/fieldCopy.svelte';
+	import { updatePageNotes } from '$lib/stores/reviewState';
 	import { sessionStore } from '$lib/stores/session.svelte';
 
 	let {
@@ -26,7 +27,7 @@
 	const pageId = $derived((pageData as { id?: string } | undefined)?.id);
 	const sectionKey = $derived(pageStore.selectedSectionKey);
 	const suggestionState = $derived(pageStore.getPageSuggestions(pageId));
-	const liveRecord = $derived($pagesStore.find((p) => p.path === pageId));
+	const liveRecord = $derived(fieldCopy.liveRow(pageId));
 
 	const CATEGORIES: { key: SuggestionCategory; label: string }[] = [
 		{ key: 'plainLanguage', label: 'Plain language' },

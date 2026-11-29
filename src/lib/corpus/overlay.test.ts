@@ -1,7 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import { pagesByKey } from '$lib/data/index';
 import { extractCopy } from './fields';
-import { copyAsRecorded, latestBy, latestByField } from './overlay';
+import {
+	copyAsRecorded,
+	isInFlight,
+	latestBy,
+	latestByField,
+	latestEdits,
+	latestEditsOn,
+	liveRowFor,
+	pageFieldKey
+} from './overlay';
 
 describe('latestByField', () => {
 	it('keeps the newest row per field by created_at, not by row order', () => {
@@ -58,5 +67,56 @@ describe('copyAsRecorded', () => {
 			{ field_id: 'sections.no-such-section.paragraphs.0', new_content: 'x' }
 		]);
 		expect(extractCopy(recorded as never)).toEqual(extractCopy(rats as never));
+	});
+});
+
+describe('latestEdits', () => {
+	const live = [
+		{ id: 'row-1', path: 'page-a' },
+		{ id: 'row-2', path: 'page-b' }
+	];
+	const row = (page_id: string, field_id: string, new_content: string, created_at: string) => ({
+		page_id,
+		field_id,
+		new_content,
+		created_at
+	});
+	const rows = [
+		row('row-1', 'title', 'A, newer', '2026-11-26T02:00:00Z'),
+		row('row-1', 'title', 'A, older', '2026-11-26T01:00:00Z'),
+		row('row-2', 'title', 'B', '2026-11-26T01:00:00Z'),
+		row('row-9', 'title', 'No live row', '2026-11-26T03:00:00Z')
+	];
+
+	it('keys by page and field, so one field id on two pages is two fields', () => {
+		const latest = latestEdits(live, rows);
+		expect([...latest.keys()].sort()).toEqual(
+			[pageFieldKey('page-a', 'title'), pageFieldKey('page-b', 'title')].sort()
+		);
+		expect(latest.get(pageFieldKey('page-a', 'title'))?.new_content).toBe('A, newer');
+	});
+
+	it('answers for one page by field id', () => {
+		const onB = latestEditsOn('page-b', live, rows);
+		expect([...onB.keys()]).toEqual(['title']);
+		expect(onB.get('title')?.new_content).toBe('B');
+		expect(latestEditsOn('page-c', live, rows).size).toBe(0);
+	});
+});
+
+describe('liveRowFor', () => {
+	it('matches the page id against the row path', () => {
+		const live = [{ id: 'row-1', path: 'page-a' }];
+		expect(liveRowFor(live, 'page-a')).toBe(live[0]);
+		expect(liveRowFor(live, 'row-1')).toBeUndefined();
+		expect(liveRowFor(live, undefined)).toBeUndefined();
+	});
+});
+
+describe('isInFlight', () => {
+	it('is true only for an optimistic row', () => {
+		expect(isInFlight({ id: 'temp-1795' })).toBe(true);
+		expect(isInFlight({ id: '0f3c' })).toBe(false);
+		expect(isInFlight({})).toBe(false);
 	});
 });

@@ -5,7 +5,7 @@
 	import PanelTop from '@lucide/svelte/icons/panel-top';
 	import { Button } from '$lib/components/ui/button/index.js';
 	import { pageStore } from '$lib/stores/pageData.svelte';
-	import { pagesStore } from '$lib/stores/reviewState';
+	import { fieldCopy } from '$lib/review/fieldCopy.svelte';
 
 	let {
 		pageId,
@@ -16,7 +16,7 @@
 		views?: boolean;
 	} = $props();
 
-	const approved = $derived($pagesStore.find((p) => p.path === pageId)?.status === 'approved');
+	const approved = $derived(fieldCopy.liveRow(pageId)?.status === 'approved');
 
 	// Steps already ticked off in the walkthrough, on this device. A count, not
 	// "N of M": the total needs the walkthrough built, and the panel is not the

@@ -3,6 +3,7 @@ import { supabase, ensureDevSession } from '$lib/supabase';
 import { loadDrafts } from './draftPages';
 import { isDraftPath } from '$lib/corpus/draftPath';
 import { groupPaths } from '$lib/landing/groups';
+import { IN_FLIGHT_PREFIX } from '$lib/corpus/overlay';
 
 // Define the shape of our data
 export type PageCheck = { status: string; message: string };
@@ -407,7 +408,7 @@ export async function saveInlineEdit(
 	baseHash: string
 ): Promise<boolean> {
 	const optimisticEdit: Edit = {
-		id: 'temp-' + Date.now(),
+		id: IN_FLIGHT_PREFIX + Date.now(),
 		page_id: pageId,
 		field_id: fieldId,
 		new_content: newContent,

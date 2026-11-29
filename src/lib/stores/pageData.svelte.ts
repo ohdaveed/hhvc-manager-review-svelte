@@ -4,9 +4,8 @@ import { deriveFieldKey } from '$lib/corpus/fieldKey.js';
 import { routableId } from '$lib/corpus/pageId';
 import { resolveField } from '$lib/corpus/fieldResolver';
 import { extractCopy, type CopyMap, type CorpusPage } from '$lib/corpus/fields';
-import { copyAsRecorded, type EditRow } from '$lib/corpus/overlay';
-import { hydrateMockup, isOptimistic, type EditLike } from './applySavedEdits';
-import { classifyLatestEdits } from './editStatus';
+import { pageFieldKey } from '$lib/corpus/overlay';
+import { hydrateMockup, type EditLike } from './applySavedEdits';
 import type { DraftPage } from './draftPages';
 
 type Page = {
@@ -81,11 +80,6 @@ export type UnsavedChange = {
 /** Whether an unsaved change would record anything if saved. */
 export function isChanged(c: UnsavedChange): boolean {
 	return c.value !== c.original || c.reconfirm === true;
-}
-
-/** Field ids are page-relative, so an unsaved change is named by both. */
-export function changeKey(pageId: string, fieldId: string): string {
-	return `${pageId}\u0000${fieldId}`;
 }
 
 export type AgentRec = {
@@ -276,7 +270,7 @@ class PageStore {
 	suggestions = $state<Record<string, Suggestion>>({});
 
 	/**
-	 * Unsaved changes, keyed by `changeKey(pageId, fieldId)`. See `UnsavedChange`.
+	 * Unsaved changes, keyed by `pageFieldKey(pageId, fieldId)`. See `UnsavedChange`.
 	 *
 	 * Keyed by page as well as field because field ids are page-relative
 	 * (`title` names a field on every page), and an unsaved change outlives navigation.
@@ -311,40 +305,16 @@ class PageStore {
 	private baseCopy: Record<string, CopyMap> = {};
 
 	/**
-	 * Saved edits that no longer answer their field's base copy, keyed like
-	 * `changeKey(path, fieldId)`: `expired` or `orphaned`. A key's absence means
-	 * current. Filled by `syncEditStatus`.
+	 * Saved edits that no longer answer their field's base copy, keyed by
+	 * `pageFieldKey(path, fieldId)`: `expired` or `orphaned`. A key's absence
+	 * means current. Written only by `fieldCopy.syncStatus`
+	 * (`$lib/review/fieldCopy.svelte`), which owns the classification; kept here
+	 * because the mockup's edit targets read it beside the copy as shown.
 	 */
 	editStatus = $state<Record<string, 'expired' | 'orphaned'>>({});
 
 	editStatusOf(pageId: string | undefined, fieldId: string): 'expired' | 'orphaned' | undefined {
-		return pageId === undefined ? undefined : this.editStatus[changeKey(pageId, fieldId)];
-	}
-
-	/** How many `syncEditStatus` passes have started; the newest one wins. */
-	private statusPass = 0;
-
-	/**
-	 * Recomputes which saved edits no longer answer their base copy (ADR 0001)
-	 * and stores the answer in `editStatus`.
-	 *
-	 * Hashing is async (WebCrypto), so a pass that a newer one has overtaken is
-	 * dropped when it finishes -- otherwise an old result could land last and
-	 * mark a field that has since been re-saved. `hash` is for tests.
-	 */
-	async syncEditStatus(
-		livePages: readonly { id: string; path: string }[],
-		edits: readonly EditLike[],
-		hash?: (text: string) => Promise<string>
-	): Promise<void> {
-		const pass = ++this.statusPass;
-		const status = await classifyLatestEdits(
-			livePages,
-			edits,
-			(path, fieldId) => this.baseCopyOf(path, fieldId),
-			hash
-		);
-		if (pass === this.statusPass) this.editStatus = status;
+		return pageId === undefined ? undefined : this.editStatus[pageFieldKey(pageId, fieldId)];
 	}
 
 	/**
@@ -363,23 +333,6 @@ class PageStore {
 	}
 
 	/**
-	 * `pageId`'s stale edits in the shape `reviewRecordFor` takes: each expired
-	 * field with its base copy now, and the orphaned field ids.
-	 */
-	staleEditsOn(pageId: string): { expired: Record<string, string>; orphaned: string[] } {
-		const expired: Record<string, string> = {};
-		const orphaned: string[] = [];
-		const prefix = changeKey(pageId, '');
-		for (const [key, status] of Object.entries(this.editStatus)) {
-			if (!key.startsWith(prefix)) continue;
-			const fieldId = key.slice(prefix.length);
-			if (status === 'expired') expired[fieldId] = this.baseCopyOf(pageId, fieldId) ?? '';
-			else orphaned.push(fieldId);
-		}
-		return { expired, orphaned };
-	}
-
-	/**
 	 * Resolving an expired edit by re-confirming its wording: an unsaved change
 	 * carrying the same text, marked so that Save records it -- a new edit,
 	 * anchored to the base copy now.
@@ -387,7 +340,7 @@ class PageStore {
 	reconfirmChange(pageId: string, fieldId: string): boolean {
 		const field = this.resolveOn(pageId, fieldId);
 		if (!field || !this.setChange(pageId, fieldId, field.value)) return false;
-		const key = changeKey(pageId, fieldId);
+		const key = pageFieldKey(pageId, fieldId);
 		this.unsavedChanges = {
 			...this.unsavedChanges,
 			[key]: { ...this.unsavedChanges[key], reconfirm: true }
@@ -408,8 +361,8 @@ class PageStore {
 
 	/**
 	 * Each page as built, before hydration or typing writes into it -- the page
-	 * object `baseCopy` is the field map of. What `recordedPage` lays the saved
-	 * edits on. Plain, not `$state`, for the same reason as `baseCopy`.
+	 * object `baseCopy` is the field map of. What the copy as recorded is laid
+	 * on. Plain, not `$state`, for the same reason as `baseCopy`.
 	 */
 	private basePages: Record<string, Page> = {};
 
@@ -420,26 +373,12 @@ class PageStore {
 	}
 
 	/**
-	 * The copy as recorded (`CONTEXT.md`) for one page: its base with the saved
-	 * edits applied, and none of the reviewer's unsaved changes. What the
-	 * transcript and the walkthrough are written from -- the page object on
-	 * screen is the copy as SHOWN, typing included.
-	 *
-	 * Only edits the database has confirmed, as on the mockup: an optimistic row
-	 * may yet be rolled back.
+	 * One page as built: its base copy as a whole page object, or undefined for
+	 * a page this store never built. What the copy as recorded is laid on --
+	 * see `fieldCopy.recordedPage` in `$lib/review/fieldCopy.svelte`.
 	 */
-	recordedPage(
-		pageId: string,
-		livePages: readonly { id: string; path: string }[],
-		edits: readonly (EditRow & { id?: string; page_id: string })[]
-	): Page | undefined {
-		const base = this.basePages[pageId];
-		if (!base) return undefined;
-		const liveId = livePages.find((p) => p.path === pageId)?.id;
-		const mine = edits.filter(
-			(e) => liveId !== undefined && e.page_id === liveId && !isOptimistic(e.id)
-		);
-		return copyAsRecorded(base, mine);
+	basePageOf(pageId: string): Page | undefined {
+		return this.basePages[pageId];
 	}
 
 	constructor() {
@@ -676,7 +615,7 @@ class PageStore {
 	}
 
 	getChange(pageId: string | undefined, fieldId: string): UnsavedChange | undefined {
-		return pageId === undefined ? undefined : this.unsavedChanges[changeKey(pageId, fieldId)];
+		return pageId === undefined ? undefined : this.unsavedChanges[pageFieldKey(pageId, fieldId)];
 	}
 
 	/**
@@ -692,7 +631,7 @@ class PageStore {
 		field.set(value);
 		this.unsavedChanges = {
 			...this.unsavedChanges,
-			[changeKey(pageId, fieldId)]: { ...existing, pageId, fieldId, original, value }
+			[pageFieldKey(pageId, fieldId)]: { ...existing, pageId, fieldId, original, value }
 		};
 		return true;
 	}
@@ -721,7 +660,7 @@ class PageStore {
 		if (change.baseEditId === editId) return;
 		this.unsavedChanges = {
 			...this.unsavedChanges,
-			[changeKey(pageId, fieldId)]: { ...change, savedElsewhere: true }
+			[pageFieldKey(pageId, fieldId)]: { ...change, savedElsewhere: true }
 		};
 	}
 
@@ -757,7 +696,7 @@ class PageStore {
 
 	/** Drops an unsaved change whose value is now the saved one. Leaves the mockup as is. */
 	forgetChange(pageId: string, fieldId: string) {
-		const key = changeKey(pageId, fieldId);
+		const key = pageFieldKey(pageId, fieldId);
 		if (!(key in this.unsavedChanges)) return;
 		const rest = { ...this.unsavedChanges };
 		delete rest[key];

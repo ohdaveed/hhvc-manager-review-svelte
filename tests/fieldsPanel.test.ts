@@ -17,8 +17,10 @@ import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { tick } from 'svelte';
 import { render, fireEvent, screen } from '@testing-library/svelte';
 import FieldsPanel from '../src/lib/components/workspace/FieldsPanel.svelte';
-import { pageStore, changeKey } from '../src/lib/stores/pageData.svelte.js';
+import { pageStore } from '../src/lib/stores/pageData.svelte.js';
+import { pageFieldKey } from '../src/lib/review/fieldCopy';
 import { hashTextBrowser } from '../src/lib/corpus/hashBrowser';
+import { editsStore, pagesStore, type ReviewPage } from '$lib/stores/reviewState';
 
 /** Any edit anchor: sha256 hex of the field's base copy (ADR 0001). */
 const ANCHOR = expect.stringMatching(/^[0-9a-f]{64}$/);
@@ -27,9 +29,14 @@ const requestGeneration = vi.fn();
 const saveInlineEdit = vi.fn();
 
 vi.mock('$lib/ai/generate', () => ({ requestGeneration: (p: unknown) => requestGeneration(p) }));
-vi.mock('$lib/stores/reviewState', () => ({
-	saveInlineEdit: (...args: unknown[]) => saveInlineEdit(...args)
-}));
+vi.mock('$lib/stores/reviewState', async () => {
+	const { writable } = await import('svelte/store');
+	return {
+		pagesStore: writable([]),
+		editsStore: writable([]),
+		saveInlineEdit: (...args: unknown[]) => saveInlineEdit(...args)
+	};
+});
 const session = vi.hoisted(() => ({ knownSignedOut: false }));
 vi.mock('$lib/stores/session.svelte', () => ({ sessionStore: session }));
 
@@ -345,7 +352,7 @@ describe('FieldsPanel', () => {
 		// `title` names a live field on every page in the corpus, so a field id
 		// alone cannot say which page a change belongs to.
 		pageStore.unsavedChanges = {
-			[changeKey('some-other-page', 'title')]: {
+			[pageFieldKey('some-other-page', 'title')]: {
 				pageId: 'some-other-page',
 				fieldId: 'title',
 				original: 'Elsewhere.',
@@ -650,11 +657,25 @@ describe('FieldsPanel unsaved changes', () => {
 		expect(page.title).toBe('About vector control');
 	});
 
+	/** The title's saved edit, classified expired: its base copy has since moved. */
+	const expireTitle = () => {
+		pagesStore.set([{ id: 'live-1', path: PAGE_ID }] as ReviewPage[]);
+		editsStore.set([
+			{ id: 'e1', page_id: 'live-1', field_id: 'title', new_content: 'Wording saved last week' }
+		]);
+		pageStore.editStatus = { [pageFieldKey(PAGE_ID, 'title')]: 'expired' };
+	};
+	const clearSavedEdits = () => {
+		pagesStore.set([]);
+		editsStore.set([]);
+		pageStore.editStatus = {};
+	};
+
 	it('an expired edit shows the base copy, and Re-confirm saves the same wording again', async () => {
 		const { page } = renderTitle();
 		// A saved edit on screen whose base copy has since moved.
 		page.title = 'Wording saved last week';
-		pageStore.editStatus = { [changeKey(PAGE_ID, 'title')]: 'expired' };
+		expireTitle();
 
 		const group = await screen.findByRole('group', { name: 'Expired wording for Title' });
 		expect(group.textContent).toContain('About vector control');
@@ -668,13 +689,13 @@ describe('FieldsPanel unsaved changes', () => {
 			'Wording saved last week'
 		]);
 		expect(saveInlineEdit.mock.calls[0][3]).toBe(await hashTextBrowser('About vector control'));
-		pageStore.editStatus = {};
+		clearSavedEdits();
 	});
 
 	it('Use the base copy puts the base text on the mockup as an unsaved change', async () => {
 		const { page } = renderTitle();
 		page.title = 'Wording saved last week';
-		pageStore.editStatus = { [changeKey(PAGE_ID, 'title')]: 'expired' };
+		expireTitle();
 
 		await fireEvent.click(await screen.findByRole('button', { name: 'Use the base copy' }));
 
@@ -682,7 +703,7 @@ describe('FieldsPanel unsaved changes', () => {
 		expect(pageStore.hasUnsavedChange(PAGE_ID, 'title')).toBe(true);
 		expect(saveInlineEdit).not.toHaveBeenCalled();
 		pageStore.cancelChange(PAGE_ID, 'title');
-		pageStore.editStatus = {};
+		clearSavedEdits();
 	});
 
 	it('shows no expired notice for a current edit', () => {

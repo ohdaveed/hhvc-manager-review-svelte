@@ -18,46 +18,17 @@
  * and replacing it with another reviewer's save would throw the typing away.
  */
 import { resolveField } from '$lib/corpus/fieldResolver';
-import { latestBy } from '$lib/corpus/overlay';
+import { isInFlight, latestEdits, pageFieldKey, type OverlayRow } from '$lib/corpus/overlay';
 
-export type EditLike = {
-	id?: string;
-	page_id: string;
-	field_id: string;
-	new_content: string;
-	created_at?: string;
+export type EditLike = OverlayRow & {
 	/** Who saved it. Lets a held-back save be told apart from the reviewer's own. */
 	user_id?: string | null;
 	/** sha256 of the field's base copy when saved -- see `editStatus.ts`. */
 	base_hash?: string | null;
 };
-/** The id `saveInlineEdit` gives its optimistic row until the insert returns. */
-const OPTIMISTIC_PREFIX = 'temp-';
-/** True for a row still in flight: `saveInlineEdit`'s optimistic insert. */
-export const isOptimistic = (id: string | undefined): boolean =>
-	id?.startsWith(OPTIMISTIC_PREFIX) ?? false;
 
 type LivePageLike = { id: string; path: string };
 type PageLike = { id: string };
-
-/** The key `latestEdits` files a field under: page path, then field id. */
-export const editKey = (path: string, fieldId: string) => `${path}\u0000${fieldId}`;
-
-/**
- * The newest edit per field, keyed by `editKey`. Last write wins, ordered
- * explicitly by `created_at`. Rows for a page with no live row are dropped.
- */
-export function latestEdits(
-	livePages: readonly LivePageLike[],
-	edits: readonly EditLike[]
-): Map<string, EditLike & { path: string }> {
-	const pathOf = new Map(livePages.map((p) => [p.id, p.path]));
-	const withPath = edits.flatMap((edit) => {
-		const path = pathOf.get(edit.page_id);
-		return path === undefined ? [] : [{ ...edit, path }];
-	});
-	return latestBy(withPath, (edit) => editKey(edit.path, edit.field_id));
-}
 
 /**
  * Returns how many fields were changed, which is mostly useful to tests.
@@ -77,7 +48,7 @@ export function applySavedEdits(
 	for (const edit of latestEdits(livePages, edits).values()) {
 		// The newest row is still in flight: skip the field rather than fall back
 		// to an older confirmed row, which would put stale copy back.
-		if (isOptimistic(edit.id)) continue;
+		if (isInFlight(edit)) continue;
 		if (hasUnsavedChange(edit.path, edit.field_id)) {
 			onHeldBack?.(edit.path, edit.field_id, edit);
 			continue;
@@ -125,7 +96,9 @@ export function hydrateMockup(args: {
 	const { pages, livePages, edits, editsLoaded, isOwnEdit, changes } = args;
 	if (editsLoaded) {
 		const newest = latestEdits(livePages, edits);
-		changes.stampChangeBases((path, fieldId) => newest.get(editKey(path, fieldId))?.id ?? null);
+		changes.stampChangeBases(
+			(path, fieldId) => newest.get(pageFieldKey(path, fieldId))?.id ?? null
+		);
 	}
 	return applySavedEdits(
 		pages,

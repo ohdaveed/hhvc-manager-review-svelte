@@ -1,3 +1,4 @@
+import { liveRowFor } from '$lib/review/fieldCopy';
 import type { ReviewPage, Edit } from '$lib/stores/reviewState';
 
 export interface ExportedPageEntry {
@@ -43,7 +44,7 @@ export function buildReviewExport(
 	edits: Edit[]
 ): ReviewExportData {
 	const pages: ExportedPageEntry[] = corpusPages.map((p) => {
-		const live = livePages.find((lp) => lp.path === p.id);
+		const live = liveRowFor(livePages, p.id);
 		return {
 			id: p.id,
 			title: p.title,
