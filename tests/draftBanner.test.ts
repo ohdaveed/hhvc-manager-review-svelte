@@ -49,7 +49,18 @@ describe('DraftBanner', () => {
 		render(DraftBanner, { draft: draft() });
 		expect(screen.getByText(/AI draft/i)).toBeTruthy();
 		expect(screen.getByText(/A page about rat bait stations/)).toBeTruthy();
-		expect(screen.getByText(/gemini-x/)).toBeTruthy();
+		// The model id is a detail for whoever asks, so it is the banner's tooltip
+		// (and accessible description), not a line of its own.
+		const banner = screen.getByRole('complementary', { name: 'AI draft' });
+		expect(banner.getAttribute('title')).toBe('Model: gemini-x');
+		expect(screen.queryByText(/gemini-x/)).toBeNull();
+	});
+
+	it('carries no model tooltip when the draft has no model', () => {
+		render(DraftBanner, { draft: draft({ model: null }) });
+		expect(screen.getByRole('complementary', { name: 'AI draft' }).hasAttribute('title')).toBe(
+			false
+		);
 	});
 
 	it('lists each validation issue when the draft is invalid', () => {
@@ -124,6 +135,11 @@ describe('DraftBanner', () => {
 	it('says "requested by you" only for the signed-in author', async () => {
 		const { unmount } = render(DraftBanner, { draft: draft() });
 		expect(await screen.findByText(/requested by you/i)).toBeTruthy();
+		// Svelte strips the whitespace that opens a tag's content, so a literal
+		// leading space inside the span rendered "AI draft· requested by you".
+		expect(screen.getByText(/requested by you/i).closest('p')?.textContent).toBe(
+			'AI draft · requested by you'
+		);
 		unmount();
 		render(DraftBanner, { draft: draft({ created_by: 'someone-else' }) });
 		await new Promise((r) => setTimeout(r, 0));
