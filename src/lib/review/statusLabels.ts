@@ -13,9 +13,11 @@ export type ReviewStatus = ReviewPage['status'];
  * met "Undecided" and "Needs review" for one status, and "Needs review" and
  * "Needs revision" -- one word apart -- for two different ones.
  *
- * The Karl transcript's decision words are NOT these: `$lib/karl/reviewRecord`
- * spells them the way `karl-transcript.js`'s approval test matches them, and
- * changing them there changes which pages read as approved.
+ * The Karl transcript's `**Decision:**` line uses these too: `$lib/karl/reviewRecord`
+ * reads `label` from here. One label is load-bearing there -- `karl-transcript.js`
+ * calls a page signed off when its decision is the string `Approved`, so
+ * rewording that label would head an approved page "page not approved".
+ * `reviewRecord.test.ts` pins that only the approved status reads as approved.
  *
  * `badge` and `bar` share a record so a page's badge in a list and its slice of
  * the progress bar cannot be different colours for the same status.

@@ -25,6 +25,7 @@
  *    transcript's "NOT APPROVED" banner reads differently for the two.
  */
 import { liveRowFor, overlayOn } from '$lib/corpus/overlay';
+import { STATUS_LABELS } from '$lib/review/statusLabels';
 import type { Edit, ReviewPage } from '$lib/stores/reviewState';
 
 /**
@@ -58,20 +59,6 @@ export type StaleEdits = {
 };
 
 /**
- * Decision labels, spelled the way the transcript's approval test spells them.
- *
- * `APPROVED_DECISIONS` in `karl-transcript.js` matches `Approved` and
- * `Approved with edits` as string literals, so a label invented here would
- * silently mark a signed-off page "NOT APPROVED — do not publish".
- */
-const STATUS_LABELS: Record<ReviewPage['status'], string> = {
-	'needs-review': 'Needs review',
-	approved: 'Approved',
-	blocked: 'Blocked',
-	revise: 'Needs revision'
-};
-
-/**
  * The review record for one corpus page, or `null` if nothing is recorded.
  *
  * Components do not call this: `fieldCopy.reviewRecord(pageId)` in
@@ -98,7 +85,10 @@ export function reviewRecordFor(
 
 	const record: ReviewRecord = {
 		section_edits: {},
-		decision: STATUS_LABELS[livePage?.status as ReviewPage['status']] ?? 'Needs review'
+		// The interface's own words (`$lib/review/statusLabels`), so the transcript
+		// and the decision control never name one status two ways. "Approved" is
+		// the one `karl-transcript.js` matches to call a page signed off.
+		decision: STATUS_LABELS[livePage?.status ?? 'needs-review'].label
 	};
 
 	// The newest wording per field: what the record carries and what a stale

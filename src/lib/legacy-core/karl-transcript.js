@@ -306,7 +306,7 @@ function buildTranscript(page, reviewRecord, pages, classify = classifySection) 
 		title: (page && page.title) || '',
 		slug: resolveValue(page, reviewRecord, 'slug').value || '',
 		navPath: KARL_NAV[type] || '',
-		decision: (reviewRecord && reviewRecord.decision) || 'Needs review',
+		decision: (reviewRecord && reviewRecord.decision) || 'Undecided',
 		reviewer: (reviewRecord && reviewRecord.reviewer) || '',
 		reviewDate: (reviewRecord && reviewRecord.review_date) || '',
 		reviewed: Boolean(reviewRecord),
