@@ -83,7 +83,10 @@ describe('POST /api/ai/generate', () => {
 
 	it('413s on an oversized body', async () => {
 		const res = await call('x'.repeat(64 * 1024 + 1));
-		expect(res.status).toBe(413);
+		expect(res).toEqual({
+			status: 413,
+			body: { message: 'This page is too long for Rethink to read at once.' }
+		});
 	});
 
 	it('400s on a schema violation and names the field', async () => {

@@ -90,6 +90,12 @@ describe('readJsonBody / readJsonObject', () => {
 		});
 	});
 
+	it('413s with the route’s own message when one is given', async () => {
+		await expect(
+			readJsonBody(request('"éééé"'), 9, 'Too long for this route.')
+		).rejects.toMatchObject({ status: 413, body: { message: 'Too long for this route.' } });
+	});
+
 	it('accepts a body of exactly the cap', async () => {
 		const body = '{"a":1}';
 		await expect(readJsonObject(request(body), body.length)).resolves.toEqual({ a: 1 });

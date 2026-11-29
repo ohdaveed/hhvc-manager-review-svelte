@@ -18,6 +18,14 @@ import { readJsonBody, requireUser } from '$lib/server/apiRequest';
  */
 const MAX_BODY_BYTES = 64 * 1024;
 
+/**
+ * Only Rethink sends a whole page here, so only Rethink can pass the cap: a
+ * field rewrite is bounded at 8,000 characters and a draft prompt at 16,000.
+ * "Rethink section" sends the same whole page (the section is a focus hint),
+ * so it is not offered as a way round this.
+ */
+const TOO_LARGE_MESSAGE = 'This page is too long for Rethink to read at once.';
+
 /** Names the first schema issue, so the reviewer sees which field, not "Invalid request". */
 function describeIssue(issue: { path: (string | number)[]; message: string }): string {
 	const field = issue.path.join('.') || 'request';
@@ -54,7 +62,7 @@ export async function POST({ request }) {
 
 	// Not `readJsonObject`: the request schemas below name what is wrong with a
 	// body of any shape.
-	const body = await readJsonBody(request, MAX_BODY_BYTES);
+	const body = await readJsonBody(request, MAX_BODY_BYTES, TOO_LARGE_MESSAGE);
 
 	if ((body as { task?: unknown } | null)?.task === 'page-suggestions') {
 		const suggestionsParsed = pageSuggestionsRequestSchema.safeParse(body);
