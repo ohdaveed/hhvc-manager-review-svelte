@@ -1,0 +1,256 @@
+/**
+ * `saveInlineEdit` and the optimistic row it keeps in `editsStore` while the
+ * insert is out.
+ *
+ * `edits` is append-only (INSERT own, no UPDATE or DELETE), so what the store
+ * holds during a save decides what every reader of the review sees in that
+ * window: the copy as recorded, the review record, the transcript. The Supabase
+ * client is replaced by one whose answers the test releases by hand, because
+ * each case here is about what the store holds BETWEEN the insert leaving and
+ * its answer arriving.
+ */
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { get } from 'svelte/store';
+
+type Answer = { data: unknown; error: unknown };
+
+const db = vi.hoisted(() => ({
+	/** What `auth.getUser` answers; replace to make it throw. */
+	getUser: (): Promise<unknown> => Promise.resolve({ data: { user: { id: 'u1' } } }),
+	/** Every insert sent, with the handle that answers it. */
+	inserts: [] as {
+		row: Record<string, unknown>;
+		answer: (a: Answer) => void;
+		fail: (e: Error) => void;
+	}[],
+	/** The realtime handlers `loadReview` registered. */
+	listeners: [] as {
+		filter: { event: string; table: string };
+		handle: (payload: { new: Record<string, unknown> }) => void;
+	}[]
+}));
+
+vi.mock('$lib/supabase', () => {
+	const rows: Record<string, unknown[]> = {
+		reviews: [{ id: 'r1' }],
+		pages: [{ id: 'live-1', review_id: 'r1', path: 'topic-x--about', status: 'needs-review' }]
+	};
+	const query = (table: string) => {
+		const self: Record<string, unknown> = {
+			then: (resolve: (v: unknown) => void) => resolve({ data: rows[table] ?? [], error: null }),
+			insert: (row: Record<string, unknown>) => ({
+				select: () => ({
+					single: () =>
+						new Promise<Answer>((answer, fail) => db.inserts.push({ row, answer, fail }))
+				})
+			})
+		};
+		for (const method of ['select', 'eq', 'in', 'order', 'limit']) self[method] = () => self;
+		return self;
+	};
+	const channel = {
+		on: (_type: string, filter: never, handle: never) => {
+			db.listeners.push({ filter, handle });
+			return channel;
+		},
+		subscribe: () => {}
+	};
+	return {
+		ensureDevSession: async () => {},
+		supabase: {
+			auth: { getUser: () => db.getUser() },
+			from: query,
+			channel: () => channel,
+			removeChannel: () => {}
+		}
+	};
+});
+
+const { saveInlineEdit, editsStore, isOwnEdit, loadReview } =
+	await import('$lib/stores/reviewState');
+const { isInFlight, overlayOn } = await import('$lib/corpus/overlay');
+
+const LIVE = 'live-1';
+const PAGE = 'topic-x--about';
+const LIVE_PAGES = [{ id: LIVE, path: PAGE }];
+const HASH = 'a'.repeat(64);
+
+/** A confirmed row, as the database returns one. */
+const confirmed = (id: string, fieldId: string, text: string, at: string) => ({
+	id,
+	page_id: LIVE,
+	field_id: fieldId,
+	new_content: text,
+	base_hash: HASH,
+	user_id: 'u1',
+	created_at: at
+});
+
+/** Waits until `n` inserts have been sent, and returns the newest. */
+async function sent(n: number) {
+	await vi.waitFor(() => expect(db.inserts).toHaveLength(n));
+	return db.inserts[n - 1];
+}
+
+/** The row the database would return for an insert: what was sent, stamped. */
+const stored = (row: Record<string, unknown>) => ({
+	...row,
+	created_at: '2099-01-01T00:00:00.000Z'
+});
+
+const contents = () => get(editsStore).map((e) => `${e.field_id}=${e.new_content}`);
+
+describe('saveInlineEdit', () => {
+	let logged: ReturnType<typeof vi.spyOn>;
+
+	beforeEach(() => {
+		db.getUser = () => Promise.resolve({ data: { user: { id: 'u1' } } });
+		db.inserts.length = 0;
+		db.listeners.length = 0;
+		editsStore.set([]);
+		logged = vi.spyOn(console, 'error').mockImplementation(() => {});
+	});
+	afterEach(() => logged.mockRestore());
+
+	it('holds an in-flight row until the insert answers, then the confirmed row', async () => {
+		const saving = saveInlineEdit(LIVE, 'title', 'New title', HASH);
+
+		const insert = await sent(1);
+		expect(get(editsStore)).toHaveLength(1);
+		expect(isInFlight(get(editsStore)[0])).toBe(true);
+		expect(get(editsStore)[0]).toMatchObject({
+			page_id: LIVE,
+			field_id: 'title',
+			new_content: 'New title',
+			base_hash: HASH
+		});
+		// The id is chosen here, not by the database, and recorded as this tab's.
+		expect(insert.row).toEqual({
+			id: expect.stringMatching(/^[0-9a-f-]{36}$/),
+			page_id: LIVE,
+			field_id: 'title',
+			new_content: 'New title',
+			base_hash: HASH,
+			user_id: 'u1'
+		});
+		expect(isOwnEdit(insert.row.id as string)).toBe(true);
+
+		insert.answer({ data: stored(insert.row), error: null });
+		expect(await saving).toBe(true);
+		expect(get(editsStore)).toEqual([stored(insert.row)]);
+	});
+
+	it('answers false and takes the in-flight row back when the insert is refused', async () => {
+		const saving = saveInlineEdit(LIVE, 'title', 'New title', HASH);
+		(await sent(1)).answer({ data: null, error: { message: 'row-level security' } });
+
+		expect(await saving).toBe(false);
+		expect(get(editsStore)).toEqual([]);
+		expect(logged).toHaveBeenCalledWith('Failed to save edit:', { message: 'row-level security' });
+	});
+
+	it('answers false signed out, sends nothing and takes the in-flight row back', async () => {
+		db.getUser = () => Promise.resolve({ data: { user: null } });
+
+		expect(await saveInlineEdit(LIVE, 'title', 'New title', HASH)).toBe(false);
+		expect(db.inserts).toHaveLength(0);
+		expect(get(editsStore)).toEqual([]);
+		expect(logged).toHaveBeenCalledWith('Cannot save edit: no authenticated user.');
+	});
+
+	it('leaves the same field on another page alone', async () => {
+		const elsewhere = {
+			...confirmed('e-other', 'title', 'Other page', '2026-01-01'),
+			page_id: 'x'
+		};
+		editsStore.set([elsewhere]);
+
+		const saving = saveInlineEdit(LIVE, 'title', 'New title', HASH);
+		const insert = await sent(1);
+		expect(get(editsStore)).toContainEqual(elsewhere);
+		insert.answer({ data: stored(insert.row), error: null });
+		await saving;
+		expect(get(editsStore)).toContainEqual(elsewhere);
+	});
+
+	describe('defects, pinned as they behave today', () => {
+		/** `temp-<ms>` ids collide for two saves in one millisecond; keep them apart. */
+		let clock: ReturnType<typeof vi.spyOn>;
+		beforeEach(() => {
+			let ms = 1_800_000_000_000;
+			clock = vi.spyOn(Date, 'now').mockImplementation(() => ms++);
+		});
+		afterEach(() => clock.mockRestore());
+
+		it('DEFECT 1: the older confirmed edit leaves the store while a newer save is in flight', async () => {
+			const b = confirmed('e-b', 'title', 'B', '2026-01-01T00:00:00.000Z');
+			editsStore.set([b]);
+
+			const saving = saveInlineEdit(LIVE, 'title', 'C', HASH);
+			const insert = await sent(1);
+
+			// The database still says B. The store no longer holds it, so the copy as
+			// recorded has no saved edit for the field and reads the base copy.
+			expect(contents()).toEqual(['title=C']);
+			expect(overlayOn(PAGE, LIVE_PAGES, get(editsStore)).has('title')).toBe(false);
+
+			insert.answer({ data: stored(insert.row), error: null });
+			await saving;
+		});
+
+		it("DEFECT 2: a failed save rolls another field's confirmed save back with it", async () => {
+			const olderSummary = confirmed('e-s0', 'summary', 'Summary, old', '2026-01-01T00:00:00.000Z');
+			editsStore.set([olderSummary]);
+
+			const first = saveInlineEdit(LIVE, 'title', 'Title, new', HASH);
+			const titleInsert = await sent(1);
+			const second = saveInlineEdit(LIVE, 'summary', 'Summary, new', HASH);
+			const summaryInsert = await sent(2);
+			summaryInsert.answer({ data: stored(summaryInsert.row), error: null });
+			expect(await second).toBe(true);
+			expect(contents()).toContain('summary=Summary, new');
+
+			titleInsert.answer({ data: null, error: { message: 'timeout' } });
+			expect(await first).toBe(false);
+
+			// The snapshot the title's save restores predates the summary's save.
+			expect(contents()).toEqual(['summary=Summary, old']);
+		});
+
+		it('DEFECT 3: a throw while saving strands the in-flight row', async () => {
+			db.getUser = () => Promise.reject(new Error('network down'));
+
+			await expect(saveInlineEdit(LIVE, 'title', 'C', HASH)).rejects.toThrow('network down');
+			expect(get(editsStore)).toHaveLength(1);
+			expect(isInFlight(get(editsStore)[0])).toBe(true);
+		});
+
+		it('DEFECT 3: a throw from the insert strands the in-flight row too', async () => {
+			const saving = saveInlineEdit(LIVE, 'title', 'C', HASH);
+			(await sent(1)).fail(new Error('fetch failed'));
+
+			await expect(saving).rejects.toThrow('fetch failed');
+			expect(get(editsStore)).toHaveLength(1);
+			expect(isInFlight(get(editsStore)[0])).toBe(true);
+		});
+
+		it("DEFECT 4: this tab's own realtime echo, arriving first, leaves the row in twice", async () => {
+			const stop = await loadReview();
+			const onEditInsert = db.listeners.find(
+				(l) => l.filter.table === 'edits' && l.filter.event === 'INSERT'
+			);
+			expect(onEditInsert).toBeDefined();
+			editsStore.set([]);
+
+			const saving = saveInlineEdit(LIVE, 'title', 'C', HASH);
+			const insert = await sent(1);
+			const row = stored(insert.row);
+			onEditInsert?.handle({ new: row });
+			insert.answer({ data: row, error: null });
+			expect(await saving).toBe(true);
+
+			expect(get(editsStore).map((e) => e.id)).toEqual([row.id, row.id]);
+			stop();
+		});
+	});
+});
