@@ -93,25 +93,31 @@ export function latestEditsOn<E extends OverlayRow>(
 }
 
 /**
- * The overlay proper: the newest edit per field, MINUS every field whose
- * newest edit is still in flight. The one in-flight rule, for every reader --
- * the mockup, the copy as recorded, the review record and the expired/orphaned
- * classification.
+ * The overlay proper: the newest CONFIRMED edit per field. The one in-flight
+ * rule, for every reader of what the review has recorded -- the copy as
+ * recorded, the review record, the expired/orphaned classification and
+ * hydration.
  *
- * Such a field has no saved edit yet. Its in-flight row may be rolled back, so
- * it is not recorded; and an older confirmed row is not fallen back to, because
- * the reviewer has just replaced that wording and showing it again would put
- * stale copy back. So the field reads its base copy until the database answers.
- * (`saveInlineEdit` already drops the older row from the store when it adds the
- * optimistic one, so this is also what a reviewer's own tab holds.)
+ * An in-flight row is not a saved edit: its insert may yet be refused and the
+ * row taken back, so nothing is recorded from it. The field's older confirmed
+ * edit, if it has one, is still what the database says, and so still what the
+ * review says: a save in flight changes the record when it lands, not when it
+ * leaves. A field with only an in-flight row has no saved edit and reads its
+ * base copy.
+ *
+ * The MOCKUP is a different question -- it shows the copy as shown -- and it is
+ * kept off the older edit by the unsaved change, not by this function: the
+ * change stays on its field until its save settles, and `applySavedEdits`
+ * holds back every field that has one.
  */
 export function overlayEdits<E extends OverlayRow>(
 	livePages: readonly { id: string; path: string }[],
 	edits: readonly E[]
 ): Map<string, E & { path: string }> {
-	const overlay = latestEdits(livePages, edits);
-	for (const [key, edit] of overlay) if (isInFlight(edit)) overlay.delete(key);
-	return overlay;
+	return latestEdits(
+		livePages,
+		edits.filter((edit) => !isInFlight(edit))
+	);
 }
 
 /** `overlayEdits` for one page, keyed by field id. */

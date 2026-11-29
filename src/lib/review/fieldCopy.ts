@@ -62,10 +62,10 @@ export function classifyStale(
  * The copy as recorded for one page: its base copy with the saved edits
  * applied and none of the unsaved changes. Undefined for a page with no base.
  *
- * A field whose newest edit is in flight reads its base copy (`overlayEdits`):
- * never the unconfirmed wording, never an older edit the reviewer has replaced.
- * The review record follows the same rule, so the page body and the record's
- * flags always come from the same rows.
+ * Only confirmed edits count (`overlayEdits`): while a save is in flight the
+ * field still reads its older confirmed edit, or its base copy if it has none,
+ * and never the unconfirmed wording. The review record follows the same rule,
+ * so the page body and the record's flags always come from the same rows.
  */
 export function recordedPage<P extends object>(
 	sources: Pick<FieldCopySources<P>, 'livePages' | 'edits' | 'basePageOf'>,
@@ -113,15 +113,19 @@ export function reviewRecord(
  * Where one field's copy stands, and what decides it.
  *
  * - `unedited`: no saved edit; the field reads its base copy.
- * - `current`: its newest edit answers the base copy as it is now.
+ * - `current`: its newest confirmed edit answers the base copy as it is now.
  * - `expired`: the base copy has changed since that edit was saved.
  * - `orphaned`: the edit's field no longer exists on the page.
- * - `in-flight`: its newest edit is saved but not yet confirmed. Until it is,
+ * - `in-flight`: its only edit is saved but not yet confirmed. Until it is,
  *   the field has no saved edit: it is neither recorded nor expired.
+ *
+ * A field with a confirmed edit under one in flight is described by the
+ * confirmed edit, as the copy as recorded and the review record are: the save
+ * changes the answer when it lands.
  */
 export type FieldStatus = {
 	status: 'unedited' | 'current' | 'expired' | 'orphaned' | 'in-flight';
-	/** The newest edit of the field: the row the status is about. */
+	/** The row the status is about: the newest confirmed edit, or the one in flight. */
 	edit?: Edit;
 	/** The field's base copy now. Undefined when the field does not exist. */
 	base?: string;
@@ -137,13 +141,16 @@ export function fieldStatus(
 	pageId: string,
 	fieldId: string
 ): FieldStatus {
-	const edit = latestEditsOn(pageId, sources.livePages, sources.edits).get(fieldId);
 	const about = {
-		edit,
 		base: sources.baseCopyOf(pageId, fieldId),
 		unsaved: sources.unsavedValueOf(pageId, fieldId)
 	};
-	if (!edit) return { status: 'unedited', ...about };
-	if (isInFlight(edit)) return { status: 'in-flight', ...about };
-	return { status: sources.stale[pageFieldKey(pageId, fieldId)] ?? 'current', ...about };
+	const saved = overlayOn(pageId, sources.livePages, sources.edits).get(fieldId);
+	if (saved) {
+		const status = sources.stale[pageFieldKey(pageId, fieldId)] ?? 'current';
+		return { status, edit: saved, ...about };
+	}
+	const newest = latestEditsOn(pageId, sources.livePages, sources.edits).get(fieldId);
+	if (newest) return { status: 'in-flight', edit: newest, ...about };
+	return { status: 'unedited', ...about };
 }

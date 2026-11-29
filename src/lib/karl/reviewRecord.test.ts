@@ -137,7 +137,7 @@ describe('reviewRecordFor with an edit in flight', () => {
 		id: 'temp-1795'
 	});
 
-	it('carries nothing for a field whose newest edit is in flight, not even an older confirmed one', () => {
+	it('carries the confirmed edit under one in flight, never the unconfirmed wording', () => {
 		const record = reviewRecordFor(
 			'about-hhvc',
 			[page({ status: 'approved' })],
@@ -147,8 +147,17 @@ describe('reviewRecordFor with an edit in flight', () => {
 				edit('summary', 'Confirmed summary.', '2026-11-26T00:00:00Z')
 			]
 		);
-		expect(record?.edited_title).toBeUndefined();
+		expect(record?.edited_title).toBe('Confirmed title.');
 		expect(record?.edited_summary).toBe('Confirmed summary.');
+	});
+
+	it('carries nothing for a field whose only edit is in flight', () => {
+		const record = reviewRecordFor(
+			'about-hhvc',
+			[page({ status: 'approved' })],
+			[inFlight('title', '2026-11-26T01:00:00Z')]
+		);
+		expect(record?.edited_title).toBeUndefined();
 	});
 
 	it('does not flag a field in flight as expired', () => {

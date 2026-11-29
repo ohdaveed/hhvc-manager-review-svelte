@@ -31,10 +31,11 @@ export function classifyEdit(
 }
 
 /**
- * Classifies the newest edit of every field, keyed by `pageFieldKey(path, fieldId)`.
- * Only fields that are not current are returned -- the common case stays out of
- * the map, and a key's absence means current. A field whose newest edit is in
- * flight has no saved edit to classify (`overlayEdits`), so it is absent too.
+ * Classifies the newest confirmed edit of every field, keyed by
+ * `pageFieldKey(path, fieldId)`. Only fields that are not current are returned
+ * -- the common case stays out of the map, and a key's absence means current.
+ * An edit in flight is not a saved edit (`overlayEdits`) and is never
+ * classified: a field with a confirmed edit under it is classified by that one.
  *
  * `baseCopyOf` answers the base copy now (`pageStore.baseCopyOf`); `hash`
  * defaults to the browser SHA-256 that `hashBrowser.test.ts` pins to the

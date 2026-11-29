@@ -9,8 +9,8 @@
  *   flag the mockup reads
  * - the review record: `fieldCopy.reviewRecord`
  *
- * A field whose newest edit is still in flight (`saveInlineEdit`'s optimistic
- * `temp-` row) has, for all four, no saved edit yet: see "an edit in flight".
+ * An edit still in flight (`saveInlineEdit`'s optimistic `temp-` row) is, for
+ * all four, not a saved edit yet: see "an edit in flight".
  */
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { extractCopy } from '../src/lib/corpus/fields';
@@ -191,68 +191,107 @@ describe('the join on one field', () => {
 });
 
 /**
- * The in-flight rule, one for every reader: while a field's newest edit is in
- * flight the field has NO saved edit. Not the unconfirmed wording, which may
- * yet be rolled back, and not an older confirmed row, which the reviewer has
- * just replaced -- so the copy as recorded reads the base copy, the record
- * carries nothing for the field, and nothing about it is expired. The mockup
- * still shows the reviewer's wording, as the unsaved change it remains until
- * the save returns.
+ * The in-flight rule, one for every reader of the record: an edit in flight is
+ * not a saved edit. Not its wording, which may yet be rolled back -- and the
+ * field's older confirmed edit is not dropped for it either, because that is
+ * still what the database says. So during a save the copy as recorded, the
+ * status and the review record all describe the older confirmed edit (or the
+ * base copy, for a field with none), and change when the save lands.
+ *
+ * The mockup shows the reviewer's wording throughout, as the unsaved change it
+ * remains until the save settles: hydration holds back a field that has one, so
+ * the older edit is never put back on screen under the reviewer.
  */
 describe('the join on one field: an edit in flight', () => {
 	beforeEach(resetPage);
 	afterEach(clearReview);
 
-	const nothingSavedYet = {
-		shown: BASE,
-		recorded: BASE,
-		status: 'in-flight',
-		flag: undefined,
-		recordSays: undefined,
-		expired: undefined,
-		orphaned: undefined
-	};
+	const SAVING = 'Still in flight.';
 
-	it('only an edit in flight: the base copy, and nothing in the record', async () => {
-		expect(await answers([row('temp-1', 'Still in flight.', '01')])).toEqual(nothingSavedYet);
+	it('only an edit in flight: the base copy recorded, and nothing in the record', async () => {
+		expect(await answers([row('temp-1', SAVING, '01')], SAVING)).toEqual({
+			shown: SAVING,
+			recorded: BASE,
+			status: 'in-flight',
+			flag: undefined,
+			recordSays: undefined,
+			expired: undefined,
+			orphaned: undefined
+		});
 	});
 
-	it('newest in flight over a confirmed edit: no falling back to the older wording', async () => {
-		const edits = [row('e1', 'First saved.', '01'), row('temp-1', 'Still in flight.', '02')];
-		expect(await answers(edits)).toEqual(nothingSavedYet);
+	it('in flight over a confirmed edit: the record still says the confirmed edit', async () => {
+		const edits = [row('e1', 'First saved.', '01'), row('temp-1', SAVING, '02')];
+		expect(await answers(edits, SAVING)).toEqual({
+			shown: SAVING,
+			recorded: 'First saved.',
+			status: 'current',
+			flag: undefined,
+			recordSays: 'First saved.',
+			expired: undefined,
+			orphaned: undefined
+		});
+	});
+
+	it('the mockup never shows the older edit while the newer one is saving', async () => {
+		// The reviewer saw "First saved.", typed over it and pressed Save.
+		await answers([row('e1', 'First saved.', '01')]);
+		const during = await answers(
+			[row('e1', 'First saved.', '01'), row('temp-1', SAVING, '02')],
+			SAVING
+		);
+		expect(during.shown).toBe(SAVING);
+		// A second pass, as any store update causes, still leaves it alone.
+		pageStore.hydrate({
+			livePages,
+			edits: [row('e1', 'First saved.', '01'), row('temp-1', SAVING, '02')],
+			editsLoaded: true,
+			isOwnEdit: () => true
+		});
+		expect(extractCopy(pageStore.pages.find((p) => p.id === PAGE) as never)[FIELD]).toBe(SAVING);
 	});
 
 	it('a row in flight is not classified, whatever its anchor says', async () => {
 		const edits = [
 			row('e1', 'First saved.', '01'),
-			row('temp-1', 'Still in flight.', '02', { base_hash: MOVED })
+			row('temp-1', SAVING, '02', { base_hash: MOVED })
 		];
-		expect(await answers(edits)).toEqual(nothingSavedYet);
+		expect(await answers(edits, SAVING)).toMatchObject({ status: 'current', expired: undefined });
 	});
 
-	it('an expired edit under a row in flight is not flagged, and not on the recorded page either', async () => {
+	it('an expired edit under a row in flight stays flagged until the save lands', async () => {
 		const edits = [
 			row('e1', 'Saved against older copy.', '01', { base_hash: MOVED }),
-			row('temp-1', 'Still in flight.', '02')
+			row('temp-1', SAVING, '02')
 		];
-		expect(await answers(edits)).toEqual(nothingSavedYet);
-	});
-
-	it('the mockup shows the wording being saved, as the unsaved change it still is', async () => {
-		const edits = [row('e1', 'First saved.', '01'), row('temp-1', 'Still in flight.', '02')];
-		expect(await answers(edits, 'Still in flight.')).toEqual({
-			...nothingSavedYet,
-			shown: 'Still in flight.'
+		expect(await answers(edits, SAVING)).toEqual({
+			shown: SAVING,
+			recorded: 'Saved against older copy.',
+			status: 'expired',
+			flag: 'expired',
+			recordSays: 'Saved against older copy.',
+			expired: { [FIELD]: { accepted: 'Saved against older copy.', base: BASE } },
+			orphaned: undefined
 		});
 	});
 
+	it('a save that is refused leaves the confirmed edit recorded, as it was all along', async () => {
+		const before = await answers([row('e1', 'First saved.', '01')]);
+		resetPage();
+		const during = await answers(
+			[row('e1', 'First saved.', '01'), row('temp-1', SAVING, '02')],
+			SAVING
+		);
+		expect({ ...during, shown: before.shown }).toEqual(before);
+	});
+
 	it('once confirmed, the same wording is everywhere', async () => {
-		const edits = [row('e1', 'First saved.', '01'), row('e2', 'Still in flight.', '02')];
+		const edits = [row('e1', 'First saved.', '01'), row('e2', SAVING, '02')];
 		expect(await answers(edits)).toMatchObject({
-			shown: 'Still in flight.',
-			recorded: 'Still in flight.',
+			shown: SAVING,
+			recorded: SAVING,
 			status: 'current',
-			recordSays: 'Still in flight.'
+			recordSays: SAVING
 		});
 	});
 });

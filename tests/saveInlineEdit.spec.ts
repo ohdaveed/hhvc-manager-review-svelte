@@ -183,9 +183,11 @@ describe('saveInlineEdit', () => {
 
 			// The database still says B, and so does the store: C is beside it, in flight.
 			expect(contents()).toEqual(['title=B', 'title=C']);
-			// DEFECT 1, the reader's half: the overlay still drops a field whose newest
-			// row is in flight, so the copy as recorded reads the base copy, not B.
-			expect(overlayOn(PAGE, LIVE_PAGES, get(editsStore)).has('title')).toBe(false);
+			// And B is what the review has recorded, until C is confirmed.
+			expect(overlayOn(PAGE, LIVE_PAGES, get(editsStore)).get('title')).toEqual({
+				...b,
+				path: PAGE
+			});
 
 			insert.answer({ data: stored(insert.row), error: null });
 			expect(await saving).toBe(true);

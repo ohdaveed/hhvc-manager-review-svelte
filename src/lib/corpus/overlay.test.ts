@@ -133,14 +133,30 @@ describe('overlayEdits', () => {
 		created_at
 	});
 
-	it('drops a field whose newest edit is in flight, rather than fall back to an older row', () => {
+	it('keeps the confirmed edit under a row in flight: that is still what the database says', () => {
 		const rows = [
 			row('e1', 'title', 'Confirmed', '2026-11-26T01:00:00Z'),
 			row('temp-1', 'title', 'In flight', '2026-11-26T02:00:00Z'),
 			row('e2', 'summary', 'Confirmed summary', '2026-11-26T01:00:00Z')
 		];
-		expect([...overlayEdits(live, rows).keys()]).toEqual([pageFieldKey('page-a', 'summary')]);
-		expect([...overlayOn('page-a', live, rows).keys()]).toEqual(['summary']);
+		expect(overlayEdits(live, rows).get(pageFieldKey('page-a', 'title'))?.id).toBe('e1');
+		expect(overlayOn('page-a', live, rows).get('title')?.new_content).toBe('Confirmed');
+		expect([...overlayOn('page-a', live, rows).keys()].sort()).toEqual(['summary', 'title']);
+	});
+
+	it('has nothing for a field whose only edit is in flight', () => {
+		const rows = [row('temp-1', 'title', 'In flight', '2026-11-26T02:00:00Z')];
+		expect(overlayEdits(live, rows).size).toBe(0);
+		expect(latestEdits(live, rows).size).toBe(1);
+	});
+
+	it('folds several confirmed rows under a row in flight to the newest confirmed one', () => {
+		const rows = [
+			row('e1', 'title', 'First', '2026-11-26T01:00:00Z'),
+			row('e2', 'title', 'Second', '2026-11-26T02:00:00Z'),
+			row('temp-1', 'title', 'In flight', '2026-11-26T03:00:00Z')
+		];
+		expect(overlayOn('page-a', live, rows).get('title')?.id).toBe('e2');
 	});
 
 	it('keeps a confirmed edit that is newer than a row in flight', () => {

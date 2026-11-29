@@ -9,10 +9,11 @@
  * explicitly by `created_at`.
  *
  * Only edits the database has confirmed. `saveInlineEdit` puts an optimistic
- * row (`id: 'temp-…'`) into `editsStore` before its insert, and rolls it back
- * if the insert fails. Applying that row would put copy on the mockup the
- * moment Save is pressed, and nothing would take it off again on failure:
- * this function only ever applies, it never un-applies.
+ * row (`id: 'temp-…'`) into `editsStore` before its insert, and takes it back
+ * if the insert fails. Applying that row would record nothing the mockup does
+ * not already show -- the wording is on screen as an unsaved change -- and
+ * nothing would take it off again on failure: this function only ever applies,
+ * it never un-applies.
  *
  * A field the reviewer is typing into is left alone. Its change is on screen,
  * and replacing it with another reviewer's save would throw the typing away.
@@ -45,8 +46,10 @@ export function applySavedEdits(
 	onHeldBack?: (pageId: string, fieldId: string, edit: EditLike) => void
 ): number {
 	let changed = 0;
-	// `overlayEdits`, so a field whose newest row is still in flight is skipped
-	// rather than given an older confirmed row, which would put stale copy back.
+	// `overlayEdits`: confirmed rows only. While a save is in flight that is the
+	// field's OLDER confirmed edit, and the check below is what keeps it off the
+	// mockup -- the unsaved change being saved stays on its field until the save
+	// settles (`$lib/review/unsavedChange`), so the field is held back here.
 	for (const edit of overlayEdits(livePages, edits).values()) {
 		if (hasUnsavedChange(edit.path, edit.field_id)) {
 			onHeldBack?.(edit.path, edit.field_id, edit);

@@ -88,12 +88,18 @@ describe('recordedPage', () => {
 		expect(recordedPage(sources([other]), PAGE)?.title).toBe('Base title');
 	});
 
-	it('reads the base copy while the newest edit is in flight, not an older confirmed one', () => {
+	it('reads the confirmed edit while a newer one is in flight, not the base copy', () => {
 		const recorded = recordedPage(
 			sources([edit('e1', 'title', 'Confirmed.', '01'), edit('temp-1', 'title', 'Saving.', '02')]),
 			PAGE
 		);
-		expect(recorded?.title).toBe('Base title');
+		expect(recorded?.title).toBe('Confirmed.');
+	});
+
+	it('reads the base copy for a field whose only edit is in flight', () => {
+		expect(recordedPage(sources([edit('temp-1', 'title', 'Saving.', '01')]), PAGE)?.title).toBe(
+			'Base title'
+		);
 	});
 
 	it('is undefined for a page with no base', () => {
@@ -114,12 +120,17 @@ describe('classifyStale and staleEditsOn', () => {
 		});
 	});
 
-	it('does not classify a field whose newest edit is in flight', async () => {
+	it('classifies the confirmed edit under one in flight, and never the row in flight', async () => {
 		const s = await classified([
 			edit('e1', 'title', 'Saved against older copy.', '01', 'An older title'),
 			edit('temp-1', 'title', 'Saving.', '02')
 		]);
-		expect(staleEditsOn(s, PAGE)).toEqual({ expired: {}, orphaned: [] });
+		expect(staleEditsOn(s, PAGE)).toEqual({ expired: { title: 'Base title' }, orphaned: [] });
+
+		const onlyInFlight = await classified([
+			edit('temp-1', 'title', 'Saving.', '01', 'An older title')
+		]);
+		expect(staleEditsOn(onlyInFlight, PAGE)).toEqual({ expired: {}, orphaned: [] });
 	});
 
 	it('answers only for the page asked about', async () => {
@@ -156,14 +167,31 @@ describe('fieldStatus', () => {
 		expect(got.base).toBeUndefined();
 	});
 
-	it('is in flight while the newest edit is unconfirmed', async () => {
-		const s = await classified([
-			edit('e1', 'title', 'Saved.', '01'),
-			edit('temp-1', 'title', 'Saving.', '02')
-		]);
+	it('is in flight for a field whose only edit is unconfirmed', async () => {
+		const s = await classified([edit('temp-1', 'title', 'Saving.', '01')]);
 		expect(fieldStatus(s, PAGE, 'title')).toMatchObject({
 			status: 'in-flight',
 			edit: { id: 'temp-1' }
+		});
+	});
+
+	it('describes the confirmed edit under one in flight', async () => {
+		const current = await classified([
+			edit('e1', 'title', 'Saved.', '01'),
+			edit('temp-1', 'title', 'Saving.', '02')
+		]);
+		expect(fieldStatus(current, PAGE, 'title')).toMatchObject({
+			status: 'current',
+			edit: { id: 'e1' }
+		});
+
+		const expired = await classified([
+			edit('e1', 'title', 'Saved against older copy.', '01', 'An older title'),
+			edit('temp-1', 'title', 'Saving.', '02')
+		]);
+		expect(fieldStatus(expired, PAGE, 'title')).toMatchObject({
+			status: 'expired',
+			edit: { id: 'e1' }
 		});
 	});
 
@@ -191,11 +219,13 @@ describe('reviewRecord', () => {
 		});
 	});
 
-	it('carries nothing for a field whose newest edit is in flight', async () => {
+	it('carries the confirmed edit under one in flight, and nothing for an edit only in flight', async () => {
 		const s = await classified([
 			edit('e1', 'title', 'Confirmed.', '01'),
-			edit('temp-1', 'title', 'Saving.', '02')
+			edit('temp-1', 'title', 'Saving.', '02'),
+			edit('temp-2', 'summary', 'Saving.', '02')
 		]);
-		expect(reviewRecord(s, PAGE)?.edited_title).toBeUndefined();
+		expect(reviewRecord(s, PAGE)?.edited_title).toBe('Confirmed.');
+		expect(reviewRecord(s, PAGE)?.edited_summary).toBeUndefined();
 	});
 });
