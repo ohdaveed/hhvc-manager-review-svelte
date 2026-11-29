@@ -34,7 +34,7 @@ describe('the audience field is retired', () => {
 		const page = { ...pagesByKey.rodentsReport, audience: ['A tenant'] };
 		const gap = transcriptFor(page).unmapped.find((u) => u.path === 'audience');
 		expect(gap?.reason).toBe(
-			'The page carries `audience`, and no Transaction panel documented in the field map accepts it.'
+			'No Transaction panel documented in the field map accepts this content.'
 		);
 	});
 

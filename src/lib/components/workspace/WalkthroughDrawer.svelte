@@ -2,6 +2,8 @@
 	import { tick } from 'svelte';
 	import { pageStore } from '$lib/stores/pageData.svelte';
 	import type { Walkthrough, WalkthroughStep } from '$lib/karl/walkthrough';
+	import { resolveField, sectionDisplayLabel } from '$lib/corpus/fieldResolver';
+	import MarkdownText from '$lib/components/MarkdownText.svelte';
 
 	/**
 	 * The Karl rebuild drawer: steps on the left, the mockup beside it.
@@ -48,6 +50,45 @@
 	const unmappedGaps = $derived(walkthrough.gaps.filter((g) => g.kind === 'unmapped'));
 	const index = $derived(Math.min(pageStore.stepIndex, Math.max(steps.length - 1, 0)));
 	const active = $derived(steps[index]);
+	const page = $derived(pageStore.pages.find((p) => p.id === pageId));
+
+	/**
+	 * A value split into what the preview draws: paragraphs, and runs of `- ` or
+	 * `1. ` lines as lists. Display only -- Copy still writes `value.value`
+	 * unchanged, raw Markdown and all, because that is what Karl's field takes.
+	 */
+	function previewBlocks(
+		text: string
+	): ({ kind: 'p'; text: string } | { kind: 'ul' | 'ol'; items: string[] })[] {
+		return text
+			.split(/\n{2,}/)
+			.filter((block) => block.trim() !== '')
+			.map((block) => {
+				const lines = block.split('\n');
+				if (lines.every((l) => /^- /.test(l)))
+					return { kind: 'ul', items: lines.map((l) => l.slice(2)) };
+				if (lines.every((l) => /^\d+\. /.test(l)))
+					return { kind: 'ol', items: lines.map((l) => l.replace(/^\d+\. /, '')) };
+				return { kind: 'p', text: block };
+			});
+	}
+
+	/**
+	 * Where a page-level gap or a stale edit sits, named the way the page shows
+	 * it: the field's own name when it still resolves, else its section's
+	 * heading. Gap paths count sections by position (`sections.2.cards`) and
+	 * edit ids by key (`sections.<key>.…`), so both are tried. Only a path that
+	 * names neither is shown raw.
+	 */
+	function placeOf(path: string): string | null {
+		const named = resolveField(page, path)?.name;
+		if (named) return named;
+		const [head, key] = path.split('.');
+		const sections = (page?.sections ?? []) as { heading?: unknown; fieldKey?: unknown }[];
+		if (head !== 'sections' || key === undefined) return null;
+		const i = /^\d+$/.test(key) ? Number(key) : sections.findIndex((s) => s.fieldKey === key);
+		return i >= 0 && i < sections.length ? sectionDisplayLabel(sections[i].heading, i) : null;
+	}
 
 	/**
 	 * Focus moves into the drawer on open, onto the active step's card. The
@@ -181,6 +222,11 @@
 <!-- A gap's reason is written for the Markdown export, so a field name in it is
      wrapped in backticks. Shown as text, those backticks reached the reviewer
      literally; split on them instead, every odd part being code. -->
+{#snippet place(path: string)}
+	{@const named = placeOf(path)}
+	{#if named}“{named}”{:else}<code>{path}</code>{/if}
+{/snippet}
+
 {#snippet reasonText(reason: string)}
 	{#each reason.split('`') as part, i (i)}{#if i % 2 === 1}<code>{part}</code
 			>{:else}{part}{/if}{/each}
@@ -202,12 +248,7 @@
 		</div>
 		<!-- Screen-reader-only: the navy bar above shows the title and the copied
 		     count, and repeating both here pushed the step list down. -->
-		<h2 class="sr-only">Rebuild {walkthrough.title} in Karl</h2>
-		<p class="drawer-sub">
-			<!-- Over all steps, not "N of copyableCount": the badged rows are the
-			     rest, so the two numbers and the list agree. -->
-			{walkthrough.copyableCount} of {steps.length} have values to paste
-		</p>
+		<h2 class="sr-only">Karl walkthrough: {walkthrough.title}</h2>
 		<p class="sr-only" aria-live="polite">{announcement}</p>
 	</div>
 
@@ -317,7 +358,19 @@
 												: 'Copy'}
 									</button>
 								</div>
-								<p class="value-text">{value.value}</p>
+								<div class="value-text">
+									{#each previewBlocks(value.value) as block, b (b)}
+										{#if block.kind === 'p'}
+											<p><MarkdownText value={block.text} interactive={false} /></p>
+										{:else}
+											<svelte:element this={block.kind}>
+												{#each block.items as item, it (it)}
+													<li><MarkdownText value={item} interactive={false} /></li>
+												{/each}
+											</svelte:element>
+										{/if}
+									{/each}
+								</div>
 							</div>
 						{/each}
 
@@ -402,7 +455,7 @@
 			<div class="gap gap-advisory page-gap">
 				<p class="gap-title">Resolve before saving</p>
 				{#each flagGaps as gap (gap.path)}
-					<p class="gap-body"><code>{gap.path}</code> — {@render reasonText(gap.reason)}</p>
+					<p class="gap-body">{@render place(gap.path)} — {@render reasonText(gap.reason)}</p>
 				{/each}
 			</div>
 		{/if}
@@ -410,12 +463,9 @@
 		{#if unmappedGaps.length > 0}
 			<div class="gap page-gap gap-unmapped">
 				<p class="gap-title">No Karl field for this content</p>
-				<p class="gap-body gap-lede">
-					Nothing here has a field to be typed into. It is listed rather than dropped, because an
-					absence reads as “there was nothing there”.
-				</p>
+				<p class="gap-body gap-lede">Nothing here has a field to be typed into.</p>
 				{#each unmappedGaps as gap (gap.path)}
-					<p class="gap-body"><code>{gap.path}</code> — {@render reasonText(gap.reason)}</p>
+					<p class="gap-body">{@render place(gap.path)} — {@render reasonText(gap.reason)}</p>
 				{/each}
 			</div>
 		{/if}
@@ -427,7 +477,7 @@
 				<p class="gap-title">Saved edits that need a decision</p>
 				{#each walkthrough.stale as edit (edit.fieldId)}
 					<p class="gap-body">
-						<code>{edit.fieldId}</code> —
+						{@render place(edit.fieldId)} —
 						{#if edit.kind === 'expired'}
 							expired: the base copy changed after “{edit.accepted}” was saved. Base copy now: “{edit.base}”.
 						{:else}
@@ -443,7 +493,9 @@
 <style>
 	.drawer {
 		flex: none;
-		width: 440px;
+		/* Never wider than the screen: at 390 a fixed 440px clipped the step
+		   count, the actions and the badges at the right edge. */
+		width: min(440px, 100%);
 		background: #ffffff;
 		border-right: 1px solid var(--sfds-color-grey-l2);
 		box-shadow: 4px 0 12px rgba(12, 20, 100, 0.06);
@@ -492,12 +544,6 @@
 		transform-origin: left center;
 		background: var(--color-sfds-action, #495ed4);
 		transition: transform 150ms ease;
-	}
-
-	.drawer-sub {
-		margin: 8px 0 0;
-		font-size: 0.75rem;
-		color: var(--color-sfds-slate-l3);
 	}
 
 	.drawer-list {
@@ -910,6 +956,9 @@
 	   gave the whole step list a sideways scrollbar (bed-bugs page, step 9).
 	   Both display only -- Copy still writes the value exactly as it is. */
 	.value-text {
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
 		white-space: pre-line;
 		overflow-wrap: anywhere;
 		margin: 0;
@@ -918,6 +967,22 @@
 		background: #f7f7f7;
 		font-size: 0.8125rem;
 		line-height: 1.25rem;
+	}
+
+	.value-text p,
+	.value-text ul,
+	.value-text ol {
+		margin: 0;
+	}
+
+	.value-text ul {
+		padding-left: 1.25rem;
+		list-style: disc;
+	}
+
+	.value-text ol {
+		padding-left: 1.25rem;
+		list-style: decimal;
 	}
 
 	.why {
