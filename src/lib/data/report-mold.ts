@@ -70,7 +70,7 @@ export const moldReport = {
 							text: 'Do not rely on a third-party mold test kit when you report. Describe the visible condition and moisture source instead.',
 							unverified: true,
 							unverifiedReason:
-								'This instruction appears on the live draft "Report mold in my home" page but is not established by the available SFDPH mold source documents. Confirm it with HHVC before publication.'
+								'This instruction appears on the live draft "Report mold in my home" page, and aligns with NEHA/CDC "Responding to Indoor Mold Concerns" (Oct. 2025, p. 11, citing U.S. EPA 2026: routine mold testing is usually not needed and visible mold should be addressed directly), but the 311 intake instruction is not yet confirmed in SFDPH source documents. Confirm it with HHVC before publication.'
 						}
 					],
 					callout: {

@@ -472,3 +472,35 @@ describe('resolving an expired edit', () => {
 		page.title = base;
 	});
 });
+
+describe('queueSectionOrder', () => {
+	beforeEach(() => {
+		localStorage.clear();
+		pageStore.queueSectionOrder = null;
+	});
+	afterEach(() => {
+		localStorage.clear();
+		pageStore.queueSectionOrder = null;
+	});
+
+	it('persists and resets custom queue order in localStorage', () => {
+		const order = { report: ['report-mold', 'report-rats-or-mice'], about: [] };
+		pageStore.setQueueSectionOrder(order);
+		expect(pageStore.queueSectionOrder).toEqual(order);
+		expect(JSON.parse(localStorage.getItem('hhvc:queueOrder') ?? '')).toEqual(order);
+
+		pageStore.queueSectionOrder = null;
+		pageStore.loadQueueSectionOrder();
+		expect(pageStore.queueSectionOrder).toEqual(order);
+
+		pageStore.resetQueueSectionOrder();
+		expect(pageStore.queueSectionOrder).toBeNull();
+		expect(localStorage.getItem('hhvc:queueOrder')).toBeNull();
+	});
+
+	it('ignores malformed localStorage payloads', () => {
+		localStorage.setItem('hhvc:queueOrder', '["not-an-object"]');
+		pageStore.loadQueueSectionOrder();
+		expect(pageStore.queueSectionOrder).toBeNull();
+	});
+});

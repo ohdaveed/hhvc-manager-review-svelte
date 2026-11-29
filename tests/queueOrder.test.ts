@@ -57,6 +57,20 @@ describe('queueOrder', () => {
 	it('is empty when no review is loaded', () => {
 		expect(queueOrder([])).toEqual([]);
 	});
+
+	it('respects a custom section order when provided', () => {
+		const pages = [
+			row(RATS, 'needs-review'),
+			row(BED_BUGS, 'approved'),
+			row(ABOUT, 'needs-review')
+		];
+		expect(
+			queueOrder(pages, [], {
+				report: [BED_BUGS],
+				about: [RATS, ABOUT]
+			})
+		).toEqual([BED_BUGS, RATS, ABOUT]);
+	});
 });
 
 describe('nextUndecidedPath follows the queue order, not store order', () => {

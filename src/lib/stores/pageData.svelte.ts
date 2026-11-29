@@ -6,10 +6,33 @@ import { resolveField } from '$lib/corpus/fieldResolver';
 import { extractCopy, type CopyMap, type CorpusPage } from '$lib/corpus/fields';
 import { copyAsRecorded, type EditRow } from '$lib/corpus/overlay';
 import { hydrateMockup, isOptimistic, type EditLike } from './applySavedEdits';
+import {
+	DEFAULT_RAILS,
+	loadBlueprintProgress as loadSavedBlueprintProgress,
+	loadCopiedSteps as loadSavedCopiedSteps,
+	loadKarlOutline as loadSavedKarlOutline,
+	loadPreviewWidth as loadSavedPreviewWidth,
+	loadQueueOrder as loadSavedQueueOrder,
+	loadRailState as loadSavedRailState,
+	loadShortcuts as loadSavedShortcuts,
+	saveBlueprintProgress,
+	saveCopiedSteps,
+	saveKarlOutline,
+	savePreviewWidth,
+	saveQueueOrder,
+	saveRailState,
+	saveShortcuts,
+	type BlueprintProgress,
+	type RailState
+} from './devicePrefs';
+import type { QueueSectionOrder } from '$lib/landing/groups';
 import { classifyLatestEdits } from './editStatus';
 import type { DraftPage } from './draftPages';
 import type { Op } from '$lib/rethink/diff';
 import type { RethinkResult } from '$lib/rethink/request';
+import { PREVIEW_WIDTHS, previewBand, fitFrame, type PreviewWidth } from '$lib/corpus/previewFrame';
+
+export { PREVIEW_WIDTHS, previewBand, fitFrame, type PreviewWidth };
 
 type Page = {
 	id: string;
@@ -90,12 +113,12 @@ export function changeKey(pageId: string, fieldId: string): string {
 	return `${pageId}\u0000${fieldId}`;
 }
 
-export type AgentRec = {
+type AgentRec = {
 	state: 'idle' | 'loading' | 'done' | 'error';
 	text: string;
 };
 
-export type RethinkState =
+type RethinkState =
 	| { state: 'idle' }
 	| { state: 'loading'; pageId: string; sectionKey: string }
 	| { state: 'error'; message: string }
@@ -108,7 +131,7 @@ export type RethinkState =
 			decisions: Record<string, boolean>;
 	  };
 
-export type HighlightTarget = {
+type HighlightTarget = {
 	kind: 'field' | 'section' | 'whatToKnow' | 'readability' | 'link';
 	target: string;
 	nonce: number;
@@ -116,7 +139,7 @@ export type HighlightTarget = {
 
 export type SuggestionCategory = 'plainLanguage' | 'structure' | 'codeAndScope';
 
-export type PageSuggestionsState =
+type PageSuggestionsState =
 	| { status: 'idle' }
 	| { status: 'loading' }
 	| { status: 'error'; message: string }
@@ -129,89 +152,6 @@ export type PageSuggestionsState =
 			model: string;
 			sent: Record<SuggestionCategory, boolean>;
 	  };
-
-const RAIL_KEY = 'hhvc:railCollapsed';
-const SHORTCUTS_KEY = 'hhvc:shortcuts';
-
-/**
- * How the workspace opens: the page queue collapsed, the review panel open.
- *
- * The page and the decision about it are the work; the queue is how you get to
- * the next page, and the panel's "Next undecided page" does that without it.
- * With both rails open a 1440px window left the mockup a 716px frame, drawn at
- * 70% (16px copy read at 11.2px); with the queue collapsed the frame is 944px.
- *
- * The rails are also EXCLUSIVE: opening one closes the other (`toggleRail`),
- * so the mockup never loses both columns at once. Both may be collapsed.
- */
-const DEFAULT_RAILS = { queue: true, panel: false } as const;
-const PREVIEW_WIDTH_KEY = 'hhvc:previewWidth';
-const KARL_OUTLINE_KEY = 'hhvc:karlOutline';
-
-/**
- * The widths the mockup can be previewed at, in CSS pixels.
- *
- * `null` is "fit the pane", the behaviour that existed before. The other
- * three are chosen to land one clear step inside each of sf.gov's reflow
- * bands (desktop above 900, tablet 560-900, phone below 560) rather than on
- * a boundary, so the label a preset carries stays true if a threshold moves
- * slightly.
- */
-export const PREVIEW_WIDTHS = {
-	fit: null,
-	desktop: 1024,
-	tablet: 768,
-	phone: 390
-} as const;
-
-export type PreviewWidth = keyof typeof PREVIEW_WIDTHS;
-
-/**
- * The sf.gov layout band a given frame width falls in. Shown beside the
- * measured width so the reviewer can see WHICH rendering is on screen, which
- * is the thing that was missing: the number alone does not say that 716px is
- * the tablet layout.
- */
-export function previewBand(width: number): 'Desktop' | 'Tablet' | 'Phone' {
-	if (width > 900) return 'Desktop';
-	if (width > 560) return 'Tablet';
-	return 'Phone';
-}
-
-/** The width "Fit" lays the page out at whenever the pane is narrower. */
-export const FIT_LAYOUT_WIDTH = PREVIEW_WIDTHS.desktop;
-/** Below this scale the desktop layout is too small to read. */
-const FIT_MIN_SCALE = 0.5;
-
-/**
- * The frame "Fit" lays out for a pane `paneWidth` px wide: the width the page
- * is laid out at, and how far it is zoomed to fit. `null` means no fixed frame
- * -- the frame takes the pane's width.
- *
- * The frame is a size container, so letting it shrink to the pane reflows
- * sf.gov into its tablet layout. On a 1440px display with both rails open the
- * pane is ~683px, and reviewers were approving the tablet rendering without
- * knowing it. Instead, Fit keeps the layout at 1024px and zooms it down.
- *
- * Below `FIT_MIN_SCALE` that zoom is unreadable, so the phone layout is shown
- * instead. A pane narrower than a real phone (278px on a 375px window) lays
- * out at `PREVIEW_WIDTHS.phone` and zooms down too: reflowing at 278px showed a
- * page no phone renders, and clipped the sf.gov header's language picker.
- * Between 390px and half-desktop the pane is itself a phone width, so it
- * reflows. Unmeasured (0) and desktop-wide panes need no frame.
- */
-export function fitFrame(paneWidth: number): { width: number; scale: number } | null {
-	if (paneWidth <= 0 || paneWidth >= FIT_LAYOUT_WIDTH) return null;
-	const desktop = paneWidth / FIT_LAYOUT_WIDTH;
-	if (desktop >= FIT_MIN_SCALE) return { width: FIT_LAYOUT_WIDTH, scale: desktop };
-	const phone = PREVIEW_WIDTHS.phone;
-	return paneWidth < phone ? { width: phone, scale: paneWidth / phone } : null;
-}
-const COPIED_KEY = 'hhvc:walkthroughCopied';
-const BLUEPRINT_KEY = 'hhvc:blueprintProgress';
-
-/** Blueprint build progress, per page: the Karl panels entered, and whether it is built. */
-export type BlueprintProgress = { entered: string[]; built: boolean };
 
 /**
  * Gives a section a stable key for `edits.field_id`.
@@ -315,7 +255,7 @@ class PageStore {
 	agentRec = $state<AgentRec>({ state: 'idle', text: '' });
 
 	/** Per-user, per-device chrome. Not review data, so it never leaves the browser. */
-	railCollapsed = $state<{ queue: boolean; panel: boolean }>({ ...DEFAULT_RAILS });
+	railCollapsed = $state<RailState>({ ...DEFAULT_RAILS });
 
 	/**
 	 * Each page's BASE COPY, by field id, captured before anything is written
@@ -863,27 +803,8 @@ class PageStore {
 	 * whole route with it.
 	 */
 	loadRailState() {
-		try {
-			const raw = localStorage.getItem(RAIL_KEY);
-			// No choice recorded yet: the default, NOT persisted. The first toggle
-			// records the reviewer's own choice, which wins from then on. Below
-			// 1024px the rails are sheets and this is moot.
-			if (!raw) {
-				this.railCollapsed = { ...DEFAULT_RAILS };
-				return;
-			}
-			const parsed = JSON.parse(raw);
-			const queue = parsed?.queue === true;
-			const panel = parsed?.panel === true;
-			// "Both open" was a state a reviewer could save before the rails
-			// became exclusive (2026-11-27). It is no longer one they can reach,
-			// so it loads as the default rather than as a layout with no way back
-			// to it.
-			this.railCollapsed = !queue && !panel ? { ...DEFAULT_RAILS } : { queue, panel };
-		} catch {
-			// Private mode, disabled storage, or a value someone hand-edited.
-			// Chrome preferences are not worth failing a page load over.
-		}
+		const loaded = loadSavedRailState();
+		if (loaded) this.railCollapsed = loaded;
 	}
 
 	toggleRail(which: 'queue' | 'panel') {
@@ -900,16 +821,12 @@ class PageStore {
 	/** Open `which`, closing the other: the rails are exclusive. */
 	#openRail(which: 'queue' | 'panel') {
 		const other = which === 'queue' ? 'panel' : 'queue';
-		this.#saveRails({ [which]: false, [other]: true } as { queue: boolean; panel: boolean });
+		this.#saveRails({ [which]: false, [other]: true } as RailState);
 	}
 
-	#saveRails(next: { queue: boolean; panel: boolean }) {
+	#saveRails(next: RailState) {
 		this.railCollapsed = next;
-		try {
-			localStorage.setItem(RAIL_KEY, JSON.stringify(next));
-		} catch {
-			// As above: the toggle still works for this session.
-		}
+		saveRailState(next);
 	}
 
 	// ---- keyboard shortcuts ------------------------------------------------
@@ -922,21 +839,13 @@ class PageStore {
 	shortcutsOn = $state(true);
 
 	loadShortcuts() {
-		try {
-			this.shortcutsOn = localStorage.getItem(SHORTCUTS_KEY) !== 'off';
-		} catch {
-			// Storage unavailable: the default stands.
-		}
+		const loaded = loadSavedShortcuts();
+		if (loaded !== null) this.shortcutsOn = loaded;
 	}
 
 	setShortcuts(on: boolean) {
 		this.shortcutsOn = on;
-		try {
-			if (on) localStorage.removeItem(SHORTCUTS_KEY);
-			else localStorage.setItem(SHORTCUTS_KEY, 'off');
-		} catch {
-			// The switch still works for this session.
-		}
+		saveShortcuts(on);
 	}
 
 	/**
@@ -999,21 +908,13 @@ class PageStore {
 
 	setPreviewWidth(width: PreviewWidth) {
 		this.previewWidth = width;
-		try {
-			localStorage.setItem(PREVIEW_WIDTH_KEY, width);
-		} catch {
-			// As with the rails: a chrome preference, not worth failing over.
-		}
+		savePreviewWidth(width);
 	}
 
 	/** Same reason as `loadRailState`: called from the layout, never on import. */
 	loadPreviewWidth() {
-		try {
-			const raw = localStorage.getItem(PREVIEW_WIDTH_KEY);
-			if (raw && raw in PREVIEW_WIDTHS) this.previewWidth = raw as PreviewWidth;
-		} catch {
-			// As above.
-		}
+		const loaded = loadSavedPreviewWidth();
+		if (loaded) this.previewWidth = loaded;
 	}
 
 	/**
@@ -1028,20 +929,13 @@ class PageStore {
 
 	setKarlOutline(on: boolean) {
 		this.karlOutline = on;
-		try {
-			localStorage.setItem(KARL_OUTLINE_KEY, on ? '1' : '0');
-		} catch {
-			// As with the rails: a chrome preference, not worth failing over.
-		}
+		saveKarlOutline(on);
 	}
 
 	/** Same reason as `loadRailState`: called from the layout, never on import. */
 	loadKarlOutline() {
-		try {
-			this.karlOutline = localStorage.getItem(KARL_OUTLINE_KEY) === '1';
-		} catch {
-			// As above.
-		}
+		const loaded = loadSavedKarlOutline();
+		if (loaded !== null) this.karlOutline = loaded;
 	}
 
 	// ---- walkthrough and site map ----------------------------------------
@@ -1071,25 +965,12 @@ class PageStore {
 	copiedSteps = $state<Record<string, string[]>>({});
 
 	/** Rail state captured on entering the walkthrough, restored on exit. */
-	#railsBeforeWalkthrough: { queue: boolean; panel: boolean } | null = null;
+	#railsBeforeWalkthrough: RailState | null = null;
 
 	/** Same reason as `loadRailState`: called from the layout, never on import. */
 	loadCopiedSteps() {
-		try {
-			const raw = localStorage.getItem(COPIED_KEY);
-			if (!raw) return;
-			const parsed = JSON.parse(raw);
-			if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
-				const out: Record<string, string[]> = {};
-				for (const [pageId, ids] of Object.entries(parsed)) {
-					if (Array.isArray(ids)) out[pageId] = ids.filter((id) => typeof id === 'string');
-				}
-				this.copiedSteps = out;
-			}
-		} catch {
-			// Private mode, disabled storage, or a hand-edited value. Progress is a
-			// convenience; losing it must not cost the page load.
-		}
+		const loaded = loadSavedCopiedSteps();
+		if (loaded) this.copiedSteps = loaded;
 	}
 
 	isCopied(pageId: string, stepId: string): boolean {
@@ -1102,11 +983,7 @@ class PageStore {
 			...this.copiedSteps,
 			[pageId]: [...(this.copiedSteps[pageId] ?? []), stepId]
 		};
-		try {
-			localStorage.setItem(COPIED_KEY, JSON.stringify(this.copiedSteps));
-		} catch {
-			// As above.
-		}
+		saveCopiedSteps(this.copiedSteps);
 	}
 
 	// ---- blueprint progress -------------------------------------------------
@@ -1121,35 +998,13 @@ class PageStore {
 
 	/** Same reason as `loadRailState`: called from the layout, never on import. */
 	loadBlueprintProgress() {
-		try {
-			const raw = localStorage.getItem(BLUEPRINT_KEY);
-			if (!raw) return;
-			const parsed = JSON.parse(raw);
-			if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return;
-			const out: Record<string, BlueprintProgress> = {};
-			for (const [pageId, value] of Object.entries(parsed)) {
-				const v = value as { entered?: unknown; built?: unknown };
-				if (!v || typeof v !== 'object') continue;
-				out[pageId] = {
-					entered: Array.isArray(v.entered)
-						? v.entered.filter((id): id is string => typeof id === 'string')
-						: [],
-					built: v.built === true
-				};
-			}
-			this.blueprintProgress = out;
-		} catch {
-			// As `loadCopiedSteps`: progress is a convenience, not worth a failed load.
-		}
+		const loaded = loadSavedBlueprintProgress();
+		if (loaded) this.blueprintProgress = loaded;
 	}
 
 	#saveBlueprintProgress(pageId: string, next: BlueprintProgress) {
 		this.blueprintProgress = { ...this.blueprintProgress, [pageId]: next };
-		try {
-			localStorage.setItem(BLUEPRINT_KEY, JSON.stringify(this.blueprintProgress));
-		} catch {
-			// As above.
-		}
+		saveBlueprintProgress(this.blueprintProgress);
 	}
 
 	isPanelEntered(pageId: string, rawName: string): boolean {
@@ -1173,6 +1028,30 @@ class PageStore {
 	setPageBuilt(pageId: string, built: boolean) {
 		const current = this.blueprintProgress[pageId] ?? { entered: [], built: false };
 		this.#saveBlueprintProgress(pageId, { ...current, built });
+	}
+
+	// ---- queue order --------------------------------------------------------
+
+	/**
+	 * Custom per-section page order from drag-and-drop in `ReviewQueue`.
+	 * Local per device, so reordering the review queue stays personal without
+	 * changing shared review state or requiring a DB migration.
+	 */
+	queueSectionOrder = $state<QueueSectionOrder | null>(null);
+
+	/** Same reason as `loadRailState`: called from the layout, never on import. */
+	loadQueueSectionOrder() {
+		const loaded = loadSavedQueueOrder();
+		if (loaded) this.queueSectionOrder = loaded;
+	}
+
+	setQueueSectionOrder(next: QueueSectionOrder | null) {
+		this.queueSectionOrder = next;
+		saveQueueOrder(next);
+	}
+
+	resetQueueSectionOrder() {
+		this.setQueueSectionOrder(null);
 	}
 
 	// ---- present ----------------------------------------------------------

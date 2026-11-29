@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "corpusHash": "a7aebe745ae8efeafc2dfa694b2ac397a3030cc4c6a705879b404b56da61d206",
+  "corpusHash": "1996ad2a0bf48ddabd06b2b43d7f66b99cb37a2b840c6aa0e91830f148924b42",
   "pages": {
     "departments--healthy-housing-and-vector-control": {
       "contentHash": "7077b3cf705929f7db958a317b6c1d1fd57ac61b054415721d2603f3e47dcbbf",
@@ -423,12 +423,14 @@
       }
     },
     "information-reduce-moisture-and-mold-in-your-home": {
-      "contentHash": "a1f373e69277a807522429ef7f3e4130d344952a268cbf98768602b464cafab8",
+      "contentHash": "d5ce239542b51751288d2acfdbbb8eb43aa97613fdd5db5fef8094433abc72f3",
       "fieldHashes": {
         "sections.check-your-humidity.heading": "176d73e25a9b61ef5f05eba77fc7558e452eb30aebdad4d371d301af8205196d",
         "sections.check-your-humidity.paragraphs.0": "86cbcb02153e8e73185506baf3a91d44a9184591ac37449ca3844b8417d3c4b2",
         "sections.check-your-humidity.paragraphs.1": "c87777bd83e11761fa717994599c95fa7727b85fec40281986e5cd0ce0715c3d",
-        "sections.clean-small-areas-of-mold.bullets.0": "30356ff4bfbda995a51221c266d787019e481d41dc559710409d5f2d4948b541",
+        "sections.clean-small-areas-of-mold.bullets.0": "9ebc179574b0107f475c176897f233ac6b0de9dca0f5aca5eb770fe5716263e2",
+        "sections.clean-small-areas-of-mold.bullets.1~2": "0ec55ac3fc3edc3b2ae739fd626f07400d27abe32569042d634f39c0f45e05d7",
+        "sections.clean-small-areas-of-mold.bullets.2~2": "dfe36a392a551000a97b79287636a44118be660c867e7d687e44d24a3023ce92",
         "sections.clean-small-areas-of-mold.bullets.1": "92a2908c2fefd1910654eae2dfcd5c260b41410c653dc876bdc57584c876df99",
         "sections.clean-small-areas-of-mold.bullets.2": "5ce3934c9e3f0f253bceb6af54d37de0326b12062c3e06702a59de183fa2a91b",
         "sections.clean-small-areas-of-mold.heading": "751b13880257c4b5dd5a910d4fb714ea9ce08480a01a1e6c611d1c4a933c8a55",

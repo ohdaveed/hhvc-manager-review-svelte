@@ -2,7 +2,7 @@ import { writable, get } from 'svelte/store';
 import { supabase, ensureDevSession } from '$lib/supabase';
 import { loadDrafts } from './draftPages';
 import { isDraftPath } from '$lib/corpus/draftPath';
-import { groupPaths } from '$lib/landing/groups';
+import { orderGroupedSections, type QueueSectionOrder } from '$lib/landing/groups';
 
 // Define the shape of our data
 export type PageCheck = { status: string; message: string };
@@ -61,8 +61,18 @@ export const QUEUE_STATUS_ORDER = [
  * Empty when no review is loaded; callers fall back to corpus order, which is
  * what the queue lists while browsing signed out.
  */
-export function queueOrder(pages: ReviewPage[], unreviewed: readonly string[] = []): string[] {
-	return [...groupPaths(pages.map((p) => p.path)).flatMap((s) => s.paths), ...unreviewed];
+export function queueOrder(
+	pages: ReviewPage[],
+	unreviewed: readonly string[] = [],
+	customOrder?: QueueSectionOrder | null
+): string[] {
+	return [
+		...orderGroupedSections(
+			pages.map((p) => p.path),
+			customOrder
+		).flatMap((s) => s.paths),
+		...unreviewed
+	];
 }
 
 /**

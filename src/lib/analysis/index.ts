@@ -252,9 +252,3 @@ export function analyzePage({ page, record = null, root = null }: AnalyzeInput):
 		measuredFields: entries.filter((e) => e.kind === 'heading' || e.kind === 'prose').length
 	};
 }
-
-export { KARL_HELP, karlHelp } from './karlHelp';
-export type { KarlHelpKey, KarlHelpLink } from './karlHelp';
-export type { ComponentFinding } from './karlComponentChecks';
-export type { Readability } from './readability';
-export { parseReadingTarget } from './readability';

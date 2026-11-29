@@ -5,13 +5,10 @@
 	import { page } from '$app/stores';
 	import { afterNavigate, goto, replaceState } from '$app/navigation';
 	import { resolve } from '$app/paths';
-	import { Button, buttonVariants } from '$lib/components/ui/button/index.js';
-	import { ScrollArea } from '$lib/components/ui/scroll-area/index.js';
-	import { Separator } from '$lib/components/ui/separator/index.js';
 	import { draftsStore } from '$lib/stores/draftPages';
 	import { pageTitleFor } from '$lib/corpus/pageTitle';
 	import { isDraftPath, reviewHrefFor, routePathFor } from '$lib/corpus/draftPath';
-	import { pageStore } from '$lib/stores/pageData.svelte';
+	import { PREVIEW_WIDTHS, fitFrame, pageStore } from '$lib/stores/pageData.svelte';
 	import {
 		editsLoaded,
 		editsStore,
@@ -22,54 +19,26 @@
 	} from '$lib/stores/reviewState';
 	import { STATUS_LABELS } from '$lib/review/statusLabels';
 	import { sessionStore } from '$lib/stores/session.svelte';
-	import { supabase } from '$lib/supabase';
-	import {
-		ArrowLeft,
-		ChevronLeft,
-		ChevronRight,
-		ChevronsLeft,
-		Download,
-		List,
-		Maximize2,
-		Monitor,
-		Presentation,
-		Smartphone,
-		Tablet
-	} from '@lucide/svelte';
-	import * as ToggleGroup from '$lib/components/ui/toggle-group/index.js';
-	import {
-		PREVIEW_WIDTHS,
-		fitFrame,
-		previewBand,
-		type PreviewWidth
-	} from '$lib/stores/pageData.svelte';
-	import ReviewQueue from '$lib/components/workspace/ReviewQueue.svelte';
 	import ReviewWorkspace from '$lib/components/workspace/ReviewWorkspace.svelte';
-	import SiteHeader from '$lib/components/sfgov/SiteHeader.svelte';
-	import SiteFooter from '$lib/components/sfgov/SiteFooter.svelte';
 	import WalkthroughHeader from '$lib/components/workspace/WalkthroughHeader.svelte';
-	import WalkthroughDrawer from '$lib/components/workspace/WalkthroughDrawer.svelte';
 	import SiteMapView from '$lib/components/workspace/SiteMapView.svelte';
 	import BlueprintView from '$lib/components/workspace/BlueprintView.svelte';
+	import CollapsedPanelRail from '$lib/components/workspace/layout/CollapsedPanelRail.svelte';
+	import MockupCanvas from '$lib/components/workspace/layout/MockupCanvas.svelte';
+	import QueueRailContent from '$lib/components/workspace/layout/QueueRailContent.svelte';
+	import ReviewToolbar from '$lib/components/workspace/layout/ReviewToolbar.svelte';
+	import SignedOutBanner from '$lib/components/workspace/layout/SignedOutBanner.svelte';
 	import { buildWalkthrough } from '$lib/karl/walkthrough';
 	import { wantsWalkthrough, withWalkthrough } from '$lib/karl/walkthroughLink';
 	import { reviewRecordFor } from '$lib/karl/reviewRecord';
 	import { outlineSummary, placementsFor } from '$lib/karl/placement';
 	import { setOutlineContext } from '$lib/karl/outlineContext';
 	import { pagesByKey } from '$lib/data';
-	import { groupPaths } from '$lib/landing/groups';
+	import { orderGroupedSections } from '$lib/landing/groups';
 	import { QUEUE_KEY, isPlainKey } from '$lib/review/shortcuts';
 	import { triggerReviewExportDownload } from '$lib/data/exportReview';
 
 	let { children } = $props();
-
-	// The "Karl tags" switch that used to sit in the toolbar is gone. It was
-	// permanently `disabled` because nothing reads the state, so it was a
-	// control that could never do anything, and it cost ~100px of a toolbar
-	// measured at ZERO slack between 1080px and 1400px -- at 1100px the page
-	// slug was being squeezed to 0px wide and the type badge collided with
-	// this switch's label. Removing dead chrome is what makes room for the
-	// preview-width control, which reviewers can actually use.
 
 	// Dynamically pick the page data based on slug for the workspace
 	const currentPath = $derived(routePathFor($page.params));
@@ -234,10 +203,14 @@
 	);
 	const order = $derived.by(() => {
 		void queueMembership;
+		const customOrder = pageStore.queueSectionOrder;
 		return untrack(() => {
 			return review.rows.length > 0
-				? queueOrder(review.rows, review.unreviewed)
-				: pageStore.pages.map((p) => p.id);
+				? queueOrder(review.rows, review.unreviewed, customOrder)
+				: orderGroupedSections(
+						pageStore.pages.map((p) => p.id),
+						customOrder
+					).flatMap((s) => s.paths);
 		});
 	});
 	const at = $derived(currentPath ? order.indexOf(currentPath) : -1);
@@ -253,7 +226,10 @@
 	 * mode with no rail to get back by.
 	 */
 	const buildPages = $derived(
-		groupPaths(order.filter((path) => !isDraftPath(path))).flatMap((section) =>
+		orderGroupedSections(
+			order.filter((path) => !isDraftPath(path)),
+			pageStore.queueSectionOrder
+		).flatMap((section) =>
 			section.paths.map((path, i) => ({
 				path,
 				title: titleOf(path),
@@ -335,15 +311,6 @@
 		opener?.focus();
 	};
 
-	/** Stays on this page: the banner and read-only mode follow
-	 *  `onAuthStateChange`, so there is nowhere to send anyone. */
-	let signOutError = $state('');
-	const signOut = async () => {
-		signOutError = '';
-		const { error } = await supabase.auth.signOut();
-		if (error) signOutError = 'Could not sign out. Try again.';
-	};
-
 	const onWindowKeydown = (event: KeyboardEvent) => {
 		// `defaultPrevented`: an Escape a popover or menu inside the sheet
 		// already handled closes that, not the sheet around it.
@@ -380,20 +347,6 @@
 		return () => wide.removeEventListener('change', onChange);
 	});
 
-	const previewOptions: { value: PreviewWidth; label: string; icon: typeof Monitor }[] = [
-		{ value: 'fit', label: 'Fit to pane', icon: Maximize2 },
-		{ value: 'desktop', label: 'Desktop width, 1024px', icon: Monitor },
-		{ value: 'tablet', label: 'Tablet width, 768px', icon: Tablet },
-		{ value: 'phone', label: 'Phone width, 390px', icon: Smartphone }
-	];
-
-	const setPreview = (value: string) => {
-		// ToggleGroup emits '' when the active item is toggled off. There is
-		// always a width, so that is a no-op rather than a write -- the same
-		// trap the decision control fell into.
-		if (value) pageStore.setPreviewWidth(value as PreviewWidth);
-	};
-
 	onMount(() => {
 		// Rail state is per-device chrome in `localStorage`, read here rather than
 		// in the store's constructor: that module is imported during SSR, where
@@ -404,6 +357,7 @@
 		pageStore.loadKarlOutline();
 		pageStore.loadCopiedSteps();
 		pageStore.loadBlueprintProgress();
+		pageStore.loadQueueSectionOrder();
 
 		loadQueue();
 
@@ -540,32 +494,6 @@
 	</noscript>
 </svelte:head>
 
-<!-- The decision as a dot: the bar colour for a decided status, a ring for
-     "Undecided" (an empty slot, as the queue's progress bar shows it).
-     Decorative wherever it appears beside the words; the collapsed panel
-     gives its own a label. -->
-<!-- How far the review is, on the Queue button: "4/41" to the eye, and
-     "4 of 41 decided" to a screen reader, after the visible word "Queue". No
-     comma: markup whitespace lands before it, and the name read "Queue , 4 of
-     41 decided". Only once a review has loaded: signed out there is nothing to
-     count. -->
-{#snippet queueCount()}
-	{#if review.loaded}
-		<span class="font-normal text-sfds-slate-l3 tabular-nums" aria-hidden="true"
-			>{review.decided}/{review.total}</span
-		><span class="sr-only"> {review.decided} of {review.total} decided</span>
-	{/if}
-{/snippet}
-
-{#snippet statusDot(s: NonNullable<typeof status>)}
-	<span
-		class="inline-block size-2.5 flex-none rounded-full {s === 'needs-review'
-			? 'border border-sfds-slate-l2 bg-white'
-			: STATUS_LABELS[s].bar}"
-		aria-hidden="true"
-	></span>
-{/snippet}
-
 <div
 	class="review-shell grid h-screen w-full grid-rows-[minmax(0,1fr)] overflow-hidden bg-muted/40"
 	data-sheet={pageStore.mobileSheet}
@@ -627,82 +555,7 @@
 		     unlabelled icons, on screen most of the time since the queue starts
 		     collapsed (2026-11-27). -->
 		{#if !queueCollapsed}
-			<!-- The way back to `/`, which nothing in the workspace offered before:
-			     the landing page (progress, propose a page, every page) was a dead
-			     end once a reviewer left it. The app name and the account moved
-			     out of this row -- the name to the link's destination, the account
-			     to the rail footer -- so the queue starts 35px higher. -->
-			<div class="flex h-12 flex-none items-center gap-2 border-b border-border pr-3 pl-5">
-				<a
-					href={resolve('/')}
-					class="flex min-w-0 flex-1 items-center gap-1.5 text-[0.8125rem] font-semibold text-sfds-action hover:underline max-lg:min-h-11"
-					data-testid="all-pages-link"
-				>
-					<ArrowLeft class="size-3.5 flex-none" aria-hidden="true" />
-					All pages
-				</a>
-				<Button
-					variant="outline"
-					size="icon"
-					class="size-7 flex-none max-lg:size-11"
-					title={pageStore.mobileSheet === 'queue' ? 'Close queue' : 'Collapse queue'}
-					aria-label={pageStore.mobileSheet === 'queue' ? 'Close queue' : 'Collapse queue'}
-					onclick={() =>
-						pageStore.mobileSheet === 'queue' ? closeSheet() : pageStore.toggleRail('queue')}
-				>
-					<ChevronsLeft class="size-3.5" />
-				</Button>
-			</div>
-			<ScrollArea class="min-h-0 flex-1">
-				<ReviewQueue loadState={queueLoad} onRetry={loadQueue} />
-			</ScrollArea>
-			<Separator />
-			<!-- Who is signed in, and the way out: account business, so it sits with
-			     the rail's other utilities rather than above the work. Still inside
-			     the rail, so the queue sheet carries it below 1024px. -->
-			{#if sessionStore.signedIn && sessionStore.email}
-				<div class="flex min-w-0 items-center gap-2 px-5 pt-3 text-xs">
-					<span
-						class="min-w-0 truncate text-sfds-slate-l3"
-						title={sessionStore.email}
-						data-testid="signed-in-email">{sessionStore.email}</span
-					>
-					<button
-						type="button"
-						class="min-h-6 flex-none font-semibold text-sfds-action underline-offset-2 hover:underline max-lg:min-h-11 max-lg:px-2"
-						onclick={signOut}>Sign out</button
-					>
-				</div>
-				{#if signOutError}
-					<p class="px-5 pt-1 text-xs text-sfds-red" role="alert">{signOutError}</p>
-				{/if}
-			{/if}
-			<div class="flex items-center justify-between gap-2 px-5 py-3">
-				<!-- No longer dead. It is a view of this same route rather than a
-				     page of its own: the queue and the review panel stay put, so
-				     making it a route would remount both to change the middle column.
-				     Styled as a nav link because that is what it does; still a
-				     button, since it switches a mode rather than loading a URL. -->
-				<button
-					type="button"
-					class="shrink-0 text-[0.8125rem] font-semibold whitespace-nowrap text-sfds-action underline-offset-2 hover:underline max-lg:min-h-11 max-lg:px-1"
-					onclick={() => pageStore.showSitemap()}>Site map</button
-				>
-				<!-- Client-side export of live review statuses, checks, notes, and
-				     inline edits compiled against the static corpus. A secondary
-				     button with a download icon, so it reads as producing a file
-				     rather than as another place to go. -->
-				<Button
-					variant="outline"
-					size="sm"
-					class="h-7 gap-1.5 px-2.5 text-xs max-lg:h-11"
-					data-testid="export-review-data"
-					onclick={() => triggerReviewExportDownload(pageStore.pages, $pagesStore, $editsStore)}
-				>
-					<Download class="size-3.5" aria-hidden="true" />
-					Export review data
-				</Button>
-			</div>
+			<QueueRailContent {queueLoad} onRetry={loadQueue} onCloseSheet={closeSheet} />
 		{/if}
 	</aside>
 
@@ -722,22 +575,7 @@
 		inert={pageStore.mobileSheet !== 'none'}
 	>
 		{#if sessionStore.knownSignedOut}
-			<!-- Anonymous browsing is supported on purpose: the mockups come from
-			     static modules, so a stakeholder can read them without an account.
-			     What is not acceptable is doing it silently -- the `edits` INSERT
-			     policy only accepts a row whose user_id is the caller, so nothing a
-			     signed-out visitor types can be saved, and before this banner the
-			     edit simply vanished on reload with no signal. EditTarget also
-			     drops the affordance entirely. -->
-			<div
-				class="border-b border-sfds-amber bg-sfds-amber-l1 px-4 py-2 text-sm text-sfds-black"
-				role="status"
-			>
-				<strong class="font-semibold">Viewing signed out.</strong> You can read every mockup, but
-				editing is disabled because edits cannot be saved without an account.
-				<a href={resolve('/login')} class="font-semibold underline underline-offset-2">Sign in</a> to
-				edit.
-			</div>
+			<SignedOutBanner />
 		{/if}
 
 		<!-- Toolbar (Top) -->
@@ -765,331 +603,32 @@
 					onExit={() => pageStore.exitWalkthrough()}
 				/>
 			{:else}
-				<nav
-					aria-label="Page toolbar"
-					class="review-toolbar @container/toolbar flex h-12 flex-none items-center justify-between border-b border-border bg-background px-3 sm:px-5"
-				>
-					<!-- `grow` with no `min-w-0`: the group never shrinks below its
-					     fixed controls, so a narrow bar wraps the right-hand group
-					     onto a second row instead of overlapping it. -->
-					<div class="flex min-w-0 grow flex-wrap items-center gap-2">
-						<!-- The only way to the queue and the panel below 1024px, where
-						     both rails leave the grid. Hidden above it, where the rails
-						     are on screen and these would be a second way to do nothing
-						     new. `h-7` like the bar's other controls: 28px still clears
-						     WCAG 2.5.8's 24px target. -->
-						<Button
-							variant="outline"
-							size="sm"
-							class="narrow-only h-7 flex-none gap-1.5 px-2.5 text-xs font-semibold"
-							onclick={(e: MouseEvent) => openSheet('queue', e)}
-						>
-							Queue{@render queueCount()}
-						</Button>
-						<!-- Above 1024px, the same button opens the queue's rail whenever it
-						     is collapsed, which is how the workspace opens. With it, the
-						     way back to the landing page the collapsed rail used to carry.
-						     `wide-only`: hidden up to 1024px, where the button above opens
-						     the sheet.
-
-						     The bar has no slack at laptop widths. MEASURED at 1100px (a
-						     720px bar): the labelled button and the link wrapped it onto a
-						     second row. So below a 50rem bar the link goes and the button
-						     is its icon alone, named by `aria-label` and its tooltip; from
-						     50rem (a 1280px window gives 900px) both show in full. -->
-						{#if pageStore.railCollapsed.queue}
-							<a
-								href={resolve('/')}
-								class="{buttonVariants({
-									variant: 'outline',
-									size: 'icon'
-								})} wide-only size-7 flex-none text-sfds-action @max-[50rem]/toolbar:hidden!"
-								title="All pages"
-								aria-label="All pages"
-								data-testid="all-pages-link-toolbar"
-							>
-								<ArrowLeft class="size-3.5" aria-hidden="true" />
-							</a>
-							<Button
-								variant="outline"
-								size="sm"
-								class="wide-only h-7 flex-none gap-1.5 px-2.5 text-xs font-semibold @max-[50rem]/toolbar:px-1.5"
-								title="Open the page queue ({QUEUE_KEY})"
-								data-testid="open-queue"
-								onclick={() => pageStore.toggleRail('queue')}
-							>
-								<List class="size-3.5" aria-hidden="true" />
-								<span class="@max-[50rem]/toolbar:sr-only">Queue</span>
-								<span class="contents @max-[50rem]/toolbar:hidden">{@render queueCount()}</span>
-							</Button>
-						{/if}
-						<!-- Below 1024px the panel is off screen, so this button carries the
-						     decision: a dot, and the status in the accessible name after
-						     the visible "Review", as "Review (Undecided)" (WCAG 2.5.3). -->
-						<Button
-							variant="outline"
-							size="sm"
-							class="narrow-only h-11 flex-none gap-1.5 px-3.5 text-xs font-semibold"
-							onclick={(e: MouseEvent) => openSheet('panel', e)}
-						>
-							Review{#if status}<span class="sr-only">({statusLabel})</span>
-								{@render statusDot(status)}{/if}
-						</Button>
-						<!-- Previous / next in queue order. An end of the queue renders an
-						     inert placeholder of the same size rather than nothing, so the
-						     title beside them does not shift as the reviewer steps through. -->
-						<div class="flex flex-none items-center gap-1">
-							{#if prevPath}
-								<a
-									href={resolve(reviewHrefFor(prevPath))}
-									class="{buttonVariants({
-										variant: 'outline',
-										size: 'icon'
-									})} size-7 max-lg:size-11"
-									aria-label="Previous page: {titleOf(prevPath)}"
-									title="Previous page: {titleOf(prevPath)}"
-									data-testid="prev-page"
-								>
-									<ChevronLeft class="size-3.5" aria-hidden="true" />
-								</a>
-							{:else}
-								<span
-									class="flex size-7 items-center justify-center text-slate-400 max-lg:size-11"
-									aria-hidden="true"><ChevronLeft class="size-3.5" /></span
-								>
-							{/if}
-							{#if nextPath}
-								<a
-									href={resolve(reviewHrefFor(nextPath))}
-									class="{buttonVariants({
-										variant: 'outline',
-										size: 'icon'
-									})} size-7 max-lg:size-11"
-									aria-label="Next page: {titleOf(nextPath)}"
-									title="Next page: {titleOf(nextPath)}"
-									data-testid="next-page"
-								>
-									<ChevronRight class="size-3.5" aria-hidden="true" />
-								</a>
-							{:else}
-								<span
-									class="flex size-7 items-center justify-center text-slate-400 max-lg:size-11"
-									aria-hidden="true"><ChevronRight class="size-3.5" /></span
-								>
-							{/if}
-						</div>
-						<!-- The page itself, not its URL: the title always (it used to show
-						     only with the queue collapsed, the slug otherwise), the slug in
-						     its tooltip. `w-0 grow` truncates instead of letting a long
-						     title decide where the bar wraps. Hidden on a phone, where the
-						     mockup's own heading is the first thing under the bar.
-						     `min-w-40` is the floor: below it the bar wraps its right-hand
-						     group onto a second row rather than squeezing the title, which
-						     measured 12px wide at 768px and 24px at 1280px -- "A." -- with
-						     270px of title to show. -->
-						<span
-							class="w-0 min-w-40 grow truncate text-sm font-semibold text-sfds-black max-sm:hidden"
-							title={pageData?.slug ?? ''}
-							data-testid="toolbar-title">{pageData?.title ?? titleOf(currentPath ?? '')}</span
-						>
-						{#if status}
-							<span
-								class="wide-only inline-flex flex-none items-center rounded-full border px-2 py-0.5 text-xs font-medium {STATUS_LABELS[
-									status
-								].badge}"
-								data-testid="toolbar-status">{statusLabel}</span
-							>
-						{/if}
-					</div>
-
-					<div class="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm">
-						{#if unsavedCount > 0}
-							<span
-								class="inline-flex items-center rounded-full border border-sfds-action/40 bg-sfds-blue-l1 px-2.5 py-[3px] text-xs font-semibold text-sfds-blue-dark"
-								role="status"
-							>
-								{unsavedCount} unsaved {unsavedCount === 1 ? 'change' : 'changes'}
-							</span>
-						{/if}
-						<!-- Which rendering is on screen, and how to change it.
-						     Icon-only because the toolbar had zero slack to spend:
-						     four labelled buttons would not fit beside the walkthrough
-						     button at 1280px. Each carries an aria-label and a title. -->
-						<div class="flex min-w-0 flex-wrap items-center gap-2">
-							<span
-								class="text-[0.6875rem] font-semibold text-sfds-slate-l3 tabular-nums"
-								data-testid="preview-width"
-								title="Rendered at {frameWidth}px: the sf.gov {previewBand(
-									frameWidth
-								).toLowerCase()} layout"
-							>
-								<!-- The layout and the zoom are what a reviewer reads off this;
-								     the pixel width is a detail, so it moved to the tooltip.
-								     Blank until the frame is measured: `frameWidth` starts at 0,
-								     which `previewBand` calls Phone, so every load said "Phone"
-								     before settling on "Desktop · 70%". -->
-								{#if frameWidth > 0}
-									{previewBand(frameWidth)}{scale < 1 ? ` · ${Math.round(scale * 100)}%` : ''}
-								{/if}
-							</span>
-							<ToggleGroup.Root
-								type="single"
-								variant="outline"
-								size="sm"
-								spacing={0}
-								aria-label="Mockup preview width"
-								value={pageStore.previewWidth}
-								onValueChange={setPreview}
-							>
-								{#each previewOptions as option (option.value)}
-									<ToggleGroup.Item
-										value={option.value}
-										aria-label={option.label}
-										title={option.label}
-										class="size-7 max-lg:size-11"
-									>
-										<option.icon class="size-3.5" />
-									</ToggleGroup.Item>
-								{/each}
-							</ToggleGroup.Root>
-							<!-- Present: both rails away and the review controls hidden, so
-							     the page is shown the way it would look on SF.gov and at
-							     full size. Icon-only for the same reason as the width
-							     control beside it. -->
-							<Button
-								variant={pageStore.presenting ? 'default' : 'outline'}
-								size="icon-sm"
-								class="size-7"
-								aria-pressed={pageStore.presenting}
-								aria-label="Present"
-								title={pageStore.presenting
-									? 'Stop presenting: show the review controls again'
-									: 'Present: hide the review controls and show the page full size'}
-								data-testid="present-toggle"
-								onclick={() => pageStore.togglePresent()}
-							>
-								<Presentation class="size-3.5" aria-hidden="true" />
-							</Button>
-						</div>
-						<!-- Canvas controls only. The Karl walkthrough, the Karl field
-						     outline and Build in Karl live in the review panel's Decision tab
-						     (2026-11-26 layout review): the bar had two jobs, and the black
-						     walkthrough button was the heaviest thing on screen while the same
-						     entry sat in the panel. -->
-					</div>
-				</nav>
+				<ReviewToolbar
+					{currentPath}
+					{pageData}
+					{prevPath}
+					{nextPath}
+					{titleOf}
+					{status}
+					{statusLabel}
+					{unsavedCount}
+					{frameWidth}
+					{scale}
+					onOpenSheet={openSheet}
+				/>
 			{/if}
 
-			<div class="relative flex min-h-0 flex-1 overflow-hidden">
-				{#if outlinePlacements}
-					<!-- The outline paints the canvas, but its switch lives in the review
-					     panel. With that panel collapsed (or off screen below 1024px) a
-					     reviewer would have to reopen it just to turn the outline off, so
-					     the canvas carries its own way out. CSS decides visibility: the
-					     narrow-viewport case is a media query, not state. -->
-					<div class="karl-outline-pill" data-panel-collapsed={panelCollapsed}>
-						<span>Karl fields shown</span>
-						<button type="button" onclick={() => pageStore.setKarlOutline(false)}>Hide</button>
-					</div>
-				{/if}
-				{#if pageStore.mode === 'walkthrough' && walkthrough && pageData}
-					<WalkthroughDrawer {walkthrough} pageId={pageData.id} />
-				{/if}
-				<!-- Scrollable Mockup Container.
-			     tabindex="0" is what axe's scrollable-region-focusable asks for: a
-			     region that scrolls but cannot be focused is unreachable by keyboard,
-			     so a keyboard-only reviewer could not scroll the mockup at all. The
-			     role and label give the focus stop a meaning once it exists.
-
-			     MEASURED, 2026-11-22: removing this attribute fails 5 of the 7
-			     specs in tests/accessibility.e2e.ts with
-			     "scrollable-region-focusable (serious) x1: Scrollable region must
-			     have keyboard access". Svelte's a11y_no_noninteractive_tabindex and
-			     axe's rule contradict each other here, and axe is the one that
-			     gates CI -- so the warning is suppressed rather than obeyed. Do not
-			     "fix" the warning by deleting the attribute. -->
-				<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-				<!-- `overflow-x-auto` so a preset wider than the pane can be panned.
-				     Centering moved OFF the flex container and onto the figure's
-				     `mx-auto`: with `justify-content: center`, an overflowing flex
-				     item has its start edge pushed out of the scrollable area and
-				     cannot be scrolled back to. `margin-inline: auto` centres the
-				     same way and keeps both edges reachable. -->
-				<div
-					class="flex flex-1 overflow-x-auto overflow-y-auto px-3 pt-4 pb-30 sm:px-8 sm:pt-7"
-					bind:contentRect={paneBox}
-					tabindex="0"
-					role="region"
-					aria-label="Mockup preview"
-				>
-					<!-- `self-start` is load-bearing: without it this flex parent stretches
-				     the figure to the container height and the page footer becomes
-				     unreachable by scrolling. -->
-					<!-- `overflow-hidden` so the footer's two illustrations clip at the
-				     rounded corners instead of squaring them off; they are laid out
-				     flush to the left and right edges. -->
-					<!-- The frame is a named CONTAINER, and that is what makes the
-				     mockup honest. SF.gov's own components reflow on
-				     `@media (max-width: 900px)` -- the VIEWPORT -- but the mockup
-				     lives in a pane far narrower than the window: at a 1280px
-				     viewport this frame is ~620px while both media queries still
-				     report desktop, so the mockup rendered a desktop layout at
-				     phone width and never showed the tablet or mobile view at any
-				     window size. Querying the frame instead ties the reflow to the
-				     space the page actually has.
-				     `max-width` scales with the pane rather than sitting at 880px,
-				     so a wide monitor shows a wide page instead of a narrow card in
-				     a field of grey. 1440px is the ceiling because beyond it SF.gov
-				     only adds gutter, not layout. -->
-					<!-- A chosen preset sets an explicit width and stops the frame
-					     shrinking to the pane; `fit` leaves both unset and the old
-					     `w-full` / 1440px ceiling applies. `flex-none` so a preset
-					     wider than the pane is not squeezed back down -- the canvas
-					     scrolls horizontally instead, which is honest about the fact
-					     that a 1024px rendering does not fit in a 440px pane.
-					     Under `fit`, a pane narrower than 1024px gets a 1024px frame
-					     zoomed down to fit (`frameStyle`), so the container query
-					     still sees desktop width and the reviewer sees the desktop
-					     layout, not the tablet one. -->
-					<figure
-						bind:clientWidth={frameWidth}
-						style={frameStyle}
-						data-measured={paneBox ? 'true' : 'false'}
-						class="mockup-frame mx-auto w-full self-start overflow-hidden rounded-[4px] border border-border bg-site-surface shadow-[0_2px_8px_rgba(12,20,100,.12),0_8px_24px_rgba(12,20,100,.14)]"
-					>
-						<SiteHeader />
-
-						<!-- Page specific content. 1076px is live sf.gov's content grid
-					     (`max-w-xl`, measured 2026-11-22). Title and summary span it;
-					     body copy sits in 7 of its 12 columns (app.css). The chrome
-					     above and below is full-bleed, which is why it sits outside. -->
-						<div
-							id="mockPage"
-							class="mock-page"
-							class:karl-outline-on={outlinePlacements}
-							data-presenting={pageStore.presenting ? '' : undefined}
-							data-rethink={pageStore.rethinkTabOpen ? '' : undefined}
-						>
-							{#if outlinePlacements}
-								<!-- Review-tool chrome, like the Karl notices inside sections: the
-								     one-line count a reviewer reads before the chips. -->
-								<p class="karl-outline-summary" role="status">
-									<strong>Karl outline:</strong>
-									{outlineSummary(outlinePlacements)}
-									{#each outlinePlacements.pageCaveats as caveat, i (i)}
-										<br /><strong>Before you start:</strong> {caveat}
-									{/each}
-								</p>
-							{/if}
-							<div class="mx-auto max-w-[1076px]">
-								{@render children()}
-							</div>
-						</div>
-
-						<SiteFooter />
-					</figure>
-				</div>
-			</div>
+			<MockupCanvas
+				{outlinePlacements}
+				{panelCollapsed}
+				{walkthrough}
+				{pageData}
+				{frameStyle}
+				bind:frameWidth
+				bind:paneBox
+			>
+				{@render children()}
+			</MockupCanvas>
 		{/if}
 	</main>
 
@@ -1106,43 +645,7 @@
 		class="panel-rail flex h-full min-w-0 flex-col overflow-hidden border-l bg-background"
 	>
 		{#if panelCollapsed}
-			<div class="flex flex-col items-center gap-4">
-				<div class="flex h-12 w-full items-center justify-center border-b border-border">
-					<Button
-						variant="outline"
-						size="icon"
-						class="size-7"
-						title="Expand review panel"
-						aria-label="Expand review panel"
-						onclick={() => pageStore.toggleRail('panel')}
-					>
-						<ChevronsLeft class="size-3.5" />
-					</Button>
-				</div>
-				<!-- Collapsed, the panel hid the one thing it exists for. The dot keeps
-				     the decision on screen; its label carries it for a screen reader. -->
-				{#if status}
-					<span
-						role="img"
-						aria-label="Decision: {statusLabel}"
-						title="Decision: {statusLabel}"
-						class="flex size-7 items-center justify-center"
-					>
-						{@render statusDot(status)}
-					</span>
-				{/if}
-				<!-- Collapsed, the panel is the only place the unsaved count lives, so
-				     it is repeated here rather than hidden with the tabs. -->
-				{#if unsavedCount > 0}
-					<span
-						class="inline-flex size-6 items-center justify-center rounded-full bg-sfds-action text-[0.6875rem] font-bold text-white"
-						role="status"
-						aria-label="{unsavedCount} unsaved {unsavedCount === 1 ? 'change' : 'changes'}"
-					>
-						{unsavedCount}
-					</span>
-				{/if}
-			</div>
+			<CollapsedPanelRail {status} {statusLabel} {unsavedCount} />
 		{:else}
 			<ReviewWorkspace
 				{pageData}
@@ -1201,16 +704,6 @@
 		top: 0;
 	}
 
-	/* Unpainted until the pane is measured. Before then `fit` has no width to
-	   work from, so the frame took the pane's width unzoomed -- sf.gov's tablet
-	   layout -- and then jumped to the zoomed desktop one. Measured on a
-	   production build at 1440px: 716px wide with a 32px title, then a 1024px
-	   frame at 70% with a 46px title. Measurement lands on the first frame
-	   after hydration; `noscript` in <svelte:head> shows it without JS. */
-	.mockup-frame[data-measured='false'] {
-		visibility: hidden;
-	}
-
 	/* The rails are viewport business, not container business, and this is the
 	   one place a media query is still right: whether a 280px queue and a 380px
 	   panel can be afforded depends on the real device, not on any element.
@@ -1221,72 +714,6 @@
 	   Hidden rather than shrunk. Both rails already have toggles
 	   (`pageStore.toggleRail`), so the controls are not lost; a 130px queue
 	   would be neither usable nor honest about the space. */
-	/* The sheet triggers are narrow-viewport only. Declared here as the
-	   default so they are absent at desktop widths, where both rails are
-	   already on screen.
-
-	   This rule has to come BEFORE the media query that turns them on: both
-	   are `:global(.narrow-only)` with identical specificity, so whichever
-	   is later in source order wins, and with the override first the buttons
-	   never appeared at any width. */
-	:global(.narrow-only) {
-		display: none;
-	}
-
-	/* The toolbar wraps rather than overflowing.
-	   It was measured at ZERO slack between 1080px and 1400px even before
-	   anything was added to it -- the page slug was being squeezed to 0px
-	   and the two groups met exactly -- and the preview-width control and
-	   the two sheet triggers both land here. Fixed height and
-	   `justify-between` with no wrap do not degrade, they overlap: at 768px
-	   the right-hand group sat on top of the Queue button and swallowed its
-	   clicks, which is how this was caught. */
-	.review-toolbar {
-		column-gap: 0.75rem;
-		row-gap: 0.5rem;
-		flex-wrap: wrap;
-		height: auto;
-		min-height: 3rem;
-		padding-block: 0.375rem;
-	}
-
-	.karl-outline-pill {
-		position: absolute;
-		right: 1rem;
-		bottom: 1rem;
-		z-index: 20;
-		display: none;
-		align-items: center;
-		gap: 0.5rem;
-		padding: 0.25rem 0.25rem 0.25rem 0.75rem;
-		border: 1px solid var(--color-sfds-grey-l2, #d3d3d3);
-		border-radius: 9999px;
-		background: var(--background, #fff);
-		box-shadow: 0 2px 8px rgb(0 0 0 / 0.12);
-		font-size: 0.8125rem;
-		font-weight: 600;
-	}
-
-	.karl-outline-pill[data-panel-collapsed='true'] {
-		display: flex;
-	}
-
-	.karl-outline-pill button {
-		min-height: 24px;
-		padding: 0.125rem 0.625rem;
-		border: 1px solid currentColor;
-		border-radius: 9999px;
-		background: transparent;
-		color: var(--color-sfds-action, #005ea2);
-		cursor: pointer;
-	}
-
-	@media (max-width: 1024px) {
-		.karl-outline-pill {
-			display: flex;
-		}
-	}
-
 	@media (max-width: 1024px) {
 		/* The grid template is an inline style, because the rail widths are
 		   reactive state (`pageStore.railCollapsed`). `!important` is what
@@ -1336,20 +763,6 @@
 
 		.review-shell[data-sheet='panel'] .panel-rail {
 			inset-inline-end: 0;
-		}
-
-		/* `:global`, because the class is handed to the shadcn `Button`
-		   component and Svelte's scoping would neither match it nor keep the
-		   rule. */
-		:global(.narrow-only) {
-			display: inline-flex;
-		}
-
-		/* The toolbar's status badge. Down here the Review sheet trigger
-		   carries the status as a dot and in its name, so the badge only
-		   repeated it, in width the page title needed. */
-		:global(.wide-only) {
-			display: none;
 		}
 	}
 

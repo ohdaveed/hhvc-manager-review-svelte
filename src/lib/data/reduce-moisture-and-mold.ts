@@ -7,7 +7,7 @@ export const reduceMoisture = {
 	reading: 'Grade 4–6',
 	editorStatus: 'needs-review',
 	editorNote:
-		'New community-education Information page, planned in the source register as `reduceMoisture` (Phase 2 Information; docs/source/hhvc-policy/2026-07-02-mold-moisture-guidance.md and 2026-07-02-mold-tenants-landlords-guidance.md). The two SFDPH sources disagree slightly on the humidity target (below 55%, ideally 40-50%, versus below about 40-50%) and on furniture spacing (6 inches); this page uses "below 50%" and 6 inches — confirm with HHVC. UC ANR publishes no indoor-mold guidance (searched 2026-11-26), so the UC IPM links here cover pests that thrive in damp homes, and the general mold link is EPA. All external links verified 200 on 2026-11-26.',
+		'New community-education Information page, planned in the source register as `reduceMoisture` (Phase 2 Information; docs/source/hhvc-policy/2026-07-02-mold-moisture-guidance.md and 2026-07-02-mold-tenants-landlords-guidance.md). The two SFDPH sources disagree slightly on the humidity target (below 55%, ideally 40-50%, versus below about 40-50%) and on furniture spacing (6 inches); this page uses "below 50%" and 6 inches — confirm with HHVC. Cleanup tips in "Clean small areas of mold" also draw on NEHA/CDC\'s "Responding to Indoor Mold Concerns" (Oct. 2025 / © 2026, citing CDC 2024 and U.S. EPA 2026) for the 24–48 hour drying window, discarding wet porous items, and wearing gloves and eye protection. UC ANR publishes no indoor-mold guidance (searched 2026-11-26), so the UC IPM links here cover pests that thrive in damp homes, and the general mold link is EPA. All external links verified 200 on 2026-11-26.',
 	topicTag: 'Agency: Healthy Housing and Vector Control',
 	sections: [
 		{
@@ -92,11 +92,13 @@ export const reduceMoisture = {
 		},
 		{
 			heading: 'Clean small areas of mold',
-			karl: 'Maps to a fifth Title and text block: Title = this heading, Text = the paragraph plus the bulleted list below.',
+			karl: 'Maps to a fifth Title and text block: Title = this heading, Text = the paragraph plus the bulleted list below. Expanded to 5 bullets (SF.gov 3-to-5 bullet guideline) with the 24-48 hour drying rule, porous-item disposal, and gloves/eye-protection PPE from NEHA/CDC "Responding to Indoor Mold Concerns" (citing CDC 2024 and U.S. EPA 2026), while keeping SFDPH\'s "no bleach" guidance.',
 			kind: 'body',
 			paragraphs: ['You can clean small spots of mold yourself.'],
 			bullets: [
-				'**Use soap and water.** We do not recommend bleach.',
+				'**Dry wet items within 24 to 48 hours.** Throw away porous items, like carpet or upholstered furniture, if they stay wet or touched sewage or dirty floodwater.',
+				'**Protect yourself while cleaning.** Open windows or run a fan, and wear gloves and eye protection.',
+				'**Use soap and water** on hard surfaces. We do not recommend bleach.',
 				'**Wash moldy clothes and fabrics** in warm water and dry them completely.',
 				'**Fix the cause**, or the mold will come back.'
 			]

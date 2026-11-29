@@ -28,11 +28,11 @@
 	     the owning agency, the What-to-know box, then the sections.
 	     
 	     The prototype put an "On this page" TOC between summary and What-to-know
-	     and `OnThisPage.svelte` says plainly that no Karl field backs it. Three
-	     live pages captured 2026-08-30 -- a Transaction, an Information and a
-	     Topic -- carry no such nav, so it is not rendered here. The component is
-	     kept (the design-system specimen still shows it) and this is one line to
-	     put back if the prototype is the standard rather than sf.gov. -->
+	     and `sfgov/ds/OnThisPage.svelte` notes that no Karl field backs it.
+	     Three live pages captured 2026-08-30 -- a Transaction, an Information
+	     and a Topic -- carry no such nav, so it is not rendered here. The
+	     design-system specimen still renders `sfgov/ds/OnThisPage.svelte` if the
+	     prototype is ever the standard rather than sf.gov. -->
 	<Breadcrumb partOf={page.partOf} />
 
 	<!-- `title` and `summary` are the exact keys the Karl fold splits out

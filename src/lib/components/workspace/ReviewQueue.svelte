@@ -2,7 +2,7 @@
 	import { page as routePage } from '$app/stores';
 	import { resolve } from '$app/paths';
 	import { pagesStore, editsStore, addPageToReview } from '$lib/stores/reviewState';
-	import { groupPaths } from '$lib/landing/groups';
+	import { movePageInSections, orderGroupedSections } from '$lib/landing/groups';
 	import { review } from '$lib/review/review.svelte';
 	import { pageStore } from '$lib/stores/pageData.svelte';
 	import { isDraftPath, routePathFor } from '$lib/corpus/draftPath';
@@ -14,6 +14,8 @@
 	import StatusBar from '$lib/components/review/StatusBar.svelte';
 	import PageRow from '$lib/components/review/PageRow.svelte';
 	import { Button } from '$lib/components/ui/button/index.js';
+	import { dndState, draggable, droppable, type DragDropState } from '@thisux/sveltednd';
+	import { GripVertical, RotateCcw } from '@lucide/svelte';
 
 	let {
 		loadState = 'ready',
@@ -117,11 +119,22 @@
 		addFailed[path] = !ok;
 	}
 
-	// Under the landing page's headings and in its order (`groupPaths`), so the
-	// two lists of the same pages read the same way. Signed out there are no
-	// rows, so the corpus is grouped instead, with the page type as the meta.
+	// Under the landing page's headings (`orderGroupedSections`) plus any
+	// per-device drag-and-drop reordering/moves persisted in `pageStore`.
+	// Signed out there are no rows, so the corpus is grouped instead, with the
+	// page type as the meta.
 	type Row = { path: string; title: string; meta: string | undefined };
+	type QueueDragItem = { path: string; sectionId: string; title: string };
+	const QUEUE_DND_GROUP = 'review-queue-item';
+	const filtering = $derived(needle !== '' || proposedOnly);
+
 	const rowsByPath = $derived(new Map(shown.map((p) => [p.path, p])));
+	const allQueuePaths = $derived(
+		browsing ? pageStore.pages.map((p) => p.id) : review.rows.map((p) => p.path)
+	);
+	const allOrderedSections = $derived(
+		orderGroupedSections(allQueuePaths, pageStore.queueSectionOrder)
+	);
 	const themed = $derived.by(() => {
 		const rowOf = (path: string): Row => {
 			const r = rowsByPath.get(path);
@@ -129,11 +142,46 @@
 				? { path, title: titleFor(path), meta: metaFor(r) }
 				: { path, title: titleFor(path), meta: joinMeta(pageFacts(path)) };
 		};
-		const paths = browsing ? corpusShown.map((p) => p.id) : shown.map((p) => p.path);
-		return groupPaths(paths)
-			.filter((section) => section.paths.length > 0)
-			.map((section) => ({ ...section, rows: section.paths.map(rowOf) }));
+		const visiblePaths = new Set(
+			browsing ? corpusShown.map((p) => p.id) : shown.map((p) => p.path)
+		);
+		const showEmptyTargets = dndState.isDragging && !filtering && visiblePaths.size > 0;
+		return allOrderedSections
+			.map((section) => {
+				const paths = section.paths.filter((p) => visiblePaths.has(p));
+				return { ...section, rows: paths.map(rowOf) };
+			})
+			.filter((section) => showEmptyTargets || section.rows.length > 0);
 	});
+
+	function handleQueueDrop(state: DragDropState<QueueDragItem>) {
+		const { draggedItem, targetContainer, dropPosition } = state;
+		if (!draggedItem?.path || !targetContainer || filtering) return;
+
+		let targetSectionId: string | undefined;
+		let targetPath: string | undefined;
+
+		if (targetContainer.startsWith('item:')) {
+			// Format: `item:<sectionId>:<path>` (`path` itself may contain `:`, e.g. `draft:<uuid>`).
+			const rest = targetContainer.slice('item:'.length);
+			const sep = rest.indexOf(':');
+			if (sep === -1) return;
+			targetSectionId = rest.slice(0, sep);
+			targetPath = rest.slice(sep + 1);
+		} else if (targetContainer.startsWith('section:')) {
+			targetSectionId = targetContainer.slice('section:'.length);
+		}
+
+		if (!targetSectionId || targetPath === draggedItem.path) return;
+
+		const nextOrder = movePageInSections(allOrderedSections, {
+			path: draggedItem.path,
+			targetSectionId,
+			targetPath,
+			dropPosition
+		});
+		if (nextOrder) pageStore.setQueueSectionOrder(nextOrder);
+	}
 
 	// Keep the current row on screen. Without this, landing on a page near the
 	// bottom of the queue left the sidebar showing 30 other rows and not the one
@@ -254,16 +302,26 @@
 					autocomplete="off"
 					class="w-full rounded-[3px] border border-input bg-white px-2.5 py-1.5 text-[0.8125rem] text-sfds-black placeholder:text-sfds-slate-l3 focus:border-sfds-action focus:ring-1 focus:ring-sfds-action focus:outline-none max-lg:min-h-11"
 				/>
-				<label
-					class="mt-2 flex items-center gap-2 text-[0.8125rem] text-sfds-black max-lg:mt-1 max-lg:min-h-11"
-				>
-					<input
-						type="checkbox"
-						bind:checked={proposedOnly}
-						class="accent-sfds-action max-lg:size-5"
-					/>
-					Proposed pages only
-				</label>
+				<div class="mt-2 flex flex-wrap items-center justify-between gap-2 max-lg:mt-1">
+					<label class="flex items-center gap-2 text-[0.8125rem] text-sfds-black max-lg:min-h-11">
+						<input
+							type="checkbox"
+							bind:checked={proposedOnly}
+							class="accent-sfds-action max-lg:size-5"
+						/>
+						Proposed pages only
+					</label>
+					{#if pageStore.queueSectionOrder}
+						<button
+							type="button"
+							class="inline-flex items-center gap-1 text-xs font-medium text-sfds-action underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sfds-black max-lg:min-h-11"
+							onclick={() => pageStore.resetQueueSectionOrder()}
+						>
+							<RotateCcw class="size-3" aria-hidden="true" />
+							Reset order
+						</button>
+					{/if}
+				</div>
 			</div>
 		</div>
 		{#if (browsing ? corpusShown.length : shown.length + unreviewedShown.length) === 0}
@@ -292,9 +350,59 @@
 					{section.rows.length}
 				</span>
 			</h3>
-			<ul class="space-y-0.5">
+			<ul
+				class="min-h-6 space-y-0.5 rounded-[3px] transition-colors"
+				use:droppable={{
+					container: `section:${section.id}`,
+					containerGroup: QUEUE_DND_GROUP,
+					disabled: filtering,
+					attributes: {
+						dragOverClass: 'bg-sfds-blue-l1/40 outline-1 outline-dashed outline-sfds-action/60'
+					},
+					callbacks: { onDrop: handleQueueDrop }
+				}}
+			>
+				{#if section.rows.length === 0}
+					<li
+						class="rounded-[3px] border border-dashed border-sfds-grey-l2 px-2.5 py-2 text-xs text-sfds-slate-l3"
+					>
+						Drop a page here
+					</li>
+				{/if}
 				{#each section.rows as row (row.path)}
-					<li>{@render queueLink(row.path, row.title, row.meta)}</li>
+					<li
+						class="group/queue-item relative flex items-center gap-0.5 rounded-[3px] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-sfds-black"
+						use:draggable={{
+							container: `item:${section.id}:${row.path}`,
+							containerGroup: QUEUE_DND_GROUP,
+							dragData: { path: row.path, sectionId: section.id, title: row.title },
+							handle: '.queue-drag-handle',
+							disabled: filtering,
+							keyboard: !filtering,
+							attributes: { draggingClass: 'opacity-45 bg-sfds-blue-l1/50' }
+						}}
+						use:droppable={{
+							container: `item:${section.id}:${row.path}`,
+							containerGroup: QUEUE_DND_GROUP,
+							disabled: filtering,
+							attributes: { dragOverClass: 'bg-sfds-blue-l1/30' },
+							callbacks: { onDrop: handleQueueDrop }
+						}}
+					>
+						{#if !filtering}
+							<span
+								class="queue-drag-handle flex size-6 flex-none cursor-grab items-center justify-center rounded-[3px] text-sfds-slate-l3 hover:bg-sfds-grey-l2/60 hover:text-sfds-black focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-sfds-black active:cursor-grabbing max-lg:size-9"
+								role="button"
+								aria-label="Reorder {row.title}"
+								title="Drag to reorder or move to another section"
+							>
+								<GripVertical class="size-3.5" aria-hidden="true" />
+							</span>
+						{/if}
+						<div class="min-w-0 flex-1">
+							{@render queueLink(row.path, row.title, row.meta)}
+						</div>
+					</li>
 				{/each}
 			</ul>
 		</section>

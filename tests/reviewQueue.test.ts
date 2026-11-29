@@ -627,3 +627,59 @@ describe('nextUndecidedPath', () => {
 		expect(nextUndecidedPath(pages, 'not-loaded')).toBe('b');
 	});
 });
+
+describe('ReviewQueue drag-and-drop ordering', () => {
+	const RATS = 'report-rats-or-mice';
+	const MOLD = 'report-mold';
+	const ABOUT = 'departments--healthy-housing-and-vector-control--about';
+
+	beforeEach(() => {
+		localStorage.clear();
+		pageStore.resetQueueSectionOrder();
+		currentSlug = RATS;
+		editsStore.set([]);
+		pageStore.pages = [
+			{ id: RATS, title: 'Report rats', type: 'Transaction', sections: [] },
+			{ id: MOLD, title: 'Report mold', type: 'Transaction', sections: [] },
+			{ id: ABOUT, title: 'About HHVC', type: 'About us', sections: [] }
+		];
+		pagesStore.set([
+			row(RATS, 'needs-review'),
+			row(MOLD, 'needs-review'),
+			row(ABOUT, 'needs-review')
+		]);
+	});
+
+	const renderedSlugs = () =>
+		screen
+			.getAllByRole('link')
+			.map((a) => a.getAttribute('href') ?? '')
+			.filter((href) => href.startsWith('/review/'))
+			.map((href) => href.slice('/review/'.length));
+
+	it('reorders pages and moves across sections via keyboard drag, persists, and resets', async () => {
+		render(ReviewQueue);
+		expect(renderedSlugs()).toEqual([RATS, MOLD, ABOUT]);
+		expect(screen.queryByRole('button', { name: 'Reset order' })).toBeNull();
+
+		const ratsHandle = screen.getByRole('button', { name: 'Reorder Report rats' });
+		const ratsItem = ratsHandle.closest('li')!;
+
+		// Space to grab, ArrowDown twice to move past Mold and onto About, Space to drop.
+		await fireEvent.keyDown(ratsItem, { key: ' ' });
+		await fireEvent.keyDown(document, { key: 'ArrowDown' });
+		await fireEvent.keyDown(document, { key: 'ArrowDown' });
+		await fireEvent.keyDown(document, { key: ' ' });
+
+		await vi.waitFor(() => expect(renderedSlugs()).toEqual([MOLD, ABOUT, RATS]));
+		expect(pageStore.queueSectionOrder?.about).toEqual([ABOUT, RATS]);
+		expect(pageStore.queueSectionOrder?.report).toEqual([MOLD]);
+		expect(localStorage.getItem('hhvc:queueOrder')).toBeTruthy();
+
+		// Reset order restores the default themed grouping and removes the button.
+		await fireEvent.click(screen.getByRole('button', { name: 'Reset order' }));
+		expect(renderedSlugs()).toEqual([RATS, MOLD, ABOUT]);
+		expect(pageStore.queueSectionOrder).toBeNull();
+		expect(screen.queryByRole('button', { name: 'Reset order' })).toBeNull();
+	});
+});

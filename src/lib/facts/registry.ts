@@ -100,6 +100,7 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
 		id: 'mold-test-kits',
 		question:
 			'Should residents be told not to rely on third-party mold test kits when they report?',
+		note: 'Corroborated by NEHA/CDC "Responding to Indoor Mold Concerns" (Oct. 2025, p. 11, citing U.S. EPA 2026): routine mold testing is usually not needed and visible mold should be cleaned/addressed directly; confirm SFDPH 311 intake wording with HHVC.',
 		fields: [{ slug: 'sf.gov/report-mold', path: 'sections.0.steps.2.bullets.6' }]
 	},
 	// The SRO intake question was answered (Decided, Nov 24, 2026: one clerk
@@ -300,7 +301,7 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
 		id: 'mold-action-threshold',
 		question:
 			'Should a minimum mold area at which the City can act be published, and if so, what is it?',
-		note: 'The moisture and mold page says 10 square feet of walls or ceilings, from internal SFDPH program guidance rather than a cited Health Code section.',
+		note: 'The moisture and mold page says 10 square feet of walls or ceilings, from internal SFDPH program guidance rather than a cited Health Code section. NEHA/CDC "Responding to Indoor Mold Concerns" (Oct. 2025, pp. 8, 12, citing U.S. EPA 2026) confirms >10 sq ft is the EPA threshold for hiring a professional remediation contractor, distinct from local enforcement authority.',
 		fields: [
 			{
 				slug: 'sf.gov/information/reduce-moisture-and-mold-in-your-home',

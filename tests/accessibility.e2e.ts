@@ -41,6 +41,7 @@ async function scan(page: Page) {
 // definition list behind Top facts, or the What-to-know box's heading order.
 const PAGES = [
 	'/',
+	'/resources',
 	'/review/departments--healthy-housing-and-vector-control--about',
 	// 7 tables, page-level spotlight, cards
 	'/review/report-health-code-article-11-plain-language',

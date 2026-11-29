@@ -421,18 +421,15 @@ function readHostedProfile(): EnvValues {
  * of quiet lie this script exists to remove, so say so loudly when one is up.
  */
 function warnIfDevServerRunning(): void {
-	let listening = false;
 	try {
 		const out = execFileSync('ss', ['-ltn'], {
 			encoding: 'utf8',
 			stdio: ['ignore', 'pipe', 'ignore']
 		});
-		listening = /:5173\b/.test(out);
+		if (!/:5173\b/.test(out)) return;
 	} catch {
 		return; // No `ss`; nothing to claim either way.
 	}
-
-	if (!listening) return;
 
 	console.log('');
 	console.log('  !! A dev server is running on :5173 and is STILL ON THE OLD TARGET.');

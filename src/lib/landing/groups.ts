@@ -104,6 +104,15 @@ export const PAGE_GROUPS = [
 /** One heading's worth of pages, as the landing page and the review queue list them. */
 export type PageSection = { id: string; heading: string; paths: string[] };
 
+/** Per-section custom page order, persisted per device (`devicePrefs`). */
+export type QueueSectionOrder = Record<string, string[]>;
+
+const SECTION_HEADINGS: Record<string, string> = {
+	...Object.fromEntries(PAGE_GROUPS.map((g) => [g.id, g.heading])),
+	ungrouped: 'Other pages',
+	drafts: 'Proposed pages'
+};
+
 /**
  * Sorts `paths` under the landing page's headings, in its order: the themes of
  * `PAGE_GROUPS` (each in its authored order), then "Other pages" for a corpus
@@ -131,4 +140,117 @@ export function groupPaths(paths: readonly string[]): PageSection[] {
 			: []),
 		...(drafts.length > 0 ? [{ id: 'drafts', heading: 'Proposed pages', paths: drafts }] : [])
 	];
+}
+
+/**
+ * Applies a device-persisted `QueueSectionOrder` on top of `groupPaths(paths)`.
+ *
+ * Every path in `paths` appears in at most one section: custom-placed paths
+ * take their saved section and position first, and any path not named in
+ * `customOrder` (e.g. a newly proposed draft or untouched section) falls back to
+ * its default `groupPaths` section. Paths in `customOrder` that are absent from
+ * `paths` (filtered out, retired, or signed out) are skipped without mutating
+ * the saved order.
+ */
+export function orderGroupedSections(
+	paths: readonly string[],
+	customOrder?: QueueSectionOrder | null
+): PageSection[] {
+	const base = groupPaths(paths);
+	if (!customOrder || Object.keys(customOrder).length === 0) return base;
+
+	const present = new Set(paths);
+	const placed = new Set<string>();
+	const byId = new Map<string, PageSection>();
+
+	// Seed every themed section (plus ungrouped/drafts if present in base or customOrder)
+	const candidateIds: string[] = PAGE_GROUPS.map((g) => g.id);
+	if (base.some((s) => s.id === 'ungrouped') || (customOrder.ungrouped?.length ?? 0) > 0) {
+		candidateIds.push('ungrouped');
+	}
+	if (base.some((s) => s.id === 'drafts') || (customOrder.drafts?.length ?? 0) > 0) {
+		candidateIds.push('drafts');
+	}
+
+	for (const id of candidateIds) {
+		const ordered: string[] = [];
+		for (const p of customOrder[id] ?? []) {
+			if (!present.has(p) || placed.has(p)) continue;
+			placed.add(p);
+			ordered.push(p);
+		}
+		byId.set(id, { id, heading: SECTION_HEADINGS[id] ?? id, paths: ordered });
+	}
+
+	// Place any remaining paths (untouched sections or newly added pages) in their default section.
+	for (const section of base) {
+		let target = byId.get(section.id);
+		if (!target) {
+			target = { id: section.id, heading: section.heading, paths: [] };
+			byId.set(section.id, target);
+		}
+		for (const p of section.paths) {
+			if (!placed.has(p)) {
+				placed.add(p);
+				target.paths.push(p);
+			}
+		}
+	}
+
+	// Drop empty dynamic buckets (ungrouped/drafts) while keeping themed sections
+	// so callers can choose whether to render empty themed drop zones.
+	const themedIds = new Set<string>(PAGE_GROUPS.map((g) => g.id));
+	return [...byId.values()].filter((s) => themedIds.has(s.id) || s.paths.length > 0);
+}
+
+/**
+ * Computes the updated `QueueSectionOrder` after dragging `path` into
+ * `targetSectionId` (either relative to `targetPath` or at the end/start of
+ * the section container). Returns `null` when the drop is a no-op.
+ */
+export function movePageInSections(
+	sections: readonly PageSection[],
+	move: {
+		path: string;
+		targetSectionId: string;
+		targetPath?: string;
+		dropPosition?: 'before' | 'after' | null;
+	}
+): QueueSectionOrder | null {
+	const { path, targetSectionId, targetPath, dropPosition } = move;
+	if (!path || !targetSectionId) return null;
+	if (targetPath === path) return null;
+
+	const sourceExists = sections.some((s) => s.paths.includes(path));
+	if (!sourceExists) return null;
+
+	const nextSections = sections.map((s) => ({
+		id: s.id,
+		paths: s.paths.filter((p) => p !== path)
+	}));
+
+	let target = nextSections.find((s) => s.id === targetSectionId);
+	if (!target) {
+		target = { id: targetSectionId, paths: [] };
+		nextSections.push(target);
+	}
+
+	let insertAt: number;
+	if (targetPath !== undefined) {
+		const idx = target.paths.indexOf(targetPath);
+		if (idx === -1) insertAt = target.paths.length;
+		else insertAt = dropPosition === 'after' ? idx + 1 : idx;
+	} else {
+		insertAt = dropPosition === 'before' ? 0 : target.paths.length;
+	}
+
+	target.paths.splice(insertAt, 0, path);
+
+	const out: QueueSectionOrder = {};
+	for (const s of nextSections) {
+		if (s.paths.length > 0 || s.id in SECTION_HEADINGS) {
+			out[s.id] = s.paths;
+		}
+	}
+	return out;
 }

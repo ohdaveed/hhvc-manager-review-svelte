@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { routableId } from '$lib/corpus/pageId';
 import { allPages } from '$lib/data';
-import { PAGE_GROUPS, groupPaths } from './groups';
+import { PAGE_GROUPS, groupPaths, movePageInSections, orderGroupedSections } from './groups';
 
 // Every assertion compares lists of ids rather than counts, so a failure names
 // the page that needs a home instead of reporting "expected 39 to be 38".
@@ -59,5 +59,60 @@ describe('groupPaths', () => {
 			{ id: 'ungrouped', heading: 'Other pages', paths: ['not-a-themed-page'] },
 			{ id: 'drafts', heading: 'Proposed pages', paths: ['draft:abc'] }
 		]);
+	});
+});
+
+describe('orderGroupedSections & movePageInSections', () => {
+	it('reorders within a section and moves pages across sections without losing untouched or new pages', () => {
+		const base = groupPaths([
+			'report-rats-or-mice',
+			'report-mold',
+			'departments--healthy-housing-and-vector-control--about'
+		]);
+		const moved = movePageInSections(base, {
+			path: 'report-rats-or-mice',
+			targetSectionId: 'about',
+			targetPath: 'departments--healthy-housing-and-vector-control--about',
+			dropPosition: 'after'
+		});
+		expect(moved).toBeTruthy();
+
+		const ordered = orderGroupedSections(
+			[
+				'report-rats-or-mice',
+				'report-mold',
+				'departments--healthy-housing-and-vector-control--about',
+				'draft:new-one'
+			],
+			moved
+		);
+		expect(ordered.find((s) => s.id === 'report')?.paths).toEqual(['report-mold']);
+		expect(ordered.find((s) => s.id === 'about')?.paths).toEqual([
+			'departments--healthy-housing-and-vector-control--about',
+			'report-rats-or-mice'
+		]);
+		expect(ordered.find((s) => s.id === 'drafts')?.paths).toEqual(['draft:new-one']);
+	});
+
+	it('drops onto an empty section container', () => {
+		const base = groupPaths(['report-mold', 'report-rats-or-mice']);
+		const moved = movePageInSections(base, {
+			path: 'report-mold',
+			targetSectionId: 'owners'
+		});
+		expect(moved?.owners).toEqual(['report-mold']);
+		expect(moved?.report).toEqual(['report-rats-or-mice']);
+	});
+
+	it('returns null on a same-item drop no-op', () => {
+		const base = groupPaths(['report-mold']);
+		expect(
+			movePageInSections(base, {
+				path: 'report-mold',
+				targetSectionId: 'report',
+				targetPath: 'report-mold',
+				dropPosition: 'before'
+			})
+		).toBeNull();
 	});
 });

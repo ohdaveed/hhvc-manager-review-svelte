@@ -23,9 +23,10 @@
 import { spawnSync } from 'node:child_process';
 
 /** Measured on 2026-08-28 at the commit that added this script; lowered to 3
- *  on 2026-11-23 when `karl-transcript.js`'s `@ts-nocheck` was waived inline, and
- *  to 2 on 2026-11-26 when `card-inheritance.js`'s was. */
-const BASELINE = 2;
+ *  on 2026-11-23 when `karl-transcript.js`'s `@ts-nocheck` was waived inline,
+ *  to 2 on 2026-11-26 when `card-inheritance.js`'s was, and to 1 on
+ *  2026-11-28 after fixing `no-useless-assignment` in `scripts/env-target.ts`. */
+const BASELINE = 1;
 
 type EslintFileResult = { filePath: string; errorCount: number };
 
