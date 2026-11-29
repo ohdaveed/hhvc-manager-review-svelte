@@ -69,7 +69,7 @@ export async function POST({ request }) {
 			throw error(400, `description must be at most ${MAX_DESCRIPTION_CHARS} characters`);
 		}
 
-		const admin = serviceRoleClient();
+		const admin = serviceRoleClient(caller);
 
 		// The newest review, exactly as `loadReview()` picks it: a draft has to
 		// join the review the app actually loaded.
@@ -134,7 +134,7 @@ const CORPUS_IDS = new Set(allPages.map((page) => routableId(page)).filter(Boole
  * that row rather than an error, since the reviewer's intent is satisfied.
  */
 export async function PUT({ request }) {
-	await requireUser(request);
+	const caller = await requireUser(request);
 
 	try {
 		const payload = await readJsonObject(request, MAX_BODY_BYTES);
@@ -144,7 +144,7 @@ export async function PUT({ request }) {
 		}
 		const path = payload.path;
 
-		const admin = serviceRoleClient();
+		const admin = serviceRoleClient(caller);
 
 		// The newest review, exactly as `loadReview()` picks it, as POST does.
 		const { data: reviews, error: reviewError } = await admin
@@ -184,7 +184,7 @@ export async function PUT({ request }) {
 }
 
 export async function PATCH({ request }) {
-	await requireUser(request);
+	const caller = await requireUser(request);
 
 	try {
 		const payload = await readJsonObject(request, MAX_BODY_BYTES);
@@ -245,7 +245,7 @@ export async function PATCH({ request }) {
 			if (payload.model !== undefined) patch.model = payload.model;
 		}
 
-		const admin = serviceRoleClient();
+		const admin = serviceRoleClient(caller);
 		const { data, error: updateError } = await admin
 			.from('draft_pages')
 			.update(patch)

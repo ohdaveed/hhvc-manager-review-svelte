@@ -15,7 +15,7 @@ import { createClient, type SupabaseClient, type User } from '@supabase/supabase
  *    A SvelteKit `HttpError` is not an `Error` instance, so a catch-all that
  *    answers a generic 500 would flatten this 401 into one.
  * 2. `readJsonObject(request, maxBytes)` (or `readJsonBody`) -- 413, then 400.
- * 3. `serviceRoleClient()` -- only after the caller is verified. It bypasses
+ * 3. `serviceRoleClient(caller)` -- only after the caller is verified. It bypasses
  *    RLS, so building it for an unverified caller is the escalation.
  * 4. `rethrowHttpError(err, label)` in the catch -- deliberate statuses
  *    survive, everything else is a generic 500.
@@ -82,15 +82,16 @@ export function isPlainObject(value: unknown): value is Record<string, unknown> 
 }
 
 /**
- * The service-role client, which bypasses RLS. Call it only after
- * `requireUser` has returned.
+ * The service-role client, which bypasses RLS. It takes the verified caller, so
+ * the only way to obtain it is to hold what `requireUser` returned.
  *
  * The key is checked before the client is built, so an unset variable reads as
  * what it is. Without that the client is constructed with `undefined`, Supabase
  * answers 401, and it reaches the caller as THEIR session being bad -- a
  * misdiagnosis that points at the wrong half of the system.
  */
-export function serviceRoleClient(): SupabaseClient {
+export function serviceRoleClient(caller: User): SupabaseClient {
+	if (!caller?.id) throw error(401, 'Unauthorized');
 	const serviceRoleKey = env.SUPABASE_SERVICE_ROLE_KEY;
 	if (!serviceRoleKey) {
 		throw error(500, 'SUPABASE_SERVICE_ROLE_KEY is not set for this deploy context');

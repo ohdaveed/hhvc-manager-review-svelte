@@ -44,7 +44,7 @@ export async function POST({ request, url }) {
 			throw error(400, 'That does not look like an email address');
 		}
 
-		const admin = serviceRoleClient();
+		const admin = serviceRoleClient(caller);
 
 		// `url.origin` rather than a configured site URL: a deploy preview must
 		// invite back to that preview, not to production. Both projects'

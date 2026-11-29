@@ -1,3 +1,4 @@
+import type { User } from '@supabase/supabase-js';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const getUser = vi.fn();
@@ -126,11 +127,17 @@ describe('readJsonBody / readJsonObject', () => {
 });
 
 describe('serviceRoleClient', () => {
+	it('refuses to build the client without a verified caller', () => {
+		privateEnv.SUPABASE_SERVICE_ROLE_KEY = 'service-key';
+		expect(() => serviceRoleClient({} as User)).toThrow(expect.objectContaining({ status: 401 }));
+		expect(createClient).not.toHaveBeenCalled();
+	});
+
 	it('500s naming the variable when the key is not set, without building a client', () => {
 		delete privateEnv.SUPABASE_SERVICE_ROLE_KEY;
 		let thrown: unknown;
 		try {
-			serviceRoleClient();
+			serviceRoleClient({ id: 'user-1' } as User);
 		} catch (err) {
 			thrown = err;
 		}
@@ -142,7 +149,7 @@ describe('serviceRoleClient', () => {
 	});
 
 	it('builds a client with the service-role key that persists nothing', () => {
-		serviceRoleClient();
+		serviceRoleClient({ id: 'user-1' } as User);
 		expect(createClient).toHaveBeenCalledWith('https://placeholder.supabase.co', 'service-key', {
 			auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }
 		});
