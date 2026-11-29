@@ -43,8 +43,9 @@
 
 	// Where the button under the decision goes. Only meaningful once a review
 	// has loaded: with no live rows (signed out) there is nothing to move on to.
-	// Searched over the rows the queue lists (`review`), so it never names a
-	// retired page's row, whose link would 404.
+	// `review.nextUndecided` covers undecided rows first, then pages not yet in
+	// the review, and never names a retired page's row, whose link would 404.
+	// So with a live record and no next path, no page is left unreviewed either.
 	const nextPath = $derived(pageData?.id ? review.nextUndecided(pageData.id) : undefined);
 	const nextTitle = $derived(
 		nextPath ? pageTitleFor(nextPath, pageStore.pages, $draftsStore, 'empty') : ''
@@ -406,9 +407,7 @@
 		<p class="text-sm text-sfds-slate-l3">
 			{liveRecord.status === 'needs-review'
 				? 'This is the last page in the review without a decision.'
-				: review.unreviewed.length > 0
-					? `Every page in the review has a decision. ${review.unreviewed.length} ${review.unreviewed.length === 1 ? 'page is' : 'pages are'} not in the review yet.`
-					: 'Every page has a decision.'}
+				: 'Every page has a decision.'}
 		</p>
 	{/if}
 </footer>

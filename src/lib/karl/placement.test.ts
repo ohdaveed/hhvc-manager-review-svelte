@@ -32,7 +32,7 @@ const of = (key: string, record: ReviewRecord | null = null) =>
 	placementsFor(copyAsRecorded(page(key), editsOf(record)), record, pagesByKey);
 const record = (over: Partial<ReviewRecord>): ReviewRecord => ({
 	section_edits: {},
-	decision: 'Needs review',
+	decision: 'Undecided',
 	...over
 });
 const statusOf = (p: ReturnType<typeof of>, id: string) => p.fields.get(id)?.status;
