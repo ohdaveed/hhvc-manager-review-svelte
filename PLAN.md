@@ -24,7 +24,7 @@ Wave 1 (parallel):
       (`rethink`, `isOpAccepted`, `setOpAccepted`, `acceptedOpCount`) and their tests are gone;
       anything still used (`selectSection`, page suggestions) stays. `CLAUDE.md` no longer describes a
       section Rethink as shipped.
-- [ ] **D3. `placement`.** Card class is an authored field on every section; `classifySection` no
+- [x] **D3. `placement`.** (#304; callout rule left un-unified pending an owner decision, `record` parameter kept.) Card class is an authored field on every section; `classifySection` no
       longer reads Karl mapping prose; a test proves the authored value equals the old regex result for
       every section. Placement for a page is computed in one place and the five callers read that
       result; callout support, step limit, section-key parsing and the status labels each have one
