@@ -160,7 +160,7 @@
 		     keying on the tag alone drew them as stacked cards. The orphan check
 		     stays on the tag: on some page types placement puts an untagged
 		     Related section in another panel, and flagging it here would
-		     contradict the Analysis panel (`karlComponentChecks`). -->
+		     contradict the Karl outline's placements. -->
 		{#if section.cards && (section.component === 'related' || RELATED_HEADING.test(section.heading ?? ''))}
 			<LinkGrid
 				items={section.cards}

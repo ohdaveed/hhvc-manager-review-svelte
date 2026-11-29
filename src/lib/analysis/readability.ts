@@ -69,8 +69,7 @@ export type Readability = {
 /**
  * The extension's text cleanup, applied before any counting.
  *
- * Only `http(s)://` addresses are stripped, NOT bare `www.` ones -- an asymmetry
- * with the raw-URL check in `textChecks.ts`, which recognises both. It is the
+ * Only `http(s)://` addresses are stripped, NOT bare `www.` ones. It is the
  * extension's asymmetry, transcribed rather than corrected, because the whole
  * point of this module is that both tools report one number and a bare `www.`
  * address would otherwise score differently in each. There are none in the

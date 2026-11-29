@@ -842,7 +842,7 @@ describe('About us', () => {
 });
 
 // The component checks the Analysis panel used to run itself, now owned by
-// placements (they moved out of karlComponentChecks). One case each.
+// placements. One case each.
 describe('component checks the placements took over', () => {
 	const at = (page: object) => placementsFor(page as never, null, pagesByKey);
 

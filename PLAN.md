@@ -8,12 +8,12 @@ Kept on purpose: `analyzeReadability`, `readability.ts`, `pageCopy.ts`, `linkTar
 `$lib/karl/contentTypeRules.ts` (read by `karl/schema.ts`); `$lib/corpus/sectionImage.ts` and
 `oneToOne.ts` (their tests assert the whole corpus is clean, so they are CI content gates).
 
-- [ ] `src/lib/analysis/index.ts` exports only what the Analysis panel uses (readability API and types)
-- [ ] Deleted: `textChecks`, `domChecks`, `karlComponentChecks`, `karlContentTypeChecks`,
+- [x] `src/lib/analysis/index.ts` exports only what the Analysis panel uses (readability API and types)
+- [x] Deleted: `textChecks`, `domChecks`, `karlComponentChecks`, `karlContentTypeChecks`,
       `karlPlacementChecks`, `karlHelp`, their tests, `emptyDenominator.test.ts`, `tests/analysisDom.test.ts`
-- [ ] No comment names a removed module (`Section.svelte`, `facts/unverified.ts`, `TableBlock.svelte`,
+- [x] No comment names a removed module (`Section.svelte`, `facts/unverified.ts`, `TableBlock.svelte`,
       `placement.test.ts`)
-- [ ] `verify`, `check:ratchet`, `lint:ratchet`, `format:ratchet` and e2e green; PR open
+- [x] `verify`, `check:ratchet`, `lint:ratchet`, `format:ratchet` and e2e green; PR open
 
 # PLAN — Deepening refactor (2026-11-28)
 
