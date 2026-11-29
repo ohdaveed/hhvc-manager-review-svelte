@@ -8,8 +8,6 @@ import { copyAsRecorded, type EditRow } from '$lib/corpus/overlay';
 import { hydrateMockup, isOptimistic, type EditLike } from './applySavedEdits';
 import { classifyLatestEdits } from './editStatus';
 import type { DraftPage } from './draftPages';
-import type { Op } from '$lib/rethink/diff';
-import type { RethinkResult } from '$lib/rethink/request';
 
 type Page = {
 	id: string;
@@ -94,19 +92,6 @@ export type AgentRec = {
 	state: 'idle' | 'loading' | 'done' | 'error';
 	text: string;
 };
-
-export type RethinkState =
-	| { state: 'idle' }
-	| { state: 'loading'; pageId: string; sectionKey: string }
-	| { state: 'error'; message: string }
-	| {
-			state: 'ready';
-			pageId: string;
-			sectionKey: string;
-			result: RethinkResult;
-			/** Explicit reviewer decisions. Absent means the op's default. */
-			decisions: Record<string, boolean>;
-	  };
 
 export type HighlightTarget = {
 	kind: 'field' | 'section' | 'whatToKnow' | 'readability' | 'link';
@@ -279,8 +264,6 @@ class PageStore {
 	 * cannot mean two things at once. Choosing one clears the other.
 	 */
 	selectedSectionKey = $state<string | undefined>(undefined);
-
-	rethink = $state<RethinkState>({ state: 'idle' });
 
 	/** Ephemeral highlight target inside `#mockPage` triggered from sidebar panels. */
 	highlight = $state<HighlightTarget | null>(null);
@@ -574,20 +557,6 @@ class PageStore {
 		this.dropNoOpChanges([]);
 		this.suggestions = this.pruneSuggestions([]);
 
-		// Only reset the rethink when the selection actually MOVES. Re-clicking
-		// the section already selected used to drop it back to `idle`, which
-		// re-enabled the submit button while the first request was still in
-		// flight -- and `RethinkPanel`'s abort effect depends on the section
-		// key, which had not changed, so nothing aborted. Two metered calls,
-		// last response wins, despite a one-in-flight guarantee.
-		//
-		// The same guard protects a `ready` proposal: a stray second click on
-		// the section a reviewer is already working through no longer discards
-		// the ops and every accept/reject decision made against them.
-		if (sectionKey !== this.selectedSectionKey) {
-			this.rethink = { state: 'idle' };
-		}
-
 		this.selectedSectionKey = sectionKey;
 
 		// "Rethink section" does all of its work in the review panel. With the
@@ -600,33 +569,6 @@ class PageStore {
 
 	clearSectionSelection() {
 		this.selectedSectionKey = undefined;
-		this.rethink = { state: 'idle' };
-	}
-
-	/**
-	 * A drop starts REJECTED and everything else starts accepted. Deletion is
-	 * opted into: a proposal that removes a paragraph should need a deliberate
-	 * click, not a deliberate un-click.
-	 */
-	isOpAccepted(op: Op): boolean {
-		const explicit = this.rethink.state === 'ready' ? this.rethink.decisions[op.id] : undefined;
-		if (typeof explicit === 'boolean') return explicit;
-		return op.type !== 'drop';
-	}
-
-	setOpAccepted(opId: string, accepted: boolean) {
-		if (this.rethink.state !== 'ready') return;
-		this.rethink = {
-			...this.rethink,
-			decisions: { ...this.rethink.decisions, [opId]: accepted }
-		};
-	}
-
-	/** Accepted ops that would actually change something. `keep` never counts. */
-	acceptedOpCount(): number {
-		if (this.rethink.state !== 'ready') return 0;
-		return this.rethink.result.ops.filter((op) => op.type !== 'keep' && this.isOpAccepted(op))
-			.length;
 	}
 
 	// ---- page identity ---------------------------------------------------
@@ -650,7 +592,6 @@ class PageStore {
 		this.agentRec = { state: 'idle', text: '' };
 		this.suggestions = this.pruneSuggestions([]);
 		this.selectedSectionKey = undefined;
-		this.rethink = { state: 'idle' };
 		this.highlight = null;
 	}
 
