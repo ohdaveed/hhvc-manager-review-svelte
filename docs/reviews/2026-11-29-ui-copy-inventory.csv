@@ -441,591 +441,755 @@ C0439,src/lib/components/workspace/DraftBanner.svelte,79,drafts,text,This draft 
 C0440,src/lib/components/workspace/DraftBanner.svelte,96,drafts,button,Retry
 C0441,src/lib/components/workspace/DraftBanner.svelte,100,drafts,aria-live,The retry could not be saved. Try again.
 C0442,src/lib/components/workspace/FieldsPanel.svelte,27,workspace,label,Plain language
-C0443,src/lib/components/workspace/FieldsPanel.svelte,29,workspace,text,Rewrite this text into simple plain language at a 6th-grade reading level. Keep every fact and every link.
-C0444,src/lib/components/workspace/FieldsPanel.svelte,32,workspace,label,Shorten
-C0445,src/lib/components/workspace/FieldsPanel.svelte,34,workspace,text,"Tighten this text. Remove filler and repetition without dropping any fact, instruction or link."
-C0446,src/lib/components/workspace/FieldsPanel.svelte,125,workspace,heading,{otherUnsavedChanges.length} unsaved {otherUnsavedChanges.length === 1 ? 'change' : 'changes'}
-C0447,src/lib/components/workspace/FieldsPanel.svelte,138,workspace,aria-live,Someone else saved this field after you started. Saving replaces their wording.
-C0448,src/lib/components/workspace/FieldsPanel.svelte,149,workspace,aria-label,Edit {name} again
-C0449,src/lib/components/workspace/FieldsPanel.svelte,150,workspace,button,Edit
-C0450,src/lib/components/workspace/FieldsPanel.svelte,156,workspace,aria-label,Discard the change to {name}
-C0451,src/lib/components/workspace/FieldsPanel.svelte,158,workspace,button,Discard
-C0452,src/lib/components/workspace/FieldsPanel.svelte,163,workspace,aria-label,Save the change to {name}
-C0453,src/lib/components/workspace/FieldsPanel.svelte,167,workspace,button,Saving…
-C0454,src/lib/components/workspace/FieldsPanel.svelte,167,workspace,button,Save
-C0455,src/lib/components/workspace/FieldsPanel.svelte,177,workspace,aria-live,{changesElsewhere} unsaved {changesElsewhere === 1 ? 'change is' : 'changes are'} waiting on other pages. They are still there when you go back.
-C0456,src/lib/components/workspace/FieldsPanel.svelte,183,workspace,text,Click any piece of copy on the mockup to edit or rewrite it.
-C0457,src/lib/components/workspace/FieldsPanel.svelte,190,workspace,text,{selected.length} {selected.length === 1 ? 'field' : 'fields'} selected
-C0458,src/lib/components/workspace/FieldsPanel.svelte,199,workspace,button,Clear
-C0459,src/lib/components/workspace/FieldsPanel.svelte,203,workspace,aria-label,Selected fields
-C0460,src/lib/components/workspace/FieldsPanel.svelte,229,workspace,sr-only,Enter saves. Escape cancels.
-C0461,src/lib/components/workspace/FieldsPanel.svelte,241,workspace,aria-live,Someone else saved this field after you started. Saving replaces their wording.
-C0462,src/lib/components/workspace/FieldsPanel.svelte,251,workspace,aria-label,Expired wording for {field.name}
-C0463,src/lib/components/workspace/FieldsPanel.svelte,254,workspace,text,Expired.
-C0464,src/lib/components/workspace/FieldsPanel.svelte,254,workspace,text,The base copy changed after this wording was saved.
-C0465,src/lib/components/workspace/FieldsPanel.svelte,258,workspace,text,Base copy now:
-C0466,src/lib/components/workspace/FieldsPanel.svelte,262,workspace,text,Or edit it above.
-C0467,src/lib/components/workspace/FieldsPanel.svelte,268,workspace,button,Use the base copy
-C0468,src/lib/components/workspace/FieldsPanel.svelte,274,workspace,button,Re-confirm wording
-C0469,src/lib/components/workspace/FieldsPanel.svelte,282,workspace,text,Enter to save · Esc to cancel
-C0470,src/lib/components/workspace/FieldsPanel.svelte,288,workspace,aria-label,Cancel the change to {field.name}
-C0471,src/lib/components/workspace/FieldsPanel.svelte,290,workspace,button,Cancel
-C0472,src/lib/components/workspace/FieldsPanel.svelte,295,workspace,aria-label,Save the change to {field.name}
-C0473,src/lib/components/workspace/FieldsPanel.svelte,299,workspace,button,Saving…
-C0474,src/lib/components/workspace/FieldsPanel.svelte,299,workspace,button,Save
-C0475,src/lib/components/workspace/FieldsPanel.svelte,311,workspace,text,{stale.length} {stale.length === 1 ? 'selection is' : 'selections are'} no longer on this page and will be ignored.
-C0476,src/lib/components/workspace/FieldsPanel.svelte,322,workspace,text,Unverified copy
-C0477,src/lib/components/workspace/FieldsPanel.svelte,325,workspace,text,"{unverified.length} {unverified.length === 1 ? 'field has' : 'fields have'} no confirmed source. HHVC has to confirm the facts before this ships, whatever the wording."
-C0478,src/lib/components/workspace/FieldsPanel.svelte,338,workspace,aria-label,Assistant recommendation
-C0479,src/lib/components/workspace/FieldsPanel.svelte,341,workspace,text,What to change
-C0480,src/lib/components/workspace/FieldsPanel.svelte,350,workspace,button,Reading…
-C0481,src/lib/components/workspace/FieldsPanel.svelte,350,workspace,button,Ask
-C0482,src/lib/components/workspace/FieldsPanel.svelte,356,workspace,text,Ask the assistant what it would change about the selected copy before rewriting it.
-C0483,src/lib/components/workspace/FieldsPanel.svelte,359,workspace,aria-live,Reading the selection…
-C0484,src/lib/components/workspace/FieldsPanel.svelte,372,workspace,aria-label,Rewrite
-C0485,src/lib/components/workspace/FieldsPanel.svelte,392,workspace,aria-label,Rewrite instruction
-C0486,src/lib/components/workspace/FieldsPanel.svelte,393,workspace,placeholder,Or describe the change in your own words…
-C0487,src/lib/components/workspace/FieldsPanel.svelte,412,workspace,button,Rewriting…
-C0488,src/lib/components/workspace/FieldsPanel.svelte,413,workspace,button,Rewrite ${selected.length} ${selected.length === 1 ? 'field' : 'fields'}
-C0489,src/lib/components/workspace/FieldsPanel.svelte,419,workspace,aria-label,Suggestions
-C0490,src/lib/components/workspace/FieldsPanel.svelte,422,workspace,text,Suggestions
-C0491,src/lib/components/workspace/FieldsPanel.svelte,434,workspace,button,Undo all
-C0492,src/lib/components/workspace/FieldsPanel.svelte,442,workspace,button,Reject all
-C0493,src/lib/components/workspace/FieldsPanel.svelte,448,workspace,button,Accept all
-C0494,src/lib/components/workspace/FieldsPanel.svelte,471,workspace,text,Accepted
-C0495,src/lib/components/workspace/FieldsPanel.svelte,475,workspace,text,Rejected
-C0496,src/lib/components/workspace/FieldsPanel.svelte,506,workspace,button,Reject
-C0497,src/lib/components/workspace/FieldsPanel.svelte,513,workspace,title,Save or cancel your unsaved change to this field first
-C0498,src/lib/components/workspace/FieldsPanel.svelte,515,workspace,button,Accept
-C0499,src/lib/components/workspace/FieldsPanel.svelte,528,workspace,aria-label,Undo {suggestion.status === 'accepted' ? 'accepting' : 'rejecting'} this rewrite
-C0500,src/lib/components/workspace/FieldsPanel.svelte,531,workspace,button,Undo
-C0501,src/lib/components/workspace/FieldsPanel.svelte,563,workspace,text,Sign in
-C0502,src/lib/components/workspace/FieldsPanel.svelte,564,workspace,text,to save changes
-C0503,src/lib/components/workspace/FieldsPanel.svelte,577,workspace,button,Saving…
-C0504,src/lib/components/workspace/FieldsPanel.svelte,579,workspace,button,No changes to save
-C0505,src/lib/components/workspace/FieldsPanel.svelte,580,workspace,button,Save ${unsavedHere} ${unsavedHere === 1 ? 'change' : 'changes'}
-C0506,src/lib/components/workspace/KarlPanel.svelte,63,workspace,label,Mockup
-C0507,src/lib/components/workspace/KarlPanel.svelte,63,workspace,text,The page as it would appear
-C0508,src/lib/components/workspace/KarlPanel.svelte,66,workspace,label,Build in Karl
-C0509,src/lib/components/workspace/KarlPanel.svelte,67,workspace,text,"Its Karl blocks, beside the mockup"
-C0510,src/lib/components/workspace/KarlPanel.svelte,70,workspace,label,Overlay
-C0511,src/lib/components/workspace/KarlPanel.svelte,70,workspace,text,The mockup with Karl fields marked
-C0512,src/lib/components/workspace/KarlPanel.svelte,85,workspace,aria-label,Karl views
-C0513,src/lib/components/workspace/KarlPanel.svelte,114,workspace,heading,Move it into Karl
-C0514,src/lib/components/workspace/KarlPanel.svelte,116,workspace,text,Ready to move
-C0515,src/lib/components/workspace/KarlPanel.svelte,120,workspace,text,"The Karl walkthrough takes you through this page one Karl field at a time, with the copy ready to paste and anything that won’t carry over flagged."
-C0516,src/lib/components/workspace/KarlPanel.svelte,129,workspace,button,{copiedHere > 0 ? 'Resume' : 'Start'} the Karl walkthrough
-C0517,src/lib/components/workspace/KarlPanel.svelte,133,workspace,text,{copiedHere} {copiedHere === 1 ? 'field' : 'fields'} copied so far on this device.
-C0518,src/lib/components/workspace/KarlPanel.svelte,146,workspace,heading,Karl Readiness
-C0519,src/lib/components/workspace/KarlPanel.svelte,149,workspace,text,Draft page — Karl mapping applies once saved to the corpus.
-C0520,src/lib/components/workspace/KarlPanel.svelte,156,workspace,text,{readiness.inKarlCount} of {readiness.totalCount} {readiness.unit} in Karl
-C0521,src/lib/components/workspace/KarlPanel.svelte,160,workspace,aria-label,Karl readiness items
-C0522,src/lib/components/workspace/KarlPanel.svelte,177,workspace,aria-label,Highlight {row.label} on page
-C0523,src/lib/components/workspace/KarlPanel.svelte,180,workspace,button,Highlight
-C0524,src/lib/components/workspace/NotesPanel.svelte,168,workspace,text,I edited ${saved.length} ${saved.length === 1 ? 'field' : 'fields'} on this page:
-C0525,src/lib/components/workspace/NotesPanel.svelte,169,workspace,text,I have not changed the copy on this page.
-C0526,src/lib/components/workspace/NotesPanel.svelte,175,workspace,text,${unsaved} more ${unsaved === 1 ? 'change is' : 'changes are'} not saved yet.
-C0527,src/lib/components/workspace/NotesPanel.svelte,178,workspace,text,Still open: ${openIssues} ${openIssues === 1 ? 'check' : 'checks'}.
-C0528,src/lib/components/workspace/NotesPanel.svelte,188,workspace,label,Feedback
-C0529,src/lib/components/workspace/NotesPanel.svelte,191,workspace,text,Required to send back
-C0530,src/lib/components/workspace/NotesPanel.svelte,194,workspace,aria-live,Saving…
-C0531,src/lib/components/workspace/NotesPanel.svelte,194,workspace,aria-live,Saved
-C0532,src/lib/components/workspace/NotesPanel.svelte,204,workspace,button,Not saved — retry
-C0533,src/lib/components/workspace/NotesPanel.svelte,212,workspace,placeholder,"Notes for the page owner, or for yourself"
-C0534,src/lib/components/workspace/NotesPanel.svelte,228,workspace,button,Draft from my changes
-C0535,src/lib/components/workspace/NotesPanel.svelte,237,workspace,heading,Your changes{log.length > 0 ? ` (${log.length})` : ''}
-C0536,src/lib/components/workspace/NotesPanel.svelte,258,workspace,title,Show on the page
-C0537,src/lib/components/workspace/NotesPanel.svelte,261,workspace,sr-only,Saved edit:
-C0538,src/lib/components/workspace/NotesPanel.svelte,261,workspace,sr-only,Not saved yet:
-C0539,src/lib/components/workspace/NotesPanel.svelte,263,workspace,sr-only,. Show on the page.
-C0540,src/lib/components/workspace/NotesPanel.svelte,266,workspace,button,Not saved yet
-C0541,src/lib/components/workspace/NotesPanel.svelte,275,workspace,text,Changes you make on the Fix tab show up here.
-C0542,src/lib/components/workspace/PageChecks.svelte,19,workspace,heading,Page checks
-C0543,src/lib/components/workspace/PageChecks.svelte,35,workspace,text,Pass
-C0544,src/lib/components/workspace/PageChecks.svelte,35,workspace,text,Check
-C0545,src/lib/components/workspace/RethinkPanel.svelte,31,workspace,label,Plain language
-C0546,src/lib/components/workspace/RethinkPanel.svelte,32,workspace,label,Structure
-C0547,src/lib/components/workspace/RethinkPanel.svelte,33,workspace,label,Code & scope
-C0548,src/lib/components/workspace/RethinkPanel.svelte,70,workspace,message,The assistant returned incomplete suggestions.
-C0549,src/lib/components/workspace/RethinkPanel.svelte,91,workspace,message,Could not reach the assistant.
-C0550,src/lib/components/workspace/RethinkPanel.svelte,129,workspace,message,Could not save to Notes. Try again.
-C0551,src/lib/components/workspace/RethinkPanel.svelte,138,workspace,text,Sign in for AI Rethink suggestions
-C0552,src/lib/components/workspace/RethinkPanel.svelte,142,workspace,text,Sign in
-C0553,src/lib/components/workspace/RethinkPanel.svelte,143,workspace,text,"to generate plain-language, structure, and Karl scope suggestions for this page."
-C0554,src/lib/components/workspace/RethinkPanel.svelte,149,workspace,aria-live,Reviewing this page for Rethink suggestions…
-C0555,src/lib/components/workspace/RethinkPanel.svelte,152,workspace,text,"Checking plain language, structure, and Karl scope."
-C0556,src/lib/components/workspace/RethinkPanel.svelte,155,workspace,button,Cancel
-C0557,src/lib/components/workspace/RethinkPanel.svelte,167,workspace,button,Try again
-C0558,src/lib/components/workspace/RethinkPanel.svelte,172,workspace,text,No suggestions generated yet
-C0559,src/lib/components/workspace/RethinkPanel.svelte,174,workspace,button,Generate suggestions
-C0560,src/lib/components/workspace/RethinkPanel.svelte,179,workspace,text,AI suggestions for this page
-C0561,src/lib/components/workspace/RethinkPanel.svelte,187,workspace,button,Regenerate
-C0562,src/lib/components/workspace/RethinkPanel.svelte,218,workspace,button,Sending…
-C0563,src/lib/components/workspace/RethinkPanel.svelte,220,workspace,button,Sent to Notes
-C0564,src/lib/components/workspace/RethinkPanel.svelte,222,workspace,button,Send to Notes
-C0565,src/lib/components/workspace/RethinkPanel.svelte,231,workspace,text,No review record loaded — open a review session to send suggestions to Notes.
-C0566,src/lib/components/workspace/ReviewQueue.svelte,88,workspace,text,Proposed
-C0567,src/lib/components/workspace/ReviewQueue.svelte,101,workspace,text,${edits} edited ${edits === 1 ? 'field' : 'fields'}
-C0568,src/lib/components/workspace/ReviewQueue.svelte,102,workspace,text,has notes
-C0569,src/lib/components/workspace/ReviewQueue.svelte,169,workspace,text,AI draft
-C0570,src/lib/components/workspace/ReviewQueue.svelte,185,workspace,aria-label,Pages in this review
-C0571,src/lib/components/workspace/ReviewQueue.svelte,201,workspace,text,Sign in
-C0572,src/lib/components/workspace/ReviewQueue.svelte,202,workspace,text,to load the review queue.
-C0573,src/lib/components/workspace/ReviewQueue.svelte,208,workspace,aria-live,The queue didn't load
-C0574,src/lib/components/workspace/ReviewQueue.svelte,210,workspace,aria-live,The review data couldn't be reached. Your decisions are safe.
-C0575,src/lib/components/workspace/ReviewQueue.svelte,213,workspace,aria-live,Trying…
-C0576,src/lib/components/workspace/ReviewQueue.svelte,213,workspace,aria-live,Try again
-C0577,src/lib/components/workspace/ReviewQueue.svelte,217,workspace,aria-live,Loading the queue…
-C0578,src/lib/components/workspace/ReviewQueue.svelte,219,workspace,text,This review has no pages yet.
-C0579,src/lib/components/workspace/ReviewQueue.svelte,234,workspace,aria-label,Review progress
-C0580,src/lib/components/workspace/ReviewQueue.svelte,237,workspace,text,{decided} of {total} decided
-C0581,src/lib/components/workspace/ReviewQueue.svelte,250,workspace,sr-only,Filter pages
-C0582,src/lib/components/workspace/ReviewQueue.svelte,255,workspace,placeholder,Filter by title or path
-C0583,src/lib/components/workspace/ReviewQueue.svelte,267,workspace,label,Proposed pages only
-C0584,src/lib/components/workspace/ReviewQueue.svelte,274,workspace,aria-live,No proposed pages.
-C0585,src/lib/components/workspace/ReviewQueue.svelte,276,workspace,aria-live,No {proposedOnly ? 'proposed ' : ''}pages match “{query.trim()}”.
-C0586,src/lib/components/workspace/ReviewQueue.svelte,316,workspace,heading,Not in the review yet
-C0587,src/lib/components/workspace/ReviewQueue.svelte,325,workspace,text,These pages have no review record yet. Add one to a page to decide it.
-C0588,src/lib/components/workspace/ReviewQueue.svelte,336,workspace,aria-label,Add “${titleFor(id)}” to the review
-C0589,src/lib/components/workspace/ReviewQueue.svelte,339,workspace,button,Adding…
-C0590,src/lib/components/workspace/ReviewQueue.svelte,339,workspace,button,Add to review
-C0591,src/lib/components/workspace/ReviewQueue.svelte,342,workspace,aria-live,Couldn't add it. Try again.
-C0592,src/lib/components/workspace/ReviewQueue.svelte,356,workspace,text,"{review.retired.length} {review.retired.length === 1 ? 'review record belongs' : 'review records belong'} to pages no longer in the mockups, and {review.retired.length === 1 ? 'is' : 'are'} left out of the count: {review.retired.map((p) => p.path).join(', ')}."
-C0593,src/lib/components/workspace/ReviewWorkspace.svelte,23,workspace,label,Collapse review panel
-C0594,src/lib/components/workspace/ReviewWorkspace.svelte,141,workspace,aria-label,Review workspace
-C0595,src/lib/components/workspace/ReviewWorkspace.svelte,153,workspace,sr-only,Review
-C0596,src/lib/components/workspace/ReviewWorkspace.svelte,161,workspace,button,Fix
-C0597,src/lib/components/workspace/ReviewWorkspace.svelte,164,workspace,sr-only,to fix
-C0598,src/lib/components/workspace/ReviewWorkspace.svelte,169,workspace,button,Notes
-C0599,src/lib/components/workspace/ReviewWorkspace.svelte,172,workspace,sr-only,written
-C0600,src/lib/components/workspace/ReviewWorkspace.svelte,176,workspace,sr-only,needed
-C0601,src/lib/components/workspace/ReviewWorkspace.svelte,180,workspace,button,Karl
-C0602,src/lib/components/workspace/ReviewWorkspace.svelte,211,workspace,aria-label,Fix tools
-C0603,src/lib/components/workspace/SiteMapView.svelte,32,workspace,text,Your card text publishes
-C0604,src/lib/components/workspace/SiteMapView.svelte,33,workspace,label,Karl prints the destination's title; your card text is dropped
-C0605,src/lib/components/workspace/SiteMapView.svelte,34,workspace,text,Karl prints the destination's title and summary; your card text is dropped
-C0606,src/lib/components/workspace/SiteMapView.svelte,35,workspace,text,Undecided — resolve before typing anything from these cards
-C0607,src/lib/components/workspace/SiteMapView.svelte,47,workspace,aria-label,Site map
-C0608,src/lib/components/workspace/SiteMapView.svelte,49,workspace,heading,Site map
-C0609,src/lib/components/workspace/SiteMapView.svelte,50,workspace,title,{entries.length} pages · {breakdown}
-C0610,src/lib/components/workspace/SiteMapView.svelte,51,workspace,text,{entries.length} pages · {breakdown}
-C0611,src/lib/components/workspace/SiteMapView.svelte,54,workspace,button,Back to review
-C0612,src/lib/components/workspace/SiteMapView.svelte,65,workspace,text,{entry.outgoing.length} out · {entry.incoming} in
-C0613,src/lib/components/workspace/SiteMapView.svelte,95,workspace,text,Links to nothing in this corpus.
-C0614,src/lib/components/workspace/WalkthroughDrawer.svelte,116,walkthrough,aria-live,Copied ${label}
-C0615,src/lib/components/workspace/WalkthroughDrawer.svelte,172,walkthrough,text,Choose
-C0616,src/lib/components/workspace/WalkthroughDrawer.svelte,175,walkthrough,text,Blocking
-C0617,src/lib/components/workspace/WalkthroughDrawer.svelte,176,walkthrough,text,Decide
-C0618,src/lib/components/workspace/WalkthroughDrawer.svelte,177,walkthrough,text,Empty
-C0619,src/lib/components/workspace/WalkthroughDrawer.svelte,189,walkthrough,aria-label,Karl rebuild steps
-C0620,src/lib/components/workspace/WalkthroughDrawer.svelte,192,walkthrough,text,Content tab
-C0621,src/lib/components/workspace/WalkthroughDrawer.svelte,193,walkthrough,text,Step {index + 1} of {steps.length}
-C0622,src/lib/components/workspace/WalkthroughDrawer.svelte,205,walkthrough,sr-only,Rebuild {walkthrough.title} in Karl
-C0623,src/lib/components/workspace/WalkthroughDrawer.svelte,209,walkthrough,text,{walkthrough.copyableCount} of {steps.length} have values to paste
-C0624,src/lib/components/workspace/WalkthroughDrawer.svelte,253,walkthrough,text,A chooser: search Karl for the entry rather than typing it.
-C0625,src/lib/components/workspace/WalkthroughDrawer.svelte,264,walkthrough,text,Karl requires this and the mockup cannot supply it
-C0626,src/lib/components/workspace/WalkthroughDrawer.svelte,265,walkthrough,text,"Needs a decision, but does not block saving"
-C0627,src/lib/components/workspace/WalkthroughDrawer.svelte,275,walkthrough,text,Karl asks you to choose
-C0628,src/lib/components/workspace/WalkthroughDrawer.svelte,310,walkthrough,aria-label,Copy ${value.label}
-C0629,src/lib/components/workspace/WalkthroughDrawer.svelte,314,walkthrough,button,Copied
-C0630,src/lib/components/workspace/WalkthroughDrawer.svelte,316,walkthrough,button,Copy only
-C0631,src/lib/components/workspace/WalkthroughDrawer.svelte,317,walkthrough,button,Copy
-C0632,src/lib/components/workspace/WalkthroughDrawer.svelte,330,walkthrough,text,Rebuild these with Karl's Link tool
-C0633,src/lib/components/workspace/WalkthroughDrawer.svelte,339,walkthrough,text,Do not paste the link markup into the field.
-C0634,src/lib/components/workspace/WalkthroughDrawer.svelte,346,walkthrough,button,Why this mapping
-C0635,src/lib/components/workspace/WalkthroughDrawer.svelte,359,walkthrough,button,Copy & next →
-C0636,src/lib/components/workspace/WalkthroughDrawer.svelte,363,walkthrough,button,Done · next →
-C0637,src/lib/components/workspace/WalkthroughDrawer.svelte,363,walkthrough,button,Mark done · next →
-C0638,src/lib/components/workspace/WalkthroughDrawer.svelte,366,walkthrough,button,Skip
-C0639,src/lib/components/workspace/WalkthroughDrawer.svelte,370,walkthrough,aria-live,Couldn’t reach the clipboard. Select the text above and copy it by hand.
-C0640,src/lib/components/workspace/WalkthroughDrawer.svelte,389,walkthrough,button,Copied
-C0641,src/lib/components/workspace/WalkthroughDrawer.svelte,403,walkthrough,text,Resolve before saving
-C0642,src/lib/components/workspace/WalkthroughDrawer.svelte,412,walkthrough,text,No Karl field for this content
-C0643,src/lib/components/workspace/WalkthroughDrawer.svelte,414,walkthrough,text,"Nothing here has a field to be typed into. It is listed rather than dropped, because an absence reads as “there was nothing there”."
-C0644,src/lib/components/workspace/WalkthroughDrawer.svelte,427,walkthrough,text,Saved edits that need a decision
-C0645,src/lib/components/workspace/WalkthroughDrawer.svelte,432,walkthrough,text,expired: the base copy changed after “{edit.accepted}” was saved. Base copy now: “{edit.base}”.
-C0646,src/lib/components/workspace/WalkthroughDrawer.svelte,434,walkthrough,text,orphaned: the field is no longer on the page. Saved wording: “{edit.accepted}”.
-C0647,src/lib/components/workspace/WalkthroughHeader.svelte,72,walkthrough,aria-label,Walkthrough
-C0648,src/lib/components/workspace/WalkthroughHeader.svelte,74,walkthrough,text,Rebuild in Karl
-C0649,src/lib/components/workspace/WalkthroughHeader.svelte,81,walkthrough,text,{copied} of {walkthrough.steps.length} steps copied
-C0650,src/lib/components/workspace/WalkthroughHeader.svelte,85,walkthrough,text,Open Karl add-page form ↗
-C0651,src/lib/components/workspace/WalkthroughHeader.svelte,88,walkthrough,button,Copied
-C0652,src/lib/components/workspace/WalkthroughHeader.svelte,88,walkthrough,button,Copy markdown
-C0653,src/lib/components/workspace/WalkthroughHeader.svelte,90,walkthrough,button,Download .md
-C0654,src/lib/components/workspace/WalkthroughHeader.svelte,91,walkthrough,button,Exit walkthrough
-C0655,src/lib/karl/componentSupport.ts,61,workspace,label,Callout
-C0656,src/lib/karl/componentSupport.ts,63,workspace,label,Callout
-C0657,src/lib/karl/componentSupport.ts,65,workspace,finding,Put this text in the section’s body copy instead.
-C0658,src/lib/karl/componentSupport.ts,71,workspace,label,Accordion
-C0659,src/lib/karl/componentSupport.ts,73,workspace,label,Accordions
-C0660,src/lib/karl/componentSupport.ts,75,workspace,finding,Use an ordinary body section instead.
-C0661,src/lib/karl/componentSupport.ts,82,workspace,label,Button
-C0662,src/lib/karl/componentSupport.ts,84,workspace,label,Button
-C0663,src/lib/karl/componentSupport.ts,86,workspace,finding,Use a text link in the body copy instead.
-C0664,src/lib/karl/componentSupport.ts,93,workspace,label,Spotlight button
-C0665,src/lib/karl/componentSupport.ts,95,workspace,label,Button
-C0666,src/lib/karl/componentSupport.ts,98,workspace,finding,Use a text link in the spotlight’s copy instead.
-C0667,src/lib/karl/componentSupport.ts,105,workspace,label,Spotlight
-C0668,src/lib/karl/componentSupport.ts,107,workspace,label,Spotlight
-C0669,src/lib/karl/componentSupport.ts,109,workspace,finding,Use an ordinary body section instead.
-C0670,src/lib/karl/componentSupport.ts,117,workspace,label,Resource tile
-C0671,src/lib/karl/componentSupport.ts,119,workspace,label,Resources
-C0672,src/lib/karl/componentSupport.ts,122,workspace,finding,List these links in the body copy instead.
-C0673,src/lib/karl/componentSupport.ts,130,workspace,label,Related page
-C0674,src/lib/karl/componentSupport.ts,132,workspace,label,Related
-C0675,src/lib/karl/componentSupport.ts,134,workspace,finding,Link to this page from the body copy instead.
-C0676,src/lib/karl/componentSupport.ts,142,workspace,label,Contact section
-C0677,src/lib/karl/componentSupport.ts,144,workspace,label,Contact section
-C0678,src/lib/karl/componentSupport.ts,146,workspace,finding,Put the phone and email in the body copy instead.
-C0679,src/lib/karl/componentSupport.ts,150,workspace,label,Table
-C0680,src/lib/karl/componentSupport.ts,152,workspace,label,Tables
-C0681,src/lib/karl/componentSupport.ts,154,workspace,finding,Use a bulleted list instead.
-C0682,src/lib/karl/componentSupport.ts,160,workspace,label,Alert
-C0683,src/lib/karl/componentSupport.ts,162,workspace,label,Alert
-C0684,src/lib/karl/componentSupport.ts,164,workspace,finding,Put this message in the page’s body copy instead.
-C0685,src/lib/karl/contentTypeRules.ts,30,workspace,label,Steps
-C0686,src/lib/karl/contentTypeRules.ts,32,workspace,text,"You can add up to 15 steps, but should aim for no more than 5."
-C0687,src/lib/karl/contentTypeRules.ts,35,workspace,label,Steps
-C0688,src/lib/karl/contentTypeRules.ts,37,workspace,text,Each step has: Title* …
-C0689,src/lib/karl/contentTypeRules.ts,40,workspace,label,Choosing a content type
-C0690,src/lib/karl/contentTypeRules.ts,42,workspace,text,Transactions must be actionable. … Everything on a transaction page needs to move the user forward.
-C0691,src/lib/karl/contentTypeRules.ts,45,workspace,label,Choosing a content type
-C0692,src/lib/karl/contentTypeRules.ts,47,workspace,text,"Information — Use for: Non-actionable information or reference. If there’s something the user must do with the City, use a transaction instead."
-C0693,src/lib/karl/placement.ts,54,workspace,label,Goes into Karl
-C0694,src/lib/karl/placement.ts,55,workspace,label,goes into Karl
-C0695,src/lib/karl/placement.ts,55,workspace,label,go into Karl
-C0696,src/lib/karl/placement.ts,56,workspace,label,Mapped to Karl
-C0697,src/lib/karl/placement.ts,60,workspace,label,Needs a fix
-C0698,src/lib/karl/placement.ts,61,workspace,label,needs a fix
-C0699,src/lib/karl/placement.ts,61,workspace,label,need a fix
-C0700,src/lib/karl/placement.ts,62,workspace,label,Needs a fix
-C0701,src/lib/karl/placement.ts,63,workspace,sr-only,needs a fix
-C0702,src/lib/karl/placement.ts,66,workspace,label,Karl’s rule unconfirmed
-C0703,src/lib/karl/placement.ts,68,workspace,label,Unconfirmed
-C0704,src/lib/karl/placement.ts,72,workspace,label,Won’t carry over to Karl
-C0705,src/lib/karl/placement.ts,73,workspace,label,thing won’t carry over to Karl
-C0706,src/lib/karl/placement.ts,73,workspace,label,things won’t carry over to Karl
-C0707,src/lib/karl/placement.ts,74,workspace,label,Unmapped
-C0708,src/lib/karl/placement.ts,75,workspace,sr-only,will not carry over
-C0709,src/lib/karl/placement.ts,221,workspace,finding,Essential information · Image
-C0710,src/lib/karl/placement.ts,222,workspace,finding,Essential information · Body
-C0711,src/lib/karl/placement.ts,223,workspace,finding,Getting here · Intro
-C0712,src/lib/karl/placement.ts,224,workspace,finding,About
-C0713,src/lib/karl/placement.ts,235,workspace,finding,Primary agency
-C0714,src/lib/karl/placement.ts,236,workspace,finding,The summary under the title
-C0715,src/lib/karl/placement.ts,237,workspace,finding,Partner agencies
-C0716,src/lib/karl/placement.ts,238,workspace,finding,Contact us
-C0717,src/lib/karl/placement.ts,250,workspace,finding,Services · Subsection
-C0718,src/lib/karl/placement.ts,251,workspace,finding,Resources · Subsection
-C0719,src/lib/karl/placement.ts,255,workspace,finding,Spotlight block
-C0720,src/lib/karl/placement.ts,256,workspace,finding,Services block
-C0721,src/lib/karl/placement.ts,257,workspace,finding,Resources block
-C0722,src/lib/karl/placement.ts,258,workspace,finding,Content block
-C0723,src/lib/karl/placement.ts,273,workspace,finding,Body · Heading
-C0724,src/lib/karl/placement.ts,274,workspace,finding,Body
-C0725,src/lib/karl/placement.ts,275,workspace,finding,Table
-C0726,src/lib/karl/placement.ts,281,workspace,finding,Step ${n} · Title
-C0727,src/lib/karl/placement.ts,282,workspace,finding,Step ${n} · Step description
-C0728,src/lib/karl/placement.ts,283,workspace,finding,Step ${n} · Transaction link
-C0729,src/lib/karl/placement.ts,284,workspace,finding,Step ${n}
-C0730,src/lib/karl/placement.ts,289,workspace,finding,Section ${n} · Section title
-C0731,src/lib/karl/placement.ts,290,workspace,finding,Section ${n} · Text
-C0732,src/lib/karl/placement.ts,291,workspace,finding,Section ${n} · Button link
-C0733,src/lib/karl/placement.ts,292,workspace,finding,Section ${n} · Button link (URL)
-C0734,src/lib/karl/placement.ts,293,workspace,finding,Section ${n} · Text (after the button)
-C0735,src/lib/karl/placement.ts,294,workspace,finding,Section ${n} · Callout
-C0736,src/lib/karl/placement.ts,295,workspace,finding,Section ${n}
-C0737,src/lib/karl/placement.ts,297,workspace,finding,Title
-C0738,src/lib/karl/placement.ts,298,workspace,finding,Text
-C0739,src/lib/karl/placement.ts,300,workspace,finding,Item ${Number(card[1]) + 1}
-C0740,src/lib/karl/placement.ts,301,workspace,finding,Callout
-C0741,src/lib/karl/placement.ts,311,workspace,finding,${/^[aeiou]/i.test(type) ? 'an' : 'a'} ${type} page
-C0742,src/lib/karl/placement.ts,429,workspace,finding,under ${rule.max}
-C0743,src/lib/karl/placement.ts,429,workspace,finding,${rule.max} or fewer
-C0744,src/lib/karl/placement.ts,430,workspace,finding,${what} is ${text.length} characters; Karl wants ${limit}.
-C0745,src/lib/karl/placement.ts,482,workspace,finding,No Karl panel on this page type takes this section.
-C0746,src/lib/karl/placement.ts,488,workspace,finding,Karl’s field map does not document this mapping; the editor should check it before saving.
-C0747,src/lib/karl/placement.ts,500,workspace,finding,Karl has no ${rule.label.toLowerCase()} on ${aPage(type)}. ${rule.instead}
-C0748,src/lib/karl/placement.ts,509,workspace,finding,"This page type’s only related field takes Location pages, so these links go into ${panelLabel(type, claimant)} instead."
-C0749,src/lib/karl/placement.ts,510,workspace,finding,"This page type has no Related panel, so these links go into ${panelLabel(type, claimant)} instead."
-C0750,src/lib/karl/placement.ts,525,workspace,finding,This page has ${count} ${rule.block} blocks; Karl allows ${rule.max} on a ${type} page.
-C0751,src/lib/karl/placement.ts,536,workspace,finding,This page has ${judged.count} steps; Karl allows up to ${judged.limit}.
-C0752,src/lib/karl/placement.ts,554,workspace,finding,This table has ${columns} columns; Karl says tables work best with ${rule.target} or fewer.
-C0753,src/lib/karl/placement.ts,562,workspace,label,${rule.block} block
-C0754,src/lib/karl/placement.ts,564,workspace,finding,This page has ${count} ${noun}s; Karl suggests no more than ${rule.target}.
-C0755,src/lib/karl/placement.ts,576,workspace,finding,This page has ${judged.count} steps; Karl suggests aiming for no more than ${judged.target}.
-C0756,src/lib/karl/placement.ts,586,workspace,finding,"${untitled.map((i) => `Step ${i + 1}`).join(', ')} ${untitled.length === 1 ? 'has' : 'have'} no title; Karl requires one on every step."
-C0757,src/lib/karl/placement.ts,598,workspace,finding,"Karl always shows the heading “${rule.heading}” here, so “${heading}” will not appear."
-C0758,src/lib/karl/placement.ts,657,workspace,label,Heading
-C0759,src/lib/karl/placement.ts,662,workspace,label,${label} · Block ${Number(ttk[1]) + 1} · ${ttk[2] === 'label' ? 'Title' : 'Text'}
-C0760,src/lib/karl/placement.ts,681,workspace,finding,Still holds PLACEHOLDER text.
-C0761,src/lib/karl/placement.ts,682,workspace,finding,Button link goes nowhere ('#').
-C0762,src/lib/karl/placement.ts,688,workspace,finding,Karl has no callout on ${aPage(type)}. ${COMPONENT_SUPPORT.callout.instead}
-C0763,src/lib/karl/placement.ts,694,workspace,finding,Button text
-C0764,src/lib/karl/placement.ts,710,workspace,finding,Title
-C0765,src/lib/karl/placement.ts,710,workspace,finding,Description
-C0766,src/lib/karl/placement.ts,714,workspace,finding,Cost
-C0767,src/lib/karl/placement.ts,720,workspace,finding,The page has ${thingsToKnow} Things to know; Karl recommends no more than ${rule.max}.
-C0768,src/lib/karl/placement.ts,726,workspace,finding,Button text
-C0769,src/lib/karl/placement.ts,742,workspace,finding,Accordion title
-C0770,src/lib/karl/placement.ts,816,workspace,label,Choose page
-C0771,src/lib/karl/placement.ts,857,workspace,heading,What to know
-C0772,src/lib/karl/placement.ts,906,workspace,finding,${sections.length} ${sections.length === 1 ? 'section goes' : 'sections go'} into Karl.
-C0773,src/lib/karl/placement.ts,917,workspace,finding,${fixes} ${fixes === 1 ? 'detail needs' : 'details need'} a fix
-C0774,src/lib/karl/placement.ts,918,workspace,finding,${doubts} ${doubts === 1 ? 'detail is' : 'details are'} unconfirmed
-C0775,src/lib/karl/readinessRows.ts,42,workspace,finding,Populated
-C0776,src/lib/karl/readinessRows.ts,43,workspace,finding,AI-drafted
-C0777,src/lib/karl/readinessRows.ts,94,workspace,label,Title / H1
-C0778,src/lib/karl/readinessRows.ts,108,workspace,label,Summary / Lead
-C0779,src/lib/karl/readinessRows.ts,121,workspace,label,What to know
-C0780,src/lib/karl/schema.ts,152,workspace,label,Title
-C0781,src/lib/karl/schema.ts,154,workspace,text,"Titles should be less than 65 characters, as search results cut off longer titles."
-C0782,src/lib/karl/schema.ts,164,workspace,label,Description
-C0783,src/lib/karl/schema.ts,166,workspace,text,You have up to 110 characters.
-C0784,src/lib/karl/schema.ts,173,workspace,label,Button
-C0785,src/lib/karl/schema.ts,180,workspace,text,"You can add a button as part of a Spotlight on: Agency, Campaign, Report. … Buttons can only be 25 characters long."
-C0786,src/lib/karl/schema.ts,185,workspace,label,URLs
-C0787,src/lib/karl/schema.ts,207,workspace,text,Transaction - sf.gov/[slug]
-C0788,src/lib/karl/schema.ts,211,workspace,finding,Supporting information
-C0789,src/lib/karl/schema.ts,219,workspace,label,Cost description
-C0790,src/lib/karl/schema.ts,224,workspace,label,"Live Transaction form (field map, E1)"
-C0791,src/lib/karl/schema.ts,226,workspace,text,"All five cost radio variants end at the same ""Cost description"" rich text field, capped at 120 characters."
-C0792,src/lib/karl/schema.ts,236,workspace,label,What to know before you start section - Cost and Things to know
-C0793,src/lib/karl/schema.ts,238,workspace,text,"We recommend keeping it brief and no more than 2 items, if you can."
-C0794,src/lib/karl/schema.ts,245,workspace,heading,What to do
-C0795,src/lib/karl/schema.ts,248,workspace,label,What to do section on a Transaction page
-C0796,src/lib/karl/schema.ts,250,workspace,text,"You cannot remove or change the heading ""What to do."" It is hard-coded in the CMS."
-C0797,src/lib/karl/schema.ts,257,workspace,label,Button link
-C0798,src/lib/karl/schema.ts,264,workspace,text,Buttons can only be 25 characters long.
-C0799,src/lib/karl/schema.ts,271,workspace,label,Title
-C0800,src/lib/karl/schema.ts,278,workspace,text,Title of the Accordion section: up to 65 characters
-C0801,src/lib/karl/schema.ts,288,workspace,finding,sf.gov/[slug] or sf.gov/information/[slug]
-C0802,src/lib/karl/schema.ts,291,workspace,label,URLs; Information
-C0803,src/lib/karl/schema.ts,293,workspace,text,"URLs page: ""Information - sf.gov/[slug]"". Information page: ""URL sf.gov/information/title-of-page""."
-C0804,src/lib/karl/schema.ts,303,workspace,finding,sf.gov/[slug] or sf.gov/resource/[year]/[slug]
-C0805,src/lib/karl/schema.ts,306,workspace,label,URLs; Resource Collection
-C0806,src/lib/karl/schema.ts,308,workspace,text,"URLs page: ""Resource Collection - sf.gov/[slug]"". Resource Collection page: ""URL sf.gov/resource/year/title-of-resource""."
-C0807,src/lib/karl/schema.ts,319,workspace,finding,sf.gov/[slug] or sf.gov/step-by-step/[slug]
-C0808,src/lib/karl/schema.ts,322,workspace,label,URLs; Step by step
-C0809,src/lib/karl/schema.ts,324,workspace,text,"URLs page: ""Step by step - sf.gov/[slug]"". Step by step page: ""URL sf.gov/step-by-step/title-of-step-by-step""."
-C0810,src/lib/karl/schema.ts,347,workspace,label,Title
-C0811,src/lib/karl/schema.ts,357,workspace,label,How a Step by step page works
-C0812,src/lib/karl/schema.ts,359,workspace,text,Each step can link to one or no transaction on SF.gov.
-C0813,src/lib/karl/schema.ts,367,workspace,finding,Karl’s own pages disagree on whether this page then shows up on that Topic page automatically.
-C0814,src/lib/karl/schema.ts,370,workspace,label,How a Step by step page works; Topic; Topics
-C0815,src/lib/karl/schema.ts,372,workspace,text,"Step by step page: ""You can add a topic, but the step by step will not automatically show on the topic page."" Topic page: ""Transaction and step by step pages tagged to the topic will automatically appear under the heading More services."""
-C0816,src/lib/karl/schema.ts,382,workspace,finding,sf.gov/about-[department] or sf.gov/departments/[department]/about
-C0817,src/lib/karl/schema.ts,385,workspace,label,URLs; About
-C0818,src/lib/karl/schema.ts,387,workspace,text,"URLs page: ""About - sf.gov/about-[department name]"". About page: ""Url structure sf.gov/departments/name-of-department/about""."
-C0819,src/lib/karl/schema.ts,395,workspace,finding,"Karl adds a button to this department’s Agency page that links here automatically, once this page is tagged with that Agency."
-C0820,src/lib/karl/schema.ts,398,workspace,label,How an About page works
-C0821,src/lib/karl/schema.ts,400,workspace,text,Create an About page and tag an existing Agency. A button linking to the About page will automatically be added from the About section of that Agency page.
-C0822,src/lib/karl/schema.ts,410,workspace,finding,About pages don’t take images. Put an organization chart on a separate Information page and link to it.
-C0823,src/lib/karl/schema.ts,413,workspace,label,Information (About page)
-C0824,src/lib/karl/schema.ts,415,workspace,text,"If you have an image of an organizational chart, add that to the info page of your division. About pages don't take images."
-C0825,src/lib/karl/schema.ts,425,workspace,finding,sf.gov/[slug] or sf.gov/location/[slug]
-C0826,src/lib/karl/schema.ts,428,workspace,label,URLs; Location
-C0827,src/lib/karl/schema.ts,430,workspace,text,"URLs page: ""Location - sf.gov/[slug]"". Location page: ""URL sf.gov/location/name-of-location""."
-C0828,src/lib/karl/schema.ts,434,workspace,finding,Location
-C0829,src/lib/karl/schema.ts,438,workspace,finding,"A Location’s address and opening hours come from its Address snippet (street, city, state, ZIP, and hours and days open), not from text typed on the page."
-C0830,src/lib/karl/schema.ts,441,workspace,label,How a Location page works; Address
-C0831,src/lib/karl/schema.ts,443,workspace,text,"How a Location page works: ""Locations are based on an Address"". Address: ""Line 1 (required) … City (required) … State (required) … Zip (required) … Hours and days open""."
-C0832,src/lib/karl/schema.ts,450,workspace,finding,"Karl’s guide also lists Parking, Accessibility, Public transportation, Accordions and Additional location info. Where they sit on the editing form has never been recorded, so this page does not place anything in them."
-C0833,src/lib/karl/schema.ts,453,workspace,label,How a Location page works; field map U26
-C0834,src/lib/karl/schema.ts,455,workspace,text,"Sections: … Getting here, Intro, Parking, Accessibility, Public transportation, Accordions, … Additional location info … (the E2 capture lists none of these five as a field)."
-C0835,src/lib/karl/schema.ts,465,workspace,label,Title
-C0836,src/lib/karl/schema.ts,472,workspace,text,Title … 30 characters maximum.
-C0837,src/lib/karl/schema.ts,477,workspace,label,Description
-C0838,src/lib/karl/schema.ts,484,workspace,text,Description … 120 characters maximum.
-C0839,src/lib/karl/schema.ts,493,workspace,label,Section
-C0840,src/lib/karl/schema.ts,495,workspace,finding,"Karl puts Intro under “Getting here”, which is for transportation and getting to the location; check this text belongs there."
-C0841,src/lib/karl/schema.ts,498,workspace,label,Getting here
-C0842,src/lib/karl/schema.ts,500,workspace,text,"Basic information about transportation and getting to the location. The ""Getting here"" subheading cannot be changed. … Intro, Parking, Accessibility, Public transportation, Accordions (write your own)"
-C0843,src/lib/karl/schema.ts,510,workspace,finding,sf.gov/department-[slug] or sf.gov/departments/[slug]
-C0844,src/lib/karl/schema.ts,513,workspace,label,URLs; Agency
-C0845,src/lib/karl/schema.ts,515,workspace,text,"URLs page: ""Agency - sf.gov/department-[slug]"". Agency page: ""URL structure sf.gov/departments/title-of-department""."
-C0846,src/lib/karl/schema.ts,529,workspace,finding,Karl’s own pages disagree on whether an Agency page can show resource tiles; its editing form offers a list of links here.
-C0847,src/lib/karl/schema.ts,532,workspace,label,Resources; Resources on an Agency page
-C0848,src/lib/karl/schema.ts,534,workspace,text,"Resources page: ""5 content types support resource tiles"" — then lists About, Campaign, Resource collection, Topic. Resources on an Agency page: ""Add a subsection Title … Add an SF.gov page or External link""."
-C0849,src/lib/karl/schema.ts,544,workspace,finding,sf.gov/[slug] or sf.gov/reports/[month-year]/[slug]
-C0850,src/lib/karl/schema.ts,547,workspace,label,URLs; Report
-C0851,src/lib/karl/schema.ts,549,workspace,text,"URLs page: ""Report - sf.gov/[slug]"". Report page: ""URL sf.gov/reports/month-year/title-of-report""."
-C0852,src/lib/karl/schema.ts,564,workspace,label,How a Report page works
-C0853,src/lib/karl/schema.ts,566,workspace,text,Tables work best with 3 or fewer columns.
-C0854,src/lib/karl/schema.ts,573,workspace,finding,Text in tables is not machine translated into SF.gov’s other languages.
-C0855,src/lib/karl/schema.ts,578,workspace,text,Text in tables is not machine translated.
-C0856,src/lib/karl/schema.ts,590,workspace,label,URLs; Campaign
-C0857,src/lib/karl/schema.ts,592,workspace,text,"URLs page: ""Campaign - sf.gov/[slug]"". Campaign page: ""URL sf.gov/title-of-campaign""."
-C0858,src/lib/karl/schema.ts,607,workspace,label,Accordions on a Campaign page
-C0859,src/lib/karl/schema.ts,609,workspace,text,"Ideally, you should have a maximum of 5 accordions."
-C0860,src/lib/karl/schema.ts,620,workspace,finding,"Karl’s guide to Campaign pages does not list a Contact us section, though the editing form has one."
-C0861,src/lib/karl/schema.ts,623,workspace,label,How a Campaign page works
-C0862,src/lib/karl/schema.ts,625,workspace,text,"Create a Campaign page. You'll have the following sections: Title, Primary agency, Logo, Background header image, Color theme, Spotlight 1, Top facts, Additional content, Spotlight 2, About, Partner agencies, Related"
-C0863,src/lib/karl/schema.ts,635,workspace,finding,sf.gov/topic-[slug] or sf.gov/topics/[slug]
-C0864,src/lib/karl/schema.ts,638,workspace,label,URLs; Topic
-C0865,src/lib/karl/schema.ts,640,workspace,text,"URLs page: ""Topic - sf.gov/topic-[slug]"". Topic page: ""URL sf.gov/topics/name-of-topic""."
-C0866,src/lib/karl/schema.ts,648,workspace,finding,"Only SF.gov Digital Services can create a new Topic page. HHVC can draft this one, but not publish it."
-C0867,src/lib/karl/schema.ts,651,workspace,label,Topic
-C0868,src/lib/karl/schema.ts,653,workspace,text,Only DS can make new topics.
-C0869,src/lib/karl/schema.ts,660,workspace,finding,Page content
-C0870,src/lib/karl/schema.ts,673,workspace,text,"Report, Profile, and Topic only allow 1 spotlight."
-C0871,src/lib/karl/schema.ts,678,workspace,label,Spotlight button
-C0872,src/lib/karl/schema.ts,679,workspace,finding,Karl’s own pages disagree on whether a Topic page’s spotlight can have a button.
-C0873,src/lib/karl/schema.ts,682,workspace,label,Button; Spotlight
-C0874,src/lib/karl/schema.ts,684,workspace,text,"Button page: ""You can add a button as part of a Spotlight on: Agency, Campaign, Report"" (Topic not listed). Spotlight page: ""You have the option to add a button in the spotlight"" (no restriction)."
-C0875,src/lib/karl/schema.ts,689,workspace,label,Services
-C0876,src/lib/karl/schema.ts,691,workspace,finding,"Karl’s own pages disagree on whether tagged service pages are listed here automatically, under “More services”."
-C0877,src/lib/karl/schema.ts,694,workspace,label,Topic; How a Step by step page works
-C0878,src/lib/karl/schema.ts,696,workspace,text,"Topic page: ""Transaction and step by step pages tagged to the topic will automatically appear under the heading More services."" Step by step page: ""You can add a topic, but the step by step will not automatically show on the topic page."""
-C0879,src/lib/karl/sitemap.ts,162,workspace,finding,Unknown
-C0880,src/lib/karl/walkthrough.ts,78,walkthrough,finding,## Saved edits that need a decision
-C0881,src/lib/karl/walkthrough.ts,81,walkthrough,finding,- **Expired** \`${e.fieldId}\` — the base copy changed after this was saved.
-C0882,src/lib/karl/walkthrough.ts,82,walkthrough,finding,- Saved wording: ${e.accepted}
-C0883,src/lib/karl/walkthrough.ts,83,walkthrough,finding,- Base copy now: ${e.base}
-C0884,src/lib/karl/walkthrough.ts,85,walkthrough,finding,- **Orphaned** \`${e.fieldId}\` — this field is no longer on the page.
-C0885,src/lib/karl/walkthrough.ts,86,walkthrough,finding,- Saved wording: ${e.accepted}
-C0886,src/routes/+layout.svelte,28,shared,title,HHVC mockup review
-C0887,src/routes/+layout.svelte,29,shared,text,"noindex, nofollow"
-C0888,src/routes/+page.svelte,40,landing,text,Start
-C0889,src/routes/+page.svelte,40,landing,text,Continue
-C0890,src/routes/+page.svelte,158,landing,heading,HHVC mockup review
-C0891,src/routes/+page.svelte,163,landing,text,"Proposed SF.gov pages for Healthy Housing and Vector Control, shown the way they would appear on SF.gov."
-C0892,src/routes/+page.svelte,185,landing,button,Propose a page
-C0893,src/routes/+page.svelte,230,landing,label,Checking your session…
-C0894,src/routes/+page.svelte,231,landing,label,Loading your progress…
-C0895,src/routes/+page.svelte,262,landing,heading,Propose a new page
-C0896,src/routes/+page.svelte,268,landing,aria-label,Close panel
-C0897,src/routes/api/ai/generate/+server.ts,24,errors,message,Invalid ${field}: ${issue.message}
-C0898,src/routes/api/ai/generate/+server.ts,35,errors,message,Generation timed out.
-C0899,src/routes/api/ai/generate/+server.ts,37,errors,message,Request cancelled
-C0900,src/routes/api/ai/generate/+server.ts,38,errors,message,Generation timed out.
-C0901,src/routes/api/ai/generate/+server.ts,41,errors,message,The model provider returned ${err.status}.
-C0902,src/routes/api/ai/generate/+server.ts,47,errors,message,Internal Server Error
-C0903,src/routes/api/ai/generate/+server.ts,64,errors,message,AI assistance is not configured on this server.
-C0904,src/routes/api/ai/generate/+server.ts,82,errors,message,AI assistance is not configured on this server.
-C0905,src/routes/api/ai/generate/+server.ts,104,errors,message,"Task ""${input.task}"" is not supported."
-C0906,src/routes/api/invite/+server.ts,44,errors,message,That does not look like an email address
-C0907,src/routes/api/invite/+server.ts,88,errors,message,That address already has an account.
-C0908,src/routes/api/invite/+server.ts,98,errors,message,The invite service is misconfigured for this deploy.
-C0909,src/routes/api/invite/+server.ts,107,errors,message,${inviteError.message} — this project’s hourly email cap is shared with sign-in links. Wait and try again.
-C0910,src/routes/api/invite/+server.ts,129,errors,message,Supabase returned no invite link.
-C0911,src/routes/api/invite/+server.ts,148,errors,message,Invite failed
-C0912,src/routes/api/invite/+server.ts,148,errors,message,Could not create the invite link
-C0913,src/routes/api/pages/+server.ts,66,errors,message,description is required
-C0914,src/routes/api/pages/+server.ts,69,errors,message,description must be at most ${MAX_DESCRIPTION_CHARS} characters
-C0915,src/routes/api/pages/+server.ts,83,errors,message,There is no review to add a page to
-C0916,src/routes/api/pages/+server.ts,115,errors,message,Draft create failed
-C0917,src/routes/api/pages/+server.ts,143,errors,message,path must be the id of a page in the mockups
-C0918,src/routes/api/pages/+server.ts,157,errors,message,There is no review to add a page to
-C0919,src/routes/api/pages/+server.ts,182,errors,message,Page add failed
-C0920,src/routes/api/pages/+server.ts,194,errors,message,id must be a draft id
-C0921,src/routes/api/pages/+server.ts,197,errors,message,"failed, when present, must be true"
-C0922,src/routes/api/pages/+server.ts,200,errors,message,content must be an object
-C0923,src/routes/api/pages/+server.ts,212,errors,message,content.sections must be an array of objects
-C0924,src/routes/api/pages/+server.ts,215,errors,message,valid must be a boolean
-C0925,src/routes/api/pages/+server.ts,221,errors,message,issues must be an array of strings
-C0926,src/routes/api/pages/+server.ts,224,errors,message,model must be a string
-C0927,src/routes/api/pages/+server.ts,229,errors,message,A failed draft cannot carry content
-C0928,src/routes/api/pages/+server.ts,232,errors,message,content is required unless failed is true
-C0929,src/routes/api/pages/+server.ts,255,errors,message,No such draft
-C0930,src/routes/api/pages/+server.ts,259,errors,message,Draft update failed
-C0931,src/routes/login/+page.svelte,150,auth,message,That invitation did not send.
-C0932,src/routes/login/+page.svelte,161,auth,message,That invitation did not send. Check your connection and try again.
-C0933,src/routes/login/+page.svelte,181,auth,message,Could not copy it — select the link and copy it by hand.
-C0934,src/routes/login/+page.svelte,187,auth,title,Sign in · HHVC mockup review
-C0935,src/routes/login/+page.svelte,194,auth,heading,Sign in
-C0936,src/routes/login/+page.svelte,197,auth,text,You are signed in.
-C0937,src/routes/login/+page.svelte,198,auth,title,Signed in
-C0938,src/routes/login/+page.svelte,199,auth,text,Edits you make will be saved and attributed to your account.
-C0939,src/routes/login/+page.svelte,202,auth,button,Go to the review queue
-C0940,src/routes/login/+page.svelte,203,auth,button,Sign out
-C0941,src/routes/login/+page.svelte,207,auth,heading,Invite a reviewer
-C0942,src/routes/login/+page.svelte,219,auth,title,Send this link to {invitedTo}
-C0943,src/routes/login/+page.svelte,220,auth,text,Anyone with this link signs in as them. It works once and then expires — treat it like a password.
-C0944,src/routes/login/+page.svelte,235,auth,button,Copied
-C0945,src/routes/login/+page.svelte,235,auth,button,Copy link
-C0946,src/routes/login/+page.svelte,246,auth,title,That did not work
-C0947,src/routes/login/+page.svelte,253,auth,label,Email address
-C0948,src/routes/login/+page.svelte,254,auth,text,You will get a link to send them yourself — no email goes out. Anyone you invite can edit copy and change review decisions on every page.
-C0949,src/routes/login/+page.svelte,258,auth,placeholder,colleague@sfgov.org
-C0950,src/routes/login/+page.svelte,265,auth,button,Creating…
-C0951,src/routes/login/+page.svelte,265,auth,button,Create invite link
-C0952,src/routes/login/+page.svelte,271,auth,title,Check your email
-C0953,src/routes/login/+page.svelte,272,auth,text,If
-C0954,src/routes/login/+page.svelte,272,auth,text,"has an account, a sign-in link is on its way. Open it on this device — the link carries the session, so it has to land in this browser. Reviewers are invited, so ask for an invitation if nothing arrives."
-C0955,src/routes/login/+page.svelte,278,auth,button,Use a different address
-C0956,src/routes/login/+page.svelte,283,auth,text,Reviewers sign in with a link sent by email — there is no password. You can read every mockup without signing in; an account is what lets your edits be saved.
-C0957,src/routes/login/+page.svelte,289,auth,title,That did not send
-C0958,src/routes/login/+page.svelte,295,auth,label,Email address
-C0959,src/routes/login/+page.svelte,296,auth,text,Use the address your invitation was sent to.
-C0960,src/routes/login/+page.svelte,300,auth,placeholder,you@sfgov.org
-C0961,src/routes/login/+page.svelte,307,auth,button,Sending…
-C0962,src/routes/login/+page.svelte,307,auth,button,Email me a sign-in link
-C0963,src/routes/review/+error.svelte,7,errors,message,Something went wrong.
-C0964,src/routes/review/+error.svelte,12,errors,title,{$page.status === 404 ? 'Page not found' : `Error ${$page.status}`} · HHVC mockup review
-C0965,src/routes/review/+error.svelte,35,errors,heading,Page not found
-C0966,src/routes/review/+error.svelte,35,errors,heading,Error ${$page.status}
-C0967,src/routes/review/+layout.svelte,296,workspace,message,Could not sign out. Try again.
-C0968,src/routes/review/+layout.svelte,350,workspace,label,Fit to pane
-C0969,src/routes/review/+layout.svelte,351,workspace,label,"Desktop width, 1024px"
-C0970,src/routes/review/+layout.svelte,352,workspace,label,"Tablet width, 768px"
-C0971,src/routes/review/+layout.svelte,353,workspace,label,"Phone width, 390px"
-C0972,src/routes/review/+layout.svelte,488,workspace,sr-only,{review.decided} of {review.total} decided
-C0973,src/routes/review/+layout.svelte,519,workspace,aria-label,Close queue
-C0974,src/routes/review/+layout.svelte,519,workspace,aria-label,Close review panel
-C0975,src/routes/review/+layout.svelte,536,workspace,text,Skip to review panel
-C0976,src/routes/review/+layout.svelte,546,workspace,aria-label,Review queue
-C0977,src/routes/review/+layout.svelte,574,workspace,text,All pages
-C0978,src/routes/review/+layout.svelte,580,workspace,title,Close queue
-C0979,src/routes/review/+layout.svelte,580,workspace,title,Collapse queue
-C0980,src/routes/review/+layout.svelte,581,workspace,aria-label,Close queue
-C0981,src/routes/review/+layout.svelte,581,workspace,aria-label,Collapse queue
-C0982,src/routes/review/+layout.svelte,605,workspace,button,Sign out
-C0983,src/routes/review/+layout.svelte,621,workspace,button,Site map
-C0984,src/routes/review/+layout.svelte,635,workspace,button,Export review data
-C0985,src/routes/review/+layout.svelte,668,workspace,aria-live,Viewing signed out.
-C0986,src/routes/review/+layout.svelte,668,workspace,aria-live,"You can read every mockup, but editing is disabled because edits cannot be saved without an account."
-C0987,src/routes/review/+layout.svelte,670,workspace,aria-live,Sign in
-C0988,src/routes/review/+layout.svelte,670,workspace,aria-live,to edit.
-C0989,src/routes/review/+layout.svelte,700,workspace,aria-label,Page toolbar
-C0990,src/routes/review/+layout.svelte,718,workspace,button,Queue
-C0991,src/routes/review/+layout.svelte,738,workspace,title,All pages
-C0992,src/routes/review/+layout.svelte,739,workspace,aria-label,All pages
-C0993,src/routes/review/+layout.svelte,748,workspace,title,Open the page queue ({QUEUE_KEY})
-C0994,src/routes/review/+layout.svelte,753,workspace,sr-only,Queue
-C0995,src/routes/review/+layout.svelte,766,workspace,button,Review
-C0996,src/routes/review/+layout.svelte,780,workspace,aria-label,Previous page: {titleOf(prevPath)}
-C0997,src/routes/review/+layout.svelte,781,workspace,title,Previous page: {titleOf(prevPath)}
-C0998,src/routes/review/+layout.svelte,799,workspace,aria-label,Next page: {titleOf(nextPath)}
-C0999,src/routes/review/+layout.svelte,800,workspace,title,Next page: {titleOf(nextPath)}
-C1000,src/routes/review/+layout.svelte,842,workspace,aria-live,{unsavedCount} unsaved {unsavedCount === 1 ? 'change' : 'changes'}
-C1001,src/routes/review/+layout.svelte,853,workspace,title,Rendered at {frameWidth}px: the sf.gov {previewBand( frameWidth ).toLowerCase()} layout
-C1002,src/routes/review/+layout.svelte,871,workspace,aria-label,Mockup preview width
-C1003,src/routes/review/+layout.svelte,895,workspace,aria-label,Present
-C1004,src/routes/review/+layout.svelte,897,workspace,title,Stop presenting: show the review controls again
-C1005,src/routes/review/+layout.svelte,898,workspace,title,Present: hide the review controls and show the page full size
-C1006,src/routes/review/+layout.svelte,915,workspace,aria-label,More
-C1007,src/routes/review/+layout.svelte,916,workspace,title,"Site map, export and account"
-C1008,src/routes/review/+layout.svelte,933,workspace,button,Site map
-C1009,src/routes/review/+layout.svelte,944,workspace,button,Export review data
-C1010,src/routes/review/+layout.svelte,959,workspace,button,Sign out
-C1011,src/routes/review/+layout.svelte,982,workspace,text,Karl fields shown
-C1012,src/routes/review/+layout.svelte,983,workspace,button,Hide
-C1013,src/routes/review/+layout.svelte,1014,workspace,aria-label,Mockup preview
-C1014,src/routes/review/+layout.svelte,1068,workspace,aria-live,Karl outline:
-C1015,src/routes/review/+layout.svelte,1071,workspace,aria-live,Before you start:
-C1016,src/routes/review/+layout.svelte,1093,workspace,aria-label,Review panel
-C1017,src/routes/review/+layout.svelte,1106,workspace,title,Expand review panel
-C1018,src/routes/review/+layout.svelte,1107,workspace,aria-label,Expand review panel
-C1019,src/routes/review/+layout.svelte,1118,workspace,aria-label,Decision: {statusLabel}
-C1020,src/routes/review/+layout.svelte,1119,workspace,title,Decision: {statusLabel}
-C1021,src/routes/review/+layout.svelte,1131,workspace,aria-label,{unsavedCount} unsaved {unsavedCount === 1 ? 'change' : 'changes'}
-C1022,src/routes/review/+layout.svelte,1144,workspace,label,Close review panel
-C1023,src/routes/review/+layout.svelte,1145,workspace,label,Collapse review panel
-C1024,src/routes/review/[slug]/+page.svelte,16,workspace,title,${pageData.title} · HHVC mockup review
-C1025,src/routes/review/[slug]/+page.svelte,16,workspace,title,HHVC mockup review
-C1026,src/routes/review/[slug]/+page.ts,26,errors,message,No mockup page at /review/${params.slug}
-C1027,src/routes/review/draft/[id]/+page.svelte,18,drafts,title,Draft: ${draft.title} · HHVC mockup review
-C1028,src/routes/review/draft/[id]/+page.svelte,18,drafts,title,Draft · HHVC mockup review
-C1029,src/routes/review/draft/[id]/+page.svelte,32,drafts,text,"Loading draft… If this stays, the draft was not found."
-C1030,src/routes/review/draft/[id]/+page.ts,15,drafts,message,No draft at /review/draft/${params.id}
+C0443,src/lib/components/workspace/FieldsPanel.svelte,32,workspace,label,Shorten
+C0444,src/lib/components/workspace/FieldsPanel.svelte,125,workspace,heading,{otherUnsavedChanges.length} unsaved {otherUnsavedChanges.length === 1 ? 'change' : 'changes'}
+C0445,src/lib/components/workspace/FieldsPanel.svelte,138,workspace,aria-live,Someone else saved this field after you started. Saving replaces their wording.
+C0446,src/lib/components/workspace/FieldsPanel.svelte,149,workspace,aria-label,Edit {name} again
+C0447,src/lib/components/workspace/FieldsPanel.svelte,150,workspace,button,Edit
+C0448,src/lib/components/workspace/FieldsPanel.svelte,156,workspace,aria-label,Discard the change to {name}
+C0449,src/lib/components/workspace/FieldsPanel.svelte,158,workspace,button,Discard
+C0450,src/lib/components/workspace/FieldsPanel.svelte,163,workspace,aria-label,Save the change to {name}
+C0451,src/lib/components/workspace/FieldsPanel.svelte,167,workspace,button,Saving…
+C0452,src/lib/components/workspace/FieldsPanel.svelte,167,workspace,button,Save
+C0453,src/lib/components/workspace/FieldsPanel.svelte,177,workspace,aria-live,{changesElsewhere} unsaved {changesElsewhere === 1 ? 'change is' : 'changes are'} waiting on other pages. They are still there when you go back.
+C0454,src/lib/components/workspace/FieldsPanel.svelte,183,workspace,text,Click any piece of copy on the mockup to edit or rewrite it.
+C0455,src/lib/components/workspace/FieldsPanel.svelte,190,workspace,text,{selected.length} {selected.length === 1 ? 'field' : 'fields'} selected
+C0456,src/lib/components/workspace/FieldsPanel.svelte,199,workspace,button,Clear
+C0457,src/lib/components/workspace/FieldsPanel.svelte,203,workspace,aria-label,Selected fields
+C0458,src/lib/components/workspace/FieldsPanel.svelte,229,workspace,sr-only,Enter saves. Escape cancels.
+C0459,src/lib/components/workspace/FieldsPanel.svelte,241,workspace,aria-live,Someone else saved this field after you started. Saving replaces their wording.
+C0460,src/lib/components/workspace/FieldsPanel.svelte,251,workspace,aria-label,Expired wording for {field.name}
+C0461,src/lib/components/workspace/FieldsPanel.svelte,254,workspace,text,Expired.
+C0462,src/lib/components/workspace/FieldsPanel.svelte,254,workspace,text,The base copy changed after this wording was saved.
+C0463,src/lib/components/workspace/FieldsPanel.svelte,258,workspace,text,Base copy now:
+C0464,src/lib/components/workspace/FieldsPanel.svelte,262,workspace,text,Or edit it above.
+C0465,src/lib/components/workspace/FieldsPanel.svelte,268,workspace,button,Use the base copy
+C0466,src/lib/components/workspace/FieldsPanel.svelte,274,workspace,button,Re-confirm wording
+C0467,src/lib/components/workspace/FieldsPanel.svelte,282,workspace,text,Enter to save · Esc to cancel
+C0468,src/lib/components/workspace/FieldsPanel.svelte,288,workspace,aria-label,Cancel the change to {field.name}
+C0469,src/lib/components/workspace/FieldsPanel.svelte,290,workspace,button,Cancel
+C0470,src/lib/components/workspace/FieldsPanel.svelte,295,workspace,aria-label,Save the change to {field.name}
+C0471,src/lib/components/workspace/FieldsPanel.svelte,299,workspace,button,Saving…
+C0472,src/lib/components/workspace/FieldsPanel.svelte,299,workspace,button,Save
+C0473,src/lib/components/workspace/FieldsPanel.svelte,311,workspace,text,{stale.length} {stale.length === 1 ? 'selection is' : 'selections are'} no longer on this page and will be ignored.
+C0474,src/lib/components/workspace/FieldsPanel.svelte,322,workspace,text,Unverified copy
+C0475,src/lib/components/workspace/FieldsPanel.svelte,325,workspace,text,"{unverified.length} {unverified.length === 1 ? 'field has' : 'fields have'} no confirmed source. HHVC has to confirm the facts before this ships, whatever the wording."
+C0476,src/lib/components/workspace/FieldsPanel.svelte,338,workspace,aria-label,Assistant recommendation
+C0477,src/lib/components/workspace/FieldsPanel.svelte,341,workspace,text,What to change
+C0478,src/lib/components/workspace/FieldsPanel.svelte,350,workspace,button,Reading…
+C0479,src/lib/components/workspace/FieldsPanel.svelte,350,workspace,button,Ask
+C0480,src/lib/components/workspace/FieldsPanel.svelte,356,workspace,text,Ask the assistant what it would change about the selected copy before rewriting it.
+C0481,src/lib/components/workspace/FieldsPanel.svelte,359,workspace,aria-live,Reading the selection…
+C0482,src/lib/components/workspace/FieldsPanel.svelte,372,workspace,aria-label,Rewrite
+C0483,src/lib/components/workspace/FieldsPanel.svelte,392,workspace,aria-label,Rewrite instruction
+C0484,src/lib/components/workspace/FieldsPanel.svelte,393,workspace,placeholder,Or describe the change in your own words…
+C0485,src/lib/components/workspace/FieldsPanel.svelte,412,workspace,button,Rewriting…
+C0486,src/lib/components/workspace/FieldsPanel.svelte,413,workspace,button,Rewrite ${selected.length} ${selected.length === 1 ? 'field' : 'fields'}
+C0487,src/lib/components/workspace/FieldsPanel.svelte,419,workspace,aria-label,Suggestions
+C0488,src/lib/components/workspace/FieldsPanel.svelte,422,workspace,text,Suggestions
+C0489,src/lib/components/workspace/FieldsPanel.svelte,434,workspace,button,Undo all
+C0490,src/lib/components/workspace/FieldsPanel.svelte,442,workspace,button,Reject all
+C0491,src/lib/components/workspace/FieldsPanel.svelte,448,workspace,button,Accept all
+C0492,src/lib/components/workspace/FieldsPanel.svelte,471,workspace,text,Accepted
+C0493,src/lib/components/workspace/FieldsPanel.svelte,475,workspace,text,Rejected
+C0494,src/lib/components/workspace/FieldsPanel.svelte,506,workspace,button,Reject
+C0495,src/lib/components/workspace/FieldsPanel.svelte,513,workspace,title,Save or cancel your unsaved change to this field first
+C0496,src/lib/components/workspace/FieldsPanel.svelte,515,workspace,button,Accept
+C0497,src/lib/components/workspace/FieldsPanel.svelte,528,workspace,aria-label,Undo {suggestion.status === 'accepted' ? 'accepting' : 'rejecting'} this rewrite
+C0498,src/lib/components/workspace/FieldsPanel.svelte,531,workspace,button,Undo
+C0499,src/lib/components/workspace/FieldsPanel.svelte,563,workspace,text,Sign in
+C0500,src/lib/components/workspace/FieldsPanel.svelte,564,workspace,text,to save changes
+C0501,src/lib/components/workspace/FieldsPanel.svelte,577,workspace,button,Saving…
+C0502,src/lib/components/workspace/FieldsPanel.svelte,579,workspace,button,No changes to save
+C0503,src/lib/components/workspace/FieldsPanel.svelte,580,workspace,button,Save ${unsavedHere} ${unsavedHere === 1 ? 'change' : 'changes'}
+C0504,src/lib/components/workspace/KarlPanel.svelte,63,workspace,label,Mockup
+C0505,src/lib/components/workspace/KarlPanel.svelte,63,workspace,text,The page as it would appear
+C0506,src/lib/components/workspace/KarlPanel.svelte,66,workspace,label,Build in Karl
+C0507,src/lib/components/workspace/KarlPanel.svelte,67,workspace,text,"Its Karl blocks, beside the mockup"
+C0508,src/lib/components/workspace/KarlPanel.svelte,70,workspace,label,Overlay
+C0509,src/lib/components/workspace/KarlPanel.svelte,70,workspace,text,The mockup with Karl fields marked
+C0510,src/lib/components/workspace/KarlPanel.svelte,85,workspace,aria-label,Karl views
+C0511,src/lib/components/workspace/KarlPanel.svelte,114,workspace,heading,Move it into Karl
+C0512,src/lib/components/workspace/KarlPanel.svelte,116,workspace,text,Ready to move
+C0513,src/lib/components/workspace/KarlPanel.svelte,120,workspace,text,"The Karl walkthrough takes you through this page one Karl field at a time, with the copy ready to paste and anything that won’t carry over flagged."
+C0514,src/lib/components/workspace/KarlPanel.svelte,129,workspace,button,{copiedHere > 0 ? 'Resume' : 'Start'} the Karl walkthrough
+C0515,src/lib/components/workspace/KarlPanel.svelte,133,workspace,text,{copiedHere} {copiedHere === 1 ? 'field' : 'fields'} copied so far on this device.
+C0516,src/lib/components/workspace/KarlPanel.svelte,146,workspace,heading,Karl Readiness
+C0517,src/lib/components/workspace/KarlPanel.svelte,149,workspace,text,Draft page — Karl mapping applies once saved to the corpus.
+C0518,src/lib/components/workspace/KarlPanel.svelte,156,workspace,text,{readiness.inKarlCount} of {readiness.totalCount} {readiness.unit} in Karl
+C0519,src/lib/components/workspace/KarlPanel.svelte,160,workspace,aria-label,Karl readiness items
+C0520,src/lib/components/workspace/KarlPanel.svelte,177,workspace,aria-label,Highlight {row.label} on page
+C0521,src/lib/components/workspace/KarlPanel.svelte,180,workspace,button,Highlight
+C0522,src/lib/components/workspace/NotesPanel.svelte,168,workspace,text,I edited ${saved.length} ${saved.length === 1 ? 'field' : 'fields'} on this page:
+C0523,src/lib/components/workspace/NotesPanel.svelte,169,workspace,text,I have not changed the copy on this page.
+C0524,src/lib/components/workspace/NotesPanel.svelte,175,workspace,text,${unsaved} more ${unsaved === 1 ? 'change is' : 'changes are'} not saved yet.
+C0525,src/lib/components/workspace/NotesPanel.svelte,178,workspace,text,Still open: ${openIssues} ${openIssues === 1 ? 'check' : 'checks'}.
+C0526,src/lib/components/workspace/NotesPanel.svelte,188,workspace,label,Feedback
+C0527,src/lib/components/workspace/NotesPanel.svelte,191,workspace,text,Required to send back
+C0528,src/lib/components/workspace/NotesPanel.svelte,194,workspace,aria-live,Saving…
+C0529,src/lib/components/workspace/NotesPanel.svelte,194,workspace,aria-live,Saved
+C0530,src/lib/components/workspace/NotesPanel.svelte,204,workspace,button,Not saved — retry
+C0531,src/lib/components/workspace/NotesPanel.svelte,212,workspace,placeholder,"Notes for the page owner, or for yourself"
+C0532,src/lib/components/workspace/NotesPanel.svelte,228,workspace,button,Draft from my changes
+C0533,src/lib/components/workspace/NotesPanel.svelte,237,workspace,heading,Your changes{log.length > 0 ? ` (${log.length})` : ''}
+C0534,src/lib/components/workspace/NotesPanel.svelte,258,workspace,title,Show on the page
+C0535,src/lib/components/workspace/NotesPanel.svelte,261,workspace,sr-only,Saved edit:
+C0536,src/lib/components/workspace/NotesPanel.svelte,261,workspace,sr-only,Not saved yet:
+C0537,src/lib/components/workspace/NotesPanel.svelte,263,workspace,sr-only,. Show on the page.
+C0538,src/lib/components/workspace/NotesPanel.svelte,266,workspace,button,Not saved yet
+C0539,src/lib/components/workspace/NotesPanel.svelte,275,workspace,text,Changes you make on the Fix tab show up here.
+C0540,src/lib/components/workspace/PageChecks.svelte,19,workspace,heading,Page checks
+C0541,src/lib/components/workspace/PageChecks.svelte,35,workspace,text,Pass
+C0542,src/lib/components/workspace/PageChecks.svelte,35,workspace,text,Check
+C0543,src/lib/components/workspace/RethinkPanel.svelte,31,workspace,label,Plain language
+C0544,src/lib/components/workspace/RethinkPanel.svelte,32,workspace,label,Structure
+C0545,src/lib/components/workspace/RethinkPanel.svelte,33,workspace,label,Code & scope
+C0546,src/lib/components/workspace/RethinkPanel.svelte,70,workspace,message,The assistant returned incomplete suggestions.
+C0547,src/lib/components/workspace/RethinkPanel.svelte,91,workspace,message,Could not reach the assistant.
+C0548,src/lib/components/workspace/RethinkPanel.svelte,129,workspace,message,Could not save to Notes. Try again.
+C0549,src/lib/components/workspace/RethinkPanel.svelte,138,workspace,text,Sign in for AI Rethink suggestions
+C0550,src/lib/components/workspace/RethinkPanel.svelte,142,workspace,text,Sign in
+C0551,src/lib/components/workspace/RethinkPanel.svelte,143,workspace,text,"to generate plain-language, structure, and Karl scope suggestions for this page."
+C0552,src/lib/components/workspace/RethinkPanel.svelte,149,workspace,aria-live,Reviewing this page for Rethink suggestions…
+C0553,src/lib/components/workspace/RethinkPanel.svelte,152,workspace,text,"Checking plain language, structure, and Karl scope."
+C0554,src/lib/components/workspace/RethinkPanel.svelte,155,workspace,button,Cancel
+C0555,src/lib/components/workspace/RethinkPanel.svelte,167,workspace,button,Try again
+C0556,src/lib/components/workspace/RethinkPanel.svelte,172,workspace,text,No suggestions generated yet
+C0557,src/lib/components/workspace/RethinkPanel.svelte,174,workspace,button,Generate suggestions
+C0558,src/lib/components/workspace/RethinkPanel.svelte,179,workspace,text,AI suggestions for this page
+C0559,src/lib/components/workspace/RethinkPanel.svelte,187,workspace,button,Regenerate
+C0560,src/lib/components/workspace/RethinkPanel.svelte,218,workspace,button,Sending…
+C0561,src/lib/components/workspace/RethinkPanel.svelte,220,workspace,button,Sent to Notes
+C0562,src/lib/components/workspace/RethinkPanel.svelte,222,workspace,button,Send to Notes
+C0563,src/lib/components/workspace/RethinkPanel.svelte,231,workspace,text,No review record loaded — open a review session to send suggestions to Notes.
+C0564,src/lib/components/workspace/ReviewQueue.svelte,88,workspace,text,Proposed
+C0565,src/lib/components/workspace/ReviewQueue.svelte,101,workspace,text,${edits} edited ${edits === 1 ? 'field' : 'fields'}
+C0566,src/lib/components/workspace/ReviewQueue.svelte,102,workspace,text,has notes
+C0567,src/lib/components/workspace/ReviewQueue.svelte,169,workspace,text,AI draft
+C0568,src/lib/components/workspace/ReviewQueue.svelte,185,workspace,aria-label,Pages in this review
+C0569,src/lib/components/workspace/ReviewQueue.svelte,201,workspace,text,Sign in
+C0570,src/lib/components/workspace/ReviewQueue.svelte,202,workspace,text,to load the review queue.
+C0571,src/lib/components/workspace/ReviewQueue.svelte,208,workspace,aria-live,The queue didn't load
+C0572,src/lib/components/workspace/ReviewQueue.svelte,210,workspace,aria-live,The review data couldn't be reached. Your decisions are safe.
+C0573,src/lib/components/workspace/ReviewQueue.svelte,213,workspace,aria-live,Trying…
+C0574,src/lib/components/workspace/ReviewQueue.svelte,213,workspace,aria-live,Try again
+C0575,src/lib/components/workspace/ReviewQueue.svelte,217,workspace,aria-live,Loading the queue…
+C0576,src/lib/components/workspace/ReviewQueue.svelte,219,workspace,text,This review has no pages yet.
+C0577,src/lib/components/workspace/ReviewQueue.svelte,234,workspace,aria-label,Review progress
+C0578,src/lib/components/workspace/ReviewQueue.svelte,237,workspace,text,{decided} of {total} decided
+C0579,src/lib/components/workspace/ReviewQueue.svelte,250,workspace,sr-only,Filter pages
+C0580,src/lib/components/workspace/ReviewQueue.svelte,255,workspace,placeholder,Filter by title or path
+C0581,src/lib/components/workspace/ReviewQueue.svelte,267,workspace,label,Proposed pages only
+C0582,src/lib/components/workspace/ReviewQueue.svelte,274,workspace,aria-live,No proposed pages.
+C0583,src/lib/components/workspace/ReviewQueue.svelte,276,workspace,aria-live,No {proposedOnly ? 'proposed ' : ''}pages match “{query.trim()}”.
+C0584,src/lib/components/workspace/ReviewQueue.svelte,316,workspace,heading,Not in the review yet
+C0585,src/lib/components/workspace/ReviewQueue.svelte,325,workspace,text,These pages have no review record yet. Add one to a page to decide it.
+C0586,src/lib/components/workspace/ReviewQueue.svelte,336,workspace,aria-label,Add “${titleFor(id)}” to the review
+C0587,src/lib/components/workspace/ReviewQueue.svelte,339,workspace,button,Adding…
+C0588,src/lib/components/workspace/ReviewQueue.svelte,339,workspace,button,Add to review
+C0589,src/lib/components/workspace/ReviewQueue.svelte,342,workspace,aria-live,Couldn't add it. Try again.
+C0590,src/lib/components/workspace/ReviewQueue.svelte,356,workspace,text,"{review.retired.length} {review.retired.length === 1 ? 'review record belongs' : 'review records belong'} to pages no longer in the mockups, and {review.retired.length === 1 ? 'is' : 'are'} left out of the count: {review.retired.map((p) => p.path).join(', ')}."
+C0591,src/lib/components/workspace/ReviewWorkspace.svelte,23,workspace,label,Collapse review panel
+C0592,src/lib/components/workspace/ReviewWorkspace.svelte,141,workspace,aria-label,Review workspace
+C0593,src/lib/components/workspace/ReviewWorkspace.svelte,153,workspace,sr-only,Review
+C0594,src/lib/components/workspace/ReviewWorkspace.svelte,161,workspace,button,Fix
+C0595,src/lib/components/workspace/ReviewWorkspace.svelte,164,workspace,sr-only,to fix
+C0596,src/lib/components/workspace/ReviewWorkspace.svelte,169,workspace,button,Notes
+C0597,src/lib/components/workspace/ReviewWorkspace.svelte,172,workspace,sr-only,written
+C0598,src/lib/components/workspace/ReviewWorkspace.svelte,176,workspace,sr-only,needed
+C0599,src/lib/components/workspace/ReviewWorkspace.svelte,180,workspace,button,Karl
+C0600,src/lib/components/workspace/ReviewWorkspace.svelte,211,workspace,aria-label,Fix tools
+C0601,src/lib/components/workspace/SiteMapView.svelte,32,workspace,text,Your card text publishes
+C0602,src/lib/components/workspace/SiteMapView.svelte,33,workspace,label,Karl prints the destination's title; your card text is dropped
+C0603,src/lib/components/workspace/SiteMapView.svelte,34,workspace,text,Karl prints the destination's title and summary; your card text is dropped
+C0604,src/lib/components/workspace/SiteMapView.svelte,35,workspace,text,Undecided — resolve before typing anything from these cards
+C0605,src/lib/components/workspace/SiteMapView.svelte,47,workspace,aria-label,Site map
+C0606,src/lib/components/workspace/SiteMapView.svelte,49,workspace,heading,Site map
+C0607,src/lib/components/workspace/SiteMapView.svelte,50,workspace,title,{entries.length} pages · {breakdown}
+C0608,src/lib/components/workspace/SiteMapView.svelte,51,workspace,text,{entries.length} pages · {breakdown}
+C0609,src/lib/components/workspace/SiteMapView.svelte,54,workspace,button,Back to review
+C0610,src/lib/components/workspace/SiteMapView.svelte,65,workspace,text,{entry.outgoing.length} out · {entry.incoming} in
+C0611,src/lib/components/workspace/SiteMapView.svelte,95,workspace,text,Links to nothing in this corpus.
+C0612,src/lib/components/workspace/WalkthroughDrawer.svelte,116,walkthrough,aria-live,Copied ${label}
+C0613,src/lib/components/workspace/WalkthroughDrawer.svelte,172,walkthrough,text,Choose
+C0614,src/lib/components/workspace/WalkthroughDrawer.svelte,175,walkthrough,text,Blocking
+C0615,src/lib/components/workspace/WalkthroughDrawer.svelte,176,walkthrough,text,Decide
+C0616,src/lib/components/workspace/WalkthroughDrawer.svelte,177,walkthrough,text,Empty
+C0617,src/lib/components/workspace/WalkthroughDrawer.svelte,189,walkthrough,aria-label,Karl rebuild steps
+C0618,src/lib/components/workspace/WalkthroughDrawer.svelte,192,walkthrough,text,Content tab
+C0619,src/lib/components/workspace/WalkthroughDrawer.svelte,193,walkthrough,text,Step {index + 1} of {steps.length}
+C0620,src/lib/components/workspace/WalkthroughDrawer.svelte,205,walkthrough,sr-only,Rebuild {walkthrough.title} in Karl
+C0621,src/lib/components/workspace/WalkthroughDrawer.svelte,209,walkthrough,text,{walkthrough.copyableCount} of {steps.length} have values to paste
+C0622,src/lib/components/workspace/WalkthroughDrawer.svelte,253,walkthrough,text,A chooser: search Karl for the entry rather than typing it.
+C0623,src/lib/components/workspace/WalkthroughDrawer.svelte,264,walkthrough,text,Karl requires this and the mockup cannot supply it
+C0624,src/lib/components/workspace/WalkthroughDrawer.svelte,265,walkthrough,text,"Needs a decision, but does not block saving"
+C0625,src/lib/components/workspace/WalkthroughDrawer.svelte,275,walkthrough,text,Karl asks you to choose
+C0626,src/lib/components/workspace/WalkthroughDrawer.svelte,310,walkthrough,aria-label,Copy ${value.label}
+C0627,src/lib/components/workspace/WalkthroughDrawer.svelte,314,walkthrough,button,Copied
+C0628,src/lib/components/workspace/WalkthroughDrawer.svelte,316,walkthrough,button,Copy only
+C0629,src/lib/components/workspace/WalkthroughDrawer.svelte,317,walkthrough,button,Copy
+C0630,src/lib/components/workspace/WalkthroughDrawer.svelte,330,walkthrough,text,Rebuild these with Karl's Link tool
+C0631,src/lib/components/workspace/WalkthroughDrawer.svelte,339,walkthrough,text,Do not paste the link markup into the field.
+C0632,src/lib/components/workspace/WalkthroughDrawer.svelte,346,walkthrough,button,Why this mapping
+C0633,src/lib/components/workspace/WalkthroughDrawer.svelte,359,walkthrough,button,Copy & next →
+C0634,src/lib/components/workspace/WalkthroughDrawer.svelte,363,walkthrough,button,Done · next →
+C0635,src/lib/components/workspace/WalkthroughDrawer.svelte,363,walkthrough,button,Mark done · next →
+C0636,src/lib/components/workspace/WalkthroughDrawer.svelte,366,walkthrough,button,Skip
+C0637,src/lib/components/workspace/WalkthroughDrawer.svelte,370,walkthrough,aria-live,Couldn’t reach the clipboard. Select the text above and copy it by hand.
+C0638,src/lib/components/workspace/WalkthroughDrawer.svelte,389,walkthrough,button,Copied
+C0639,src/lib/components/workspace/WalkthroughDrawer.svelte,403,walkthrough,text,Resolve before saving
+C0640,src/lib/components/workspace/WalkthroughDrawer.svelte,412,walkthrough,text,No Karl field for this content
+C0641,src/lib/components/workspace/WalkthroughDrawer.svelte,414,walkthrough,text,"Nothing here has a field to be typed into. It is listed rather than dropped, because an absence reads as “there was nothing there”."
+C0642,src/lib/components/workspace/WalkthroughDrawer.svelte,427,walkthrough,text,Saved edits that need a decision
+C0643,src/lib/components/workspace/WalkthroughDrawer.svelte,432,walkthrough,text,expired: the base copy changed after “{edit.accepted}” was saved. Base copy now: “{edit.base}”.
+C0644,src/lib/components/workspace/WalkthroughDrawer.svelte,434,walkthrough,text,orphaned: the field is no longer on the page. Saved wording: “{edit.accepted}”.
+C0645,src/lib/components/workspace/WalkthroughHeader.svelte,72,walkthrough,aria-label,Walkthrough
+C0646,src/lib/components/workspace/WalkthroughHeader.svelte,74,walkthrough,text,Rebuild in Karl
+C0647,src/lib/components/workspace/WalkthroughHeader.svelte,81,walkthrough,text,{copied} of {walkthrough.steps.length} steps copied
+C0648,src/lib/components/workspace/WalkthroughHeader.svelte,85,walkthrough,text,Open Karl add-page form ↗
+C0649,src/lib/components/workspace/WalkthroughHeader.svelte,88,walkthrough,button,Copied
+C0650,src/lib/components/workspace/WalkthroughHeader.svelte,88,walkthrough,button,Copy markdown
+C0651,src/lib/components/workspace/WalkthroughHeader.svelte,90,walkthrough,button,Download .md
+C0652,src/lib/components/workspace/WalkthroughHeader.svelte,91,walkthrough,button,Exit walkthrough
+C0653,src/lib/corpus/fieldResolver.ts,136,workspace,message,Section ${index + 1}
+C0654,src/lib/corpus/fieldResolver.ts,182,workspace,message,Meta Description
+C0655,src/lib/corpus/fieldResolver.ts,183,workspace,message,Report Date
+C0656,src/lib/corpus/fieldResolver.ts,184,workspace,label,SEO Title
+C0657,src/lib/corpus/fieldResolver.ts,185,workspace,label,Topic Tag
+C0658,src/lib/corpus/fieldResolver.ts,198,workspace,message,Contact ${kind} [${i + 1}]
+C0659,src/lib/corpus/fieldResolver.ts,206,workspace,message,Partner Agency [${i + 1}] ${kind}
+C0660,src/lib/corpus/fieldResolver.ts,212,workspace,message,Spotlight Paragraph [${i + 1}]
+C0661,src/lib/corpus/fieldResolver.ts,216,workspace,label,Spotlight Title
+C0662,src/lib/corpus/fieldResolver.ts,217,workspace,label,Spotlight Button
+C0663,src/lib/corpus/fieldResolver.ts,218,workspace,label,Spotlight Button URL
+C0664,src/lib/corpus/fieldResolver.ts,229,workspace,message,Cost
+C0665,src/lib/corpus/fieldResolver.ts,235,workspace,message,Thing To Know [${i + 1}]
+C0666,src/lib/corpus/fieldResolver.ts,241,workspace,message,Thing To Know [${i + 1}] ${kind}
+C0667,src/lib/corpus/fieldResolver.ts,303,workspace,message,${label} · Image Alt Text
+C0668,src/lib/corpus/fieldResolver.ts,307,workspace,label,Title
+C0669,src/lib/corpus/fieldResolver.ts,307,workspace,message,Text
+C0670,src/lib/corpus/fieldResolver.ts,312,workspace,message,${label} · Card [${i + 1}] ${kind}
+C0671,src/lib/corpus/fieldResolver.ts,319,workspace,message,${label} · Fact [${i + 1}] ${kind}
+C0672,src/lib/corpus/fieldResolver.ts,340,workspace,message,"${label} · Table [${r + 1},${c + 1}]"
+C0673,src/lib/corpus/fieldResolver.ts,346,workspace,label,${label} · Step [${i + 1}]
+C0674,src/lib/corpus/fieldResolver.ts,350,workspace,label,Title
+C0675,src/lib/corpus/fieldResolver.ts,351,workspace,label,Button
+C0676,src/lib/corpus/fieldResolver.ts,352,workspace,label,Button URL
+C0677,src/lib/corpus/fieldResolver.ts,365,workspace,message,Text
+C0678,src/lib/corpus/fieldResolver.ts,365,workspace,message,Bullet
+C0679,src/lib/corpus/fieldResolver.ts,365,workspace,message,After button
+C0680,src/lib/corpus/oneToOne.ts,108,workspace,message,"A Callout is one rich-text field with no title, on any host. Fold this into the callout body or drop it."
+C0681,src/lib/corpus/oneToOne.ts,119,workspace,message,page photo
+C0682,src/lib/corpus/oneToOne.ts,122,workspace,message,No panel on a ${type || 'page'} holds an image.
+C0683,src/lib/corpus/oneToOne.ts,137,workspace,message,No panel on a ${type || 'page'} holds an image.
+C0684,src/lib/corpus/sectionImage.ts,93,workspace,finding,(untitled section)
+C0685,src/lib/corpus/sectionImage.ts,98,workspace,finding,no verified Karl image field on a ${page.type} section
+C0686,src/lib/corpus/sectionImage.ts,102,workspace,finding,${image.width}px wide; ${placement.field} needs at least ${placement.minWidth}px
+C0687,src/lib/corpus/sectionImage.ts,105,workspace,finding,${image.height}px high; ${placement.field} needs at least ${placement.minHeight}px
+C0688,src/lib/corpus/sectionImage.ts,109,workspace,finding,alt text is required
+C0689,src/lib/corpus/sectionImage.ts,111,workspace,finding,alt text is ${alt.length} characters; aim for ${ALT_TEXT_MAX} or fewer
+C0690,src/lib/corpus/sectionImage.ts,114,workspace,finding,"alt text must not start with ""image of"" or similar: the screen reader already says so"
+C0691,src/lib/corpus/sectionImage.ts,119,workspace,finding,credit needs the creator
+C0692,src/lib/corpus/sectionImage.ts,121,workspace,finding,credit needs an https link to the source
+C0693,src/lib/corpus/sectionImage.ts,122,workspace,finding,credit needs the licence
+C0694,src/lib/karl/componentSupport.ts,61,workspace,label,Callout
+C0695,src/lib/karl/componentSupport.ts,63,workspace,label,Callout
+C0696,src/lib/karl/componentSupport.ts,65,workspace,finding,Put this text in the section’s body copy instead.
+C0697,src/lib/karl/componentSupport.ts,71,workspace,label,Accordion
+C0698,src/lib/karl/componentSupport.ts,73,workspace,label,Accordions
+C0699,src/lib/karl/componentSupport.ts,75,workspace,finding,Use an ordinary body section instead.
+C0700,src/lib/karl/componentSupport.ts,82,workspace,label,Button
+C0701,src/lib/karl/componentSupport.ts,84,workspace,label,Button
+C0702,src/lib/karl/componentSupport.ts,86,workspace,finding,Use a text link in the body copy instead.
+C0703,src/lib/karl/componentSupport.ts,93,workspace,label,Spotlight button
+C0704,src/lib/karl/componentSupport.ts,95,workspace,label,Button
+C0705,src/lib/karl/componentSupport.ts,98,workspace,finding,Use a text link in the spotlight’s copy instead.
+C0706,src/lib/karl/componentSupport.ts,105,workspace,label,Spotlight
+C0707,src/lib/karl/componentSupport.ts,107,workspace,label,Spotlight
+C0708,src/lib/karl/componentSupport.ts,109,workspace,finding,Use an ordinary body section instead.
+C0709,src/lib/karl/componentSupport.ts,117,workspace,label,Resource tile
+C0710,src/lib/karl/componentSupport.ts,119,workspace,label,Resources
+C0711,src/lib/karl/componentSupport.ts,122,workspace,finding,List these links in the body copy instead.
+C0712,src/lib/karl/componentSupport.ts,130,workspace,label,Related page
+C0713,src/lib/karl/componentSupport.ts,132,workspace,label,Related
+C0714,src/lib/karl/componentSupport.ts,134,workspace,finding,Link to this page from the body copy instead.
+C0715,src/lib/karl/componentSupport.ts,142,workspace,label,Contact section
+C0716,src/lib/karl/componentSupport.ts,144,workspace,label,Contact section
+C0717,src/lib/karl/componentSupport.ts,146,workspace,finding,Put the phone and email in the body copy instead.
+C0718,src/lib/karl/componentSupport.ts,150,workspace,label,Table
+C0719,src/lib/karl/componentSupport.ts,152,workspace,label,Tables
+C0720,src/lib/karl/componentSupport.ts,154,workspace,finding,Use a bulleted list instead.
+C0721,src/lib/karl/componentSupport.ts,160,workspace,label,Alert
+C0722,src/lib/karl/componentSupport.ts,162,workspace,label,Alert
+C0723,src/lib/karl/componentSupport.ts,164,workspace,finding,Put this message in the page’s body copy instead.
+C0724,src/lib/karl/contentTypeRules.ts,30,workspace,label,Steps
+C0725,src/lib/karl/contentTypeRules.ts,32,workspace,text,"You can add up to 15 steps, but should aim for no more than 5."
+C0726,src/lib/karl/contentTypeRules.ts,35,workspace,label,Steps
+C0727,src/lib/karl/contentTypeRules.ts,37,workspace,text,Each step has: Title* …
+C0728,src/lib/karl/contentTypeRules.ts,40,workspace,label,Choosing a content type
+C0729,src/lib/karl/contentTypeRules.ts,42,workspace,text,Transactions must be actionable. … Everything on a transaction page needs to move the user forward.
+C0730,src/lib/karl/contentTypeRules.ts,45,workspace,label,Choosing a content type
+C0731,src/lib/karl/contentTypeRules.ts,47,workspace,text,"Information — Use for: Non-actionable information or reference. If there’s something the user must do with the City, use a transaction instead."
+C0732,src/lib/karl/placement.ts,54,workspace,label,Goes into Karl
+C0733,src/lib/karl/placement.ts,55,workspace,label,goes into Karl
+C0734,src/lib/karl/placement.ts,55,workspace,label,go into Karl
+C0735,src/lib/karl/placement.ts,56,workspace,label,Mapped to Karl
+C0736,src/lib/karl/placement.ts,60,workspace,label,Needs a fix
+C0737,src/lib/karl/placement.ts,61,workspace,label,needs a fix
+C0738,src/lib/karl/placement.ts,61,workspace,label,need a fix
+C0739,src/lib/karl/placement.ts,62,workspace,label,Needs a fix
+C0740,src/lib/karl/placement.ts,63,workspace,sr-only,needs a fix
+C0741,src/lib/karl/placement.ts,66,workspace,label,Karl’s rule unconfirmed
+C0742,src/lib/karl/placement.ts,68,workspace,label,Unconfirmed
+C0743,src/lib/karl/placement.ts,72,workspace,label,Won’t carry over to Karl
+C0744,src/lib/karl/placement.ts,73,workspace,label,thing won’t carry over to Karl
+C0745,src/lib/karl/placement.ts,73,workspace,label,things won’t carry over to Karl
+C0746,src/lib/karl/placement.ts,74,workspace,label,Unmapped
+C0747,src/lib/karl/placement.ts,75,workspace,sr-only,will not carry over
+C0748,src/lib/karl/placement.ts,221,workspace,finding,Essential information · Image
+C0749,src/lib/karl/placement.ts,222,workspace,finding,Essential information · Body
+C0750,src/lib/karl/placement.ts,223,workspace,finding,Getting here · Intro
+C0751,src/lib/karl/placement.ts,224,workspace,finding,About
+C0752,src/lib/karl/placement.ts,235,workspace,finding,Primary agency
+C0753,src/lib/karl/placement.ts,236,workspace,finding,The summary under the title
+C0754,src/lib/karl/placement.ts,237,workspace,finding,Partner agencies
+C0755,src/lib/karl/placement.ts,238,workspace,finding,Contact us
+C0756,src/lib/karl/placement.ts,250,workspace,finding,Services · Subsection
+C0757,src/lib/karl/placement.ts,251,workspace,finding,Resources · Subsection
+C0758,src/lib/karl/placement.ts,255,workspace,finding,Spotlight block
+C0759,src/lib/karl/placement.ts,256,workspace,finding,Services block
+C0760,src/lib/karl/placement.ts,257,workspace,finding,Resources block
+C0761,src/lib/karl/placement.ts,258,workspace,finding,Content block
+C0762,src/lib/karl/placement.ts,273,workspace,finding,Body · Heading
+C0763,src/lib/karl/placement.ts,274,workspace,finding,Body
+C0764,src/lib/karl/placement.ts,275,workspace,finding,Table
+C0765,src/lib/karl/placement.ts,281,workspace,finding,Step ${n} · Title
+C0766,src/lib/karl/placement.ts,282,workspace,finding,Step ${n} · Step description
+C0767,src/lib/karl/placement.ts,283,workspace,finding,Step ${n} · Transaction link
+C0768,src/lib/karl/placement.ts,284,workspace,finding,Step ${n}
+C0769,src/lib/karl/placement.ts,289,workspace,finding,Section ${n} · Section title
+C0770,src/lib/karl/placement.ts,290,workspace,finding,Section ${n} · Text
+C0771,src/lib/karl/placement.ts,291,workspace,finding,Section ${n} · Button link
+C0772,src/lib/karl/placement.ts,292,workspace,finding,Section ${n} · Button link (URL)
+C0773,src/lib/karl/placement.ts,293,workspace,finding,Section ${n} · Text (after the button)
+C0774,src/lib/karl/placement.ts,294,workspace,finding,Section ${n} · Callout
+C0775,src/lib/karl/placement.ts,295,workspace,finding,Section ${n}
+C0776,src/lib/karl/placement.ts,297,workspace,finding,Title
+C0777,src/lib/karl/placement.ts,298,workspace,finding,Text
+C0778,src/lib/karl/placement.ts,300,workspace,finding,Item ${Number(card[1]) + 1}
+C0779,src/lib/karl/placement.ts,301,workspace,finding,Callout
+C0780,src/lib/karl/placement.ts,311,workspace,finding,${/^[aeiou]/i.test(type) ? 'an' : 'a'} ${type} page
+C0781,src/lib/karl/placement.ts,429,workspace,finding,under ${rule.max}
+C0782,src/lib/karl/placement.ts,429,workspace,finding,${rule.max} or fewer
+C0783,src/lib/karl/placement.ts,430,workspace,finding,${what} is ${text.length} characters; Karl wants ${limit}.
+C0784,src/lib/karl/placement.ts,482,workspace,finding,No Karl panel on this page type takes this section.
+C0785,src/lib/karl/placement.ts,488,workspace,finding,Karl’s field map does not document this mapping; the editor should check it before saving.
+C0786,src/lib/karl/placement.ts,500,workspace,finding,Karl has no ${rule.label.toLowerCase()} on ${aPage(type)}. ${rule.instead}
+C0787,src/lib/karl/placement.ts,509,workspace,finding,"This page type’s only related field takes Location pages, so these links go into ${panelLabel(type, claimant)} instead."
+C0788,src/lib/karl/placement.ts,510,workspace,finding,"This page type has no Related panel, so these links go into ${panelLabel(type, claimant)} instead."
+C0789,src/lib/karl/placement.ts,525,workspace,finding,This page has ${count} ${rule.block} blocks; Karl allows ${rule.max} on a ${type} page.
+C0790,src/lib/karl/placement.ts,536,workspace,finding,This page has ${judged.count} steps; Karl allows up to ${judged.limit}.
+C0791,src/lib/karl/placement.ts,554,workspace,finding,This table has ${columns} columns; Karl says tables work best with ${rule.target} or fewer.
+C0792,src/lib/karl/placement.ts,562,workspace,label,${rule.block} block
+C0793,src/lib/karl/placement.ts,564,workspace,finding,This page has ${count} ${noun}s; Karl suggests no more than ${rule.target}.
+C0794,src/lib/karl/placement.ts,576,workspace,finding,This page has ${judged.count} steps; Karl suggests aiming for no more than ${judged.target}.
+C0795,src/lib/karl/placement.ts,586,workspace,finding,"${untitled.map((i) => `Step ${i + 1}`).join(', ')} ${untitled.length === 1 ? 'has' : 'have'} no title; Karl requires one on every step."
+C0796,src/lib/karl/placement.ts,598,workspace,finding,"Karl always shows the heading “${rule.heading}” here, so “${heading}” will not appear."
+C0797,src/lib/karl/placement.ts,657,workspace,label,Heading
+C0798,src/lib/karl/placement.ts,662,workspace,label,${label} · Block ${Number(ttk[1]) + 1} · ${ttk[2] === 'label' ? 'Title' : 'Text'}
+C0799,src/lib/karl/placement.ts,681,workspace,finding,Still holds PLACEHOLDER text.
+C0800,src/lib/karl/placement.ts,682,workspace,finding,Button link goes nowhere ('#').
+C0801,src/lib/karl/placement.ts,688,workspace,finding,Karl has no callout on ${aPage(type)}. ${COMPONENT_SUPPORT.callout.instead}
+C0802,src/lib/karl/placement.ts,694,workspace,finding,Button text
+C0803,src/lib/karl/placement.ts,710,workspace,finding,Title
+C0804,src/lib/karl/placement.ts,710,workspace,finding,Description
+C0805,src/lib/karl/placement.ts,714,workspace,finding,Cost
+C0806,src/lib/karl/placement.ts,720,workspace,finding,The page has ${thingsToKnow} Things to know; Karl recommends no more than ${rule.max}.
+C0807,src/lib/karl/placement.ts,726,workspace,finding,Button text
+C0808,src/lib/karl/placement.ts,742,workspace,finding,Accordion title
+C0809,src/lib/karl/placement.ts,816,workspace,label,Choose page
+C0810,src/lib/karl/placement.ts,857,workspace,heading,What to know
+C0811,src/lib/karl/placement.ts,906,workspace,finding,${sections.length} ${sections.length === 1 ? 'section goes' : 'sections go'} into Karl.
+C0812,src/lib/karl/placement.ts,917,workspace,finding,${fixes} ${fixes === 1 ? 'detail needs' : 'details need'} a fix
+C0813,src/lib/karl/placement.ts,918,workspace,finding,${doubts} ${doubts === 1 ? 'detail is' : 'details are'} unconfirmed
+C0814,src/lib/karl/readinessRows.ts,42,workspace,finding,Populated
+C0815,src/lib/karl/readinessRows.ts,43,workspace,finding,AI-drafted
+C0816,src/lib/karl/readinessRows.ts,94,workspace,label,Title / H1
+C0817,src/lib/karl/readinessRows.ts,108,workspace,label,Summary / Lead
+C0818,src/lib/karl/readinessRows.ts,121,workspace,label,What to know
+C0819,src/lib/karl/schema.ts,152,workspace,label,Title
+C0820,src/lib/karl/schema.ts,154,workspace,text,"Titles should be less than 65 characters, as search results cut off longer titles."
+C0821,src/lib/karl/schema.ts,164,workspace,label,Description
+C0822,src/lib/karl/schema.ts,166,workspace,text,You have up to 110 characters.
+C0823,src/lib/karl/schema.ts,173,workspace,label,Button
+C0824,src/lib/karl/schema.ts,180,workspace,text,"You can add a button as part of a Spotlight on: Agency, Campaign, Report. … Buttons can only be 25 characters long."
+C0825,src/lib/karl/schema.ts,185,workspace,label,URLs
+C0826,src/lib/karl/schema.ts,207,workspace,text,Transaction - sf.gov/[slug]
+C0827,src/lib/karl/schema.ts,211,workspace,finding,Supporting information
+C0828,src/lib/karl/schema.ts,219,workspace,label,Cost description
+C0829,src/lib/karl/schema.ts,224,workspace,label,"Live Transaction form (field map, E1)"
+C0830,src/lib/karl/schema.ts,226,workspace,text,"All five cost radio variants end at the same ""Cost description"" rich text field, capped at 120 characters."
+C0831,src/lib/karl/schema.ts,236,workspace,label,What to know before you start section - Cost and Things to know
+C0832,src/lib/karl/schema.ts,238,workspace,text,"We recommend keeping it brief and no more than 2 items, if you can."
+C0833,src/lib/karl/schema.ts,245,workspace,heading,What to do
+C0834,src/lib/karl/schema.ts,248,workspace,label,What to do section on a Transaction page
+C0835,src/lib/karl/schema.ts,250,workspace,text,"You cannot remove or change the heading ""What to do."" It is hard-coded in the CMS."
+C0836,src/lib/karl/schema.ts,257,workspace,label,Button link
+C0837,src/lib/karl/schema.ts,264,workspace,text,Buttons can only be 25 characters long.
+C0838,src/lib/karl/schema.ts,271,workspace,label,Title
+C0839,src/lib/karl/schema.ts,278,workspace,text,Title of the Accordion section: up to 65 characters
+C0840,src/lib/karl/schema.ts,288,workspace,finding,sf.gov/[slug] or sf.gov/information/[slug]
+C0841,src/lib/karl/schema.ts,291,workspace,label,URLs; Information
+C0842,src/lib/karl/schema.ts,293,workspace,text,"URLs page: ""Information - sf.gov/[slug]"". Information page: ""URL sf.gov/information/title-of-page""."
+C0843,src/lib/karl/schema.ts,303,workspace,finding,sf.gov/[slug] or sf.gov/resource/[year]/[slug]
+C0844,src/lib/karl/schema.ts,306,workspace,label,URLs; Resource Collection
+C0845,src/lib/karl/schema.ts,308,workspace,text,"URLs page: ""Resource Collection - sf.gov/[slug]"". Resource Collection page: ""URL sf.gov/resource/year/title-of-resource""."
+C0846,src/lib/karl/schema.ts,319,workspace,finding,sf.gov/[slug] or sf.gov/step-by-step/[slug]
+C0847,src/lib/karl/schema.ts,322,workspace,label,URLs; Step by step
+C0848,src/lib/karl/schema.ts,324,workspace,text,"URLs page: ""Step by step - sf.gov/[slug]"". Step by step page: ""URL sf.gov/step-by-step/title-of-step-by-step""."
+C0849,src/lib/karl/schema.ts,347,workspace,label,Title
+C0850,src/lib/karl/schema.ts,357,workspace,label,How a Step by step page works
+C0851,src/lib/karl/schema.ts,359,workspace,text,Each step can link to one or no transaction on SF.gov.
+C0852,src/lib/karl/schema.ts,367,workspace,finding,Karl’s own pages disagree on whether this page then shows up on that Topic page automatically.
+C0853,src/lib/karl/schema.ts,370,workspace,label,How a Step by step page works; Topic; Topics
+C0854,src/lib/karl/schema.ts,372,workspace,text,"Step by step page: ""You can add a topic, but the step by step will not automatically show on the topic page."" Topic page: ""Transaction and step by step pages tagged to the topic will automatically appear under the heading More services."""
+C0855,src/lib/karl/schema.ts,382,workspace,finding,sf.gov/about-[department] or sf.gov/departments/[department]/about
+C0856,src/lib/karl/schema.ts,385,workspace,label,URLs; About
+C0857,src/lib/karl/schema.ts,387,workspace,text,"URLs page: ""About - sf.gov/about-[department name]"". About page: ""Url structure sf.gov/departments/name-of-department/about""."
+C0858,src/lib/karl/schema.ts,395,workspace,finding,"Karl adds a button to this department’s Agency page that links here automatically, once this page is tagged with that Agency."
+C0859,src/lib/karl/schema.ts,398,workspace,label,How an About page works
+C0860,src/lib/karl/schema.ts,400,workspace,text,Create an About page and tag an existing Agency. A button linking to the About page will automatically be added from the About section of that Agency page.
+C0861,src/lib/karl/schema.ts,410,workspace,finding,About pages don’t take images. Put an organization chart on a separate Information page and link to it.
+C0862,src/lib/karl/schema.ts,413,workspace,label,Information (About page)
+C0863,src/lib/karl/schema.ts,415,workspace,text,"If you have an image of an organizational chart, add that to the info page of your division. About pages don't take images."
+C0864,src/lib/karl/schema.ts,425,workspace,finding,sf.gov/[slug] or sf.gov/location/[slug]
+C0865,src/lib/karl/schema.ts,428,workspace,label,URLs; Location
+C0866,src/lib/karl/schema.ts,430,workspace,text,"URLs page: ""Location - sf.gov/[slug]"". Location page: ""URL sf.gov/location/name-of-location""."
+C0867,src/lib/karl/schema.ts,434,workspace,finding,Location
+C0868,src/lib/karl/schema.ts,438,workspace,finding,"A Location’s address and opening hours come from its Address snippet (street, city, state, ZIP, and hours and days open), not from text typed on the page."
+C0869,src/lib/karl/schema.ts,441,workspace,label,How a Location page works; Address
+C0870,src/lib/karl/schema.ts,443,workspace,text,"How a Location page works: ""Locations are based on an Address"". Address: ""Line 1 (required) … City (required) … State (required) … Zip (required) … Hours and days open""."
+C0871,src/lib/karl/schema.ts,450,workspace,finding,"Karl’s guide also lists Parking, Accessibility, Public transportation, Accordions and Additional location info. Where they sit on the editing form has never been recorded, so this page does not place anything in them."
+C0872,src/lib/karl/schema.ts,453,workspace,label,How a Location page works; field map U26
+C0873,src/lib/karl/schema.ts,455,workspace,text,"Sections: … Getting here, Intro, Parking, Accessibility, Public transportation, Accordions, … Additional location info … (the E2 capture lists none of these five as a field)."
+C0874,src/lib/karl/schema.ts,465,workspace,label,Title
+C0875,src/lib/karl/schema.ts,472,workspace,text,Title … 30 characters maximum.
+C0876,src/lib/karl/schema.ts,477,workspace,label,Description
+C0877,src/lib/karl/schema.ts,484,workspace,text,Description … 120 characters maximum.
+C0878,src/lib/karl/schema.ts,493,workspace,label,Section
+C0879,src/lib/karl/schema.ts,495,workspace,finding,"Karl puts Intro under “Getting here”, which is for transportation and getting to the location; check this text belongs there."
+C0880,src/lib/karl/schema.ts,498,workspace,label,Getting here
+C0881,src/lib/karl/schema.ts,500,workspace,text,"Basic information about transportation and getting to the location. The ""Getting here"" subheading cannot be changed. … Intro, Parking, Accessibility, Public transportation, Accordions (write your own)"
+C0882,src/lib/karl/schema.ts,510,workspace,finding,sf.gov/department-[slug] or sf.gov/departments/[slug]
+C0883,src/lib/karl/schema.ts,513,workspace,label,URLs; Agency
+C0884,src/lib/karl/schema.ts,515,workspace,text,"URLs page: ""Agency - sf.gov/department-[slug]"". Agency page: ""URL structure sf.gov/departments/title-of-department""."
+C0885,src/lib/karl/schema.ts,529,workspace,finding,Karl’s own pages disagree on whether an Agency page can show resource tiles; its editing form offers a list of links here.
+C0886,src/lib/karl/schema.ts,532,workspace,label,Resources; Resources on an Agency page
+C0887,src/lib/karl/schema.ts,534,workspace,text,"Resources page: ""5 content types support resource tiles"" — then lists About, Campaign, Resource collection, Topic. Resources on an Agency page: ""Add a subsection Title … Add an SF.gov page or External link""."
+C0888,src/lib/karl/schema.ts,544,workspace,finding,sf.gov/[slug] or sf.gov/reports/[month-year]/[slug]
+C0889,src/lib/karl/schema.ts,547,workspace,label,URLs; Report
+C0890,src/lib/karl/schema.ts,549,workspace,text,"URLs page: ""Report - sf.gov/[slug]"". Report page: ""URL sf.gov/reports/month-year/title-of-report""."
+C0891,src/lib/karl/schema.ts,564,workspace,label,How a Report page works
+C0892,src/lib/karl/schema.ts,566,workspace,text,Tables work best with 3 or fewer columns.
+C0893,src/lib/karl/schema.ts,573,workspace,finding,Text in tables is not machine translated into SF.gov’s other languages.
+C0894,src/lib/karl/schema.ts,578,workspace,text,Text in tables is not machine translated.
+C0895,src/lib/karl/schema.ts,590,workspace,label,URLs; Campaign
+C0896,src/lib/karl/schema.ts,592,workspace,text,"URLs page: ""Campaign - sf.gov/[slug]"". Campaign page: ""URL sf.gov/title-of-campaign""."
+C0897,src/lib/karl/schema.ts,607,workspace,label,Accordions on a Campaign page
+C0898,src/lib/karl/schema.ts,609,workspace,text,"Ideally, you should have a maximum of 5 accordions."
+C0899,src/lib/karl/schema.ts,620,workspace,finding,"Karl’s guide to Campaign pages does not list a Contact us section, though the editing form has one."
+C0900,src/lib/karl/schema.ts,623,workspace,label,How a Campaign page works
+C0901,src/lib/karl/schema.ts,625,workspace,text,"Create a Campaign page. You'll have the following sections: Title, Primary agency, Logo, Background header image, Color theme, Spotlight 1, Top facts, Additional content, Spotlight 2, About, Partner agencies, Related"
+C0902,src/lib/karl/schema.ts,635,workspace,finding,sf.gov/topic-[slug] or sf.gov/topics/[slug]
+C0903,src/lib/karl/schema.ts,638,workspace,label,URLs; Topic
+C0904,src/lib/karl/schema.ts,640,workspace,text,"URLs page: ""Topic - sf.gov/topic-[slug]"". Topic page: ""URL sf.gov/topics/name-of-topic""."
+C0905,src/lib/karl/schema.ts,648,workspace,finding,"Only SF.gov Digital Services can create a new Topic page. HHVC can draft this one, but not publish it."
+C0906,src/lib/karl/schema.ts,651,workspace,label,Topic
+C0907,src/lib/karl/schema.ts,653,workspace,text,Only DS can make new topics.
+C0908,src/lib/karl/schema.ts,660,workspace,finding,Page content
+C0909,src/lib/karl/schema.ts,673,workspace,text,"Report, Profile, and Topic only allow 1 spotlight."
+C0910,src/lib/karl/schema.ts,678,workspace,label,Spotlight button
+C0911,src/lib/karl/schema.ts,679,workspace,finding,Karl’s own pages disagree on whether a Topic page’s spotlight can have a button.
+C0912,src/lib/karl/schema.ts,682,workspace,label,Button; Spotlight
+C0913,src/lib/karl/schema.ts,684,workspace,text,"Button page: ""You can add a button as part of a Spotlight on: Agency, Campaign, Report"" (Topic not listed). Spotlight page: ""You have the option to add a button in the spotlight"" (no restriction)."
+C0914,src/lib/karl/schema.ts,689,workspace,label,Services
+C0915,src/lib/karl/schema.ts,691,workspace,finding,"Karl’s own pages disagree on whether tagged service pages are listed here automatically, under “More services”."
+C0916,src/lib/karl/schema.ts,694,workspace,label,Topic; How a Step by step page works
+C0917,src/lib/karl/schema.ts,696,workspace,text,"Topic page: ""Transaction and step by step pages tagged to the topic will automatically appear under the heading More services."" Step by step page: ""You can add a topic, but the step by step will not automatically show on the topic page."""
+C0918,src/lib/karl/sitemap.ts,162,workspace,finding,Unknown
+C0919,src/lib/karl/walkthrough.ts,78,walkthrough,finding,## Saved edits that need a decision
+C0920,src/lib/karl/walkthrough.ts,81,walkthrough,finding,- **Expired** \`${e.fieldId}\` — the base copy changed after this was saved.
+C0921,src/lib/karl/walkthrough.ts,82,walkthrough,finding,- Saved wording: ${e.accepted}
+C0922,src/lib/karl/walkthrough.ts,83,walkthrough,finding,- Base copy now: ${e.base}
+C0923,src/lib/karl/walkthrough.ts,85,walkthrough,finding,- **Orphaned** \`${e.fieldId}\` — this field is no longer on the page.
+C0924,src/lib/karl/walkthrough.ts,86,walkthrough,finding,- Saved wording: ${e.accepted}
+C0925,src/lib/legacy-core/karl-transcript.js,46,walkthrough,text,Approved
+C0926,src/lib/legacy-core/karl-transcript.js,46,walkthrough,text,Approved with edits
+C0927,src/lib/legacy-core/karl-transcript.js,178,walkthrough,text,no destination — the mockup uses `#` as an inert sentinel; resolve it before typing
+C0928,src/lib/legacy-core/karl-transcript.js,180,walkthrough,text,shape 5 — rich text Link tool → External link
+C0929,src/lib/legacy-core/karl-transcript.js,183,walkthrough,text,"shape 5 — rich text Link tool → Internal link → ""${destination.title}"""
+C0930,src/lib/legacy-core/karl-transcript.js,185,walkthrough,text,unresolved target — neither a page key in this corpus nor an http(s) URL
+C0931,src/lib/legacy-core/karl-transcript.js,309,walkthrough,text,Undecided
+C0932,src/lib/legacy-core/karl-transcript.js,335,walkthrough,label,Unknown content type
+C0933,src/lib/legacy-core/karl-transcript.js,338,walkthrough,text,"No Karl panel inventory for content type ""${type}""."
+C0934,src/lib/legacy-core/karl-transcript.js,485,walkthrough,text,"Optional, and this page leaves it out. If the form has inserted a ${panel.uiLabel} block, remove it: its radio is required only while the block exists."
+C0935,src/lib/legacy-core/karl-transcript.js,494,walkthrough,text,"Required by Karl, and this tool holds no value for it — supply it by hand before saving."
+C0936,src/lib/legacy-core/karl-transcript.js,523,walkthrough,label,Cost description
+C0937,src/lib/legacy-core/karl-transcript.js,531,walkthrough,text,Cost description is ${length} characters; Karl caps this field at ${KARL_FLAGS.costDescriptionMaxChars}. Shorten it before typing.
+C0938,src/lib/legacy-core/karl-transcript.js,535,walkthrough,text,"Choose the Cost radio first (Free, Flat fee, Range, Minimum and up, None) — all five variants end at this same description field."
+C0939,src/lib/legacy-core/karl-transcript.js,555,walkthrough,text,"A page chooser restricted to Agency pages. These entries name real sf.gov department pages outside this mockup, so search Karl for each by title."
+C0940,src/lib/legacy-core/karl-transcript.js,581,walkthrough,label,Block ${index + 1} — Title
+C0941,src/lib/legacy-core/karl-transcript.js,582,walkthrough,label,Block ${index + 1} — Text
+C0942,src/lib/legacy-core/karl-transcript.js,599,walkthrough,text,Address (snippet chooser)
+C0943,src/lib/legacy-core/karl-transcript.js,600,walkthrough,text,Phone number
+C0944,src/lib/legacy-core/karl-transcript.js,601,walkthrough,text,Email
+C0945,src/lib/legacy-core/karl-transcript.js,602,walkthrough,text,Additional info — hours
+C0946,src/lib/legacy-core/karl-transcript.js,603,walkthrough,text,Additional info
+C0947,src/lib/legacy-core/karl-transcript.js,604,walkthrough,text,Social media — ${social.platform}
+C0948,src/lib/legacy-core/karl-transcript.js,606,walkthrough,text,"Address is a snippet chooser referencing a stored Address record, not inline fields, and Phone number’s first field is labelled ""Owner"" rather than ""Name""."
+C0949,src/lib/legacy-core/karl-transcript.js,621,walkthrough,label,${labelPrefix} — file
+C0950,src/lib/legacy-core/karl-transcript.js,624,walkthrough,label,${labelPrefix} — alt text
+C0951,src/lib/legacy-core/karl-transcript.js,629,walkthrough,label,${labelPrefix} — attribution${required ? ' (REQUIRED by the licence)' : ' (not required)'}
+C0952,src/lib/legacy-core/karl-transcript.js,636,walkthrough,label,Spotlight title
+C0953,src/lib/legacy-core/karl-transcript.js,639,walkthrough,label,Spotlight description
+C0954,src/lib/legacy-core/karl-transcript.js,648,walkthrough,text,"Spotlight image (chooser, min 1080×350)"
+C0955,src/lib/legacy-core/karl-transcript.js,652,walkthrough,label,Button link — Link text
+C0956,src/lib/legacy-core/karl-transcript.js,654,walkthrough,label,Button link — destination
+C0957,src/lib/legacy-core/karl-transcript.js,660,walkthrough,text,Image alignment (Side by side / Full width) and Image position (Right / Left) are both required radios with no mockup equivalent — choose them by hand.
+C0958,src/lib/legacy-core/karl-transcript.js,665,walkthrough,text,"${context.type} shows up to ${cap} Spotlight${cap === 1 ? '' : 's'}. That is a rendering and editorial cap, not one the form enforces."
+C0959,src/lib/legacy-core/karl-transcript.js,676,walkthrough,text,"SF.gov page → ""${destination ? destination.title : holder.buttonTarget}"""
+C0960,src/lib/legacy-core/karl-transcript.js,678,walkthrough,text,External URL → ${holder.buttonUrl}
+C0961,src/lib/legacy-core/karl-transcript.js,679,walkthrough,text,None
+C0962,src/lib/legacy-core/karl-transcript.js,695,walkthrough,text,"Link text is ${label.length} characters, over the ${KARL_FLAGS.buttonLabelMaxChars}-character limit. Shorten it. The field itself accepts ${KARL_FLAGS.buttonLabelFormAcceptsChars}, so an over-length label saves without error — the form does not enforce this and will not catch it for you."
+C0963,src/lib/legacy-core/karl-transcript.js,734,walkthrough,text,"Inferred mapping — the field map documents this panel only for supporting/flat sections. Transaction has no generic body stream and this is its only repeatable Title-and-text panel, so verify the destination before saving."
+C0964,src/lib/legacy-core/karl-transcript.js,752,walkthrough,text,"The mockup heading ""${heading.value || ''}"" is not typed anywhere — Karl's What to Do panel carries its own label. Each step below becomes one Section block."
+C0965,src/lib/legacy-core/karl-transcript.js,765,walkthrough,label,Facts title
+C0966,src/lib/legacy-core/karl-transcript.js,767,walkthrough,label,Fact ${factIndex + 1} — title
+C0967,src/lib/legacy-core/karl-transcript.js,768,walkthrough,label,Fact ${factIndex + 1} — text
+C0968,src/lib/legacy-core/karl-transcript.js,772,walkthrough,text,"Fact items carry no reviewer overlay — this tool records no edit for them, so these are the authored values rather than reviewed ones."
+C0969,src/lib/legacy-core/karl-transcript.js,788,walkthrough,label,Resource section — Title
+C0970,src/lib/legacy-core/karl-transcript.js,798,walkthrough,label,Subsection — Title
+C0971,src/lib/legacy-core/karl-transcript.js,810,walkthrough,label,Body — Heading 2
+C0972,src/lib/legacy-core/karl-transcript.js,821,walkthrough,text,"Report has no page-card block (U15) — each of these becomes a hyperlink inside the Body rich text, and the card’s own description is dropped."
+C0973,src/lib/legacy-core/karl-transcript.js,834,walkthrough,text,"The card-inheritance classifier returns ""unknown"" for this section, so whether these cards publish their own words or the destination page's is undecided. Its karl note reads: ""${(section.karl || '').slice(0, 160)}"". Resolve it before typing anything from them."
+C0974,src/lib/legacy-core/karl-transcript.js,843,walkthrough,label,Entry ${cardIndex + 1} — Title
+C0975,src/lib/legacy-core/karl-transcript.js,845,walkthrough,label,Entry ${cardIndex + 1} — Text
+C0976,src/lib/legacy-core/karl-transcript.js,882,walkthrough,label,Body — Heading 2
+C0977,src/lib/legacy-core/karl-transcript.js,884,walkthrough,text,"Every Body block on this page can live in ONE Body field: Heading 2 auto-generates the table of contents and Heading 3 appears under ""See all sections"". Do not use Heading 4, 5 or 6 — they never render."
+C0978,src/lib/legacy-core/karl-transcript.js,887,walkthrough,label,Title
+C0979,src/lib/legacy-core/karl-transcript.js,896,walkthrough,label,Text
+C0980,src/lib/legacy-core/karl-transcript.js,909,walkthrough,text,"Table block: choose the header option first, then add a column per heading. Use 2 or 3 columns — more forces horizontal scrolling on a phone — and note that text inside a table is NOT machine translated while the rest of sf.gov is."
+C0981,src/lib/legacy-core/karl-transcript.js,928,walkthrough,text,Then add an Image block
+C0982,src/lib/legacy-core/karl-transcript.js,931,walkthrough,text,"The Image is a separate block in the Information section stream: add it directly after this Title and text block (+ → Image → Choose an image → Upload), then type the alt text. Information images show uncropped and need to be at least 700px wide."
+C0983,src/lib/legacy-core/karl-transcript.js,952,walkthrough,label,Body — fold in as a bolded lead-in (Report has no Callout block)
+C0984,src/lib/legacy-core/karl-transcript.js,953,walkthrough,label,"Callout (rich text, no title field)"
+C0985,src/lib/legacy-core/karl-transcript.js,960,walkthrough,text,"U18 — Report’s content chooser offers Body and Table only, so this callout has no block of its own. Fold it into the Body rich text as a bolded lead-in; the component matrix claiming Callout: Yes for Report is wrong (O11)."
+C0986,src/lib/legacy-core/karl-transcript.js,974,walkthrough,text,"Callout title ""${title.value}"" has no Karl field — every Karl Callout is a single rich text field with no title (U2). Fold it into the rich text as a bolded lead-in, or get a field added."
+C0987,src/lib/legacy-core/karl-transcript.js,985,walkthrough,text,This block publishes the destination page’s title AND its summary. Choose the page and type no description — anything typed here cannot appear.
+C0988,src/lib/legacy-core/karl-transcript.js,986,walkthrough,text,"This block publishes the destination page’s title and a link, and NOTHING else. Choose the page and type no description."
+C0989,src/lib/legacy-core/karl-transcript.js,1003,walkthrough,label,External link ${cardIndex + 1} — Title
+C0990,src/lib/legacy-core/karl-transcript.js,1004,walkthrough,label,External link ${cardIndex + 1} — URL
+C0991,src/lib/legacy-core/karl-transcript.js,1007,walkthrough,label,External link ${cardIndex + 1} — Description
+C0992,src/lib/legacy-core/karl-transcript.js,1013,walkthrough,text,"This entry carries a description, but the block it sits in renders no description for any entry. Typing it publishes nothing — delete it from the mockup rather than pasting it."
+C0993,src/lib/legacy-core/karl-transcript.js,1032,walkthrough,label,Step ${n} — Title
+C0994,src/lib/legacy-core/karl-transcript.js,1033,walkthrough,text,Step ${n} — Step description
+C0995,src/lib/legacy-core/karl-transcript.js,1034,walkthrough,text,Step ${n} — Transaction link (choose the Transaction page)
+C0996,src/lib/legacy-core/karl-transcript.js,1035,walkthrough,text,Step ${n} — Transaction link → page
+C0997,src/lib/legacy-core/karl-transcript.js,1038,walkthrough,label,Section ${n} — Section title
+C0998,src/lib/legacy-core/karl-transcript.js,1039,walkthrough,text,Section ${n} — Section specifics → Text
+C0999,src/lib/legacy-core/karl-transcript.js,1040,walkthrough,text,Section ${n} — Section specifics → Button link → Link text
+C1000,src/lib/legacy-core/karl-transcript.js,1041,walkthrough,text,Section ${n} — Button link → destination
+C1001,src/lib/legacy-core/karl-transcript.js,1088,walkthrough,label,Step ${stepIndex + 1} — Step description (after the link)
+C1002,src/lib/legacy-core/karl-transcript.js,1089,walkthrough,label,Section ${stepIndex + 1} — Section specifics → Text (after the Button link)
+C1003,src/lib/legacy-core/karl-transcript.js,1102,walkthrough,text,"Each step is one Step block: its Title, then its Step description (text and bullets together). A step can link to one Transaction page or none, chosen with the page chooser rather than typed."
+C1004,src/lib/legacy-core/karl-transcript.js,1103,walkthrough,text,"A step with text, a button and a callout becomes ONE Section block whose Section specifics holds a Text, a Button link and a Callout as siblings — not fields on the step."
+C1005,src/lib/legacy-core/karl-transcript.js,1125,walkthrough,text,"The slug is REQUIRED and lives on the Promote tab, so a page cannot be saved from the Content tab alone."
+C1006,src/lib/legacy-core/karl-transcript.js,1152,walkthrough,text,"The page carries \`${field}\`, and no ${type} panel documented in the field map accepts it."
+C1007,src/lib/legacy-core/karl-transcript.js,1185,walkthrough,text,Step field \`${field}\` reached no Karl block on a ${type} page.
+C1008,src/lib/legacy-core/karl-transcript.js,1195,walkthrough,text,"U1 — a section-level button outside any step. Transaction's only Button link slot sits inside a what_to_do Section, and Report's only inside the Spotlight, so this has no documented Karl destination."
+C1009,src/lib/legacy-core/karl-transcript.js,1198,walkthrough,text,"U3 — steps on an Information page. Information has no what_to_do-style container. Karl’s Step by step type fits the steps but has no cost and no things_to_know, so retyping the page would drop its whatToKnow entirely."
+C1010,src/lib/legacy-core/karl-transcript.js,1201,walkthrough,text,"U5 — Topic has no `related` field, confirmed at E1. Either this panel moves into content_fields as a Resources block, or the page drops it."
+C1011,src/lib/legacy-core/karl-transcript.js,1204,walkthrough,text,"Report is the only Karl content type with a Table block, so a table on this type has nowhere to go."
+C1012,src/lib/legacy-core/karl-transcript.js,1211,walkthrough,text,"U20 — an Agency Services/Resources Subsection carries a single optional Title and a links list. There is no description field, so this prose has nowhere to go."
+C1013,src/lib/legacy-core/karl-transcript.js,1213,walkthrough,text,\`${field}\` on this section reached no panel in the ${type} inventory.
+C1014,src/lib/legacy-core/karl-transcript.js,1228,walkthrough,text,— page not approved
+C1015,src/lib/legacy-core/karl-transcript.js,1229,walkthrough,text,# ${transcript.title} — Karl transcript
+C1016,src/lib/legacy-core/karl-transcript.js,1231,walkthrough,text,**Karl path:** ${transcript.navPath}
+C1017,src/lib/legacy-core/karl-transcript.js,1234,walkthrough,text,**Decision:** ${transcript.decision}${who ? ` (${who})` : ''}
+C1018,src/lib/legacy-core/karl-transcript.js,1236,walkthrough,text,**Decision:** no review recorded
+C1019,src/lib/legacy-core/karl-transcript.js,1239,walkthrough,text,**Page key:** \`${transcript.pageKey}\` · **Slug:** \`${transcript.slug}\` · **Type:** ${transcript.type}
+C1020,src/lib/legacy-core/karl-transcript.js,1244,walkthrough,text,"**NOT APPROVED — do not publish from this transcript.** Approval in this tool is per page, not per field, so nothing below is signed off."
+C1021,src/lib/legacy-core/karl-transcript.js,1249,walkthrough,text,"> Every keystroke below is yours to make. This file is an export, not an approval, and nothing here has been written to Karl."
+C1022,src/lib/legacy-core/karl-transcript.js,1257,walkthrough,text,⚠ Inferred mapping — verify the destination before saving.
+C1023,src/lib/legacy-core/karl-transcript.js,1272,walkthrough,text,"${index + 1}. Choose page: ""${choice.label}""${choice.pageKey ? ` (\`${choice.pageKey}\`${choice.slug ? ` → /${choice.slug}` : ''})` : ''}"
+C1024,src/lib/legacy-core/karl-transcript.js,1287,walkthrough,text,"**Links in this text — recreate each with the Link tool, do not paste them:**"
+C1025,src/lib/legacy-core/karl-transcript.js,1297,walkthrough,text,## Flags — resolve before saving${caveat}
+C1026,src/lib/legacy-core/karl-transcript.js,1306,walkthrough,text,## Unmapped — no documented Karl destination
+C1027,src/lib/legacy-core/karl-transcript.js,1309,walkthrough,text,"Nothing below has a field to be typed into. It is listed rather than dropped, because an absence reads as ""there was nothing there""."
+C1028,src/lib/review/statusLabels.ts,42,workspace,label,Undecided
+C1029,src/lib/review/statusLabels.ts,47,workspace,label,Approved
+C1030,src/lib/review/statusLabels.ts,52,workspace,label,Needs revision
+C1031,src/lib/review/statusLabels.ts,57,workspace,label,Blocked
+C1032,src/lib/review/unsavedChange.ts,204,workspace,message,"This field is no longer on the page, so the change was not applied."
+C1033,src/lib/review/unsavedChange.ts,206,workspace,message,"This page is not part of a loaded review, so the change can only be shown, not saved."
+C1034,src/lib/review/unsavedChange.ts,207,workspace,message,"This field has no base copy on record, so the change cannot be saved against it."
+C1035,src/lib/review/unsavedChange.ts,208,workspace,message,The change could not be saved. It is still here to retry.
+C1036,src/lib/review/unsavedChange.ts,442,workspace,message,${failed} ${failed === 1 ? 'change' : 'changes'} could not be saved and ${failed === 1 ? 'is' : 'are'} still here to retry.
+C1037,src/lib/review/unsavedChange.ts,462,workspace,message,That instruction is ${instruction.length.toLocaleString()} characters; the limit is ${MAX_INSTRUCTION_CHARS.toLocaleString()}.
+C1038,src/lib/review/unsavedChange.ts,472,workspace,message,"${held} ${held === 1 ? 'field was' : 'fields were'} not rewritten: ${held === 1 ? 'it has' : 'they have'} an accepted rewrite, here or on another page, that is not saved yet. Save or undo it first."
+C1039,src/lib/review/unsavedChange.ts,501,workspace,message,Too long to rewrite (${value.length.toLocaleString()} characters; the limit is ${MAX_FIELD_TEXT_CHARS.toLocaleString()}).
+C1040,src/lib/review/unsavedChange.ts,512,workspace,message,The backend returned no rewritten text.
+C1041,src/lib/review/unsavedChange.ts,515,workspace,message,Rewrite failed.
+C1042,src/lib/review/unsavedChange.ts,547,workspace,message,That selection is ${fieldText.length.toLocaleString()} characters together; the assistant reads at most ${MAX_FIELD_TEXT_CHARS.toLocaleString()}. Select fewer fields.
+C1043,src/lib/review/unsavedChange.ts,570,workspace,message,No recommendation.
+C1044,src/lib/review/unsavedChange.ts,574,workspace,message,Could not reach the assistant.
+C1045,src/lib/stores/draftPages.ts,50,workspace,message,You must be signed in to draft a page.
+C1046,src/lib/stores/draftPages.ts,59,workspace,message,Draft request failed with status ${res.status}.
+C1047,src/lib/stores/pageData.svelte.ts,99,workspace,message,Desktop
+C1048,src/lib/stores/pageData.svelte.ts,100,workspace,message,Tablet
+C1049,src/lib/stores/pageData.svelte.ts,101,workspace,message,Phone
+C1050,src/routes/+layout.svelte,28,shared,title,HHVC mockup review
+C1051,src/routes/+layout.svelte,29,shared,text,"noindex, nofollow"
+C1052,src/routes/+page.svelte,40,landing,text,Start
+C1053,src/routes/+page.svelte,40,landing,text,Continue
+C1054,src/routes/+page.svelte,158,landing,heading,HHVC mockup review
+C1055,src/routes/+page.svelte,163,landing,text,"Proposed SF.gov pages for Healthy Housing and Vector Control, shown the way they would appear on SF.gov."
+C1056,src/routes/+page.svelte,185,landing,button,Propose a page
+C1057,src/routes/+page.svelte,230,landing,label,Checking your session…
+C1058,src/routes/+page.svelte,231,landing,label,Loading your progress…
+C1059,src/routes/+page.svelte,262,landing,heading,Propose a new page
+C1060,src/routes/+page.svelte,268,landing,aria-label,Close panel
+C1061,src/routes/api/ai/generate/+server.ts,24,errors,message,Invalid ${field}: ${issue.message}
+C1062,src/routes/api/ai/generate/+server.ts,35,errors,message,Generation timed out.
+C1063,src/routes/api/ai/generate/+server.ts,37,errors,message,Request cancelled
+C1064,src/routes/api/ai/generate/+server.ts,38,errors,message,Generation timed out.
+C1065,src/routes/api/ai/generate/+server.ts,41,errors,message,The model provider returned ${err.status}.
+C1066,src/routes/api/ai/generate/+server.ts,47,errors,message,Internal Server Error
+C1067,src/routes/api/ai/generate/+server.ts,64,errors,message,AI assistance is not configured on this server.
+C1068,src/routes/api/ai/generate/+server.ts,82,errors,message,AI assistance is not configured on this server.
+C1069,src/routes/api/ai/generate/+server.ts,104,errors,message,"Task ""${input.task}"" is not supported."
+C1070,src/routes/api/invite/+server.ts,44,errors,message,That does not look like an email address
+C1071,src/routes/api/invite/+server.ts,88,errors,message,That address already has an account.
+C1072,src/routes/api/invite/+server.ts,98,errors,message,The invite service is misconfigured for this deploy.
+C1073,src/routes/api/invite/+server.ts,107,errors,message,${inviteError.message} — this project’s hourly email cap is shared with sign-in links. Wait and try again.
+C1074,src/routes/api/invite/+server.ts,129,errors,message,Supabase returned no invite link.
+C1075,src/routes/api/invite/+server.ts,148,errors,message,Invite failed
+C1076,src/routes/api/invite/+server.ts,148,errors,message,Could not create the invite link
+C1077,src/routes/api/pages/+server.ts,66,errors,message,description is required
+C1078,src/routes/api/pages/+server.ts,69,errors,message,description must be at most ${MAX_DESCRIPTION_CHARS} characters
+C1079,src/routes/api/pages/+server.ts,83,errors,message,There is no review to add a page to
+C1080,src/routes/api/pages/+server.ts,115,errors,message,Draft create failed
+C1081,src/routes/api/pages/+server.ts,143,errors,message,path must be the id of a page in the mockups
+C1082,src/routes/api/pages/+server.ts,157,errors,message,There is no review to add a page to
+C1083,src/routes/api/pages/+server.ts,182,errors,message,Page add failed
+C1084,src/routes/api/pages/+server.ts,194,errors,message,id must be a draft id
+C1085,src/routes/api/pages/+server.ts,197,errors,message,"failed, when present, must be true"
+C1086,src/routes/api/pages/+server.ts,200,errors,message,content must be an object
+C1087,src/routes/api/pages/+server.ts,212,errors,message,content.sections must be an array of objects
+C1088,src/routes/api/pages/+server.ts,215,errors,message,valid must be a boolean
+C1089,src/routes/api/pages/+server.ts,221,errors,message,issues must be an array of strings
+C1090,src/routes/api/pages/+server.ts,224,errors,message,model must be a string
+C1091,src/routes/api/pages/+server.ts,229,errors,message,A failed draft cannot carry content
+C1092,src/routes/api/pages/+server.ts,232,errors,message,content is required unless failed is true
+C1093,src/routes/api/pages/+server.ts,255,errors,message,No such draft
+C1094,src/routes/api/pages/+server.ts,259,errors,message,Draft update failed
+C1095,src/routes/login/+page.svelte,150,auth,message,That invitation did not send.
+C1096,src/routes/login/+page.svelte,161,auth,message,That invitation did not send. Check your connection and try again.
+C1097,src/routes/login/+page.svelte,181,auth,message,Could not copy it — select the link and copy it by hand.
+C1098,src/routes/login/+page.svelte,187,auth,title,Sign in · HHVC mockup review
+C1099,src/routes/login/+page.svelte,194,auth,heading,Sign in
+C1100,src/routes/login/+page.svelte,197,auth,text,You are signed in.
+C1101,src/routes/login/+page.svelte,198,auth,title,Signed in
+C1102,src/routes/login/+page.svelte,199,auth,text,Edits you make will be saved and attributed to your account.
+C1103,src/routes/login/+page.svelte,202,auth,button,Go to the review queue
+C1104,src/routes/login/+page.svelte,203,auth,button,Sign out
+C1105,src/routes/login/+page.svelte,207,auth,heading,Invite a reviewer
+C1106,src/routes/login/+page.svelte,219,auth,title,Send this link to {invitedTo}
+C1107,src/routes/login/+page.svelte,220,auth,text,Anyone with this link signs in as them. It works once and then expires — treat it like a password.
+C1108,src/routes/login/+page.svelte,235,auth,button,Copied
+C1109,src/routes/login/+page.svelte,235,auth,button,Copy link
+C1110,src/routes/login/+page.svelte,246,auth,title,That did not work
+C1111,src/routes/login/+page.svelte,253,auth,label,Email address
+C1112,src/routes/login/+page.svelte,254,auth,text,You will get a link to send them yourself — no email goes out. Anyone you invite can edit copy and change review decisions on every page.
+C1113,src/routes/login/+page.svelte,258,auth,placeholder,colleague@sfgov.org
+C1114,src/routes/login/+page.svelte,265,auth,button,Creating…
+C1115,src/routes/login/+page.svelte,265,auth,button,Create invite link
+C1116,src/routes/login/+page.svelte,271,auth,title,Check your email
+C1117,src/routes/login/+page.svelte,272,auth,text,If
+C1118,src/routes/login/+page.svelte,272,auth,text,"has an account, a sign-in link is on its way. Open it on this device — the link carries the session, so it has to land in this browser. Reviewers are invited, so ask for an invitation if nothing arrives."
+C1119,src/routes/login/+page.svelte,278,auth,button,Use a different address
+C1120,src/routes/login/+page.svelte,283,auth,text,Reviewers sign in with a link sent by email — there is no password. You can read every mockup without signing in; an account is what lets your edits be saved.
+C1121,src/routes/login/+page.svelte,289,auth,title,That did not send
+C1122,src/routes/login/+page.svelte,295,auth,label,Email address
+C1123,src/routes/login/+page.svelte,296,auth,text,Use the address your invitation was sent to.
+C1124,src/routes/login/+page.svelte,300,auth,placeholder,you@sfgov.org
+C1125,src/routes/login/+page.svelte,307,auth,button,Sending…
+C1126,src/routes/login/+page.svelte,307,auth,button,Email me a sign-in link
+C1127,src/routes/review/+error.svelte,7,errors,message,Something went wrong.
+C1128,src/routes/review/+error.svelte,12,errors,title,{$page.status === 404 ? 'Page not found' : `Error ${$page.status}`} · HHVC mockup review
+C1129,src/routes/review/+error.svelte,35,errors,heading,Page not found
+C1130,src/routes/review/+error.svelte,35,errors,heading,Error ${$page.status}
+C1131,src/routes/review/+layout.svelte,296,workspace,message,Could not sign out. Try again.
+C1132,src/routes/review/+layout.svelte,350,workspace,label,Fit to pane
+C1133,src/routes/review/+layout.svelte,351,workspace,label,"Desktop width, 1024px"
+C1134,src/routes/review/+layout.svelte,352,workspace,label,"Tablet width, 768px"
+C1135,src/routes/review/+layout.svelte,353,workspace,label,"Phone width, 390px"
+C1136,src/routes/review/+layout.svelte,488,workspace,sr-only,{review.decided} of {review.total} decided
+C1137,src/routes/review/+layout.svelte,519,workspace,aria-label,Close queue
+C1138,src/routes/review/+layout.svelte,519,workspace,aria-label,Close review panel
+C1139,src/routes/review/+layout.svelte,536,workspace,text,Skip to review panel
+C1140,src/routes/review/+layout.svelte,546,workspace,aria-label,Review queue
+C1141,src/routes/review/+layout.svelte,574,workspace,text,All pages
+C1142,src/routes/review/+layout.svelte,580,workspace,title,Close queue
+C1143,src/routes/review/+layout.svelte,580,workspace,title,Collapse queue
+C1144,src/routes/review/+layout.svelte,581,workspace,aria-label,Close queue
+C1145,src/routes/review/+layout.svelte,581,workspace,aria-label,Collapse queue
+C1146,src/routes/review/+layout.svelte,605,workspace,button,Sign out
+C1147,src/routes/review/+layout.svelte,621,workspace,button,Site map
+C1148,src/routes/review/+layout.svelte,635,workspace,button,Export review data
+C1149,src/routes/review/+layout.svelte,668,workspace,aria-live,Viewing signed out.
+C1150,src/routes/review/+layout.svelte,668,workspace,aria-live,"You can read every mockup, but editing is disabled because edits cannot be saved without an account."
+C1151,src/routes/review/+layout.svelte,670,workspace,aria-live,Sign in
+C1152,src/routes/review/+layout.svelte,670,workspace,aria-live,to edit.
+C1153,src/routes/review/+layout.svelte,700,workspace,aria-label,Page toolbar
+C1154,src/routes/review/+layout.svelte,718,workspace,button,Queue
+C1155,src/routes/review/+layout.svelte,738,workspace,title,All pages
+C1156,src/routes/review/+layout.svelte,739,workspace,aria-label,All pages
+C1157,src/routes/review/+layout.svelte,748,workspace,title,Open the page queue ({QUEUE_KEY})
+C1158,src/routes/review/+layout.svelte,753,workspace,sr-only,Queue
+C1159,src/routes/review/+layout.svelte,766,workspace,button,Review
+C1160,src/routes/review/+layout.svelte,780,workspace,aria-label,Previous page: {titleOf(prevPath)}
+C1161,src/routes/review/+layout.svelte,781,workspace,title,Previous page: {titleOf(prevPath)}
+C1162,src/routes/review/+layout.svelte,799,workspace,aria-label,Next page: {titleOf(nextPath)}
+C1163,src/routes/review/+layout.svelte,800,workspace,title,Next page: {titleOf(nextPath)}
+C1164,src/routes/review/+layout.svelte,842,workspace,aria-live,{unsavedCount} unsaved {unsavedCount === 1 ? 'change' : 'changes'}
+C1165,src/routes/review/+layout.svelte,853,workspace,title,Rendered at {frameWidth}px: the sf.gov {previewBand( frameWidth ).toLowerCase()} layout
+C1166,src/routes/review/+layout.svelte,871,workspace,aria-label,Mockup preview width
+C1167,src/routes/review/+layout.svelte,895,workspace,aria-label,Present
+C1168,src/routes/review/+layout.svelte,897,workspace,title,Stop presenting: show the review controls again
+C1169,src/routes/review/+layout.svelte,898,workspace,title,Present: hide the review controls and show the page full size
+C1170,src/routes/review/+layout.svelte,915,workspace,aria-label,More
+C1171,src/routes/review/+layout.svelte,916,workspace,title,"Site map, export and account"
+C1172,src/routes/review/+layout.svelte,933,workspace,button,Site map
+C1173,src/routes/review/+layout.svelte,944,workspace,button,Export review data
+C1174,src/routes/review/+layout.svelte,959,workspace,button,Sign out
+C1175,src/routes/review/+layout.svelte,982,workspace,text,Karl fields shown
+C1176,src/routes/review/+layout.svelte,983,workspace,button,Hide
+C1177,src/routes/review/+layout.svelte,1014,workspace,aria-label,Mockup preview
+C1178,src/routes/review/+layout.svelte,1068,workspace,aria-live,Karl outline:
+C1179,src/routes/review/+layout.svelte,1071,workspace,aria-live,Before you start:
+C1180,src/routes/review/+layout.svelte,1093,workspace,aria-label,Review panel
+C1181,src/routes/review/+layout.svelte,1106,workspace,title,Expand review panel
+C1182,src/routes/review/+layout.svelte,1107,workspace,aria-label,Expand review panel
+C1183,src/routes/review/+layout.svelte,1118,workspace,aria-label,Decision: {statusLabel}
+C1184,src/routes/review/+layout.svelte,1119,workspace,title,Decision: {statusLabel}
+C1185,src/routes/review/+layout.svelte,1131,workspace,aria-label,{unsavedCount} unsaved {unsavedCount === 1 ? 'change' : 'changes'}
+C1186,src/routes/review/+layout.svelte,1144,workspace,label,Close review panel
+C1187,src/routes/review/+layout.svelte,1145,workspace,label,Collapse review panel
+C1188,src/routes/review/[slug]/+page.svelte,16,workspace,title,${pageData.title} · HHVC mockup review
+C1189,src/routes/review/[slug]/+page.svelte,16,workspace,title,HHVC mockup review
+C1190,src/routes/review/[slug]/+page.ts,26,errors,message,No mockup page at /review/${params.slug}
+C1191,src/routes/review/draft/[id]/+page.svelte,18,drafts,title,Draft: ${draft.title} · HHVC mockup review
+C1192,src/routes/review/draft/[id]/+page.svelte,18,drafts,title,Draft · HHVC mockup review
+C1193,src/routes/review/draft/[id]/+page.svelte,32,drafts,text,"Loading draft… If this stays, the draft was not found."
+C1194,src/routes/review/draft/[id]/+page.ts,15,drafts,message,No draft at /review/draft/${params.id}
