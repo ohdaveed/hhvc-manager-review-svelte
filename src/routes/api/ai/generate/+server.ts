@@ -18,6 +18,20 @@ import { readJsonBody, requireUser } from '$lib/server/apiRequest';
  */
 const MAX_BODY_BYTES = 64 * 1024;
 
+/**
+ * Only Rethink sends a whole page here, so only Rethink can pass the cap: a
+ * field rewrite is bounded at 8,000 characters and a draft prompt at 16,000.
+ * "Rethink section" sends the same whole page (the section is a focus hint),
+ * so it is not offered as a way round this.
+ */
+const TOO_LARGE_MESSAGE = 'This page is too long for Rethink to read at once.';
+
+/** No `GEMINI_API_KEY` in this deploy context: 501, and the reviewer can carry on by hand. */
+const NOT_CONFIGURED =
+	'AI suggestions aren’t available on this site right now. You can still edit the copy by hand.';
+
+const TIMED_OUT = 'The assistant took too long to answer. Try again.';
+
 /** Names the first schema issue, so the reviewer sees which field, not "Invalid request". */
 function describeIssue(issue: { path: (string | number)[]; message: string }): string {
 	const field = issue.path.join('.') || 'request';
@@ -32,19 +46,23 @@ function describeIssue(issue: { path: (string | number)[]; message: string }): s
  */
 function generationError(err: unknown, signal: AbortSignal): never {
 	if (err instanceof RefusalError) throw error(422, (err as Error).message);
-	if (err instanceof ProviderTimeoutError) throw error(504, 'Generation timed out.');
+	if (err instanceof ProviderTimeoutError) throw error(504, TIMED_OUT);
 	const name = (err as { name?: string } | null)?.name;
 	if (signal.aborted || name === 'AbortError') throw error(499, 'Request cancelled');
-	if (name === 'TimeoutError') throw error(504, 'Generation timed out.');
+	if (name === 'TimeoutError') throw error(504, TIMED_OUT);
 	if (err instanceof ProviderHttpError) {
 		console.error(`Gemini returned ${err.status}:`, err.message);
-		throw error(502, `The model provider returned ${err.status}.`);
+		throw error(
+			502,
+			`The assistant couldn’t answer (status ${err.status}). Try again in a minute.`
+		);
 	}
 	if (err instanceof ModelOutputError) throw error(502, err.message);
 	// Anything else -- a network failure, a bug -- can carry an internal
 	// address or detail, so it is logged here and never echoed to the caller.
+	// The message is a fixed literal for the same reason.
 	console.error('AI generate error:', err);
-	throw error(500, 'Internal Server Error');
+	throw error(500, 'The assistant couldn’t answer (status 500). Try again in a minute.');
 }
 
 export async function POST({ request }) {
@@ -54,14 +72,14 @@ export async function POST({ request }) {
 
 	// Not `readJsonObject`: the request schemas below name what is wrong with a
 	// body of any shape.
-	const body = await readJsonBody(request, MAX_BODY_BYTES);
+	const body = await readJsonBody(request, MAX_BODY_BYTES, TOO_LARGE_MESSAGE);
 
 	if ((body as { task?: unknown } | null)?.task === 'page-suggestions') {
 		const suggestionsParsed = pageSuggestionsRequestSchema.safeParse(body);
 		if (!suggestionsParsed.success) {
 			throw error(400, describeIssue(suggestionsParsed.error.issues[0]));
 		}
-		if (!isConfigured()) throw error(501, 'AI assistance is not configured on this server.');
+		if (!isConfigured()) throw error(501, NOT_CONFIGURED);
 		const signal = request.signal;
 		try {
 			return json(
@@ -79,7 +97,7 @@ export async function POST({ request }) {
 	const parsed = generateRequestSchema.safeParse(body);
 	if (!parsed.success) throw error(400, describeIssue(parsed.error.issues[0]));
 
-	if (!isConfigured()) throw error(501, 'AI assistance is not configured on this server.');
+	if (!isConfigured()) throw error(501, NOT_CONFIGURED);
 
 	const signal = request.signal;
 	const input = parsed.data;

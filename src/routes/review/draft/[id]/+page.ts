@@ -12,7 +12,10 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export const load: PageLoad = ({ params }) => {
 	if (!UUID.test(params.id)) {
-		throw error(404, `No draft at /review/draft/${params.id}`);
+		throw error(
+			404,
+			"This page isn't in the review. Pick one from the queue or go back to all pages."
+		);
 	}
 	return { id: params.id };
 };

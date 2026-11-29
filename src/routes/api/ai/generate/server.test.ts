@@ -83,7 +83,10 @@ describe('POST /api/ai/generate', () => {
 
 	it('413s on an oversized body', async () => {
 		const res = await call('x'.repeat(64 * 1024 + 1));
-		expect(res.status).toBe(413);
+		expect(res).toEqual({
+			status: 413,
+			body: { message: 'This page is too long for Rethink to read at once.' }
+		});
 	});
 
 	it('400s on a schema violation and names the field', async () => {
@@ -372,7 +375,10 @@ describe('POST /api/ai/generate', () => {
 		const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
 		fetchMock.mockRejectedValue(new Error('connect ECONNREFUSED 10.0.0.4:8080'));
 		const res = await call({ task: 'rewrite-field', fieldText: 'Report rats.' });
-		expect(res).toEqual({ status: 500, body: { message: 'Internal Server Error' } });
+		expect(res).toEqual({
+			status: 500,
+			body: { message: 'The assistant couldn’t answer (status 500). Try again in a minute.' }
+		});
 		consoleError.mockRestore();
 	});
 

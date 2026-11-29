@@ -235,7 +235,7 @@ describe('POST /api/invite', () => {
 
 		await expect(POST(buildEvent(AUTHED) as never)).rejects.toMatchObject({
 			status: 429,
-			body: { message: expect.stringContaining('shared with sign-in') }
+			body: { message: expect.stringContaining('Too many sign-in and invite links') }
 		});
 	});
 
@@ -247,7 +247,7 @@ describe('POST /api/invite', () => {
 
 		await expect(POST(buildEvent(AUTHED) as never)).rejects.toMatchObject({
 			status: 500,
-			body: { message: expect.stringContaining('misconfigured') }
+			body: { message: expect.stringContaining('Invitations aren’t working') }
 		});
 	});
 
