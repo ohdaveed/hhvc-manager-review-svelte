@@ -49,7 +49,7 @@ Wave 3 (parallel):
       it. Owns the optimistic row's lifecycle in `reviewState.ts` `saveInlineEdit` (append, rollback by
       id, try/finally), after which copy as recorded reads the newest CONFIRMED edit during a save.
       `ReviewQueue.editCount`, the JSON export and `EditTarget` read through `fieldCopy`.
-- [ ] **D6. `review-progress`.** Resume point and "next undecided" have one definition on the review
+- [x] **D6. `review-progress`.** (#307; unreviewed pages count as undecided, rows first. D7: `review.order` replaces the layout order at ~:227-237 but returns a fresh array per store emission.) Resume point and "next undecided" have one definition on the review
       module; `landing/progress.ts` is gone; `routes/+page.svelte` no longer overwrites a total.
 
 Wave 4:
