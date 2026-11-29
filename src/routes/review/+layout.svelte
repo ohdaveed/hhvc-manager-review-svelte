@@ -370,6 +370,7 @@
 		pageStore.loadKarlOutline();
 		pageStore.loadCopiedSteps();
 		pageStore.loadBlueprintProgress();
+		pageStore.loadQueueSectionOrder();
 
 		// After the reads above: `enterWalkthrough` captures the rail state to
 		// restore on exit, and the deep link does not open until armed.

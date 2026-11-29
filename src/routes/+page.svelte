@@ -130,7 +130,13 @@
 		if (document.getElementById('propose-panel')?.contains(document.activeElement)) closePropose();
 	}
 
-	onMount(() => reviewLoad.teardown);
+	onMount(() => {
+		// The reviewer's dragged queue order, so the list and the resume point
+		// follow it here as they do in the workspace. Read on mount, not on
+		// import: `localStorage` does not exist during SSR.
+		pageStore.loadQueueSectionOrder();
+		return reviewLoad.teardown;
+	});
 </script>
 
 <!-- `max-w-6xl` now the list is a table: Template, Status, Notes and Karl

@@ -78,3 +78,40 @@ describe('resumePath resumes at the first undecided row on screen', () => {
 		expect(resumePath(pages)).toBe(BED_BUGS);
 	});
 });
+
+// The order a reviewer leaves by dragging rows in the queue. Previous/next, the
+// next undecided page and the resume point must follow it, or Next would go to
+// a row that is no longer below the current one on screen.
+describe('a saved (dragged) order', () => {
+	const pages = [
+		row(RATS, 'needs-review'),
+		row(BED_BUGS, 'needs-review'),
+		row(ABOUT, 'needs-review')
+	];
+	// Default: rats, bed bugs, About. Bed bugs dragged above rats -- not a
+	// rotation of the default, so a wrapping walk can tell the two apart.
+	const saved = { report: [BED_BUGS, RATS] };
+
+	it('reorders queueOrder the way the sidebar draws it', () => {
+		expect(queueOrder(pages)).toEqual([RATS, BED_BUGS, ABOUT]);
+		expect(queueOrder(pages, [], saved)).toEqual([BED_BUGS, RATS, ABOUT]);
+		expect(queueOrder(pages, [], saved)).toEqual(
+			groupPaths(
+				pages.map((p) => p.path),
+				saved
+			).flatMap((s) => s.paths)
+		);
+	});
+
+	it('is the order nextUndecidedPath walks', () => {
+		expect(nextUndecidedPath(pages, BED_BUGS, [], saved)).toBe(RATS);
+		expect(nextUndecidedPath(pages, RATS, [], saved)).toBe(ABOUT);
+		expect(nextUndecidedPath(pages, BED_BUGS)).toBe(ABOUT);
+		expect(nextUndecidedPath(pages, RATS)).toBe(BED_BUGS);
+	});
+
+	it('is the order resumePath starts from', () => {
+		expect(resumePath(pages, [], saved)).toBe(BED_BUGS);
+		expect(resumePath(pages)).toBe(RATS);
+	});
+});
