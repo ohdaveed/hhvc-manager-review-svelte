@@ -291,9 +291,13 @@ function claim(context, path) {
  * @param {object} page a page object from pages/*.js
  * @param {object|null|undefined} reviewRecord this browser's saved review record
  * @param {Record<string, object>} pages the corpus, for resolving link targets
+ * @param {(section: object) => string} [classify] how a card section's class is
+ *   read. The default reads the authored `cardClass` and is right for every
+ *   corpus page; `$lib/karl/transcript` passes another only for an AI-drafted
+ *   page, whose sections were never given one.
  * @returns {object} the transcript
  */
-function buildTranscript(page, reviewRecord, pages) {
+function buildTranscript(page, reviewRecord, pages, classify = classifySection) {
 	const type = page && page.type;
 	const panels = panelsFor(type);
 	const transcript = {
@@ -302,7 +306,7 @@ function buildTranscript(page, reviewRecord, pages) {
 		title: (page && page.title) || '',
 		slug: resolveValue(page, reviewRecord, 'slug').value || '',
 		navPath: KARL_NAV[type] || '',
-		decision: (reviewRecord && reviewRecord.decision) || 'Needs review',
+		decision: (reviewRecord && reviewRecord.decision) || 'Undecided',
 		reviewer: (reviewRecord && reviewRecord.reviewer) || '',
 		reviewDate: (reviewRecord && reviewRecord.review_date) || '',
 		reviewed: Boolean(reviewRecord),
@@ -341,7 +345,7 @@ function buildTranscript(page, reviewRecord, pages) {
 	// a matcher would put a second copy of the card-publishing rule in play, and
 	// two copies free to disagree is the exact drift js/core/card-inheritance.js
 	// exists to prevent.
-	const classes = sections.map((section) => (section.cards ? classifySection(section) : null));
+	const classes = sections.map((section) => (section.cards ? classify(section) : null));
 	const consumed = new Set();
 	const claims = new Map();
 	const context = {

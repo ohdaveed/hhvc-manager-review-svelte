@@ -2,8 +2,8 @@
  * @vitest-environment jsdom
  *
  * The landing card's end state. Its total counts corpus pages with no review
- * row, which nothing in the app can decide, so "every page has a decision"
- * would contradict the count above it. It must name them instead.
+ * row, and those are undecided: while one is left the page passes a `nextHref`
+ * to it, so "every page has a decision" is said only when it is true.
  */
 import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/svelte';
@@ -23,13 +23,15 @@ describe('ProgressSummary end state', () => {
 		expect(screen.getByText('Every page has a decision.')).toBeTruthy();
 	});
 
-	it('names the pages not in the review rather than claim all are decided', () => {
-		render(ProgressSummary, { ...base, decided: 33, total: 38, unreviewed: 5 });
-		expect(screen.queryByText('Every page has a decision.')).toBeNull();
-		expect(
-			screen.getByText(
-				/Every page in the review has a decision\.\s*5\s*pages are not in the review yet\./
-			)
-		).toBeTruthy();
+	it('names the pages not in the review, and claims nothing is finished over them', () => {
+		render(ProgressSummary, {
+			...base,
+			decided: 33,
+			total: 38,
+			unreviewed: 5,
+			nextHref: '/review/report-mold'
+		});
+		expect(screen.queryByText(/has a decision/)).toBeNull();
+		expect(screen.getByText(/5 not in the review yet/)).toBeTruthy();
 	});
 });

@@ -133,6 +133,7 @@ export const article11Guide = {
 					'Owners must address lead hazards they control in older buildings. Lead concerns may be handled through another City program.'
 				]
 			],
+			cardClass: 'authored',
 			cards: [
 				{
 					title: 'Report mold',
@@ -171,6 +172,7 @@ export const article11Guide = {
 					'Maintain walls, basements, storage, and food areas so rats and mice cannot get inside, nest, or reach food.'
 				]
 			],
+			cardClass: 'authored',
 			cards: [
 				{
 					title: 'Report rats or mice',
@@ -225,6 +227,7 @@ export const article11Guide = {
 					'Not correcting a violation can lead to penalties under the code. Follow the directions and deadlines in the notice you receive.'
 				]
 			],
+			cardClass: 'authored',
 			cards: [
 				{
 					title: 'Correct a violation and close your case',

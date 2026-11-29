@@ -9,31 +9,35 @@
 	import ReviewGuide from '$lib/components/landing/ReviewGuide.svelte';
 	import StatusCard from '$lib/components/landing/StatusCard.svelte';
 	import { Button } from '$lib/components/ui/button/index.js';
+	import { reviewHrefFor } from '$lib/corpus/draftPath';
 	import { pageTitleFor } from '$lib/corpus/pageTitle';
 	import type { StatusFilter } from '$lib/landing/filter';
-	import { reviewProgress } from '$lib/landing/progress';
 	import { draftsStore } from '$lib/stores/draftPages';
 	import { pageStore } from '$lib/stores/pageData.svelte';
-	import { loadReview } from '$lib/stores/reviewState';
 	import { review } from '$lib/review/review.svelte';
+	import { ReviewLoad } from '$lib/review/reviewLoad.svelte';
 	import { sessionStore } from '$lib/stores/session.svelte';
 
-	// The review squared with the corpus (`review`): the same rows, denominator
-	// and counts the queue reads, so the two "N of M" lines cannot disagree.
-	const progress = $derived({ ...reviewProgress(review.rows), total: review.total });
-
-	// Per-status counts for the bar and its shortcuts.
+	// Everything counted here is read from `review`, the review squared with the
+	// corpus: the same rows, denominator, counts and resume point the queue
+	// reads, so the two "N of M" lines cannot disagree.
 	const counts = $derived(review.counts);
+
+	// Where Continue goes. Through `reviewHrefFor`: a draft's `pages.path` is
+	// `draft:<uuid>`, which `/review/[slug]` would hard-404.
+	const resumeHref = $derived(
+		review.resume === undefined ? undefined : reviewHrefFor(review.resume)
+	);
 	const nextTitle = $derived(
-		progress.nextPath === undefined
+		review.resume === undefined
 			? undefined
-			: pageTitleFor(progress.nextPath, pageStore.pages, $draftsStore)
+			: pageTitleFor(review.resume, pageStore.pages, $draftsStore)
 	);
 
 	// Short verb, then the page: "Continue: Report mold". The title is inside
 	// the button, so it truncates rather than push the button past a phone's
 	// edge, and the accessible name is the visible text, which is all of it.
-	const verb = $derived(progress.decided === 0 ? 'Start' : 'Continue');
+	const verb = $derived(review.decided === 0 ? 'Start' : 'Continue');
 
 	// The list's search and status filter live here, not in the list, so the
 	// status card's shortcuts can set them.
@@ -58,42 +62,18 @@
 	// visible, so the two land in different cards: `failed` (Try again) and
 	// `ready` with nothing to count (no review yet). Before it rejected, both
 	// resolved and the page said "Loading your progress…" forever.
-	let ready = $state(false);
-	let failed = $state(false);
-	let retrying = $state(false);
-	let loaded = false;
-	let disposed = false;
-	let cleanup: (() => void) | undefined;
-
-	function load() {
-		return loadReview()
-			.then((fn) => {
-				// Torn down before the load resolved: release the channel now, or it
-				// would install after teardown with nothing left to remove it.
-				if (disposed) fn();
-				else cleanup = fn;
-				failed = false;
-				ready = true;
-			})
-			.catch((err: unknown) => {
-				// `warn`, not `error`: it stays visible to a developer, and the e2e
-				// console gate fails on `console.error` only.
-				console.warn('Landing page: could not load review progress:', err);
-				failed = true;
-			});
-	}
+	//
+	// The lifecycle is `ReviewLoad`, shared with the review layout. A retry
+	// keeps the failed card up, its button reading "Trying…", rather than going
+	// back to the loading card.
+	const reviewLoad = new ReviewLoad('Landing page: could not load review progress:');
+	const ready = $derived(reviewLoad.state === 'ready');
+	const retrying = $derived(reviewLoad.state === 'retrying');
+	const failed = $derived(reviewLoad.state === 'failed' || retrying);
 
 	$effect(() => {
-		if (sessionStore.signedIn !== true || loaded) return;
-		loaded = true;
-		load();
+		if (sessionStore.signedIn === true) reviewLoad.start();
 	});
-
-	async function retry() {
-		retrying = true;
-		await load();
-		retrying = false;
-	}
 
 	/** Which card the header shows. One card, always: the slot never sits empty. */
 	const card = $derived.by(() => {
@@ -101,7 +81,7 @@
 		if (sessionStore.signedIn !== true) return 'checking' as const;
 		if (failed) return 'failed' as const;
 		if (!ready) return 'loading' as const;
-		// Rows, not `progress.total`: the total now also counts corpus pages with
+		// Rows, not `review.total`: the total also counts corpus pages with
 		// no row, so it is never zero once the corpus loads, and an empty table
 		// would have shown a progress card over a review that does not exist.
 		return review.rows.length > 0 ? ('progress' as const) : ('empty' as const);
@@ -114,7 +94,7 @@
 	 */
 	const guideOpen = $derived(
 		card === 'progress'
-			? progress.decided === 0
+			? review.decided === 0
 			: card === 'failed' || card === 'empty'
 				? false
 				: undefined
@@ -150,10 +130,7 @@
 		if (document.getElementById('propose-panel')?.contains(document.activeElement)) closePropose();
 	}
 
-	onMount(() => () => {
-		disposed = true;
-		cleanup?.();
-	});
+	onMount(() => reviewLoad.teardown);
 </script>
 
 <!-- `max-w-6xl` now the list is a table: Template, Status, Notes and Karl
@@ -190,7 +167,7 @@
 			<!-- Signed out, neither action applies: proposing a page needs an account,
 		     and there is no review to resume. `knownSignedOut`, so the button is not
 		     hidden during the session check and then flashed in. -->
-			{#if !sessionStore.knownSignedOut || (card === 'progress' && progress.nextHref)}
+			{#if !sessionStore.knownSignedOut || (card === 'progress' && resumeHref)}
 				<div class="flex max-w-full min-w-0 flex-wrap items-center gap-2">
 					{#if !sessionStore.knownSignedOut}
 						<Button
@@ -208,11 +185,11 @@
 							Propose a page
 						</Button>
 					{/if}
-					<!-- `nextHref` is undefined once every page in the review has a
+					<!-- `resumeHref` is undefined once every page in the review has a
 				     decision; the progress card then says so in place of a button. -->
-					{#if card === 'progress' && progress.nextHref}
+					{#if card === 'progress' && resumeHref}
 						<Button
-							href={resolve(progress.nextHref)}
+							href={resolve(resumeHref)}
 							size="lg"
 							class="h-11 max-w-full min-w-0 bg-site-surface px-4 font-semibold text-site-action-dark hover:bg-site-action-soft"
 						>
@@ -233,10 +210,10 @@
 			<div class="min-w-0 flex-1 space-y-6">
 				{#if card === 'progress'}
 					<ProgressSummary
-						decided={progress.decided}
-						total={progress.total}
+						decided={review.decided}
+						total={review.total}
 						{counts}
-						nextHref={progress.nextHref}
+						nextHref={resumeHref}
 						unreviewed={review.unreviewed.length}
 						onShow={showStatus}
 					>
@@ -254,7 +231,7 @@
 									: 'Loading your progress…'}
 							/>
 						{:else}
-							<StatusCard kind={card} {retrying} onRetry={retry} />
+							<StatusCard kind={card} {retrying} onRetry={reviewLoad.retry} />
 						{/if}
 						<!-- Signed out, the guide describes a review and a Karl move that
 					     need an account: a visitor gets the sign-in card and then the

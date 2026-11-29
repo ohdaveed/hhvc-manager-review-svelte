@@ -21,9 +21,10 @@ import { classifySection } from '$lib/legacy-core/card-inheritance.js';
 import { pagesByKey } from '$lib/data';
 import { extractCopy, type CorpusPage } from '$lib/corpus/fields';
 import { markdownLinksIn } from '$lib/corpus/markdown';
+import type { CardPublishing } from './cardClass';
 
 /** How a card's words reach the published page -- `classifySection`'s own vocabulary. */
-export type Publishes = 'authored' | 'title-only' | 'inherits' | 'unknown';
+export type Publishes = CardPublishing;
 
 export type SitemapLink = {
 	/** The corpus key the card points at, e.g. `afterReport`. */

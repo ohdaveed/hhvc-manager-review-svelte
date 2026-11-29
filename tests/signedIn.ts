@@ -237,7 +237,7 @@ export type SignedInOptions = {
 	/**
 	 * Put the decided rows ahead of the first undecided one, so "the first row"
 	 * and "the first undecided row" are different rows. Without it the first
-	 * fixture row is both, and a `reviewProgress` that ignored status would pass.
+	 * fixture row is both, and a resume point that ignored status would pass.
 	 */
 	decidedFirst?: boolean;
 	/**

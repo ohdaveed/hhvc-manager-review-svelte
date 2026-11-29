@@ -14,7 +14,7 @@
  */
 import { pagesByKey } from '$lib/data';
 import { deriveFieldKey } from '$lib/corpus/fieldKey';
-import { placementsFor } from '$lib/karl/placement';
+import type { PagePlacements } from '$lib/karl/placement';
 import {
 	COMPONENT_SUPPORT,
 	isSupported,
@@ -59,10 +59,10 @@ const RELATED_PANELS = new Set(['related', 'related_links']);
  * panel. Most pages never tag it, so the tag alone left this check running on
  * none of the Transaction pages.
  */
-function relatedSections(page: AnyPage): AnyPage[] {
+function relatedSections(page: AnyPage, placements: PagePlacements): AnyPage[] {
 	const sections: AnyPage[] = Array.isArray(page.sections) ? page.sections : [];
 	if (!sections.some((s) => Array.isArray(s?.cards))) return [];
-	const placed = placementsFor(page as never, null, pagesByKey).sections;
+	const placed = placements.sections;
 	return sections.filter(
 		(section, i) =>
 			section?.component === 'related' ||
@@ -70,9 +70,9 @@ function relatedSections(page: AnyPage): AnyPage[] {
 	);
 }
 
-function usesOn(page: AnyPage): Use[] {
+function usesOn(page: AnyPage, placements: PagePlacements): Use[] {
 	const uses: Use[] = [];
-	for (const section of relatedSections(page)) {
+	for (const section of relatedSections(page, placements)) {
 		const where = `Section “${section.heading ?? ''}”`;
 		for (const card of section.cards ?? []) {
 			// A target outside the corpus has no known type; the site map reports those.
@@ -96,9 +96,16 @@ const list = (types: readonly string[]) =>
 
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
-export function karlComponentFindings(page: AnyPage): ComponentFinding[] {
+/**
+ * @param placements `page`'s placements (`placementsFor`), computed by the
+ *   caller so every Karl check on a page reads the same ones.
+ */
+export function karlComponentFindings(
+	page: AnyPage,
+	placements: PagePlacements
+): ComponentFinding[] {
 	const pageType = String(page.type ?? '');
-	const uses = usesOn(page);
+	const uses = usesOn(page, placements);
 	const findings: ComponentFinding[] = [];
 
 	for (const component of Object.keys(COMPONENT_SUPPORT) as KarlComponent[]) {

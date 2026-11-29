@@ -118,6 +118,7 @@ export const payFee = {
 			heading: 'Related pages',
 			karl: 'Maps to the related panel: repeatable "Page" chooser entries. Property owner responsibilities is now an Internal link in the first What to do section (2026-11-26): Karl’s Related takes only Transaction, Information, Campaign and Topic pages (Help Center › Components › Related), and this is a Resource Collection. Related pages give owners a next step without reprinting compliance or enforcement guidance on this payment Transaction.',
 			kind: 'placement',
+			cardClass: 'title-only',
 			cards: [
 				{
 					title: 'Healthy housing conditions',

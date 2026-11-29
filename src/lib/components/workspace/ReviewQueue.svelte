@@ -1,9 +1,10 @@
 <script lang="ts">
 	import { page as routePage } from '$app/stores';
 	import { resolve } from '$app/paths';
-	import { pagesStore, editsStore, addPageToReview } from '$lib/stores/reviewState';
+	import { pagesStore, addPageToReview } from '$lib/stores/reviewState';
 	import { groupPaths } from '$lib/landing/groups';
 	import { review } from '$lib/review/review.svelte';
+	import { fieldCopy } from '$lib/review/fieldCopy.svelte';
 	import { pageStore } from '$lib/stores/pageData.svelte';
 	import { isDraftPath, routePathFor } from '$lib/corpus/draftPath';
 	import { pageTitleFor } from '$lib/corpus/pageTitle';
@@ -53,9 +54,10 @@
 	const total = $derived(review.total);
 	const pct = $derived(total === 0 ? 0 : Math.round((decided / total) * 100));
 
-	// One edit row per (page, field) -- `saveInlineEdit` replaces rather than
-	// appends locally, so this counts fields touched, not saves made.
-	const editCount = (pageId: string) => $editsStore.filter((e) => e.page_id === pageId).length;
+	// Fields with a saved edit, not saves made: `edits` is append-only, so a
+	// field can hold several rows and one still in flight, and only the fold
+	// (`fieldCopy.savedEditsOn`) says how many fields the review has changed.
+	const editCount = (path: string) => fieldCopy.savedEditsOn(path).size;
 
 	// Filters the rows only. Progress above stays computed on every page, since
 	// "N of M decided" describes the review, not the current search.
@@ -92,7 +94,7 @@
 	// -- as a word, which needs no colour key (WCAG 1.4.1). Then the per-row
 	// facts worth a glance: type, edits, notes.
 	const metaFor = (p: (typeof $pagesStore)[number]) => {
-		const edits = editCount(p.id);
+		const edits = editCount(p.path);
 		return joinMeta([
 			STATUS_LABELS[p.status]?.label,
 			...pageFacts(p.path),

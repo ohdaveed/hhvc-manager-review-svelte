@@ -5,8 +5,8 @@
 	import PanelTop from '@lucide/svelte/icons/panel-top';
 	import { Button } from '$lib/components/ui/button/index.js';
 	import { pageStore } from '$lib/stores/pageData.svelte';
-	import { pagesStore } from '$lib/stores/reviewState';
-	import { pagesByKey } from '$lib/data';
+	import { fieldCopy } from '$lib/review/fieldCopy.svelte';
+	import { outlineContext, pagePlacements } from '$lib/karl/outlineContext';
 	import { buildReadinessSummary, type ReadinessBadge } from '$lib/karl/readinessRows';
 
 	let {
@@ -24,9 +24,12 @@
 	// How much of the page has a home in Karl, row by row. It sat in the Fields
 	// tool with its own outline switch and view buttons, a second copy of the
 	// views below; here it is beside the one set of controls that act on it.
+	const outline = outlineContext();
 	const readiness = $derived(
 		pageData
-			? buildReadinessSummary(pageData as never, null, pagesByKey, { isDraft: !views })
+			? buildReadinessSummary(pageData as never, pagePlacements(outline, pageData as never), {
+					isDraft: !views
+				})
 			: null
 	);
 
@@ -39,7 +42,7 @@
 		unmapped: 'bg-muted text-sfds-slate-l3'
 	};
 
-	const approved = $derived($pagesStore.find((p) => p.path === pageId)?.status === 'approved');
+	const approved = $derived(fieldCopy.liveRow(pageId)?.status === 'approved');
 
 	// Steps already ticked off in the walkthrough, on this device. A count, not
 	// "N of M": the total needs the walkthrough built, and the panel is not the

@@ -1,8 +1,7 @@
 import { deriveFieldKey } from '$lib/corpus/fieldKey';
 import { sectionDisplayLabel } from '$lib/corpus/fieldResolver';
 import type { CorpusPage } from '$lib/corpus/fields';
-import { placementsFor, type PagePlacements, type PlacementStatus } from './placement';
-import type { ReviewRecord } from './reviewRecord';
+import { PLACEMENT_LABELS, type PagePlacements, type PlacementStatus } from './placement';
 
 export type ReadinessBadge =
 	'populated' | 'ai-drafted' | 'mapped' | 'needs-fix' | 'unconfirmed' | 'unmapped';
@@ -42,10 +41,10 @@ type PageShape = CorpusPage & {
 const BADGE_LABEL: Record<ReadinessBadge, string> = {
 	populated: 'Populated',
 	'ai-drafted': 'AI-drafted',
-	mapped: 'Mapped to Karl',
-	'needs-fix': 'Needs a fix',
-	unconfirmed: 'Unconfirmed',
-	unmapped: 'Unmapped'
+	mapped: PLACEMENT_LABELS.placed.readiness,
+	'needs-fix': PLACEMENT_LABELS['needs-fix'].readiness,
+	unconfirmed: PLACEMENT_LABELS.unconfirmed.readiness,
+	unmapped: PLACEMENT_LABELS.unplaced.readiness
 };
 
 function mapFieldBadge(
@@ -69,20 +68,22 @@ function mapSectionBadge(status: PlacementStatus | undefined): ReadinessBadge {
 
 /**
  * Derives the ordered Karl Readiness rows shown in the Fields tab from the
- * page's live copy and computed Karl placements.
+ * page's live copy and its Karl placements.
+ *
+ * @param placements `page`'s placements (`placementsFor`), computed by the
+ *   caller: the same ones the Karl outline draws, so a row here cannot say
+ *   something the outline over the same copy does not.
  */
 export function buildReadinessSummary(
 	page: PageShape | null | undefined,
-	record: ReviewRecord | null,
-	pagesByKey: object,
+	placements: PagePlacements | null | undefined,
 	options: { isDraft?: boolean } = {}
 ): ReadinessSummary {
-	if (!page) {
+	if (!page || !placements) {
 		return { inKarlCount: 0, totalCount: 0, unit: 'items', rows: [] };
 	}
 
 	const isDraft = options.isDraft === true;
-	const placements: PagePlacements = placementsFor(page, record, pagesByKey);
 	const rows: ReadinessRow[] = [];
 
 	const titleText = typeof page.title === 'string' ? page.title.trim() : '';

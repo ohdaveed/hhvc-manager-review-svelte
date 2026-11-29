@@ -9,55 +9,27 @@
  * explicitly by `created_at`.
  *
  * Only edits the database has confirmed. `saveInlineEdit` puts an optimistic
- * row (`id: 'temp-…'`) into `editsStore` before its insert, and rolls it back
- * if the insert fails. Applying that row would put copy on the mockup the
- * moment Save is pressed, and nothing would take it off again on failure:
- * this function only ever applies, it never un-applies.
+ * row (`id: 'temp-…'`) into `editsStore` before its insert, and takes it back
+ * if the insert fails. Applying that row would record nothing the mockup does
+ * not already show -- the wording is on screen as an unsaved change -- and
+ * nothing would take it off again on failure: this function only ever applies,
+ * it never un-applies.
  *
  * A field the reviewer is typing into is left alone. Its change is on screen,
  * and replacing it with another reviewer's save would throw the typing away.
  */
 import { resolveField } from '$lib/corpus/fieldResolver';
-import { latestBy } from '$lib/corpus/overlay';
+import { overlayEdits, pageFieldKey, type OverlayRow } from '$lib/corpus/overlay';
 
-export type EditLike = {
-	id?: string;
-	page_id: string;
-	field_id: string;
-	new_content: string;
-	created_at?: string;
+export type EditLike = OverlayRow & {
 	/** Who saved it. Lets a held-back save be told apart from the reviewer's own. */
 	user_id?: string | null;
 	/** sha256 of the field's base copy when saved -- see `editStatus.ts`. */
 	base_hash?: string | null;
 };
-/** The id `saveInlineEdit` gives its optimistic row until the insert returns. */
-const OPTIMISTIC_PREFIX = 'temp-';
-/** True for a row still in flight: `saveInlineEdit`'s optimistic insert. */
-export const isOptimistic = (id: string | undefined): boolean =>
-	id?.startsWith(OPTIMISTIC_PREFIX) ?? false;
 
 type LivePageLike = { id: string; path: string };
 type PageLike = { id: string };
-
-/** The key `latestEdits` files a field under: page path, then field id. */
-export const editKey = (path: string, fieldId: string) => `${path}\u0000${fieldId}`;
-
-/**
- * The newest edit per field, keyed by `editKey`. Last write wins, ordered
- * explicitly by `created_at`. Rows for a page with no live row are dropped.
- */
-export function latestEdits(
-	livePages: readonly LivePageLike[],
-	edits: readonly EditLike[]
-): Map<string, EditLike & { path: string }> {
-	const pathOf = new Map(livePages.map((p) => [p.id, p.path]));
-	const withPath = edits.flatMap((edit) => {
-		const path = pathOf.get(edit.page_id);
-		return path === undefined ? [] : [{ ...edit, path }];
-	});
-	return latestBy(withPath, (edit) => editKey(edit.path, edit.field_id));
-}
 
 /**
  * Returns how many fields were changed, which is mostly useful to tests.
@@ -74,10 +46,11 @@ export function applySavedEdits(
 	onHeldBack?: (pageId: string, fieldId: string, edit: EditLike) => void
 ): number {
 	let changed = 0;
-	for (const edit of latestEdits(livePages, edits).values()) {
-		// The newest row is still in flight: skip the field rather than fall back
-		// to an older confirmed row, which would put stale copy back.
-		if (isOptimistic(edit.id)) continue;
+	// `overlayEdits`: confirmed rows only. While a save is in flight that is the
+	// field's OLDER confirmed edit, and the check below is what keeps it off the
+	// mockup -- the unsaved change being saved stays on its field until the save
+	// settles (`$lib/review/unsavedChange`), so the field is held back here.
+	for (const edit of overlayEdits(livePages, edits).values()) {
 		if (hasUnsavedChange(edit.path, edit.field_id)) {
 			onHeldBack?.(edit.path, edit.field_id, edit);
 			continue;
@@ -124,8 +97,13 @@ export function hydrateMockup(args: {
 }): number {
 	const { pages, livePages, edits, editsLoaded, isOwnEdit, changes } = args;
 	if (editsLoaded) {
-		const newest = latestEdits(livePages, edits);
-		changes.stampChangeBases((path, fieldId) => newest.get(editKey(path, fieldId))?.id ?? null);
+		// The newest CONFIRMED edit, never a row in flight: the stamp is compared
+		// with confirmed edits only (`applySavedEdits` below), and a change begun
+		// under the reviewer's own in-flight save would otherwise be stamped with
+		// an id nothing confirmed can equal, and be told the field's older edit
+		// was saved elsewhere.
+		const saved = overlayEdits(livePages, edits);
+		changes.stampChangeBases((path, fieldId) => saved.get(pageFieldKey(path, fieldId))?.id ?? null);
 	}
 	return applySavedEdits(
 		pages,

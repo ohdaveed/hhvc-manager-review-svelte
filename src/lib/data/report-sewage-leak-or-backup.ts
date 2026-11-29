@@ -92,6 +92,7 @@ export const sewageReport = {
 			heading: 'Related pages',
 			karl: 'Maps to the related panel: repeatable field "Page *" with a "Choose a page" button. 4 cards below = 4 related "Page" entries. All internal SF.gov pages — Karl Related is a page chooser and cannot hold external links.',
 			kind: 'placement',
+			cardClass: 'title-only',
 			cards: [
 				{
 					title: 'What happens after you report a housing or pest problem',

@@ -2,13 +2,12 @@
 	import * as Card from '$lib/components/ui/card/index.js';
 	import { Badge } from '$lib/components/ui/badge/index.js';
 	import { Check, CircleAlert } from '@lucide/svelte';
-	import { pagesStore, type PageCheck } from '$lib/stores/reviewState';
+	import { fieldCopy } from '$lib/review/fieldCopy.svelte';
+	import type { PageCheck } from '$lib/stores/reviewState';
 
 	let { pageId }: { pageId?: string } = $props();
 
-	const checks = $derived(
-		Object.entries($pagesStore.find((p) => p.path === pageId)?.page_checks ?? {})
-	);
+	const checks = $derived(Object.entries(fieldCopy.liveRow(pageId)?.page_checks ?? {}));
 </script>
 
 <!-- The synced `page_checks` rows: someone's recorded judgement, as opposed to

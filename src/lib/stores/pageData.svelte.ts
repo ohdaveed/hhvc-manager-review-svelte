@@ -4,12 +4,19 @@ import { deriveFieldKey } from '$lib/corpus/fieldKey.js';
 import { routableId } from '$lib/corpus/pageId';
 import { resolveField } from '$lib/corpus/fieldResolver';
 import { extractCopy, type CopyMap, type CorpusPage } from '$lib/corpus/fields';
-import { copyAsRecorded, type EditRow } from '$lib/corpus/overlay';
-import { hydrateMockup, isOptimistic, type EditLike } from './applySavedEdits';
-import { classifyLatestEdits } from './editStatus';
+import { pageFieldKey } from '$lib/corpus/overlay';
+import { hydrateMockup, type EditLike } from './applySavedEdits';
+import {
+	isChanged,
+	type AgentRec,
+	type Suggestion,
+	type UnsavedChange
+} from '$lib/review/unsavedChange';
 import type { DraftPage } from './draftPages';
-import type { Op } from '$lib/rethink/diff';
-import type { RethinkResult } from '$lib/rethink/request';
+
+// The shapes and rules of an unsaved change and a suggestion live in
+// `$lib/review/unsavedChange`; this store is where they are kept.
+export { isChanged, type AgentRec, type Suggestion, type UnsavedChange };
 
 type Page = {
 	id: string;
@@ -23,90 +30,6 @@ type Page = {
 	// eslint-disable-next-line @typescript-eslint/no-explicit-any
 	[key: string]: any;
 };
-
-/**
- * One AI rewrite awaiting a decision, keyed by the field it belongs to.
- *
- * `original` is captured when the rewrite is requested, so the diff still shows
- * what the copy said even after the reviewer accepts it and the page changes
- * underneath.
- */
-export type Suggestion = {
-	/**
-	 * The routable id of the page this rewrite was produced for.
-	 *
-	 * Field ids are page-relative -- `title` and `summary` name a live field on
-	 * every one of the 29 pages -- so an id alone cannot say which page a
-	 * suggestion belongs to. Accepted suggestions deliberately survive
-	 * navigation, being unsaved changes, and without this they resolved against
-	 * whatever page was on screen when `Save` was pressed: wording accepted for
-	 * page A was written to page B and persisted under B's row.
-	 */
-	pageId: string;
-	original: string;
-	suggested: string;
-	status: 'pending' | 'accepted' | 'rejected' | 'error';
-	/** Present only on `error`; shown on the card rather than in an alert. */
-	message?: string;
-};
-
-/**
- * New wording for one field, on the mockup but not saved: typed in the Fields
- * panel, or taken from a suggestion the reviewer accepted.
- *
- * The mockup already shows `value` -- every keystroke, and an acceptance, goes
- * through the field's setter so the preview is live -- but nothing is
- * persisted until Save. `original` is what the field said before the change: what Cancel puts
- * back, and how a save that changes nothing is recognised and skipped.
- */
-export type UnsavedChange = {
-	pageId: string;
-	fieldId: string;
-	original: string;
-	value: string;
-	/**
-	 * The id of the field's newest edit when this change started, `null` when it
-	 * had none, and absent until the layout has stamped it. A confirmed edit with
-	 * any other id, from another reviewer, was saved during the typing.
-	 */
-	baseEditId?: string | null;
-	/** Another reviewer saved this field after the change started. */
-	savedElsewhere?: boolean;
-	/**
-	 * Saving the same wording again, deliberately: re-confirming an expired edit
-	 * against the base copy now. Makes the change worth saving although its
-	 * value equals what the field already shows.
-	 */
-	reconfirm?: boolean;
-};
-
-/** Whether an unsaved change would record anything if saved. */
-export function isChanged(c: UnsavedChange): boolean {
-	return c.value !== c.original || c.reconfirm === true;
-}
-
-/** Field ids are page-relative, so an unsaved change is named by both. */
-export function changeKey(pageId: string, fieldId: string): string {
-	return `${pageId}\u0000${fieldId}`;
-}
-
-export type AgentRec = {
-	state: 'idle' | 'loading' | 'done' | 'error';
-	text: string;
-};
-
-export type RethinkState =
-	| { state: 'idle' }
-	| { state: 'loading'; pageId: string; sectionKey: string }
-	| { state: 'error'; message: string }
-	| {
-			state: 'ready';
-			pageId: string;
-			sectionKey: string;
-			result: RethinkResult;
-			/** Explicit reviewer decisions. Absent means the op's default. */
-			decisions: Record<string, boolean>;
-	  };
 
 export type HighlightTarget = {
 	kind: 'field' | 'section' | 'whatToKnow' | 'readability' | 'link';
@@ -280,8 +203,6 @@ class PageStore {
 	 */
 	selectedSectionKey = $state<string | undefined>(undefined);
 
-	rethink = $state<RethinkState>({ state: 'idle' });
-
 	/** Ephemeral highlight target inside `#mockPage` triggered from sidebar panels. */
 	highlight = $state<HighlightTarget | null>(null);
 	#highlightNonce = 0;
@@ -293,7 +214,7 @@ class PageStore {
 	suggestions = $state<Record<string, Suggestion>>({});
 
 	/**
-	 * Unsaved changes, keyed by `changeKey(pageId, fieldId)`. See `UnsavedChange`.
+	 * Unsaved changes, keyed by `pageFieldKey(pageId, fieldId)`. See `UnsavedChange`.
 	 *
 	 * Keyed by page as well as field because field ids are page-relative
 	 * (`title` names a field on every page), and an unsaved change outlives navigation.
@@ -328,43 +249,6 @@ class PageStore {
 	private baseCopy: Record<string, CopyMap> = {};
 
 	/**
-	 * Saved edits that no longer answer their field's base copy, keyed like
-	 * `changeKey(path, fieldId)`: `expired` or `orphaned`. A key's absence means
-	 * current. Filled by `syncEditStatus`.
-	 */
-	editStatus = $state<Record<string, 'expired' | 'orphaned'>>({});
-
-	editStatusOf(pageId: string | undefined, fieldId: string): 'expired' | 'orphaned' | undefined {
-		return pageId === undefined ? undefined : this.editStatus[changeKey(pageId, fieldId)];
-	}
-
-	/** How many `syncEditStatus` passes have started; the newest one wins. */
-	private statusPass = 0;
-
-	/**
-	 * Recomputes which saved edits no longer answer their base copy (ADR 0001)
-	 * and stores the answer in `editStatus`.
-	 *
-	 * Hashing is async (WebCrypto), so a pass that a newer one has overtaken is
-	 * dropped when it finishes -- otherwise an old result could land last and
-	 * mark a field that has since been re-saved. `hash` is for tests.
-	 */
-	async syncEditStatus(
-		livePages: readonly { id: string; path: string }[],
-		edits: readonly EditLike[],
-		hash?: (text: string) => Promise<string>
-	): Promise<void> {
-		const pass = ++this.statusPass;
-		const status = await classifyLatestEdits(
-			livePages,
-			edits,
-			(path, fieldId) => this.baseCopyOf(path, fieldId),
-			hash
-		);
-		if (pass === this.statusPass) this.editStatus = status;
-	}
-
-	/**
 	 * Puts confirmed saved edits on the mockup's page objects -- one hydration
 	 * pass, as `hydrateMockup` describes it. A field the reviewer is typing into
 	 * is left alone, and a save made elsewhere during the typing is flagged on
@@ -380,42 +264,19 @@ class PageStore {
 	}
 
 	/**
-	 * `pageId`'s stale edits in the shape `reviewRecordFor` takes: each expired
-	 * field with its base copy now, and the orphaned field ids.
-	 */
-	staleEditsOn(pageId: string): { expired: Record<string, string>; orphaned: string[] } {
-		const expired: Record<string, string> = {};
-		const orphaned: string[] = [];
-		const prefix = changeKey(pageId, '');
-		for (const [key, status] of Object.entries(this.editStatus)) {
-			if (!key.startsWith(prefix)) continue;
-			const fieldId = key.slice(prefix.length);
-			if (status === 'expired') expired[fieldId] = this.baseCopyOf(pageId, fieldId) ?? '';
-			else orphaned.push(fieldId);
-		}
-		return { expired, orphaned };
-	}
-
-	/**
-	 * Resolving an expired edit by re-confirming its wording: an unsaved change
-	 * carrying the same text, marked so that Save records it -- a new edit,
-	 * anchored to the base copy now.
+	 * An unsaved change carrying the text the field already shows, marked so
+	 * that Save records it. How `unsavedChange.reconfirm` resolves an expired
+	 * edit; components go through that.
 	 */
 	reconfirmChange(pageId: string, fieldId: string): boolean {
 		const field = this.resolveOn(pageId, fieldId);
 		if (!field || !this.setChange(pageId, fieldId, field.value)) return false;
-		const key = changeKey(pageId, fieldId);
+		const key = pageFieldKey(pageId, fieldId);
 		this.unsavedChanges = {
 			...this.unsavedChanges,
 			[key]: { ...this.unsavedChanges[key], reconfirm: true }
 		};
 		return true;
-	}
-
-	/** Resolving an expired edit by keeping the base copy: an unsaved change to it. */
-	keepBaseCopy(pageId: string, fieldId: string): boolean {
-		const base = this.baseCopyOf(pageId, fieldId);
-		return base === undefined ? false : this.setChange(pageId, fieldId, base);
 	}
 
 	/** The base copy of one field, or undefined when the page has no such field. */
@@ -425,8 +286,8 @@ class PageStore {
 
 	/**
 	 * Each page as built, before hydration or typing writes into it -- the page
-	 * object `baseCopy` is the field map of. What `recordedPage` lays the saved
-	 * edits on. Plain, not `$state`, for the same reason as `baseCopy`.
+	 * object `baseCopy` is the field map of. What the copy as recorded is laid
+	 * on. Plain, not `$state`, for the same reason as `baseCopy`.
 	 */
 	private basePages: Record<string, Page> = {};
 
@@ -437,26 +298,12 @@ class PageStore {
 	}
 
 	/**
-	 * The copy as recorded (`CONTEXT.md`) for one page: its base with the saved
-	 * edits applied, and none of the reviewer's unsaved changes. What the
-	 * transcript and the walkthrough are written from -- the page object on
-	 * screen is the copy as SHOWN, typing included.
-	 *
-	 * Only edits the database has confirmed, as on the mockup: an optimistic row
-	 * may yet be rolled back.
+	 * One page as built: its base copy as a whole page object, or undefined for
+	 * a page this store never built. What the copy as recorded is laid on --
+	 * see `fieldCopy.recordedPage` in `$lib/review/fieldCopy.svelte`.
 	 */
-	recordedPage(
-		pageId: string,
-		livePages: readonly { id: string; path: string }[],
-		edits: readonly (EditRow & { id?: string; page_id: string })[]
-	): Page | undefined {
-		const base = this.basePages[pageId];
-		if (!base) return undefined;
-		const liveId = livePages.find((p) => p.path === pageId)?.id;
-		const mine = edits.filter(
-			(e) => liveId !== undefined && e.page_id === liveId && !isOptimistic(e.id)
-		);
-		return copyAsRecorded(base, mine);
+	basePageOf(pageId: string): Page | undefined {
+		return this.basePages[pageId];
 	}
 
 	constructor() {
@@ -574,20 +421,6 @@ class PageStore {
 		this.dropNoOpChanges([]);
 		this.suggestions = this.pruneSuggestions([]);
 
-		// Only reset the rethink when the selection actually MOVES. Re-clicking
-		// the section already selected used to drop it back to `idle`, which
-		// re-enabled the submit button while the first request was still in
-		// flight -- and `RethinkPanel`'s abort effect depends on the section
-		// key, which had not changed, so nothing aborted. Two metered calls,
-		// last response wins, despite a one-in-flight guarantee.
-		//
-		// The same guard protects a `ready` proposal: a stray second click on
-		// the section a reviewer is already working through no longer discards
-		// the ops and every accept/reject decision made against them.
-		if (sectionKey !== this.selectedSectionKey) {
-			this.rethink = { state: 'idle' };
-		}
-
 		this.selectedSectionKey = sectionKey;
 
 		// "Rethink section" does all of its work in the review panel. With the
@@ -600,33 +433,6 @@ class PageStore {
 
 	clearSectionSelection() {
 		this.selectedSectionKey = undefined;
-		this.rethink = { state: 'idle' };
-	}
-
-	/**
-	 * A drop starts REJECTED and everything else starts accepted. Deletion is
-	 * opted into: a proposal that removes a paragraph should need a deliberate
-	 * click, not a deliberate un-click.
-	 */
-	isOpAccepted(op: Op): boolean {
-		const explicit = this.rethink.state === 'ready' ? this.rethink.decisions[op.id] : undefined;
-		if (typeof explicit === 'boolean') return explicit;
-		return op.type !== 'drop';
-	}
-
-	setOpAccepted(opId: string, accepted: boolean) {
-		if (this.rethink.state !== 'ready') return;
-		this.rethink = {
-			...this.rethink,
-			decisions: { ...this.rethink.decisions, [opId]: accepted }
-		};
-	}
-
-	/** Accepted ops that would actually change something. `keep` never counts. */
-	acceptedOpCount(): number {
-		if (this.rethink.state !== 'ready') return 0;
-		return this.rethink.result.ops.filter((op) => op.type !== 'keep' && this.isOpAccepted(op))
-			.length;
 	}
 
 	// ---- page identity ---------------------------------------------------
@@ -650,7 +456,6 @@ class PageStore {
 		this.agentRec = { state: 'idle', text: '' };
 		this.suggestions = this.pruneSuggestions([]);
 		this.selectedSectionKey = undefined;
-		this.rethink = { state: 'idle' };
 		this.highlight = null;
 	}
 
@@ -688,19 +493,6 @@ class PageStore {
 		return Object.entries(this.suggestions).filter(([, s]) => s.pageId === pageId);
 	}
 
-	/**
-	 * Accepting a suggestion makes it an unsaved change: its wording goes onto
-	 * the mockup now, and Save records it like anything typed. Refused over
-	 * typing the reviewer has not saved, which it would otherwise replace unseen.
-	 */
-	acceptSuggestion(fieldId: string) {
-		const s = this.suggestions[fieldId];
-		if (!s || s.status !== 'pending') return;
-		if (this.hasUnsavedChange(s.pageId, fieldId)) return;
-		if (!this.setChange(s.pageId, fieldId, s.suggested)) return;
-		this.suggestions = { ...this.suggestions, [fieldId]: { ...s, status: 'accepted' } };
-	}
-
 	/** An accepted suggestion goes back to waiting when its change ends unsaved. */
 	private unaccept(pageId: string, fieldId: string) {
 		const s = this.suggestions[fieldId];
@@ -711,6 +503,15 @@ class PageStore {
 	/** Unsaved changes on every page: what the toolbar pill counts. */
 	unsavedChangeCount(): number {
 		return Object.values(this.unsavedChanges).filter(isChanged).length;
+	}
+
+	/** Files one suggestion under its field id, replacing any other for that field. */
+	putSuggestion(fieldId: string, suggestion: Suggestion) {
+		this.suggestions = { ...this.suggestions, [fieldId]: suggestion };
+	}
+
+	setAgentRec(rec: AgentRec) {
+		this.agentRec = rec;
 	}
 
 	/** Drops one suggestion, once its edit is known to have persisted. */
@@ -735,7 +536,7 @@ class PageStore {
 	}
 
 	getChange(pageId: string | undefined, fieldId: string): UnsavedChange | undefined {
-		return pageId === undefined ? undefined : this.unsavedChanges[changeKey(pageId, fieldId)];
+		return pageId === undefined ? undefined : this.unsavedChanges[pageFieldKey(pageId, fieldId)];
 	}
 
 	/**
@@ -751,7 +552,7 @@ class PageStore {
 		field.set(value);
 		this.unsavedChanges = {
 			...this.unsavedChanges,
-			[changeKey(pageId, fieldId)]: { ...existing, pageId, fieldId, original, value }
+			[pageFieldKey(pageId, fieldId)]: { ...existing, pageId, fieldId, original, value }
 		};
 		return true;
 	}
@@ -780,7 +581,7 @@ class PageStore {
 		if (change.baseEditId === editId) return;
 		this.unsavedChanges = {
 			...this.unsavedChanges,
-			[changeKey(pageId, fieldId)]: { ...change, savedElsewhere: true }
+			[pageFieldKey(pageId, fieldId)]: { ...change, savedElsewhere: true }
 		};
 	}
 
@@ -803,8 +604,9 @@ class PageStore {
 
 	/**
 	 * Puts the original copy back on the mockup and drops the unsaved change. A
-	 * suggestion it came from goes back to waiting, not dismissed: Cancel undoes
-	 * the last step, and dismissing is its own act.
+	 * suggestion it came from goes back to waiting, not rejected: Cancel undoes
+	 * the last step, and rejecting is its own act. Components cancel through
+	 * `unsavedChange.cancel`, which refuses while the change is being saved.
 	 */
 	cancelChange(pageId: string, fieldId: string) {
 		const change = this.getChange(pageId, fieldId);
@@ -816,11 +618,30 @@ class PageStore {
 
 	/** Drops an unsaved change whose value is now the saved one. Leaves the mockup as is. */
 	forgetChange(pageId: string, fieldId: string) {
-		const key = changeKey(pageId, fieldId);
+		const key = pageFieldKey(pageId, fieldId);
 		if (!(key in this.unsavedChanges)) return;
 		const rest = { ...this.unsavedChanges };
 		delete rest[key];
 		this.unsavedChanges = rest;
+	}
+
+	/**
+	 * A change that kept moving while its save was out: `saved` is now what the
+	 * field says in the review, so it is what Cancel returns to, and neither a
+	 * save made elsewhere nor a re-confirmation still describes the change.
+	 */
+	rebaseChange(pageId: string, fieldId: string, saved: string) {
+		const change = this.getChange(pageId, fieldId);
+		if (!change) return;
+		this.unsavedChanges = {
+			...this.unsavedChanges,
+			[pageFieldKey(pageId, fieldId)]: {
+				...change,
+				original: saved,
+				savedElsewhere: false,
+				reconfirm: false
+			}
+		};
 	}
 
 	/**
