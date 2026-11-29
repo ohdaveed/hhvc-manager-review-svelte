@@ -535,19 +535,28 @@ export async function saveInlineEdit(
 			// insert can arrive before the insert's own answer, and it is filed under
 			// the real id, which the optimistic row never had -- so if the confirmed
 			// row is already here, the optimistic one just leaves.
+			// Set before the store is touched: the row is in the database from here
+			// on, whatever a subscriber does with the news. A subscriber that threw
+			// used to land in `catch` with this still false, report a save that had
+			// persisted as failed, and take back a row the database holds.
+			confirmed = true;
 			editsStore.update((edits) =>
 				edits.some((e) => e.id === data.id)
 					? edits.filter((e) => e.id !== optimisticEdit.id)
 					: edits.map((e) => (e.id === optimisticEdit.id ? data : e))
 			);
-			confirmed = true;
 		}
 		return true;
 	} catch (thrown) {
-		// A throw is a save that did not happen, reported like any other: the
-		// caller keeps the unsaved change and offers a retry.
-		console.error('Failed to save edit:', thrown);
-		return false;
+		// A throw before the database answered is a save that did not happen,
+		// reported like any other: the caller keeps the unsaved change and offers
+		// a retry. A throw after it -- from a store subscriber -- is not: the edit
+		// is saved, and saying otherwise would invite a second copy of it.
+		console.error(
+			confirmed ? 'Edit saved; a store subscriber threw:' : 'Failed to save edit:',
+			thrown
+		);
+		return confirmed;
 	} finally {
 		if (!confirmed) rollBack();
 	}
