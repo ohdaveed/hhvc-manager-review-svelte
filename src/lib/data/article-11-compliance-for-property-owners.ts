@@ -123,6 +123,7 @@ export const article11Compliance = {
 			component: 'related',
 			karl: 'Maps to the Related field: a generic unrestricted "Page" chooser, repeatable.',
 			kind: 'placement',
+			cardClass: 'title-only',
 			cards: [
 				{
 					title: 'Integrated pest management for property owners and managers',

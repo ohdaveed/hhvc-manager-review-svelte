@@ -158,6 +158,7 @@ export const rodentsPrevention = {
 			component: 'related',
 			karl: 'Maps to the Related field: a generic unrestricted page picker, repeatable.',
 			kind: 'placement',
+			cardClass: 'title-only',
 			cards: [
 				{
 					title: 'Report rats or mice',

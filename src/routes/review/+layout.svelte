@@ -112,8 +112,10 @@
 	// Blueprint, and the decision panel's readiness line. No longer gated on a
 	// Karl view being open, because the readiness line is shown beside every
 	// decision; `$derived` is lazy, so it still only runs while something reads it.
-	const placementsHere = $derived(
-		pageData && !onDraft
+	// Computed for a draft too: the Fields and Analysis tabs show one, and read
+	// this through the outline context rather than computing their own.
+	const placementsOfPage = $derived(
+		pageData
 			? placementsFor(
 					pageData as unknown as Parameters<typeof placementsFor>[0],
 					recordHere,
@@ -121,6 +123,7 @@
 				)
 			: null
 	);
+	const placementsHere = $derived(onDraft ? null : placementsOfPage);
 	const outlinePlacements = $derived(pageStore.karlOutline ? placementsHere : null);
 	const blueprintPlacements = $derived(pageStore.mode === 'blueprint' ? placementsHere : null);
 	// The Build in Karl view is on screen: not merely the mode, which stays set
@@ -161,6 +164,9 @@
 		},
 		get always() {
 			return placementsHere;
+		},
+		get page() {
+			return placementsOfPage;
 		}
 	});
 

@@ -78,6 +78,7 @@ export const payCitation = {
 			heading: 'Related pages',
 			karl: 'Maps to the Related panel. Cards publish the destination page’s own title. payFee is included specifically so a reader who has landed here about their annual fee can leave for the right page.',
 			kind: 'body',
+			cardClass: 'title-only',
 			cards: [
 				{
 					title: 'Pay your annual Healthy Housing fee for apartment buildings',

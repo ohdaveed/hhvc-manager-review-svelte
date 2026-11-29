@@ -19,6 +19,8 @@
 
 import type { CorpusPage } from '$lib/corpus/fields';
 import type { KarlHelpKey } from './karlHelp';
+import { pagesByKey } from '$lib/data';
+import { placementsFor, type PagePlacements } from '$lib/karl/placement';
 import type { ReviewRecord } from '$lib/karl/reviewRecord';
 import { analyzableCopy, readabilityTextFrom, type CopyEntry } from './pageCopy';
 import {
@@ -88,11 +90,22 @@ export type AnalyzeInput = {
 	page: CorpusPage & { reading?: unknown };
 	/** The page's review record (`reviewRecordFor`), as the Karl outline gets it. */
 	record?: ReviewRecord | null;
+	/**
+	 * The page's placements, when the caller already has them: in the review
+	 * workspace the layout computes them once and every Karl reader takes that
+	 * one value. Left out, they are computed here, once for all three Karl checks.
+	 */
+	placements?: PagePlacements | null;
 	/** The rendered mockup root. Omitted in tests that only exercise the copy checks. */
 	root?: ParentNode | null;
 };
 
-export function analyzePage({ page, record = null, root = null }: AnalyzeInput): Analysis {
+export function analyzePage({
+	page,
+	record = null,
+	placements = null,
+	root = null
+}: AnalyzeInput): Analysis {
 	const entries: CopyEntry[] = analyzableCopy(page);
 	const text = normalizeForReadability(readabilityTextFrom(entries));
 	const readability = scoreReadability(text);
@@ -240,15 +253,17 @@ export function analyzePage({ page, record = null, root = null }: AnalyzeInput):
 		});
 	}
 
+	const placed = placements ?? placementsFor(page as never, record, pagesByKey);
+
 	return {
 		readability,
 		target,
 		targetStatus,
 		readabilityHelp: 'readability',
 		findings,
-		componentFindings: karlComponentFindings(page),
-		contentTypeFindings: karlContentTypeFindings(page),
-		placementFindings: karlPlacementFindings(page, record),
+		componentFindings: karlComponentFindings(page, placed),
+		contentTypeFindings: karlContentTypeFindings(page, placed),
+		placementFindings: karlPlacementFindings(page, placed, record),
 		measuredFields: entries.filter((e) => e.kind === 'heading' || e.kind === 'prose').length
 	};
 }

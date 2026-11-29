@@ -10,7 +10,7 @@
 	import SiteHeader from '$lib/components/sfgov/SiteHeader.svelte';
 	import { setMockupReadonly } from '$lib/components/mockupReadonly';
 	import { setOutlineContext } from '$lib/karl/outlineContext';
-	import { outlineSummary, type PagePlacements } from '$lib/karl/placement';
+	import { PLACEMENT_LABELS, outlineSummary, type PagePlacements } from '$lib/karl/placement';
 	import {
 		clipboardHtmlOf,
 		isFormatted,
@@ -110,13 +110,6 @@
 	const prev = $derived(at > 0 ? pages[at - 1] : undefined);
 	const next = $derived(at >= 0 && at < pages.length - 1 ? pages[at + 1] : undefined);
 	const stepLabel = (p: (typeof pages)[number]) => `${p.section} · ${p.n} of ${p.of} — ${p.title}`;
-
-	const statusWord: Record<string, string> = {
-		placed: 'placed',
-		'needs-fix': 'needs a fix',
-		unconfirmed: 'unconfirmed',
-		unplaced: 'will not carry over'
-	};
 
 	// ---- which panel is picked ---------------------------------------------
 
@@ -572,7 +565,7 @@
 									<button
 										type="button"
 										class="bp-show"
-										aria-label={`Show on page: ${slot.label}, ${statusWord[slot.status]}`}
+										aria-label={`Show on page: ${slot.label}, ${PLACEMENT_LABELS[slot.status].spoken}`}
 										onclick={() => onShow(slot.fieldIds[0])}
 									>
 										Show on page

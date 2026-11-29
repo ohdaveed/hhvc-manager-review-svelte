@@ -60,6 +60,7 @@ export const mosquitoControl = {
 			heading: 'Prevent mosquitoes on your property',
 			karl: 'This card-only section (no paragraph content, just internal-page cards) maps most cleanly to the Related field: a generic unrestricted "Page" chooser, repeatable, that accepts any page type (Information, Transaction, or Campaign, matching this section\'s mixed targets). Resolved schema gap: Related has no custom title/text per item.',
 			kind: 'placement',
+			cardClass: 'title-only',
 			cards: [
 				{
 					title: 'Free mosquito education workshop',

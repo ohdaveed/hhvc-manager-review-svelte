@@ -10,8 +10,7 @@
  * Judged on the copy as shown, with the same page object and review record the
  * Karl outline is given, so the panel and the outline cannot disagree.
  */
-import { pagesByKey } from '$lib/data';
-import { placementsFor, plainReason, type PagePlacements } from '$lib/karl/placement';
+import { plainReason, type PagePlacements } from '$lib/karl/placement';
 import type { ReviewRecord } from '$lib/karl/reviewRecord';
 import { schemaFor } from '$lib/karl/schema';
 import type { CorpusPage } from '$lib/corpus/fields';
@@ -225,16 +224,18 @@ function descriptionReuseFinding(page: CorpusPage): ComponentFinding {
 
 /**
  * @param page the copy as shown -- the same page object the Karl outline reads.
- * @param record the page's review record from `reviewRecordFor`, the same one
- *   the outline is given, so the two cannot disagree. `null` signed out.
+ * @param placements `page`'s placements (`placementsFor`): the ones the outline
+ *   draws, handed in rather than computed again here, so the two cannot disagree.
+ * @param record the page's review record from `reviewRecordFor`, read only for
+ *   the edited URL slug. `null` signed out.
  */
 export function karlPlacementFindings(
 	page: CorpusPage,
+	placements: PagePlacements,
 	record: ReviewRecord | null = null
 ): ComponentFinding[] {
 	const type = String((page as { type?: unknown }).type ?? '');
 	if (!type) return [];
-	const placements = placementsFor(page as never, record, pagesByKey);
 	const help = typeHelp(type);
 	const unconfirmedPageNotes = (schemaFor(type)?.pageCaveats ?? [])
 		.filter((c) => c.status === 'unconfirmed')

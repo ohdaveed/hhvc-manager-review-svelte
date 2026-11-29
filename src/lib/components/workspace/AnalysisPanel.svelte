@@ -9,6 +9,7 @@
 	import { reviewHrefFor } from '$lib/corpus/draftPath';
 	import { pageTitleFor } from '$lib/corpus/pageTitle';
 	import { pagesByKey } from '$lib/data';
+	import { outlineContext, pagePlacements } from '$lib/karl/outlineContext';
 	import { reviewRecordFor } from '$lib/karl/reviewRecord';
 	import { review } from '$lib/review/review.svelte';
 	import { draftsStore } from '$lib/stores/draftPages';
@@ -53,8 +54,16 @@
 			: null
 	);
 
+	const outline = outlineContext();
 	const analysis = $derived(
-		page ? analyzePage({ page: page as never, record, root: mockupRoot }) : null
+		page
+			? analyzePage({
+					page: page as never,
+					record,
+					placements: pagePlacements(outline, page),
+					root: mockupRoot
+				})
+			: null
 	);
 
 	const links = $derived(
