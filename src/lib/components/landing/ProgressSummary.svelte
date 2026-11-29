@@ -78,7 +78,7 @@
 		<StatusBar size="lg" {counts} {total} />
 
 		{#if legend.length > 0}
-			<ul class="flex flex-wrap gap-x-5 gap-y-1" aria-label="Show pages by status">
+			<ul class="flex flex-wrap gap-x-5 gap-y-1" aria-label="Show pages by decision">
 				{#each legend as entry (entry.status)}
 					{@const label = STATUS_LABELS[entry.status].label}
 					<li>

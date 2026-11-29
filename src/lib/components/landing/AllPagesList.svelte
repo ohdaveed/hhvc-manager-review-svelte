@@ -332,7 +332,7 @@
 					variant="outline"
 					spacing={2}
 					class="flex flex-wrap justify-start gap-2"
-					aria-label="Filter by status"
+					aria-label="Filter by decision"
 					bind:value={status}
 				>
 					<!-- The selected chip is tinted, bordered in the action blue and set
@@ -389,7 +389,7 @@
 			<span>Page</span>
 			<span>Template</span>
 			{#if hasReview}
-				<span>Status</span>
+				<span>Decision</span>
 				<span>Notes</span>
 				<span>Karl</span>
 			{/if}
