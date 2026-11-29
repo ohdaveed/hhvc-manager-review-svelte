@@ -189,7 +189,16 @@ task 3's draft-state blocker is fixed (`20261127100100_grant_service_role_privil
       `WhatToKnow.svelte`. This time, commit the CSV as `docs/reviews/<date>-ui-copy-inventory.csv` so
       task 4 rows can cite it. The script stays in the scratchpad. Done = row count recorded, and every
       in-scope file appears at least once or is listed as having no fixed copy.
-- [ ] **P3. Re-shoot the rendered walk** at 1440 px and 390 px, using a local stack and a dev server on
+- [x] **P3. Re-shoot the rendered walk.** **139 shots** at `331374c` in `~/hhvc-copy-review/331374c/`,
+      indexed in `index.md` there, which also lists console errors and the local-stack changes with
+      undo SQL. **Not reached:**
+      - A server 400. Every UI path is capped in the browser first. The one uncapped path, Rethink,
+        hits the 64 KB body cap and answers 413, which is shot instead.
+      - The More menu at 390px. By design it is hidden at that width.
+      - The decision footer after a decision, and draft Retry. Both write rows, so neither was clicked.
+      - PageChecks with synced checks. None exist locally.
+
+      Original wording of this step: at 1440 px and 390 px, using a local stack and a dev server on
       a free port. Save shots outside the repo, in `~/hhvc-copy-review/<sha>/`, so a cleanup can't take
       them again. Surfaces, named the way the current code names them:
   - Landing: signed-out `/`, `/login`, and signed-in `/` (`StatusCard`, `ProgressSummary`,
