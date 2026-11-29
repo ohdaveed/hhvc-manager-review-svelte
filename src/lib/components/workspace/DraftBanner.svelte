@@ -48,18 +48,17 @@
 <aside
 	class="space-y-2 border-b border-sfds-action/30 bg-sfds-blue-l1 px-5 py-3 text-sm text-sfds-black"
 	aria-label="AI draft"
+	title={draft.model ? `Model: ${draft.model}` : undefined}
 >
+	<!-- `&#32;`, not a literal space: Svelte strips the whitespace that
+	     opens a tag's content, which rendered "AI draft· requested by you". -->
 	<p class="font-semibold">
-		AI draft{#if mine}
-			<span class="font-normal"> · requested by you</span>{/if}
+		AI draft{#if mine}<span class="font-normal">&#32;· requested by you</span>{/if}
 	</p>
 	<p>
 		<span class="text-sfds-slate-l3">From the description:</span>
 		{draft.description}
 	</p>
-	{#if draft.model}
-		<p class="text-xs text-sfds-slate-l3">Model: {draft.model}</p>
-	{/if}
 
 	<!-- Persistent live region: one inserted already populated is announced
 	     unreliably, so the element stays and only its text changes. -->

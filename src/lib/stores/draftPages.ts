@@ -23,6 +23,13 @@ export type DraftPage = {
 export const DRAFT_STALE_MS = 90_000;
 
 export const draftsStore = writable<DraftPage[]>([]);
+/**
+ * True once `loadDrafts` has fetched the review's drafts. Until then an empty
+ * `draftsStore` means "not fetched yet", not "no such draft", so the draft
+ * route can call a draft missing only after this flips. A failed fetch leaves
+ * it false: that is no evidence the draft does not exist.
+ */
+export const draftsLoaded = writable(false);
 
 export function isStaleDraft(
 	draft: Pick<DraftPage, 'state' | 'updated_at'>,
@@ -41,6 +48,7 @@ export async function loadDrafts(reviewId: string): Promise<void> {
 	const drafts = (data as DraftPage[]) ?? [];
 	draftsStore.set(drafts);
 	pageStore.mergeDraftPages(drafts);
+	draftsLoaded.set(true);
 }
 
 async function authedFetch(method: 'POST' | 'PATCH', body: Record<string, unknown>) {

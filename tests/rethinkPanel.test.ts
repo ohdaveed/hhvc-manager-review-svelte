@@ -101,10 +101,14 @@ describe('RethinkPanel', () => {
 	});
 
 	it('shows an error and allows retrying when generation fails', async () => {
-		requestGeneration.mockRejectedValueOnce(new Error('Generation timed out.'));
+		requestGeneration.mockRejectedValueOnce(
+			new Error('The assistant took too long to answer. Try again.')
+		);
 		render(RethinkPanel, { props: { pageData } });
 
-		expect((await screen.findByRole('alert')).textContent).toContain('Generation timed out.');
+		expect((await screen.findByRole('alert')).textContent).toContain(
+			'The assistant took too long to answer. Try again.'
+		);
 
 		requestGeneration.mockResolvedValueOnce(sampleReply);
 		await fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
