@@ -64,8 +64,8 @@ export function liveRowFor<R extends { path: string }>(
  * The newest edit per field across every page, keyed by `pageFieldKey`, each
  * carrying its page id as `path`. Rows for a page with no live row are dropped.
  * In-flight rows are folded like any other: this is "the newest row", which
- * is what stamps an unsaved change and what says a field is in flight. What the
- * review has RECORDED is `overlayEdits`.
+ * is what says a field is in flight. What the review has RECORDED, and what an
+ * unsaved change is stamped with, is `overlayEdits`.
  */
 export function latestEdits<E extends OverlayRow>(
 	livePages: readonly { id: string; path: string }[],

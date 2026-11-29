@@ -19,7 +19,7 @@
  * and replacing it with another reviewer's save would throw the typing away.
  */
 import { resolveField } from '$lib/corpus/fieldResolver';
-import { latestEdits, overlayEdits, pageFieldKey, type OverlayRow } from '$lib/corpus/overlay';
+import { overlayEdits, pageFieldKey, type OverlayRow } from '$lib/corpus/overlay';
 
 export type EditLike = OverlayRow & {
 	/** Who saved it. Lets a held-back save be told apart from the reviewer's own. */
@@ -97,10 +97,13 @@ export function hydrateMockup(args: {
 }): number {
 	const { pages, livePages, edits, editsLoaded, isOwnEdit, changes } = args;
 	if (editsLoaded) {
-		const newest = latestEdits(livePages, edits);
-		changes.stampChangeBases(
-			(path, fieldId) => newest.get(pageFieldKey(path, fieldId))?.id ?? null
-		);
+		// The newest CONFIRMED edit, never a row in flight: the stamp is compared
+		// with confirmed edits only (`applySavedEdits` below), and a change begun
+		// under the reviewer's own in-flight save would otherwise be stamped with
+		// an id nothing confirmed can equal, and be told the field's older edit
+		// was saved elsewhere.
+		const saved = overlayEdits(livePages, edits);
+		changes.stampChangeBases((path, fieldId) => saved.get(pageFieldKey(path, fieldId))?.id ?? null);
 	}
 	return applySavedEdits(
 		pages,

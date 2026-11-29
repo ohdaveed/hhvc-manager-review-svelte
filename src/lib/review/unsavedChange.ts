@@ -59,8 +59,8 @@ export type UnsavedChange = {
 	original: string;
 	value: string;
 	/**
-	 * The id of the field's newest edit when this change started, `null` when it
-	 * had none, and absent until the layout has stamped it. A confirmed edit with
+	 * The id of the field's newest confirmed edit when this change started,
+	 * `null` when it had none, and absent until the layout has stamped it. A confirmed edit with
 	 * any other id, from another reviewer, was saved during the typing.
 	 */
 	baseEditId?: string | null;
