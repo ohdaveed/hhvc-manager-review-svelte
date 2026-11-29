@@ -1,10 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import {
-	applySavedEdits,
-	editKey,
-	hydrateMockup,
-	latestEdits
-} from '../src/lib/stores/applySavedEdits';
+import { applySavedEdits, hydrateMockup } from '../src/lib/stores/applySavedEdits';
+import { latestEdits, pageFieldKey } from '../src/lib/corpus/overlay';
 
 const page = () => ({
 	id: 'topic-x--about',
@@ -163,8 +159,8 @@ describe('latestEdits', () => {
 			{ ...edit('title', 'Old', '2026-11-26T00:00:00Z'), id: 'row-1' },
 			{ ...edit('title', 'New', '2026-11-26T01:00:00Z'), id: 'row-2' }
 		]);
-		expect(newest.get(editKey('topic-x--about', 'title'))?.id).toBe('row-2');
-		expect(newest.get(editKey('topic-x--about', 'summary'))).toBeUndefined();
+		expect(newest.get(pageFieldKey('topic-x--about', 'title'))?.id).toBe('row-2');
+		expect(newest.get(pageFieldKey('topic-x--about', 'summary'))).toBeUndefined();
 	});
 });
 

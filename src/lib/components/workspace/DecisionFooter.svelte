@@ -7,6 +7,7 @@
 	import { reviewHrefFor } from '$lib/corpus/draftPath';
 	import { draftsStore } from '$lib/stores/draftPages';
 	import { pageTitleFor } from '$lib/corpus/pageTitle';
+	import { fieldCopy } from '$lib/review/fieldCopy.svelte';
 	import { pageStore } from '$lib/stores/pageData.svelte';
 	import { sessionStore } from '$lib/stores/session.svelte';
 	import { STATUS_LABELS } from '$lib/review/statusLabels';
@@ -36,7 +37,7 @@
 	// flight. Shown, not enforced -- the decision stays the reviewer's.
 	const unsavedHere = $derived(pageData?.id ? pageStore.unsavedChangesOn(pageData.id).length : 0);
 	const expiredHere = $derived(
-		pageData?.id ? Object.keys(pageStore.staleEditsOn(pageData.id).expired).length : 0
+		pageData?.id ? Object.keys(fieldCopy.staleEditsOn(pageData.id).expired).length : 0
 	);
 	const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
@@ -50,7 +51,7 @@
 	);
 
 	// Find the live record in the store matching the static corpus id
-	let liveRecord = $derived($pagesStore.find((p) => p.path === pageData?.id));
+	let liveRecord = $derived(fieldCopy.liveRow(pageData?.id));
 
 	// A corpus page with no row can be added to the review from here, as from
 	// the queue's "Not in the review yet" list. `review.unreviewed` is exactly

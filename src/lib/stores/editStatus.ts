@@ -15,7 +15,8 @@
  * claim about copy nobody recorded.
  */
 import { hashTextBrowser } from '$lib/corpus/hashBrowser';
-import { editKey, latestEdits, type EditLike } from './applySavedEdits';
+import { overlayEdits, pageFieldKey } from '$lib/corpus/overlay';
+import type { EditLike } from './applySavedEdits';
 
 export type EditStatus = 'current' | 'expired' | 'orphaned';
 
@@ -30,9 +31,10 @@ export function classifyEdit(
 }
 
 /**
- * Classifies the newest edit of every field, keyed by `editKey(path, fieldId)`.
+ * Classifies the newest edit of every field, keyed by `pageFieldKey(path, fieldId)`.
  * Only fields that are not current are returned -- the common case stays out of
- * the map, and a key's absence means current.
+ * the map, and a key's absence means current. A field whose newest edit is in
+ * flight has no saved edit to classify (`overlayEdits`), so it is absent too.
  *
  * `baseCopyOf` answers the base copy now (`pageStore.baseCopyOf`); `hash`
  * defaults to the browser SHA-256 that `hashBrowser.test.ts` pins to the
@@ -45,10 +47,10 @@ export async function classifyLatestEdits(
 	hash: (text: string) => Promise<string> = hashTextBrowser
 ): Promise<Record<string, Exclude<EditStatus, 'current'>>> {
 	const out: Record<string, Exclude<EditStatus, 'current'>> = {};
-	for (const edit of latestEdits(livePages, edits).values()) {
+	for (const edit of overlayEdits(livePages, edits).values()) {
 		const base = baseCopyOf(edit.path, edit.field_id);
 		const status = classifyEdit(edit, base === undefined ? undefined : await hash(base));
-		if (status !== 'current') out[editKey(edit.path, edit.field_id)] = status;
+		if (status !== 'current') out[pageFieldKey(edit.path, edit.field_id)] = status;
 	}
 	return out;
 }

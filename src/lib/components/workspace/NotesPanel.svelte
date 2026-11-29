@@ -4,9 +4,9 @@
 	import Sparkles from '@lucide/svelte/icons/sparkles';
 	import { onDestroy } from 'svelte';
 	import { Textarea } from '$lib/components/ui/textarea/index.js';
-	import { latestByField } from '$lib/corpus/overlay';
+	import { fieldCopy } from '$lib/review/fieldCopy.svelte';
 	import { pageStore } from '$lib/stores/pageData.svelte';
-	import { editsStore, pagesStore, updatePageNotes } from '$lib/stores/reviewState';
+	import { updatePageNotes } from '$lib/stores/reviewState';
 
 	let {
 		pageData,
@@ -17,7 +17,7 @@
 		openIssues?: number | null;
 	} = $props();
 
-	let liveRecord = $derived($pagesStore.find((p) => p.path === pageData?.id));
+	let liveRecord = $derived(fieldCopy.liveRow(pageData?.id));
 
 	// Sending a page back without saying why leaves the content team guessing,
 	// so the hint says the feedback is needed. Shown, not enforced: the decision
@@ -140,7 +140,7 @@
 		if (!id || !pageData?.id) return [];
 		const unsaved = pageStore.unsavedChangesOn(pageData.id);
 		const pending = new Set(unsaved.map((c) => c.fieldId));
-		const saved = [...latestByField($editsStore.filter((e) => e.page_id === id)).values()]
+		const saved = [...fieldCopy.savedEditsOn(pageData.id).values()]
 			.filter((e) => !pending.has(e.field_id))
 			.map((e) => ({ key: `s:${e.field_id}`, saved: true, text: excerpt(e.new_content) }));
 		return [

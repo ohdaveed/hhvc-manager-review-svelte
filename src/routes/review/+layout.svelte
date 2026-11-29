@@ -53,7 +53,7 @@
 	import BlueprintView from '$lib/components/workspace/BlueprintView.svelte';
 	import { buildWalkthrough } from '$lib/karl/walkthrough';
 	import { wantsWalkthrough, withWalkthrough } from '$lib/karl/walkthroughLink';
-	import { reviewRecordFor } from '$lib/karl/reviewRecord';
+	import { fieldCopy } from '$lib/review/fieldCopy.svelte';
 	import { outlineSummary, placementsFor } from '$lib/karl/placement';
 	import { setOutlineContext } from '$lib/karl/outlineContext';
 	import { pagesByKey } from '$lib/data';
@@ -77,11 +77,7 @@
 
 	// This page's review record: its decision, edited slug and stale-edit flags.
 	// The Karl outline, the Blueprint and the walkthrough all take this one.
-	const recordHere = $derived(
-		pageData
-			? reviewRecordFor(pageData.id, $pagesStore, $editsStore, pageStore.staleEditsOn(pageData.id))
-			: null
-	);
+	const recordHere = $derived(pageData ? fieldCopy.reviewRecord(pageData.id) : null);
 
 	// Built on demand rather than eagerly: it walks the page against the whole
 	// Karl panel inventory, and 28 of the 29 pages are not the one on screen.
@@ -96,11 +92,7 @@
 	//   still unsaved on the mockup. `pageData` is the copy as shown.
 	const walkthrough = $derived(
 		pageStore.mode === 'walkthrough' && pageData
-			? buildWalkthrough(
-					pageStore.recordedPage(pageData.id, $pagesStore, $editsStore) ?? pageData,
-					pagesByKey,
-					recordHere
-				)
+			? buildWalkthrough(fieldCopy.recordedPage(pageData.id) ?? pageData, pagesByKey, recordHere)
 			: null
 	);
 	// The Karl outline (decisions in docs/plans/2026-11-23-karl-field-mapping-layer.md).
@@ -176,13 +168,11 @@
 			: 0
 	);
 
-	// `pagesStore` is keyed by the routable id, the same lookup `reviewRecordFor`
-	// uses.
 	// No live row means this page is not part of the loaded review (or nothing
 	// loaded at all), so an edit here has nothing to attach itself to. The Fields
 	// tab needs it to persist, so it is resolved once here rather than in three
 	// places further down.
-	const livePageId = $derived($pagesStore.find((p) => p.path === pageData?.id)?.id);
+	const livePageId = $derived(fieldCopy.liveRow(pageData?.id)?.id);
 
 	// The layout stays mounted across slug navigation, so the page change has to
 	// be announced -- nothing else observes it, and the selection used to carry
@@ -192,14 +182,13 @@
 		pageStore.enterPage(pageData?.id);
 	});
 
-	// Which saved edits no longer answer their base copy (ADR 0001); the store
-	// drops a slow pass a newer one has overtaken. Tracks the page list
-	// shallowly, since a re-merged draft page is a new base.
+	// Which saved edits no longer answer their base copy (ADR 0001); `fieldCopy`
+	// reads both review stores as it starts, so this tracks them, and drops a
+	// slow pass a newer one has overtaken. Tracks the page list shallowly, since
+	// a re-merged draft page is a new base.
 	$effect(() => {
-		const edits = $editsStore;
-		const live = $pagesStore;
 		void [...pageStore.pages];
-		void pageStore.syncEditStatus(live, edits);
+		void fieldCopy.syncStatus();
 	});
 
 	// Saved edits onto the mockup: after `loadReview`, on every realtime insert,
@@ -275,7 +264,7 @@
 	 * dot and the phone Review button. Undefined with no review row (signed out),
 	 * when there is no decision to show.
 	 */
-	const status = $derived($pagesStore.find((p) => p.path === currentPath)?.status);
+	const status = $derived(fieldCopy.liveRow(currentPath)?.status);
 	const statusLabel = $derived(status ? STATUS_LABELS[status].label : '');
 
 	/**

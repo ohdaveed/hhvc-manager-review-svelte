@@ -13,7 +13,8 @@
  * bearing rather than incidental:
  *
  * 1. **Last write wins, by `created_at`.** `edits` is append-only and a field
- *    can hold several rows; the fold is `latestByField` in `$lib/corpus/overlay`.
+ *    can hold several rows; the fold is `overlayOn` in `$lib/corpus/overlay`,
+ *    which also leaves out a field whose newest edit is still in flight.
  * 2. **`title`, `summary` and `slug` are page fields, not sections.**
  *    `resolveValue` in `karl-transcript.js` reads them under those names
  *    (`edited_title`, `edited_summary`, `url_slug`); everything else is a
@@ -23,7 +24,8 @@
  *    empty object would report a review that never happened -- and the
  *    transcript's "NOT APPROVED" banner reads differently for the two.
  */
-import { latestByField } from '$lib/corpus/overlay';
+import { liveRowFor, overlayOn } from '$lib/corpus/overlay';
+import { STATUS_LABELS } from '$lib/review/statusLabels';
 import type { Edit, ReviewPage } from '$lib/stores/reviewState';
 
 /**
@@ -57,44 +59,36 @@ export type StaleEdits = {
 };
 
 /**
- * Decision labels, spelled the way the transcript's approval test spells them.
- *
- * `APPROVED_DECISIONS` in `karl-transcript.js` matches `Approved` and
- * `Approved with edits` as string literals, so a label invented here would
- * silently mark a signed-off page "NOT APPROVED — do not publish".
- */
-const STATUS_LABELS: Record<ReviewPage['status'], string> = {
-	'needs-review': 'Needs review',
-	approved: 'Approved',
-	blocked: 'Blocked',
-	revise: 'Needs revision'
-};
-
-/**
  * The review record for one corpus page, or `null` if nothing is recorded.
  *
- * @param pageId the routable corpus id (`pageData.id`), matched against
- *   `pages.path` -- the same lookup the layout and the Fields tab use.
+ * Components do not call this: `fieldCopy.reviewRecord(pageId)` in
+ * `$lib/review/fieldCopy.svelte` does, with the stores and the stale flags.
+ *
+ * @param pageId the routable page id (`pageData.id`), matched against
+ *   `pages.path` by `liveRowFor`.
  * @param pages the live `pages` rows for the loaded review.
  * @param edits the live `edits` rows (`latest_edits`, one per field, but this
  *   folds a full history correctly either way).
  */
 export function reviewRecordFor(
 	pageId: string | undefined,
-	pages: ReviewPage[],
-	edits: Edit[],
+	pages: readonly ReviewPage[],
+	edits: readonly Edit[],
 	stale?: StaleEdits
 ): ReviewRecord | null {
 	if (!pageId) return null;
 
-	const livePage = pages.find((p) => p.path === pageId);
-	const latest = latestByField(edits.filter((e) => e.page_id === livePage?.id));
+	const livePage = liveRowFor(pages, pageId);
+	const latest = overlayOn(pageId, pages, edits);
 
 	if (latest.size === 0 && !livePage?.status) return null;
 
 	const record: ReviewRecord = {
 		section_edits: {},
-		decision: STATUS_LABELS[livePage?.status as ReviewPage['status']] ?? 'Needs review'
+		// The interface's own words (`$lib/review/statusLabels`), so the transcript
+		// and the decision control never name one status two ways. "Approved" is
+		// the one `karl-transcript.js` matches to call a page signed off.
+		decision: STATUS_LABELS[livePage?.status ?? 'needs-review'].label
 	};
 
 	// The newest wording per field: what the record carries and what a stale

@@ -1,5 +1,9 @@
 import { describe, it, expect } from 'vitest';
 import { reviewRecordFor } from './reviewRecord';
+import { STATUS_LABELS } from '$lib/review/statusLabels';
+import { transcriptFor, transcriptMarkdown } from './transcript';
+import type { ReviewRecord } from './reviewRecord';
+import { pagesByKey } from '$lib/data';
 import type { Edit, ReviewPage } from '$lib/stores/reviewState';
 
 /**
@@ -16,6 +20,9 @@ const page = (over: Partial<ReviewPage> = {}): ReviewPage => ({
 	page_checks: null,
 	...over
 });
+
+/** Any corpus page: the transcript's decision line does not depend on which. */
+const aboutPage = Object.values(pagesByKey)[0];
 
 const edit = (field_id: string, new_content: string, created_at: string): Edit => ({
 	page_id: 'row-1',
@@ -39,13 +46,36 @@ describe('reviewRecordFor', () => {
 		expect(record?.section_edits).toEqual({});
 	});
 
-	it('labels every status the way the transcript tests approval', () => {
-		// `APPROVED_DECISIONS` in karl-transcript.js matches these as string
-		// literals, so a label invented here reads as "NOT APPROVED".
-		const labels = (['needs-review', 'approved', 'blocked', 'revise'] as const).map(
+	const STATUSES = ['needs-review', 'approved', 'blocked', 'revise'] as const;
+
+	it('words every decision as the interface does', () => {
+		const labels = STATUSES.map(
 			(status) => reviewRecordFor('about-hhvc', [page({ status })], [])?.decision
 		);
-		expect(labels).toEqual(['Needs review', 'Approved', 'Blocked', 'Needs revision']);
+		expect(labels).toEqual(STATUSES.map((status) => STATUS_LABELS[status].label));
+		expect(labels).toEqual(['Undecided', 'Approved', 'Blocked', 'Needs revision']);
+	});
+
+	it.each(STATUSES)('puts the %s decision on the transcript in those words', (status) => {
+		const record = reviewRecordFor('about-hhvc', [page({ status })], []);
+		const markdown = transcriptMarkdown(transcriptFor(aboutPage, record));
+		expect(markdown).toContain(`**Decision:** ${STATUS_LABELS[status].label}\n`);
+	});
+
+	it('reads as approved on the transcript for the approved status and no other', () => {
+		// `APPROVED_DECISIONS` in karl-transcript.js matches the label as a string
+		// literal, so rewording "Approved" would head a signed-off page "page not
+		// approved" with nothing else failing.
+		const approved = STATUSES.filter(
+			(status) =>
+				transcriptFor(aboutPage, reviewRecordFor('about-hhvc', [page({ status })], [])).approved
+		);
+		expect(approved).toEqual(['approved']);
+	});
+
+	it('says Undecided when a record carries no decision', () => {
+		const undecided = { section_edits: {} } as ReviewRecord;
+		expect(transcriptFor(aboutPage, undecided).decision).toBe(STATUS_LABELS['needs-review'].label);
 	});
 
 	it('splits title, summary and slug out of the section edits', () => {
@@ -98,6 +128,37 @@ describe('reviewRecordFor', () => {
 		// row's own uuid is not something a caller has.
 		expect(reviewRecordFor('row-1', [page({ status: 'approved' })], [])).toBeNull();
 		expect(reviewRecordFor('about-hhvc', [page({ status: 'approved' })], [])).not.toBeNull();
+	});
+});
+
+describe('reviewRecordFor with an edit in flight', () => {
+	const inFlight = (field_id: string, created_at: string): Edit => ({
+		...edit(field_id, 'Not confirmed.', created_at),
+		id: 'temp-1795'
+	});
+
+	it('carries nothing for a field whose newest edit is in flight, not even an older confirmed one', () => {
+		const record = reviewRecordFor(
+			'about-hhvc',
+			[page({ status: 'approved' })],
+			[
+				edit('title', 'Confirmed title.', '2026-11-26T00:00:00Z'),
+				inFlight('title', '2026-11-26T01:00:00Z'),
+				edit('summary', 'Confirmed summary.', '2026-11-26T00:00:00Z')
+			]
+		);
+		expect(record?.edited_title).toBeUndefined();
+		expect(record?.edited_summary).toBe('Confirmed summary.');
+	});
+
+	it('does not flag a field in flight as expired', () => {
+		const record = reviewRecordFor(
+			'about-hhvc',
+			[page()],
+			[inFlight('title', '2026-11-26T01:00:00Z')],
+			{ expired: { title: 'Base title' }, orphaned: [] }
+		);
+		expect(record?.expired).toBeUndefined();
 	});
 });
 
