@@ -276,8 +276,7 @@
 		<div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
 			<div class="flex items-baseline gap-2">
 				<!-- `tabindex="-1"`: the progress card's legend moves focus here, so a
-				     keyboard or screen-reader user lands where the filtered rows begin.
-				     The count sits outside the heading so the region keeps its name. -->
+				     keyboard or screen-reader user lands where the filtered rows begin. -->
 				<h2
 					id="all-pages"
 					tabindex="-1"
@@ -285,9 +284,6 @@
 				>
 					All pages
 				</h2>
-				<span class="font-heading text-xl leading-7 font-medium text-slate-900 tabular-nums"
-					>({allPaths.length})</span
-				>
 			</div>
 			<div class="flex flex-wrap items-center gap-2">
 				<label for="page-sort" class="text-sm text-slate-700">Sort</label>
@@ -514,16 +510,15 @@
 				<summary
 					class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 border-t border-sfds-grey-l2 bg-slate-100 px-4 py-2 marker:content-none hover:bg-sfds-blue-l1 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-sfds-black sm:px-5"
 				>
-					<span class="flex items-center gap-2 font-semibold text-slate-900">
+					<span class="flex min-w-0 items-center gap-2 font-semibold text-slate-900">
 						<ChevronDown
 							class="size-4 shrink-0 -rotate-90 text-slate-700 transition-transform group-open:rotate-0"
 							aria-hidden="true"
 						/>
 						<span>{section.heading}</span>
-						<span class="font-normal text-slate-700 tabular-nums">({section.shown.length})</span>
 					</span>
 					{#if hasReview && progress.of > 0}
-						<span class="text-sm text-slate-700 tabular-nums">
+						<span class="shrink-0 text-sm whitespace-nowrap text-slate-700 tabular-nums">
 							{progress.decided} of {progress.of} decided
 						</span>
 					{/if}
