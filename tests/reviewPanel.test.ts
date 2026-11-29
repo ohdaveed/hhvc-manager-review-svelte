@@ -125,6 +125,26 @@ describe('ReviewPanel', () => {
 		expect(screen.queryByText('Saved')).toBeNull();
 	});
 
+	it('makes each change in the Notes log a way to its field on the page', async () => {
+		const { editsStore } = await import('$lib/stores/reviewState');
+		editsStore.set([
+			{
+				id: 'e1',
+				page_id: 'row-1',
+				field_id: 'summary',
+				new_content: 'A shorter summary.',
+				user_id: 'u1',
+				created_at: '2026-11-28T00:00:00Z'
+			} as never
+		]);
+		pageStore.highlight = null;
+		render(ReviewPanel, { pageData: { id: PATH } });
+
+		await fireEvent.click(screen.getByRole('button', { name: /A shorter summary\./ }));
+		expect(pageStore.highlight).toMatchObject({ kind: 'field', target: 'summary' });
+		editsStore.set([]);
+	});
+
 	it('renders no Page checks section when the page has no checks', () => {
 		render(ReviewPanel, { pageData: { id: PATH } });
 		expect(screen.queryByRole('heading', { name: 'Page checks' })).toBeNull();

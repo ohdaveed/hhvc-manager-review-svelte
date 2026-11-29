@@ -142,10 +142,20 @@
 		const pending = new Set(unsaved.map((c) => c.fieldId));
 		const saved = [...latestByField($editsStore.filter((e) => e.page_id === id)).values()]
 			.filter((e) => !pending.has(e.field_id))
-			.map((e) => ({ key: `s:${e.field_id}`, saved: true, text: excerpt(e.new_content) }));
+			.map((e) => ({
+				key: `s:${e.field_id}`,
+				fieldId: e.field_id,
+				saved: true,
+				text: excerpt(e.new_content)
+			}));
 		return [
 			...saved,
-			...unsaved.map((c) => ({ key: `u:${c.fieldId}`, saved: false, text: excerpt(c.value) }))
+			...unsaved.map((c) => ({
+				key: `u:${c.fieldId}`,
+				fieldId: c.fieldId,
+				saved: false,
+				text: excerpt(c.value)
+			}))
 		];
 	});
 
@@ -240,15 +250,23 @@
 						>
 							{#if entry.saved}<Check class="size-3.5" />{:else}<Minus class="size-3.5" />{/if}
 						</span>
-						<span class="min-w-0 flex-1">
+						<!-- The entry is the way to its field: the list named a change by
+						     its new wording and left the reviewer to find it on the page. -->
+						<button
+							type="button"
+							class="min-w-0 flex-1 text-left underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sfds-black"
+							title="Show on the page"
+							onclick={() => pageStore.highlightTarget('field', entry.fieldId)}
+						>
 							<span class="sr-only">{entry.saved ? 'Saved edit:' : 'Not saved yet:'}</span>
 							{entry.text}
+							<span class="sr-only">. Show on the page.</span>
 							{#if !entry.saved}
 								<span class="block text-xs text-sfds-slate-l3" aria-hidden="true"
 									>Not saved yet</span
 								>
 							{/if}
-						</span>
+						</button>
 					</li>
 				{/each}
 			</ul>

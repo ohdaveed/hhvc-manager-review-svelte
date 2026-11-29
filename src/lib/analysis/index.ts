@@ -92,8 +92,15 @@ export type AnalyzeInput = {
 	root?: ParentNode | null;
 };
 
-export function analyzePage({ page, record = null, root = null }: AnalyzeInput): Analysis {
-	const entries: CopyEntry[] = analyzableCopy(page);
+/**
+ * The reading level alone: the score, the page's declared target and whether
+ * it is met. What the review panel shows, without walking the page for the
+ * copy, markup and Karl findings `analyzePage` also builds.
+ */
+export function analyzeReadability(
+	page: AnalyzeInput['page'],
+	entries: CopyEntry[] = analyzableCopy(page)
+): Pick<Analysis, 'readability' | 'target' | 'targetStatus'> {
 	const text = normalizeForReadability(readabilityTextFrom(entries));
 	const readability = scoreReadability(text);
 
@@ -104,6 +111,12 @@ export function analyzePage({ page, record = null, root = null }: AnalyzeInput):
 			: readability.score <= target
 				? 'pass'
 				: 'issue';
+	return { readability, target, targetStatus };
+}
+
+export function analyzePage({ page, record = null, root = null }: AnalyzeInput): Analysis {
+	const entries: CopyEntry[] = analyzableCopy(page);
+	const { readability, target, targetStatus } = analyzeReadability(page, entries);
 
 	const findings: Finding[] = [];
 
