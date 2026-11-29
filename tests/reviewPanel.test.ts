@@ -257,7 +257,7 @@ describe('ReviewPanel', () => {
 				await fireEvent.click(screen.getByRole('button', { name: 'Add to review' }));
 				await vi.advanceTimersByTimeAsync(0);
 
-				expect(screen.getByRole('alert').textContent).toMatch(/Couldn't add it/);
+				expect(screen.getByRole('alert').textContent).toMatch(/Couldn’t add it/);
 				expect(screen.getByRole('button', { name: 'Add to review' })).toBeTruthy();
 				for (const r of radios()) expect(r.disabled).toBe(true);
 			});

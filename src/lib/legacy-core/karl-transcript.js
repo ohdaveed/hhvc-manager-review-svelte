@@ -749,7 +749,7 @@ function emitSection(context, panel, source, section, index) {
 		// point — an editor who sees the mockup heading and no instruction for it
 		// will otherwise go looking for a field that does not exist.
 		entry.notes.push(
-			`The mockup heading "${heading.value || ''}" is not typed anywhere — Karl's What to Do panel carries its own label. Each step below becomes one Section block.`
+			`The mockup heading “${heading.value || ''}” is not typed anywhere — Karl’s What to Do panel carries its own label. Each step below becomes one Section block.`
 		);
 		emitSteps(context, entry, section, index);
 		context.transcript.entries.push(entry);

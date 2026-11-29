@@ -30,8 +30,8 @@
 	/** What Karl does with the card text the referring page wrote. */
 	const PUBLISHES: Record<Publishes, string> = {
 		authored: 'Your card text publishes',
-		'title-only': "Karl prints the destination's title; your card text is dropped",
-		inherits: "Karl prints the destination's title and summary; your card text is dropped",
+		'title-only': 'Karl prints the destination’s title; your card text is dropped',
+		inherits: 'Karl prints the destination’s title and summary; your card text is dropped',
 		unknown: 'Undecided — resolve before typing anything from these cards'
 	};
 

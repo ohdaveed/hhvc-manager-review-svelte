@@ -344,7 +344,7 @@ describe('ReviewQueue', () => {
 				await fireEvent.click(
 					screen.getByRole('button', { name: 'Add “Report a problem” to the review' })
 				);
-				expect((await screen.findByRole('alert')).textContent).toMatch(/Couldn't add it/);
+				expect((await screen.findByRole('alert')).textContent).toMatch(/Couldn’t add it/);
 				expect(screen.getByTestId('queue-unreviewed')).toBeTruthy();
 				expect(screen.getByText('1 of 2 decided')).toBeTruthy();
 			} finally {
@@ -533,7 +533,7 @@ describe('ReviewQueue', () => {
 			const onRetry = vi.fn(async () => {});
 			render(ReviewQueue, { loadState: 'failed', onRetry });
 
-			expect(screen.getByRole('alert').textContent).toMatch(/The queue didn't load/);
+			expect(screen.getByRole('alert').textContent).toMatch(/The queue didn’t load/);
 			expect(screen.queryByText(/no pages yet/)).toBeNull();
 			await fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
 			expect(onRetry).toHaveBeenCalledOnce();

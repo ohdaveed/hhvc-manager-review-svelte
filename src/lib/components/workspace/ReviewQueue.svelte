@@ -63,8 +63,8 @@
 	// "N of M decided" describes the review, not the current search.
 	let query = $state('');
 	const needle = $derived(query.trim().toLowerCase());
-	// A corpus page flagged `proposed`, or an AI draft: the queue already files
-	// drafts under "Proposed pages", so the toggle that says so keeps them.
+	// A corpus page flagged `proposed`, or an AI draft: a draft is a proposed
+	// page too (the queue files it under "AI-drafted pages"), so the toggle keeps it.
 	let proposedOnly = $state(false);
 	const isProposed = (path: string) => isDraftPath(path) || corpusFor(path)?.proposed === true;
 	const matches = (path: string) =>
@@ -205,9 +205,9 @@
 			<!-- Announced: it replaces a loading line the reviewer was waiting on.
 			     Never disabled while retrying, as on the landing page's card. -->
 			<div role="alert" class="space-y-2 pt-4">
-				<p class="text-sm font-semibold text-sfds-red">The queue didn't load</p>
+				<p class="text-sm font-semibold text-sfds-red">The queue didn’t load</p>
 				<p class="text-sm text-sfds-black">
-					The review data couldn't be reached. Your decisions are safe.
+					The review data couldn’t be reached. Your decisions are safe.
 				</p>
 				<Button variant="outline" size="sm" aria-busy={retrying} onclick={retry}>
 					{retrying ? 'Trying…' : 'Try again'}
@@ -339,7 +339,7 @@
 								{adding[id] ? 'Adding…' : 'Add to review'}
 							</Button>
 							{#if addFailed[id]}
-								<span role="alert" class="text-xs text-sfds-red">Couldn't add it. Try again.</span>
+								<span role="alert" class="text-xs text-sfds-red">Couldn’t add it. Try again.</span>
 							{/if}
 						</div>
 					</li>

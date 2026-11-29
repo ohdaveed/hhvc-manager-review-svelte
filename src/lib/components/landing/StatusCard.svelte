@@ -78,9 +78,9 @@
 			<div class="flex gap-3">
 				<CircleAlert class="mt-0.5 size-5 shrink-0 text-sfds-red" aria-hidden="true" />
 				<div>
-					<p class="text-lg font-semibold text-sfds-red">Your progress didn't load</p>
+					<p class="text-lg font-semibold text-sfds-red">Your progress didn’t load</p>
 					<p class="mt-1 text-sfds-black">
-						The review data couldn't be reached. Your decisions are safe.
+						The review data couldn’t be reached. Your decisions are safe.
 					</p>
 				</div>
 			</div>
@@ -102,7 +102,7 @@
 	</section>
 {:else}
 	<section aria-label="Your progress" class="{shell} border-border bg-white">
-		<p class="text-lg font-semibold text-slate-900">There's no review to work through yet</p>
+		<p class="text-lg font-semibold text-slate-900">There’s no review to work through yet</p>
 		<p class="mt-1 text-slate-700">Every page below is still readable.</p>
 	</section>
 {/if}
