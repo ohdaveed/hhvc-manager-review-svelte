@@ -14,9 +14,7 @@ and the transcript Decision line saying "Needs review" where the interface says 
 Known collision: PR #289 (`ux-ui-improvements`) and `wt-karl-sidebar-ux` touch the same workspace
 components. Whichever lands second resolves the conflicts.
 
-Status (2026-11-28): D1-D4 are merged here. D5 and D6 run in parallel in `../wt-unsaved-change` and
-`../wt-review-progress`; both edit `reviewState.ts`, D5 only `saveInlineEdit` and D6 only the queue
-functions. Not started: D7, D8. Open owner questions from D3: which callout rule is right for Campaign pages; one wording per
+Status (2026-11-29): D1-D6 are merged here. D7 runs in `../wt-review-session`. Not started: D8. Open owner questions from D3: which callout rule is right for Campaign pages; one wording per
 placement status. Follow-up sweep: stale Rethink comments in `schemas.js`, `ai/generate.ts`,
 `gemini.ts`, `pageCopy.ts`, `app.css`, and `src/lib/rethink/prompt.ts` (test-only constant).
 
@@ -44,7 +42,7 @@ Wave 2:
 
 Wave 3 (parallel):
 
-- [ ] **D5. `unsaved-change`.** Accept, save (guard, base-copy anchor per ADR-0001, persist,
+- [x] **D5. `unsaved-change`.** (#309, #310; `src/lib/review/unsavedChange`. Known limits are in #310's body.) Accept, save (guard, base-copy anchor per ADR-0001, persist,
       reconcile) and cancel live in a module tested without mounting a component; `FieldsPanel` calls
       it. Owns the optimistic row's lifecycle in `reviewState.ts` `saveInlineEdit` (append, rollback by
       id, try/finally), after which copy as recorded reads the newest CONFIRMED edit during a save.
