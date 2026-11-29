@@ -90,6 +90,48 @@ describe('latestBy', () => {
 		expect(bothOrders(rows)).toEqual(['greater id', 'greater id']);
 	});
 
+	describe('the forms Postgres and its drivers print a timestamptz in', () => {
+		const canonical = '2026-11-28T10:00:00.5+00:00';
+		// One microsecond either side of it, in the canonical form.
+		const justBefore = saved('0', 'just before', '2026-11-28T10:00:00.499999+00:00');
+		const justAfter = saved('0', 'just after', '2026-11-28T10:00:00.500001+00:00');
+
+		it.each([
+			['a short offset', '2026-11-28T10:00:00.5+00'],
+			['an offset with no colon', '2026-11-28T10:00:00.5+0000'],
+			['Z', '2026-11-28T10:00:00.5Z'],
+			['a space for the T', '2026-11-28 10:00:00.5+00:00'],
+			['a space and a short offset, as psql prints it', '2026-11-28 10:00:00.5+00'],
+			['no offset at all, which is UTC and never local time', '2026-11-28T10:00:00.5'],
+			['a space and no offset', '2026-11-28 10:00:00.5'],
+			['trailing zeros', '2026-11-28T10:00:00.500000+00:00'],
+			['another offset, short', '2026-11-28T02:00:00.5-08'],
+			['another offset, with minutes', '2026-11-28T15:30:00.5+05:30']
+		])('%s is the same instant as the canonical form', (_name, text) => {
+			const row = saved('1', 'the row', text);
+			// Between the two neighbours, whichever order they arrive in...
+			expect(bothOrders([justBefore, row])).toEqual(['the row', 'the row']);
+			expect(bothOrders([justAfter, row])).toEqual(['just after', 'just after']);
+			// ...and level with the canonical form: only the id separates them.
+			expect(bothOrders([saved('2', 'canonical, greater id', canonical), row])).toEqual([
+				'canonical, greater id',
+				'canonical, greater id'
+			]);
+			expect(bothOrders([saved('0', 'canonical, lower id', canonical), row])).toEqual([
+				'the row',
+				'the row'
+			]);
+		});
+
+		it('still treats text that is not a timestamp as older than every real row', () => {
+			const rows = [
+				saved('z', 'not a timestamp', 'last Tuesday'),
+				saved('a', 'the oldest real row', '2000-01-01 00:00:00+00')
+			];
+			expect(bothOrders(rows)).toEqual(['the oldest real row', 'the oldest real row']);
+		});
+	});
+
 	it('treats a row with no created_at as older than every row that has one', () => {
 		const rows = [
 			saved('z', 'no timestamp'),
