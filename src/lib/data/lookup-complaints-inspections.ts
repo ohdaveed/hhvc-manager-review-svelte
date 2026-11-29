@@ -66,6 +66,7 @@ export const findRecords = {
 			heading: 'If you need to report a new problem',
 			karl: 'The Healthy Housing and Vector Control card that opened this list is now an Internal link in the "Open the lookup tool" step (2026-11-26): Karl’s Related takes only Transaction, Information, Campaign and Topic pages (Help Center › Components › Related), and this is an Agency page. Maps to the same repeatable `related` field as the "Related pages" section below — Transaction\'s related panel has no observed max and no sub-heading/grouping support, so in real Karl these 2 cards and the 2 below would become one flat list without this section break. Digital Services should decide ordering if the two-heading grouping matters editorially.',
 			kind: 'placement',
+			cardClass: 'title-only',
 			cards: [
 				{
 					title: 'Report rats or mice',
@@ -83,6 +84,7 @@ export const findRecords = {
 			heading: 'Related pages',
 			karl: 'Maps to the related panel: repeatable field "Page *" with a "Choose a page" button. Resolved schema gap: related has no custom title/text per item.',
 			kind: 'placement',
+			cardClass: 'title-only',
 			cards: [
 				{
 					title: 'Healthy housing conditions',

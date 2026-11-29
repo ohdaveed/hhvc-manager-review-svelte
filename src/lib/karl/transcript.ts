@@ -19,12 +19,18 @@
  *   reads differently for a page with no review at all.
  * - **The routable `id` is dropped.** It is not copy, and the transcript's sweep
  *   reports any page key it does not know as having no Karl field.
+ * - **The `id` decides how a card class is read, before it is dropped.** A
+ *   corpus section's card class is its authored `cardClass`. An AI-drafted page
+ *   (`draft:<uuid>`) was never given one, so its card sections are read by
+ *   `classifyDraftSection` -- see `./cardClass`.
  * - **The corpus is KEYED BY PAGE KEY** (`pagesByKey`), not the `allPages`
  *   array: every lookup the transcript does is a target lookup by key, and
  *   handed the array it resolved none (130 chooser labels degraded to raw keys).
  */
+import { isDraftPath } from '$lib/corpus/draftPath';
 import { pagesByKey } from '$lib/data';
 import { buildTranscript, renderTranscriptMarkdown } from '$lib/legacy-core/karl-transcript.js';
+import { classifyDraftSection } from './cardClass';
 import type { ReviewRecord } from './reviewRecord';
 
 /* The transcript's output is read field by field by its two consumers, each in
@@ -48,7 +54,8 @@ export type Corpus = Record<string, object>;
 const build = buildTranscript as unknown as (
 	page: object,
 	record: ReviewRecord | null,
-	pages: Corpus
+	pages: Corpus,
+	classify?: (section: object) => string
 ) => Transcript;
 
 /** The record with its copy taken out: the page object carries the copy. */
@@ -79,9 +86,9 @@ export function transcriptFor(
 	record: ReviewRecord | null,
 	corpus: Corpus = pagesByKey as unknown as Corpus
 ): Transcript {
-	const { id: _routableId, ...corpusPage } = page as { id?: unknown };
-	void _routableId;
-	return build(corpusPage, metadataOf(record), corpus);
+	const { id: routableId, ...corpusPage } = page as { id?: unknown };
+	const drafted = typeof routableId === 'string' && isDraftPath(routableId);
+	return build(corpusPage, metadataOf(record), corpus, drafted ? classifyDraftSection : undefined);
 }
 
 /** The transcript as the markdown the Help tab shows. */

@@ -121,6 +121,7 @@ export const pestTreatmentInfo = {
 			component: 'related',
 			karl: 'Maps to the Related field: a generic unrestricted page picker, repeatable.',
 			kind: 'placement',
+			cardClass: 'title-only',
 			cards: [
 				{
 					title: 'Bed bugs: prevent them, find them, and get ready for treatment',

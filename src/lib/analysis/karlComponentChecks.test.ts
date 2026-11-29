@@ -56,6 +56,7 @@ describe('karlComponentFindings', () => {
 					heading: 'Related pages',
 					karl: 'Maps to the related panel: repeatable "Page" chooser entries.',
 					kind: 'placement',
+					cardClass: 'title-only',
 					cards: [{ title: 'Property owner responsibilities', target: 'ownerHub' }]
 				}
 			]

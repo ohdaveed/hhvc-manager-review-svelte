@@ -47,6 +47,7 @@ export const aboutHhvcTeam = {
 			karl: 'Maps to Resources (Title = "Resources", one Resource sub-group here titled this heading, Links = each card below — same repeatable Title+Links shape confirmed on Topic and reused via renderResourcesRegion()/renderServiceGroup(). Card titles/descriptions are inherited from each destination page, same rule as every other Services/Resources subsection in this mockup.',
 			kind: 'body',
 			component: 'resources',
+			cardClass: 'inherits',
 			cards: [
 				{ title: 'Learn what Healthy Housing and Vector Control can inspect', target: 'scopeInfo' },
 				{ title: 'Health Code Article 11 in plain language', target: 'article11Guide' },
