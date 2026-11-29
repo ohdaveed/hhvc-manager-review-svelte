@@ -175,9 +175,9 @@ open PRs change it again: #314 (deepening) and #289 (`ux-ui-improvements`). The 
 task 3's draft-state blocker is fixed (`20261127100100_grant_service_role_privileges.sql` grants
 `SELECT ON reviews TO service_role`), so all four draft states can now be shot.
 
-- [ ] **P1. Settle the UI that is in flight.** Merge #314. Merge or close #289 (decide first whether its
-      uncommitted work in `../wt-ux-ui-improvements` is still wanted). Done = neither PR is open, and
-      the new `main` SHA is recorded here as the baseline.
+- [x] **P1. Settle the UI that is in flight.** #314 merged (`331374c`, live and `verify:live` green
+      2026-11-29). #289 closed as superseded by #306/#308/#314; its branch and the uncommitted work in
+      `../wt-ux-ui-improvements` are kept. **Baseline: `331374c`.**
 - [ ] **P2. Re-run the inventory on the new baseline.** Same extraction as task 2, plus the gap that
       task 2 recorded: reviewer-visible strings in `src/lib/{analysis,karl}/**`, `Section.svelte` and
       `WhatToKnow.svelte`. This time, commit the CSV as `docs/reviews/<date>-ui-copy-inventory.csv` so
