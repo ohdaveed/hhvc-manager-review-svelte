@@ -178,7 +178,13 @@ task 3's draft-state blocker is fixed (`20261127100100_grant_service_role_privil
 - [x] **P1. Settle the UI that is in flight.** #314 merged (`331374c`, live and `verify:live` green
       2026-11-29). #289 closed as superseded by #306/#308/#314; its branch and the uncommitted work in
       `../wt-ux-ui-improvements` are kept. **Baseline: `331374c`.**
-- [ ] **P2. Re-run the inventory on the new baseline.** Same extraction as task 2, plus the gap that
+- [x] **P2. Re-run the inventory on the new baseline.** **1194 rows** at `331374c`, in
+      `docs/reviews/2026-11-29-ui-copy-inventory.csv` (branch `docs/ui-copy-inventory`, `55f8df2`).
+      The scope also took in `legacy-core/karl-transcript.js` and the reviewer-visible messages in
+      `src/lib/{corpus,review,stores}`. `karl-blocks.js` stays out, because its labels are Karl's own
+      field names. AI preset instructions sent to the model are not copy. Files with no rows are
+      listed in the commit's report: `KarlChip`, `PageRow`, and eight analysis/karl modules that
+      only hold ids or templates. Same extraction as task 2, plus the gap that
       task 2 recorded: reviewer-visible strings in `src/lib/{analysis,karl}/**`, `Section.svelte` and
       `WhatToKnow.svelte`. This time, commit the CSV as `docs/reviews/<date>-ui-copy-inventory.csv` so
       task 4 rows can cite it. The script stays in the scratchpad. Done = row count recorded, and every
