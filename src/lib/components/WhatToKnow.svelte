@@ -59,7 +59,7 @@
 			<div class="what-to-know-orphan">
 				<span class="what-to-know-orphan-icon" aria-hidden="true">!</span>
 				<span class="what-to-know-orphan-text">
-					No Karl field on an Information page. Cost and Things to Know are Transaction fields —
+					No Karl field on an Information page. Cost and Things to know are Transaction fields —
 					this copy stays in the mockup and cannot be rebuilt.
 				</span>
 			</div>
