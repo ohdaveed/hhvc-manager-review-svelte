@@ -7,6 +7,7 @@
 	import { reviewHrefFor } from '$lib/corpus/draftPath';
 	import { draftsStore } from '$lib/stores/draftPages';
 	import { pageTitleFor } from '$lib/corpus/pageTitle';
+	import { fieldCopy } from '$lib/review/fieldCopy.svelte';
 	import { pageStore } from '$lib/stores/pageData.svelte';
 	import { sessionStore } from '$lib/stores/session.svelte';
 	import { STATUS_LABELS } from '$lib/review/statusLabels';
@@ -36,21 +37,22 @@
 	// flight. Shown, not enforced -- the decision stays the reviewer's.
 	const unsavedHere = $derived(pageData?.id ? pageStore.unsavedChangesOn(pageData.id).length : 0);
 	const expiredHere = $derived(
-		pageData?.id ? Object.keys(pageStore.staleEditsOn(pageData.id).expired).length : 0
+		pageData?.id ? Object.keys(fieldCopy.staleEditsOn(pageData.id).expired).length : 0
 	);
 	const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
 	// Where the button under the decision goes. Only meaningful once a review
 	// has loaded: with no live rows (signed out) there is nothing to move on to.
-	// Searched over the rows the queue lists (`review`), so it never names a
-	// retired page's row, whose link would 404.
+	// `review.nextUndecided` covers undecided rows first, then pages not yet in
+	// the review, and never names a retired page's row, whose link would 404.
+	// So with a live record and no next path, no page is left unreviewed either.
 	const nextPath = $derived(pageData?.id ? review.nextUndecided(pageData.id) : undefined);
 	const nextTitle = $derived(
 		nextPath ? pageTitleFor(nextPath, pageStore.pages, $draftsStore, 'empty') : ''
 	);
 
 	// Find the live record in the store matching the static corpus id
-	let liveRecord = $derived($pagesStore.find((p) => p.path === pageData?.id));
+	let liveRecord = $derived(fieldCopy.liveRow(pageData?.id));
 
 	// A corpus page with no row can be added to the review from here, as from
 	// the queue's "Not in the review yet" list. `review.unreviewed` is exactly
@@ -405,9 +407,7 @@
 		<p class="text-sm text-sfds-slate-l3">
 			{liveRecord.status === 'needs-review'
 				? 'This is the last page in the review without a decision.'
-				: review.unreviewed.length > 0
-					? `Every page in the review has a decision. ${review.unreviewed.length} ${review.unreviewed.length === 1 ? 'page is' : 'pages are'} not in the review yet.`
-					: 'Every page has a decision.'}
+				: 'Every page has a decision.'}
 		</p>
 	{/if}
 </footer>

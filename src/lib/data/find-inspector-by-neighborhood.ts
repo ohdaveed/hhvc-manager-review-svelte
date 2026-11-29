@@ -50,6 +50,7 @@ export const inspectorLookup = {
 			heading: 'Related pages',
 			karl: 'Maps to the Related field: a generic unrestricted "Page" chooser, repeatable. The Healthy Housing and Vector Control card is now an Internal link in the "Open the lookup tool" step (2026-11-26): Karl’s Related takes only Transaction, Information, Campaign and Topic pages (Help Center › Components › Related), and this is an Agency page.',
 			kind: 'placement',
+			cardClass: 'title-only',
 			cards: [
 				{
 					title: 'Healthy housing conditions',

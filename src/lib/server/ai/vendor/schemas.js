@@ -390,11 +390,11 @@ const generateRequestSchema = z.discriminatedUnion('task', [
 	z.object({
 		task: z.literal('content'),
 		provider: z.enum(['gemini']).optional(),
-		// DIVERGES FROM UPSTREAM (8000): Rethink's prompt carries an index of every
-		// page, which alone reached 6,637 chars at 39 pages and pushed 107 of 178
-		// sections over 8000 before any instruction (measured 2026-11-22).
-		// Mirrored by MAX_PROMPT_CHARS in src/lib/rethink/prompt.ts; a test pins
-		// the two together.
+		// DIVERGES FROM UPSTREAM (8000): raised for section Rethink, whose prompt
+		// carried an index of every page (6,637 chars at 39 pages, measured
+		// 2026-11-22). That caller is gone; the one left sends a drafted page's
+		// description, capped at 2,000 (MAX_DESCRIPTION_CHARS). Kept as is; no
+		// longer required by a caller in this repo. server.test.ts pins the value.
 		prompt: z.string().min(1).max(16000),
 		page: groundingPageSchema.optional()
 	}),

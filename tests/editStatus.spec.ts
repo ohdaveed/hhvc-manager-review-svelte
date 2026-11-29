@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { hashText } from '../src/lib/corpus/hash';
-import { editKey } from '../src/lib/stores/applySavedEdits';
+import { pageFieldKey } from '../src/lib/corpus/overlay';
 import { classifyEdit, classifyLatestEdits } from '../src/lib/stores/editStatus';
 
 const h = hashText;
@@ -48,8 +48,8 @@ describe('classifyLatestEdits', () => {
 			edit('sections.gone.heading', 'Heading')
 		]);
 		expect(out).toEqual({
-			[editKey('topic-x--about', 'summary')]: 'expired',
-			[editKey('topic-x--about', 'sections.gone.heading')]: 'orphaned'
+			[pageFieldKey('topic-x--about', 'summary')]: 'expired',
+			[pageFieldKey('topic-x--about', 'sections.gone.heading')]: 'orphaned'
 		});
 	});
 
@@ -65,5 +65,23 @@ describe('classifyLatestEdits', () => {
 		const edits = [edit('title', 'Title')];
 		expect(await run({ title: 'Title, changed' }, edits)).not.toEqual({});
 		expect(await run({ title: 'Title' }, edits)).toEqual({});
+	});
+
+	it('leaves a field with only an edit in flight unclassified', async () => {
+		const out = await run({ title: 'Title, reworded' }, [
+			{ ...edit('title', 'Title', '2026-11-26T01:00:00Z'), id: 'temp-1795' }
+		]);
+		expect(out).toEqual({});
+	});
+
+	it('classifies the confirmed edit under one in flight, not the row in flight', async () => {
+		const out = await run({ title: 'Title, reworded' }, [
+			edit('title', 'Title', '2026-11-26T00:00:00Z'),
+			{
+				...edit('title', 'Title, reworded', '2026-11-26T01:00:00Z'),
+				id: 'temp-1795'
+			}
+		]);
+		expect(Object.values(out)).toEqual(['expired']);
 	});
 });

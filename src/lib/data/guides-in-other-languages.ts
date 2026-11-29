@@ -22,6 +22,7 @@ export const languageGuides = {
 			heading: 'Pest and mold guides',
 			karl: 'Maps to the Body panel → Documents block. Each card becomes an uploaded document carrying its own title and text (the document title, description and publish date), so the card copy is authored here, not inherited; Karl renders those as a styled list. PLACEHOLDER ENTRIES — no document is attached and no language is confirmed.',
 			kind: 'body',
+			cardClass: 'authored',
 			cards: [
 				{
 					title: 'PLACEHOLDER: preventing rats and mice in the home',
@@ -41,6 +42,7 @@ export const languageGuides = {
 			heading: 'Tenant rights guides',
 			karl: 'Maps to the Body panel → Documents block, grouped under its own subheader. As above, each card is a document with its own title and text. Documents and links can be grouped under subheaders, which is what keeps the two families apart on one page.',
 			kind: 'body',
+			cardClass: 'authored',
 			cards: [
 				{
 					title: 'PLACEHOLDER: what to do when you report a housing condition',

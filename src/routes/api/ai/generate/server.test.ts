@@ -345,8 +345,10 @@ describe('POST /api/ai/generate', () => {
 		expect(fetchMock).toHaveBeenCalled();
 	});
 
-	it("states the same prompt cap as the browser's mirror", async () => {
-		const { MAX_PROMPT_CHARS } = await import('$lib/rethink/prompt');
+	it('caps a content prompt at 16,000 characters', async () => {
+		// Stated in `src/lib/server/ai/vendor/schemas.js` (`content` task, `prompt`),
+		// where it diverges from upstream's 8,000.
+		const MAX_PROMPT_CHARS = 16_000;
 		fetchMock.mockResolvedValueOnce(geminiReply({}));
 		const atCap = await call({ task: 'content', prompt: 'x'.repeat(MAX_PROMPT_CHARS) });
 		expect(atCap.status).not.toBe(400);

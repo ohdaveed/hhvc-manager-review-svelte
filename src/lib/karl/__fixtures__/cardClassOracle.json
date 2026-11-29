@@ -1,0 +1,312 @@
+{
+	"garbageReport": {
+		"what-to-do": "unknown",
+		"while-you-wait-tips-to-help-with-the-problem": "unknown",
+		"related-pages": "title-only"
+	},
+	"inspectorLookup": {
+		"what-this-tool-covers": "unknown",
+		"open-the-lookup-tool": "unknown",
+		"related-pages": "title-only"
+	},
+	"article11Guide": {
+		"how-to-use-this-guide": "authored",
+		"article-11-sections-at-a-glance": "authored",
+		"garbage-filth-and-waste": "authored",
+		"overgrown-vegetation-and-poisonous-plants": "authored",
+		"mold-and-lead-hazards": "authored",
+		"pests-rodents-and-noxious-insects": "authored",
+		"animals-clutter-and-other-health-threats": "authored",
+		"what-happens-after-hhvc-finds-a-violation": "authored",
+		"annual-healthy-housing-fee": "authored"
+	},
+	"aboutHhvcTeam": {
+		"who-we-are": "unknown",
+		"what-we-do": "unknown",
+		"how-the-team-is-organized": "unknown",
+		"program-information": "inherits"
+	},
+	"afterReport": {
+		"who-this-information-is-for": "authored",
+		"who-can-report": "authored",
+		"how-a-report-moves-through-the-city": "authored",
+		"how-to-follow-up-on-your-report": "authored",
+		"tenant-rights-and-retaliation": "authored",
+		"if-a-problem-is-found": "authored",
+		"deadlines-to-fix-a-violation": "authored",
+		"what-this-page-does-not-promise": "authored",
+		"related-pages": "title-only"
+	},
+	"ownerHub": {
+		"about-this-collection": "unknown",
+		"owner-obligations": "title-only",
+		"fee-schedule": "unknown",
+		"related-pages": "title-only"
+	},
+	"publicRecords": {
+		"before-you-request-records": "unknown",
+		"submit-your-request": "unknown",
+		"related-pages": "title-only"
+	},
+	"findHotelRecords": {
+		"what-this-tool-covers": "unknown",
+		"open-the-lookup-tool": "unknown",
+		"related-pages": "title-only"
+	},
+	"pestsTopic": {
+		"get-help-with-pests-mold-or-trash": "inherits",
+		"if-you-rent": "inherits",
+		"if-you-own-or-manage-a-building": "inherits",
+		"look-up-records-and-rules": "inherits",
+		"need-another-city-housing-service": "inherits",
+		"about-healthy-housing-and-vector-control": "inherits"
+	},
+	"rodentsReport": {
+		"what-to-do": "unknown",
+		"while-you-wait-tips-to-help-with-the-problem": "unknown",
+		"related-pages": "title-only"
+	},
+	"mosquitoReport": {
+		"what-to-do": "unknown",
+		"while-you-wait-tips-to-help-with-the-problem": "unknown",
+		"related-pages": "title-only"
+	},
+	"moldReport": {
+		"what-to-do": "unknown",
+		"while-you-wait-tips-to-help-with-the-problem": "unknown",
+		"related-pages": "title-only"
+	},
+	"bedBugReport": {
+		"what-to-do": "unknown",
+		"while-you-wait-tips-to-help-with-the-problem": "unknown",
+		"related-pages": "title-only"
+	},
+	"pigeonReport": {
+		"what-to-do": "unknown",
+		"while-you-wait-tips-to-help-with-the-problem": "unknown",
+		"related-pages": "title-only"
+	},
+	"sewageReport": {
+		"what-to-do": "unknown",
+		"while-you-wait-tips-to-stay-safe": "unknown",
+		"related-pages": "title-only"
+	},
+	"animalWasteReport": {
+		"what-to-do": "unknown",
+		"while-you-wait-tips-to-help-with-the-problem": "unknown",
+		"dangers-of-raccoon-feces-and-safe-cleanup": "unknown",
+		"related-pages": "title-only"
+	},
+	"tenantNoticeSteps": {
+		"who-this-information-is-for": "authored",
+		"prepare-your-unit": "authored",
+		"know-your-rights-during-this-process": "authored",
+		"if-nothing-happens-by-the-deadline": "authored",
+		"related-pages": "title-only"
+	},
+	"insectsReport": {
+		"what-to-do": "unknown",
+		"while-you-wait-tips-to-help-with-the-problem": "unknown",
+		"related-pages": "title-only"
+	},
+	"tenantRights": {
+		"who-this-information-is-for": "authored",
+		"you-can-ask-the-city-for-help": "authored",
+		"tenant-responsibilities": "authored",
+		"what-retaliation-can-look-like": "authored",
+		"what-you-can-do": "authored",
+		"where-to-get-tenant-help": "authored",
+		"related-pages": "title-only"
+	},
+	"findRecords": {
+		"what-you-can-look-up": "unknown",
+		"open-the-lookup-tool": "unknown",
+		"if-you-need-to-report-a-new-problem": "title-only",
+		"related-pages": "title-only"
+	},
+	"mosquitoWorkshop": {
+		"bring-mosquito-science-to-your-students": "unknown",
+		"who-can-request-a-workshop": "unknown",
+		"what-students-experience": "unknown",
+		"aligned-with-california-education-standards": "unknown",
+		"request-a-workshop": "unknown",
+		"questions-before-you-apply": "unknown",
+		"related-pages": "title-only"
+	},
+	"healthyHousingTopic": {
+		"report-a-housing-health-issue": "unknown",
+		"general-housing-issues": "unknown",
+		"report-sanitation-problems": "unknown",
+		"if-you-got-a-notice": "unknown",
+		"for-property-owners": "unknown",
+		"look-up-records": "unknown",
+		"guidance-and-resources": "unknown",
+		"programs-and-workshops": "unknown",
+		"prevent-pests-and-mold-at-home": "unknown",
+		"guides-and-forms": "unknown"
+	},
+	"article11Compliance": {
+		"who-this-information-is-for": "authored",
+		"what-article-11-requires": "authored",
+		"if-you-get-a-report-or-notice": "authored",
+		"if-you-need-more-time-or-miss-a-deadline": "authored",
+		"what-you-re-required-to-do": "authored",
+		"keep-records-and-stay-in-compliance": "authored",
+		"fees-and-full-requirements": "authored",
+		"legal-authority": "authored",
+		"contact-healthy-housing-and-vector-control": "authored",
+		"resources": "title-only"
+	},
+	"mosquitoControl": {
+		"who-this-information-is-for": "authored",
+		"what-the-program-does": "authored",
+		"more-mosquito-resources": "unknown",
+		"prevent-mosquitoes-on-your-property": "title-only"
+	},
+	"ownerGuidance": {
+		"who-this-information-is-for": "authored",
+		"why-it-matters": "authored",
+		"primary-source-uc-ipm-guide-for-property-managers": "authored",
+		"common-building-conditions-that-attract-pests": "authored",
+		"conditions-outside-and-in-shared-areas-that-attract-pests": "authored",
+		"1-follow-san-francisco-owner-responsibilities": "authored",
+		"2-set-policies-plans-and-lease-expectations": "authored",
+		"3-prevent-pests-and-seal-entry-points": "authored",
+		"4-track-pest-activity-and-coordinate-treatments": "authored",
+		"5-share-clear-instructions-and-support-residents": "authored",
+		"contact-healthy-housing-and-vector-control": "authored",
+		"related-pages": "title-only"
+	},
+	"payFee": {
+		"what-to-do": "unknown",
+		"related-pages": "title-only"
+	},
+	"ipmEducation": {
+		"learn-how-to-prevent-pests-without-heavy-pesticide-use": "unknown",
+		"who-can-request-a-session": "unknown",
+		"what-you-ll-learn": "unknown",
+		"grounded-in-san-francisco-health-code-and-uc-ipm-guidance": "unknown",
+		"request-a-session": "unknown",
+		"questions-before-you-request": "unknown",
+		"related-pages": "title-only"
+	},
+	"scopeInfo": {
+		"who-this-information-is-for": "authored",
+		"start-with-what-you-can-see": "authored",
+		"have-this-ready-when-you-report": "authored",
+		"how-to-choose-the-right-page": "authored",
+		"sanitation-and-moisture-problems-hhvc-can-inspect": "authored",
+		"other-conditions-hhvc-can-inspect": "authored",
+		"other-places-to-report-or-learn-more": "authored",
+		"if-your-problem-is-not-listed": "authored",
+		"when-more-than-one-office-is-involved": "authored",
+		"related-pages": "title-only"
+	},
+	"stepPestReport": {
+		"who-this-information-is-for": "unknown",
+		"what-to-do": "unknown"
+	},
+	"stepCorrectViolation": {
+		"who-this-information-is-for": "unknown",
+		"what-to-do": "unknown"
+	},
+	"ehOffice": {
+		"who-this-information-is-for": "unknown",
+		"before-you-come-in": "unknown",
+		"address-and-hours": "unknown",
+		"what-you-can-do-here": "unknown",
+		"related-pages": "title-only"
+	},
+	"appealNotice": {
+		"what-to-do": "unknown",
+		"related-pages": "title-only"
+	},
+	"payCitation": {
+		"what-to-do": "unknown",
+		"related-pages": "title-only"
+	},
+	"languageGuides": {
+		"about-these-guides": "unknown",
+		"pest-and-mold-guides": "authored",
+		"tenant-rights-guides": "authored",
+		"getting-help-in-your-language": "unknown",
+		"related-pages": "unknown"
+	},
+	"ratFreeBlocks": {
+		"take-away-what-rats-live-on": "unknown",
+		"what-a-block-can-do-together": "unknown",
+		"start-with-your-own-block": "unknown",
+		"for-owners-and-managers": "unknown",
+		"about-this-campaign": "unknown",
+		"related-pages": "title-only"
+	},
+	"inspectionsAnnual": {
+		"about-these-figures": "authored",
+		"inspections-by-outcome": "authored",
+		"violations-by-condition": "authored",
+		"where-inspections-happened": "authored",
+		"how-to-read-these-numbers": "authored",
+		"related-pages": "unknown"
+	},
+	"bedBugsInfo": {
+		"who-this-information-is-for": "authored",
+		"what-bed-bugs-are": "authored",
+		"how-bed-bugs-get-into-your-home": "authored",
+		"prevent-bed-bugs": "authored",
+		"prevent-bed-bugs-when-you-travel": "authored",
+		"check-for-bed-bugs": "authored",
+		"if-you-think-you-have-bed-bugs": "authored",
+		"what-tenants-need-to-do-before-treatment": "authored",
+		"what-owners-and-managers-need-to-do": "authored",
+		"learn-more-about-bed-bugs": "authored",
+		"related-pages": "title-only"
+	},
+	"reduceMoisture": {
+		"who-this-information-is-for": "authored",
+		"mold-is-a-moisture-problem": "authored",
+		"where-the-water-comes-from": "authored",
+		"keep-your-home-dry-every-day": "authored",
+		"keep-air-moving-along-walls-and-in-closets": "authored",
+		"check-your-humidity": "authored",
+		"clean-small-areas-of-mold": "authored",
+		"when-to-report-mold-to-the-city": "authored",
+		"learn-more": "authored",
+		"related-pages": "title-only"
+	},
+	"rodentsPrevention": {
+		"who-this-information-is-for": "authored",
+		"why-rats-and-mice-are-a-health-risk": "authored",
+		"signs-of-rats-and-mice": "authored",
+		"cut-off-their-food-and-water": "authored",
+		"clean-up-food-and-water": "authored",
+		"take-away-hiding-places": "authored",
+		"seal-holes-and-gaps": "authored",
+		"trap-and-clean-up-safely": "authored",
+		"clean-up-droppings-safely": "authored",
+		"learn-more-about-rats-and-mice": "authored",
+		"related-pages": "title-only"
+	},
+	"cockroachesPrevention": {
+		"who-this-information-is-for": "authored",
+		"why-cockroaches-matter": "authored",
+		"why-sprays-and-bug-bombs-make-it-worse": "authored",
+		"take-away-food-water-and-hiding-places": "authored",
+		"take-away-hiding-places": "authored",
+		"use-baits-and-traps-instead-of-sprays": "authored",
+		"use-products-safely": "authored",
+		"your-landlord-s-part": "authored",
+		"learn-more-about-cockroaches": "authored",
+		"related-pages": "title-only"
+	},
+	"pestTreatmentInfo": {
+		"who-this-information-is-for": "authored",
+		"treatment-works-best-when-everyone-helps": "authored",
+		"what-owners-and-managers-must-do": "authored",
+		"what-tenants-need-to-do": "authored",
+		"before-the-visit": "authored",
+		"during-and-after-the-visit": "authored",
+		"if-treatment-is-not-working": "authored",
+		"learn-more-about-pest-control": "authored",
+		"related-pages": "title-only"
+	}
+}

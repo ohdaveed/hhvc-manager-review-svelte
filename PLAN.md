@@ -1,3 +1,65 @@
+# PLAN — Deepening refactor (2026-11-28)
+
+Integration branch `refactor/deepening`, cut from `origin/main` (`6529e8b`), in worktree
+`../wt-deepening`. Seven group PRs target this branch; one final PR takes it to `main`, so production
+deploys once. Branches are brought current by merging, never rebasing. Each group has its own worktree
+`../wt-<group>` on `feat/<group>`, one implementer subagent and one reviewer subagent; a group is done
+when its PR is merged here with CI green and its changed files inside its owned set.
+
+Decisions (approved 2026-11-28): section-Rethink code is deleted, `CONTEXT.md` keeps Proposal / Op;
+card class becomes an authored field on each section, pinned by a test against the old regex result;
+both probable bugs found in the field-copy join are fixed in D4 (in-flight fallback in `recordedPage`,
+and the transcript Decision line saying "Needs review" where the interface says "Undecided").
+
+Known collision: PR #289 (`ux-ui-improvements`) and `wt-karl-sidebar-ux` touch the same workspace
+components. Whichever lands second resolves the conflicts.
+
+Status (2026-11-29): D1-D7 are merged here. A comment and dead-code sweep runs in `../wt-deepening-sweep`; then D8. Open owner questions from D3: which callout rule is right for Campaign pages; one wording per
+placement status. Follow-up sweep: stale Rethink comments in `schemas.js`, `ai/generate.ts`,
+`gemini.ts`, `pageCopy.ts`, `app.css`, and `src/lib/rethink/prompt.ts` (test-only constant).
+
+Wave 1 (parallel):
+
+- [x] **D1. `api-preamble`.** (#303; `serviceRoleClient` also requires the verified caller.) One server module does bearer verification (401, outside any try), body
+      cap (413) then JSON parse (400), and the service-role client; `api/ai/generate`, `api/pages` and
+      `api/invite` use it and keep no copy. 401/413 are tested once against the module; invite gains a
+      413 case.
+- [x] **D2. `rethink-removal`.** (#302; `prompt.ts` keeps `MAX_PROMPT_CHARS` until the API test stops importing it.) `requestRethink`, `rethink/diff`, the op state on `pageStore`
+      (`rethink`, `isOpAccepted`, `setOpAccepted`, `acceptedOpCount`) and their tests are gone;
+      anything still used (`selectSection`, page suggestions) stays. `CLAUDE.md` no longer describes a
+      section Rethink as shipped.
+- [x] **D3. `placement`.** (#304; callout rule left un-unified pending an owner decision, `record` parameter kept.) Card class is an authored field on every section; `classifySection` no
+      longer reads Karl mapping prose; a test proves the authored value equals the old regex result for
+      every section. Placement for a page is computed in one place and the five callers read that
+      result; callout support, step limit, section-key parsing and the status labels each have one
+      definition.
+
+Wave 2:
+
+- [x] **D4. `field-copy`.** (#305; `src/lib/review/fieldCopy`. In the save window copy as recorded reads base copy, because `saveInlineEdit` discards the older row; D5 changes that.) One module answers copy as shown, copy as recorded, field status and the
+      review record; no component reads both state systems to assemble them. One key function, one
+      latest-edit fold with one in-flight rule. Both bugs above fixed with tests.
+
+Wave 3 (parallel):
+
+- [x] **D5. `unsaved-change`.** (#309, #310; `src/lib/review/unsavedChange`. Known limits are in #310's body.) Accept, save (guard, base-copy anchor per ADR-0001, persist,
+      reconcile) and cancel live in a module tested without mounting a component; `FieldsPanel` calls
+      it. Owns the optimistic row's lifecycle in `reviewState.ts` `saveInlineEdit` (append, rollback by
+      id, try/finally), after which copy as recorded reads the newest CONFIRMED edit during a save.
+      `ReviewQueue.editCount`, the JSON export and `EditTarget` read through `fieldCopy`.
+- [x] **D6. `review-progress`.** (#307; unreviewed pages count as undecided, rows first. D7: `review.order` replaces the layout order at ~:227-237 but returns a fresh array per store emission.) Resume point and "next undecided" have one definition on the review
+      module; `landing/progress.ts` is gone; `routes/+page.svelte` no longer overwrites a total.
+
+Wave 4:
+
+- [x] **D7. `review-session`.** (#311; three modules: `queueSteps`, `ReviewLoad`, `WalkthroughDeepLink`.) Review load lifecycle, queue order and stepping, and the walkthrough
+      deep-link handshake live in a module with unit tests; the review layout keeps DOM effects and
+      markup; `routes/+page.svelte` and `BlueprintView` reuse it.
+- [ ] **D8. Final gate.** `bun run verify`, `check:ratchet`, `lint:ratchet`, `format:ratchet` and
+      `test:e2e` green on `refactor/deepening`; final PR to `main` opened; merge waits for approval.
+
+---
+
 # PLAN — Leg 1: land what's waiting, decide what's blocked, start the UI copy review
 
 Branch `docs/ui-copy-review-plan`, cut from `origin/main` (`f9f54b8`), in worktree `../wt-ui-copy-review`

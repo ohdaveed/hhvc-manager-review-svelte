@@ -185,3 +185,17 @@ describe('required: one reading of the field map', () => {
 		}
 	});
 });
+
+describe('item limits', () => {
+	// `placementsFor` reports one step count per page, taking the first panel
+	// whose unscoped item limit judged some steps. Two such panels on one type
+	// would make that a pick between two judgements, silently.
+	it.each(SCHEMA_TYPES)('%s has at most one panel with an unscoped item limit', (type) => {
+		const limited = Object.entries(declaredRules(type))
+			.filter(([, rules]) =>
+				rules.some((rule) => rule.kind === 'maxItems' && !rule.per && !rule.block)
+			)
+			.map(([rawName]) => rawName);
+		expect(limited.length, limited.join(', ')).toBeLessThanOrEqual(1);
+	});
+});

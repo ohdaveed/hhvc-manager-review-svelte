@@ -390,8 +390,12 @@ describe('extractFields/extractCopy coverage of the real corpus', () => {
 	// above, which is the prompt to put it back here.
 	// `ordered` is presentation: it numbers the bullets (mockup and transcript)
 	// without changing their text, so it stays out of `content_hash`.
+	// `cardClass` is a Karl fact about a card section -- which panel its cards
+	// land in and whose words publish -- not reader-visible copy, so authoring
+	// or correcting one must not move `content_hash`.
 	const NON_COPY_SECTION = [
 		'buttonTarget',
+		'cardClass',
 		'component',
 		'fieldKey',
 		'karl',

@@ -80,6 +80,7 @@ export const tenantRights = {
 			heading: 'Where to get tenant help',
 			karl: 'Maps to a fourth Title and text block: Title = this heading, Text = the two card descriptions below, each written as a Link-tool "External link" (a confirmed link type in the rich text "/" menu) rather than as separate blocks — this section has no paragraphs of its own, only the two link cards. Verify active URLs before publication.',
 			kind: 'placement',
+			cardClass: 'authored',
 			cards: [
 				{
 					title: 'SF Rent Board',
@@ -99,6 +100,7 @@ export const tenantRights = {
 			heading: 'Related pages',
 			karl: 'Maps to the Related field: a generic unrestricted "Page" chooser, repeatable.',
 			kind: 'placement',
+			cardClass: 'title-only',
 			cards: [
 				{
 					title: 'What happens after you report a housing or pest problem',

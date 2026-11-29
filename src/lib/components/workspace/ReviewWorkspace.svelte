@@ -12,7 +12,8 @@
 	import RethinkPanel from './RethinkPanel.svelte';
 	import AnalysisPanel from './AnalysisPanel.svelte';
 	import { pageStore } from '$lib/stores/pageData.svelte';
-	import { pagesStore, type PageCheck } from '$lib/stores/reviewState';
+	import { fieldCopy } from '$lib/review/fieldCopy.svelte';
+	import type { PageCheck } from '$lib/stores/reviewState';
 
 	let {
 		pageData,
@@ -97,7 +98,7 @@
 		return () => (pageStore.rethinkTabOpen = false);
 	});
 
-	const liveRecord = $derived($pagesStore.find((p) => p.path === page?.id));
+	const liveRecord = $derived(fieldCopy.liveRow(page?.id));
 
 	// The Fix badge: the synced page checks that have not passed. It counted
 	// the Checks tool's own findings until that tool became Reading Level and

@@ -12,9 +12,17 @@
    - `$lib/karl/sitemap.ts`, whose Sitemap view says which card text will not
      appear on SF.gov.
 
-   One classifier for both is the point: two copies of these regexes would let
-   the transcript and the sitemap disagree about what inherits, invisibly until
-   a reviewer approved copy that cannot ship.
+   One classifier for both is the point: two readings of the card class would
+   let the transcript and the sitemap disagree about what inherits, invisibly
+   until a reviewer approved copy that cannot ship.
+
+   The class is AUTHORED DATA: a section with cards carries `cardClass` in its
+   data module, and this reads that field and nothing else. It used to be
+   inferred by regex from the section's Karl mapping (`section.karl`), which is
+   commentary written by a person -- so rewording a note could move a card
+   section to a different Karl panel with no test noticing.
+   `$lib/karl/cardClassMigration.test.ts` holds every class the regexes had
+   decided on the day they were removed, so one does not change unnoticed.
 
    The mockup renderer does NOT consult it. In the vanilla app this was ported
    from, the renderer read it too and drew inherited cards as Karl would; no
@@ -26,10 +34,8 @@
  * Karl blocks that render the destination's Title AND its Description. An
  * Agency Services/Resources subsection entry is only "add an SF.gov page or
  * External link", so both fields come from the page it points at.
- *
- * Checked third, so a section naming an authored block or a Related panel wins.
  */
-const INHERITS = /services subsection|resources subsection|page.{0,3} chooser/i;
+const INHERITS = 'inherits';
 
 /**
  * Karl blocks that render the destination's Title and a link — and NOTHING
@@ -67,52 +73,32 @@ const INHERITS = /services subsection|resources subsection|page.{0,3} chooser/i;
  * Note the editor help center contradicts itself here: the Transaction
  * content-type page claims the right-side bar shows "title and description".
  * The live page disproves it. Do not re-widen this from the docs alone.
- *
- * Checked BEFORE INHERITS: the Related karl notes also contain the phrase
- * 'a generic unrestricted "Page" chooser', which INHERITS would otherwise claim.
  */
-const TITLE_ONLY = /related field|related panel|related_links|resource section/i;
+const TITLE_ONLY = 'title-only';
 
 /**
  * Karl blocks that hold authored card content. A table row or a rich-text
  * block writes its own words, so a difference from the destination page is
- * expected and correct. Checked first.
+ * expected and correct.
  */
-const AUTHORED = /table block|title and text/i;
+const AUTHORED = 'authored';
+
+const CARD_CLASSES = new Set([AUTHORED, TITLE_ONLY, INHERITS]);
 
 /**
- * A negation that ends within three words of the text after it. Karl notes
- * describe a block by denying it as often as by naming it ("Transaction has no
- * per-step page chooser", "there's no accompanying Title and text block"), and
- * a bare regex read both as naming the block. Bounded to three words with no
- * punctuation between, so a clause that denies one block and then names
- * another ("has no Contact us panel, so this maps to a Title and text block")
- * still matches the second.
- */
-const NEGATED =
-	/\b(?:no|not|never|without|rather than|instead of)\s+(?:[\w’'"-]+\s+){0,3}$|n[’']t\s+(?:[\w’'"-]+\s+){0,3}$/i;
-
-/** True when `re` names a block somewhere in `karl` without denying it. */
-function names(re, karl) {
-	const all = new RegExp(re.source, re.flags.includes('g') ? re.flags : re.flags + 'g');
-	for (const m of karl.matchAll(all)) {
-		if (!NEGATED.test(karl.slice(0, m.index))) return true;
-	}
-	return false;
-}
-
-/**
- * Decide how a section's cards reach the page.
+ * Decide how a section's cards reach the page, from the section's authored
+ * `cardClass`.
  *
- * @param {{karl?: string}} section
+ * A section with no `cardClass`, or one outside the three values above, is
+ * `'unknown'`: what its cards publish is undecided, and the transcript flags
+ * it rather than guessing.
+ *
+ * @param {{cardClass?: unknown}} section
  * @returns {'authored'|'title-only'|'inherits'|'unknown'}
  */
 function classifySection(section) {
-	const karl = section.karl || '';
-	if (names(AUTHORED, karl)) return 'authored';
-	if (names(TITLE_ONLY, karl)) return 'title-only';
-	if (names(INHERITS, karl)) return 'inherits';
-	return 'unknown';
+	const authored = section && section.cardClass;
+	return CARD_CLASSES.has(authored) ? authored : 'unknown';
 }
 
 export { classifySection, AUTHORED, INHERITS, TITLE_ONLY };

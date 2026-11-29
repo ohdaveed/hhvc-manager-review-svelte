@@ -1,9 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { allPages } from '$lib/data/index';
-import { karlComponentFindings } from './karlComponentChecks';
+import { allPages, pagesByKey } from '$lib/data/index';
+import { placementsFor } from '$lib/karl/placement';
+import { karlComponentFindings as findingsGiven } from './karlComponentChecks';
 import { analyzePage } from './index';
 
 const pages = allPages as Record<string, unknown>[];
+
+/** The findings for `page`, over placements computed the way a caller would. */
+const karlComponentFindings = (page: Record<string, unknown>) =>
+	findingsGiven(page, placementsFor(page as never, null, pagesByKey));
 
 /** `slug / finding id / item text` for every issue in the corpus. */
 function corpusIssues(): string[] {
@@ -56,6 +61,7 @@ describe('karlComponentFindings', () => {
 					heading: 'Related pages',
 					karl: 'Maps to the related panel: repeatable "Page" chooser entries.',
 					kind: 'placement',
+					cardClass: 'title-only',
 					cards: [{ title: 'Property owner responsibilities', target: 'ownerHub' }]
 				}
 			]

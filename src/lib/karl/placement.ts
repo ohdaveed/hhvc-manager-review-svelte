@@ -19,7 +19,7 @@
  * so `edits.field_id`, the record fold and the export are untouched.
  */
 import { PROMOTE_PANEL, panelByRawName } from '$lib/legacy-core/karl-blocks.js';
-import { deriveFieldKey } from '$lib/corpus/fieldKey';
+import { deriveFieldKey, sectionKeyOf } from '$lib/corpus/fieldKey';
 import { extractCopy, type CorpusPage } from '$lib/corpus/fields';
 import type { ReviewRecord } from './reviewRecord';
 import { transcriptFor, type Corpus } from './transcript';
@@ -31,11 +31,57 @@ export type PlacementStatus = 'placed' | 'needs-fix' | 'unconfirmed' | 'unplaced
 /** Worst first: what a chip shows when several statuses apply. */
 const PRECEDENCE: readonly PlacementStatus[] = ['unplaced', 'needs-fix', 'unconfirmed', 'placed'];
 
+/**
+ * What each status is called, on every surface that names one.
+ *
+ * One table, so a status cannot be renamed on one surface and not another. The
+ * surfaces do not all use the same words, and this keeps each one's as it was:
+ *
+ * - `chip`: the chip over a field or section on the mockup (`KarlChip`).
+ * - `counted`: one and many of them, in the outline's summary line.
+ * - `readiness`: a section's badge in the Fields tab's Karl Readiness list.
+ * - `spoken`: the Build in Karl view's "Show on page" accessible name.
+ *
+ * Where two columns differ for the same status (placed, unconfirmed and
+ * unplaced all do), that is a wording question for whoever owns the interface
+ * copy, not something this table settles.
+ */
+export const PLACEMENT_LABELS: Record<
+	PlacementStatus,
+	{ chip: string; counted: readonly [one: string, many: string]; readiness: string; spoken: string }
+> = {
+	placed: {
+		chip: 'Goes into Karl',
+		counted: ['goes into Karl', 'go into Karl'],
+		readiness: 'Mapped to Karl',
+		spoken: 'placed'
+	},
+	'needs-fix': {
+		chip: 'Needs a fix',
+		counted: ['needs a fix', 'need a fix'],
+		readiness: 'Needs a fix',
+		spoken: 'needs a fix'
+	},
+	unconfirmed: {
+		chip: 'Karl’s rule unconfirmed',
+		counted: ['unconfirmed', 'unconfirmed'],
+		readiness: 'Unconfirmed',
+		spoken: 'unconfirmed'
+	},
+	unplaced: {
+		chip: 'Won’t carry over to Karl',
+		counted: ['thing won’t carry over to Karl', 'things won’t carry over to Karl'],
+		readiness: 'Unmapped',
+		spoken: 'will not carry over'
+	}
+};
+
+/** The chip wording alone, for `KarlChip`. */
 export const STATUS_TEXT: Record<PlacementStatus, string> = {
-	placed: 'Goes into Karl',
-	'needs-fix': 'Needs a fix',
-	unconfirmed: 'Karl’s rule unconfirmed',
-	unplaced: 'Won’t carry over to Karl'
+	placed: PLACEMENT_LABELS.placed.chip,
+	'needs-fix': PLACEMENT_LABELS['needs-fix'].chip,
+	unconfirmed: PLACEMENT_LABELS.unconfirmed.chip,
+	unplaced: PLACEMENT_LABELS.unplaced.chip
 };
 
 export function worstOf(statuses: readonly PlacementStatus[]): PlacementStatus {
@@ -100,6 +146,36 @@ export type PanelFill = {
 	notes: string[];
 };
 
+/**
+ * A page's steps against Karl's limit on them: the one judgement, which the
+ * section's reasons and the Analysis tab's "Number of steps" both read.
+ *
+ * Karl limits steps per page ("You can add up to 15 steps"), so `count` is
+ * every step in every section the limited panel takes, not one section's.
+ */
+export type StepCount = {
+	count: number;
+	/** The most Karl accepts. */
+	limit: number;
+	/** What Karl says to aim for, where it says so. */
+	target: number | null;
+	verdict: 'over-limit' | 'over-target' | 'within';
+};
+
+function judgeStepCount(count: number, rules: readonly FieldRule[]): StepCount | null {
+	if (count === 0) return null;
+	let limit: number | null = null;
+	let target: number | null = null;
+	for (const rule of rules) {
+		if (rule.kind === 'maxItems' && !rule.per && !rule.block) limit ??= rule.max;
+		if (rule.kind === 'targetItems' && !rule.block) target ??= rule.target;
+	}
+	if (limit === null) return null;
+	const verdict =
+		count > limit ? 'over-limit' : target !== null && count > target ? 'over-target' : 'within';
+	return { count, limit, target, verdict };
+}
+
 export type PagePlacements = {
 	type: string;
 	fields: Map<string, Placement>;
@@ -107,6 +183,8 @@ export type PagePlacements = {
 	/** The What to know box, which holds two panels and is chipped as one block. */
 	whatToKnow: SectionPlacement | null;
 	unplaced: UnplacedItem[];
+	/** `null` when the page has no steps in a panel Karl limits them on. */
+	stepCount: StepCount | null;
 	panels: PanelFill[];
 	url: { pattern: string; status: PlacementStatus; says: string } | null;
 	/** What Karl says about the content type as a whole, in one plain line each. */
@@ -266,6 +344,14 @@ export function plainReason(reason: string): string {
  * so its badges describe the wording under them. To judge a pristine corpus
  * page with its saved edits, apply them to the page before calling.
  *
+ * In the review workspace this is called once per page, by the review layout,
+ * and every Karl reader takes that value: the outline and the Blueprint as
+ * props, the Fields and Analysis tabs through `pagePlacements` in
+ * `./outlineContext`. A reader that computes its own is a second answer to
+ * "where does this land", free to drift from the first.
+ *
+ * @param record the page's review record, handed on to the transcript. No
+ *   placement or status depends on it today (`placementRecord.test.ts`).
  * @param pages the corpus KEYED BY PAGE KEY (`pagesByKey`), which the
  *   transcript needs to resolve link targets -- not the `allPages` array.
  */
@@ -304,7 +390,7 @@ export function placementsFor(
 	// Instance numbers: the second Custom Section on a page is "Custom Section 2".
 	const instances = new Map<string, string[]>();
 	for (const [id, raw] of claims) {
-		const key = id.match(/^sections\.([^.]+)\./)?.[1];
+		const key = sectionKeyOf(id);
 		if (!key) continue;
 		const seen = instances.get(raw) ?? [];
 		if (!seen.includes(key)) seen.push(key);
@@ -349,6 +435,30 @@ export function placementsFor(
 		return Array.isArray(list) ? list.length : 0;
 	})();
 
+	const claimantOf = (key: string): string | null => {
+		const prefix = `sections.${key}`;
+		return claims.find(([id]) => id === prefix || id.startsWith(`${prefix}.`))?.[1] ?? null;
+	};
+	const stepsOf = (section: Section): number => {
+		const steps = (section as { steps?: unknown[] }).steps;
+		return Array.isArray(steps) ? steps.length : 0;
+	};
+	// The panel a section's steps land in, read off the claim on the steps
+	// themselves rather than on whatever part of the section was claimed first.
+	const stepsPanelOf = (key: string): string | null =>
+		claims.find(([id]) => id === `sections.${key}.steps`)?.[1] ?? null;
+	// Steps are judged per panel, over every section whose steps it takes: see
+	// `StepCount`. Steps that land anywhere else are not counted against it: a
+	// Step by step section tagged `intro` takes its steps into Intro with it.
+	const stepsIn = new Map<string, number>();
+	sections.forEach((section, index) => {
+		const raw = stepsPanelOf(keyOf(index));
+		if (raw) stepsIn.set(raw, (stepsIn.get(raw) ?? 0) + stepsOf(section));
+	});
+	const stepCountIn = new Map<string, StepCount | null>(
+		[...stepsIn].map(([raw, count]) => [raw, judgeStepCount(count, rulesOf(raw))])
+	);
+
 	// Section-level judgements, which every field in the section inherits.
 	const sectionPlacements = new Map<string, SectionPlacement>();
 	sections.forEach((section, index) => {
@@ -356,8 +466,7 @@ export function placementsFor(
 		const prefix = `sections.${key}`;
 		const heading = typeof section.heading === 'string' ? section.heading : '';
 		const ids = Object.keys(copy).filter((id) => id.startsWith(`${prefix}.`));
-		const claimant =
-			claims.find(([id]) => id === prefix || id.startsWith(`${prefix}.`))?.[1] ?? null;
+		const claimant = claimantOf(key);
 		const reasons: string[] = [];
 		let status: PlacementStatus = 'placed';
 
@@ -403,8 +512,8 @@ export function placementsFor(
 			}
 			// Step count and step titles: judged on the section, since a missing
 			// title has no string of its own to hang a chip on.
-			const steps = (section as { steps?: unknown[] }).steps;
-			const stepCount = Array.isArray(steps) ? steps.length : 0;
+			const stepCount = stepsOf(section);
+			const judged = stepCount ? (stepCountIn.get(stepsPanelOf(key) ?? '') ?? null) : null;
 			for (const rule of rulesOf(claimant)) {
 				// A block-count limit, e.g. Topic's one spotlight: count this page's
 				// sections of that kind, and mark each of them.
@@ -418,14 +527,13 @@ export function placementsFor(
 					}
 				}
 				if (
-					stepCount &&
+					judged?.verdict === 'over-limit' &&
 					rule.kind === 'maxItems' &&
 					!rule.per &&
-					!rule.block &&
-					stepCount > rule.max
+					!rule.block
 				) {
 					status = worstOf([status, 'needs-fix']);
-					reasons.push(`This page has ${stepCount} steps; Karl allows up to ${rule.max}.`);
+					reasons.push(`This page has ${judged.count} steps; Karl allows up to ${judged.limit}.`);
 				}
 				// Advisory: Karl's "aim for" is reported, but it is not a rule the
 				// copy breaks, so the status does not change.
@@ -457,9 +565,15 @@ export function placementsFor(
 						);
 					}
 				}
-				if (stepCount && rule.kind === 'targetItems' && !rule.block && stepCount > rule.target) {
+				if (
+					judged &&
+					judged.target !== null &&
+					judged.count > judged.target &&
+					rule.kind === 'targetItems' &&
+					!rule.block
+				) {
 					reasons.push(
-						`This page has ${stepCount} steps; Karl suggests aiming for no more than ${rule.target}.`
+						`This page has ${judged.count} steps; Karl suggests aiming for no more than ${judged.target}.`
 					);
 				}
 				if (stepCount && rule.kind === 'required' && rule.sub === 'Title') {
@@ -509,7 +623,7 @@ export function placementsFor(
 			claims.map(([cid, raw]) => ({ id: cid, raw }))
 		);
 		const gap = longest(id, unmapped);
-		const sectionKey = id.match(/^sections\.([^.]+)\./)?.[1];
+		const sectionKey = sectionKeyOf(id);
 		const section = sectionKey ? sectionPlacements.get(sectionKey) : undefined;
 		const text = copy[id] ?? '';
 		const reasons: string[] = [];
@@ -643,7 +757,7 @@ export function placementsFor(
 	// The tray: one item per transcript finding, which already groups a whole
 	// unplaced section (or a whole unmapped page field) into one.
 	const findings: UnplacedItem[] = unmapped.map((u) => {
-		const key = u.id.match(/^sections\.([^.]+)/)?.[1];
+		const key = sectionKeyOf(u.id);
 		const heading = key ? sectionPlacements.get(key)?.heading : undefined;
 		const fieldIds = [...fields.keys()].filter(
 			(id) => (id === u.id || id.startsWith(`${u.id}.`)) && fields.get(id)?.status === 'unplaced'
@@ -666,7 +780,7 @@ export function placementsFor(
 	// A section's folded heading is covered by its section's finding; make sure
 	// jumping to it lands on the section, not on nothing.
 	for (const item of unplacedItems) {
-		const key = item.fieldIds[0]?.match(/^sections\.([^.]+)\./)?.[1];
+		const key = item.fieldIds[0] ? sectionKeyOf(item.fieldIds[0]) : undefined;
 		const headingId = key ? `sections.${key}.heading` : '';
 		if (
 			headingId &&
@@ -754,6 +868,10 @@ export function placementsFor(
 		sections: sectionPlacements,
 		whatToKnow,
 		unplaced: unplacedItems,
+		// At most one panel per content type limits its items without scoping the
+		// limit to a block or a step, so there is one judgement to find;
+		// `schema.test.ts` fails if a second such panel is ever declared.
+		stepCount: [...stepCountIn.values()].find((judged) => judged !== null) ?? null,
 		panels,
 		pageCaveats: (schema?.pageCaveats ?? []).map((caveat) => caveat.plain),
 		url: schema
@@ -774,16 +892,12 @@ export function placementsFor(
 export function outlineSummary(placements: PagePlacements): string {
 	const sections = [...placements.sections.values()].filter((s) => s.status !== 'unplaced');
 	const count = (status: PlacementStatus) => sections.filter((s) => s.status === status).length;
-	const parts = (
-		[
-			['placed', 'goes into Karl', 'go into Karl'],
-			['needs-fix', 'needs a fix', 'need a fix'],
-			['unconfirmed', 'unconfirmed', 'unconfirmed']
-		] as const
-	)
-		.map(([status, one, many]) => [count(status), one, many] as const)
-		.filter(([n]) => n > 0)
-		.map(([n, one, many]) => `${n} ${n === 1 ? one : many}`);
+	const counted = (status: PlacementStatus, n: number) =>
+		`${n} ${PLACEMENT_LABELS[status].counted[n === 1 ? 0 : 1]}`;
+	const parts = (['placed', 'needs-fix', 'unconfirmed'] as const)
+		.map((status) => [status, count(status)] as const)
+		.filter(([, n]) => n > 0)
+		.map(([status, n]) => counted(status, n));
 	// Every section placed reads "4 sections go into Karl.", not "4 sections:
 	// 4 go into Karl." -- the count said twice read as a stutter in the
 	// decision panel and on the canvas.
@@ -807,7 +921,5 @@ export function outlineSummary(placements: PagePlacements): string {
 		? ` ${detailParts.join(', ').replace(/^./, (c) => c.toUpperCase())}.`
 		: '';
 	const gaps = placements.unplaced.length;
-	return gaps
-		? `${lead}${detail} ${gaps} ${gaps === 1 ? 'thing won’t' : 'things won’t'} carry over to Karl.`
-		: `${lead}${detail}`;
+	return gaps ? `${lead}${detail} ${counted('unplaced', gaps)}.` : `${lead}${detail}`;
 }

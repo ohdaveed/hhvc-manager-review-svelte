@@ -14,6 +14,7 @@
 	import { groupPaths } from '$lib/landing/groups';
 	import { STATUS_LABELS } from '$lib/review/statusLabels';
 	import { draftsStore, isStaleDraft } from '$lib/stores/draftPages';
+	import { fieldCopy } from '$lib/review/fieldCopy.svelte';
 	import { pageStore } from '$lib/stores/pageData.svelte';
 	import { pagesStore, QUEUE_STATUS_ORDER } from '$lib/stores/reviewState';
 
@@ -39,7 +40,7 @@
 	 * which is why the status column and the filters are hidden rather than
 	 * showing 39 Undecided.
 	 */
-	const rowOf = (path: string) => $pagesStore.find((p) => p.path === path);
+	const rowOf = (path: string) => fieldCopy.liveRow(path);
 	const statusOf = (path: string) => rowOf(path)?.status;
 	const hasNotes = (path: string) => (rowOf(path)?.manager_notes ?? '').trim() !== '';
 

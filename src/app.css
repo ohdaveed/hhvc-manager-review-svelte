@@ -303,8 +303,8 @@ input[type='checkbox'] {
    old `-mx-1` (see the utility above): that moved the BOX outward, this only
    paints outside it. Measured: no horizontal overflow at any preset.
 
-   Scoped to #mockPage. `EditTarget` also renders in RethinkPanel, the tool's
-   own chrome, which keeps the padded inset look.
+   Scoped to #mockPage, so an `EditTarget` rendered outside it keeps the
+   utility's padded inset look.
 
    The field badge has to move with the ring. At the utility's `-top-[11px]`
    it straddled an edge 8px higher than the text; with the padding gone it

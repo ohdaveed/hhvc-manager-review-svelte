@@ -10,15 +10,23 @@
  *  - Saving writes through `resolveField`, so the corpus actually changes.
  *  - A selected field with no confirmed source raises the unverified callout.
  *
+ * What is mounted here is rendering and wiring: each thing a reviewer can do --
+ * accept, undo, cancel, save, rewrite -- once through the real controls. The
+ * rules behind them (the save protocol, the caps, what a late answer may
+ * touch) are `tests/unsavedChange.test.ts`, with no component.
+ *
  * `$lib/ai/generate` and `$lib/stores/reviewState` are mocked, which also keeps
  * `$lib/supabase` -- a `createClient` at module scope -- out of the run.
  */
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { tick } from 'svelte';
 import { render, fireEvent, screen } from '@testing-library/svelte';
 import FieldsPanel from '../src/lib/components/workspace/FieldsPanel.svelte';
-import { pageStore, changeKey } from '../src/lib/stores/pageData.svelte.js';
+import { pageStore } from '../src/lib/stores/pageData.svelte.js';
+import { pageFieldKey } from '../src/lib/review/fieldCopy';
+import { fieldCopy } from '../src/lib/review/fieldCopy.svelte';
+import { unsavedChange } from '../src/lib/review/unsavedChange.svelte';
 import { hashTextBrowser } from '../src/lib/corpus/hashBrowser';
+import { editsStore, pagesStore, type ReviewPage } from '$lib/stores/reviewState';
 
 /** Any edit anchor: sha256 hex of the field's base copy (ADR 0001). */
 const ANCHOR = expect.stringMatching(/^[0-9a-f]{64}$/);
@@ -27,9 +35,14 @@ const requestGeneration = vi.fn();
 const saveInlineEdit = vi.fn();
 
 vi.mock('$lib/ai/generate', () => ({ requestGeneration: (p: unknown) => requestGeneration(p) }));
-vi.mock('$lib/stores/reviewState', () => ({
-	saveInlineEdit: (...args: unknown[]) => saveInlineEdit(...args)
-}));
+vi.mock('$lib/stores/reviewState', async () => {
+	const { writable } = await import('svelte/store');
+	return {
+		pagesStore: writable([]),
+		editsStore: writable([]),
+		saveInlineEdit: (...args: unknown[]) => saveInlineEdit(...args)
+	};
+});
 const session = vi.hoisted(() => ({ knownSignedOut: false }));
 vi.mock('$lib/stores/session.svelte', () => ({ sessionStore: session }));
 
@@ -71,6 +84,7 @@ describe('FieldsPanel', () => {
 		pageStore.suggestions = {};
 		pageStore.unsavedChanges = {};
 		pageStore.agentRec = { state: 'idle', text: '' };
+		unsavedChange.forgetNotices();
 		requestGeneration.mockReset();
 		saveInlineEdit.mockReset();
 		// The success path. `saveInlineEdit` returns whether the row reached the
@@ -215,18 +229,6 @@ describe('FieldsPanel', () => {
 		});
 	});
 
-	it('marks a field over the proxy cap as an error rather than sending it', async () => {
-		const page = fixture();
-		page.title = 'x'.repeat(20_001);
-		pageStore.selectedFieldIds = ['title'];
-		render(FieldsPanel, { props: { pageData: page } });
-
-		await fireEvent.click(screen.getByRole('button', { name: 'Plain language' }));
-
-		expect(requestGeneration).not.toHaveBeenCalled();
-		expect(pageStore.suggestions.title?.status).toBe('error');
-	});
-
 	it('keeps the other rewrites when one field fails', async () => {
 		pageStore.selectedFieldIds = ['title', 'summary'];
 		requestGeneration.mockImplementation((payload: { fieldText: string }) =>
@@ -244,6 +246,47 @@ describe('FieldsPanel', () => {
 			status: 'pending',
 			suggested: 'Rewritten.'
 		});
+	});
+
+	it('Ask reads the whole selection in one request and shows what the assistant would change', async () => {
+		pageStore.selectedFieldIds = ['title', 'summary'];
+		let answer!: (data: unknown) => void;
+		requestGeneration.mockReturnValue(new Promise((resolve) => (answer = resolve)));
+		render(FieldsPanel, { props: { pageData: fixture() } });
+		const reading = screen.getByRole('region', { name: 'Assistant recommendation' });
+
+		await fireEvent.click(screen.getByRole('button', { name: 'Ask' }));
+
+		// While it is out: said, and not askable twice.
+		expect(await screen.findByText('Reading the selection…')).toBeTruthy();
+		expect(screen.getByRole('button', { name: 'Reading…' }).hasAttribute('disabled')).toBe(true);
+		expect(requestGeneration).toHaveBeenCalledTimes(1);
+		expect(requestGeneration).toHaveBeenCalledWith(
+			expect.objectContaining({
+				task: 'rewrite-field',
+				fieldText: 'Title: About vector control\n\nSummary: What the program does.',
+				instruction: expect.stringMatching(/^Do not rewrite this text\./)
+			})
+		);
+
+		answer({ result: { rewrittenText: 'Lead with what the reader can do.' } });
+		await vi.waitFor(() =>
+			expect(reading.textContent).toContain('Lead with what the reader can do.')
+		);
+		expect(screen.getByRole('button', { name: 'Ask' }).hasAttribute('disabled')).toBe(false);
+		// Advice, not a rewrite: no suggestion card comes of it.
+		expect(pageStore.suggestions).toEqual({});
+	});
+
+	it('Ask shows a failure in the same place, as an alert', async () => {
+		pageStore.selectedFieldIds = ['title'];
+		requestGeneration.mockRejectedValue(new Error('The assistant timed out.'));
+		render(FieldsPanel, { props: { pageData: fixture() } });
+
+		await fireEvent.click(screen.getByRole('button', { name: 'Ask' }));
+
+		const alert = await screen.findByRole('alert');
+		expect(alert.textContent).toContain('The assistant timed out.');
 	});
 
 	it('reverses an acceptance until Save records it', async () => {
@@ -327,7 +370,7 @@ describe('FieldsPanel', () => {
 		// `title` names a live field on every page in the corpus, so a field id
 		// alone cannot say which page a change belongs to.
 		pageStore.unsavedChanges = {
-			[changeKey('some-other-page', 'title')]: {
+			[pageFieldKey('some-other-page', 'title')]: {
 				pageId: 'some-other-page',
 				fieldId: 'title',
 				original: 'Elsewhere.',
@@ -366,6 +409,7 @@ describe('FieldsPanel unsaved changes', () => {
 		pageStore.clearSelection();
 		pageStore.suggestions = {};
 		pageStore.unsavedChanges = {};
+		unsavedChange.forgetNotices();
 		saveInlineEdit.mockReset();
 		saveInlineEdit.mockResolvedValue(true);
 		session.knownSignedOut = false;
@@ -427,15 +471,6 @@ describe('FieldsPanel unsaved changes', () => {
 		expect(page.title).toBe('Not saved');
 	});
 
-	it('does not save with no live review row, and keeps the unsaved change', async () => {
-		const { input } = renderTitle(null);
-		await fireEvent.input(input, { target: { value: 'Preview only' } });
-		await fireEvent.click(screen.getByRole('button', { name: 'Save the change to Title' }));
-		expect(saveInlineEdit).not.toHaveBeenCalled();
-		expect(screen.getByText(/can only be shown, not saved/)).toBeTruthy();
-		expect(pageStore.getChange(PAGE_ID, 'title')?.value).toBe('Preview only');
-	});
-
 	it('disables Accept on a suggestion while the field has unsaved typing', async () => {
 		pageStore.suggestions = {
 			title: { pageId: PAGE_ID, original: 'a', suggested: 'b', status: 'pending' }
@@ -445,19 +480,6 @@ describe('FieldsPanel unsaved changes', () => {
 		expect(accept.hasAttribute('disabled')).toBe(false);
 		await fireEvent.input(input, { target: { value: 'Typed' } });
 		expect(accept.hasAttribute('disabled')).toBe(true);
-	});
-
-	it('anchors the edit to the hash of the base copy, not of what was on screen', async () => {
-		const { page } = renderTitle();
-		// A saved edit hydrated onto the page: the screen no longer shows the base.
-		page.title = 'Saved earlier';
-		await tick();
-		await fireEvent.input(screen.getByRole('textbox', { name: /Title$/ }), {
-			target: { value: 'Anchored' }
-		});
-		await fireEvent.click(await screen.findByRole('button', { name: 'Save the change to Title' }));
-		await vi.waitFor(() => expect(saveInlineEdit).toHaveBeenCalledTimes(1));
-		expect(saveInlineEdit.mock.calls[0][3]).toBe(await hashTextBrowser('About vector control'));
 	});
 
 	it('Enter saves rather than adding a line break', async () => {
@@ -552,43 +574,6 @@ describe('FieldsPanel unsaved changes', () => {
 		pageStore.cancelChange(OTHER, 'title');
 	});
 
-	it('Undo on an accepted card keeps typing done on top of it', async () => {
-		const { page } = renderTitle();
-		pageStore.suggestions = {
-			title: {
-				pageId: PAGE_ID,
-				original: 'About vector control',
-				suggested: 'About pests',
-				status: 'pending'
-			}
-		};
-		await fireEvent.click(await screen.findByRole('button', { name: 'Accept' }));
-		pageStore.setChange(PAGE_ID, 'title', 'About pests and rats');
-
-		await fireEvent.click(screen.getByRole('button', { name: 'Undo accepting this rewrite' }));
-
-		expect(page.title).toBe('About pests and rats');
-		expect(pageStore.suggestions.title?.status).toBe('pending');
-		expect(pageStore.hasUnsavedChange(PAGE_ID, 'title')).toBe(true);
-	});
-
-	it('Undo on an accepted card still restores the copy when nothing was typed on top', async () => {
-		const { page } = renderTitle();
-		pageStore.suggestions = {
-			title: {
-				pageId: PAGE_ID,
-				original: 'About vector control',
-				suggested: 'About pests',
-				status: 'pending'
-			}
-		};
-		await fireEvent.click(await screen.findByRole('button', { name: 'Accept' }));
-		await fireEvent.click(screen.getByRole('button', { name: 'Undo accepting this rewrite' }));
-
-		expect(page.title).toBe('About vector control');
-		expect(pageStore.getChange(PAGE_ID, 'title')).toBeUndefined();
-	});
-
 	it('Cancel and Esc do nothing while that field is saving', async () => {
 		const { page, input } = renderTitle();
 		await fireEvent.input(input, { target: { value: 'Saving this' } });
@@ -632,11 +617,25 @@ describe('FieldsPanel unsaved changes', () => {
 		expect(page.title).toBe('About vector control');
 	});
 
+	/** The title's saved edit, classified expired: its base copy has since moved. */
+	const expireTitle = () => {
+		pagesStore.set([{ id: 'live-1', path: PAGE_ID }] as ReviewPage[]);
+		editsStore.set([
+			{ id: 'e1', page_id: 'live-1', field_id: 'title', new_content: 'Wording saved last week' }
+		]);
+		fieldCopy.stale = { [pageFieldKey(PAGE_ID, 'title')]: 'expired' };
+	};
+	const clearSavedEdits = () => {
+		pagesStore.set([]);
+		editsStore.set([]);
+		fieldCopy.stale = {};
+	};
+
 	it('an expired edit shows the base copy, and Re-confirm saves the same wording again', async () => {
 		const { page } = renderTitle();
 		// A saved edit on screen whose base copy has since moved.
 		page.title = 'Wording saved last week';
-		pageStore.editStatus = { [changeKey(PAGE_ID, 'title')]: 'expired' };
+		expireTitle();
 
 		const group = await screen.findByRole('group', { name: 'Expired wording for Title' });
 		expect(group.textContent).toContain('About vector control');
@@ -650,13 +649,13 @@ describe('FieldsPanel unsaved changes', () => {
 			'Wording saved last week'
 		]);
 		expect(saveInlineEdit.mock.calls[0][3]).toBe(await hashTextBrowser('About vector control'));
-		pageStore.editStatus = {};
+		clearSavedEdits();
 	});
 
 	it('Use the base copy puts the base text on the mockup as an unsaved change', async () => {
 		const { page } = renderTitle();
 		page.title = 'Wording saved last week';
-		pageStore.editStatus = { [changeKey(PAGE_ID, 'title')]: 'expired' };
+		expireTitle();
 
 		await fireEvent.click(await screen.findByRole('button', { name: 'Use the base copy' }));
 
@@ -664,20 +663,13 @@ describe('FieldsPanel unsaved changes', () => {
 		expect(pageStore.hasUnsavedChange(PAGE_ID, 'title')).toBe(true);
 		expect(saveInlineEdit).not.toHaveBeenCalled();
 		pageStore.cancelChange(PAGE_ID, 'title');
-		pageStore.editStatus = {};
+		clearSavedEdits();
 	});
 
 	it('shows no expired notice for a current edit', () => {
 		renderTitle();
-		pageStore.editStatus = {};
+		fieldCopy.stale = {};
 		expect(screen.queryByRole('group', { name: /Expired wording/ })).toBeNull();
-	});
-
-	it('turns pasted line breaks into spaces', async () => {
-		const { page, input } = renderTitle();
-		await fireEvent.input(input, { target: { value: 'Two\n\nlines' } });
-		expect(page.title).toBe('Two lines');
-		expect(input.value).toBe('Two lines');
 	});
 
 	it('keeps typing when the selection moves, and lists it to save or discard', async () => {
@@ -702,15 +694,5 @@ describe('FieldsPanel unsaved changes', () => {
 		await fireEvent.click(screen.getByRole('button', { name: 'Save the change to Title' }));
 		await vi.waitFor(() => expect(pageStore.getChange(PAGE_ID, 'title')).toBeUndefined());
 		expect(saveInlineEdit).toHaveBeenCalledWith('live-1', 'title', 'Parked then saved', ANCHOR);
-	});
-
-	it('a saved edit drops the suggestion it replaced', async () => {
-		pageStore.suggestions = {
-			title: { pageId: PAGE_ID, original: 'a', suggested: 'b', status: 'pending' }
-		};
-		const { input } = renderTitle();
-		await fireEvent.input(input, { target: { value: 'Mine' } });
-		await fireEvent.click(screen.getByRole('button', { name: 'Save the change to Title' }));
-		await vi.waitFor(() => expect(pageStore.suggestions.title).toBeUndefined());
 	});
 });

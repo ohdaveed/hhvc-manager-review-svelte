@@ -70,6 +70,7 @@ export const tenantNoticeSteps = {
 			heading: 'Related pages',
 			karl: 'Maps to the Related field: a generic unrestricted "Page" chooser, repeatable. The Fix your violation card went with that page (merged into the Step by step under C1); Karl\'s Related cannot hold a Step by step, so it is linked from the section above instead.',
 			kind: 'placement',
+			cardClass: 'title-only',
 			cards: [
 				{
 					title: 'Tenant rights when reporting housing conditions',

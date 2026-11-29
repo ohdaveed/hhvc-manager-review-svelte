@@ -123,6 +123,7 @@ export const cockroachesPrevention = {
 			component: 'related',
 			karl: 'Maps to the Related field: a generic unrestricted page picker, repeatable.',
 			kind: 'placement',
+			cardClass: 'title-only',
 			cards: [
 				{
 					title: 'Report cockroaches or other insects',

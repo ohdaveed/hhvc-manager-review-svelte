@@ -234,7 +234,7 @@ describe('stale edits in the transcript', () => {
 	const page = allPages[0];
 	const record = {
 		section_edits: {},
-		decision: 'Needs review',
+		decision: 'Undecided',
 		expired: { title: { accepted: 'Saved title', base: 'Base title now' } },
 		orphaned: { 'sections.gone.heading': 'Was a heading' }
 	};

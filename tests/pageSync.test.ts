@@ -1,17 +1,34 @@
 /**
- * Syncing the page store with the live review: which saved edits have expired
- * (ADR 0001) and putting saved edits on the mockup. Both used to live in
- * effects in the review layout, reachable only by mounting it; they are store
- * operations now, so they are tested here with plain rows.
+ * Syncing with the live review: which saved edits have expired (ADR 0001),
+ * through `fieldCopy`, and putting saved edits on the mockup, through the page
+ * store. Both used to live in effects in the review layout, reachable only by
+ * mounting it; they are tested here with plain rows.
  */
-import { describe, it, expect, afterEach } from 'vitest';
-import { pageStore } from '../src/lib/stores/pageData.svelte.js';
+import { describe, it, expect, afterEach, vi } from 'vitest';
 import { extractCopy } from '../src/lib/corpus/fields';
+import type { Edit, ReviewPage } from '$lib/stores/reviewState';
+
+vi.mock('$lib/supabase', () => ({
+	ensureDevSession: async () => {},
+	supabase: {
+		auth: {
+			getSession: async () => ({ data: { session: null } }),
+			onAuthStateChange: () => ({ data: { subscription: { unsubscribe: () => {} } } })
+		},
+		from: () => ({}),
+		channel: () => ({ on: () => ({ subscribe: () => ({}) }) })
+	}
+}));
+
+const { pageStore } = await import('$lib/stores/pageData.svelte');
+const { editsStore, pagesStore } = await import('$lib/stores/reviewState');
+const { fieldCopy } = await import('$lib/review/fieldCopy.svelte');
+const { pageFieldKey } = await import('$lib/review/fieldCopy');
 
 const page = pageStore.pages.find((p) => p.id === 'report-rats-or-mice')!;
 const paragraph = Object.keys(extractCopy(page as never)).find((k) => /\.paragraphs\.0$/.test(k))!;
-const live = [{ id: 'row-1', path: page.id }];
-const edit = (over: Record<string, unknown> = {}) => ({
+const live = [{ id: 'row-1', path: page.id }] as ReviewPage[];
+const edit = (over: Partial<Edit> = {}): Edit => ({
 	id: 'e1',
 	page_id: 'row-1',
 	field_id: paragraph,
@@ -21,12 +38,19 @@ const edit = (over: Record<string, unknown> = {}) => ({
 	...over
 });
 
-describe('pageStore.syncEditStatus', () => {
-	afterEach(() => (pageStore.editStatus = {}));
+describe('fieldCopy.syncStatus', () => {
+	afterEach(() => {
+		fieldCopy.stale = {};
+		pagesStore.set([]);
+		editsStore.set([]);
+	});
 
 	it('marks an edit whose base copy has changed as expired', async () => {
-		await pageStore.syncEditStatus(live, [edit()], async () => 'the-base-copy-now');
-		expect(pageStore.editStatusOf(page.id, paragraph)).toBe('expired');
+		pagesStore.set(live);
+		editsStore.set([edit()]);
+		await fieldCopy.syncStatus(async () => 'the-base-copy-now');
+		expect(fieldCopy.stale[pageFieldKey(page.id, paragraph)]).toBe('expired');
+		expect(fieldCopy.statusOf(page.id, paragraph).status).toBe('expired');
 	});
 
 	it('drops a slow pass that a newer one has overtaken', async () => {
@@ -35,14 +59,17 @@ describe('pageStore.syncEditStatus', () => {
 		// put the stale answer back.
 		let release!: () => void;
 		const gate = new Promise<void>((r) => (release = r));
-		const slow = pageStore.syncEditStatus(live, [edit()], async () => {
+		pagesStore.set(live);
+		editsStore.set([edit()]);
+		const slow = fieldCopy.syncStatus(async () => {
 			await gate;
 			return 'the-base-copy-now';
 		});
-		await pageStore.syncEditStatus(live, [], async () => 'unused');
+		editsStore.set([]);
+		await fieldCopy.syncStatus(async () => 'unused');
 		release();
 		await slow;
-		expect(pageStore.editStatusOf(page.id, paragraph)).toBeUndefined();
+		expect(fieldCopy.stale[pageFieldKey(page.id, paragraph)]).toBeUndefined();
 	});
 });
 
@@ -67,5 +94,88 @@ describe('pageStore.hydrate', () => {
 		});
 		expect(changed).toBe(1);
 		expect(extractCopy(page as never)[paragraph]).toBe('Saved wording.');
+	});
+
+	/**
+	 * The route: save a change, type the field back to what it said, move the
+	 * selection (the no-op change is dropped), then retype while the save is
+	 * still out. The new change starts under the reviewer's own in-flight row.
+	 * Stamped with that row's id it would compare unequal to the field's older
+	 * confirmed edit, and be told someone else had saved the field.
+	 */
+	describe("a change started while the field's own save is out", () => {
+		const theirs = edit({
+			id: 'theirs',
+			user_id: 'another-reviewer',
+			new_content: 'Their wording.'
+		});
+		const saving = edit({
+			id: 'temp-mine',
+			new_content: 'My wording.',
+			created_at: '2026-11-27T00:00:05Z'
+		});
+		const mine = { ...saving, id: 'mine', user_id: 'me' };
+		const hydrate = (edits: Edit[]) =>
+			pageStore.hydrate({
+				livePages: live,
+				edits,
+				editsLoaded: true,
+				isOwnEdit: (id) => id === 'mine'
+			});
+
+		const retypeDuringTheSave = () => {
+			hydrate([theirs]);
+			pageStore.enterPage(page.id);
+			pageStore.select(paragraph);
+			pageStore.setChange(page.id, paragraph, 'My wording.');
+			hydrate([theirs]);
+			// Save is pressed: the optimistic row joins the older confirmed one.
+			hydrate([theirs, saving]);
+			// Typed back, and the selection moves on: nothing left unsaved.
+			pageStore.setChange(page.id, paragraph, 'Their wording.');
+			pageStore.select('title');
+			expect(pageStore.getChange(page.id, paragraph)).toBeUndefined();
+			// Retyped while the insert is still out.
+			pageStore.setChange(page.id, paragraph, 'My wording, again.');
+			hydrate([theirs, saving]);
+		};
+		afterEach(() => {
+			pageStore.cancelChange(page.id, paragraph);
+			pageStore.enterPage(undefined);
+		});
+
+		it('is stamped with the newest confirmed edit, not the row in flight', () => {
+			retypeDuringTheSave();
+			expect(pageStore.getChange(page.id, paragraph)).toMatchObject({
+				baseEditId: 'theirs',
+				value: 'My wording, again.'
+			});
+			expect(pageStore.getChange(page.id, paragraph)?.savedElsewhere).toBeFalsy();
+		});
+
+		it('is not flagged when the save then lands', () => {
+			retypeDuringTheSave();
+			hydrate([theirs, mine]);
+			expect(pageStore.getChange(page.id, paragraph)?.savedElsewhere).toBeFalsy();
+			expect(extractCopy(page as never)[paragraph]).toBe('My wording, again.');
+		});
+
+		it('is not flagged when the save then fails', () => {
+			retypeDuringTheSave();
+			hydrate([theirs]);
+			expect(pageStore.getChange(page.id, paragraph)?.savedElsewhere).toBeFalsy();
+		});
+
+		it('is still flagged when someone else really does save meanwhile', () => {
+			retypeDuringTheSave();
+			const later = edit({
+				id: 'later',
+				user_id: 'another-reviewer',
+				new_content: 'Their second wording.',
+				created_at: '2026-11-27T00:00:09Z'
+			});
+			hydrate([theirs, saving, later]);
+			expect(pageStore.getChange(page.id, paragraph)?.savedElsewhere).toBe(true);
+		});
 	});
 });

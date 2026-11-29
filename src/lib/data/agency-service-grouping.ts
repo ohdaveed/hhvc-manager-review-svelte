@@ -16,6 +16,7 @@ export const pestsTopic = {
 			component: 'services',
 			karl: 'Agency -> Services. Use one Services subsection titled "Get help with pests, mold, or trash"; each card becomes an SF.gov page link or the Citywide 311 link. This supplies the otherwise empty live topic preview as the Agency page’s first service section, preserving its intended direct 311 route while letting visitors who know the condition choose a focused reporting path.',
 			kind: 'body',
+			cardClass: 'inherits',
 			cards: [
 				{
 					title: 'Get help with pests, mold, or trash through 311',
@@ -90,6 +91,7 @@ export const pestsTopic = {
 			component: 'resources',
 			karl: 'Agency -> Resources. Use one Resources subsection titled "If you rent"; each card becomes an SF.gov page link. It puts tenant protections and reporting expectations where a renter can find them without scanning owner-only services.',
 			kind: 'body',
+			cardClass: 'inherits',
 			cards: [
 				{
 					title: 'Tenant rights when reporting housing conditions',
@@ -113,6 +115,7 @@ export const pestsTopic = {
 			component: 'resources',
 			karl: 'Agency -> Resources. Use a second Resources subsection titled "If you own or manage a building"; each card becomes an SF.gov page link. This makes owner compliance a distinct path instead of mixing it with a tenant’s urgent reporting choices.',
 			kind: 'body',
+			cardClass: 'inherits',
 			cards: [
 				{
 					title: 'Property owner responsibilities',
@@ -136,6 +139,7 @@ export const pestsTopic = {
 			component: 'resources',
 			karl: 'Agency -> Resources. Use a third Resources subsection titled "Look up records and rules"; each card becomes an SF.gov page link or an external municipal-code link. Reference tasks follow action tasks so they do not obscure reporting choices. The three Health Code articles preserve the live topic’s code references while keeping Article 11’s plain-language guide first.',
 			kind: 'body',
+			cardClass: 'inherits',
 			cards: [
 				{
 					title: 'Find complaints and inspection records',
@@ -176,6 +180,7 @@ export const pestsTopic = {
 			component: 'resources',
 			karl: 'Agency -> Resources. Use a final Resources subsection for out-of-scope referrals. These are a few external links rather than a parallel directory, so the HHVC page remains limited to Article 11 while still giving a visitor a clear next destination. Keep it that way: each addition here is a scope claim in reverse, and a section that grows past a handful stops reading as "not us, try here" and starts reading as a second, worse copy of the Citywide topic.',
 			kind: 'body',
+			cardClass: 'inherits',
 			cards: [
 				{
 					title: 'Healthy housing conditions',
