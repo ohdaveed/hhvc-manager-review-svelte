@@ -211,11 +211,11 @@ test.describe('status card', () => {
 
 		// Before `loadReview` rejected on error, this state was unreachable and the
 		// card said "Loading your progress…" forever.
-		await expect(page.getByText("Your progress didn't load")).toBeVisible();
+		await expect(page.getByText('Your progress didn’t load')).toBeVisible();
 		await page.getByRole('button', { name: 'Try again' }).click();
 		await expect(
 			page.getByRole('region', { name: 'Your progress' }).getByText(/^\d+ of \d+ decided$/)
 		).toBeVisible();
-		await expect(page.getByText("Your progress didn't load")).toHaveCount(0);
+		await expect(page.getByText('Your progress didn’t load')).toHaveCount(0);
 	});
 });

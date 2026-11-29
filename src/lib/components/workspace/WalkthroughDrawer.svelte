@@ -327,7 +327,7 @@
 							     text, so each link has to be rebuilt with Karl's own Link
 							     tool. The transcript has always said so; the drawer did not. -->
 							<div class="links">
-								<p class="links-label">Rebuild these with Karl's Link tool</p>
+								<p class="links-label">Rebuild these with Karl’s Link tool</p>
 								<ul class="links-list">
 									{#each step.links as link, l (l)}
 										<li class="link">

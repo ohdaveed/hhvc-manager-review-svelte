@@ -104,7 +104,7 @@ describe('landing page', () => {
 		loadReview.mockRejectedValueOnce(new Error('network down'));
 		render(Page);
 
-		expect(await screen.findByText(/your progress didn't load/i)).toBeTruthy();
+		expect(await screen.findByText(/your progress didn’t load/i)).toBeTruthy();
 		expect(screen.queryByText(/loading your progress/i)).toBeNull();
 		expect(warnSpy).toHaveBeenCalledOnce();
 		expect(errorSpy).not.toHaveBeenCalled();
@@ -126,7 +126,7 @@ describe('landing page', () => {
 		await fireEvent.click(retry);
 
 		expect(await findProgress(/1 of 2 decided/i)).toBeTruthy();
-		expect(screen.queryByText(/didn't load/i)).toBeNull();
+		expect(screen.queryByText(/didn’t load/i)).toBeNull();
 		expect(loadReview).toHaveBeenCalledTimes(2);
 	});
 

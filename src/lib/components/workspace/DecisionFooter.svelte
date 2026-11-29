@@ -317,7 +317,7 @@
 				{adding ? 'Adding…' : 'Add to review'}
 			</Button>
 			{#if addFailed}
-				<span role="alert" class="text-xs text-destructive">Couldn't add it. Try again.</span>
+				<span role="alert" class="text-xs text-destructive">Couldn’t add it. Try again.</span>
 			{/if}
 		</div>
 	{/if}
