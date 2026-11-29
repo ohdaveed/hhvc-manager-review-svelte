@@ -12,14 +12,7 @@
 	import { pageTitleFor } from '$lib/corpus/pageTitle';
 	import { isDraftPath, reviewHrefFor, routePathFor } from '$lib/corpus/draftPath';
 	import { pageStore } from '$lib/stores/pageData.svelte';
-	import {
-		editsLoaded,
-		editsStore,
-		isOwnEdit,
-		loadReview,
-		pagesStore,
-		queueOrder
-	} from '$lib/stores/reviewState';
+	import { editsLoaded, editsStore, isOwnEdit, pagesStore } from '$lib/stores/reviewState';
 	import { STATUS_LABELS } from '$lib/review/statusLabels';
 	import { sessionStore } from '$lib/stores/session.svelte';
 	import { supabase } from '$lib/supabase';
@@ -57,7 +50,9 @@
 	import { outlineSummary, placementsFor } from '$lib/karl/placement';
 	import { setOutlineContext } from '$lib/karl/outlineContext';
 	import { pagesByKey } from '$lib/data';
-	import { blueprintSteps, stepAround } from '$lib/review/queueSteps';
+	import { queueSteps } from '$lib/review/queueSteps.svelte';
+	import { ReviewLoad } from '$lib/review/reviewLoad.svelte';
+	import { WalkthroughDeepLink } from '$lib/review/walkthroughDeepLink.svelte';
 	import { QUEUE_KEY, isPlainKey } from '$lib/review/shortcuts';
 	import { triggerReviewExportDownload } from '$lib/data/exportReview';
 
@@ -211,43 +206,14 @@
 	const unsavedCount = $derived(pageStore.unsavedChangeCount());
 
 	// The toolbar's previous / next buttons step through the queue in the order
-	// the sidebar renders it (`queueOrder`: themed groups, then the pages not in
-	// the review yet), so they land on the row above or below the current one. Signed out
-	// the queue lists the corpus, so the fallback is corpus order. (They replace
-	// a single "First page" link, which jumped to the queue's top and was the
-	// toolbar's only navigation.)
-	//
-	// The order is taken when the queue's MEMBERSHIP changes, not on every
-	// decision. When the queue grouped by status, a decision moved its row to
-	// another group, so an order that followed it sent Next somewhere else the
-	// moment a reviewer chose Approved: measured on 2026-11-26, approving the
-	// About page moved it to the end of the queue and greyed Next out, with 37
-	// undecided pages still to go. Themed groups no longer move a decided row,
-	// but holding the order keeps Next stable even if they ever do again.
-	const queueMembership = $derived(
-		review.rows.map((p) => p.path).join('\n') + '\n\n' + review.unreviewed.join('\n')
-	);
-	const order = $derived.by(() => {
-		void queueMembership;
-		return untrack(() => {
-			return review.rows.length > 0
-				? queueOrder(review.rows, review.unreviewed)
-				: pageStore.pages.map((p) => p.id);
-		});
-	});
-	const stepHere = $derived(stepAround(order, currentPath || undefined, (path) => path));
+	// the sidebar renders it, so they land on the row above or below the current
+	// one; the Build in Karl stepper reads the same module. (They replace a single
+	// "First page" link, which jumped to the queue's top and was the toolbar's
+	// only navigation.)
+	const stepHere = $derived(queueSteps.around(currentPath || undefined));
 	const prevPath = $derived(stepHere.prev);
 	const nextPath = $derived(stepHere.next);
 	const titleOf = (path: string) => pageTitleFor(path, pageStore.pages, $draftsStore, 'empty');
-
-	/**
-	 * Build in Karl hides both rails, so the queue becomes a stepper in its top
-	 * bar: every page in the queue's own order, named by its section and its
-	 * place in it ("Report a problem · 3 of 12"). Drafts are left out: a draft
-	 * has no Karl view (decision 12), so stepping onto one would drop out of the
-	 * mode with no rail to get back by.
-	 */
-	const buildPages = $derived(blueprintSteps(order, titleOf));
 
 	/**
 	 * This page's recorded decision, for the toolbar badge, the collapsed panel's
@@ -390,67 +356,32 @@
 		pageStore.loadCopiedSteps();
 		pageStore.loadBlueprintProgress();
 
-		loadQueue();
+		// After the reads above: `enterWalkthrough` captures the rail state to
+		// restore on exit, and the deep link does not open until armed.
+		deepLink.arm();
 
-		return () => {
-			disposed = true;
-			cleanup?.();
-		};
+		return reviewLoad.start();
 	});
 
 	// Where the review load stands, for the queue. An empty `pagesStore` means
 	// three different things -- still loading, the load failed, or a review with
 	// no pages -- and the queue said "This review has no pages yet." for all
 	// three, measured 1.5s into a normal load. The landing page tells them apart
-	// the same way.
-	let queueLoad = $state<'loading' | 'ready' | 'failed'>('loading');
-
-	// If the layout is torn down before loadReview resolves -- a slow Supabase
-	// round trip plus quick navigation -- the destroy callback fires while
-	// cleanup is still undefined, and the subscription then installs after
-	// teardown with nothing left to remove it. Remounting would stack channels.
-	// Plain `let`s, at this scope so Try again can reach them.
-	let disposed = false;
-	let cleanup: (() => void) | undefined;
-
-	function loadQueue() {
-		queueLoad = 'loading';
-		return loadReview()
-			.then((fn) => {
-				if (disposed) fn();
-				else cleanup = fn;
-				queueLoad = 'ready';
-			})
-			.catch((err: unknown) => {
-				// A rejection means loadReview returned no cleanup, so there is none to
-				// store and nothing believed subscribed. `warn`, not `error`: the e2e
-				// console gate fails on `console.error` only.
-				console.warn('Review workspace: could not load the review:', err);
-				queueLoad = 'failed';
-			});
-	}
+	// the same way, from its own `ReviewLoad`. Try again puts the queue back on
+	// its loading line.
+	const reviewLoad = new ReviewLoad('Review workspace: could not load the review:');
+	const queueLoad = $derived(reviewLoad.state === 'retrying' ? 'loading' : reviewLoad.state);
 
 	// ---- the walkthrough's deep link (`?view=walkthrough`) ----------------
 	//
-	// URL -> view: a navigation that arrives with the parameter opens the
-	// walkthrough. It is held as `pendingWalkthrough` until the page exists,
-	// because a draft route renders before its draft has loaded. Registered
-	// AFTER the onMount above, so on first load the rail state is read before
-	// `enterWalkthrough` captures it to restore on exit.
-	let pendingWalkthrough = $state(false);
-	// False until SvelteKit's first `afterNavigate`. The hydration effects run
-	// INSIDE the root component's constructor, before the client has assigned
-	// `root`, and `replaceState` calls `root.$set` -- measured: an uncaught
-	// "Cannot read properties of undefined (reading '$set')" on a deep-linked
-	// load. SvelteKit fires `afterNavigate` only once that assignment is done.
-	let routerReady = $state(false);
-	afterNavigate(({ to }) => {
-		routerReady = true;
-		pendingWalkthrough = Boolean(to && wantsWalkthrough(to.url));
-	});
+	// The state machine is `WalkthroughDeepLink`; the router and the view are
+	// here. URL -> view: a navigation that arrives with the parameter opens the
+	// walkthrough, once the page exists (a draft route renders before its draft
+	// has loaded) and the `onMount` above has armed it.
+	const deepLink = new WalkthroughDeepLink();
+	afterNavigate(({ to }) => deepLink.navigated(Boolean(to && wantsWalkthrough(to.url))));
 	$effect(() => {
-		if (!pendingWalkthrough || !pageData) return;
-		pendingWalkthrough = false;
+		if (!deepLink.takeOpen(Boolean(pageData))) return;
 		if (pageStore.mode !== 'walkthrough') pageStore.enterWalkthrough();
 	});
 
@@ -459,11 +390,12 @@
 	// the mockup. Read from `location`, not `$page.url`: this effect should run
 	// on a change of view or page, not on its own `replaceState`.
 	$effect(() => {
-		if (!routerReady) return;
 		const on = pageStore.mode === 'walkthrough';
 		void currentPath;
 		const here = new URL(location.href);
-		if (wantsWalkthrough(here) === on) return;
+		// Never before SvelteKit's first `afterNavigate`: `replaceState` throws
+		// until the client has assigned its root component.
+		if (!deepLink.urlIsStale(on, wantsWalkthrough(here))) return;
 		// The current location with one query parameter changed: it is already a
 		// resolved URL (base path included), so there is nothing to resolve().
 		// eslint-disable-next-line svelte/no-navigation-without-resolve
@@ -639,7 +571,7 @@
 				</Button>
 			</div>
 			<ScrollArea class="min-h-0 flex-1">
-				<ReviewQueue loadState={queueLoad} onRetry={loadQueue} />
+				<ReviewQueue loadState={queueLoad} onRetry={reviewLoad.retry} />
 			</ScrollArea>
 			<Separator />
 			<!-- Who is signed in, and the way out: account business, so it sits with
@@ -734,7 +666,6 @@
 				page={pageData}
 				pageId={pageData.id}
 				{status}
-				pages={buildPages}
 				onGo={(path) => goto(resolve(reviewHrefFor(path)))}
 				onExport={() => triggerReviewExportDownload(pageStore.pages, $pagesStore, $editsStore)}
 				onExit={() => pageStore.showReview()}

@@ -21,6 +21,8 @@
 	} from '$lib/karl/richValue';
 	import { STATUS_LABELS, type ReviewStatus } from '$lib/review/statusLabels';
 	import { fitFrame, pageStore } from '$lib/stores/pageData.svelte';
+	import { queueSteps } from '$lib/review/queueSteps.svelte';
+	import type { BlueprintStep } from '$lib/review/queueSteps';
 
 	// Every "Show on page" and "Copy" button's accessible name STARTS with its
 	// visible text (WCAG 2.5.3 Label in Name), so a voice-control user saying
@@ -66,7 +68,6 @@
 		page,
 		pageId,
 		status,
-		pages,
 		onGo,
 		onExport,
 		onExit,
@@ -79,8 +80,6 @@
 		pageId: string;
 		/** The review decision; `undefined` when the page is not in the review. */
 		status: ReviewStatus | undefined;
-		/** Every page the stepper can reach, in queue order, with its section. */
-		pages: { path: string; title: string; section: string; n: number; of: number }[];
 		/** Open another page, staying in this view. Takes a `pages.path`. */
 		onGo: (path: string) => void;
 		onExport: () => void;
@@ -106,10 +105,14 @@
 
 	// ---- the page stepper ----------------------------------------------------
 
-	const at = $derived(pages.findIndex((p) => p.path === pageId));
-	const prev = $derived(at > 0 ? pages[at - 1] : undefined);
-	const next = $derived(at >= 0 && at < pages.length - 1 ? pages[at + 1] : undefined);
-	const stepLabel = (p: (typeof pages)[number]) => `${p.section} · ${p.n} of ${p.of} — ${p.title}`;
+	// Every page the stepper can reach, in queue order with its section, and
+	// where this one sits: read from the queue itself, as the toolbar's are.
+	const pages = $derived(queueSteps.blueprintPages);
+	const step = $derived(queueSteps.aroundInBlueprint(pageId));
+	const at = $derived(step.at);
+	const prev = $derived(step.prev);
+	const next = $derived(step.next);
+	const stepLabel = (p: BlueprintStep) => `${p.section} · ${p.n} of ${p.of} — ${p.title}`;
 
 	// ---- which panel is picked ---------------------------------------------
 

@@ -14,8 +14,8 @@
 	import type { StatusFilter } from '$lib/landing/filter';
 	import { draftsStore } from '$lib/stores/draftPages';
 	import { pageStore } from '$lib/stores/pageData.svelte';
-	import { loadReview } from '$lib/stores/reviewState';
 	import { review } from '$lib/review/review.svelte';
+	import { ReviewLoad } from '$lib/review/reviewLoad.svelte';
 	import { sessionStore } from '$lib/stores/session.svelte';
 
 	// Everything counted here is read from `review`, the review squared with the
@@ -62,42 +62,18 @@
 	// visible, so the two land in different cards: `failed` (Try again) and
 	// `ready` with nothing to count (no review yet). Before it rejected, both
 	// resolved and the page said "Loading your progress…" forever.
-	let ready = $state(false);
-	let failed = $state(false);
-	let retrying = $state(false);
-	let loaded = false;
-	let disposed = false;
-	let cleanup: (() => void) | undefined;
-
-	function load() {
-		return loadReview()
-			.then((fn) => {
-				// Torn down before the load resolved: release the channel now, or it
-				// would install after teardown with nothing left to remove it.
-				if (disposed) fn();
-				else cleanup = fn;
-				failed = false;
-				ready = true;
-			})
-			.catch((err: unknown) => {
-				// `warn`, not `error`: it stays visible to a developer, and the e2e
-				// console gate fails on `console.error` only.
-				console.warn('Landing page: could not load review progress:', err);
-				failed = true;
-			});
-	}
+	//
+	// The lifecycle is `ReviewLoad`, shared with the review layout. A retry
+	// keeps the failed card up, its button reading "Trying…", rather than going
+	// back to the loading card.
+	const reviewLoad = new ReviewLoad('Landing page: could not load review progress:');
+	const ready = $derived(reviewLoad.state === 'ready');
+	const retrying = $derived(reviewLoad.state === 'retrying');
+	const failed = $derived(reviewLoad.state === 'failed' || retrying);
 
 	$effect(() => {
-		if (sessionStore.signedIn !== true || loaded) return;
-		loaded = true;
-		load();
+		if (sessionStore.signedIn === true) reviewLoad.start();
 	});
-
-	async function retry() {
-		retrying = true;
-		await load();
-		retrying = false;
-	}
 
 	/** Which card the header shows. One card, always: the slot never sits empty. */
 	const card = $derived.by(() => {
@@ -154,10 +130,7 @@
 		if (document.getElementById('propose-panel')?.contains(document.activeElement)) closePropose();
 	}
 
-	onMount(() => () => {
-		disposed = true;
-		cleanup?.();
-	});
+	onMount(() => reviewLoad.teardown);
 </script>
 
 <!-- `max-w-6xl` now the list is a table: Template, Status, Notes and Karl
@@ -258,7 +231,7 @@
 									: 'Loading your progress…'}
 							/>
 						{:else}
-							<StatusCard kind={card} {retrying} onRetry={retry} />
+							<StatusCard kind={card} {retrying} onRetry={reviewLoad.retry} />
 						{/if}
 						<!-- Signed out, the guide describes a review and a Karl move that
 					     need an account: a visitor gets the sign-in card and then the
