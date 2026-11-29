@@ -19,6 +19,7 @@ import { render, fireEvent, screen } from '@testing-library/svelte';
 import FieldsPanel from '../src/lib/components/workspace/FieldsPanel.svelte';
 import { pageStore } from '../src/lib/stores/pageData.svelte.js';
 import { pageFieldKey } from '../src/lib/review/fieldCopy';
+import { fieldCopy } from '../src/lib/review/fieldCopy.svelte';
 import { hashTextBrowser } from '../src/lib/corpus/hashBrowser';
 import { editsStore, pagesStore, type ReviewPage } from '$lib/stores/reviewState';
 
@@ -663,12 +664,12 @@ describe('FieldsPanel unsaved changes', () => {
 		editsStore.set([
 			{ id: 'e1', page_id: 'live-1', field_id: 'title', new_content: 'Wording saved last week' }
 		]);
-		pageStore.editStatus = { [pageFieldKey(PAGE_ID, 'title')]: 'expired' };
+		fieldCopy.stale = { [pageFieldKey(PAGE_ID, 'title')]: 'expired' };
 	};
 	const clearSavedEdits = () => {
 		pagesStore.set([]);
 		editsStore.set([]);
-		pageStore.editStatus = {};
+		fieldCopy.stale = {};
 	};
 
 	it('an expired edit shows the base copy, and Re-confirm saves the same wording again', async () => {
@@ -708,7 +709,7 @@ describe('FieldsPanel unsaved changes', () => {
 
 	it('shows no expired notice for a current edit', () => {
 		renderTitle();
-		pageStore.editStatus = {};
+		fieldCopy.stale = {};
 		expect(screen.queryByRole('group', { name: /Expired wording/ })).toBeNull();
 	});
 

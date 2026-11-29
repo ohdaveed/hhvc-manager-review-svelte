@@ -69,7 +69,7 @@ describe('fieldCopy.recordedPage', () => {
 
 describe('the recorded page and its review record', () => {
 	afterEach(() => {
-		pageStore.editStatus = {};
+		fieldCopy.stale = {};
 		editsStore.set([]);
 	});
 	const base = pageStore.baseCopyOf(page.id, paragraph)!;

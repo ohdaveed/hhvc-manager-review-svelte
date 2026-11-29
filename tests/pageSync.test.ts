@@ -23,6 +23,7 @@ vi.mock('$lib/supabase', () => ({
 const { pageStore } = await import('$lib/stores/pageData.svelte');
 const { editsStore, pagesStore } = await import('$lib/stores/reviewState');
 const { fieldCopy } = await import('$lib/review/fieldCopy.svelte');
+const { pageFieldKey } = await import('$lib/review/fieldCopy');
 
 const page = pageStore.pages.find((p) => p.id === 'report-rats-or-mice')!;
 const paragraph = Object.keys(extractCopy(page as never)).find((k) => /\.paragraphs\.0$/.test(k))!;
@@ -39,7 +40,7 @@ const edit = (over: Partial<Edit> = {}): Edit => ({
 
 describe('fieldCopy.syncStatus', () => {
 	afterEach(() => {
-		pageStore.editStatus = {};
+		fieldCopy.stale = {};
 		pagesStore.set([]);
 		editsStore.set([]);
 	});
@@ -48,7 +49,7 @@ describe('fieldCopy.syncStatus', () => {
 		pagesStore.set(live);
 		editsStore.set([edit()]);
 		await fieldCopy.syncStatus(async () => 'the-base-copy-now');
-		expect(pageStore.editStatusOf(page.id, paragraph)).toBe('expired');
+		expect(fieldCopy.stale[pageFieldKey(page.id, paragraph)]).toBe('expired');
 		expect(fieldCopy.statusOf(page.id, paragraph).status).toBe('expired');
 	});
 
@@ -68,7 +69,7 @@ describe('fieldCopy.syncStatus', () => {
 		await fieldCopy.syncStatus(async () => 'unused');
 		release();
 		await slow;
-		expect(pageStore.editStatusOf(page.id, paragraph)).toBeUndefined();
+		expect(fieldCopy.stale[pageFieldKey(page.id, paragraph)]).toBeUndefined();
 	});
 });
 

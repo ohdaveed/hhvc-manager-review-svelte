@@ -10,7 +10,8 @@ import {
 	recordedPage,
 	reviewRecord,
 	staleEditsOn,
-	type FieldStatus
+	type FieldStatus,
+	type StaleMap
 } from './fieldCopy';
 
 /**
@@ -30,7 +31,17 @@ class FieldCopy {
 	readonly #rows = fromStore(pagesStore);
 	readonly #edits = fromStore(editsStore);
 
+	/**
+	 * Saved edits that no longer answer their field's base copy, keyed by
+	 * `pageFieldKey(pageId, fieldId)`: `expired` or `orphaned`. A key's absence
+	 * means current. The last finished `syncStatus` pass; nothing else writes it
+	 * outside a test, and every reader goes through `statusOf`, `staleEditsOn`
+	 * or `reviewRecord`.
+	 */
+	stale = $state<StaleMap>({});
+
 	get #sources() {
+		const lastPass = () => this.stale;
 		return {
 			livePages: this.#rows.current,
 			edits: this.#edits.current,
@@ -40,7 +51,7 @@ class FieldCopy {
 				pageStore.getChange(pageId, fieldId)?.value,
 			// A getter: `syncStatus` writes this, so it must not read it on the way in.
 			get stale() {
-				return pageStore.editStatus;
+				return lastPass();
 			}
 		};
 	}
@@ -94,7 +105,7 @@ class FieldCopy {
 	async syncStatus(hash?: (text: string) => Promise<string>): Promise<void> {
 		const pass = ++this.#statusPass;
 		const stale = await classifyStale(this.#sources, hash);
-		if (pass === this.#statusPass) pageStore.editStatus = { ...stale };
+		if (pass === this.#statusPass) this.stale = { ...stale };
 	}
 }
 

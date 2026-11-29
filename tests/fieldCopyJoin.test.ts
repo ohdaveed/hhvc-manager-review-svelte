@@ -32,6 +32,7 @@ vi.mock('$lib/supabase', () => ({
 const { pageStore } = await import('$lib/stores/pageData.svelte');
 const { editsStore, pagesStore } = await import('$lib/stores/reviewState');
 const { fieldCopy } = await import('$lib/review/fieldCopy.svelte');
+const { pageFieldKey } = await import('$lib/review/fieldCopy');
 
 const PAGE = 'draft:field-copy-join';
 const FIELD = 'summary';
@@ -64,7 +65,7 @@ const resetPage = () => {
 };
 const clearReview = () => {
 	pageStore.unsavedChanges = {};
-	pageStore.editStatus = {};
+	fieldCopy.stale = {};
 	pagesStore.set([]);
 	editsStore.set([]);
 };
@@ -102,7 +103,7 @@ async function answers(edits: Edit[], typed?: string) {
 		shown: extractCopy(shownPage as never)[FIELD],
 		recorded: extractCopy(recordedPage as never)[FIELD],
 		status: fieldCopy.statusOf(PAGE, FIELD).status,
-		flag: pageStore.editStatusOf(PAGE, FIELD),
+		flag: fieldCopy.stale[pageFieldKey(PAGE, FIELD)],
 		recordSays: record?.edited_summary,
 		expired: record?.expired,
 		orphaned: record?.orphaned
@@ -165,7 +166,7 @@ describe('the join on one field', () => {
 		const got = await answers(edits);
 		expect(got).toMatchObject({ shown: BASE, recorded: BASE, status: 'unedited' });
 		expect(fieldCopy.statusOf(PAGE, GONE)).toMatchObject({ status: 'orphaned', base: undefined });
-		expect(pageStore.editStatusOf(PAGE, GONE)).toBe('orphaned');
+		expect(fieldCopy.stale[pageFieldKey(PAGE, GONE)]).toBe('orphaned');
 		expect(got.orphaned).toEqual({ [GONE]: 'Saved on a field that is gone.' });
 		expect(got.expired).toBeUndefined();
 	});

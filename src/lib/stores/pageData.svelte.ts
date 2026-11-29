@@ -305,19 +305,6 @@ class PageStore {
 	private baseCopy: Record<string, CopyMap> = {};
 
 	/**
-	 * Saved edits that no longer answer their field's base copy, keyed by
-	 * `pageFieldKey(path, fieldId)`: `expired` or `orphaned`. A key's absence
-	 * means current. Written only by `fieldCopy.syncStatus`
-	 * (`$lib/review/fieldCopy.svelte`), which owns the classification; kept here
-	 * because the mockup's edit targets read it beside the copy as shown.
-	 */
-	editStatus = $state<Record<string, 'expired' | 'orphaned'>>({});
-
-	editStatusOf(pageId: string | undefined, fieldId: string): 'expired' | 'orphaned' | undefined {
-		return pageId === undefined ? undefined : this.editStatus[pageFieldKey(pageId, fieldId)];
-	}
-
-	/**
 	 * Puts confirmed saved edits on the mockup's page objects -- one hydration
 	 * pass, as `hydrateMockup` describes it. A field the reviewer is typing into
 	 * is left alone, and a save made elsewhere during the typing is flagged on
