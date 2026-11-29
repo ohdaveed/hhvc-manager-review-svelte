@@ -26,6 +26,12 @@ const MAX_BODY_BYTES = 64 * 1024;
  */
 const TOO_LARGE_MESSAGE = 'This page is too long for Rethink to read at once.';
 
+/** No `GEMINI_API_KEY` in this deploy context: 501, and the reviewer can carry on by hand. */
+const NOT_CONFIGURED =
+	'AI suggestions aren’t available on this site right now. You can still edit the copy by hand.';
+
+const TIMED_OUT = 'The assistant took too long to answer. Try again.';
+
 /** Names the first schema issue, so the reviewer sees which field, not "Invalid request". */
 function describeIssue(issue: { path: (string | number)[]; message: string }): string {
 	const field = issue.path.join('.') || 'request';
@@ -40,10 +46,10 @@ function describeIssue(issue: { path: (string | number)[]; message: string }): s
  */
 function generationError(err: unknown, signal: AbortSignal): never {
 	if (err instanceof RefusalError) throw error(422, (err as Error).message);
-	if (err instanceof ProviderTimeoutError) throw error(504, 'Generation timed out.');
+	if (err instanceof ProviderTimeoutError) throw error(504, TIMED_OUT);
 	const name = (err as { name?: string } | null)?.name;
 	if (signal.aborted || name === 'AbortError') throw error(499, 'Request cancelled');
-	if (name === 'TimeoutError') throw error(504, 'Generation timed out.');
+	if (name === 'TimeoutError') throw error(504, TIMED_OUT);
 	if (err instanceof ProviderHttpError) {
 		console.error(`Gemini returned ${err.status}:`, err.message);
 		throw error(
@@ -73,7 +79,7 @@ export async function POST({ request }) {
 		if (!suggestionsParsed.success) {
 			throw error(400, describeIssue(suggestionsParsed.error.issues[0]));
 		}
-		if (!isConfigured()) throw error(501, 'AI assistance is not configured on this server.');
+		if (!isConfigured()) throw error(501, NOT_CONFIGURED);
 		const signal = request.signal;
 		try {
 			return json(
@@ -91,7 +97,7 @@ export async function POST({ request }) {
 	const parsed = generateRequestSchema.safeParse(body);
 	if (!parsed.success) throw error(400, describeIssue(parsed.error.issues[0]));
 
-	if (!isConfigured()) throw error(501, 'AI assistance is not configured on this server.');
+	if (!isConfigured()) throw error(501, NOT_CONFIGURED);
 
 	const signal = request.signal;
 	const input = parsed.data;
