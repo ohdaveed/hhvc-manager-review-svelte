@@ -665,3 +665,72 @@ describe('nextUndecidedPath', () => {
 		expect(nextUndecidedPath(pages, 'not-loaded')).toBe('b');
 	});
 });
+
+// Dragging itself needs a real browser (`tests/queueDragDrop.e2e.ts`). These
+// pin what the queue draws for a saved order, and what it offers around one.
+describe('ReviewQueue reordering', () => {
+	const pathsIn = (heading: string) =>
+		[
+			...(screen
+				.getByText(heading)
+				.closest('section')
+				?.querySelectorAll<HTMLAnchorElement>('a[href]') ?? [])
+		].map((a) => a.getAttribute('href')?.split('/').pop());
+
+	beforeEach(() => {
+		currentSlug = 'report-mold';
+		editsStore.set([]);
+		pageStore.queueSectionOrder = null;
+		pageStore.pages = [
+			{ id: 'report-rats-or-mice', title: 'Report rats', type: 'Transaction', sections: [] },
+			{ id: 'report-mold', title: 'Report mold', type: 'Transaction', sections: [] },
+			{ id: 'rat-free-blocks', title: 'Rat-free blocks', type: 'Campaign', sections: [] }
+		];
+		pagesStore.set([
+			row('report-rats-or-mice', 'needs-review'),
+			row('report-mold', 'needs-review'),
+			row('rat-free-blocks', 'needs-review')
+		]);
+	});
+
+	it('draws the saved order, a moved page under its new heading', () => {
+		pageStore.queueSectionOrder = {
+			report: ['report-mold'],
+			prevention: ['report-rats-or-mice', 'rat-free-blocks']
+		};
+		render(ReviewQueue);
+		expect(pathsIn('Report a problem')).toEqual(['report-mold']);
+		expect(pathsIn('Pests and prevention')).toEqual(['report-rats-or-mice', 'rat-free-blocks']);
+	});
+
+	it('offers Reset order only once there is an order to reset, and resetting restores the default', async () => {
+		render(ReviewQueue);
+		expect(screen.queryByRole('button', { name: 'Reset order' })).toBeNull();
+
+		pageStore.setQueueSectionOrder({ report: ['report-mold', 'report-rats-or-mice'] });
+		await fireEvent.click(await screen.findByRole('button', { name: 'Reset order' }));
+		expect(pageStore.queueSectionOrder).toBeNull();
+		expect(pathsIn('Report a problem')).toEqual(['report-rats-or-mice', 'report-mold']);
+		localStorage.clear();
+	});
+
+	it('names each grip and says how to move it from the keyboard, and drops the grips while filtered', async () => {
+		const { container } = render(ReviewQueue);
+		expect(container.querySelectorAll('.queue-drag-handle')).toHaveLength(3);
+		// The grip is the keyboard control, so it carries the name and the help.
+		const grip = screen.getByRole('button', { name: 'Move “Report rats”' });
+		expect(grip.classList.contains('queue-drag-handle')).toBe(true);
+		expect(grip.getAttribute('aria-describedby')).toBe('queue-reorder-help');
+		expect(document.getElementById('queue-reorder-help')?.textContent).toMatch(/Press Space/);
+
+		const box = screen.getByRole('searchbox', { name: 'Filter pages' });
+		await fireEvent.input(box, { target: { value: 'mold' } });
+		expect(container.querySelectorAll('.queue-drag-handle')).toHaveLength(0);
+	});
+
+	it('shows no empty "drop here" sections when nothing is being dragged', () => {
+		render(ReviewQueue);
+		expect(screen.queryByText('Drop a page here')).toBeNull();
+		expect(screen.queryByText('About HHVC')).toBeNull();
+	});
+});
