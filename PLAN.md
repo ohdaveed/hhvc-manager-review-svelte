@@ -14,6 +14,14 @@ and the transcript Decision line saying "Needs review" where the interface says 
 Known collision: PR #289 (`ux-ui-improvements`) and `wt-karl-sidebar-ux` touch the same workspace
 components. Whichever lands second resolves the conflicts.
 
+Handoff (2026-11-28, session stopped at a usage limit): D1-D3 are merged here. D4 was in progress in
+`../wt-field-copy` on `feat/field-copy` with no PR yet; check `git status` and `git log` there before
+resuming, since its implementer may have been cut off mid-edit. Its full brief is step 1 characterise,
+step 2 one module for the join, step 3 the two bug fixes as separate commits. Not started: D5, D6, D7,
+D8. Open owner questions from D3: which callout rule is right for Campaign pages; one wording per
+placement status. Follow-up sweep: stale Rethink comments in `schemas.js`, `ai/generate.ts`,
+`gemini.ts`, `pageCopy.ts`, `app.css`, and `src/lib/rethink/prompt.ts` (test-only constant).
+
 Wave 1 (parallel):
 
 - [x] **D1. `api-preamble`.** (#303; `serviceRoleClient` also requires the verified caller.) One server module does bearer verification (401, outside any try), body
