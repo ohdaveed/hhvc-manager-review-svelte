@@ -57,7 +57,7 @@
 	import { outlineSummary, placementsFor } from '$lib/karl/placement';
 	import { setOutlineContext } from '$lib/karl/outlineContext';
 	import { pagesByKey } from '$lib/data';
-	import { groupPaths } from '$lib/landing/groups';
+	import { blueprintSteps, stepAround } from '$lib/review/queueSteps';
 	import { QUEUE_KEY, isPlainKey } from '$lib/review/shortcuts';
 	import { triggerReviewExportDownload } from '$lib/data/exportReview';
 
@@ -235,9 +235,9 @@
 				: pageStore.pages.map((p) => p.id);
 		});
 	});
-	const at = $derived(currentPath ? order.indexOf(currentPath) : -1);
-	const prevPath = $derived(at > 0 ? order[at - 1] : undefined);
-	const nextPath = $derived(at >= 0 && at < order.length - 1 ? order[at + 1] : undefined);
+	const stepHere = $derived(stepAround(order, currentPath || undefined, (path) => path));
+	const prevPath = $derived(stepHere.prev);
+	const nextPath = $derived(stepHere.next);
 	const titleOf = (path: string) => pageTitleFor(path, pageStore.pages, $draftsStore, 'empty');
 
 	/**
@@ -247,17 +247,7 @@
 	 * has no Karl view (decision 12), so stepping onto one would drop out of the
 	 * mode with no rail to get back by.
 	 */
-	const buildPages = $derived(
-		groupPaths(order.filter((path) => !isDraftPath(path))).flatMap((section) =>
-			section.paths.map((path, i) => ({
-				path,
-				title: titleOf(path),
-				section: section.heading,
-				n: i + 1,
-				of: section.paths.length
-			}))
-		)
-	);
+	const buildPages = $derived(blueprintSteps(order, titleOf));
 
 	/**
 	 * This page's recorded decision, for the toolbar badge, the collapsed panel's
