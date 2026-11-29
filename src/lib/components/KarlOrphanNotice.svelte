@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { COMPONENT_SUPPORT, isSupported, type KarlComponent } from '$lib/karl/componentSupport';
+	import { aPage } from '$lib/karl/placement';
 
 	/**
 	 * Review-tool annotation, not sf.gov chrome: says the mockup uses a component
@@ -32,7 +33,9 @@
 			<!-- For Related, `pageType` is the LINKED page's type: the rule is about
 			     what a Related card may point at, not the page holding it. -->
 			{#if component === 'related'}
-				{subject ? `“${subject}”: ` : ''}Karl’s Related section cannot link to a {pageType} page.
+				{subject ? `“${subject}”: ` : ''}Karl’s Related section cannot link to {aPage(
+					String(pageType)
+				)}.
 				{rule.instead}
 			{:else}
 				No Karl {rule.label} on this {pageType} page. {rule.instead}
