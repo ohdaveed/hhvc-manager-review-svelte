@@ -1,6 +1,4 @@
-import { SVELTE_PUBLIC_SUPABASE_ANON_KEY, SVELTE_PUBLIC_SUPABASE_URL } from '$env/static/public';
 import { error, json } from '@sveltejs/kit';
-import { createClient } from '@supabase/supabase-js';
 import { isConfigured, ModelOutputError, ProviderHttpError } from '$lib/server/ai/gemini';
 import {
 	generateContent,
@@ -10,27 +8,7 @@ import {
 } from '$lib/server/ai/generate';
 import { ProviderTimeoutError, RefusalError } from '$lib/server/ai/vendor/errors.js';
 import { generateRequestSchema } from '$lib/server/ai/vendor/schemas.js';
-
-/**
- * Verifies the caller's Supabase session. Without this the route is an open
- * relay: it spends GEMINI_API_KEY on whatever it is handed.
- */
-async function requireUser(request: Request) {
-	const header = request.headers.get('Authorization');
-	const token = header?.startsWith('Bearer ') ? header.slice('Bearer '.length) : null;
-	if (!token) throw error(401, 'Unauthorized');
-
-	// Per-request client: no session is persisted or refreshed on the server.
-	const supabase = createClient(SVELTE_PUBLIC_SUPABASE_URL, SVELTE_PUBLIC_SUPABASE_ANON_KEY, {
-		auth: { persistSession: false, autoRefreshToken: false }
-	});
-
-	const {
-		data: { user },
-		error: authError
-	} = await supabase.auth.getUser(token);
-	if (authError || !user) throw error(401, 'Unauthorized');
-}
+import { readJsonBody, requireUser } from '$lib/server/apiRequest';
 
 /**
  * Bounds the request before parsing -- the only cap that can apply to a body
@@ -70,21 +48,13 @@ function generationError(err: unknown, signal: AbortSignal): never {
 }
 
 export async function POST({ request }) {
-	// Outside any try: a thrown HttpError is not an Error instance, so a
-	// catch-all would otherwise flatten this 401 into a 500.
+	// Outside any try, and first: without it the route is an open relay that
+	// spends GEMINI_API_KEY on whatever it is handed.
 	await requireUser(request);
 
-	const raw = await request.text();
-	if (new TextEncoder().encode(raw).length > MAX_BODY_BYTES) {
-		throw error(413, 'Request body too large');
-	}
-
-	let body: unknown;
-	try {
-		body = JSON.parse(raw);
-	} catch {
-		throw error(400, 'Invalid JSON body');
-	}
+	// Not `readJsonObject`: the request schemas below name what is wrong with a
+	// body of any shape.
+	const body = await readJsonBody(request, MAX_BODY_BYTES);
 
 	if ((body as { task?: unknown } | null)?.task === 'page-suggestions') {
 		const suggestionsParsed = pageSuggestionsRequestSchema.safeParse(body);
