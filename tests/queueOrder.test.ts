@@ -10,9 +10,9 @@ import { describe, it, expect, vi } from 'vitest';
 
 vi.mock('$lib/supabase', () => ({ ensureDevSession: async () => {}, supabase: {} }));
 
-const { queueOrder, nextUndecidedPath } = await import('../src/lib/stores/reviewState.js');
+const { queueOrder, nextUndecidedPath, resumePath } =
+	await import('../src/lib/stores/reviewState.js');
 const { groupPaths } = await import('../src/lib/landing/groups.js');
-const { reviewProgress } = await import('../src/lib/landing/progress.js');
 
 type Status = import('../src/lib/stores/reviewState.js').ReviewPage['status'];
 const row = (path: string, status: Status) => ({
@@ -54,8 +54,9 @@ describe('queueOrder', () => {
 		expect(queueOrder([row(ABOUT, 'approved')], [RATS])).toEqual([ABOUT, RATS]);
 	});
 
-	it('is empty when no review is loaded', () => {
+	it('is the unreviewed pages alone when the review has no rows', () => {
 		expect(queueOrder([])).toEqual([]);
+		expect(queueOrder([], [ABOUT, RATS])).toEqual([ABOUT, RATS]);
 	});
 });
 
@@ -71,9 +72,9 @@ describe('nextUndecidedPath follows the queue order, not store order', () => {
 	});
 });
 
-describe('reviewProgress resumes at the first undecided row on screen', () => {
+describe('resumePath resumes at the first undecided row on screen', () => {
 	it('skips a page that is only earlier in store order', () => {
 		const pages = [row(ABOUT, 'needs-review'), row(BED_BUGS, 'needs-review')];
-		expect(reviewProgress(pages).nextPath).toBe(BED_BUGS);
+		expect(resumePath(pages)).toBe(BED_BUGS);
 	});
 });
