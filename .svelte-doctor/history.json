@@ -1,0 +1,254 @@
+[
+	{
+		"timestamp": "2026-11-29T07:02:26.167Z",
+		"score": 0,
+		"label": "Critical",
+		"errors": 25,
+		"warnings": 765,
+		"filesScanned": 517,
+		"filesAffected": 185
+	},
+	{
+		"timestamp": "2026-11-29T07:09:56.446Z",
+		"score": 0,
+		"label": "Critical",
+		"errors": 25,
+		"warnings": 765,
+		"filesScanned": 517,
+		"filesAffected": 185
+	},
+	{
+		"timestamp": "2026-11-29T07:22:09.235Z",
+		"score": 0,
+		"label": "Critical",
+		"errors": 25,
+		"warnings": 767,
+		"filesScanned": 518,
+		"filesAffected": 181
+	},
+	{
+		"timestamp": "2026-11-29T07:25:01.506Z",
+		"score": 0,
+		"label": "Critical",
+		"errors": 23,
+		"warnings": 740,
+		"filesScanned": 518,
+		"filesAffected": 182
+	},
+	{
+		"timestamp": "2026-11-29T07:25:39.181Z",
+		"score": 0,
+		"label": "Critical",
+		"errors": 23,
+		"warnings": 737,
+		"filesScanned": 518,
+		"filesAffected": 180
+	},
+	{
+		"timestamp": "2026-11-29T21:53:44.769Z",
+		"score": 0,
+		"label": "Critical",
+		"errors": 37,
+		"warnings": 1366,
+		"filesScanned": 914,
+		"filesAffected": 273
+	},
+	{
+		"timestamp": "2026-11-29T21:54:44.932Z",
+		"score": 0,
+		"label": "Critical",
+		"errors": 17,
+		"warnings": 725,
+		"filesScanned": 914,
+		"filesAffected": 141
+	},
+	{
+		"timestamp": "2026-11-29T21:55:30.344Z",
+		"score": 0,
+		"label": "Critical",
+		"errors": 17,
+		"warnings": 725,
+		"filesScanned": 914,
+		"filesAffected": 141
+	},
+	{
+		"timestamp": "2026-11-29T21:56:32.734Z",
+		"score": 0,
+		"label": "Critical",
+		"errors": 17,
+		"warnings": 725,
+		"filesScanned": 914,
+		"filesAffected": 141
+	},
+	{
+		"timestamp": "2026-11-29T22:01:28.195Z",
+		"score": 0,
+		"label": "Critical",
+		"errors": 17,
+		"warnings": 725,
+		"filesScanned": 914,
+		"filesAffected": 141
+	},
+	{
+		"timestamp": "2026-11-29T22:01:35.127Z",
+		"score": 0,
+		"label": "Critical",
+		"errors": 17,
+		"warnings": 725,
+		"filesScanned": 914,
+		"filesAffected": 141
+	},
+	{
+		"timestamp": "2026-11-29T22:09:40.547Z",
+		"score": 0,
+		"label": "Critical",
+		"errors": 7,
+		"warnings": 698,
+		"filesScanned": 914,
+		"filesAffected": 129
+	},
+	{
+		"timestamp": "2026-11-29T22:17:56.669Z",
+		"score": 0,
+		"label": "Critical",
+		"errors": 0,
+		"warnings": 698,
+		"filesScanned": 914,
+		"filesAffected": 129
+	},
+	{
+		"timestamp": "2026-11-29T22:20:21.899Z",
+		"score": 0,
+		"label": "Critical",
+		"errors": 0,
+		"warnings": 693,
+		"filesScanned": 915,
+		"filesAffected": 129
+	},
+	{
+		"timestamp": "2026-11-29T22:24:44.498Z",
+		"score": 0,
+		"label": "Critical",
+		"errors": 0,
+		"warnings": 692,
+		"filesScanned": 915,
+		"filesAffected": 129
+	},
+	{
+		"timestamp": "2026-11-29T22:28:06.252Z",
+		"score": 0,
+		"label": "Critical",
+		"errors": 0,
+		"warnings": 686,
+		"filesScanned": 915,
+		"filesAffected": 128
+	},
+	{
+		"timestamp": "2026-11-29T22:30:02.922Z",
+		"score": 0,
+		"label": "Critical",
+		"errors": 0,
+		"warnings": 687,
+		"filesScanned": 915,
+		"filesAffected": 129
+	},
+	{
+		"timestamp": "2026-11-29T22:32:57.798Z",
+		"score": 0,
+		"label": "Critical",
+		"errors": 0,
+		"warnings": 682,
+		"filesScanned": 915,
+		"filesAffected": 129
+	},
+	{
+		"timestamp": "2026-11-29T22:38:03.366Z",
+		"score": 0,
+		"label": "Critical",
+		"errors": 0,
+		"warnings": 510,
+		"filesScanned": 915,
+		"filesAffected": 105
+	},
+	{
+		"timestamp": "2026-11-29T22:49:50.323Z",
+		"score": 1,
+		"label": "Critical",
+		"errors": 0,
+		"warnings": 451,
+		"filesScanned": 915,
+		"filesAffected": 85
+	},
+	{
+		"timestamp": "2026-11-29T23:00:46.505Z",
+		"score": 1,
+		"label": "Critical",
+		"errors": 0,
+		"warnings": 401,
+		"filesScanned": 915,
+		"filesAffected": 84
+	},
+	{
+		"timestamp": "2026-11-29T23:09:01.023Z",
+		"score": 2,
+		"label": "Critical",
+		"errors": 0,
+		"warnings": 376,
+		"filesScanned": 915,
+		"filesAffected": 84
+	},
+	{
+		"timestamp": "2026-11-29T23:26:27.421Z",
+		"score": 4,
+		"label": "Critical",
+		"errors": 0,
+		"warnings": 302,
+		"filesScanned": 936,
+		"filesAffected": 100
+	},
+	{
+		"timestamp": "2026-11-29T23:31:22.340Z",
+		"score": 4,
+		"label": "Critical",
+		"errors": 0,
+		"warnings": 294,
+		"filesScanned": 940,
+		"filesAffected": 99
+	},
+	{
+		"timestamp": "2026-11-29T23:33:18.383Z",
+		"score": 5,
+		"label": "Critical",
+		"errors": 0,
+		"warnings": 288,
+		"filesScanned": 940,
+		"filesAffected": 99
+	},
+	{
+		"timestamp": "2026-11-29T23:39:47.417Z",
+		"score": 5,
+		"label": "Critical",
+		"errors": 0,
+		"warnings": 288,
+		"filesScanned": 934,
+		"filesAffected": 99
+	},
+	{
+		"timestamp": "2026-11-29T23:49:16.008Z",
+		"score": 4,
+		"label": "Critical",
+		"errors": 1,
+		"warnings": 288,
+		"filesScanned": 1339,
+		"filesAffected": 99
+	},
+	{
+		"timestamp": "2026-11-29T23:52:49.969Z",
+		"score": 5,
+		"label": "Critical",
+		"errors": 0,
+		"warnings": 288,
+		"filesScanned": 1339,
+		"filesAffected": 99
+	}
+]

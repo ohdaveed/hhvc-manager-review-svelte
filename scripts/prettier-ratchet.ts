@@ -27,7 +27,11 @@
  *    `.webp`, `.sql` and `.toml`; without the flag prettier fails on the first
  *    extension it has no parser for, and the ratchet reports a tooling error
  *    rather than a count.
- * 3. **It must count FILES, not diff lines.** `--list-different` is one path
+ * 3. **It must skip tracked symlinks.** prettier exits 2 on a symlink named
+ *    on its command line, which fails the ratchet as a tooling error. Skill
+ *    directories shared across agent harnesses are tracked as symlinks into
+ *    `.agents/skills/`; see `trackedNonSymlinkPaths`.
+ * 4. **It must count FILES, not diff lines.** `--list-different` is one path
  *    per line and is stable; a line count would move whenever anyone edited an
  *    already-unformatted file, making the baseline noise rather than a gate.
  *
@@ -36,6 +40,7 @@
  * which is the same machine-dependence trap as (1) by a different route.
  */
 import { spawnSync } from 'node:child_process';
+import { trackedNonSymlinkPaths } from './trackedFiles';
 
 /**
  * Measured on 2026-11-24 over `git ls-files`, at the commit that added this.
@@ -55,7 +60,7 @@ import { spawnSync } from 'node:child_process';
  */
 const BASELINE = 38;
 
-const tracked = spawnSync('git', ['ls-files'], {
+const tracked = spawnSync('git', ['ls-files', '-s', '-z'], {
 	encoding: 'utf-8',
 	maxBuffer: 64 * 1024 * 1024
 });
@@ -65,7 +70,7 @@ if (tracked.error || tracked.status !== 0) {
 	process.exit(2);
 }
 
-const files = tracked.stdout.split('\n').filter(Boolean);
+const files = trackedNonSymlinkPaths(tracked.stdout);
 
 if (files.length === 0) {
 	console.error('FAIL  git ls-files returned nothing — is this a repository?');
