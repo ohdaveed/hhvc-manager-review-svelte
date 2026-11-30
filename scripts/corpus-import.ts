@@ -36,7 +36,7 @@
  */
 import { Client } from 'pg';
 import { readFileSync } from 'node:fs';
-import { execSync } from 'node:child_process';
+import { execFileSync } from 'node:child_process';
 import { allPages } from '../src/lib/data/index.js';
 import { derivePagePath, verifyCorpusLock } from '../src/lib/corpus/lock.js';
 
@@ -122,7 +122,7 @@ if (existing.rowCount && existing.rowCount > 0) {
 
 let gitSha: string | null;
 try {
-	gitSha = execSync('git rev-parse HEAD', { encoding: 'utf8' }).trim();
+	gitSha = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
 } catch {
 	gitSha = null;
 }

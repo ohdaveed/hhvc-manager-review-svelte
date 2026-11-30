@@ -56,7 +56,7 @@ export type ImagePlacement = {
 	minHeight: number;
 };
 
-export const ALT_TEXT_MAX = 120;
+const ALT_TEXT_MAX = 120;
 
 /**
  * Where a section's image goes in Karl, or null when the corpus has no

@@ -1,6 +1,4 @@
 <script lang="ts">
-	import { onDestroy } from 'svelte';
-	import { get } from 'svelte/store';
 	import { resolve } from '$app/paths';
 	import { Button } from '$lib/components/ui/button/index.js';
 	import { Textarea } from '$lib/components/ui/textarea/index.js';
@@ -56,7 +54,7 @@
 
 	// Teardown: drop the store subscriber and invalidate in-flight handlers, so a
 	// navigation mid-flight leaves nothing writing to a destroyed component.
-	onDestroy(() => {
+	$effect(() => () => {
 		latest++;
 		stopWatching();
 	});
@@ -88,7 +86,7 @@
 		// `createDraft` puts the `drafting` row in `draftsStore` and only then
 		// generates, so its promise settles up to a minute after the row exists.
 		// Watch the store for the row to confirm; never await the promise for that.
-		const known = new Set(get(draftsStore).map((d) => d.id));
+		let known: Set<string> | undefined;
 		let row: { path: string } | undefined;
 		let unsubscribe: (() => void) | undefined;
 		let stopped = false;
@@ -97,8 +95,12 @@
 			unsubscribe?.();
 		};
 		unsubscribe = draftsStore.subscribe((rows) => {
+			if (!known) {
+				known = new Set(rows.map((d) => d.id));
+				return;
+			}
 			if (row) return;
-			const found = rows.find((d) => !known.has(d.id) && d.description === trimmed);
+			const found = rows.find((d) => !known!.has(d.id) && d.description === trimmed);
 			if (!found) return;
 			row = found;
 			confirm(found.path);

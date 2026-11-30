@@ -1,23 +1,22 @@
 <script lang="ts">
 	import { page as routePage } from '$app/stores';
 	import { resolve } from '$app/paths';
-	import { pagesStore, addPageToReview } from '$lib/stores/reviewState';
+	import { SvelteMap } from 'svelte/reactivity';
+	import { pagesStore } from '$lib/stores/reviewState';
 	import { groupPaths, movePageInSections } from '$lib/landing/groups';
-	import { dndState, draggable, droppable, type DragDropState } from '@thisux/sveltednd';
-	import GripVertical from '@lucide/svelte/icons/grip-vertical';
-	import RotateCcw from '@lucide/svelte/icons/rotate-ccw';
+	import { dndState, type DragDropState } from '@thisux/sveltednd';
 	import { review } from '$lib/review/review.svelte';
 	import { fieldCopy } from '$lib/review/fieldCopy.svelte';
 	import { pageStore } from '$lib/stores/pageData.svelte';
 	import { isDraftPath, routePathFor } from '$lib/corpus/draftPath';
 	import { pageTitleFor } from '$lib/corpus/pageTitle';
 	import { draftsStore } from '$lib/stores/draftPages';
-	import { Badge } from '$lib/components/ui/badge/index.js';
 	import { sessionStore } from '$lib/stores/session.svelte';
 	import { STATUS_LABELS } from '$lib/review/statusLabels';
-	import StatusBar from '$lib/components/review/StatusBar.svelte';
-	import PageRow from '$lib/components/review/PageRow.svelte';
 	import { Button } from '$lib/components/ui/button/index.js';
+	import QueuePinnedHeader from './QueuePinnedHeader.svelte';
+	import QueueSectionList from './QueueSectionList.svelte';
+	import QueueUnreviewedSection from './QueueUnreviewedSection.svelte';
 
 	let {
 		loadState = 'ready',
@@ -75,14 +74,11 @@
 		(needle === '' ||
 			titleFor(path).toLowerCase().includes(needle) ||
 			path.toLowerCase().includes(needle));
-	const shown = $derived(review.rows.filter((p) => matches(p.path)));
-	const unreviewedShown = $derived(review.unreviewed.filter(matches));
 
 	// Signed out, the review data is unreadable but the corpus is not, so the
 	// queue lists the mockups in corpus order. No status, notes or progress:
 	// those are review data.
 	const browsing = $derived(!loaded && sessionStore.knownSignedOut);
-	const corpusShown = $derived(pageStore.pages.filter((p) => matches(p.id)));
 
 	// What the corpus says about a page, for every row's second line: its type,
 	// and "Proposed" as a word for a page not yet in the reviewed set.
@@ -107,19 +103,10 @@
 	};
 
 	const counts = $derived(review.counts);
-
-	// "Add to review" on a page with no row. Per page, so adding one does not
-	// lock the others; a failure is named on that page's row and the page stays
-	// listed here, so the reviewer can try again.
-	let adding = $state<Record<string, boolean>>({});
-	let addFailed = $state<Record<string, boolean>>({});
-	async function addToReview(path: string) {
-		if (adding[path]) return;
-		adding[path] = true;
-		addFailed[path] = false;
-		const ok = await addPageToReview(path);
-		adding[path] = false;
-		addFailed[path] = !ok;
+	const isDraft = (path: string) => Boolean(draftFor(path));
+	const unreviewedMetaFor = (path: string) => joinMeta(pageFacts(path));
+	function resetOrder() {
+		pageStore.resetQueueSectionOrder();
 	}
 
 	// Under the landing page's headings and in its order (`groupPaths`), so the
@@ -128,33 +115,79 @@
 	// undecided page, the resume point) takes too. Signed out there are no rows,
 	// so the corpus is grouped instead, with the page type as the meta.
 	type Row = { path: string; title: string; meta: string | undefined };
-	const rowsByPath = $derived(new Map(shown.map((p) => [p.path, p])));
-	const sections = $derived(
-		groupPaths(
-			browsing ? corpusShown.map((p) => p.id) : shown.map((p) => p.path),
-			pageStore.queueSectionOrder
-		)
-	);
-	const themed = $derived.by(() => {
-		const rowOf = (path: string): Row => {
-			const r = rowsByPath.get(path);
-			return r
-				? { path, title: titleFor(path), meta: metaFor(r) }
-				: { path, title: titleFor(path), meta: joinMeta(pageFacts(path)) };
-		};
-		// An empty section is a place to drop a page, so it shows while a row is
-		// being dragged and not otherwise.
-		const dropTargets = dndState.isDragging && !filtering;
-		return sections
-			.filter((section) => section.paths.length > 0 || dropTargets)
-			.map((section) => ({ ...section, rows: section.paths.map(rowOf) }));
-	});
+
+	function computeQueueView(
+		rows: typeof review.rows,
+		unreviewed: typeof review.unreviewed,
+		pages: typeof pageStore.pages,
+		isBrowsing: boolean,
+		sectionOrder: typeof pageStore.queueSectionOrder,
+		isDragging: boolean,
+		isFiltering: boolean
+	) {
+		const shown: typeof rows = [];
+		const rowsByPath = new SvelteMap<string, (typeof rows)[number]>();
+		const shownIds: string[] = [];
+		for (const r of rows) {
+			if (matches(r.path)) {
+				shown.push(r);
+				rowsByPath.set(r.path, r);
+				if (!isBrowsing) shownIds.push(r.path);
+			}
+		}
+
+		const unreviewedShown: string[] = [];
+		for (const p of unreviewed) {
+			if (matches(p)) unreviewedShown.push(p);
+		}
+
+		const corpusShown: typeof pages = [];
+		if (isBrowsing) {
+			for (const p of pages) {
+				if (matches(p.id)) {
+					corpusShown.push(p);
+					shownIds.push(p.id);
+				}
+			}
+		}
+
+		const sections = groupPaths(shownIds, sectionOrder);
+		const dropTargets = isDragging && !isFiltering;
+		const themed: ((typeof sections)[number] & { rows: Row[] })[] = [];
+		for (const section of sections) {
+			if (section.paths.length === 0 && !dropTargets) continue;
+			const sectionRows: Row[] = [];
+			for (const path of section.paths) {
+				const r = rowsByPath.get(path);
+				sectionRows.push(
+					r
+						? { path, title: titleFor(path), meta: metaFor(r) }
+						: { path, title: titleFor(path), meta: joinMeta(pageFacts(path)) }
+				);
+			}
+			themed.push({ ...section, rows: sectionRows });
+		}
+
+		return { shown, unreviewedShown, corpusShown, sections, themed };
+	}
 
 	// Dragging is off while the list is filtered: a drop between two visible rows
 	// would land among rows the filter is hiding, somewhere the reviewer cannot
 	// see. The saved order is kept, and returns when the filter is cleared.
 	const filtering = $derived(needle !== '' || proposedOnly);
-	const DRAG_GROUP = 'review-queue';
+
+	const queueView = $derived(
+		computeQueueView(
+			review.rows,
+			review.unreviewed,
+			pageStore.pages,
+			browsing,
+			pageStore.queueSectionOrder,
+			dndState.isDragging,
+			filtering
+		)
+	);
+
 	type DragItem = { path: string };
 
 	// Container ids are `section:<id>` for a section's list and
@@ -174,7 +207,7 @@
 		} else if (targetContainer.startsWith('section:')) {
 			targetSectionId = targetContainer.slice('section:'.length);
 		} else return;
-		const next = movePageInSections(sections, {
+		const next = movePageInSections(queueView.sections, {
 			path: draggedItem.path,
 			targetSectionId,
 			targetPath,
@@ -210,21 +243,6 @@
 		else if (r.bottom > b.bottom) box.scrollTop += r.bottom - b.bottom + 8;
 	});
 </script>
-
-{#snippet draftBadge()}
-	<Badge variant="secondary" class="mt-0.5">AI draft</Badge>
-{/snippet}
-
-{#snippet queueLink(path: string, title: string, meta: string | undefined)}
-	<PageRow
-		density="compact"
-		{path}
-		{title}
-		{meta}
-		current={currentPath === path}
-		badge={draftFor(path) ? draftBadge : undefined}
-	/>
-{/snippet}
 
 <!-- Named apart from the rail around it (`aside`, "Review queue"): two
      landmarks with one name read as the same region twice in a landmark list. -->
@@ -267,68 +285,18 @@
 	{/if}
 
 	{#if loaded || browsing}
-		<!-- Pinned to the top of the rail's scroll area. The effect above scrolls
-		     the current row into view, and for a page low in the queue that put
-		     "N of M decided" and the filter 726px above the top of the rail
-		     (measured at 1440x900), so the review's progress was off screen on
-		     the page a reviewer had just opened. -->
-		<div
-			class="sticky top-0 z-10 -mx-5 space-y-4 border-b border-border bg-background px-5 pt-4 pb-3"
-			data-queue-pinned
-		>
-			{#if loaded}
-				<section aria-label="Review progress">
-					<div class="flex items-baseline justify-between">
-						<span class="text-[0.8125rem] font-semibold text-sfds-black">
-							{decided} of {total} decided
-						</span>
-						<span class="text-[0.8125rem] font-semibold text-sfds-slate-l3 tabular-nums"
-							>{pct}%</span
-						>
-					</div>
-
-					<div class="mt-2">
-						<StatusBar size="sm" {counts} {total} />
-					</div>
-				</section>
-			{/if}
-			<div>
-				<label for="queue-filter" class="sr-only">Filter pages</label>
-				<input
-					id="queue-filter"
-					type="search"
-					bind:value={query}
-					placeholder="Filter by title or path"
-					autocomplete="off"
-					class="w-full rounded-[3px] border border-input bg-white px-2.5 py-1.5 text-[0.8125rem] text-sfds-black placeholder:text-sfds-slate-l3 focus:border-sfds-action focus:ring-1 focus:ring-sfds-action focus:outline-none max-lg:min-h-11"
-				/>
-				<div class="mt-2 flex flex-wrap items-center justify-between gap-2 max-lg:mt-1">
-					<label class="flex items-center gap-2 text-[0.8125rem] text-sfds-black max-lg:min-h-11">
-						<input
-							type="checkbox"
-							bind:checked={proposedOnly}
-							class="accent-sfds-action max-lg:size-5"
-						/>
-						Proposed pages only
-					</label>
-					{#if pageStore.queueSectionOrder}
-						<button
-							type="button"
-							class="inline-flex items-center gap-1 text-xs font-medium text-sfds-action underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sfds-black max-lg:min-h-11"
-							onclick={() => pageStore.resetQueueSectionOrder()}
-						>
-							<RotateCcw class="size-3" aria-hidden="true" />
-							Reset order
-						</button>
-					{/if}
-				</div>
-			</div>
-			<p id="queue-reorder-help" class="sr-only">
-				Press Space to pick the page up, use the arrow keys to choose where it goes, then press
-				Space again. Escape cancels.
-			</p>
-		</div>
-		{#if (browsing ? corpusShown.length : shown.length + unreviewedShown.length) === 0}
+		<QueuePinnedHeader
+			{loaded}
+			{decided}
+			{total}
+			{pct}
+			{counts}
+			bind:query
+			bind:proposedOnly
+			hasCustomOrder={Boolean(pageStore.queueSectionOrder)}
+			onResetOrder={resetOrder}
+		/>
+		{#if (browsing ? queueView.corpusShown.length : queueView.shown.length + queueView.unreviewedShown.length) === 0}
 			<p role="status" class="text-sm text-sfds-slate-l3">
 				{#if proposedOnly && query.trim() === ''}
 					No proposed pages.
@@ -339,128 +307,22 @@
 		{/if}
 	{/if}
 
-	{#each themed as section (section.id)}
-		<section aria-labelledby={`queue-group-${section.id}`}>
-			<h3 class="mb-2 flex items-center justify-between">
-				<span
-					id={`queue-group-${section.id}`}
-					class="text-[0.6875rem] font-bold tracking-[0.08em] text-sfds-slate-l3 uppercase"
-				>
-					{section.heading}
-				</span>
-				<span
-					class="inline-flex h-[1.125rem] min-w-[1.125rem] items-center justify-center rounded-full bg-sfds-grey-l2/70 px-1.5 text-[0.6875rem] font-bold text-sfds-black tabular-nums"
-				>
-					{section.rows.length}
-				</span>
-			</h3>
-			<ul
-				class="min-h-6 space-y-0.5 rounded-[3px]"
-				use:droppable={{
-					container: `section:${section.id}`,
-					containerGroup: DRAG_GROUP,
-					disabled: filtering,
-					attributes: {
-						dragOverClass: 'bg-sfds-blue-l1/40 outline-1 outline-dashed outline-sfds-action/60'
-					},
-					callbacks: { onDrop: dropOnQueue }
-				}}
-			>
-				{#if section.rows.length === 0}
-					<li
-						class="rounded-[3px] border border-dashed border-sfds-grey-l2 px-2.5 py-2 text-xs text-sfds-slate-l3"
-					>
-						Drop a page here
-					</li>
-				{/if}
-				{#each section.rows as row (row.path)}
-					<!-- With `handle` set, the library makes the GRIP the keyboard target
-					     (tabindex 0, Space to grab), so the grip is a named control with the
-					     instructions attached -- not decoration. Hiding it from assistive tech
-					     put aria-hidden on a focusable element, which axe rejects. -->
-					<li
-						class="flex items-center gap-0.5 rounded-[3px]"
-						use:draggable={{
-							container: `row:${section.id}:${row.path}`,
-							containerGroup: DRAG_GROUP,
-							dragData: { path: row.path },
-							handle: '.queue-drag-handle',
-							disabled: filtering,
-							keyboard: !filtering,
-							attributes: { draggingClass: 'opacity-45 bg-sfds-blue-l1/50' }
-						}}
-						use:droppable={{
-							container: `row:${section.id}:${row.path}`,
-							containerGroup: DRAG_GROUP,
-							disabled: filtering,
-							attributes: { dragOverClass: 'bg-sfds-blue-l1/30' },
-							callbacks: { onDrop: dropOnQueue }
-						}}
-					>
-						{#if !filtering}
-							<span
-								class="queue-drag-handle flex size-6 flex-none cursor-grab items-center justify-center rounded-[3px] text-sfds-slate-l3 hover:bg-sfds-grey-l2/60 hover:text-sfds-black focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-sfds-black active:cursor-grabbing max-lg:size-9"
-								role="button"
-								aria-label={`Move “${row.title}”`}
-								aria-describedby="queue-reorder-help"
-								title="Drag to reorder, or to move to another section"
-							>
-								<GripVertical class="size-3.5" aria-hidden="true" />
-							</span>
-						{/if}
-						<div class="min-w-0 flex-1">
-							{@render queueLink(row.path, row.title, row.meta)}
-						</div>
-					</li>
-				{/each}
-			</ul>
-		</section>
-	{/each}
+	<QueueSectionList
+		themed={queueView.themed}
+		{filtering}
+		{currentPath}
+		{isDraft}
+		onDrop={dropOnQueue}
+	/>
 
-	<!-- Corpus pages with no review row. They open like any other page, but the
-	     decision control has no row to write to, so they are listed apart rather
-	     than mixed into Undecided, where they would look decidable. "Add to
-	     review" creates the row through `PUT /api/pages` (the table has no
-	     INSERT policy) and the page moves into its group above. The button sits
-	     beside the row's link, never inside it: PageRow's anchor must hold
-	     nothing focusable. -->
-	{#if loaded && unreviewedShown.length > 0}
-		<section data-testid="queue-unreviewed">
-			<h3 class="mb-1 flex items-center justify-between">
-				<span class="text-[0.6875rem] font-bold tracking-[0.08em] text-sfds-slate-l3 uppercase">
-					Not in the review yet
-				</span>
-				<span
-					class="inline-flex h-[1.125rem] min-w-[1.125rem] items-center justify-center rounded-full bg-sfds-grey-l2/70 px-1.5 text-[0.6875rem] font-bold text-sfds-black tabular-nums"
-				>
-					{unreviewedShown.length}
-				</span>
-			</h3>
-			<p class="mb-2 text-xs text-sfds-slate-l3">
-				These pages are not in the review yet. Add one to decide it.
-			</p>
-			<ul class="space-y-1.5">
-				{#each unreviewedShown as id (id)}
-					<li>
-						{@render queueLink(id, titleFor(id), joinMeta(pageFacts(id)))}
-						<div class="mt-1 flex flex-wrap items-center gap-2 pl-3">
-							<Button
-								variant="outline"
-								size="xs"
-								aria-busy={adding[id] === true}
-								aria-label={`Add “${titleFor(id)}” to the review`}
-								onclick={() => addToReview(id)}
-							>
-								{adding[id] ? 'Adding…' : 'Add to review'}
-							</Button>
-							{#if addFailed[id]}
-								<span role="alert" class="text-xs text-sfds-red">Couldn’t add it. Try again.</span>
-							{/if}
-						</div>
-					</li>
-				{/each}
-			</ul>
-		</section>
+	{#if loaded && queueView.unreviewedShown.length > 0}
+		<QueueUnreviewedSection
+			paths={queueView.unreviewedShown}
+			{currentPath}
+			{titleFor}
+			metaFor={unreviewedMetaFor}
+			{isDraft}
+		/>
 	{/if}
 
 	<!-- Rows for pages retired from the corpus. Not links: `/review/[slug]`

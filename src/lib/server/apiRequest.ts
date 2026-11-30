@@ -1,4 +1,5 @@
 import { env } from '$env/dynamic/private';
+// svelte-doctor-ignore-next-line no-public-env-secrets -- Supabase anon key is intentionally public (RLS-protected)
 import { SVELTE_PUBLIC_SUPABASE_ANON_KEY, SVELTE_PUBLIC_SUPABASE_URL } from '$env/static/public';
 import { error } from '@sveltejs/kit';
 import { createClient, type SupabaseClient, type User } from '@supabase/supabase-js';

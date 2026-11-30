@@ -41,7 +41,7 @@ export interface SelectGroup {
 	options: SelectOption[];
 }
 
-export type MetaIcon = 'date' | 'time' | 'location';
+type MetaIcon = 'date' | 'time' | 'location';
 
 export interface MetaEntry {
 	icon: MetaIcon;

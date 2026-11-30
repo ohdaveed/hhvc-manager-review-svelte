@@ -11,59 +11,78 @@
 	 */
 	import { Button } from '$lib/components/ui/button/index.js';
 	import { Separator } from '$lib/components/ui/separator/index.js';
-	import { Textarea } from '$lib/components/ui/textarea/index.js';
 	import { resolveFields } from '$lib/corpus/fieldResolver';
 	import { pageStore } from '$lib/stores/pageData.svelte';
-	import { fieldCopy } from '$lib/review/fieldCopy.svelte';
 	import { unsavedChange } from '$lib/review/unsavedChange.svelte';
 	import { sessionStore } from '$lib/stores/session.svelte';
 	import { resolve } from '$app/paths';
+	import FieldAssistantSection from './FieldAssistantSection.svelte';
+	import FieldSuggestions from './FieldSuggestions.svelte';
+	import OtherUnsavedChanges from './OtherUnsavedChanges.svelte';
+	import SelectedFieldsList from './SelectedFieldsList.svelte';
 
 	let { pageData, livePageId }: { pageData: unknown; livePageId?: string } = $props();
 	const uid = $props.id();
 
-	const PRESETS = [
-		{
-			label: 'Plain language',
-			instruction:
-				'Rewrite this text into simple plain language at a 6th-grade reading level. Keep every fact and every link.'
-		},
-		{
-			label: 'Shorten',
-			instruction:
-				'Tighten this text. Remove filler and repetition without dropping any fact, instruction or link.'
+	function partitionSelection(resolved: ReturnType<typeof resolveFields>, selectedIds: string[]) {
+		const resolvedIds = new Set(resolved.map((s) => s.fieldId));
+		const stale: string[] = [];
+		for (const id of selectedIds) {
+			if (!resolvedIds.has(id)) stale.push(id);
 		}
-	];
+		const unverified: typeof resolved = [];
+		for (const s of resolved) {
+			if (s.field.unverified) unverified.push(s);
+		}
+		return { stale, unverified };
+	}
+
+	function countCardStatuses(list: ReturnType<typeof pageStore.suggestionsFor>) {
+		let pending = 0;
+		let decided = 0;
+		for (const [, s] of list) {
+			if (s.status === 'pending') pending++;
+			else if (s.status === 'accepted' || s.status === 'rejected') decided++;
+		}
+		return { pending, decided };
+	}
+
+	function unsavedOtherThanSelected(unsaved: ReturnType<typeof pageStore.unsavedChangesOn>) {
+		const out: typeof unsaved = [];
+		for (const d of unsaved) {
+			if (!pageStore.isSelected(d.fieldId)) out.push(d);
+		}
+		return out;
+	}
+
+	function fieldLabelFor(id: string) {
+		return resolveFields(pageData as never, [id])[0]?.field.name ?? id;
+	}
 
 	const selected = $derived(resolveFields(pageData as never, pageStore.selectedFieldIds));
+	const selectionParts = $derived(partitionSelection(selected, pageStore.selectedFieldIds));
 
 	// Ids that no longer resolve: the corpus changed shape, or the reviewer
 	// navigated. Reported rather than silently dropped, because a rewrite the
 	// reviewer accepted for a field that is not there is work lost without a
 	// message.
-	const stale = $derived(
-		pageStore.selectedFieldIds.filter((id) => !selected.some((s) => s.fieldId === id))
-	);
+	const stale = $derived(selectionParts.stale);
 
-	const unverified = $derived(selected.filter((s) => s.field.unverified));
+	const unverified = $derived(selectionParts.unverified);
 
 	/** This page's routable id -- the identity every suggestion is scoped by. */
 	const pageId = $derived((pageData as { id?: string } | undefined)?.id);
 
 	/** Only this page's cards. A card for another page has no badge to point at. */
 	const cards = $derived(pageStore.suggestionsFor(pageId));
+	const cardCounts = $derived(countCardStatuses(cards));
 
 	/** What `Save N changes` commits: typed or accepted, on this page. */
 	const unsavedHere = $derived(pageStore.unsavedChangesOn(pageId).length);
-	const pendingCount = $derived(cards.filter(([, s]) => s.status === 'pending').length);
-	/** Decided but not yet committed -- exactly the set `Undo all` can reverse. */
-	const decidedCount = $derived(
-		cards.filter(([, s]) => s.status === 'accepted' || s.status === 'rejected').length
-	);
 
 	/** Unsaved changes on this page whose field is not selected: kept, so listed. */
 	const otherUnsavedChanges = $derived(
-		pageStore.unsavedChangesOn(pageId).filter((d) => !pageStore.isSelected(d.fieldId))
+		unsavedOtherThanSelected(pageStore.unsavedChangesOn(pageId))
 	);
 	const changesElsewhere = $derived(pageStore.unsavedChangesElsewhere(pageId));
 
@@ -138,63 +157,15 @@
 		     is no longer selected wait here, still on the mockup, until they are
 		     saved or discarded. -->
 		{#if otherUnsavedChanges.length > 0}
-			<section
-				class="mx-5 mt-4 rounded-[4px] border-l-2 border-sfds-amber bg-sfds-amber-l1 px-3 py-2"
-				aria-labelledby="{uid}-waiting"
-			>
-				<h3
-					id="{uid}-waiting"
-					class="text-xs font-bold tracking-[0.06em] text-sfds-black uppercase"
-				>
-					{otherUnsavedChanges.length} unsaved {otherUnsavedChanges.length === 1
-						? 'change'
-						: 'changes'}
-				</h3>
-				<ul class="mt-1.5 space-y-2">
-					{#each otherUnsavedChanges as change (change.fieldId)}
-						{@const name =
-							resolveFields(pageData as never, [change.fieldId])[0]?.field.name ?? change.fieldId}
-						<li class="text-xs leading-[1.0625rem] text-sfds-black">
-							<span class="font-semibold">{name}:</span>
-							<span class="line-clamp-2">{change.value}</span>
-							{#if change.savedElsewhere}
-								<p class="mt-1 text-sfds-amber" role="status">
-									Someone else saved this field after you started. Saving replaces their wording.
-								</p>
-							{/if}
-							{#if errorFor(change.fieldId)}
-								<p class="mt-1 text-sfds-red" role="alert">{errorFor(change.fieldId)}</p>
-							{/if}
-							<span class="mt-1 flex justify-end gap-1">
-								<Button
-									variant="ghost"
-									size="sm"
-									class="h-7 px-2 text-xs"
-									aria-label="Edit {name} again"
-									onclick={() => pageStore.select(change.fieldId, true)}>Edit</Button
-								>
-								<Button
-									variant="ghost"
-									size="sm"
-									class="h-7 px-2 text-xs"
-									aria-label="Discard the change to {name}"
-									disabled={isSavingChange(change.fieldId)}
-									onclick={() => cancelChange(change.fieldId)}>Discard</Button
-								>
-								<Button
-									size="sm"
-									class="h-7 px-2 text-xs"
-									aria-label="Save the change to {name}"
-									disabled={isSavingChange(change.fieldId)}
-									onclick={() => saveChange(change.fieldId)}
-								>
-									{isSavingChange(change.fieldId) ? 'Saving…' : 'Save'}
-								</Button>
-							</span>
-						</li>
-					{/each}
-				</ul>
-			</section>
+			<OtherUnsavedChanges
+				{uid}
+				changes={otherUnsavedChanges}
+				{pageData}
+				{errorFor}
+				{isSavingChange}
+				onCancel={cancelChange}
+				onSave={saveChange}
+			/>
 		{/if}
 		{#if changesElsewhere > 0}
 			<p class="mx-5 mt-3 text-xs leading-[1.0625rem] text-sfds-slate-l3" role="status">
@@ -214,125 +185,17 @@
 			</p>
 		{:else}
 			<Separator />
-			<!-- Selection header -->
-			<div class="flex items-center justify-between gap-2 border-b px-5 py-3">
-				<span class="text-[0.8125rem] font-semibold text-sfds-black">
-					{selected.length}
-					{selected.length === 1 ? 'field' : 'fields'} selected
-				</span>
-				<Button
-					variant="ghost"
-					size="sm"
-					class="h-7 px-2"
-					onclick={() => pageStore.clearSelection()}
-				>
-					Clear
-				</Button>
-			</div>
-
-			<ol class="space-y-3 px-5 py-3" aria-label="Selected fields">
-				{#each selected as { fieldId, field }, i (fieldId)}
-					{@const inputId = `${uid}-edit-${i}`}
-					{@const dirty = pageStore.hasUnsavedChange(pageId, fieldId)}
-					{@const error = errorFor(fieldId)}
-					<li class="text-[0.8125rem]">
-						<label for={inputId} class="flex items-start gap-2">
-							<span
-								class="mt-px inline-flex size-[18px] flex-none items-center justify-center rounded-[3px] bg-sfds-action text-[0.6875rem] font-bold text-white"
-							>
-								{i + 1}
-							</span>
-							<span class="min-w-0 truncate text-sfds-slate-l3">{field.name}</span>
-						</label>
-						<!-- One-way value: the field IS the unsaved change, because every keystroke
-						     is written to the mockup through its setter. Esc cancels. -->
-						<Textarea
-							id={inputId}
-							value={field.value}
-							rows={2}
-							class="mt-1.5 text-[0.8125rem]"
-							aria-describedby="{inputId}-hint{error ? ` ${inputId}-error` : ''}"
-							aria-invalid={error ? true : undefined}
-							oninput={(e) => typeChange(fieldId, e.currentTarget.value)}
-							onkeydown={(e) => onChangeKeydown(e, fieldId)}
-						/>
-						<p id="{inputId}-hint" class="sr-only">Enter saves. Escape cancels.</p>
-						{#if error}
-							<p
-								id="{inputId}-error"
-								class="mt-1.5 text-xs leading-[1.0625rem] text-sfds-red"
-								role="alert"
-							>
-								{error}
-							</p>
-						{/if}
-						{#if pageStore.getChange(pageId, fieldId)?.savedElsewhere}
-							<p class="mt-1.5 text-xs leading-[1.0625rem] text-sfds-amber" role="status">
-								Someone else saved this field after you started. Saving replaces their wording.
-							</p>
-						{/if}
-						<!-- An expired edit (ADR 0001): its wording stays on the mockup, marked,
-						     and the base copy now is one step away. Each action starts an unsaved
-						     change; Save records it as a new edit anchored to the base now. -->
-						{#if !dirty && pageId && fieldCopy.statusOf(pageId, fieldId).status === 'expired'}
-							<div
-								class="mt-1.5 rounded-[4px] border border-sfds-amber bg-sfds-amber-l1 px-2 py-1.5 text-xs leading-[1.0625rem] text-sfds-black"
-								role="group"
-								aria-label="Expired wording for {field.name}"
-							>
-								<p>
-									<span class="font-semibold">Expired.</span> The base copy changed after this wording
-									was saved.
-								</p>
-								<p class="mt-1">
-									<span class="font-semibold">Base copy now:</span>
-									{pageStore.baseCopyOf(pageId, fieldId)}
-								</p>
-								<div class="mt-1.5 flex flex-wrap items-center justify-end gap-1">
-									<span class="mr-auto text-sfds-slate-l3">Or edit it above.</span>
-									<Button
-										variant="ghost"
-										size="sm"
-										class="h-7 px-2 text-xs"
-										onclick={() => unsavedChange.keepBaseCopy(pageId, fieldId)}
-										>Use the base copy</Button
-									>
-									<Button
-										size="sm"
-										class="h-7 px-2 text-xs"
-										onclick={() => unsavedChange.reconfirm(pageId, fieldId)}
-										>Re-confirm wording</Button
-									>
-								</div>
-							</div>
-						{/if}
-						{#if dirty}
-							<div class="mt-1.5 flex items-center justify-end gap-1">
-								<span class="mr-auto text-[0.6875rem] text-sfds-slate-l3" aria-hidden="true">
-									Enter to save · Esc to cancel
-								</span>
-								<Button
-									variant="ghost"
-									size="sm"
-									class="h-7 px-2 text-xs"
-									aria-label="Cancel the change to {field.name}"
-									disabled={isSavingChange(fieldId)}
-									onclick={() => cancelChange(fieldId)}>Cancel</Button
-								>
-								<Button
-									size="sm"
-									class="h-7 px-2 text-xs"
-									aria-label="Save the change to {field.name}"
-									disabled={isSavingChange(fieldId)}
-									onclick={() => saveChange(fieldId)}
-								>
-									{isSavingChange(fieldId) ? 'Saving…' : 'Save'}
-								</Button>
-							</div>
-						{/if}
-					</li>
-				{/each}
-			</ol>
+			<SelectedFieldsList
+				{uid}
+				{pageId}
+				{selected}
+				{errorFor}
+				{isSavingChange}
+				onType={typeChange}
+				onCancel={cancelChange}
+				onSave={saveChange}
+				onKeydown={onChangeKeydown}
+			/>
 
 			{#if stale.length > 0}
 				<p
@@ -364,212 +227,14 @@
 				</div>
 			{/if}
 
-			<!-- Agent recommendation -->
-			<section class="mx-5 mt-4 rounded-[4px] border p-3" aria-label="Assistant recommendation">
-				<div class="flex items-center justify-between gap-2">
-					<span class="text-xs font-bold tracking-[0.06em] text-sfds-black uppercase">
-						What to change
-					</span>
-					<Button
-						variant="outline"
-						size="sm"
-						class="h-7 px-2 text-xs"
-						disabled={pageStore.agentRec.state === 'loading'}
-						onclick={recommend}
-					>
-						{pageStore.agentRec.state === 'loading' ? 'Reading…' : 'Ask'}
-					</Button>
-				</div>
+			<FieldAssistantSection
+				selectedCount={selected.length}
+				onRecommend={recommend}
+				onRewrite={rewrite}
+			/>
 
-				{#if pageStore.agentRec.state === 'idle'}
-					<p class="mt-2 text-xs leading-[1.0625rem] text-sfds-slate-l3">
-						Ask the assistant what it would change about the selected copy before rewriting it.
-					</p>
-				{:else if pageStore.agentRec.state === 'loading'}
-					<p class="mt-2 text-xs text-sfds-slate-l3" role="status">Reading the selection…</p>
-				{:else if pageStore.agentRec.state === 'error'}
-					<p class="mt-2 text-xs leading-[1.0625rem] text-sfds-red" role="alert">
-						{pageStore.agentRec.text}
-					</p>
-				{:else}
-					<p class="mt-2 text-[0.8125rem] leading-[1.1875rem] text-sfds-black">
-						{pageStore.agentRec.text}
-					</p>
-				{/if}
-			</section>
-
-			<!-- Batch rewrite -->
-			<section class="mx-5 mt-4" aria-label="Rewrite">
-				<div class="flex flex-wrap gap-2">
-					{#each PRESETS as preset (preset.label)}
-						<Button
-							variant="outline"
-							size="sm"
-							class="h-8 text-xs"
-							disabled={unsavedChange.rewriting}
-							onclick={() => rewrite(preset.instruction)}
-						>
-							{preset.label}
-						</Button>
-					{/each}
-				</div>
-
-				<Textarea
-					bind:value={pageStore.rewriteInstruction}
-					rows={2}
-					class="mt-2 text-[0.8125rem]"
-					aria-label="Rewrite instruction"
-					placeholder="Or describe the change in your own words…"
-				/>
-				{#if unsavedChange.instructionError}
-					<p class="mt-1.5 text-xs leading-[1.0625rem] text-sfds-red" role="alert">
-						{unsavedChange.instructionError}
-					</p>
-				{/if}
-				{#if unsavedChange.rewriteNotice}
-					<p class="mt-1.5 text-xs leading-[1.0625rem] text-sfds-amber" role="status">
-						{unsavedChange.rewriteNotice}
-					</p>
-				{/if}
-				<Button
-					size="sm"
-					class="mt-2 h-8 w-full text-xs"
-					disabled={unsavedChange.rewriting || pageStore.rewriteInstruction.trim() === ''}
-					onclick={() => rewrite(pageStore.rewriteInstruction.trim())}
-				>
-					{unsavedChange.rewriting
-						? 'Rewriting…'
-						: `Rewrite ${selected.length} ${selected.length === 1 ? 'field' : 'fields'}`}
-				</Button>
-			</section>
-
-			<!-- Suggestions -->
 			{#if cards.length > 0}
-				<section
-					class="mt-5 focus:outline-none"
-					aria-label="Suggestions"
-					tabindex="-1"
-					bind:this={suggestionsEl}
-				>
-					<div class="flex items-center justify-between px-5">
-						<span class="text-xs font-bold tracking-[0.06em] text-sfds-black uppercase">
-							Suggestions
-						</span>
-						<span class="flex gap-1">
-							<!-- Shown whenever anything is decided, including when NOTHING is
-							     pending: `Accept all` is one click that decides every card, and
-							     leaving it one-way is the same trap as a one-way Accept, just
-							     easier to trigger by accident. -->
-							{#if decidedCount > 0}
-								<Button
-									variant="ghost"
-									size="sm"
-									class="h-7 px-2 text-xs"
-									onclick={() => unsavedChange.undoAll(pageId)}>Undo all</Button
-								>
-							{/if}
-							{#if pendingCount > 0}
-								<Button
-									variant="ghost"
-									size="sm"
-									class="h-7 px-2 text-xs"
-									onclick={() => unsavedChange.rejectAll(pageId)}>Reject all</Button
-								>
-								<Button
-									variant="ghost"
-									size="sm"
-									class="h-7 px-2 text-xs text-sfds-action"
-									onclick={() => unsavedChange.acceptAll(pageId)}>Accept all</Button
-								>
-							{/if}
-						</span>
-					</div>
-
-					<ul class="mt-2 space-y-2 px-5 pb-4">
-						{#each cards as [fieldId, suggestion] (fieldId)}
-							{@const badge = pageStore.badgeNumber(fieldId)}
-							<li class="rounded-[4px] border p-3">
-								<div class="flex items-center gap-2">
-									{#if badge > 0}
-										<span
-											class="inline-flex size-[18px] flex-none items-center justify-center rounded-[3px] bg-sfds-action text-[0.6875rem] font-bold text-white"
-										>
-											{badge}
-										</span>
-									{/if}
-									<span class="min-w-0 flex-1 truncate text-xs text-sfds-slate-l3">
-										{resolveFields(pageData as never, [fieldId])[0]?.field.name ?? fieldId}
-									</span>
-									{#if suggestion.status === 'accepted'}
-										<span class="text-[0.6875rem] font-bold text-sfds-green uppercase"
-											>Accepted</span
-										>
-									{:else if suggestion.status === 'rejected'}
-										<span class="text-[0.6875rem] font-bold text-sfds-slate-l3 uppercase"
-											>Rejected</span
-										>
-									{/if}
-								</div>
-
-								{#if suggestion.status === 'error'}
-									<p class="mt-2 text-xs leading-[1.0625rem] text-sfds-red" role="alert">
-										{suggestion.message}
-									</p>
-								{:else}
-									<!-- Deleted and inserted copy as separate paragraphs, never
-									     interleaved: these are two different sentences, and an
-									     inline word-diff of prose reads as neither of them. -->
-									<p
-										class="mt-2 rounded-[3px] bg-sfds-red-l1 px-2 py-1.5 text-[0.8125rem] leading-[1.1875rem] text-sfds-black line-through decoration-1"
-									>
-										{suggestion.original}
-									</p>
-									<p
-										class="mt-1.5 rounded-[3px] bg-sfds-green-l1 px-2 py-1.5 text-[0.8125rem] leading-[1.1875rem] text-sfds-black"
-									>
-										{suggestion.suggested}
-									</p>
-								{/if}
-
-								{#if suggestion.status === 'pending'}
-									<div class="mt-2 flex justify-end gap-1">
-										<Button
-											variant="ghost"
-											size="sm"
-											class="h-7 px-2 text-xs"
-											onclick={() => unsavedChange.reject(fieldId)}>Reject</Button
-										>
-										<Button
-											size="sm"
-											class="h-7 px-2 text-xs"
-											disabled={pageStore.hasUnsavedChange(pageId, fieldId)}
-											title={pageStore.hasUnsavedChange(pageId, fieldId)
-												? 'Save or cancel your unsaved change to this field first'
-												: undefined}
-											onclick={() => unsavedChange.accept(fieldId)}>Accept</Button
-										>
-									</div>
-								{:else if suggestion.status !== 'error'}
-									<!-- Accepting is undoable until Save records it, and `original`
-									     was captured with the rewrite, so there is always something
-									     to go back to. Without this an accidental Accept could only
-									     be undone by `Clear`, which throws the whole batch away. -->
-									<div class="mt-2 flex justify-end">
-										<Button
-											variant="ghost"
-											size="sm"
-											class="h-7 px-2 text-xs"
-											aria-label="Undo {suggestion.status === 'accepted'
-												? 'accepting'
-												: 'rejecting'} this rewrite"
-											onclick={() => unsavedChange.undo(fieldId)}>Undo</Button
-										>
-									</div>
-								{/if}
-							</li>
-						{/each}
-					</ul>
-				</section>
+				<FieldSuggestions {pageId} {cards} {cardCounts} {fieldLabelFor} bind:suggestionsEl />
 			{/if}
 		{/if}
 	</div>

@@ -74,6 +74,14 @@
      the attribute does not currently fail the axe spec. It would once a table
      is wide enough to scroll, which is the only state where the wrapper does
      anything at all. -->
+{#snippet cellContent(cell: Cell)}
+	{#if isLink(cell)}
+		<a href={cell.href ?? '#'} class="ds-cell-link">{cell.label}</a>
+	{:else}
+		{cell}
+	{/if}
+{/snippet}
+
 <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 <div role="region" aria-label={caption} tabindex="0" class="ds-table-wrap {className}">
 	<table class="ds-table">
@@ -92,11 +100,7 @@
 					<tr>
 						{#each row.cells as cell, j (j)}
 							<td class="ds-td">
-								{#if isLink(cell)}
-									<a href={cell.href ?? '#'} class="ds-cell-link">{cell.label}</a>
-								{:else}
-									{cell}
-								{/if}
+								{@render cellContent(cell)}
 							</td>
 						{/each}
 					</tr>
@@ -111,11 +115,7 @@
 						>
 						{#each row.cells as cell, j (j)}
 							<td class="ds-td">
-								{#if isLink(cell)}
-									<a href={cell.href ?? '#'} class="ds-cell-link">{cell.label}</a>
-								{:else}
-									{cell}
-								{/if}
+								{@render cellContent(cell)}
 							</td>
 						{/each}
 					</tr>
