@@ -1,3 +1,16 @@
+# PLAN — Present shows the page as SF.gov would (2026-11-29)
+
+Branch `feat/present-preview`. The owner asked for a Preview mode with working accordions and
+followable links. The toolbar's existing **Present** toggle already means "the mockup as it would
+look on SF.gov", so it becomes that preview instead of a second toggle beside it. Outside Present
+nothing changes: copy stays click-to-select, links stay inert, accordions stay open.
+
+- [ ] In Present, no copy is an edit target (`EditTarget` and `Section` treat it as read-only)
+- [ ] In Present, `supporting` sections render as a real `<details>` accordion, closed by default, plus/minus icon
+- [ ] In Present, inline links, Related / link-grid titles, card titles and CTA buttons with a destination are real anchors (internal → `/review/<slug>`, external → new tab, `#` stays plain text)
+- [ ] Tests cover both Present and the unchanged review view; `verify`, the three ratchets and e2e green
+- [ ] Checked in the browser: accordion toggles, an internal and an external link navigate, console clean
+
 # PLAN — Comprehension and Karl-rendering guardrails (2026-11-29)
 
 > **For agentic workers:** use superpowers:executing-plans and work through the tasks in order. Tick each box, commit and push after every task.
