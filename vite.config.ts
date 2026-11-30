@@ -1,4 +1,4 @@
-import { sentrySvelteKit } from '@sentry/sveltekit';
+import { sentrySvelteKit } from '@sentry/sveltekit/vite';
 import { execFileSync } from 'node:child_process';
 import { defineConfig } from 'vitest/config';
 import tailwindcss from '@tailwindcss/vite';
@@ -87,7 +87,7 @@ export default defineConfig({
 			 *
 			 * Set this back to `true` ONLY together with a `SENTRY_AUTH_TOKEN` in
 			 * the Netlify build environment and
-			 * `sourceMapsUploadOptions.sourcemaps.filesToDeleteAfterUpload`, so
+			 * `sourcemaps.filesToDeleteAfterUpload` (top level since Sentry 11), so
 			 * Sentry gets the maps and visitors do not.
 			 */
 			autoUploadSourceMaps: false

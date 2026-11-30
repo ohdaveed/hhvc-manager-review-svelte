@@ -1,8 +1,7 @@
 import { dev } from '$app/env';
 import * as Sentry from '@sentry/sveltekit';
 import { handleErrorWithSentry, replayIntegration } from '@sentry/sveltekit';
-import type { HandleClientError } from '@sveltejs/kit/hooks';
-import { isExpectedError } from '#lib/expectedError.ts';
+import { SENTRY_DATA_COLLECTION } from '#lib/sentryDataCollection.ts';
 
 Sentry.init({
 	dsn: 'https://e4c7ea0261da54a48a483333866a05cd@o4511996254093312.ingest.us.sentry.io/4511996261629952',
@@ -26,23 +25,11 @@ Sentry.init({
 	replaysOnErrorSampleRate: dev ? 0 : 1.0,
 	integrations: [replayIntegration()],
 
-	// Both default to sending. `userInfo` carries the signed-in reviewer's
-	// identity and `httpBodies` the request payloads -- which for this app are
-	// the very copy edits under review, plus whatever is in flight to the AI
-	// proxy. Neither is needed to diagnose an error, and the safe setting is
-	// the one that does not have to be remembered.
-	dataCollection: {
-		userInfo: false,
-		httpBodies: []
-	}
+	// Shared with the server's init, and stated in full: see the module.
+	dataCollection: SENTRY_DATA_COLLECTION
 });
 
-const sentryHandleError = handleErrorWithSentry();
-
-// SvelteKit 3 sends expected errors here too; see `isExpectedError`. Sentry 10
-// already skips them on the client, but its fallback still logged each one to
-// the console.
-export const handleError: HandleClientError = (input) => {
-	if (isExpectedError(input)) return;
-	return sentryHandleError(input as Parameters<typeof sentryHandleError>[0]);
-};
+// SvelteKit 3 passes expected errors (your own `error(4xx)`, its 404s) to this
+// hook too. Sentry 11 reads their `kind` and neither reports nor logs them, so
+// only real crashes and 5xx reach Sentry, as under SvelteKit 2.
+export const handleError = handleErrorWithSentry();
