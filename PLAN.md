@@ -1,3 +1,106 @@
+# PLAN — Comprehension and Karl-rendering guardrails (2026-11-29)
+
+> **For agentic workers:** use superpowers:executing-plans and work through the tasks in order. Tick each box, commit and push after every task.
+
+**Goal:** give reviewers, and CI, automated checks for reading level and plain language (the cognitive-accessibility gap #51 names, which axe cannot test), and catch card copy that Karl will not publish.
+
+**Branch:** `claude/reading-level-plain-language-86949e`, cut from `bd35ca2`.
+
+**Measured on this tree, 41 pages:** ARI reading level is above the declared target on 21 pages. The vendored plain-language checks fail as errors on 2 pages (`subheading-cadence`, `heading-case`) and as warnings on many more (`reading-target-match` 31, `active-voice` 23, `list-conversion` 18, `modal-scheme` 15). Cards: 136 sit in `inherits`/`title-only` sections. All 6 that carry their own text are external entries in an inheriting subsection, which Karl keeps (2026-08-09 census). Every internal card title matches its destination. 14 card sections have no `cardClass`.
+
+### Where each requested module stands
+
+| Legacy module                   | State here                                                                                                                                    | Plan                                                                                                                                                                                                                                                   |
+| ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `js/standards/reading-level.js` | Replaced by `$lib/analysis/readability.ts`, an ARI port of Karl Jr., which the Analysis panel shows. A range target is read as its low end. | **Do not port** the Flesch-Kincaid formula. A second formula reproduces the two disagreeing numbers that file's own header describes. Fix range targets (Task 1) and gate the corpus (Task 4).                                                          |
+| `js/standards/plain-language.js` | Vendored at `src/lib/server/ai/vendor/plain-language.js`. Only the AI output validator uses it, so no reviewer and no CI gate sees its results. | Move it where the browser can import it (Task 2), show it in the Analysis panel (Task 3), gate its errors (Task 4).                                                                                                                                     |
+| `js/core/card-inheritance.js`   | Ported as `$lib/legacy-core/card-inheritance.js`, read by the transcript and the Sitemap. The audit (`build_scripts/audit-card-inheritance.js`) is not ported, and the mockup ignores the class. | Port the audit as a corpus test (Task 5). Rendering inherited cards as Karl does is Task 6 and waits on decision D2.                                                                                                                                    |
+| `js/mockup/karl-tag-meta.js`    | Superseded. `KarlChip`, `$lib/karl/placement` and the walkthrough (raw field names, required-to-save) replace the tag kinds, guide panel and legend. | **Do not port.** `GAP_LABEL_PATTERN` matches no note in `src/lib/data`, and driving behaviour from note prose is what D3 removed for `cardClass`. The one guide status still missing, "Inherited value" on the field itself, is delivered by Task 6. |
+
+### Global constraints
+
+- No new dependencies. `text-readability` stays out.
+- `plain-language.js` stays diffable against `HHVC_manager_review_current_tool_package/js/standards/plain-language.js`, and any divergence is marked `DIVERGES FROM UPSTREAM` inline.
+- Gates: `bun run verify`, `check:ratchet` (0), `lint:ratchet` (2), `format:ratchet` (39) and `test:e2e` stay green, and no ratchet baseline moves unless a task says so.
+- No tree-wide formatting.
+- A status is never shown by colour alone: each status gets a word and an icon, following the `KarlChip` rule.
+- Merging to `main` deploys production, so ask before every merge.
+
+### Review focus
+
+- **Typing in a field reruns plain language on every keystroke.** `$derived` recomputes it. Task 3 measures the longest page, and the run has to stay under 16 ms or be debounced.
+- **A page with almost no text.** The vendored `sentence-length-average` check passes on zero sentences. The panel has to say "Not enough text to check" rather than "all pass", for the same reason `analyzeReadability` reports `unavailable`. Task 3 tests this.
+- **An offender with no rendered field** (alt text, `seoTitle`, `metaDescription`). The panel shows its excerpt with no Inspect button and does not throw. Task 3 tests this.
+- **Range targets written another way:** `Grade 4-6` (hyphen) and `Grade 4 to 6`. Task 1 tests both.
+- **An external entry in an inheriting subsection that carries text.** This is correct per the census and must not be flagged. Task 5 tests this.
+
+### Decisions for the owner (the tasks that wait on each are named)
+
+- **D1. Gate or advise.** Recommended: Task 4 runs as a ratchet. It fails when a page gets harder to read or gains a plain-language error, and does not fail on today's 20 over-target pages. Warnings never gate. Alternative: no CI gate, panel only, in which case Task 4 is dropped.
+- **D2. Inherited cards in the mockup.** `card-inheritance.js` calls this a design question. Recommended: render them as Karl will (Task 6). This is the gap where a manager approves copy that renders differently on the live site.
+- **D3. `cardClass` for the 14 undecided card sections.** This is a content decision: 9 on `topics--healthy-housing-conditions`, plus one each on `property-owner-responsibilities-hhvc`, `mosquito-control-program`, `location/environmental-health-office`, `resource/guides-in-other-languages` and `report/healthy-housing-inspections-annual-summary`. Task 5 does not guess them.
+- **D4. `reading-target-match` in the panel.** Recommended: leave it out. It judges the declared target against a per-type table and fails 31 pages, which would put a second reading-level verdict beside the ARI card.
+
+### Tasks
+
+- [ ] **Task 1. Range reading targets.** `parseReadingTarget` in `src/lib/analysis/readability.ts` returns a range's upper bound.
+      Tests go in `readability.test.ts`:
+      - `'Grade 4–6'`, `'Grade 4-6'` and `'Grade 4 to 6'` → `6`; `'Grade 6'` → `6`; `'Kindergarten'` → `0`; `'Grade 6–25'` → `null`.
+      - `analyzeReadability` on the page with slug `sf.gov/information/get-rid-of-cockroaches-without-heavy-pesticides` gives `target: 6` and `targetStatus: 'pass'`. That page is ARI 5 and reads "Above target" today.
+      Update the doc comment.
+- [ ] **Task 2. Move plain language out of `$lib/server`.** Run `git mv src/lib/server/ai/vendor/plain-language.js src/lib/standards/plain-language.js`. Add one header line saying it moved because the browser imports it. Repoint `validate-output.js`, its only importer, to `$lib/standards/plain-language.js`, with a `DIVERGES FROM UPSTREAM` note. The header's eslint comment says "see README.md here", but no README exists, so reword it. Update the AI proxy paragraph of `CLAUDE.md`.
+      Done when `bun run test:unit -- --run src/lib/server` passes, `bun run build` passes, and the three ratchets print their unchanged baselines.
+- [ ] **Task 3. Plain language in the Analysis panel.**
+      Create `src/lib/analysis/plainLanguage.ts`:
+      - `plainLanguageFindings(page: CorpusPage): { measured: boolean; failing: PlainLanguageFinding[]; passedCount: number }`, where `PlainLanguageFinding = { id; label; severity: 'error' | 'warning'; detail; citation; offenders: { text; note?; fieldId: string | null }[] }`.
+      - Errors come first, then source order. `reading-target-match` is excluded (D4).
+      - `citation` is built from the check's `section` and its `SOURCES` entry.
+      - `measured` is false when `metrics.sentenceCount === 0`.
+      Add `fieldIdForUnitPath(page, path): string | null`, which turns the vendor's index paths into mockup field ids through `deriveFieldKey`:
+      - `sections[i].steps[0].text[1]` → `sections.<key>.steps.0.text.1`
+      - `sections[i].table[2][1]` → `sections.<key>.table.2.1`
+      - `whatToKnow.thingsToKnow[0]` → `whatToKnow.thingsToKnow.0`
+      - It returns a candidate only if that candidate is a key of `extractCopy(page)`, and `null` otherwise.
+      Tests in `plainLanguage.test.ts`:
+      - Each path shape above maps as listed.
+      - `sections[99].heading` → `null`.
+      - A corpus-wide property: every non-null offender `fieldId` is a key of `extractCopy(page)`.
+      - An empty page gives `measured: false`.
+      - An alt-text offender has `fieldId: null`.
+      UI: add a "Plain language" card under Reading level in `AnalysisPanel.svelte`.
+      - It shows the count of passed checks, then each failing check: label, severity in words ("Must fix" or "Advice"), detail and citation.
+      - Each check lists up to 5 offenders. An offender with a field id gets an Inspect button that calls `pageStore.highlightTarget('field', fieldId)`.
+      Time `plainLanguageFindings` on the longest page and record the number in this box.
+      Verify with Playwright screenshots of one Transaction page and one Report page, with a clean console, and confirm `tests/accessibility.e2e.ts` is still green.
+- [ ] **Task 4. Corpus comprehension ratchet (waits on D1).** Add `src/lib/analysis/corpusComprehension.test.ts` and `__fixtures__/comprehensionBaseline.json`, shaped `{ readingOverTarget: { [slug]: ariScore }, plainLanguageErrors: { [slug]: checkId[] } }`. It fails both ways:
+      - A page over its target that is missing from the fixture, or scores above its recorded value, fails.
+      - A fixture page that now scores lower, or meets its target, fails with "lower the baseline" or "remove it".
+      - The plain-language error set must equal the fixture exactly.
+      Generate the fixture from the first failing run (20 reading entries once Task 1 is in), not by hand. Document it in `CLAUDE.md` beside the other ratchets.
+- [ ] **Task 5. Card inheritance audit.** Add `src/lib/karl/cardInheritanceAudit.ts` with `auditCardInheritance(pages, byKey): CardFinding[]`, where `CardFinding = { slug; section: number; card: number; rule; detail }`. The rules are:
+      - `title-only-has-text`, for any title-only card, internal or external.
+      - `inherits-internal-has-text`.
+      - `title-differs-from-destination`, for internal cards in either class, compared after trimming.
+      - `target-missing`.
+      Inheriting external cards with text, `authored` sections and `unknown` sections produce nothing.
+      Tests in `cardInheritanceAudit.test.ts`:
+      - One fixture per rule, plus the external negative case.
+      - The real corpus, `auditCardInheritance(allPages, pagesByKey)`, `toEqual([])`.
+      It reads pages directly, because `buildSitemap` skips external cards. Remove the "not ported" clause from the `card-inheritance.js` header.
+- [ ] **Task 6. Inherited cards render as Karl will (waits on D2).** In `CardsBlock.svelte` and the Related `LinkGrid.svelte`, an internal card in an `inherits` or `title-only` section changes like this:
+      - It shows the destination's title, read-only, with a short "From the linked page" note in words.
+      - An `inherits` card also shows the destination's summary. A `title-only` card shows no description.
+      - These fields are not `EditTarget`s.
+      External cards and `authored` sections are unchanged, and drafts classify through `classifyDraftSection`.
+      Before shipping, count production `edits` on the affected card field ids (a read-only query, run after approval). Any saved edit there is copy that cannot publish, and goes to the owner.
+      Tests:
+      - An e2e on `departments--healthy-housing-and-vector-control` checks that an internal Services card shows its destination's summary and has no edit affordance.
+      - Playwright screenshots of that page, with a clean console.
+      Update `CLAUDE.md` and the `card-inheritance.js` header, which says the renderer does not consult the class.
+- [ ] **Task 7. Ship.** Run `verify`, the three ratchets and `test:e2e`, then open a PR, then ask before merging.
+
+---
+
 # PLAN — Remove the dead analysis checks (2026-11-29)
 
 Branch `chore/remove-dead-analysis-checks`. Since #306 the Analysis panel calls only
