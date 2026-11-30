@@ -224,8 +224,9 @@ fi
 # sitting next to red, which is where a reader is least likely to doubt it.
 #
 # The route's `error(401, 'Unauthorized')` answers application/json with
-# {"message":"Unauthorized"}; the SSO gate answered a text/html "Login
-# Redirect" stub. Matching that message is what separates the route's own
+# {"status":401,"message":"Unauthorized"} (SvelteKit 3 added `status` to the
+# envelope; SvelteKit 2 sent only `message`); the SSO gate answered a
+# text/html "Login Redirect" stub. Matching that message is what separates the route's own
 # refusal from a stranger's. Both 401 paths in the route — missing token and
 # rejected token — raise the same message, so one expected body covers both
 # probes. Match it exactly rather than sniffing for JSON: if SvelteKit ever
@@ -242,12 +243,12 @@ for label in 'no auth header' 'bad bearer token'; do
 		-H 'Content-Type: application/json' "${auth[@]}" \
 		-d '{"task":"rewrite-field","fieldText":"probe"}' "$SITE_URL/api/ai/generate")
 	# Newlines stripped so an HTML body cannot break the FAIL line across
-	# several lines; the route's own body is a single line of 26 bytes, so
+	# several lines; the route's own body is a single line of 39 bytes, so
 	# this cannot turn a mismatch into a match.
 	body=$(tr -d '\r\n' <"$probe_body")
 	if [ "$code" != '401' ]; then
 		fail "proxy $label -> $code (want 401)"
-	elif [ "$body" != '{"message":"Unauthorized"}' ]; then
+	elif [ "$body" != '{"status":401,"message":"Unauthorized"}' ]; then
 		fail "proxy $label -> 401, but not from the route (body: ${body:0:60})"
 	else
 		pass "proxy rejects $label -> 401"
