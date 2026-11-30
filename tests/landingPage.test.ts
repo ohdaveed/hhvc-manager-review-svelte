@@ -353,6 +353,24 @@ describe('landing page', () => {
 		expect(list.queryByRole('link', { name: /^Report a problem/ })).toBeNull();
 	});
 
+	it('draws the Notes and Karl columns only once some page has one', async () => {
+		session.signedIn = true;
+		pagesStore.set([row('topic-x--about', 'needs-review'), row('topic-x--report', 'needs-review')]);
+		render(Page);
+		const list = within(await screen.findByRole('region', { name: 'All pages' }));
+		await list.findByText('Decision');
+		// A fresh review: every cell in both would be "—".
+		expect(list.queryByText('Notes')).toBeNull();
+		expect(list.queryByText('Karl')).toBeNull();
+
+		pagesStore.set([
+			{ ...row('topic-x--about', 'approved'), manager_notes: 'Check the hours' },
+			row('topic-x--report', 'needs-review')
+		]);
+		expect(await list.findByText('Notes')).toBeTruthy();
+		expect(list.getByText('Karl')).toBeTruthy();
+	});
+
 	it('sorts by title as one list, without the theme headings', async () => {
 		session.signedIn = false;
 		pageStore.pages = [

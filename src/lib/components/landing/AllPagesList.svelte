@@ -276,10 +276,25 @@
 	// LIST's width (`@container`, `@3xl:`), not the viewport's: with the Propose
 	// panel open beside it the list is ~680px on a 1280px screen, and four fixed
 	// columns left the title about 100px.
+	//
+	// Notes and Karl appear once some page has one: on a fresh review every cell
+	// in both is "—", two columns of nothing beside every row. Decided over the
+	// whole list, not the filtered rows, so filtering never moves a column.
+	// Every combination is a full literal: Tailwind generates only the class
+	// strings it finds in the source, so a template assembled from parts would
+	// leave the grid with no columns at all.
+	const showNotes = $derived(hasReview && notesCount > 0);
+	const showKarl = $derived(hasReview && allPaths.some((p) => statusOf(p) === 'approved'));
 	const columns = $derived(
-		hasReview
-			? '@3xl:grid-cols-[minmax(0,1fr)_8.5rem_8.5rem_4rem_10.5rem]'
-			: '@3xl:grid-cols-[minmax(0,1fr)_8.5rem]'
+		!hasReview
+			? '@3xl:grid-cols-[minmax(0,1fr)_8.5rem]'
+			: showNotes && showKarl
+				? '@3xl:grid-cols-[minmax(0,1fr)_8.5rem_8.5rem_4rem_10.5rem]'
+				: showNotes
+					? '@3xl:grid-cols-[minmax(0,1fr)_8.5rem_8.5rem_4rem]'
+					: showKarl
+						? '@3xl:grid-cols-[minmax(0,1fr)_8.5rem_8.5rem_10.5rem]'
+						: '@3xl:grid-cols-[minmax(0,1fr)_8.5rem_8.5rem]'
 	);
 </script>
 
@@ -323,8 +338,8 @@
 			<span>Template</span>
 			{#if hasReview}
 				<span>Decision</span>
-				<span>Notes</span>
-				<span>Karl</span>
+				{#if showNotes}<span>Notes</span>{/if}
+				{#if showKarl}<span>Karl</span>{/if}
 			{/if}
 		</div>
 	{/if}
@@ -359,6 +374,8 @@
 					paths={section.shown}
 					{hasReview}
 					{columns}
+					{showNotes}
+					{showKarl}
 					{titleFor}
 					{statusOf}
 					{metaFor}
@@ -371,6 +388,8 @@
 				paths={section.shown}
 				{hasReview}
 				{columns}
+				{showNotes}
+				{showKarl}
 				{titleFor}
 				{statusOf}
 				{metaFor}
