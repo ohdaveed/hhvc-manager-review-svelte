@@ -16,6 +16,7 @@
 import { analyzePlainLanguage } from '$lib/standards/plain-language.js';
 import { deriveFieldKey } from '$lib/corpus/fieldKey';
 import { extractCopy, type CorpusPage } from '$lib/corpus/fields';
+import { withoutInheritedCopy } from '$lib/karl/inheritedCards';
 
 export type PlainLanguageOffender = {
 	text: string;
@@ -94,7 +95,8 @@ export function fieldIdForUnitPath(
 
 /** The page's failing plain-language checks, errors first, then in rule order. */
 export function plainLanguageFindings(page: CorpusPage): PlainLanguageResult {
-	const { checks, metrics } = analyzePlainLanguage(page) as VendorResult;
+	// Inherited cards are judged on the page they link to, not this one.
+	const { checks, metrics } = analyzePlainLanguage(withoutInheritedCopy(page)) as VendorResult;
 	const copy = extractCopy(page);
 	const shown = checks.filter((check) => !EXCLUDED.has(check.id));
 	const failing = shown
