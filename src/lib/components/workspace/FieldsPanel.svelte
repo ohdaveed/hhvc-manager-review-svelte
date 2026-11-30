@@ -11,6 +11,7 @@
 	 */
 	import { Button } from '$lib/components/ui/button/index.js';
 	import { Separator } from '$lib/components/ui/separator/index.js';
+	import Sparkles from '@lucide/svelte/icons/sparkles';
 	import { resolveFields } from '$lib/corpus/fieldResolver';
 	import { pageStore } from '$lib/stores/pageData.svelte';
 	import { unsavedChange } from '$lib/review/unsavedChange.svelte';
@@ -176,13 +177,28 @@
 		{#if selected.length === 0}
 			<!-- Below 1024px this panel is a sheet over the page, so it has to be
 			     closed first; beside the page it does not. -->
-			<p class="px-4 pb-4 text-xs leading-5 text-sfds-slate-l3">
-				<span class="lg:hidden"
-					>Close this panel, then tap any piece of copy on the page to edit or rewrite it.</span
-				><span class="hidden lg:inline"
-					>Click any piece of copy on the page to edit or rewrite it.</span
-				>
-			</p>
+			<!-- The way into the AI rewrite, so it says how: nothing on screen
+			     otherwise tells a reviewer that clicking the page's copy is it.
+			     Focusable, as "Edit with AI" lands here with nothing selected. -->
+			<section
+				id="fields-empty"
+				tabindex="-1"
+				aria-labelledby="fields-empty-title"
+				class="m-4 rounded-lg border border-dashed border-sfds-action/50 bg-sfds-blue-l1/40 p-4 focus:outline-2 focus:outline-sfds-action"
+			>
+				<h3 id="fields-empty-title" class="flex items-center gap-2 text-sm font-semibold">
+					<Sparkles class="size-4 flex-none text-sfds-action" aria-hidden="true" />
+					Choose the copy to edit
+				</h3>
+				<p class="mt-1.5 text-xs leading-5 text-sfds-black">
+					<span class="lg:hidden"
+						>Close this panel, then tap a heading, paragraph or bullet on the page.</span
+					><span class="hidden lg:inline"
+						>Click a heading, paragraph or bullet on the page. Shift-click to add more.</span
+					>
+					Then type your own wording, or ask the assistant to rewrite it in plain language or shorter.
+				</p>
+			</section>
 		{:else}
 			<Separator />
 			<SelectedFieldsList

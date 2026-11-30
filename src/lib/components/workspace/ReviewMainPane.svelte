@@ -46,7 +46,11 @@
 		onTogglePresent,
 		onShowSitemap,
 		onSignOut,
-		onHideOutline
+		onHideOutline,
+		canBuild,
+		signOutError,
+		onEditWithAi,
+		onOpenPalette
 	}: {
 		children: Snippet;
 		isInert: boolean;
@@ -80,6 +84,10 @@
 		onShowSitemap: () => void;
 		onSignOut: () => void;
 		onHideOutline: () => void;
+		canBuild: boolean;
+		signOutError: string;
+		onEditWithAi: (event: MouseEvent) => void;
+		onOpenPalette: () => void;
 	} = $props();
 </script>
 
@@ -127,6 +135,11 @@
 				{unsavedCount}
 				{frameWidth}
 				{scale}
+				{panelCollapsed}
+				{canBuild}
+				{signOutError}
+				{onEditWithAi}
+				{onOpenPalette}
 				{onOpenSheet}
 				{onToggleQueueRail}
 				{onTogglePresent}

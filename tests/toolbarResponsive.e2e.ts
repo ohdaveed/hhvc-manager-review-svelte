@@ -38,9 +38,9 @@ test('fits a 375px phone window: no overflow, every control on screen', async ({
 	await page.goto(PAGE);
 
 	const nav = page.locator('nav.review-toolbar');
-	// Canvas controls only: the Karl walkthrough, outline and Blueprint live in
-	// the review panel (2026-11-26).
-	await expect(nav.getByRole('button', { name: /Karl/ })).toHaveCount(0);
+	// The mode switch is on the bar at every width (2026-11-30): it was the
+	// third card of the panel's Karl tab, and the queue rail hid that tab.
+	await expect(nav.getByRole('button', { name: 'Build in Karl' })).toBeVisible();
 
 	expect(
 		await page.evaluate(
@@ -57,13 +57,13 @@ test('fits a 375px phone window: no overflow, every control on screen', async ({
 	}
 });
 
-// The rails are exclusive, so "both open" is no longer a state to test. The
-// two the toolbar has to fit are the way the workspace opens (review panel
-// open, and the bar carrying the Queue button and the way back to the landing
-// page) and its mirror (queue open, panel collapsed). 1100px is the laptop
-// width where the bar has no slack: measured, a labelled Queue button wrapped
-// it there, which is why it drops to its icon below a 50rem bar.
-for (const width of [1100, 1280, 1440]) {
+// Below 1600px the rails are exclusive. The two states the toolbar has to fit
+// there are the way the workspace opens (review panel open, and the bar
+// carrying the Queue button and the way back to the landing page) and its
+// mirror (queue open, panel collapsed). 1100px is the laptop width where the
+// bar has no slack, which is why its labels drop to icons under a 62rem bar.
+// At 1600px the queue opens beside the panel, the narrowest bar of all.
+for (const width of [1100, 1280, 1440, 1600]) {
 	test(`keeps every toolbar control on one row at ${width}px, either rail open`, async ({
 		page
 	}) => {
@@ -83,11 +83,14 @@ for (const width of [1100, 1280, 1440]) {
 		await expect(page.locator('.panel-rail')).toBeVisible();
 		await expect(page.locator('.queue-rail')).toBeHidden();
 		await expect(bar.getByRole('button', { name: /^Queue/ })).toBeVisible();
-		await expect(bar.getByRole('button', { name: /Karl/ })).toHaveCount(0);
+		await expect(bar.getByRole('button', { name: 'Build in Karl' })).toBeVisible();
+		await expect(bar.getByRole('button', { name: 'Edit with AI' })).toBeVisible();
 		await oneRow();
 
 		await bar.getByRole('button', { name: /^Queue/ }).click();
 		await expect(page.locator('.queue-rail')).toBeVisible();
+		if (width >= 1600) await expect(page.locator('.panel-rail #reviewWorkspace')).toBeVisible();
+		else await expect(page.locator('.panel-rail #reviewWorkspace')).toHaveCount(0);
 		await oneRow();
 	});
 }

@@ -1,0 +1,104 @@
+<script lang="ts">
+	/**
+	 * The width the mockup is drawn at, as one button that says what it is now
+	 * ("Desktop · 97%") and opens the four choices.
+	 *
+	 * It was a four-button group beside a separate read-out of the same fact,
+	 * five slots of a crowded toolbar for a setting changed once a session. At
+	 * 1440px Fit and Desktop were also the same picture (97% against 100%).
+	 */
+	import Check from '@lucide/svelte/icons/check';
+	import ChevronDown from '@lucide/svelte/icons/chevron-down';
+	import Maximize2 from '@lucide/svelte/icons/maximize-2';
+	import Monitor from '@lucide/svelte/icons/monitor';
+	import Smartphone from '@lucide/svelte/icons/smartphone';
+	import Tablet from '@lucide/svelte/icons/tablet';
+	import { pageStore, previewBand, type PreviewWidth } from '$lib/stores/pageData.svelte';
+
+	let { frameWidth, scale }: { frameWidth: number; scale: number } = $props();
+
+	const OPTIONS: { value: PreviewWidth; label: string; icon: typeof Monitor }[] = [
+		{ value: 'fit', label: 'Fit to pane', icon: Maximize2 },
+		{ value: 'desktop', label: 'Desktop width, 1024px', icon: Monitor },
+		{ value: 'tablet', label: 'Tablet width, 768px', icon: Tablet },
+		{ value: 'phone', label: 'Phone width, 390px', icon: Smartphone }
+	];
+
+	const current = $derived(OPTIONS.find((o) => o.value === pageStore.previewWidth) ?? OPTIONS[0]);
+	const band = $derived(frameWidth > 0 ? previewBand(frameWidth) : '');
+	const readout = $derived(
+		band ? `${band}${scale < 1 ? ` · ${Math.round(scale * 100)}%` : ''}` : ''
+	);
+	let open = $state(false);
+
+	function place(event: ToggleEvent) {
+		open = event.newState === 'open';
+		if (!open) return;
+		const menu = event.currentTarget as HTMLElement;
+		const opener = document.getElementById('previewWidthButton')?.getBoundingClientRect();
+		if (!opener) return;
+		menu.style.top = `${opener.bottom + 6}px`;
+		menu.style.left = `${Math.max(8, Math.min(opener.left, window.innerWidth - 232))}px`;
+		menu.querySelector<HTMLElement>('[aria-checked="true"]')?.focus();
+	}
+
+	function choose(value: PreviewWidth) {
+		pageStore.setPreviewWidth(value);
+		document.getElementById('previewWidthMenu')?.hidePopover();
+	}
+
+	// Arrow keys move between the four, as in any menu.
+	function onMenuKeydown(event: KeyboardEvent) {
+		if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+		event.preventDefault();
+		const items = [
+			...(event.currentTarget as HTMLElement).querySelectorAll<HTMLElement>(
+				'[role="menuitemradio"]'
+			)
+		];
+		const at = items.indexOf(document.activeElement as HTMLElement);
+		const step = event.key === 'ArrowDown' ? 1 : -1;
+		items[(at + step + items.length) % items.length]?.focus();
+	}
+</script>
+
+<button
+	id="previewWidthButton"
+	type="button"
+	class="inline-flex h-7 flex-none items-center gap-1.5 rounded-md border border-input bg-background px-2 text-[0.6875rem] font-semibold text-sfds-slate-l3 tabular-nums hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-sfds-black max-lg:h-11 max-lg:px-3"
+	popovertarget="previewWidthMenu"
+	aria-haspopup="menu"
+	aria-expanded={open}
+	aria-label="Preview width: {current.label}{readout ? `, drawn as ${readout}` : ''}"
+	title="Rendered at {frameWidth}px: the SF.gov {band.toLowerCase()} layout"
+>
+	<current.icon class="size-3.5 flex-none text-sfds-black" aria-hidden="true" />
+	<span data-testid="preview-width">{readout}</span>
+	<ChevronDown class="size-3 flex-none" aria-hidden="true" />
+</button>
+<div
+	id="previewWidthMenu"
+	popover
+	role="menu"
+	aria-label="Mockup preview width"
+	tabindex="-1"
+	ontoggle={place}
+	onkeydown={onMenuKeydown}
+	class="fixed inset-auto m-0 w-56 rounded-md border border-border bg-background p-1.5 text-sm text-sfds-black shadow-lg"
+>
+	{#each OPTIONS as option (option.value)}
+		<button
+			type="button"
+			role="menuitemradio"
+			aria-checked={pageStore.previewWidth === option.value}
+			class="flex min-h-9 w-full items-center gap-2 rounded px-2.5 text-left font-medium hover:bg-muted focus-visible:outline-2 focus-visible:outline-sfds-black"
+			onclick={() => choose(option.value)}
+		>
+			<option.icon class="size-3.5 flex-none" aria-hidden="true" />
+			<span class="flex-1">{option.label}</span>
+			{#if pageStore.previewWidth === option.value}
+				<Check class="size-3.5 flex-none text-sfds-action" aria-hidden="true" />
+			{/if}
+		</button>
+	{/each}
+</div>

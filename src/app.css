@@ -345,6 +345,45 @@ input[type='checkbox'] {
 	top: -30px;
 	left: -8px;
 }
+/* "Edit with AI" on the hovered or keyboard-focused field: nothing else on the
+   page says that selecting copy is how the AI rewrite starts. Drawn as
+   generated content with EMPTY alt text (`/ ""`), so it adds no text to the
+   DOM and nothing to the field's accessible name, which stays its copy. In
+   the badge's place above the ring (the two never show at once), left-aligned:
+   a section's "Rethink section" button holds the top right. Pointer devices only -- a touch screen has no hover and taps
+   straight in -- not on a selected field, which wears its badge, and never
+   while presenting, where the page is the page. */
+@media (hover: hover) {
+	.mock-page:not([data-presenting])
+		.edit-target:not(.edit-target-selected):is(:hover, :focus-visible)::after {
+		content: '✦ Edit with AI' / '';
+		position: absolute;
+		top: -28px;
+		left: -8px;
+		z-index: 10;
+		border-radius: 3px;
+		background: var(--color-sfds-action);
+		padding: 2px 6px;
+		font-family: var(--font-sans, system-ui, sans-serif);
+		font-size: 11px;
+		font-weight: 600;
+		font-style: normal;
+		line-height: 16px;
+		letter-spacing: 0;
+		text-transform: none;
+		white-space: nowrap;
+		color: #fff;
+		pointer-events: none;
+		zoom: calc(1 / var(--fit-scale, 1));
+	}
+	/* As the badge: inline callout copy keeps the left for its "i" glyph. */
+	.mock-page:not([data-presenting])
+		.callout
+		.edit-target:not(.edit-target-selected):is(:hover, :focus-visible)::after {
+		right: -8px;
+		left: auto;
+	}
+}
 /* Tripled class: beats component-scoped `:global(.mock-page) .scope :global(el)` (0,3,1)
    that would otherwise zero the margin and leave the badge on the line above. */
 .mock-page .edit-target-host.edit-target-host.edit-target-host {

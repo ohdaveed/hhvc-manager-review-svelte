@@ -48,12 +48,15 @@ test('names the page in the toolbar, with the slug as its tooltip', async ({ pag
 	await expect(title).toHaveAttribute('title', /report-garbage-clutter-or-overgrown-plants/);
 });
 
-test('keeps the decision on screen when the panel is collapsed', async ({ page }) => {
+// The decision is pinned under the review panel, so the toolbar repeats it
+// only while that panel is folded away: on screen once, never twice.
+test('shows the decision in the toolbar only while the panel is collapsed', async ({ page }) => {
 	await page.setViewportSize({ width: 1440, height: 900 });
 	await gotoSignedIn(page, FIRST);
 
-	await expect(page.getByTestId('toolbar-status')).toHaveText('Undecided');
+	await expect(page.getByTestId('toolbar-status')).toHaveCount(0);
 	await page.getByRole('button', { name: 'Collapse review panel' }).click();
+	await expect(page.getByTestId('toolbar-status')).toHaveText('Undecided');
 	await expect(page.getByRole('img', { name: 'Decision: Undecided' })).toBeVisible();
 });
 
@@ -76,7 +79,10 @@ test('keeps stepping from where the reviewer was after a decision', async ({ pag
 	expect(before).toContain('step-by-step-report-a-pest-problem');
 
 	await page.getByRole('radio', { name: 'Approved' }).click();
-	await expect(page.getByTestId('toolbar-status')).toHaveText('Approved');
+	await expect(page.getByRole('radio', { name: 'Approved' })).toHaveAttribute(
+		'aria-checked',
+		'true'
+	);
 	await expect(next).toHaveAttribute('href', before!);
 
 	await next.click();
@@ -87,21 +93,12 @@ test('keeps stepping from where the reviewer was after a decision', async ({ pag
 	);
 });
 
-test('renders the export review data button in the queue footer', async ({ page }) => {
-	await page.goto(FIRST);
-	await page.getByRole('button', { name: /^Queue/ }).click();
-	const exportBtn = page.getByTestId('export-review-data');
-	await expect(exportBtn).toBeVisible();
-	await expect(exportBtn).toHaveText('Export review data');
-});
-
-test('offers the site map, the export and sign out while the queue is collapsed', async ({
-	page
-}) => {
+// One home, whatever the rails are doing: they used to be in the queue's
+// footer while it was open and in this menu while it was not.
+test('offers the site map, the export and sign out in the More menu', async ({ page }) => {
 	await page.setViewportSize({ width: 1440, height: 900 });
 	await gotoSignedIn(page, FIRST);
 
-	// Collapsed when the workspace opens, so the rail's own controls are not drawn.
 	await expect(page.getByTestId('export-review-data')).toBeHidden();
 	await page.getByTestId('toolbar-more').click();
 	const menu = page.locator('#toolbarMore');
@@ -113,12 +110,11 @@ test('offers the site map, the export and sign out while the queue is collapsed'
 	await expect(page.getByRole('heading', { name: 'Site map' })).toBeVisible();
 });
 
-test('drops the More menu once the queue is open, where the same controls are', async ({
-	page
-}) => {
+test('keeps the More menu once the queue is open, and the rail has no footer', async ({ page }) => {
 	await page.setViewportSize({ width: 1440, height: 900 });
 	await page.goto(FIRST);
 	await page.getByTestId('open-queue').click();
-	await expect(page.getByTestId('toolbar-more')).toHaveCount(0);
-	await expect(page.getByTestId('export-review-data')).toBeVisible();
+	await expect(page.locator('.queue-rail')).toBeVisible();
+	await expect(page.getByTestId('toolbar-more')).toBeVisible();
+	await expect(page.locator('.queue-rail').getByTestId('export-review-data')).toHaveCount(0);
 });

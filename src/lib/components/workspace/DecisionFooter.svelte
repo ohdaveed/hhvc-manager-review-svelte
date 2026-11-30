@@ -278,28 +278,6 @@
 			     false. With no page to name, say nothing: the draft banner above
 			     already explains the state. -->
 			<span>This page is not in the review yet.</span>
-		{:else if liveRecord}
-			<!-- The keys, and their off switch in one control: the label is the
-			     hint. A checkbox, not a line of text, because a single-key
-			     shortcut has to be something a reviewer can turn off (WCAG
-			     2.1.4): dictation types characters. -->
-			<label
-				class="flex items-center gap-1.5"
-				title="Keyboard shortcuts: A approved, R needs revision, B blocked, U undecided, ] next undecided page, \ page queue"
-			>
-				<input
-					type="checkbox"
-					class="size-3.5 accent-sfds-action"
-					checked={pageStore.shortcutsOn}
-					aria-describedby="decision-keys-help"
-					onchange={(e) => pageStore.setShortcuts(e.currentTarget.checked)}
-				/>
-				Keys: A · R · B · U
-			</label>
-			<span id="decision-keys-help" class="sr-only">
-				Keyboard shortcuts. A approved, R needs revision, B blocked, U undecided, right bracket for
-				the next undecided page, backslash for the page queue.
-			</span>
 		{/if}
 		{#if decisionError}
 			<span class="text-destructive" role="alert">Not saved — try again</span>

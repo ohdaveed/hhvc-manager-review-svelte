@@ -42,6 +42,8 @@
 	 * for those; a timeout or a dead upstream can succeed on a retry.
 	 */
 	let noRetry = $state<Record<string, boolean>>({});
+	/** Pages whose last failure was an expired sign-in: offer the way back in. */
+	let expired = $state<Record<string, boolean>>({});
 
 	async function generate(force = false) {
 		// svelte-doctor-ignore-next-line prop-mutation -- boolean guard, not a prop mutation
@@ -94,7 +96,8 @@
 				return;
 			}
 			const status = (err as { status?: unknown } | null)?.status;
-			noRetry[requestPageId] = status === 501 || status === 413;
+			noRetry[requestPageId] = status === 501 || status === 413 || status === 401;
+			expired[requestPageId] = status === 401;
 			pageStore.setPageSuggestions(requestPageId, {
 				status: 'error',
 				message: err instanceof Error ? err.message : 'Could not reach the assistant.'
@@ -108,11 +111,16 @@
 		controller?.abort();
 	}
 
+	// Generates on request, not on opening the tab: each run is a Gemini call
+	// on the shared key, and opening Rethink to look was spending one. Picking
+	// a section ("Rethink section" in the mockup) IS a request, so that still
+	// starts one.
 	$effect(() => {
 		const id = pageId;
 		const isActive = active;
 		const signedOut = sessionStore.knownSignedOut;
-		if (!isActive || !id || signedOut) return;
+		const section = sectionKey;
+		if (!isActive || !id || signedOut || !section) return;
 		untrack(() => {
 			if (pageStore.getPageSuggestions(id).status === 'idle') {
 				void generate(false);
@@ -167,7 +175,13 @@
 		{:else if suggestionState.status === 'error'}
 			<div class="rounded-lg border border-sfds-red bg-sfds-red-l1 p-4">
 				<p class="text-xs leading-5 text-sfds-red" role="alert">{suggestionState.message}</p>
-				{#if !(pageId && noRetry[pageId])}
+				{#if pageId && expired[pageId]}
+					<a
+						href={resolve('/login')}
+						class="mt-3 inline-block text-xs font-semibold text-sfds-action underline underline-offset-2"
+						>Sign in again</a
+					>
+				{:else if !(pageId && noRetry[pageId])}
 					<Button
 						variant="outline"
 						size="sm"
@@ -180,9 +194,13 @@
 			</div>
 		{:else if suggestionState.status === 'idle'}
 			<div class="rounded-lg border border-border bg-background p-4">
-				<p class="text-sm font-medium text-sfds-black">No suggestions generated yet</p>
+				<p class="text-sm font-medium text-sfds-black">Rethink the whole page</p>
+				<p class="mt-1 text-xs leading-5 text-sfds-slate-l3">
+					The assistant reads this page and suggests changes to its plain language, structure and
+					Karl scope. To rethink one section, use “Rethink section” on the page.
+				</p>
 				<Button size="sm" class="mt-3 h-8 text-xs" onclick={() => generate(true)}>
-					Generate suggestions
+					Suggest changes for this page
 				</Button>
 			</div>
 		{:else}

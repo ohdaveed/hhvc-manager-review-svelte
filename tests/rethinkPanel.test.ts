@@ -68,9 +68,16 @@ describe('RethinkPanel', () => {
 		expect(screen.getByText(/Sign in for AI Rethink suggestions/i)).toBeTruthy();
 	});
 
-	it('auto-generates the three categorized suggestion cards and caches them per page', async () => {
+	it('does not call the assistant just because the tab opened', () => {
+		render(RethinkPanel, { props: { pageData } });
+		expect(requestGeneration).not.toHaveBeenCalled();
+		expect(screen.getByRole('button', { name: 'Suggest changes for this page' })).toBeTruthy();
+	});
+
+	it('generates the three categorized suggestion cards on request and caches them per page', async () => {
 		requestGeneration.mockResolvedValueOnce(sampleReply);
 		const { unmount } = render(RethinkPanel, { props: { pageData } });
+		await fireEvent.click(screen.getByRole('button', { name: 'Suggest changes for this page' }));
 
 		expect(await screen.findByText('Plain language')).toBeTruthy();
 		expect(screen.getByText('Structure')).toBeTruthy();
@@ -87,6 +94,7 @@ describe('RethinkPanel', () => {
 	it('sends a suggestion to Notes and marks the card as sent', async () => {
 		requestGeneration.mockResolvedValueOnce(sampleReply);
 		render(RethinkPanel, { props: { pageData } });
+		await fireEvent.click(screen.getByRole('button', { name: 'Suggest changes for this page' }));
 
 		const sendButtons = await screen.findAllByRole('button', { name: 'Send to Notes' });
 		await fireEvent.click(sendButtons[0]);
@@ -105,6 +113,7 @@ describe('RethinkPanel', () => {
 			new Error('The assistant took too long to answer. Try again.')
 		);
 		render(RethinkPanel, { props: { pageData } });
+		await fireEvent.click(screen.getByRole('button', { name: 'Suggest changes for this page' }));
 
 		expect((await screen.findByRole('alert')).textContent).toContain(
 			'The assistant took too long to answer. Try again.'
@@ -123,8 +132,32 @@ describe('RethinkPanel', () => {
 	])('offers no Try again after a %i', async (status, message) => {
 		requestGeneration.mockRejectedValueOnce(Object.assign(new Error(message), { status }));
 		render(RethinkPanel, { props: { pageData } });
+		await fireEvent.click(screen.getByRole('button', { name: 'Suggest changes for this page' }));
 
 		expect((await screen.findByRole('alert')).textContent).toContain(message);
 		expect(screen.queryByRole('button', { name: 'Try again' })).toBeNull();
+	});
+
+	it('offers sign-in, not Try again, when the session has expired', async () => {
+		requestGeneration.mockRejectedValueOnce(
+			Object.assign(new Error('Your sign-in has expired. Sign in again to use the assistant.'), {
+				status: 401
+			})
+		);
+		render(RethinkPanel, { props: { pageData } });
+		await fireEvent.click(screen.getByRole('button', { name: 'Suggest changes for this page' }));
+
+		expect((await screen.findByRole('alert')).textContent).toContain('Your sign-in has expired');
+		expect(screen.getByRole('link', { name: 'Sign in again' })).toBeTruthy();
+		expect(screen.queryByRole('button', { name: 'Try again' })).toBeNull();
+	});
+
+	it('starts generating when a section is picked for rethinking', async () => {
+		requestGeneration.mockResolvedValueOnce(sampleReply);
+		pageStore.selectedSectionKey = 'intro';
+		render(RethinkPanel, { props: { pageData } });
+		await waitFor(() => expect(requestGeneration).toHaveBeenCalledTimes(1));
+		expect(requestGeneration.mock.calls[0][0]).toMatchObject({ sectionKey: 'intro' });
+		pageStore.selectedSectionKey = undefined;
 	});
 });

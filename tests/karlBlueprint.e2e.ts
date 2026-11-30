@@ -30,9 +30,9 @@ const shootViewport = async (page: Page, name: string) => {
 };
 
 async function openBlueprint(page: Page) {
-	await page.getByRole('tab', { name: 'Karl' }).click();
 	await page
-		.getByRole('group', { name: 'Karl views' })
+		.locator('nav.review-toolbar')
+		.getByRole('navigation', { name: 'Mode' })
 		.getByRole('button', { name: 'Build in Karl' })
 		.click();
 	await expect(page.getByRole('heading', { name: 'Build in Karl', level: 2 })).toBeVisible();
@@ -203,44 +203,28 @@ test.describe('Blueprint', () => {
 		});
 	}
 
-	// The Karl views were a strip of their own under the tabs, which read as a
-	// second tab bar. They are buttons in the Karl tab now, beside the
-	// walkthrough, with the Karl Readiness list -- so no other tab carries any
-	// Karl control, and nothing sits between the tab strip and the tab's content.
-	test('the Karl views are buttons in the Karl tab, not a strip under the tabs', async ({
+	// The Karl views were a strip under the tabs, then three cards in the Karl
+	// tab -- which the queue rail hid, since the rails are exclusive. They are on
+	// the toolbar now, on every tab: the mode switch and the overlay toggle. The
+	// Karl tab keeps what only it has, the walkthrough and Karl Readiness.
+	test('the Karl views are on the toolbar, and the Karl tab does not repeat them', async ({
 		page
 	}) => {
 		await page.setViewportSize({ width: 1440, height: 900 });
-		// The Rethink tab asks for suggestions as soon as it opens, and the
-		// endpoint refuses this stubbed session. Unanswered here, that is a 401
-		// in the console whenever the request beats the next tab click.
-		await page.route('**/api/ai/generate', (route) =>
-			route.fulfill({
-				status: 200,
-				contentType: 'application/json',
-				body: JSON.stringify({
-					task: 'page-suggestions',
-					result: { plainLanguage: 'a', structure: 'b', codeAndScope: 'c' }
-				})
-			})
-		);
 		await gotoSignedIn(page, '/review/report-rats-or-mice');
 
-		const views = page.getByRole('group', { name: 'Karl views' });
+		const bar = page.locator('nav.review-toolbar');
+		await expect(bar.getByRole('button', { name: 'Build in Karl' })).toBeVisible();
+		await expect(bar.getByRole('button', { name: 'Karl overlay' })).toBeVisible();
+
 		await page.getByRole('tab', { name: 'Karl' }).click();
 		const karl = page.getByRole('tabpanel', { name: 'Karl' });
-		await expect(karl.getByRole('button', { name: 'Build in Karl' })).toBeVisible();
 		await expect(
 			karl.getByRole('button', { name: /^(Start|Resume) the Karl walkthrough$/ })
 		).toBeVisible();
-		await expect(views).toHaveCount(1);
 		await expect(karl.getByRole('heading', { name: 'Karl Readiness' })).toBeVisible();
-
-		for (const tab of [/^Fix/, /^Notes/]) {
-			await page.getByRole('tab', { name: tab }).click();
-			await expect(page.getByRole('tabpanel', { name: tab })).toBeVisible();
-			await expect(views).toBeHidden();
-		}
+		await expect(karl.getByRole('button', { name: 'Build in Karl' })).toHaveCount(0);
+		await expect(page.getByRole('group', { name: 'Karl views' })).toHaveCount(0);
 
 		// Fields is for editing copy: it has no second set of Karl controls.
 		await page.getByRole('tab', { name: /^Fix/ }).click();
