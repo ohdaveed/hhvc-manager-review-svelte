@@ -115,8 +115,7 @@
 
 	.wt-title {
 		flex: none;
-		font-family: var(--font-display);
-		font-size: 0.9375rem;
+		font-size: 0.875rem;
 		font-weight: 700;
 	}
 
@@ -187,15 +186,28 @@
 		background: rgba(255, 255, 255, 0.1);
 	}
 
-	/* Below 640px one 48px row cannot hold the title, the count and four
-	   controls: the title drew over the count and the exports ran off screen.
-	   The title takes its own row and the actions wrap onto the next. */
-	@media (max-width: 639px) {
+	/* At touch widths the controls grow to 44px targets, and one row can no
+	   longer hold the title, the count and four controls: at 768px the title
+	   drew over the count and Exit ran off screen. The title takes its own row
+	   and the actions wrap onto the next. */
+	@media (max-width: 1024px) {
 		.wt-header {
 			height: auto;
 			flex-wrap: wrap;
 			gap: 8px;
 			padding: 8px 12px;
+		}
+
+		.wt-form {
+			display: inline-flex;
+			align-items: center;
+			min-height: 44px;
+		}
+
+		.wt-export,
+		.wt-exit {
+			height: 44px;
+			padding: 0 12px;
 		}
 
 		.wt-left,

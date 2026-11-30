@@ -8,6 +8,7 @@
 	 * depended on a rail. The shortcut switch sat under the decision, on screen
 	 * on every page, for a choice made once.
 	 */
+	import { buttonVariants } from '#lib/components/ui/button/index.js';
 	import { Separator } from '#lib/components/ui/separator/index.js';
 	import { sessionStore } from '#lib/stores/session.svelte.ts';
 	import { pageStore } from '#lib/stores/pageData.svelte.ts';
@@ -17,13 +18,11 @@
 	import Search from '@lucide/svelte/icons/search';
 
 	let {
-		signOutError = '',
 		onShowSitemap,
 		onExport,
 		onSignOut,
 		onOpenPalette
 	}: {
-		signOutError?: string;
 		onShowSitemap: () => void;
 		onExport: () => void;
 		onSignOut: () => void;
@@ -32,31 +31,37 @@
 
 	const ITEM =
 		'flex min-h-9 w-full items-center gap-2 rounded px-2.5 text-left font-medium hover:bg-muted focus-visible:outline-2 focus-visible:outline-sfds-black max-lg:min-h-11';
+	let open = $state(false);
 
 	function placeMore(event: ToggleEvent) {
-		if (event.newState !== 'open') return;
+		open = event.newState === 'open';
+		if (!open) return;
 		const menu = event.currentTarget as HTMLElement;
 		const opener = document.getElementById('toolbarMoreButton')?.getBoundingClientRect();
 		if (!opener) return;
 		menu.style.top = `${opener.bottom + 6}px`;
 		menu.style.right = `${Math.max(8, window.innerWidth - opener.right)}px`;
 	}
+
+	function handleExport() {
+		onExport();
+		document.getElementById('toolbarMoreButton')?.focus();
+	}
 </script>
 
 <button
 	id="toolbarMoreButton"
 	type="button"
-	class="inline-flex size-7 flex-none items-center justify-center rounded-md border border-input bg-background hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-sfds-black max-lg:size-11"
+	class="{buttonVariants({ variant: 'outline', size: 'icon-sm' })} size-7 flex-none max-lg:size-11"
 	aria-label="More"
+	aria-haspopup="menu"
+	aria-expanded={open}
 	title="Site map, export, shortcuts and account"
 	popovertarget="toolbarMore"
 	data-testid="toolbar-more"
 >
 	<Ellipsis class="size-3.5" aria-hidden="true" />
 </button>
-{#if signOutError}
-	<p class="text-xs text-sfds-red" role="alert">{signOutError}</p>
-{/if}
 <div
 	id="toolbarMore"
 	popover
@@ -90,7 +95,7 @@
 		popovertarget="toolbarMore"
 		popovertargetaction="hide"
 		data-testid="export-review-data"
-		onclick={onExport}
+		onclick={handleExport}
 	>
 		<Download class="size-3.5" aria-hidden="true" />
 		Export review data
@@ -129,7 +134,9 @@
 			class="{ITEM} font-semibold text-sfds-action"
 			popovertarget="toolbarMore"
 			popovertargetaction="hide"
-			onclick={onSignOut}>Sign out</button
+			onclick={onSignOut}
 		>
+			Sign out
+		</button>
 	{/if}
 </div>

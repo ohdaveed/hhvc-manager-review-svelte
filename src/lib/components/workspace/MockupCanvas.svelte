@@ -9,7 +9,6 @@
 	let {
 		children,
 		outlinePlacements,
-		panelCollapsed,
 		walkthrough,
 		pageId,
 		presenting,
@@ -18,12 +17,10 @@
 		paneBox = $bindable<DOMRectReadOnly | undefined>(undefined),
 		frameWidthPx,
 		presetWidth,
-		fit,
-		onHideOutline
+		fit
 	}: {
 		children: Snippet;
 		outlinePlacements: PagePlacements | null;
-		panelCollapsed: boolean;
 		walkthrough: Walkthrough | null;
 		pageId: string | undefined;
 		presenting: boolean;
@@ -33,17 +30,10 @@
 		frameWidthPx: number | null | undefined;
 		presetWidth: number | null | undefined;
 		fit: { width: number; scale: number } | null;
-		onHideOutline: () => void;
 	} = $props();
 </script>
 
 <div class="canvas-row relative flex min-h-0 flex-1 overflow-hidden">
-	{#if outlinePlacements}
-		<div class="karl-outline-pill" data-panel-collapsed={panelCollapsed}>
-			<span>Karl fields shown</span>
-			<button type="button" onclick={onHideOutline}>Hide</button>
-		</div>
-	{/if}
 	{#if walkthrough && pageId}
 		<WalkthroughDrawer {walkthrough} {pageId} />
 	{/if}
@@ -96,56 +86,5 @@
 <style>
 	.mockup-frame[data-measured='false'] {
 		visibility: hidden;
-	}
-
-	.karl-outline-pill {
-		position: absolute;
-		right: 1rem;
-		bottom: 1rem;
-		z-index: 20;
-		display: none;
-		align-items: center;
-		gap: 0.5rem;
-		padding: 0.25rem 0.25rem 0.25rem 0.75rem;
-		border: 1px solid var(--color-sfds-grey-l2, #d3d3d3);
-		border-radius: 9999px;
-		background: var(--background, #fff);
-		box-shadow: 0 2px 8px rgb(0 0 0 / 0.12);
-		font-size: 0.8125rem;
-		font-weight: 600;
-	}
-
-	.karl-outline-pill[data-panel-collapsed='true'] {
-		display: flex;
-	}
-
-	.karl-outline-pill button {
-		min-height: 24px;
-		padding: 0.125rem 0.625rem;
-		border: 1px solid currentColor;
-		border-radius: 9999px;
-		background: transparent;
-		color: var(--color-sfds-action, #005ea2);
-		cursor: pointer;
-	}
-
-	@media (max-width: 1024px) {
-		.karl-outline-pill {
-			display: flex;
-		}
-
-		.canvas-row:has(> .karl-outline-pill):not(:has(> :global(.drawer))) {
-			flex-direction: column;
-		}
-
-		.canvas-row:has(> .karl-outline-pill):not(:has(> :global(.drawer))) > .karl-outline-pill {
-			position: static;
-			flex: none;
-			justify-content: space-between;
-			border-width: 0 0 1px;
-			border-radius: 0;
-			box-shadow: none;
-			padding: 0.375rem 0.75rem;
-		}
 	}
 </style>
