@@ -282,22 +282,18 @@
 	}
 
 	// One grid for the column header and every row, so the columns line up.
-	// Signed out there is no status, note or Karl column to show. Keyed on the
+	// Signed out there is no Decision column to show. Keyed on the
 	// LIST's width (`@container`, `@3xl:`), not the viewport's: with the Propose
 	// panel open beside it the list is ~680px on a 1280px screen, and four fixed
 	// columns left the title about 100px.
 	//
 	// There is no Notes column: a note is a glyph beside the page's path, so a
-	// review with no notes is not a column of dashes. The Karl column exists
-	// only once a page is approved, since only an approved page has a
-	// walkthrough to open.
-	const karlColumn = $derived(allPaths.some((p) => statusOf(p) === 'approved'));
+	// review with no notes is not a column of dashes. There is no Karl column
+	// either: an approved page's way into the walkthrough sits beside its pill
+	// in the Decision cell, so a review with few approvals is not a column of
+	// blanks.
 	const columns = $derived(
-		!hasReview
-			? '@3xl:grid-cols-[minmax(0,1fr)_9rem]'
-			: karlColumn
-				? '@3xl:grid-cols-[minmax(0,1fr)_9rem_8.5rem_10.5rem]'
-				: '@3xl:grid-cols-[minmax(0,1fr)_9rem_8.5rem]'
+		hasReview ? '@3xl:grid-cols-[minmax(0,1fr)_9rem_11rem]' : '@3xl:grid-cols-[minmax(0,1fr)_9rem]'
 	);
 
 	/** The themes the rail links to: section order only, since title order has no headings. */
@@ -393,6 +389,23 @@
 				<p role="status" class="text-slate-800">{emptyMessage}</p>
 				<Button variant="outline" onclick={clearAll}>Clear search and filters</Button>
 			</div>
+		{:else}
+			<!-- Column labels for the eye, only where the rows are columns (`@3xl`).
+			     Quiet on purpose: small secondary text on white, no band, so they
+			     name the columns without competing with the theme headings. Each
+			     row's link already carries its template and decision in its name,
+			     so these are hidden from the accessibility tree rather than read
+			     as a stray line. -->
+			<div
+				aria-hidden="true"
+				class="hidden gap-4 border-t border-sfds-grey-l2 px-4 pt-2.5 pb-2 text-[0.75rem] leading-4 font-semibold text-slate-700 sm:px-5 @3xl:grid {columns}"
+			>
+				<span>Page</span>
+				<span>Template</span>
+				{#if hasReview}
+					<span>Decision</span>
+				{/if}
+			</div>
 		{/if}
 
 		{#each visibleState.visible as section (section.id)}
@@ -428,7 +441,6 @@
 						paths={section.shown}
 						{hasReview}
 						{columns}
-						{karlColumn}
 						{titleFor}
 						{statusOf}
 						{metaFor}
@@ -441,7 +453,6 @@
 					paths={section.shown}
 					{hasReview}
 					{columns}
-					{karlColumn}
 					{titleFor}
 					{statusOf}
 					{metaFor}

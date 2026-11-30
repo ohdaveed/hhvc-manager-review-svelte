@@ -359,8 +359,11 @@ describe('landing page', () => {
 		render(Page);
 		const list = within(await screen.findByRole('region', { name: 'All pages' }));
 		await list.findByRole('link', { name: /^About vector control/ });
-		// A fresh review: no Notes or Karl column, no column header row, nothing to mark.
-		expect(list.queryByText('Decision')).toBeNull();
+		// A fresh review: the column labels name Page, Template and Decision. There
+		// is no Notes or Karl column; a note and the Karl link sit inside a row,
+		// and a fresh review has neither.
+		expect(list.getByText('Decision')).toBeTruthy();
+		expect(list.queryByText('Karl')).toBeNull();
 		expect(list.queryByText('Note')).toBeNull();
 		expect(list.queryByRole('link', { name: /^Karl walkthrough/ })).toBeNull();
 
@@ -369,7 +372,12 @@ describe('landing page', () => {
 			row('topic-x--report', 'needs-review')
 		]);
 		expect(await list.findByText('Note')).toBeTruthy();
-		expect(list.getByRole('link', { name: 'Karl walkthrough: About vector control' })).toBeTruthy();
+		// The Karl link sits beside the Approved pill, in the Decision cell.
+		const karl = list.getByRole('link', { name: 'Karl walkthrough: About vector control' });
+		expect(karl.textContent?.trim()).toBe('Karl');
+		expect(karl.parentElement?.querySelector('[data-slot="page-row-badge"]')?.textContent).toBe(
+			'Approved'
+		);
 		expect(list.queryByRole('link', { name: 'Karl walkthrough: Report a problem' })).toBeNull();
 	});
 

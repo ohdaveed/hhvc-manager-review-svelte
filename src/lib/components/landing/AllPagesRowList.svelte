@@ -2,7 +2,6 @@
 	import ArrowRight from '@lucide/svelte/icons/arrow-right';
 	import MessageSquare from '@lucide/svelte/icons/message-square';
 	import { resolve } from '$app/paths';
-	import { Button } from '#lib/components/ui/button/index.js';
 	import { reviewHrefFor } from '#lib/corpus/draftPath.ts';
 	import { WALKTHROUGH_QUERY } from '#lib/karl/walkthroughLink.ts';
 	import { STATUS_LABELS, type ReviewStatus } from '#lib/review/statusLabels.ts';
@@ -11,7 +10,6 @@
 		paths,
 		hasReview,
 		columns,
-		karlColumn,
 		titleFor,
 		statusOf,
 		metaFor,
@@ -21,8 +19,6 @@
 		paths: string[];
 		hasReview: boolean;
 		columns: string;
-		/** Whether the list has a Karl column: only once some page is approved. */
-		karlColumn: boolean;
 		titleFor: (path: string) => string;
 		statusOf: (path: string) => ReviewStatus | undefined;
 		metaFor: (path: string) => { meta: string; tone: 'default' | 'progress' | 'danger' };
@@ -116,12 +112,27 @@
 				{/if}
 				{#if hasReview}
 					{#if s && s !== 'needs-review'}
-						<span
-							aria-hidden="true"
-							data-slot="page-row-badge"
-							class="{pill} justify-self-start font-medium {STATUS_LABELS[s].badge}"
-							>{STATUS_LABELS[s].label}</span
-						>
+						<!-- An approved page carries its way into Karl beside its pill: the
+						     decision is what makes it ready to move, so the two read as one
+						     cell. `?view=walkthrough` is the deep link the review layout
+						     reads. The link's name starts with its visible word (WCAG 2.5.3)
+						     and says which page. -->
+						<span class="inline-flex items-center gap-2 justify-self-start">
+							<span
+								aria-hidden="true"
+								data-slot="page-row-badge"
+								class="{pill} font-medium {STATUS_LABELS[s].badge}">{STATUS_LABELS[s].label}</span
+							>
+							{#if s === 'approved'}
+								<a
+									href="{resolve(reviewHrefFor(path))}{WALKTHROUGH_QUERY}"
+									aria-label="Karl walkthrough: {title}"
+									class="relative z-10 inline-flex min-h-8 items-center gap-1 rounded-[4px] px-1 text-[0.8125rem] font-medium text-sfds-action underline-offset-2 hover:text-sfds-blue-dark hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sfds-black"
+								>
+									Karl<ArrowRight class="size-3.5" aria-hidden="true" />
+								</a>
+							{/if}
+						</span>
 					{:else}
 						<!-- Undecided is the resting state, so it is a word, not a pill:
 						     the pills are then only the decisions, which are what a
@@ -132,24 +143,6 @@
 								class="text-[0.8125rem] leading-[1.125rem] text-sfds-slate-l3"
 								>{STATUS_LABELS[s].label}</span
 							>
-						{:else}
-							<span aria-hidden="true" class="hidden @3xl:block"></span>
-						{/if}
-					{/if}
-					{#if karlColumn}
-						{#if s === 'approved'}
-							<!-- Straight into the walkthrough: `?view=walkthrough` is the
-							     deep link the review layout reads. The name starts with the
-							     visible words (WCAG 2.5.3) and says which page. -->
-							<Button
-								href="{resolve(reviewHrefFor(path))}{WALKTHROUGH_QUERY}"
-								size="sm"
-								aria-label="Karl walkthrough: {title}"
-								class="relative z-10 justify-self-start"
-							>
-								Karl walkthrough
-								<ArrowRight aria-hidden="true" data-icon="inline-end" />
-							</Button>
 						{:else}
 							<span aria-hidden="true" class="hidden @3xl:block"></span>
 						{/if}
