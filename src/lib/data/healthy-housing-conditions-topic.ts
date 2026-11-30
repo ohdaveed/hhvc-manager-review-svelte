@@ -166,31 +166,38 @@ export const healthyHousingTopic = {
 				{ title: 'Guides in other languages', target: 'languageGuides' },
 				{
 					title: 'Prepare your unit for bed bug treatment (PDF)',
-					url: 'https://api.sf.gov/documents/23140/GuidelinesforUnitPreparation_dP56n7G.pdf'
+					url: 'https://api.sf.gov/documents/23140/GuidelinesforUnitPreparation_dP56n7G.pdf',
+					text: 'How tenants get a unit ready for bed bug treatment. Lists help with laundry and large items.'
 				},
 				{
 					title: 'Residential building owner-operator guidelines for vector control',
-					url: 'https://api.sf.gov/documents/52936/R_Residential_Bldg_Owner-Operator_Guidelines_for_Vector_Control_2026_0SYmmSc.html'
+					url: 'https://api.sf.gov/documents/52936/R_Residential_Bldg_Owner-Operator_Guidelines_for_Vector_Control_2026_0SYmmSc.html',
+					text: 'Pest control steps for building owners and managers. Covers bed bugs, rats, mosquitoes, and pigeons.'
 				},
 				{
 					title: 'Pest control reporting form (XLS)',
-					url: 'https://api.sf.gov/documents/23712/PCOReportingForm_2.xls'
+					url: 'https://api.sf.gov/documents/23712/PCOReportingForm_2.xls',
+					text: 'For pest control companies. Report the units you treated for bed bugs each month.'
 				},
 				{
 					title: '16 Steps to a Healthy Home',
-					url: 'https://api.sf.gov/documents/52246/16_Steps_to_a_Healthy_Home.html'
+					url: 'https://api.sf.gov/documents/52246/16_Steps_to_a_Healthy_Home.html',
+					text: 'Simple steps to keep pests and mold out of your home.'
 				},
 				{
 					title: 'Watch a roach-prevention video',
-					url: 'https://www.youtube.com/watch?v=S-aJzCk-rNQ'
+					url: 'https://www.youtube.com/watch?v=S-aJzCk-rNQ',
+					text: 'A 3-minute video with 5 daily steps to keep roaches away.'
 				},
 				{
 					title: 'UC IPM resources for homes and buildings',
-					url: 'https://ipm.ucanr.edu/home-and-landscape/'
+					url: 'https://ipm.ucanr.edu/home-and-landscape/',
+					text: 'University of California guides to pests in homes and gardens. Learn ways to use fewer pesticides.'
 				},
 				{
 					title: 'Environmental Health Branch fee schedule (PDF)',
-					url: 'https://api.sf.gov/documents/17453/Website_Fees_FY25-26_fgM2WjX.pdf'
+					url: 'https://api.sf.gov/documents/17453/Website_Fees_FY25-26_fgM2WjX.pdf',
+					text: 'Environmental Health fees for permits, licenses, and inspections. Covers fiscal year 2025–26. Check for a newer one before you use it.'
 				}
 			]
 		}
