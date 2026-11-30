@@ -43,7 +43,7 @@
 
 ### Tasks
 
-- [ ] **Task 1. Range reading targets.** `parseReadingTarget` in `src/lib/analysis/readability.ts` returns a range's upper bound.
+- [x] **Task 1. Range reading targets.** `parseReadingTarget` in `src/lib/analysis/readability.ts` returns a range's upper bound.
       Tests go in `readability.test.ts`:
       - `'Grade 4–6'`, `'Grade 4-6'` and `'Grade 4 to 6'` → `6`; `'Grade 6'` → `6`; `'Kindergarten'` → `0`; `'Grade 6–25'` → `null`.
       - `analyzeReadability` on the page with slug `sf.gov/information/get-rid-of-cockroaches-without-heavy-pesticides` gives `target: 6` and `targetStatus: 'pass'`. That page is ARI 5 and reads "Above target" today.
