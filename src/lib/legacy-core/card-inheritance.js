@@ -5,16 +5,18 @@
    DESTINATION page's title and description, its title alone, or the card's own
    authored words.
 
-   An ES module with no imports and no DOM dependency. Two callers, by import:
+   An ES module with no imports and no DOM dependency. Three callers, by import:
 
    - `karl-transcript.js`, which tells the editor rebuilding the page which
      card words to type and which Karl fills in from the destination page.
    - `$lib/karl/sitemap.ts`, whose Sitemap view says which card text will not
      appear on SF.gov.
+   - `$lib/karl/cardInheritanceAudit.ts`, whose corpus test fails when a card
+     carries copy Karl will not publish.
 
-   One classifier for both is the point: two readings of the card class would
-   let the transcript and the sitemap disagree about what inherits, invisibly
-   until a reviewer approved copy that cannot ship.
+   One classifier for all three is the point: two readings of the card class
+   would let them disagree about what inherits, invisibly until a reviewer
+   approved copy that cannot ship.
 
    The class is AUTHORED DATA: a section with cards carries `cardClass` in its
    data module, and this reads that field and nothing else. It used to be

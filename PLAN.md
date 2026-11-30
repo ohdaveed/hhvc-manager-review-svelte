@@ -77,7 +77,7 @@
       - A fixture page that now scores lower, or meets its target, fails with "lower the baseline" or "remove it".
       - The plain-language error set must equal the fixture exactly.
       Generate the fixture from the first failing run (20 reading entries once Task 1 is in), not by hand. Document it in `CLAUDE.md` beside the other ratchets.
-- [ ] **Task 5. Card inheritance audit.** Add `src/lib/karl/cardInheritanceAudit.ts` with `auditCardInheritance(pages, byKey): CardFinding[]`, where `CardFinding = { slug; section: number; card: number; rule; detail }`. The rules are:
+- [x] **Task 5. Card inheritance audit.** (Done: the corpus test is green, and a second test retitles one real inherited card in a copy and expects exactly one finding, so the green is not vacuous.) Add `src/lib/karl/cardInheritanceAudit.ts` with `auditCardInheritance(pages, byKey): CardFinding[]`, where `CardFinding = { slug; section: number; card: number; rule; detail }`. The rules are:
       - `title-only-has-text`, for any title-only card, internal or external.
       - `inherits-internal-has-text`.
       - `title-differs-from-destination`, for internal cards in either class, compared after trimming.
