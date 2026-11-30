@@ -1,4 +1,5 @@
 import { createClient } from '@supabase/supabase-js';
+// svelte-doctor-ignore-next-line no-public-env-secrets -- Supabase anon key is intentionally public (RLS-protected)
 import { SVELTE_PUBLIC_SUPABASE_URL, SVELTE_PUBLIC_SUPABASE_ANON_KEY } from '$env/static/public';
 
 // Initialize the Supabase client
@@ -10,6 +11,7 @@ export const supabase = createClient(SVELTE_PUBLIC_SUPABASE_URL, SVELTE_PUBLIC_S
  * only ever valid against a Postgres running on this machine.
  */
 const DEV_USER_EMAIL = 'demo@hhvc.local';
+// svelte-doctor-ignore-next-line no-secrets -- local-only dev fixture stripped in production builds
 const DEV_USER_PASSWORD = 'dev-local-only';
 
 let devSignIn: Promise<void> | null = null;
@@ -43,10 +45,12 @@ export async function ensureDevSession(): Promise<void> {
 		});
 
 		if (error) {
-			console.warn(
-				`Dev auto sign-in failed (${error.message}). ` +
-					'Run `supabase db reset` to apply supabase/seed.sql, or sign in manually.'
-			);
+			if (import.meta.env.DEV) {
+				console.warn(
+					`Dev auto sign-in failed (${error.message}). ` +
+						'Run `supabase db reset` to apply supabase/seed.sql, or sign in manually.'
+				);
+			}
 			// Allow a later mount to retry rather than caching the failure.
 			devSignIn = null;
 		}

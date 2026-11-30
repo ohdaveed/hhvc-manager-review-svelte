@@ -2,7 +2,7 @@ import { deriveFieldKey } from '$lib/corpus/fieldKey';
 import { markdownLinksIn } from '$lib/corpus/markdown';
 import { entryText } from '$lib/corpus/fieldResolver';
 
-export type LinkTargetKind = 'external' | 'internal';
+type LinkTargetKind = 'external' | 'internal';
 
 export type LinkTarget = {
 	id: string;

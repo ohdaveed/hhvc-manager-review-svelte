@@ -98,26 +98,25 @@
 		return () => (pageStore.rethinkTabOpen = false);
 	});
 
-	const liveRecord = $derived(fieldCopy.liveRow(page?.id));
-
 	// The Fix badge: the synced page checks that have not passed. It counted
 	// the Checks tool's own findings until that tool became Reading Level and
 	// Link Targets, which measure and list rather than pass or fail. `null`
 	// with no row to read, so nothing is claimed about a page not in the review.
-	const openIssues = $derived(
-		liveRecord
-			? Object.values(liveRecord.page_checks ?? {}).filter(
-					(check) => (check as PageCheck).status !== 'pass'
-				).length
-			: null
-	);
-
 	// The Notes badge: a tick once there is feedback, a warning while a page is
 	// being sent back without any.
-	const hasNotes = $derived((liveRecord?.manager_notes ?? '').trim() !== '');
-	const missingNote = $derived(
-		!hasNotes && (liveRecord?.status === 'revise' || liveRecord?.status === 'blocked')
-	);
+	function summarizeLiveRecord(record: ReturnType<typeof fieldCopy.liveRow>) {
+		if (!record) return { openIssues: null, hasNotes: false, missingNote: false };
+		let issues = 0;
+		for (const check of Object.values(record.page_checks ?? {})) {
+			if ((check as PageCheck).status !== 'pass') issues++;
+		}
+		const notesPresent = (record.manager_notes ?? '').trim() !== '';
+		const noteMissing =
+			!notesPresent && (record.status === 'revise' || record.status === 'blocked');
+		return { openIssues: issues, hasNotes: notesPresent, missingNote: noteMissing };
+	}
+
+	const recordSummary = $derived(summarizeLiveRecord(fieldCopy.liveRow(page?.id)));
 
 	async function writeFeedback() {
 		activeTab = 'notes';
@@ -159,19 +158,19 @@
 			>
 				<Tabs.Trigger value="fix" class={TRIGGER}>
 					Fix
-					{#if openIssues}
+					{#if recordSummary.openIssues}
 						<span class="{BADGE} {WARN}">
-							{openIssues}<span class="sr-only"> to fix</span>
+							{recordSummary.openIssues}<span class="sr-only"> to fix</span>
 						</span>
 					{/if}
 				</Tabs.Trigger>
 				<Tabs.Trigger value="notes" class={TRIGGER}>
 					Notes
-					{#if hasNotes}
+					{#if recordSummary.hasNotes}
 						<span class="{BADGE} {NEUTRAL}">
 							<span aria-hidden="true">✓</span><span class="sr-only">written</span>
 						</span>
-					{:else if missingNote}
+					{:else if recordSummary.missingNote}
 						<span class="{BADGE} {WARN}">
 							<span aria-hidden="true">!</span><span class="sr-only">needed</span>
 						</span>
@@ -250,7 +249,7 @@
 		{/if}
 	</Tabs.Content>
 	<Tabs.Content value="notes" class="min-h-0 flex-1 overflow-y-auto">
-		<NotesPanel pageData={page} {openIssues} />
+		<NotesPanel pageData={page} openIssues={recordSummary.openIssues} />
 	</Tabs.Content>
 	<Tabs.Content value="karl" class="min-h-0 flex-1 overflow-y-auto">
 		<KarlPanel pageId={page?.id} {pageData} views={karlViews} />

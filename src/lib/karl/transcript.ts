@@ -37,7 +37,7 @@ import type { ReviewRecord } from './reviewRecord';
    its own vocabulary, so entries stay loose rather than being re-modelled here.
    `any` rather than `unknown` for the same reason `fieldResolver.ts` gives. */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-export type TranscriptEntry = Record<string, any>;
+type TranscriptEntry = Record<string, any>;
 
 export type Transcript = {
 	type: string;

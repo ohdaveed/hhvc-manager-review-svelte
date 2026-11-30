@@ -84,6 +84,18 @@
 	}
 </script>
 
+{#snippet selectOption(option: SelectOption | SelectGroup)}
+	{#if isGroup(option)}
+		<optgroup label={option.group}>
+			{#each option.options as child (child.value)}
+				<option value={child.value} disabled={child.disabled}>{child.label}</option>
+			{/each}
+		</optgroup>
+	{:else}
+		<option value={option.value} disabled={option.disabled}>{option.label}</option>
+	{/if}
+{/snippet}
+
 <div class="ds-field flex flex-col gap-2 {className}" class:is-disabled={disabled}>
 	<label for={uid} class="ds-label text-base leading-6 font-bold">
 		{label}{#if required}<span class="ds-req" aria-hidden="true"> *</span>{/if}
@@ -93,6 +105,7 @@
 		<span id={helpId} class="ds-help text-sm leading-5">{help}</span>
 	{/if}
 
+	<!-- svelte-doctor-ignore-next-line input-without-label -- paired via <label for={uid}> above -->
 	<select
 		id={uid}
 		{name}
@@ -108,15 +121,7 @@
 	>
 		<option value="" disabled selected={!value}>{placeholder}</option>
 		{#each options as option, i (i)}
-			{#if isGroup(option)}
-				<optgroup label={option.group}>
-					{#each option.options as child (child.value)}
-						<option value={child.value} disabled={child.disabled}>{child.label}</option>
-					{/each}
-				</optgroup>
-			{:else}
-				<option value={option.value} disabled={option.disabled}>{option.label}</option>
-			{/if}
+			{@render selectOption(option)}
 		{/each}
 	</select>
 

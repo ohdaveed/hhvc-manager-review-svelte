@@ -20,7 +20,7 @@ export type DraftPage = {
 };
 
 /** A `drafting` row untouched this long was abandoned (tab closed, function killed). */
-export const DRAFT_STALE_MS = 90_000;
+const DRAFT_STALE_MS = 90_000;
 
 export const draftsStore = writable<DraftPage[]>([]);
 /**

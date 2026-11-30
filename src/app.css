@@ -311,19 +311,19 @@ input[type='checkbox'] {
    sat on the first line of copy -- the text under review. It now sits fully
    above the ring, and the host gets the room to hold it.
    --------------------------------------------------------------------------- */
-#mockPage .edit-target {
+.mock-page .edit-target {
 	padding: 0;
 }
-#mockPage .edit-target:hover {
+.mock-page .edit-target:hover {
 	box-shadow: 0 0 0 6px rgb(237 244 247 / 0.6);
 }
-#mockPage .edit-target-selected,
-#mockPage .edit-target-selected:hover {
+.mock-page .edit-target-selected,
+.mock-page .edit-target-selected:hover {
 	box-shadow:
 		0 0 0 6px var(--color-sfds-blue-l1),
 		0 0 0 8px var(--color-sfds-action);
 }
-#mockPage [data-sidebar-highlight='true'] {
+.mock-page [data-sidebar-highlight='true'] {
 	border-radius: 4px;
 	box-shadow:
 		0 0 0 6px var(--color-sfds-blue-l1),
@@ -331,53 +331,53 @@ input[type='checkbox'] {
 }
 /* A light stop first, so the dark ring reads against any ground. A focused,
    selected field keeps its tint under the dark ring: still obviously both. */
-#mockPage .edit-target:focus-visible {
+.mock-page .edit-target:focus-visible {
 	box-shadow:
 		0 0 0 6px var(--color-site-surface),
 		0 0 0 8px var(--color-sfds-black);
 }
-#mockPage .edit-target-selected:focus-visible {
+.mock-page .edit-target-selected:focus-visible {
 	box-shadow:
 		0 0 0 6px var(--color-sfds-blue-l1),
 		0 0 0 8px var(--color-sfds-black);
 }
-#mockPage .edit-target-badge {
+.mock-page .edit-target-badge {
 	top: -30px;
 	left: -8px;
 }
-/* Doubled class: `#mockPage .page-summary p` (1,1,1)
-   zero the margin otherwise, and the badge lands on the line above. */
-#mockPage .edit-target-host.edit-target-host {
+/* Tripled class: beats component-scoped `:global(.mock-page) .scope :global(el)` (0,3,1)
+   that would otherwise zero the margin and leave the badge on the line above. */
+.mock-page .edit-target-host.edit-target-host.edit-target-host {
 	margin-top: 2rem;
 }
 /* A callout's title and text are inline (they run on), so the host margin
    above cannot open room, and on a phone the "i" glyph sits right where a
    left-anchored badge lands. Anchored right, it clears the glyph. */
-#mockPage .callout .edit-target-badge {
+.mock-page .callout .edit-target-badge {
 	right: -8px;
 	left: auto;
 }
 /* A selected button shows its URL beside it. Room opened on the button alone
    left the URL level with the badge, so the whole row takes the room. */
-#mockPage .button-block .edit-target-host.edit-target-host {
+.mock-page .button-block .edit-target-host.edit-target-host.edit-target-host {
 	margin-top: 0;
 }
-#mockPage .button-block:has(.edit-target-badge) {
+.mock-page .button-block:has(.edit-target-badge) {
 	padding-top: 2rem;
 }
 /* The URL always takes its own line. Beside the button, a long one wrapped
    unpredictably: its badge covered the button, or ran off a phone frame.
    Selected, the row gap opens to hold its badge. */
-#mockPage .button-block-url {
+.mock-page .button-block-url {
 	flex-basis: 100%;
 }
-#mockPage .button-block:has(.button-block-url .edit-target-badge) {
+.mock-page .button-block:has(.button-block-url .edit-target-badge) {
 	padding-top: 0;
 	row-gap: 2.5rem;
 }
 /* A badge is wider than a 3-column link-grid cell and spilled over the
    neighbouring column. Capped to the cell; its leading number stays visible. */
-#mockPage .link-grid-cell .edit-target-badge {
+.mock-page .link-grid-cell .edit-target-badge {
 	max-width: calc(100% + 16px);
 	overflow: hidden;
 	text-overflow: ellipsis;
@@ -583,7 +583,7 @@ input[type='checkbox'] {
 	}
 }
 
-#mockPage {
+.mock-page {
 	container: mockup / inline-size;
 	color: var(--color-site-ink);
 	font-family: var(--site-font-body);
@@ -889,22 +889,22 @@ input[type='checkbox'] {
    deliberate departure from live sf.gov asked for on 2026-11-27 so the body
    copy reads larger in review. Drop the `* 1.25` to return to live's 7 of 12. */
 @container mockup (min-width: 800px) {
-	#mockPage :is(.what-to-know, .page-content) {
+	.mock-page :is(.what-to-know, .page-content) {
 		max-width: calc(((min(100cqi, 1076px) + 28px) * 7 / 12 - 28px) * 1.25);
 	}
-	#mockPage h1 {
+	.mock-page h1 {
 		font-size: 2.875rem;
 		line-height: 3.5rem;
 	}
-	#mockPage h2 {
+	.mock-page h2 {
 		font-size: 2.5rem;
 		line-height: 3.25rem;
 	}
-	#mockPage .page-summary {
+	.mock-page .page-summary {
 		font-size: 1.5rem;
 		line-height: 2rem;
 	}
-	#mockPage .steps-block-title {
+	.mock-page .steps-block-title {
 		font-size: 2rem;
 		line-height: 2.75rem;
 	}
@@ -915,7 +915,7 @@ input[type='checkbox'] {
    width matches exactly; 700px puts the Tablet preset (~712px) on the
    gutter side and the Phone preset on the stacked side, as on live. */
 @container mockup (min-width: 700px) {
-	#mockPage .callout {
+	.mock-page .callout {
 		flex-direction: row;
 	}
 }
@@ -1211,11 +1211,11 @@ input[type='checkbox'] {
    size. The mockup copy itself keeps the preview scale: it is the page. */
 /* Present: the page as it would appear on SF.gov, so the review controls that
    sit inside the mockup go. The edit targets stay -- they draw nothing at rest. */
-#mockPage[data-presenting] .page-section-chrome {
+.mock-page[data-presenting] .page-section-chrome {
 	display: none;
 }
 
-#mockPage :is(.karl-chip, .karl-outline-summary, .rethink-section, [data-edit-expired]) {
+.mock-page :is(.karl-chip, .karl-outline-summary, .rethink-section, [data-edit-expired]) {
 	zoom: calc(1 / var(--fit-scale, 1));
 }
 
@@ -1257,11 +1257,11 @@ input[type='checkbox'] {
    and Cost/Time boxes; the corpus models neither, so every step here is a
    numbered one. The queries read #mockPage's content box: 830-882px at
    Desktop, 710px at Tablet, 348px at Phone. */
-#mockPage [data-page-type='Step by step'] .steps-block {
+.mock-page [data-page-type='Step by step'] .steps-block {
 	gap: 0;
 	margin: 40px 0;
 }
-#mockPage [data-page-type='Step by step'] .steps-block-item {
+.mock-page [data-page-type='Step by step'] .steps-block-item {
 	position: relative;
 	isolation: isolate;
 	display: grid;
@@ -1270,13 +1270,13 @@ input[type='checkbox'] {
 	align-content: start;
 	padding-bottom: 52px;
 }
-#mockPage [data-page-type='Step by step'] .steps-block-item > * {
+.mock-page [data-page-type='Step by step'] .steps-block-item > * {
 	grid-column: 1 / -1;
 }
-#mockPage [data-page-type='Step by step'] .steps-block-item > :last-child {
+.mock-page [data-page-type='Step by step'] .steps-block-item > :last-child {
 	margin-bottom: 0;
 }
-#mockPage [data-page-type='Step by step'] .steps-block-item::before {
+.mock-page [data-page-type='Step by step'] .steps-block-item::before {
 	content: counter(step);
 	z-index: 1;
 	display: flex;
@@ -1295,7 +1295,7 @@ input[type='checkbox'] {
 	font-weight: 600;
 	line-height: 32px;
 }
-#mockPage [data-page-type='Step by step'] .steps-block-title {
+.mock-page [data-page-type='Step by step'] .steps-block-title {
 	display: flex;
 	grid-row: 1;
 	grid-column: 2;
@@ -1306,27 +1306,27 @@ input[type='checkbox'] {
 	font-weight: 500;
 	line-height: 28px;
 }
-#mockPage [data-page-type='Step by step'] .steps-block-title::before {
+.mock-page [data-page-type='Step by step'] .steps-block-title::before {
 	content: none;
 }
-#mockPage [data-page-type='Step by step'] .steps-block-item p {
+.mock-page [data-page-type='Step by step'] .steps-block-item p {
 	margin-bottom: 20px;
 }
 
 @container mockup (min-width: 600px) {
 	/* Live insets the step column from the right by the same 17px the line
 	   sits in from the left. */
-	#mockPage [data-page-type='Step by step'] .steps-block-item {
+	.mock-page [data-page-type='Step by step'] .steps-block-item {
 		margin-left: -2px;
 		padding-right: 17px;
 	}
-	#mockPage [data-page-type='Step by step'] .steps-block-item > * {
+	.mock-page [data-page-type='Step by step'] .steps-block-item > * {
 		grid-column: 2;
 	}
-	#mockPage [data-page-type='Step by step'] .steps-block-item::before {
+	.mock-page [data-page-type='Step by step'] .steps-block-item::before {
 		align-self: start;
 	}
-	#mockPage [data-page-type='Step by step'] .steps-block-item::after {
+	.mock-page [data-page-type='Step by step'] .steps-block-item::after {
 		content: '';
 		position: absolute;
 		top: 0;
@@ -1334,10 +1334,10 @@ input[type='checkbox'] {
 		left: 19px;
 		border-left: 2px solid #6ababf;
 	}
-	#mockPage [data-page-type='Step by step'] .steps-block-item:last-child::after {
+	.mock-page [data-page-type='Step by step'] .steps-block-item:last-child::after {
 		content: none;
 	}
-	#mockPage [data-page-type='Step by step'] .steps-block-title {
+	.mock-page [data-page-type='Step by step'] .steps-block-title {
 		align-items: flex-start;
 		min-height: 0;
 		margin-bottom: 28px;
@@ -1347,27 +1347,27 @@ input[type='checkbox'] {
 @container mockup (min-width: 800px) {
 	/* The timeline is wider than the 7/12 reading column it sits in: 76px of
 	   circle and gap plus a 623px copy column. */
-	#mockPage [data-page-type='Step by step'] .steps-block {
+	.mock-page [data-page-type='Step by step'] .steps-block {
 		width: min(699px, 100cqi);
 	}
-	#mockPage [data-page-type='Step by step'] .steps-block-item {
+	.mock-page [data-page-type='Step by step'] .steps-block-item {
 		grid-template-columns: 60px minmax(0, 1fr);
 		margin-left: -4px;
 		padding-right: 0;
 	}
-	#mockPage [data-page-type='Step by step'] .steps-block-item > :not(.steps-block-title) {
+	.mock-page [data-page-type='Step by step'] .steps-block-item > :not(.steps-block-title) {
 		max-width: 623px;
 	}
-	#mockPage [data-page-type='Step by step'] .steps-block-item::before {
+	.mock-page [data-page-type='Step by step'] .steps-block-item::before {
 		width: 60px;
 		height: 60px;
 		font-size: 32px;
 		line-height: 44px;
 	}
-	#mockPage [data-page-type='Step by step'] .steps-block-item::after {
+	.mock-page [data-page-type='Step by step'] .steps-block-item::after {
 		left: 29px;
 	}
-	#mockPage [data-page-type='Step by step'] .steps-block-title {
+	.mock-page [data-page-type='Step by step'] .steps-block-title {
 		font-size: 24px;
 		line-height: 32px;
 	}
@@ -1386,12 +1386,12 @@ input[type='checkbox'] {
    - Services sections sit on a full-bleed #F7F8F8 band, padded 40/28/20px
      top and bottom by step. Adjacent Services sections merge into one band,
      as live's "Services" and "More services" share one. */
-#mockPage [data-page-type='Topic'] .cards-block {
+.mock-page [data-page-type='Topic'] .cards-block {
 	display: block;
 	margin: 20px 0 0;
 	padding-left: 0;
 }
-#mockPage [data-page-type='Topic'] .cards-block-item {
+.mock-page [data-page-type='Topic'] .cards-block-item {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr) 26px;
 	column-gap: 12px;
@@ -1401,15 +1401,15 @@ input[type='checkbox'] {
 	border-bottom: 1px solid #c9caca;
 	border-radius: 0;
 }
-#mockPage [data-page-type='Topic'] .cards-block-item:last-child {
+.mock-page [data-page-type='Topic'] .cards-block-item:last-child {
 	margin-bottom: 0;
 	padding-bottom: 0;
 	border-bottom: 0;
 }
-#mockPage [data-page-type='Topic'] .cards-block-item > * {
+.mock-page [data-page-type='Topic'] .cards-block-item > * {
 	grid-column: 1;
 }
-#mockPage [data-page-type='Topic'] .cards-block-title {
+.mock-page [data-page-type='Topic'] .cards-block-title {
 	margin: 0;
 	color: var(--color-site-action);
 	font-family: var(--site-font-body);
@@ -1418,17 +1418,17 @@ input[type='checkbox'] {
 	line-height: 24px;
 	text-decoration: underline;
 }
-#mockPage [data-page-type='Topic'] .cards-block-item p {
+.mock-page [data-page-type='Topic'] .cards-block-item p {
 	margin: 8px 0 0;
 }
-#mockPage [data-page-type='Topic'] .cards-block-arrow {
+.mock-page [data-page-type='Topic'] .cards-block-arrow {
 	display: flex;
 	grid-row: 1;
 	grid-column: 2;
 	justify-content: flex-end;
 	color: var(--color-site-action);
 }
-#mockPage [data-page-type='Topic'] .page-section[data-component='services'] {
+.mock-page [data-page-type='Topic'] .page-section[data-component='services'] {
 	padding-block: 20px;
 	background: #f7f8f8;
 	box-shadow: 0 0 0 100vmax #f7f8f8;
@@ -1436,24 +1436,24 @@ input[type='checkbox'] {
 }
 
 @container mockup (min-width: 600px) {
-	#mockPage [data-page-type='Topic'] .page-section[data-component='services'] {
+	.mock-page [data-page-type='Topic'] .page-section[data-component='services'] {
 		padding-block: 28px;
 	}
 }
 
 @container mockup (min-width: 800px) {
-	#mockPage [data-page-type='Topic'] .cards-block {
+	.mock-page [data-page-type='Topic'] .cards-block {
 		width: min(730px, 100cqi);
 	}
-	#mockPage [data-page-type='Topic'] .cards-block-item {
+	.mock-page [data-page-type='Topic'] .cards-block-item {
 		margin-bottom: 24px;
 		padding-bottom: 24px;
 	}
-	#mockPage [data-page-type='Topic'] .cards-block-item:last-child {
+	.mock-page [data-page-type='Topic'] .cards-block-item:last-child {
 		margin-bottom: 0;
 		padding-bottom: 0;
 	}
-	#mockPage [data-page-type='Topic'] .page-section[data-component='services'] {
+	.mock-page [data-page-type='Topic'] .page-section[data-component='services'] {
 		padding-block: 40px;
 	}
 }
@@ -1474,59 +1474,59 @@ input[type='checkbox'] {
 
    Live's hero photo and department logo are not drawn: both are assets the
    department supplies, and the mockup has neither. */
-#mockPage [data-page-type='About us'] .page-content {
+.mock-page [data-page-type='About us'] .page-content {
 	max-width: none;
 }
-#mockPage [data-page-type='About us'] .page-title::after,
-#mockPage [data-page-type='About us'] .page-section > h2::after {
+.mock-page [data-page-type='About us'] .page-title::after,
+.mock-page [data-page-type='About us'] .page-section > h2::after {
 	content: '';
 	display: block;
 	height: 4px;
 	background: #b64a00;
 }
-#mockPage [data-page-type='About us'] .page-title::after {
+.mock-page [data-page-type='About us'] .page-title::after {
 	width: 46px;
 	margin-top: 12px;
 }
-#mockPage [data-page-type='About us'] .page-section > h2 {
+.mock-page [data-page-type='About us'] .page-section > h2 {
 	margin-bottom: 28px;
 }
-#mockPage [data-page-type='About us'] .page-section > h2::after {
+.mock-page [data-page-type='About us'] .page-section > h2::after {
 	width: 36px;
 	margin-top: 8px;
 }
-#mockPage [data-page-type='About us'] .page-section + .page-section {
+.mock-page [data-page-type='About us'] .page-section + .page-section {
 	margin-top: 40px;
 }
-#mockPage [data-page-type='About us'] .about-back {
+.mock-page [data-page-type='About us'] .about-back {
 	display: flex;
 	align-items: center;
 	gap: 4px;
 	margin: 20px 0 40px;
 	color: var(--color-site-action-fill);
 }
-#mockPage [data-page-type='About us'] .about-back svg {
+.mock-page [data-page-type='About us'] .about-back svg {
 	flex: none;
 	color: var(--color-site-focus);
 }
-#mockPage [data-page-type='About us'] .about-back span {
+.mock-page [data-page-type='About us'] .about-back span {
 	text-decoration: underline;
 	text-underline-offset: 3px;
 }
-#mockPage [data-page-type='About us'] .cards-block {
+.mock-page [data-page-type='About us'] .cards-block {
 	display: block;
 	margin: 0;
 	padding-left: 0;
 }
-#mockPage [data-page-type='About us'] .cards-block-item {
+.mock-page [data-page-type='About us'] .cards-block-item {
 	margin: 40px 0 0;
 	padding: 0;
 	border: 0;
 }
-#mockPage [data-page-type='About us'] .cards-block-item:first-child {
+.mock-page [data-page-type='About us'] .cards-block-item:first-child {
 	margin-top: 0;
 }
-#mockPage [data-page-type='About us'] .cards-block-title {
+.mock-page [data-page-type='About us'] .cards-block-title {
 	margin: 0;
 	color: var(--color-site-action);
 	font-family: var(--site-font-body);
@@ -1535,35 +1535,35 @@ input[type='checkbox'] {
 	line-height: 24px;
 	text-decoration: underline;
 }
-#mockPage [data-page-type='About us'] .cards-block-item p {
+.mock-page [data-page-type='About us'] .cards-block-item p {
 	margin: 12px 0 0;
 }
 
 @container mockup (min-width: 600px) {
-	#mockPage [data-page-type='About us'] .page-title::after {
+	.mock-page [data-page-type='About us'] .page-title::after {
 		width: 54px;
 	}
-	#mockPage [data-page-type='About us'] .page-section > h2::after {
+	.mock-page [data-page-type='About us'] .page-section > h2::after {
 		width: 42px;
 	}
-	#mockPage [data-page-type='About us'] .page-section + .page-section {
+	.mock-page [data-page-type='About us'] .page-section + .page-section {
 		margin-top: 60px;
 	}
 }
 
 @container mockup (min-width: 800px) {
-	#mockPage [data-page-type='About us'] .page-title::after {
+	.mock-page [data-page-type='About us'] .page-title::after {
 		width: 58px;
 		margin-top: 16px;
 	}
-	#mockPage [data-page-type='About us'] .page-section > h2::after {
+	.mock-page [data-page-type='About us'] .page-section > h2::after {
 		width: 52px;
 		margin-top: 12px;
 	}
-	#mockPage [data-page-type='About us'] .about-back {
+	.mock-page [data-page-type='About us'] .about-back {
 		margin-top: 24px;
 	}
-	#mockPage [data-page-type='About us'] .cards-block-title {
+	.mock-page [data-page-type='About us'] .cards-block-title {
 		font-size: 20px;
 		line-height: 28px;
 	}

@@ -1,4 +1,6 @@
 import { describe, it, expect } from 'vitest';
+import { allPages } from '$lib/data';
+import { analyzeReadability } from './index';
 import { normalizeForReadability, parseReadingTarget, scoreReadability } from './readability';
 
 describe('normalizeForReadability', () => {
@@ -110,6 +112,31 @@ describe('parseReadingTarget', () => {
 
 	it('rejects an out-of-range grade', () => {
 		expect(parseReadingTarget('Grade 99')).toBeNull();
+	});
+
+	// Five corpus pages declare a range. Taking the first number judged them
+	// against the LOW end, so a page inside its own range read as above it.
+	it('reads a range as its upper bound, however the range is written', () => {
+		expect(parseReadingTarget('Grade 4–6')).toBe(6);
+		expect(parseReadingTarget('Grade 4-6')).toBe(6);
+		expect(parseReadingTarget('Grade 4 to 6')).toBe(6);
+	});
+
+	it('rejects a range whose upper bound is out of range', () => {
+		expect(parseReadingTarget('Grade 6–25')).toBeNull();
+	});
+});
+
+describe('analyzeReadability against a range target', () => {
+	it('passes a page that scores inside its declared range', () => {
+		const page = allPages.find(
+			(p) => p.slug === 'sf.gov/information/get-rid-of-cockroaches-without-heavy-pesticides'
+		);
+		expect(page?.reading).toBe('Grade 4–6');
+		const result = analyzeReadability(page as never);
+		expect(result.target).toBe(6);
+		expect(result.readability.score).toBeLessThanOrEqual(6);
+		expect(result.targetStatus).toBe('pass');
 	});
 });
 

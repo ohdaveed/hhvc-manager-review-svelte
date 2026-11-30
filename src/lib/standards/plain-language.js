@@ -1,7 +1,9 @@
-// eslint-disable-next-line @typescript-eslint/ban-ts-comment -- vendored untyped JS; see README.md here
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment -- vendored untyped JS, kept diffable against upstream
 // @ts-nocheck
 // Vendored from HHVC_manager_review_current_tool_package/js/standards/plain-language.js @ 4179136.
 // Converted CommonJS -> ESM mechanically; keep it diffable against the source.
+// Lives outside $lib/server (where the rest of the AI vendor tree is) because the
+// Analysis panel runs it in the browser, and SvelteKit bars client imports from there.
 /* Deterministic plain-language and scannability scoring for HHVC page copy.
 
    Every rule here encodes a written standard, not a preference. The primary
