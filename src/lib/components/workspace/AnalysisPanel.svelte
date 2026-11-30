@@ -2,6 +2,9 @@
 	import { Button } from '$lib/components/ui/button/index.js';
 	import { analyzeReadability, SFGOV_READING_GUIDELINE } from '$lib/analysis';
 	import { extractLinkTargets } from '$lib/analysis/linkTargets';
+	import { plainLanguageFindings } from '$lib/analysis/plainLanguage';
+	import CircleAlert from '@lucide/svelte/icons/circle-alert';
+	import Info from '@lucide/svelte/icons/info';
 	import { pagesByKey } from '$lib/data';
 	import { pageStore } from '$lib/stores/pageData.svelte';
 
@@ -22,6 +25,10 @@
 	});
 
 	const analysis = $derived(page ? analyzeReadability(page as never) : null);
+	// ~2 ms on the longest corpus page, so it reruns on every keystroke undebounced.
+	const plain = $derived(page ? plainLanguageFindings(page as never) : null);
+	/** Offenders listed per check before the rest are counted instead. */
+	const OFFENDERS_SHOWN = 5;
 
 	function countLinkKinds(list: ReturnType<typeof extractLinkTargets>) {
 		let external = 0;
@@ -117,6 +124,92 @@
 					</div>
 				{/if}
 			</section>
+
+			<!-- Plain language card -->
+			{#if plain}
+				<section
+					class="overflow-hidden rounded-lg border border-border bg-background"
+					aria-labelledby="analysis-plain-language"
+				>
+					<div class="p-4">
+						<h2 id="analysis-plain-language" class="text-sm font-semibold text-sfds-black">
+							Plain language
+						</h2>
+						{#if !plain.measured}
+							<p class="mt-2 text-xs text-sfds-slate-l3">Not enough text on this page to check.</p>
+						{:else if plain.failing.length === 0}
+							<p class="mt-2 text-xs text-sfds-slate-l3">
+								All {plain.passedCount} checks pass.
+							</p>
+						{:else}
+							<p class="mt-2 text-xs text-sfds-slate-l3">
+								{plain.passedCount} of {plain.passedCount + plain.failing.length} checks pass.
+							</p>
+						{/if}
+					</div>
+					{#if plain.measured && plain.failing.length > 0}
+						<ul
+							class="divide-y divide-border border-t border-border"
+							aria-label="Plain language issues"
+						>
+							{#each plain.failing as finding (finding.id)}
+								<li class="px-4 py-3">
+									<div class="flex flex-wrap items-center gap-2">
+										<span
+											class="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[0.6875rem] font-semibold {finding.severity ===
+											'error'
+												? 'bg-sfds-amber-l1 text-sfds-amber'
+												: 'bg-muted text-sfds-slate-l3'}"
+										>
+											{#if finding.severity === 'error'}
+												<CircleAlert class="size-3" aria-hidden="true" />
+												Must fix
+											{:else}
+												<Info class="size-3" aria-hidden="true" />
+												Advice
+											{/if}
+										</span>
+										<span class="text-sm font-medium text-sfds-black">{finding.label}</span>
+									</div>
+									<p class="mt-1 text-xs text-sfds-black">{finding.detail}</p>
+									<p class="mt-0.5 text-[0.6875rem] text-sfds-slate-l3">{finding.citation}</p>
+									{#if finding.offenders.length > 0}
+										<ul class="mt-2 space-y-1.5">
+											{#each finding.offenders.slice(0, OFFENDERS_SHOWN) as offender, i (i)}
+												<li class="flex items-start justify-between gap-2">
+													<span class="min-w-0 flex-1 text-xs text-sfds-black">
+														“{offender.text}”
+														{#if offender.note}
+															<span class="text-sfds-slate-l3">· {offender.note}</span>
+														{/if}
+													</span>
+													{#if offender.fieldId}
+														{@const fieldId = offender.fieldId}
+														<Button
+															variant="outline"
+															size="sm"
+															class="h-7 flex-none px-2.5 text-xs"
+															aria-label="Inspect “{offender.text}”"
+															onclick={() => pageStore.highlightTarget('field', fieldId)}
+														>
+															Inspect
+														</Button>
+													{/if}
+												</li>
+											{/each}
+										</ul>
+										{#if finding.offenders.length > OFFENDERS_SHOWN}
+											<p class="mt-1.5 text-xs text-sfds-slate-l3">
+												{finding.offenders.length - OFFENDERS_SHOWN} more on this page.
+											</p>
+										{/if}
+									{/if}
+								</li>
+							{/each}
+						</ul>
+					{/if}
+				</section>
+			{/if}
 
 			<!-- Link targets card -->
 			<section
