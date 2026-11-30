@@ -1,12 +1,16 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import { Button } from '$lib/components/ui/button/index.js';
-	import { Textarea } from '$lib/components/ui/textarea/index.js';
-	import { MAX_DESCRIPTION_CHARS, reviewHrefFor } from '$lib/corpus/draftPath';
-	import { composeDraftRequest, TEMPLATE_CHOICES, type TemplateChoice } from '$lib/landing/propose';
-	import { PAGE_GROUPS } from '$lib/landing/groups';
-	import { createDraft, draftsStore } from '$lib/stores/draftPages';
-	import { sessionStore } from '$lib/stores/session.svelte';
+	import { Button } from '#lib/components/ui/button/index.js';
+	import { Textarea } from '#lib/components/ui/textarea/index.js';
+	import { MAX_DESCRIPTION_CHARS, reviewHrefFor } from '#lib/corpus/draftPath.ts';
+	import {
+		composeDraftRequest,
+		TEMPLATE_CHOICES,
+		type TemplateChoice
+	} from '#lib/landing/propose.ts';
+	import { PAGE_GROUPS } from '#lib/landing/groups.ts';
+	import { createDraft, draftsStore } from '#lib/stores/draftPages.ts';
+	import { sessionStore } from '#lib/stores/session.svelte.ts';
 
 	let {
 		onCancel

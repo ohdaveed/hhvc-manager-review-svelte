@@ -8,9 +8,9 @@
 	 * depended on a rail. The shortcut switch sat under the decision, on screen
 	 * on every page, for a choice made once.
 	 */
-	import { Separator } from '$lib/components/ui/separator/index.js';
-	import { sessionStore } from '$lib/stores/session.svelte';
-	import { pageStore } from '$lib/stores/pageData.svelte';
+	import { Separator } from '#lib/components/ui/separator/index.js';
+	import { sessionStore } from '#lib/stores/session.svelte.ts';
+	import { pageStore } from '#lib/stores/pageData.svelte.ts';
 	import Download from '@lucide/svelte/icons/download';
 	import Ellipsis from '@lucide/svelte/icons/ellipsis';
 	import MapIcon from '@lucide/svelte/icons/map';

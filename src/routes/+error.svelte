@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
-	import * as Alert from '$lib/components/ui/alert/index.js';
+	import * as Alert from '#lib/components/ui/alert/index.js';
 
 	const notFound = $derived(page.status === 404);
 	const heading = $derived(notFound ? 'Page not found' : 'Something went wrong');

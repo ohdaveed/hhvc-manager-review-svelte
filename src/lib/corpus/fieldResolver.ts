@@ -34,11 +34,11 @@ export type ResolvedField = {
 };
 
 /**
- * The corpus modules in `$lib/data` are plain untyped TS objects with no shared
+ * The corpus modules in `#lib/data/index.ts` are plain untyped TS objects with no shared
  * declaration, so this is the boundary where untyped data enters. Narrowing it
  * to `unknown` would only push a cast onto every property read below and say
  * nothing more true, so the `any` is scoped here and named -- the same call the
- * repo already makes in `$lib/utils.ts`. `readEntry` is where individual values
+ * repo already makes in `#lib/utils.ts`. `readEntry` is where individual values
  * are actually checked.
  */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any

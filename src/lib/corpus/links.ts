@@ -23,7 +23,7 @@
  * of `$app` imports and testable in the node project.
  */
 
-import { pagesByKey } from '$lib/data';
+import { pagesByKey } from '#lib/data/index.ts';
 import { routableId } from './pageId';
 
 export type LinkDestination =

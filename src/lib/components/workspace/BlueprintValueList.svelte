@@ -1,7 +1,7 @@
 <script lang="ts">
 	import Check from '@lucide/svelte/icons/check';
-	import type { PagePlacements } from '$lib/karl/placement';
-	import { linksOf, parseRichValue, type RichBlock, type RichInline } from '$lib/karl/richValue';
+	import type { PagePlacements } from '#lib/karl/placement.ts';
+	import { linksOf, parseRichValue, type RichBlock, type RichInline } from '#lib/karl/richValue.ts';
 
 	type BlueprintSlot = PagePlacements['panels'][number];
 	type RichLink = ReturnType<typeof linksOf>[number];

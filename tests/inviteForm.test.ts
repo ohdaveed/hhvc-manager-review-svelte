@@ -3,7 +3,7 @@ import { fireEvent, render, screen } from '@testing-library/svelte';
 
 const getSession = vi.fn();
 
-vi.mock('$lib/supabase', () => ({
+vi.mock('#lib/supabase.ts', () => ({
 	supabase: { auth: { getSession, signOut: vi.fn() } },
 	ensureDevSession: vi.fn()
 }));
@@ -11,7 +11,7 @@ vi.mock('$lib/supabase', () => ({
 // The signed-in branch is the only one that carries the invite form, and
 // `sessionStore` resolves its real value from browser storage. A plain object
 // is enough: the page reads `signedIn` once per render.
-vi.mock('$lib/stores/session.svelte', () => ({
+vi.mock('#lib/stores/session.svelte.ts', () => ({
 	sessionStore: { signedIn: true, knownSignedOut: false }
 }));
 

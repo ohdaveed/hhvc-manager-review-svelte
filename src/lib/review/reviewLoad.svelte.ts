@@ -1,4 +1,4 @@
-import { loadReview } from '$lib/stores/reviewState';
+import { loadReview } from '#lib/stores/reviewState.ts';
 import { createReviewLoad, type ReviewLoadLifecycle, type ReviewLoadState } from './reviewLoad';
 
 /**

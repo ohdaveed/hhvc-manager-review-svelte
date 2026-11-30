@@ -5,8 +5,8 @@
  * specific to their condition.
  */
 import { describe, expect, it } from 'vitest';
-import { pagesByKey } from '$lib/data/index';
-import { extractCopy, type CorpusPage } from '$lib/corpus/fields';
+import { pagesByKey } from '#lib/data/index.ts';
+import { extractCopy, type CorpusPage } from '#lib/corpus/fields.ts';
 
 const pages = pagesByKey as unknown as Record<
 	string,

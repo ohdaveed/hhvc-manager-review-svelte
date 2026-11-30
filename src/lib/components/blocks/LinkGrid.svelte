@@ -2,12 +2,12 @@
 	import EditTarget from '../EditTarget.svelte';
 	import MarkdownText from '../MarkdownText.svelte';
 	import MockupLink from '../MockupLink.svelte';
-	import { pageStore } from '$lib/stores/pageData.svelte';
+	import { pageStore } from '#lib/stores/pageData.svelte.ts';
 	import KarlOrphanNotice from '../KarlOrphanNotice.svelte';
-	import { pagesByKey } from '$lib/data';
+	import { pagesByKey } from '#lib/data/index.ts';
 	import InheritedCardNote from './InheritedCardNote.svelte';
 	import { linkedPageCopy } from './linkedPage';
-	import type { InheritedClass } from '$lib/karl/inheritedCards';
+	import type { InheritedClass } from '#lib/karl/inheritedCards.ts';
 
 	/**
 	 * sf.gov's link list: "Partner agencies", "Departments" and "Related" all
@@ -62,7 +62,7 @@
 		 *  skipped, as the Analysis check skips them. */
 		checkRelated?: boolean;
 		/** The class an inherited card takes its words from, or null when they
-		 *  are its own (`$lib/karl/inheritedCards`). An inherited item shows the
+		 *  are its own (`#lib/karl/inheritedCards.ts`). An inherited item shows the
 		 *  linked page's title as recorded, read-only, under a note naming where
 		 *  to edit it. */
 		inheritedOf?: (item: { target?: string }) => InheritedClass | null;

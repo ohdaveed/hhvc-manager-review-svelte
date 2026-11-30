@@ -2,14 +2,14 @@
  * The card class: how a section's cards reach the published page.
  *
  * It is authored data. A section with `cards` in `src/lib/data/*.ts` carries
- * `cardClass`, and `classifySection` in `$lib/legacy-core/card-inheritance.js`
+ * `cardClass`, and `classifySection` in `#lib/legacy-core/card-inheritance.js`
  * reads that field and nothing else. The three values, and the live-page
  * evidence for each, are documented there.
  *
  * A card section with no `cardClass` is `'unknown'`: what its cards publish is
  * undecided, and the transcript flags it rather than guessing.
  */
-import { classifySection } from '$lib/legacy-core/card-inheritance.js';
+import { classifySection } from '#lib/legacy-core/card-inheritance.js';
 
 export const CARD_CLASSES = ['authored', 'title-only', 'inherits'] as const;
 

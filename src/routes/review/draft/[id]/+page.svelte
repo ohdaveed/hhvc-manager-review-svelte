@@ -1,10 +1,10 @@
 <script lang="ts">
-	import Page from '$lib/components/Page.svelte';
-	import DraftBanner from '$lib/components/workspace/DraftBanner.svelte';
-	import { draftPathFor } from '$lib/corpus/draftPath';
+	import Page from '#lib/components/Page.svelte';
+	import DraftBanner from '#lib/components/workspace/DraftBanner.svelte';
+	import { draftPathFor } from '#lib/corpus/draftPath.ts';
 	import { resolve } from '$app/paths';
-	import { draftsLoaded, draftsStore } from '$lib/stores/draftPages';
-	import { pageStore } from '$lib/stores/pageData.svelte';
+	import { draftsLoaded, draftsStore } from '#lib/stores/draftPages.ts';
+	import { pageStore } from '#lib/stores/pageData.svelte.ts';
 
 	let { data } = $props();
 

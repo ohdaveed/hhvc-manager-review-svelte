@@ -8,10 +8,10 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 
 const loadReview = vi.fn<() => Promise<() => void>>();
-vi.mock('$lib/stores/reviewState', () => ({ loadReview: () => loadReview() }));
+vi.mock('#lib/stores/reviewState.ts', () => ({ loadReview: () => loadReview() }));
 
-const { ReviewLoad } = await import('$lib/review/reviewLoad.svelte');
-const { WalkthroughDeepLink } = await import('$lib/review/walkthroughDeepLink.svelte');
+const { ReviewLoad } = await import('#lib/review/reviewLoad.svelte.ts');
+const { WalkthroughDeepLink } = await import('#lib/review/walkthroughDeepLink.svelte.ts');
 
 const settle = () => new Promise((r) => setTimeout(r, 0));
 

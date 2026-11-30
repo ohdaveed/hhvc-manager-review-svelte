@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { routableId } from '$lib/corpus/pageId';
-import { allPages } from '$lib/data';
+import { routableId } from '#lib/corpus/pageId.ts';
+import { allPages } from '#lib/data/index.ts';
 import { PAGE_GROUPS, groupPaths, movePageInSections, type QueueSectionOrder } from './groups';
 
 // Every assertion compares lists of ids rather than counts, so a failure names

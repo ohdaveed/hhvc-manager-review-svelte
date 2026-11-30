@@ -13,7 +13,7 @@
  * bearing rather than incidental:
  *
  * 1. **Last write wins, by `created_at`.** `edits` is append-only and a field
- *    can hold several rows; the fold is `overlayOn` in `$lib/corpus/overlay`,
+ *    can hold several rows; the fold is `overlayOn` in `#lib/corpus/overlay.ts`,
  *    which counts confirmed rows only: an edit still in flight is not recorded.
  * 2. **`title`, `summary` and `slug` are page fields, not sections.**
  *    `resolveValue` in `karl-transcript.js` reads them under those names
@@ -24,9 +24,9 @@
  *    empty object would report a review that never happened -- and the
  *    transcript's "NOT APPROVED" banner reads differently for the two.
  */
-import { liveRowFor, overlayOn } from '$lib/corpus/overlay';
-import { STATUS_LABELS } from '$lib/review/statusLabels';
-import type { Edit, ReviewPage } from '$lib/stores/reviewState';
+import { liveRowFor, overlayOn } from '#lib/corpus/overlay.ts';
+import { STATUS_LABELS } from '#lib/review/statusLabels.ts';
+import type { Edit, ReviewPage } from '#lib/stores/reviewState.ts';
 
 /**
  * The legacy record shape `buildTranscript` consumes.
@@ -62,7 +62,7 @@ export type StaleEdits = {
  * The review record for one corpus page, or `null` if nothing is recorded.
  *
  * Components do not call this: `fieldCopy.reviewRecord(pageId)` in
- * `$lib/review/fieldCopy.svelte` does, with the stores and the stale flags.
+ * `#lib/review/fieldCopy.svelte.ts` does, with the stores and the stale flags.
  *
  * @param pageId the routable page id (`pageData.id`), matched against
  *   `pages.path` by `liveRowFor`.
@@ -85,7 +85,7 @@ export function reviewRecordFor(
 
 	const record: ReviewRecord = {
 		section_edits: {},
-		// The interface's own words (`$lib/review/statusLabels`), so the transcript
+		// The interface's own words (`#lib/review/statusLabels.ts`), so the transcript
 		// and the decision control never name one status two ways. "Approved" is
 		// the one `karl-transcript.js` matches to call a page signed off.
 		decision: STATUS_LABELS[livePage?.status ?? 'needs-review'].label

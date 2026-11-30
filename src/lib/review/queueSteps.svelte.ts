@@ -1,5 +1,5 @@
-import { pageTitleFor } from '$lib/corpus/pageTitle';
-import { pageStore } from '$lib/stores/pageData.svelte';
+import { pageTitleFor } from '#lib/corpus/pageTitle.ts';
+import { pageStore } from '#lib/stores/pageData.svelte.ts';
 import { review } from './review.svelte';
 import {
 	blueprintSteps,

@@ -1,10 +1,10 @@
 <script lang="ts">
-	import { Button } from '$lib/components/ui/button/index.js';
-	import { Textarea } from '$lib/components/ui/textarea/index.js';
-	import type { resolveFields } from '$lib/corpus/fieldResolver';
-	import { fieldCopy } from '$lib/review/fieldCopy.svelte';
-	import { unsavedChange } from '$lib/review/unsavedChange.svelte';
-	import { pageStore } from '$lib/stores/pageData.svelte';
+	import { Button } from '#lib/components/ui/button/index.js';
+	import { Textarea } from '#lib/components/ui/textarea/index.js';
+	import type { resolveFields } from '#lib/corpus/fieldResolver.ts';
+	import { fieldCopy } from '#lib/review/fieldCopy.svelte.ts';
+	import { unsavedChange } from '#lib/review/unsavedChange.svelte.ts';
+	import { pageStore } from '#lib/stores/pageData.svelte.ts';
 
 	let {
 		uid,

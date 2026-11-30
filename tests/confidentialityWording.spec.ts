@@ -3,8 +3,8 @@
  * never shares a reporter's identity, so every page uses one sentence, once.
  */
 import { describe, expect, it } from 'vitest';
-import { allPages } from '$lib/data/index';
-import { extractCopy, type CorpusPage } from '$lib/corpus/fields';
+import { allPages } from '#lib/data/index.ts';
+import { extractCopy, type CorpusPage } from '#lib/corpus/fields.ts';
 
 const SENTENCE = 'We never share your name or contact information.';
 /** The same claim, for a page whose reader is not the reporter (the records lookup). */

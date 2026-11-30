@@ -1,9 +1,9 @@
 <script lang="ts">
-	import * as Card from '$lib/components/ui/card/index.js';
-	import { Badge } from '$lib/components/ui/badge/index.js';
+	import * as Card from '#lib/components/ui/card/index.js';
+	import { Badge } from '#lib/components/ui/badge/index.js';
 	import { Check, CircleAlert } from '@lucide/svelte';
-	import { fieldCopy } from '$lib/review/fieldCopy.svelte';
-	import type { PageCheck } from '$lib/stores/reviewState';
+	import { fieldCopy } from '#lib/review/fieldCopy.svelte.ts';
+	import type { PageCheck } from '#lib/stores/reviewState.ts';
 
 	let { pageId }: { pageId?: string } = $props();
 

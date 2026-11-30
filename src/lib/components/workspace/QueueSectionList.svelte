@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { draggable, droppable, type DragDropState } from '@thisux/sveltednd';
 	import GripVertical from '@lucide/svelte/icons/grip-vertical';
-	import { Badge } from '$lib/components/ui/badge/index.js';
-	import PageRow from '$lib/components/review/PageRow.svelte';
+	import { Badge } from '#lib/components/ui/badge/index.js';
+	import PageRow from '#lib/components/review/PageRow.svelte';
 
 	type Row = { path: string; title: string; meta: string | undefined };
 	type ThemedSection = { id: string; heading: string; rows: Row[] };

@@ -1,6 +1,6 @@
 <script lang="ts">
-	import type { WalkthroughStep } from '$lib/karl/walkthrough';
-	import MarkdownText from '$lib/components/MarkdownText.svelte';
+	import type { WalkthroughStep } from '#lib/karl/walkthrough.ts';
+	import MarkdownText from '#lib/components/MarkdownText.svelte';
 	import './walkthrough-card.css';
 
 	let {

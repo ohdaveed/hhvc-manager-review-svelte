@@ -1,5 +1,5 @@
-import { isDraftPath } from '$lib/corpus/draftPath';
-import { groupPaths, type QueueSectionOrder } from '$lib/landing/groups';
+import { isDraftPath } from '#lib/corpus/draftPath.ts';
+import { groupPaths, type QueueSectionOrder } from '#lib/landing/groups.ts';
 
 /**
  * Stepping through the queue: where a page sits in an order, and what is

@@ -17,8 +17,8 @@
  * compute their own placements are known to matter again.
  */
 import { describe, expect, it } from 'vitest';
-import { pagesByKey } from '$lib/data/index';
-import { toStorePage } from '$lib/stores/pageData.svelte';
+import { pagesByKey } from '#lib/data/index.ts';
+import { toStorePage } from '#lib/stores/pageData.svelte.ts';
 import { placementsFor } from './placement';
 import type { ReviewRecord } from './reviewRecord';
 import { schemaFor } from './schema';

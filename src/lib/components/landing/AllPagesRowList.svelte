@@ -2,10 +2,10 @@
 	import ArrowRight from '@lucide/svelte/icons/arrow-right';
 	import MessageSquare from '@lucide/svelte/icons/message-square';
 	import { resolve } from '$app/paths';
-	import { Button } from '$lib/components/ui/button/index.js';
-	import { reviewHrefFor } from '$lib/corpus/draftPath';
-	import { WALKTHROUGH_QUERY } from '$lib/karl/walkthroughLink';
-	import { STATUS_LABELS, type ReviewStatus } from '$lib/review/statusLabels';
+	import { Button } from '#lib/components/ui/button/index.js';
+	import { reviewHrefFor } from '#lib/corpus/draftPath.ts';
+	import { WALKTHROUGH_QUERY } from '#lib/karl/walkthroughLink.ts';
+	import { STATUS_LABELS, type ReviewStatus } from '#lib/review/statusLabels.ts';
 
 	let {
 		paths,

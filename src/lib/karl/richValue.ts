@@ -20,8 +20,8 @@
  * Main body, Text and title"). An internal link is a page picked in Karl's
  * chooser, so no clipboard can carry it; an external one is a URL, which can.
  */
-import { resolveLinkTarget, type LinkDestination } from '$lib/corpus/links';
-import { tokenizeMarkdown } from '$lib/corpus/markdown';
+import { resolveLinkTarget, type LinkDestination } from '#lib/corpus/links.ts';
+import { tokenizeMarkdown } from '#lib/corpus/markdown.ts';
 
 export type RichInline =
 	| { kind: 'text'; text: string }

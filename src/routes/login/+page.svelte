@@ -1,13 +1,13 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
-	import { supabase } from '$lib/supabase';
-	import { sessionStore } from '$lib/stores/session.svelte';
-	import PageAlert from '$lib/components/sfgov/ds/PageAlert.svelte';
-	import SiteButton from '$lib/components/sfgov/ds/SiteButton.svelte';
-	import SiteFooter from '$lib/components/sfgov/SiteFooter.svelte';
-	import SiteHeader from '$lib/components/sfgov/SiteHeader.svelte';
-	import TextField from '$lib/components/sfgov/ds/TextField.svelte';
+	import { supabase } from '#lib/supabase.ts';
+	import { sessionStore } from '#lib/stores/session.svelte.ts';
+	import PageAlert from '#lib/components/sfgov/ds/PageAlert.svelte';
+	import SiteButton from '#lib/components/sfgov/ds/SiteButton.svelte';
+	import SiteFooter from '#lib/components/sfgov/SiteFooter.svelte';
+	import SiteHeader from '#lib/components/sfgov/SiteHeader.svelte';
+	import TextField from '#lib/components/sfgov/ds/TextField.svelte';
 
 	/**
 	 * Magic-link sign-in. The app had no way to sign in at all: every RLS policy

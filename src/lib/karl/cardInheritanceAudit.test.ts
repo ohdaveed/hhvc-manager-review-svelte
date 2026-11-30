@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { allPages, pagesByKey } from '$lib/data';
+import { allPages, pagesByKey } from '#lib/data/index.ts';
 import { auditCardInheritance } from './cardInheritanceAudit';
 
 const byKey = { pest: { slug: 'sf.gov/pest', title: 'Report a pest', summary: 'Tell us.' } };

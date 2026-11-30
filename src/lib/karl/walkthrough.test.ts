@@ -1,10 +1,10 @@
 import { describe, it, expect } from 'vitest';
-import { allPages, pagesByKey } from '$lib/data';
-import { deriveFieldKey } from '$lib/corpus/fieldKey';
+import { allPages, pagesByKey } from '#lib/data/index.ts';
+import { deriveFieldKey } from '#lib/corpus/fieldKey.ts';
 import { buildWalkthrough, karlFormUrl, staleEditsMarkdown } from './walkthrough';
 import { gapPages, pagesByKeyWithGaps } from './gapFixtures';
-import { toStorePage } from '$lib/stores/pageData.svelte';
-import { copyAsRecorded } from '$lib/corpus/overlay';
+import { toStorePage } from '#lib/stores/pageData.svelte.ts';
+import { copyAsRecorded } from '#lib/corpus/overlay.ts';
 
 /**
  * The walkthrough is GENERATED from the Karl panel inventory, so these tests

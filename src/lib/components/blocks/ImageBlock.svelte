@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { SectionImage } from '$lib/corpus/sectionImage';
+	import type { SectionImage } from '#lib/corpus/sectionImage.ts';
 
 	/**
 	 * A section's photo: an Information section `Image` block, or a Campaign

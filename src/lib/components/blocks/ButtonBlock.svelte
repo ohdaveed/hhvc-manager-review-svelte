@@ -2,7 +2,7 @@
 	import EditTarget from '../EditTarget.svelte';
 	import MarkdownText from '../MarkdownText.svelte';
 	import MockupLink from '../MockupLink.svelte';
-	import { pageStore } from '$lib/stores/pageData.svelte';
+	import { pageStore } from '#lib/stores/pageData.svelte.ts';
 
 	/**
 	 * A mockup CTA button. Shared by section-level `button`/`buttonUrl`, step

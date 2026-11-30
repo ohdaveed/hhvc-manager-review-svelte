@@ -1,19 +1,19 @@
 <script lang="ts">
-	import { page as routePage } from '$app/stores';
+	import { page as routePage } from '$app/state';
 	import { resolve } from '$app/paths';
 	import { SvelteMap } from 'svelte/reactivity';
-	import { pagesStore } from '$lib/stores/reviewState';
-	import { groupPaths, movePageInSections } from '$lib/landing/groups';
+	import { pagesStore } from '#lib/stores/reviewState.ts';
+	import { groupPaths, movePageInSections } from '#lib/landing/groups.ts';
 	import { dndState, type DragDropState } from '@thisux/sveltednd';
-	import { review } from '$lib/review/review.svelte';
-	import { fieldCopy } from '$lib/review/fieldCopy.svelte';
-	import { pageStore } from '$lib/stores/pageData.svelte';
-	import { isDraftPath, routePathFor } from '$lib/corpus/draftPath';
-	import { pageTitleFor } from '$lib/corpus/pageTitle';
-	import { draftsStore } from '$lib/stores/draftPages';
-	import { sessionStore } from '$lib/stores/session.svelte';
-	import { STATUS_LABELS } from '$lib/review/statusLabels';
-	import { Button } from '$lib/components/ui/button/index.js';
+	import { review } from '#lib/review/review.svelte.ts';
+	import { fieldCopy } from '#lib/review/fieldCopy.svelte.ts';
+	import { pageStore } from '#lib/stores/pageData.svelte.ts';
+	import { isDraftPath, routePathFor } from '#lib/corpus/draftPath.ts';
+	import { pageTitleFor } from '#lib/corpus/pageTitle.ts';
+	import { draftsStore } from '#lib/stores/draftPages.ts';
+	import { sessionStore } from '#lib/stores/session.svelte.ts';
+	import { STATUS_LABELS } from '#lib/review/statusLabels.ts';
+	import { Button } from '#lib/components/ui/button/index.js';
 	import QueuePinnedHeader from './QueuePinnedHeader.svelte';
 	import QueueSectionList from './QueueSectionList.svelte';
 	import QueueUnreviewedSection from './QueueUnreviewedSection.svelte';
@@ -45,9 +45,9 @@
 	const corpusFor = (path: string) => pageStore.pages.find((p) => p.id === path);
 	const draftFor = (path: string) => $draftsStore.find((d) => d.path === path);
 	const titleFor = (path: string) => pageTitleFor(path, pageStore.pages, $draftsStore);
-	const currentPath = $derived(routePathFor($routePage.params));
+	const currentPath = $derived(routePathFor(routePage.params));
 
-	// The review squared with the corpus (`review`, from `$lib/review/review.svelte`):
+	// The review squared with the corpus (`review`, from `#lib/review/review.svelte.ts`):
 	// retired pages' rows are left out, corpus pages with no row are listed and
 	// counted, and the landing page reads the same numbers. `loaded` is about the
 	// load, not the corpus -- the empty, loading and failed states below key on it.

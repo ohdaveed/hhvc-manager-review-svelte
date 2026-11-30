@@ -1,14 +1,14 @@
 import { error, json } from '@sveltejs/kit';
-import { draftPathFor, MAX_DESCRIPTION_CHARS } from '$lib/corpus/draftPath';
-import { allPages } from '$lib/data';
-import { routableId } from '$lib/corpus/pageId';
+import { draftPathFor, MAX_DESCRIPTION_CHARS } from '#lib/corpus/draftPath.ts';
+import { allPages } from '#lib/data/index.ts';
+import { routableId } from '#lib/corpus/pageId.ts';
 import {
 	isPlainObject,
 	readJsonObject,
 	requireUser,
 	rethrowHttpError,
 	serviceRoleClient
-} from '$lib/server/apiRequest';
+} from '#lib/server/apiRequest.ts';
 
 /**
  * Creates and finalizes AI-drafted pages (POST, PATCH), and adds a corpus page

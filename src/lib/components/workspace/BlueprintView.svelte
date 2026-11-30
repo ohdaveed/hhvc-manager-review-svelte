@@ -1,13 +1,18 @@
 <script lang="ts">
-	import Page from '$lib/components/Page.svelte';
-	import SiteFooter from '$lib/components/sfgov/SiteFooter.svelte';
-	import SiteHeader from '$lib/components/sfgov/SiteHeader.svelte';
-	import { setMockupReadonly } from '$lib/components/mockupReadonly';
-	import { setOutlineContext } from '$lib/karl/outlineContext';
-	import { outlineSummary, type PagePlacements } from '$lib/karl/placement';
-	import { clipboardHtmlOf, isFormatted, parseRichValue, plainTextOf } from '$lib/karl/richValue';
-	import type { ReviewStatus } from '$lib/review/statusLabels';
-	import { fitFrame, pageStore } from '$lib/stores/pageData.svelte';
+	import Page from '#lib/components/Page.svelte';
+	import SiteFooter from '#lib/components/sfgov/SiteFooter.svelte';
+	import SiteHeader from '#lib/components/sfgov/SiteHeader.svelte';
+	import { setMockupReadonly } from '#lib/components/mockupReadonly.ts';
+	import { setOutlineContext } from '#lib/karl/outlineContext.ts';
+	import { outlineSummary, type PagePlacements } from '#lib/karl/placement.ts';
+	import {
+		clipboardHtmlOf,
+		isFormatted,
+		parseRichValue,
+		plainTextOf
+	} from '#lib/karl/richValue.ts';
+	import type { ReviewStatus } from '#lib/review/statusLabels.ts';
+	import { fitFrame, pageStore } from '#lib/stores/pageData.svelte.ts';
 	import BlueprintHeader from './BlueprintHeader.svelte';
 	import BlueprintSlotCard from './BlueprintSlotCard.svelte';
 	import BlueprintUnplacedTray from './BlueprintUnplacedTray.svelte';

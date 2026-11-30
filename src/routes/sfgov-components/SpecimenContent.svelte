@@ -1,10 +1,10 @@
 <script lang="ts">
-	import PageHeader from '$lib/components/sfgov/ds/PageHeader.svelte';
-	import PageAlert from '$lib/components/sfgov/ds/PageAlert.svelte';
-	import ListItem from '$lib/components/sfgov/ds/ListItem.svelte';
-	import Spotlight from '$lib/components/sfgov/ds/Spotlight.svelte';
-	import DataTable from '$lib/components/sfgov/ds/DataTable.svelte';
-	import OnThisPage from '$lib/components/sfgov/ds/OnThisPage.svelte';
+	import PageHeader from '#lib/components/sfgov/ds/PageHeader.svelte';
+	import PageAlert from '#lib/components/sfgov/ds/PageAlert.svelte';
+	import ListItem from '#lib/components/sfgov/ds/ListItem.svelte';
+	import Spotlight from '#lib/components/sfgov/ds/Spotlight.svelte';
+	import DataTable from '#lib/components/sfgov/ds/DataTable.svelte';
+	import OnThisPage from '#lib/components/sfgov/ds/OnThisPage.svelte';
 	import './specimen.css';
 
 	const sections = [

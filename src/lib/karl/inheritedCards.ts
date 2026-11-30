@@ -13,9 +13,9 @@
  * `cardClass` must not move a `content_hash`. The review's field map
  * (`pageStore.baseCopy`), the renderer and the analysis read this instead.
  */
-import { deriveFieldKey } from '$lib/corpus/fieldKey.js';
-import { isDraftPath } from '$lib/corpus/draftPath';
-import { classifySection } from '$lib/legacy-core/card-inheritance.js';
+import { deriveFieldKey } from '#lib/corpus/fieldKey.js';
+import { isDraftPath } from '#lib/corpus/draftPath.ts';
+import { classifySection } from '#lib/legacy-core/card-inheritance.js';
 import { classifyDraftSection, type CardPublishing } from './cardClass';
 
 export type InheritedClass = 'inherits' | 'title-only';

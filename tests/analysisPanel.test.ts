@@ -6,7 +6,7 @@ import { render, fireEvent, screen } from '@testing-library/svelte';
 import AnalysisPanel from '../src/lib/components/workspace/AnalysisPanel.svelte';
 import { pageStore } from '../src/lib/stores/pageData.svelte.js';
 
-vi.mock('$lib/supabase', () => ({ ensureDevSession: async () => {}, supabase: {} }));
+vi.mock('#lib/supabase.ts', () => ({ ensureDevSession: async () => {}, supabase: {} }));
 
 const { pagesStore, editsStore } = await import('../src/lib/stores/reviewState.js');
 

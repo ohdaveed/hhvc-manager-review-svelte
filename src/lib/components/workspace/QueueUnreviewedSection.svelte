@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { addPageToReview } from '$lib/stores/reviewState';
-	import { Badge } from '$lib/components/ui/badge/index.js';
-	import PageRow from '$lib/components/review/PageRow.svelte';
-	import { Button } from '$lib/components/ui/button/index.js';
+	import { addPageToReview } from '#lib/stores/reviewState.ts';
+	import { Badge } from '#lib/components/ui/badge/index.js';
+	import PageRow from '#lib/components/review/PageRow.svelte';
+	import { Button } from '#lib/components/ui/button/index.js';
 
 	let {
 		paths,

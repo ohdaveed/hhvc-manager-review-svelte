@@ -14,10 +14,10 @@
  */
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { extractCopy } from '../src/lib/corpus/fields';
-import type { Edit, ReviewPage } from '$lib/stores/reviewState';
-import type { DraftPage } from '$lib/stores/draftPages';
+import type { Edit, ReviewPage } from '#lib/stores/reviewState.ts';
+import type { DraftPage } from '#lib/stores/draftPages.ts';
 
-vi.mock('$lib/supabase', () => ({
+vi.mock('#lib/supabase.ts', () => ({
 	ensureDevSession: async () => {},
 	supabase: {
 		auth: {
@@ -29,10 +29,10 @@ vi.mock('$lib/supabase', () => ({
 	}
 }));
 
-const { pageStore } = await import('$lib/stores/pageData.svelte');
-const { editsStore, pagesStore } = await import('$lib/stores/reviewState');
-const { fieldCopy } = await import('$lib/review/fieldCopy.svelte');
-const { pageFieldKey } = await import('$lib/review/fieldCopy');
+const { pageStore } = await import('#lib/stores/pageData.svelte.ts');
+const { editsStore, pagesStore } = await import('#lib/stores/reviewState.ts');
+const { fieldCopy } = await import('#lib/review/fieldCopy.svelte.ts');
+const { pageFieldKey } = await import('#lib/review/fieldCopy.ts');
 
 const PAGE = 'draft:field-copy-join';
 const FIELD = 'summary';

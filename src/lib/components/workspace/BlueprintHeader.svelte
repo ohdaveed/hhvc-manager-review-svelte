@@ -2,11 +2,11 @@
 	import ArrowLeft from '@lucide/svelte/icons/arrow-left';
 	import ArrowRight from '@lucide/svelte/icons/arrow-right';
 	import { resolve } from '$app/paths';
-	import { reviewHrefFor } from '$lib/corpus/draftPath';
-	import { queueSteps } from '$lib/review/queueSteps.svelte';
-	import type { BlueprintStep } from '$lib/review/queueSteps';
-	import { STATUS_LABELS, type ReviewStatus } from '$lib/review/statusLabels';
-	import { pageStore } from '$lib/stores/pageData.svelte';
+	import { reviewHrefFor } from '#lib/corpus/draftPath.ts';
+	import { queueSteps } from '#lib/review/queueSteps.svelte.ts';
+	import type { BlueprintStep } from '#lib/review/queueSteps.ts';
+	import { STATUS_LABELS, type ReviewStatus } from '#lib/review/statusLabels.ts';
+	import { pageStore } from '#lib/stores/pageData.svelte.ts';
 	import ModeSwitch from './ModeSwitch.svelte';
 
 	let {

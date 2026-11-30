@@ -1,5 +1,5 @@
-import { foldReview, liveRowFor } from '$lib/review/fieldCopy';
-import type { ReviewPage, Edit } from '$lib/stores/reviewState';
+import { foldReview, liveRowFor } from '#lib/review/fieldCopy.ts';
+import type { ReviewPage, Edit } from '#lib/stores/reviewState.ts';
 
 interface ExportedPageEntry {
 	id: string;

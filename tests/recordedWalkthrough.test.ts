@@ -10,9 +10,9 @@ import { describe, it, expect, afterEach, vi } from 'vitest';
 import { extractCopy } from '../src/lib/corpus/fields';
 import { buildWalkthrough } from '../src/lib/karl/walkthrough';
 import { pagesByKey } from '../src/lib/data';
-import type { Edit, ReviewPage } from '$lib/stores/reviewState';
+import type { Edit, ReviewPage } from '#lib/stores/reviewState.ts';
 
-vi.mock('$lib/supabase', () => ({
+vi.mock('#lib/supabase.ts', () => ({
 	ensureDevSession: async () => {},
 	supabase: {
 		auth: {
@@ -24,9 +24,9 @@ vi.mock('$lib/supabase', () => ({
 	}
 }));
 
-const { pageStore } = await import('$lib/stores/pageData.svelte');
-const { editsStore, pagesStore } = await import('$lib/stores/reviewState');
-const { fieldCopy } = await import('$lib/review/fieldCopy.svelte');
+const { pageStore } = await import('#lib/stores/pageData.svelte.ts');
+const { editsStore, pagesStore } = await import('#lib/stores/reviewState.ts');
+const { fieldCopy } = await import('#lib/review/fieldCopy.svelte.ts');
 
 const page = pageStore.pages.find((p) => p.id === 'report-rats-or-mice')!;
 const paragraph = Object.keys(extractCopy(page as never)).find((k) => /\.paragraphs\.0$/.test(k))!;

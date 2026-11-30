@@ -2,7 +2,7 @@
  * Every write to `pagesStore` and `editsStore` REPLACES the array.
  *
  * `fieldCopy` folds the review once and keeps the fold for as long as the two
- * store values are the same objects (`$lib/review/fieldCopy.svelte`). A writer
+ * store values are the same objects (`#lib/review/fieldCopy.svelte.ts`). A writer
  * that pushed onto the array, or changed a row in place, would leave the
  * identity as it was and every reader answering from a stale fold, with no
  * error anywhere. Each writer that can be driven from here is walked: the value
@@ -23,7 +23,7 @@ const db = vi.hoisted(() => ({
 	}[]
 }));
 
-vi.mock('$lib/supabase', () => {
+vi.mock('#lib/supabase.ts', () => {
 	const rows: Record<string, unknown[]> = {
 		reviews: [{ id: 'r1' }],
 		pages: [
@@ -73,7 +73,7 @@ vi.mock('$lib/supabase', () => {
 });
 
 const { pagesStore, editsStore, loadReview, saveInlineEdit, updatePageStatus, updatePageNotes } =
-	await import('$lib/stores/reviewState');
+	await import('#lib/stores/reviewState.ts');
 
 /**
  * Freezes the store's value, rows and all, runs `write`, and checks the store

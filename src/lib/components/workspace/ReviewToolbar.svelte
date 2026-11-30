@@ -1,11 +1,11 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import { Button, buttonVariants } from '$lib/components/ui/button/index.js';
-	import { reviewHrefFor } from '$lib/corpus/draftPath';
-	import { review } from '$lib/review/review.svelte';
-	import { QUEUE_KEY } from '$lib/review/shortcuts';
-	import { STATUS_LABELS, type ReviewStatus } from '$lib/review/statusLabels';
-	import { pageStore } from '$lib/stores/pageData.svelte';
+	import { Button, buttonVariants } from '#lib/components/ui/button/index.js';
+	import { reviewHrefFor } from '#lib/corpus/draftPath.ts';
+	import { review } from '#lib/review/review.svelte.ts';
+	import { QUEUE_KEY } from '#lib/review/shortcuts.ts';
+	import { STATUS_LABELS, type ReviewStatus } from '#lib/review/statusLabels.ts';
+	import { pageStore } from '#lib/stores/pageData.svelte.ts';
 	import {
 		ArrowLeft,
 		ChevronLeft,

@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { resolveField, resolveFields } from './fieldResolver';
 import { deriveFieldKey } from './fieldKey';
 import { extractCopy } from './fields';
-import { allPages } from '$lib/data';
+import { allPages } from '#lib/data/index.ts';
 
 /**
  * The resolver is what multi-field editing reads and writes through, so its

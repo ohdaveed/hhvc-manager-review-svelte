@@ -3,20 +3,20 @@
 	import Plus from '@lucide/svelte/icons/plus';
 	import X from '@lucide/svelte/icons/x';
 	import { resolve } from '$app/paths';
-	import AllPagesList from '$lib/components/landing/AllPagesList.svelte';
-	import ProgressSummary from '$lib/components/landing/ProgressSummary.svelte';
-	import ProposePageForm from '$lib/components/landing/ProposePageForm.svelte';
-	import ReviewGuide from '$lib/components/landing/ReviewGuide.svelte';
-	import StatusCard from '$lib/components/landing/StatusCard.svelte';
-	import { Button } from '$lib/components/ui/button/index.js';
-	import { reviewHrefFor } from '$lib/corpus/draftPath';
-	import { pageTitleFor } from '$lib/corpus/pageTitle';
-	import type { StatusFilter } from '$lib/landing/filter';
-	import { draftsStore } from '$lib/stores/draftPages';
-	import { pageStore } from '$lib/stores/pageData.svelte';
-	import { review } from '$lib/review/review.svelte';
-	import { ReviewLoad } from '$lib/review/reviewLoad.svelte';
-	import { sessionStore } from '$lib/stores/session.svelte';
+	import AllPagesList from '#lib/components/landing/AllPagesList.svelte';
+	import ProgressSummary from '#lib/components/landing/ProgressSummary.svelte';
+	import ProposePageForm from '#lib/components/landing/ProposePageForm.svelte';
+	import ReviewGuide from '#lib/components/landing/ReviewGuide.svelte';
+	import StatusCard from '#lib/components/landing/StatusCard.svelte';
+	import { Button } from '#lib/components/ui/button/index.js';
+	import { reviewHrefFor } from '#lib/corpus/draftPath.ts';
+	import { pageTitleFor } from '#lib/corpus/pageTitle.ts';
+	import type { StatusFilter } from '#lib/landing/filter.ts';
+	import { draftsStore } from '#lib/stores/draftPages.ts';
+	import { pageStore } from '#lib/stores/pageData.svelte.ts';
+	import { review } from '#lib/review/review.svelte.ts';
+	import { ReviewLoad } from '#lib/review/reviewLoad.svelte.ts';
+	import { sessionStore } from '#lib/stores/session.svelte.ts';
 
 	// Everything counted here is read from `review`, the review squared with the
 	// corpus: the same rows, denominator, counts and resume point the queue

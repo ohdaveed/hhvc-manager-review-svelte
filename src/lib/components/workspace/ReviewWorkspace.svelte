@@ -1,7 +1,7 @@
 <script lang="ts">
-	import * as Tabs from '$lib/components/ui/tabs/index.js';
-	import * as ToggleGroup from '$lib/components/ui/toggle-group/index.js';
-	import { Button } from '$lib/components/ui/button/index.js';
+	import * as Tabs from '#lib/components/ui/tabs/index.js';
+	import * as ToggleGroup from '#lib/components/ui/toggle-group/index.js';
+	import { Button } from '#lib/components/ui/button/index.js';
 	import { ChevronsRight } from '@lucide/svelte';
 	import { tick, untrack } from 'svelte';
 	import DecisionFooter from './DecisionFooter.svelte';
@@ -11,9 +11,9 @@
 	import FieldsPanel from './FieldsPanel.svelte';
 	import RethinkPanel from './RethinkPanel.svelte';
 	import AnalysisPanel from './AnalysisPanel.svelte';
-	import { pageStore } from '$lib/stores/pageData.svelte';
-	import { fieldCopy } from '$lib/review/fieldCopy.svelte';
-	import type { PageCheck } from '$lib/stores/reviewState';
+	import { pageStore } from '#lib/stores/pageData.svelte.ts';
+	import { fieldCopy } from '#lib/review/fieldCopy.svelte.ts';
+	import type { PageCheck } from '#lib/stores/reviewState.ts';
 
 	let {
 		pageData,

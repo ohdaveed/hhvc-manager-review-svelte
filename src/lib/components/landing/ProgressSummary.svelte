@@ -1,10 +1,10 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
-	import StatusBar from '$lib/components/review/StatusBar.svelte';
-	import { Button } from '$lib/components/ui/button/index.js';
-	import type { StatusFilter } from '$lib/landing/filter';
-	import { STATUS_LABELS } from '$lib/review/statusLabels';
-	import type { ReviewPage } from '$lib/stores/reviewState';
+	import StatusBar from '#lib/components/review/StatusBar.svelte';
+	import { Button } from '#lib/components/ui/button/index.js';
+	import type { StatusFilter } from '#lib/landing/filter.ts';
+	import { STATUS_LABELS } from '#lib/review/statusLabels.ts';
+	import type { ReviewPage } from '#lib/stores/reviewState.ts';
 
 	let {
 		decided,
@@ -24,7 +24,7 @@
 		 * only needs to know whether there is anywhere left to go, because with
 		 * nothing undecided it says so in place of the button.
 		 */
-		nextHref: `/review/${string}` | undefined;
+		nextHref: `review/${string}` | undefined;
 		/**
 		 * Corpus pages with no review row. They are in `total` and undecided until
 		 * a reviewer adds them to the review, so the count names them.

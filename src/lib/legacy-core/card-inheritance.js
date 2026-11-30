@@ -9,11 +9,11 @@
 
    - `karl-transcript.js`, which tells the editor rebuilding the page which
      card words to type and which Karl fills in from the destination page.
-   - `$lib/karl/sitemap.ts`, whose Sitemap view says which card text will not
+   - `#lib/karl/sitemap.ts`, whose Sitemap view says which card text will not
      appear on SF.gov.
-   - `$lib/karl/cardInheritanceAudit.ts`, whose corpus test fails when a card
+   - `#lib/karl/cardInheritanceAudit.ts`, whose corpus test fails when a card
      carries copy Karl will not publish.
-   - `$lib/karl/inheritedCards.ts`, which says which cards are inherited, so
+   - `#lib/karl/inheritedCards.ts`, which says which cards are inherited, so
      the mockup draws them with the linked page's words, read-only.
 
    One classifier for all four is the point: two readings of the card class
@@ -25,10 +25,10 @@
    inferred by regex from the section's Karl mapping (`section.karl`), which is
    commentary written by a person -- so rewording a note could move a card
    section to a different Karl panel with no test noticing.
-   `$lib/karl/cardClassMigration.test.ts` holds every class the regexes had
+   `#lib/karl/cardClassMigration.test.ts` holds every class the regexes had
    decided on the day they were removed, so one does not change unnoticed.
 
-   The mockup renderer consults it through `$lib/karl/inheritedCards.ts`
+   The mockup renderer consults it through `#lib/karl/inheritedCards.ts`
    (decision D2, 2026-11-29): an internal card in an inherits or title-only
    section shows the linked page's title (and, for inherits, its summary) as
    recorded, read-only, under a "From the linked page" link. */

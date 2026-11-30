@@ -1,6 +1,6 @@
 <script lang="ts">
 	import KarlChip from './KarlChip.svelte';
-	import { outlineContext } from '$lib/karl/outlineContext';
+	import { outlineContext } from '#lib/karl/outlineContext.ts';
 	import EditTarget from './EditTarget.svelte';
 
 	/**
@@ -15,7 +15,7 @@
 	 * form), and each entry's label as its own Slab h3. The site prints no
 	 * "Things to know" heading, so neither does this.
 	 *
-	 * Field ids come straight from `extractCopy` (`$lib/corpus/fields.ts`):
+	 * Field ids come straight from `extractCopy` (`#lib/corpus/fields.ts`):
 	 * `whatToKnow.cost`, `whatToKnow.thingsToKnow.{i}.label`/`.text` for the
 	 * `{ label, text }` form, and the bare `whatToKnow.thingsToKnow.{i}` for a
 	 * plain-string entry. No `unverified` wrapper appears anywhere in

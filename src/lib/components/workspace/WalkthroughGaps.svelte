@@ -1,6 +1,6 @@
 <script lang="ts">
-	import type { Walkthrough } from '$lib/karl/walkthrough';
-	import { resolveField, sectionDisplayLabel } from '$lib/corpus/fieldResolver';
+	import type { Walkthrough } from '#lib/karl/walkthrough.ts';
+	import { resolveField, sectionDisplayLabel } from '#lib/corpus/fieldResolver.ts';
 
 	let {
 		gaps,

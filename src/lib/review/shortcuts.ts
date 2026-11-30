@@ -30,7 +30,7 @@
  *   any shortcut made of a single character, because speech input types
  *   characters: a dictated word would otherwise run as a string of commands.
  */
-import type { ReviewStatus } from '$lib/review/statusLabels';
+import type { ReviewStatus } from '#lib/review/statusLabels.ts';
 
 export const DECISION_KEYS: Readonly<Record<string, ReviewStatus>> = {
 	a: 'approved',

@@ -8,8 +8,8 @@
  * diff in `__snapshots__/`, and an unintended one fails here.
  */
 import { describe, expect, it } from 'vitest';
-import { buildTranscript, renderTranscriptMarkdown } from '$lib/legacy-core/karl-transcript.js';
-import { pagesByKey } from '$lib/data/index';
+import { buildTranscript, renderTranscriptMarkdown } from '#lib/legacy-core/karl-transcript.js';
+import { pagesByKey } from '#lib/data/index.ts';
 
 const keys = Object.keys(pagesByKey).sort();
 

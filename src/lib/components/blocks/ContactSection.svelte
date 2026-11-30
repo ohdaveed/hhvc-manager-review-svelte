@@ -1,7 +1,7 @@
 <script lang="ts">
 	import EditTarget from '../EditTarget.svelte';
 	import KarlOrphanNotice from '../KarlOrphanNotice.svelte';
-	import { pageStore } from '$lib/stores/pageData.svelte';
+	import { pageStore } from '#lib/stores/pageData.svelte.ts';
 
 	/**
 	 * `page.contact`, as sf.gov's "Contact us" block. Measured 2026-11-22 on

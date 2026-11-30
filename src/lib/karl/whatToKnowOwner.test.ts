@@ -9,7 +9,7 @@
  * This keeps a new page from reopening it.
  */
 import { describe, it, expect } from 'vitest';
-import { allPages } from '$lib/data/index';
+import { allPages } from '#lib/data/index.ts';
 
 describe('whatToKnow owner', () => {
 	it('appears only on Transaction pages', () => {

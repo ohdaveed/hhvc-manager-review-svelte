@@ -13,7 +13,7 @@
 	import Monitor from '@lucide/svelte/icons/monitor';
 	import Smartphone from '@lucide/svelte/icons/smartphone';
 	import Tablet from '@lucide/svelte/icons/tablet';
-	import { pageStore, previewBand, type PreviewWidth } from '$lib/stores/pageData.svelte';
+	import { pageStore, previewBand, type PreviewWidth } from '#lib/stores/pageData.svelte.ts';
 
 	let { frameWidth, scale }: { frameWidth: number; scale: number } = $props();
 

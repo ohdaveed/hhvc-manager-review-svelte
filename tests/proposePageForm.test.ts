@@ -5,14 +5,14 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/svelte';
 
 const session = vi.hoisted(() => ({ signedIn: true as boolean | undefined }));
-vi.mock('$lib/stores/session.svelte', () => ({ sessionStore: session }));
-vi.mock('$lib/ai/generate', () => ({ requestGeneration: vi.fn() }));
-vi.mock('$lib/supabase', () => ({
+vi.mock('#lib/stores/session.svelte.ts', () => ({ sessionStore: session }));
+vi.mock('#lib/ai/generate.ts', () => ({ requestGeneration: vi.fn() }));
+vi.mock('#lib/supabase.ts', () => ({
 	supabase: { auth: { getSession: async () => ({ data: { session: null } }) }, from: () => ({}) }
 }));
 
 const createDraft = vi.fn();
-vi.mock('$lib/stores/draftPages', async (orig) => ({
+vi.mock('#lib/stores/draftPages.ts', async (orig) => ({
 	...(await orig<typeof import('../src/lib/stores/draftPages')>()),
 	createDraft: (...a: unknown[]) => createDraft(...a)
 }));

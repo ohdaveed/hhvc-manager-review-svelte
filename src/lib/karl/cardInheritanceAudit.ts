@@ -9,7 +9,7 @@
  * vanilla app's `build_scripts/audit-card-inheritance.js`, which was a report;
  * here the corpus test asserts there are no findings.
  *
- * The rules, per `classifySection` (`$lib/legacy-core/card-inheritance.js`,
+ * The rules, per `classifySection` (`#lib/legacy-core/card-inheritance.js`,
  * where the evidence for each class is recorded):
  *
  * - `title-only`: Karl renders the destination's title and a link, nothing
@@ -25,7 +25,7 @@
  * Pages are read directly rather than through `buildSitemap`, which skips
  * external cards.
  */
-import { classifySection } from '$lib/legacy-core/card-inheritance.js';
+import { classifySection } from '#lib/legacy-core/card-inheritance.js';
 
 export type CardRule =
 	| 'title-only-has-text'

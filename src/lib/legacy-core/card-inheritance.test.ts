@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CARD_CLASSES } from '$lib/karl/cardClass';
+import { CARD_CLASSES } from '#lib/karl/cardClass.ts';
 import { AUTHORED, INHERITS, TITLE_ONLY, classifySection } from './card-inheritance.js';
 
 describe('classifySection', () => {

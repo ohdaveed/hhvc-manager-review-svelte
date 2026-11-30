@@ -9,14 +9,14 @@
 	import StepsBlock from './blocks/StepsBlock.svelte';
 	import TableBlock from './blocks/TableBlock.svelte';
 	import KarlChip from './KarlChip.svelte';
-	import { outlineContext } from '$lib/karl/outlineContext';
+	import { outlineContext } from '#lib/karl/outlineContext.ts';
 	import { isMockupReadonly } from './mockupReadonly';
-	import { RELATED_HEADING } from '$lib/karl/placement';
-	import { entryText, entryUnverified, sectionDisplayLabel } from '$lib/corpus/fieldResolver';
-	import { pageStore } from '$lib/stores/pageData.svelte';
-	import { inheritedClassOf } from '$lib/karl/inheritedCards';
-	import { isDraftPath } from '$lib/corpus/draftPath';
-	import { sessionStore } from '$lib/stores/session.svelte';
+	import { RELATED_HEADING } from '#lib/karl/placement.ts';
+	import { entryText, entryUnverified, sectionDisplayLabel } from '#lib/corpus/fieldResolver.ts';
+	import { pageStore } from '#lib/stores/pageData.svelte.ts';
+	import { inheritedClassOf } from '#lib/karl/inheritedCards.ts';
+	import { isDraftPath } from '#lib/corpus/draftPath.ts';
+	import { sessionStore } from '#lib/stores/session.svelte.ts';
 
 	let { section, index } = $props();
 
@@ -27,11 +27,11 @@
 	 *
 	 * They were passed straight to `EditTarget`, so seven pages of a
 	 * copy-review tool rendered the literal string `[object Object]` where
-	 * SF.gov copy belongs. `extractCopy` in `$lib/corpus/fields` already
+	 * SF.gov copy belongs. `extractCopy` in `#lib/corpus/fields.ts` already
 	 * unwrapped them for hashing; the renderer never did, which is why the
 	 * corpus hash was right while the page a reviewer read was wrong.
 	 *
-	 * Writes go back through the same helper pair in `$lib/corpus/fieldResolver`
+	 * Writes go back through the same helper pair in `#lib/corpus/fieldResolver.ts`
 	 * so the panel and the page cannot disagree about what a field says.
 	 */
 

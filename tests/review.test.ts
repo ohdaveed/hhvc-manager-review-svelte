@@ -4,9 +4,9 @@
  * reader gets from the module, and that it follows both of its sources.
  */
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import type { ReviewPage } from '$lib/stores/reviewState';
+import type { ReviewPage } from '#lib/stores/reviewState.ts';
 
-vi.mock('$lib/supabase', () => ({
+vi.mock('#lib/supabase.ts', () => ({
 	ensureDevSession: async () => {},
 	supabase: {
 		auth: {
@@ -18,9 +18,9 @@ vi.mock('$lib/supabase', () => ({
 	}
 }));
 
-const { pagesStore } = await import('$lib/stores/reviewState');
-const { pageStore } = await import('$lib/stores/pageData.svelte');
-const { review } = await import('$lib/review/review.svelte');
+const { pagesStore } = await import('#lib/stores/reviewState.ts');
+const { pageStore } = await import('#lib/stores/pageData.svelte.ts');
+const { review } = await import('#lib/review/review.svelte.ts');
 
 const row = (path: string, status: ReviewPage['status'] = 'needs-review'): ReviewPage => ({
 	id: `id-${path}`,

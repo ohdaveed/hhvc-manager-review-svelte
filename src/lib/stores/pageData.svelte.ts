@@ -1,23 +1,23 @@
 // src/lib/stores/pageData.svelte.ts
-import { allPages } from '$lib/data';
-import { deriveFieldKey } from '$lib/corpus/fieldKey.js';
-import { routableId } from '$lib/corpus/pageId';
-import { resolveField } from '$lib/corpus/fieldResolver';
-import { extractCopy, type CopyMap, type CorpusPage } from '$lib/corpus/fields';
-import { pageFieldKey } from '$lib/corpus/overlay';
-import { inheritedFieldIds } from '$lib/karl/inheritedCards';
+import { allPages } from '#lib/data/index.ts';
+import { deriveFieldKey } from '#lib/corpus/fieldKey.js';
+import { routableId } from '#lib/corpus/pageId.ts';
+import { resolveField } from '#lib/corpus/fieldResolver.ts';
+import { extractCopy, type CopyMap, type CorpusPage } from '#lib/corpus/fields.ts';
+import { pageFieldKey } from '#lib/corpus/overlay.ts';
+import { inheritedFieldIds } from '#lib/karl/inheritedCards.ts';
 import { hydrateMockup, type EditLike } from './applySavedEdits';
 import {
 	isChanged,
 	type AgentRec,
 	type Suggestion,
 	type UnsavedChange
-} from '$lib/review/unsavedChange';
+} from '#lib/review/unsavedChange.ts';
 import type { DraftPage } from './draftPages';
-import type { QueueSectionOrder } from '$lib/landing/groups';
+import type { QueueSectionOrder } from '#lib/landing/groups.ts';
 
 // The shapes and rules of an unsaved change and a suggestion live in
-// `$lib/review/unsavedChange`; this store is where they are kept.
+// `#lib/review/unsavedChange.ts`; this store is where they are kept.
 export { isChanged };
 
 type Page = {
@@ -212,7 +212,7 @@ class PageStore {
 	 * the number on its badge on the mockup and on its suggestion card, which is
 	 * what ties the two together for the reviewer — so this is ordered, not a Set.
 	 *
-	 * Ids only. Values and setters come from `$lib/corpus/fieldResolver` on
+	 * Ids only. Values and setters come from `#lib/corpus/fieldResolver.ts` on
 	 * demand, because a captured value goes stale the moment an edit lands and a
 	 * captured setter can close over a detached object after a re-render.
 	 */
@@ -330,7 +330,7 @@ class PageStore {
 	/**
 	 * One page as built: its base copy as a whole page object, or undefined for
 	 * a page this store never built. What the copy as recorded is laid on --
-	 * see `fieldCopy.recordedPage` in `$lib/review/fieldCopy.svelte`.
+	 * see `fieldCopy.recordedPage` in `#lib/review/fieldCopy.svelte.ts`.
 	 */
 	basePageOf(pageId: string): Page | undefined {
 		return this.basePages[pageId];
@@ -783,7 +783,7 @@ class PageStore {
 	// ---- keyboard shortcuts ------------------------------------------------
 
 	/**
-	 * Whether the workspace's single-key shortcuts are on (`$lib/review/shortcuts`).
+	 * Whether the workspace's single-key shortcuts are on (`#lib/review/shortcuts.ts`).
 	 * On by default; the off switch is the one WCAG 2.1.4 asks for, and the
 	 * choice is kept per device, like the rails.
 	 */

@@ -1,4 +1,4 @@
-import { supabase } from '$lib/supabase';
+import { supabase } from '#lib/supabase.ts';
 
 /**
  * Thrown when the proxy (or the backend it forwards to) answers with a

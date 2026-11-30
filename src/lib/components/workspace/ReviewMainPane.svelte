@@ -1,16 +1,16 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import { resolve } from '$app/paths';
-	import WalkthroughHeader from '$lib/components/workspace/WalkthroughHeader.svelte';
-	import SiteMapView from '$lib/components/workspace/SiteMapView.svelte';
-	import BlueprintView from '$lib/components/workspace/BlueprintView.svelte';
-	import ReviewToolbar from '$lib/components/workspace/ReviewToolbar.svelte';
-	import MockupCanvas from '$lib/components/workspace/MockupCanvas.svelte';
-	import type { PagePlacements } from '$lib/karl/placement';
-	import type { Walkthrough } from '$lib/karl/walkthrough';
-	import type { ReviewStatus } from '$lib/review/statusLabels';
-	import { pageStore } from '$lib/stores/pageData.svelte';
-	import { sessionStore } from '$lib/stores/session.svelte';
+	import WalkthroughHeader from '#lib/components/workspace/WalkthroughHeader.svelte';
+	import SiteMapView from '#lib/components/workspace/SiteMapView.svelte';
+	import BlueprintView from '#lib/components/workspace/BlueprintView.svelte';
+	import ReviewToolbar from '#lib/components/workspace/ReviewToolbar.svelte';
+	import MockupCanvas from '#lib/components/workspace/MockupCanvas.svelte';
+	import type { PagePlacements } from '#lib/karl/placement.ts';
+	import type { Walkthrough } from '#lib/karl/walkthrough.ts';
+	import type { ReviewStatus } from '#lib/review/statusLabels.ts';
+	import { pageStore } from '#lib/stores/pageData.svelte.ts';
+	import { sessionStore } from '#lib/stores/session.svelte.ts';
 
 	type PageEntry = (typeof pageStore.pages)[number];
 

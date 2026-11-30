@@ -13,14 +13,14 @@
  * So card copy written on the referring page is, in most panels, discarded --
  * and a reviewer approving it has approved something that will never appear.
  * That is what makes this a copy tool. The classification is not re-derived
- * here: `classifySection` in `$lib/legacy-core/card-inheritance.js` is the
+ * here: `classifySection` in `#lib/legacy-core/card-inheritance.js` is the
  * single place that decides, precisely so the renderer and the audit cannot
  * come to disagree, and this consumes it.
  */
-import { classifySection } from '$lib/legacy-core/card-inheritance.js';
-import { pagesByKey } from '$lib/data';
-import { extractCopy, type CorpusPage } from '$lib/corpus/fields';
-import { markdownLinksIn } from '$lib/corpus/markdown';
+import { classifySection } from '#lib/legacy-core/card-inheritance.js';
+import { pagesByKey } from '#lib/data/index.ts';
+import { extractCopy, type CorpusPage } from '#lib/corpus/fields.ts';
+import { markdownLinksIn } from '#lib/corpus/markdown.ts';
 import type { CardPublishing } from './cardClass';
 
 /** How a card's words reach the published page -- `classifySection`'s own vocabulary. */
@@ -78,7 +78,7 @@ type AnyPage = Record<string, any>;
  */
 export function buildSitemap(pages: AnyPage[]): SitemapEntry[] {
 	// A card's `target` names a corpus KEY -- the export name in
-	// `$lib/data/index.ts`, which is the AI backend's link vocabulary and is
+	// `#lib/data/index.ts`, which is the AI backend's link vocabulary and is
 	// neither the routable id nor the slug. `pagesByKey` IS that vocabulary, and
 	// the hydrated pages do not carry it, so a key is resolved through the module
 	// and matched to its hydrated page by slug, which is unique across the corpus.

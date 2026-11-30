@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { pagesByKey } from '$lib/data/index';
+import { pagesByKey } from '#lib/data/index.ts';
 import { transcriptFor, transcriptMarkdown } from './transcript';
 import type { ReviewRecord } from './reviewRecord';
 

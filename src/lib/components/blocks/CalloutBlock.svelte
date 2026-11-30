@@ -1,7 +1,7 @@
 <script lang="ts">
 	import EditTarget from '../EditTarget.svelte';
 	import KarlOrphanNotice from '../KarlOrphanNotice.svelte';
-	import { pageStore } from '$lib/stores/pageData.svelte';
+	import { pageStore } from '#lib/stores/pageData.svelte.ts';
 
 	/**
 	 * The sf.gov callout, shared by a section's `callout` and a step's.

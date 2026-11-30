@@ -415,7 +415,7 @@ function readHostedProfile(): EnvValues {
 }
 
 /**
- * `SVELTE_PUBLIC_*` are `$env/static/public`: inlined at build time, so a
+ * `SVELTE_PUBLIC_*` are static public variables (src/env.ts): inlined at build time, so a
  * running dev server keeps serving the OLD target until it is restarted. A
  * switch that reported success over a stale server would be exactly the kind
  * of quiet lie this script exists to remove, so say so loudly when one is up.

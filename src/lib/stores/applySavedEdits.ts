@@ -18,8 +18,8 @@
  * A field the reviewer is typing into is left alone. Its change is on screen,
  * and replacing it with another reviewer's save would throw the typing away.
  */
-import { resolveField } from '$lib/corpus/fieldResolver';
-import { overlayEdits, pageFieldKey, type OverlayRow } from '$lib/corpus/overlay';
+import { resolveField } from '#lib/corpus/fieldResolver.ts';
+import { overlayEdits, pageFieldKey, type OverlayRow } from '#lib/corpus/overlay.ts';
 
 export type EditLike = OverlayRow & {
 	/** Who saved it. Lets a held-back save be told apart from the reviewer's own. */
@@ -49,7 +49,7 @@ export function applySavedEdits(
 	// `overlayEdits`: confirmed rows only. While a save is in flight that is the
 	// field's OLDER confirmed edit, and the check below is what keeps it off the
 	// mockup -- the unsaved change being saved stays on its field until the save
-	// settles (`$lib/review/unsavedChange`), so the field is held back here.
+	// settles (`#lib/review/unsavedChange.ts`), so the field is held back here.
 	for (const edit of overlayEdits(livePages, edits).values()) {
 		if (hasUnsavedChange(edit.path, edit.field_id)) {
 			onHeldBack?.(edit.path, edit.field_id, edit);

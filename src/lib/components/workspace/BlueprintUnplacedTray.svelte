@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { PagePlacements } from '$lib/karl/placement';
+	import type { PagePlacements } from '#lib/karl/placement.ts';
 
 	let {
 		unplaced,

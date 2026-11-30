@@ -1,12 +1,12 @@
 <script lang="ts">
-	import { Button } from '$lib/components/ui/button/index.js';
-	import { analyzeReadability, SFGOV_READING_GUIDELINE } from '$lib/analysis';
-	import { extractLinkTargets } from '$lib/analysis/linkTargets';
-	import { plainLanguageFindings } from '$lib/analysis/plainLanguage';
+	import { Button } from '#lib/components/ui/button/index.js';
+	import { analyzeReadability, SFGOV_READING_GUIDELINE } from '#lib/analysis/index.ts';
+	import { extractLinkTargets } from '#lib/analysis/linkTargets.ts';
+	import { plainLanguageFindings } from '#lib/analysis/plainLanguage.ts';
 	import CircleAlert from '@lucide/svelte/icons/circle-alert';
 	import Info from '@lucide/svelte/icons/info';
-	import { pagesByKey } from '$lib/data';
-	import { pageStore } from '$lib/stores/pageData.svelte';
+	import { pagesByKey } from '#lib/data/index.ts';
+	import { pageStore } from '#lib/stores/pageData.svelte.ts';
 
 	// Rendered inside the Fix tab, which scrolls it; the decision pinned under
 	// the tabs offers the next undecided page, so this panel does neither.

@@ -1,7 +1,7 @@
 import { fromStore } from 'svelte/store';
-import { pageStore } from '$lib/stores/pageData.svelte';
-import { editsStore, pagesStore, type Edit, type ReviewPage } from '$lib/stores/reviewState';
-import type { ReviewRecord, StaleEdits } from '$lib/karl/reviewRecord';
+import { pageStore } from '#lib/stores/pageData.svelte.ts';
+import { editsStore, pagesStore, type Edit, type ReviewPage } from '#lib/stores/reviewState.ts';
+import type { ReviewRecord, StaleEdits } from '#lib/karl/reviewRecord.ts';
 import {
 	classifyStale,
 	fieldStatus,

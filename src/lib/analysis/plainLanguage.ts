@@ -1,7 +1,7 @@
 /**
  * Plain-language findings for one mockup page, as the Analysis panel shows them.
  *
- * The rules are the vendored standards in `$lib/standards/plain-language.js`,
+ * The rules are the vendored standards in `#lib/standards/plain-language.js`,
  * the same ones the AI output validator applies, so a drafted rewrite and the
  * page it lands on are judged alike. This module only shapes the result for a
  * reviewer: failing checks, errors first, each offender joined to the field it
@@ -13,10 +13,10 @@
  * same declared target.
  */
 
-import { analyzePlainLanguage } from '$lib/standards/plain-language.js';
-import { deriveFieldKey } from '$lib/corpus/fieldKey';
-import { extractCopy, type CorpusPage } from '$lib/corpus/fields';
-import { withoutInheritedCopy } from '$lib/karl/inheritedCards';
+import { analyzePlainLanguage } from '#lib/standards/plain-language.js';
+import { deriveFieldKey } from '#lib/corpus/fieldKey.ts';
+import { extractCopy, type CorpusPage } from '#lib/corpus/fields.ts';
+import { withoutInheritedCopy } from '#lib/karl/inheritedCards.ts';
 
 export type PlainLanguageOffender = {
 	text: string;

@@ -3,7 +3,7 @@
 	import MarkdownText from '../MarkdownText.svelte';
 	import MockupLink from '../MockupLink.svelte';
 	import KarlOrphanNotice from '../KarlOrphanNotice.svelte';
-	import { pageStore } from '$lib/stores/pageData.svelte';
+	import { pageStore } from '#lib/stores/pageData.svelte.ts';
 	import InheritedCardNote from './InheritedCardNote.svelte';
 	import { linkedPageCopy } from './linkedPage';
 
@@ -23,7 +23,7 @@
 	 */
 	/**
 	 * `inheritedOf(card)`: the class an inherited card takes its words from, or
-	 * null when they are its own (`$lib/karl/inheritedCards`). An inherited card
+	 * null when they are its own (`#lib/karl/inheritedCards.ts`). An inherited card
 	 * shows the linked page's title (and, for `inherits`, its summary) as
 	 * recorded, read-only, under a note naming where to edit them.
 	 */

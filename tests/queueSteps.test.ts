@@ -5,10 +5,10 @@
  * as the review's stores emit.
  */
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { PAGE_GROUPS } from '$lib/landing/groups';
-import type { ReviewPage } from '$lib/stores/reviewState';
+import { PAGE_GROUPS } from '#lib/landing/groups.ts';
+import type { ReviewPage } from '#lib/stores/reviewState.ts';
 
-vi.mock('$lib/supabase', () => ({
+vi.mock('#lib/supabase.ts', () => ({
 	ensureDevSession: async () => {},
 	supabase: {
 		auth: {
@@ -20,10 +20,10 @@ vi.mock('$lib/supabase', () => ({
 	}
 }));
 
-const { pagesStore } = await import('$lib/stores/reviewState');
-const { pageStore } = await import('$lib/stores/pageData.svelte');
-const { review } = await import('$lib/review/review.svelte');
-const { queueSteps } = await import('$lib/review/queueSteps.svelte');
+const { pagesStore } = await import('#lib/stores/reviewState.ts');
+const { pageStore } = await import('#lib/stores/pageData.svelte.ts');
+const { review } = await import('#lib/review/review.svelte.ts');
+const { queueSteps } = await import('#lib/review/queueSteps.svelte.ts');
 
 const [a, b, c] = PAGE_GROUPS[0].pages as readonly string[];
 const DRAFT = 'draft:9f1c';

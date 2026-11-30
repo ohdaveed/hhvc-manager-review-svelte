@@ -1,6 +1,10 @@
 <script lang="ts">
-	import { COMPONENT_SUPPORT, isSupported, type KarlComponent } from '$lib/karl/componentSupport';
-	import { aPage } from '$lib/karl/placement';
+	import {
+		COMPONENT_SUPPORT,
+		isSupported,
+		type KarlComponent
+	} from '#lib/karl/componentSupport.ts';
+	import { aPage } from '#lib/karl/placement.ts';
 
 	/**
 	 * Review-tool annotation, not sf.gov chrome: says the mockup uses a component

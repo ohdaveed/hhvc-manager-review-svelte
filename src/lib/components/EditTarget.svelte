@@ -1,11 +1,11 @@
 <script lang="ts">
-	import { pageStore } from '$lib/stores/pageData.svelte';
-	import { fieldCopy } from '$lib/review/fieldCopy.svelte';
-	import { sessionStore } from '$lib/stores/session.svelte';
+	import { pageStore } from '#lib/stores/pageData.svelte.ts';
+	import { fieldCopy } from '#lib/review/fieldCopy.svelte.ts';
+	import { sessionStore } from '#lib/stores/session.svelte.ts';
 	import MarkdownText from './MarkdownText.svelte';
 	import KarlChip from './KarlChip.svelte';
-	import { sectionKeyOf } from '$lib/corpus/fieldKey';
-	import { outlineContext } from '$lib/karl/outlineContext';
+	import { sectionKeyOf } from '#lib/corpus/fieldKey.ts';
+	import { outlineContext } from '#lib/karl/outlineContext.ts';
 	import { isMockupReadonly } from './mockupReadonly';
 
 	/**
@@ -63,7 +63,7 @@
 	const readonly = isMockupReadonly();
 	const editable = $derived(!sessionStore.knownSignedOut && !readonly && !pageStore.presenting);
 
-	// The Karl outline (see `$lib/karl/outlineContext`). `placement` is undefined
+	// The Karl outline (see `#lib/karl/outlineContext`). `placement` is undefined
 	// when the outline is off, so every attribute below drops away with it.
 	const outline = outlineContext();
 	const placement = $derived(outline?.placements?.fields.get(fieldId));

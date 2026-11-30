@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { Button } from '$lib/components/ui/button/index.js';
-	import { resolveFields } from '$lib/corpus/fieldResolver';
-	import { pageStore } from '$lib/stores/pageData.svelte';
+	import { Button } from '#lib/components/ui/button/index.js';
+	import { resolveFields } from '#lib/corpus/fieldResolver.ts';
+	import { pageStore } from '#lib/stores/pageData.svelte.ts';
 
 	type UnsavedChange = ReturnType<typeof pageStore.unsavedChangesOn>[number];
 

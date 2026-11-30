@@ -69,7 +69,13 @@ const createClient = vi.fn(() => ({ auth: { getUser }, from }));
 vi.mock('@supabase/supabase-js', () => ({ createClient }));
 
 const privateEnv: Record<string, string | undefined> = { SUPABASE_SERVICE_ROLE_KEY: 'k' };
-vi.mock('$env/dynamic/private', () => ({ env: privateEnv }));
+// Getters, not values: `$app/env/private` exports named bindings, and these
+// tests set and clear a key between cases.
+vi.mock('$app/env/private', () => ({
+	get SUPABASE_SERVICE_ROLE_KEY() {
+		return privateEnv.SUPABASE_SERVICE_ROLE_KEY;
+	}
+}));
 
 const { POST, PATCH, PUT } = await import('./+server');
 

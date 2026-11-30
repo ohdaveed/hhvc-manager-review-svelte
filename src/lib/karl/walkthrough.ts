@@ -3,7 +3,7 @@
  * approved mockup by hand in the real Karl CMS.
  *
  * **Nothing here invents Karl's vocabulary.** `buildTranscript` in
- * `$lib/legacy-core/karl-transcript.js` already walks a page against
+ * `#lib/legacy-core/karl-transcript.js` already walks a page against
  * `KARL_PANELS` -- the per-type panel inventory generated from
  * `docs/karl-export-field-map.md` -- and returns the panels in the order the
  * form presents them, with the page's own copy resolved into each one. This
@@ -21,7 +21,7 @@
  * outcome, by whether they are done, by anything -- would send them scrolling
  * back up the form.
  */
-import { KARL_NAV, panelByRawName } from '$lib/legacy-core/karl-blocks.js';
+import { KARL_NAV, panelByRawName } from '#lib/legacy-core/karl-blocks.js';
 import type { ReviewRecord } from './reviewRecord';
 import { transcriptFor, transcriptMarkdown, type Corpus } from './transcript';
 import { requiredToSave } from './schema';

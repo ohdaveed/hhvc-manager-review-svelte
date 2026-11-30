@@ -9,7 +9,7 @@
 	 * this is where to change them. A missing linked page is said in words too,
 	 * never by colour alone.
 	 */
-	let { href }: { href: `/review/${string}` | null } = $props();
+	let { href }: { href: `review/${string}` | null } = $props();
 </script>
 
 <p class="inherited-card-note">
