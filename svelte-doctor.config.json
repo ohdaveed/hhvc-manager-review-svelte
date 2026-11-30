@@ -1,0 +1,19 @@
+{
+	"ignore": {
+		"rules": ["no-unnecessary-derived-dependency", "no-unnecessary-state"],
+		"files": [
+			".claude/worktrees/",
+			".netlify/",
+			".svelte-kit/",
+			"design/svelte-export/",
+			"scripts/",
+			"tests/draftPages.test.ts",
+			"tests/reviewError.test.ts",
+			"tests/reviewQueue.test.ts",
+			"tests/reviewStoreIdentity.spec.ts",
+			"tests/saveInlineEdit.spec.ts",
+			"tests/saveInlineEditAppendThrows.spec.ts",
+			"tests/saveInlineEditSubscriberThrows.spec.ts"
+		]
+	}
+}

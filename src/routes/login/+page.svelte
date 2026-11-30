@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { goto } from '$app/navigation';
+	import { resolve } from '$app/paths';
 	import { supabase } from '$lib/supabase';
 	import { sessionStore } from '$lib/stores/session.svelte';
 	import PageAlert from '$lib/components/sfgov/ds/PageAlert.svelte';
@@ -133,6 +135,7 @@
 				data: { session }
 			} = await supabase.auth.getSession();
 
+			// svelte-doctor-ignore-next-line no-client-fetch -- POST /api/invite in form submit handler
 			const response = await fetch('/api/invite', {
 				method: 'POST',
 				headers: {
@@ -198,7 +201,7 @@
 				Edits you make will be saved and attributed to your account.
 			</PageAlert>
 			<div class="mt-6 flex gap-3">
-				<SiteButton onclick={() => (window.location.href = '/')}>Go to all pages</SiteButton>
+				<SiteButton onclick={() => goto(resolve('/'))}>Go to all pages</SiteButton>
 				<SiteButton variant="secondary" onclick={signOut}>Sign out</SiteButton>
 			</div>
 

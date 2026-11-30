@@ -9,7 +9,7 @@ import { render } from 'svelte/server';
 import StatusBar from './StatusBar.svelte';
 
 const segments = (html: string) =>
-	[...html.matchAll(/data-status="([^"]+)"[^>]*style="width: ([\d.]+)%"/g)].map(
+	[...html.matchAll(/data-status="([^"]+)"[^>]*style="width:\s*([\d.]+)%;?"/g)].map(
 		([, status, width]) => ({ status, width: Number(width) })
 	);
 const label = (html: string) => html.match(/aria-label="([^"]*)"/)?.[1];

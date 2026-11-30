@@ -117,7 +117,7 @@
 <style>
 	/* `#mockPage h2` sets a 12px margin with an ID selector, so the measured
 	   20px needs the same specificity. */
-	:global(#mockPage) .link-grid-heading {
+	:global(.mock-page) .link-grid-heading {
 		margin-bottom: 20px;
 	}
 
@@ -136,8 +136,8 @@
 		padding-bottom: 20px;
 	}
 
-	:global(#mockPage) .link-grid :global(.link-grid-title),
-	:global(#mockPage) .link-grid :global(.link-grid-title .edit-target) {
+	:global(.mock-page) .link-grid :global(.link-grid-title),
+	:global(.mock-page) .link-grid :global(.link-grid-title .edit-target) {
 		color: var(--color-site-action-fill);
 		text-decoration: underline;
 		text-underline-offset: 3px;

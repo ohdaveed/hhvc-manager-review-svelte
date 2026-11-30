@@ -50,10 +50,12 @@ const USER = {
 };
 
 const SESSION = JSON.stringify({
+	// svelte-doctor-ignore-next-line no-secrets -- E2E test stub token
 	access_token: 'e2e-stub-access-token',
 	token_type: 'bearer',
 	expires_in: 2_000_000_000,
 	expires_at: EXPIRES_AT,
+	// svelte-doctor-ignore-next-line no-secrets -- E2E test stub token
 	refresh_token: 'e2e-stub-refresh-token',
 	user: USER
 });

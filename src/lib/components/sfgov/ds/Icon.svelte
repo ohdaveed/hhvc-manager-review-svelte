@@ -64,7 +64,8 @@
 	class="ds-icon block flex-none {className}"
 	class:is-invert={invert}
 	class:is-muted={muted}
-	style="width: {size}px; height: {size}px;"
+	style:width="{size}px"
+	style:height="{size}px"
 />
 
 <style>

@@ -218,24 +218,33 @@
 	// The one button under the decision: where to go now. A decision saves the
 	// moment it is pressed, so this never submits anything -- it moves on, or,
 	// for a page being sent back with nothing written, opens the feedback box.
-	const status = $derived(liveRecord?.status);
-	const sendingBack = $derived(status === 'revise' || status === 'blocked');
-	const missingNote = $derived(sendingBack && (liveRecord?.manager_notes ?? '').trim() === '');
-	const nextLabel = $derived(
-		status === 'approved'
-			? 'Approved, next page'
-			: sendingBack && status
-				? `${STATUS_LABELS[status].label}, next page`
-				: 'Skip for now'
-	);
-	// White on each fill: green 5.4:1, action blue 5.5:1.
-	const nextTone = $derived(
-		status === 'approved'
-			? 'bg-sfds-green text-white hover:bg-sfds-green/90'
-			: sendingBack
-				? 'bg-sfds-action text-white hover:bg-sfds-blue-dark'
-				: 'border border-slate-300 bg-white text-sfds-black hover:bg-muted'
-	);
+	function footerPresentation(record: typeof liveRecord) {
+		const s = record?.status;
+		const sending = s === 'revise' || s === 'blocked';
+		return {
+			status: s,
+			sendingBack: sending,
+			missingNote: sending && (record?.manager_notes ?? '').trim() === '',
+			nextLabel:
+				s === 'approved'
+					? 'Approved, next page'
+					: sending && s
+						? `${STATUS_LABELS[s].label}, next page`
+						: 'Skip for now',
+			// White on each fill: green 5.4:1, action blue 5.5:1.
+			nextTone:
+				s === 'approved'
+					? 'bg-sfds-green text-white hover:bg-sfds-green/90'
+					: sending
+						? 'bg-sfds-action text-white hover:bg-sfds-blue-dark'
+						: 'border border-slate-300 bg-white text-sfds-black hover:bg-muted'
+		};
+	}
+
+	const footer = $derived(footerPresentation(liveRecord));
+	const missingNote = $derived(footer.missingNote);
+	const nextLabel = $derived(footer.nextLabel);
+	const nextTone = $derived(footer.nextTone);
 	const PRIMARY =
 		'flex h-12 w-full items-center justify-center rounded-full px-4 font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sfds-black';
 </script>

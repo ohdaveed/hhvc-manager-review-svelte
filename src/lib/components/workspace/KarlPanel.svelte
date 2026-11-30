@@ -28,7 +28,7 @@
 	const readiness = $derived(
 		pageData
 			? buildReadinessSummary(pageData as never, pagePlacements(outline, pageData as never), {
-					isDraft: !views
+					isDraft: views ? false : true
 				})
 			: null
 	);

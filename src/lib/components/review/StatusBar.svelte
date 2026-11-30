@@ -27,19 +27,27 @@
 
 	// Zero counts are dropped, not drawn at zero width: an empty segment would
 	// still paint its hairline, and "0 blocked" is noise in the label.
-	const segments = $derived(
-		(Object.keys(SEGMENTS) as Decided[])
-			.map((status) => ({ status, count: counts[status] ?? 0 }))
-			.filter((s) => s.count > 0)
-	);
-	const decided = $derived(segments.reduce((sum, s) => sum + s.count, 0));
-	const pct = $derived(total === 0 ? 0 : Math.round((decided / total) * 100));
+	function computeStatusBar(c: Partial<Record<ReviewStatus, number>>, t: number) {
+		const segments: { status: Decided; count: number }[] = [];
+		let decided = 0;
+		const parts: string[] = [];
+		for (const status of Object.keys(SEGMENTS) as Decided[]) {
+			const count = c[status] ?? 0;
+			if (count > 0) {
+				segments.push({ status, count });
+				decided += count;
+				parts.push(SEGMENTS[status](count));
+			}
+		}
+		const pct = t === 0 ? 0 : Math.round((decided / t) * 100);
+		const sentence = `${decided} of ${t} pages decided, ${pct} percent`;
+		const label = parts.length > 0 ? `${sentence}: ${parts.join(', ')}` : sentence;
+		return { segments, label };
+	}
 
-	const label = $derived.by(() => {
-		const sentence = `${decided} of ${total} pages decided, ${pct} percent`;
-		const parts = segments.map((s) => SEGMENTS[s.status](s.count));
-		return parts.length > 0 ? `${sentence}: ${parts.join(', ')}` : sentence;
-	});
+	const summary = $derived(computeStatusBar(counts, total));
+	const segments = $derived(summary.segments);
+	const label = $derived(summary.label);
 </script>
 
 <!-- Segments over a grey track, so the shape of the remaining work is visible
@@ -65,7 +73,7 @@
 		<div
 			data-status={s.status}
 			class="{STATUS_LABELS[s.status].bar} {i > 0 ? 'border-l border-white' : ''}"
-			style="width: {total === 0 ? 0 : (s.count / total) * 100}%"
+			style:width="{total === 0 ? 0 : (s.count / total) * 100}%"
 		></div>
 	{/each}
 </div>

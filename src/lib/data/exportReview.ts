@@ -1,7 +1,7 @@
 import { foldReview, liveRowFor } from '$lib/review/fieldCopy';
 import type { ReviewPage, Edit } from '$lib/stores/reviewState';
 
-export interface ExportedPageEntry {
+interface ExportedPageEntry {
 	id: string;
 	title: string;
 	slug?: string;
@@ -11,7 +11,7 @@ export interface ExportedPageEntry {
 	pageChecks: Record<string, unknown>;
 }
 
-export interface ExportedEditEntry {
+interface ExportedEditEntry {
 	id?: string;
 	pageId: string;
 	fieldId: string;

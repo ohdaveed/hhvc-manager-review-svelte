@@ -15,7 +15,6 @@
  */
 import {
 	copyAsRecorded,
-	isInFlight,
 	latestEdits,
 	liveRowFor,
 	overlayEdits,
@@ -25,7 +24,7 @@ import { reviewRecordFor, type ReviewRecord, type StaleEdits } from '$lib/karl/r
 import { classifyLatestEdits } from '$lib/stores/editStatus';
 import type { Edit, ReviewPage } from '$lib/stores/reviewState';
 
-export { isInFlight, liveRowFor, pageFieldKey };
+export { liveRowFor, pageFieldKey };
 
 /** Saved edits that are not current, keyed by `pageFieldKey`. Absent means current. */
 export type StaleMap = Readonly<Record<string, 'expired' | 'orphaned'>>;

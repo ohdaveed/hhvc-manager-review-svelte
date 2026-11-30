@@ -45,9 +45,12 @@
 		typeof caption === 'string' && caption.trim() ? caption.trim() : `${label} table`
 	);
 
-	const rows = $derived(Array.isArray(table) ? table : []);
-	const header = $derived(rows[0] ?? []);
-	const body = $derived(rows.slice(1));
+	const EMPTY_ROWS: string[][] = [];
+	const EMPTY_ROW: string[] = [];
+
+	const rows = $derived(Array.isArray(table) ? table : EMPTY_ROWS);
+	const header = $derived(rows[0] ?? EMPTY_ROW);
+	const body = $derived(rows.length > 1 ? rows.slice(1) : EMPTY_ROWS);
 </script>
 
 {#if rows.length}
