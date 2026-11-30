@@ -50,7 +50,7 @@
       Update the doc comment.
 - [x] **Task 2. Move plain language out of `$lib/server`.** Run `git mv src/lib/server/ai/vendor/plain-language.js src/lib/standards/plain-language.js`. Add one header line saying it moved because the browser imports it. Repoint `validate-output.js`, its only importer, to `$lib/standards/plain-language.js`, with a `DIVERGES FROM UPSTREAM` note. The header's eslint comment says "see README.md here", but no README exists, so reword it. Update the AI proxy paragraph of `CLAUDE.md`.
       Done when `bun run test:unit -- --run src/lib/server` passes, `bun run build` passes, and the three ratchets print their unchanged baselines.
-- [ ] **Task 3. Plain language in the Analysis panel.**
+- [x] **Task 3. Plain language in the Analysis panel.** (Done: 2.1 ms on the longest page, `health-code-article-11`, so no debounce. All 168 corpus offenders map to a field; alt text does map, since `extractCopy` carries `image.alt`. Verified in Chromium on three pages, console clean.)
       Create `src/lib/analysis/plainLanguage.ts`:
       - `plainLanguageFindings(page: CorpusPage): { measured: boolean; failing: PlainLanguageFinding[]; passedCount: number }`, where `PlainLanguageFinding = { id; label; severity: 'error' | 'warning'; detail; citation; offenders: { text; note?; fieldId: string | null }[] }`.
       - Errors come first, then source order. `reading-target-match` is excluded (D4).
