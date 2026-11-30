@@ -44,6 +44,7 @@
 	let noRetry = $state<Record<string, boolean>>({});
 
 	async function generate(force = false) {
+		// svelte-doctor-ignore-next-line prop-mutation -- boolean guard, not a prop mutation
 		if (!pageId || !pageData || typeof pageData !== 'object') return;
 		if (sessionStore.knownSignedOut) return;
 		const currentState = pageStore.getPageSuggestions(pageId);

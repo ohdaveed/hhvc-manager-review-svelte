@@ -13,8 +13,8 @@
  * should not have to learn a second shape of URL.
  */
 
-export const WALKTHROUGH_PARAM = 'view';
-export const WALKTHROUGH_VALUE = 'walkthrough';
+const WALKTHROUGH_PARAM = 'view';
+const WALKTHROUGH_VALUE = 'walkthrough';
 
 /** Whether `url` asks for the walkthrough. Only the exact value counts. */
 export function wantsWalkthrough(url: URL): boolean {

@@ -67,6 +67,7 @@
 		<span id={helpId} class="ds-help text-sm leading-5">{help}</span>
 	{/if}
 
+	<!-- svelte-doctor-ignore-next-line input-without-label -- paired via <label for={uid}> above -->
 	<textarea
 		id={uid}
 		{name}

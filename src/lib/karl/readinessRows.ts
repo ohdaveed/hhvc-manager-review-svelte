@@ -6,7 +6,7 @@ import { PLACEMENT_LABELS, type PagePlacements, type PlacementStatus } from './p
 export type ReadinessBadge =
 	'populated' | 'ai-drafted' | 'mapped' | 'needs-fix' | 'unconfirmed' | 'unmapped';
 
-export type ReadinessRow = {
+type ReadinessRow = {
 	id: string;
 	label: string;
 	badge: ReadinessBadge;

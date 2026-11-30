@@ -32,9 +32,9 @@ import { CONTENT_TYPE_RULES, STEP_LIMIT, STEP_TARGET } from './contentTypeRules'
 const HC = 'https://sfdigitalservices.gitbook.io/karl-sf.gov-editor-help-center/using-karl-the-cms';
 const TYPES = `${HC}/content-types/building-a-page-by-content-type`;
 
-export type RuleStatus = 'confirmed' | 'unconfirmed';
+type RuleStatus = 'confirmed' | 'unconfirmed';
 
-export type Cite = {
+type Cite = {
 	/** The help page's own title, so a reviewer can find it again. */
 	helpTitle: string;
 	url: string;
@@ -93,9 +93,9 @@ export type FieldRule =
 	  };
 
 /** Something Karl says about the content type as a whole, shown above the Blueprint. */
-export type PageCaveat = { plain: string; status: RuleStatus; cite: Cite };
+type PageCaveat = { plain: string; status: RuleStatus; cite: Cite };
 
-export type KarlPanelSchema = {
+type KarlPanelSchema = {
 	rawName: string;
 	/** The live Wagtail form's label: what the editor sees, and what a chip shows. */
 	label: string;

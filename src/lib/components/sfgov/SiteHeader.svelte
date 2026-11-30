@@ -15,7 +15,13 @@
 </script>
 
 <header class="sfgov-header bg-site-action-dark text-white">
-	<img src="/sfgov/CCSF_seal_2026_white.png" alt="" class="sfgov-seal flex-none" />
+	<img
+		src="/sfgov/CCSF_seal_2026_white.png"
+		alt=""
+		width="128"
+		height="128"
+		class="sfgov-seal flex-none"
+	/>
 
 	<div class="sfgov-main">
 		<div class="sfgov-top">
@@ -29,12 +35,16 @@
 					<img
 						src="/sfgov/icons/translate.svg"
 						alt=""
+						width="16"
+						height="16"
 						class="sfgov-lang-glyph brightness-0 invert"
 					/>
 					<span class="sfgov-lang-label">English</span>
 					<img
 						src="/sfgov/icons/chevron-down.svg"
 						alt=""
+						width="20"
+						height="20"
 						class="sfgov-chevron brightness-0 invert"
 					/>
 				</span>
@@ -42,14 +52,26 @@
 				<span class="sfgov-search">
 					<span class="sfgov-search-field">Search</span>
 					<span aria-hidden="true" class="sfgov-search-button">
-						<img src="/sfgov/icons/search.svg" alt="" class="h-[18px] w-[18px]" />
+						<img
+							src="/sfgov/icons/search.svg"
+							alt=""
+							width="18"
+							height="18"
+							class="h-[18px] w-[18px]"
+						/>
 					</span>
 				</span>
 
 				<!-- Compact header: search collapses to its icon and the nav to a
 				     labelled Menu button, each behind a vertical rule. -->
 				<span class="sfgov-compact" aria-hidden="true">
-					<img src="/sfgov/icons/search.svg" alt="" class="h-6 w-6 brightness-0 invert" />
+					<img
+						src="/sfgov/icons/search.svg"
+						alt=""
+						width="24"
+						height="24"
+						class="h-6 w-6 brightness-0 invert"
+					/>
 				</span>
 				<span class="sfgov-compact sfgov-menu" aria-hidden="true">
 					<span class="sfgov-burger"><i></i><i></i><i></i></span>
@@ -66,16 +88,34 @@
 		<nav role="none" class="sfgov-nav">
 			<span class="inline-flex items-center gap-1">
 				Services
-				<img src="/sfgov/icons/chevron-down.svg" alt="" class="sfgov-chevron brightness-0 invert" />
+				<img
+					src="/sfgov/icons/chevron-down.svg"
+					alt=""
+					width="20"
+					height="20"
+					class="sfgov-chevron brightness-0 invert"
+				/>
 			</span>
 			<span class="inline-flex items-center gap-1">
 				Departments
-				<img src="/sfgov/icons/chevron-down.svg" alt="" class="sfgov-chevron brightness-0 invert" />
+				<img
+					src="/sfgov/icons/chevron-down.svg"
+					alt=""
+					width="20"
+					height="20"
+					class="sfgov-chevron brightness-0 invert"
+				/>
 			</span>
 			<span>Jobs</span>
 			<span class="inline-flex items-center gap-1">
 				Contact
-				<img src="/sfgov/icons/chevron-down.svg" alt="" class="sfgov-chevron brightness-0 invert" />
+				<img
+					src="/sfgov/icons/chevron-down.svg"
+					alt=""
+					width="20"
+					height="20"
+					class="sfgov-chevron brightness-0 invert"
+				/>
 			</span>
 		</nav>
 	</div>

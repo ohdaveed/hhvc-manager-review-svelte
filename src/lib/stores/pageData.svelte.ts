@@ -17,7 +17,7 @@ import type { QueueSectionOrder } from '$lib/landing/groups';
 
 // The shapes and rules of an unsaved change and a suggestion live in
 // `$lib/review/unsavedChange`; this store is where they are kept.
-export { isChanged, type AgentRec, type Suggestion, type UnsavedChange };
+export { isChanged };
 
 type Page = {
 	id: string;
@@ -32,7 +32,7 @@ type Page = {
 	[key: string]: any;
 };
 
-export type HighlightTarget = {
+type HighlightTarget = {
 	kind: 'field' | 'section' | 'whatToKnow' | 'readability' | 'link';
 	target: string;
 	nonce: number;
@@ -40,7 +40,7 @@ export type HighlightTarget = {
 
 export type SuggestionCategory = 'plainLanguage' | 'structure' | 'codeAndScope';
 
-export type PageSuggestionsState =
+type PageSuggestionsState =
 	| { status: 'idle' }
 	| { status: 'loading' }
 	| { status: 'error'; message: string }
@@ -103,7 +103,7 @@ export function previewBand(width: number): 'Desktop' | 'Tablet' | 'Phone' {
 }
 
 /** The width "Fit" lays the page out at whenever the pane is narrower. */
-export const FIT_LAYOUT_WIDTH = PREVIEW_WIDTHS.desktop;
+const FIT_LAYOUT_WIDTH = PREVIEW_WIDTHS.desktop;
 /** Below this scale the desktop layout is too small to read. */
 const FIT_MIN_SCALE = 0.5;
 
@@ -136,7 +136,7 @@ const BLUEPRINT_KEY = 'hhvc:blueprintProgress';
 const QUEUE_ORDER_KEY = 'hhvc:queueOrder';
 
 /** Blueprint build progress, per page: the Karl panels entered, and whether it is built. */
-export type BlueprintProgress = { entered: string[]; built: boolean };
+type BlueprintProgress = { entered: string[]; built: boolean };
 
 /**
  * Gives a section a stable key for `edits.field_id`.

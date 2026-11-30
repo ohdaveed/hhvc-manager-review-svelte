@@ -122,7 +122,7 @@
 		     Information-section Image block after the Title and text block, so it
 		     renders after the copy (see the end of this box). -->
 		{#if section.image && section.component === 'spotlight'}
-			<ImageBlock image={section.image} />
+			<ImageBlock image={section.image} loading="eager" />
 		{/if}
 
 		{#if section.paragraphs}
@@ -198,7 +198,7 @@
 		{/if}
 
 		{#if section.image && section.component !== 'spotlight'}
-			<ImageBlock image={section.image} />
+			<ImageBlock image={section.image} loading="lazy" />
 		{/if}
 	</div>
 </div>
