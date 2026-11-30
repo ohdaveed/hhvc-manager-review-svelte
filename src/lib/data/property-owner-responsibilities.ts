@@ -56,6 +56,7 @@ export const ownerHub = {
 			heading: 'Fee schedule',
 			karl: 'Maps to Body → Documents → one "Document section" item (Title = "Fee schedule"), the block type distinct from the "Resources" (SF.gov page link) sections above — Documents is for downloadable PDF files via the Document Picker (docs/wagtail-content-mapping.md item 5), not a page reference. In the real CMS this card would be uploaded through the Document Picker rather than linked by raw URL; the external `url` here is a mockup stand-in for that upload.',
 			kind: 'body',
+			cardClass: 'authored',
 			cards: [
 				{
 					title: 'SFDPH Environmental Health Branch fee schedule (PDF)',

@@ -73,7 +73,7 @@ export const inspectionsAnnual = {
 		},
 		{
 			heading: 'Related pages',
-			karl: 'Maps to Related. Report is not linked automatically from anything, so a route in has to be placed by hand.',
+			karl: 'FLAG — no Karl home yet: Report has no Related field, and the live form has none. Report is not linked automatically from anything, so a route in has to be placed by hand; one option is body links in a Report Content → Title and text block, which would make these cards authored. Card class stays undecided until that placement is chosen.',
 			kind: 'body',
 			cards: [
 				{ title: 'Health Code Article 11 in plain language', target: 'article11Guide' },
