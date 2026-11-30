@@ -2,8 +2,7 @@
 	import ChevronDown from '@lucide/svelte/icons/chevron-down';
 
 	let {
-		startOpen,
-		attached = false
+		startOpen
 	}: {
 		/**
 		 * Whether the guide should start open, or `undefined` while that is not
@@ -11,11 +10,6 @@
 		 * nothing yet. (It is not rendered for a signed-out visitor.)
 		 */
 		startOpen: boolean | undefined;
-		/**
-		 * The footer of the progress card rather than a card of its own: no outer
-		 * border, a rule above it, and only the bottom corners rounded.
-		 */
-		attached?: boolean;
 	} = $props();
 
 	const steps = [
@@ -27,9 +21,8 @@
 
 	/**
 	 * Open for someone finding out what the tool is; closed for a reviewer who
-	 * came back to carry on. Ten steps of instructions above the page list work
-	 * against the progress card's "pick up where you left off" job on every visit
-	 * after the first.
+	 * came back to carry on. It sits in the rail beside the page list (after it
+	 * on a phone), so open it no longer pushes the list down.
 	 *
 	 * Starts CLOSED, and settles once `startOpen` is known. A returning reviewer
 	 * is who must not see a flash of it; a newcomer gets it a beat late instead,
@@ -43,8 +36,8 @@
 	 *
 	 * The Karl half used to be its own disclosure that opened once a page was
 	 * approved, carrying a "Ready to move" link per approved page. Those links
-	 * are now the All pages list's Karl column, so nothing here depends on the
-	 * review.
+	 * are now the All pages list's Karl walkthrough buttons, so nothing here
+	 * depends on the review.
 	 *
 	 * The Karl half is a closed disclosure of its own inside the guide. It is for
 	 * an approved page, which a newcomer -- the one reviewer the guide opens for --
@@ -68,9 +61,7 @@
      inside it, stay. -->
 <section
 	aria-labelledby="review-guide"
-	class={attached
-		? 'border-t border-sfds-grey-l2'
-		: 'rounded-[4px] border border-sfds-grey-l2 bg-white'}
+	class="@container rounded-[4px] border border-sfds-grey-l2 bg-white"
 >
 	<details bind:open ontoggle={() => (touched = true)} class="group">
 		<!-- The h2 sits inside the summary so the heading stays in the document
@@ -78,11 +69,9 @@
 		     `marker:content-none` removes the default triangle in favour of the
 		     chevron, which rotates -- an affordance a disclosure needs either way. -->
 		<summary
-			class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 px-4 py-2.5 marker:content-none hover:bg-sfds-blue-l1/60 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-sfds-black sm:px-5 {attached
-				? 'rounded-b-[3px] bg-slate-50'
-				: 'rounded-[4px]'}"
+			class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-[4px] px-4 py-2.5 marker:content-none hover:bg-sfds-blue-l1/60 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-sfds-black"
 		>
-			<h2 id="review-guide" class="font-medium text-slate-900">
+			<h2 id="review-guide" class="font-heading font-medium text-slate-900">
 				Review guide and Karl walkthrough
 			</h2>
 			<ChevronDown
@@ -90,10 +79,10 @@
 				aria-hidden="true"
 			/>
 		</summary>
-		<div class="px-4 pt-2 pb-4 sm:px-5">
+		<div class="px-4 pt-2 pb-4">
 			<h3 class="font-semibold text-slate-900">How it works</h3>
 			<ol
-				class="mt-2 list-decimal space-y-2 pl-5 text-sm text-slate-800 md:grid md:grid-cols-2 md:space-y-0 md:gap-x-10 md:gap-y-2"
+				class="mt-2 list-decimal space-y-2 pl-5 text-sm text-slate-800 @2xl:grid @2xl:grid-cols-2 @2xl:space-y-0 @2xl:gap-x-10 @2xl:gap-y-2"
 			>
 				{#each steps as step (step)}
 					<li>{step}</li>
@@ -102,7 +91,7 @@
 		</div>
 		<details class="group/karl border-t border-sfds-grey-l2">
 			<summary
-				class="flex min-h-11 cursor-pointer list-none items-center gap-2 px-4 py-2.5 marker:content-none hover:bg-sfds-blue-l1/60 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-sfds-black sm:px-5"
+				class="flex min-h-11 cursor-pointer list-none items-center gap-2 px-4 py-2.5 marker:content-none hover:bg-sfds-blue-l1/60 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-sfds-black"
 			>
 				<ChevronDown
 					class="size-4 shrink-0 -rotate-90 text-sfds-slate-l3 transition-transform group-open/karl:rotate-0"
@@ -111,7 +100,7 @@
 				<h3 class="font-semibold text-slate-900">Karl walkthrough</h3>
 				<span class="text-sm text-slate-700">for approved pages</span>
 			</summary>
-			<div class="px-4 pb-5 sm:px-5">
+			<div class="px-4 pb-5">
 				<p class="text-sm text-slate-800">
 					The Karl walkthrough rebuilds a page in Karl, SF.gov’s content system, one field at a
 					time, so nothing is retyped and nothing is missed. Approved pages have a

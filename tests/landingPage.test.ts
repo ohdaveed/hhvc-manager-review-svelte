@@ -353,22 +353,24 @@ describe('landing page', () => {
 		expect(list.queryByRole('link', { name: /^Report a problem/ })).toBeNull();
 	});
 
-	it('draws the Notes and Karl columns only once some page has one', async () => {
+	it('marks a note or a Karl walkthrough only on a row that has one', async () => {
 		session.signedIn = true;
 		pagesStore.set([row('topic-x--about', 'needs-review'), row('topic-x--report', 'needs-review')]);
 		render(Page);
 		const list = within(await screen.findByRole('region', { name: 'All pages' }));
-		await list.findByText('Decision');
-		// A fresh review: every cell in both would be "—".
-		expect(list.queryByText('Notes')).toBeNull();
-		expect(list.queryByText('Karl')).toBeNull();
+		await list.findByRole('link', { name: /^About vector control/ });
+		// A fresh review: no Notes or Karl column, no column header row, nothing to mark.
+		expect(list.queryByText('Decision')).toBeNull();
+		expect(list.queryByText('Note')).toBeNull();
+		expect(list.queryByRole('link', { name: /^Karl walkthrough/ })).toBeNull();
 
 		pagesStore.set([
 			{ ...row('topic-x--about', 'approved'), manager_notes: 'Check the hours' },
 			row('topic-x--report', 'needs-review')
 		]);
-		expect(await list.findByText('Notes')).toBeTruthy();
-		expect(list.getByText('Karl')).toBeTruthy();
+		expect(await list.findByText('Note')).toBeTruthy();
+		expect(list.getByRole('link', { name: 'Karl walkthrough: About vector control' })).toBeTruthy();
+		expect(list.queryByRole('link', { name: 'Karl walkthrough: Report a problem' })).toBeNull();
 	});
 
 	it('sorts by title as one list, without the theme headings', async () => {
@@ -446,5 +448,81 @@ describe('landing page', () => {
 		render(Page);
 		expect(screen.queryByText('Undecided')).toBeNull();
 		expect(screen.queryByText('Approved')).toBeNull();
+	});
+
+	it('opens the review guide for a newcomer, and not for a returning reviewer', async () => {
+		session.signedIn = true;
+		const guideIsOpen = () =>
+			screen.getByRole('heading', { name: 'Review guide and Karl walkthrough' }).closest('details')
+				?.open;
+		pagesStore.set([row('topic-x--about', 'needs-review'), row('topic-x--report', 'needs-review')]);
+		const { unmount } = render(Page);
+		await findProgress(/0 of 2 decided/i);
+		await waitFor(() => expect(guideIsOpen()).toBe(true));
+		unmount();
+
+		pagesStore.set([row('topic-x--about', 'approved'), row('topic-x--report', 'needs-review')]);
+		render(Page);
+		await findProgress(/1 of 2 decided/i);
+		expect(guideIsOpen()).toBe(false);
+	});
+
+	it('keys the progress bar only once a page has a decision', async () => {
+		session.signedIn = true;
+		pagesStore.set([row('topic-x--about', 'needs-review'), row('topic-x--report', 'needs-review')]);
+		const { unmount } = render(Page);
+		await findProgress(/0 of 2 decided/i);
+		// One entry, "Undecided 2", would only repeat the count above it.
+		expect(progressCard().queryByRole('list', { name: 'Show pages by decision' })).toBeNull();
+		unmount();
+
+		pagesStore.set([row('topic-x--about', 'approved'), row('topic-x--report', 'needs-review')]);
+		render(Page);
+		await findProgress(/1 of 2 decided/i);
+		const key = within(progressCard().getByRole('list', { name: 'Show pages by decision' }));
+		expect(key.getByRole('button', { name: /^Approved 1/ })).toBeTruthy();
+		expect(key.getByRole('button', { name: /^Undecided 1/ })).toBeTruthy();
+	});
+
+	describe('theme rail', () => {
+		const withThemes = () => {
+			session.signedIn = false;
+			pageStore.pages = [
+				...pageStore.pages,
+				{ id: 'report-mold', title: 'Report mold', type: 'Transaction', sections: [] }
+			];
+			render(Page);
+			return within(screen.getByRole('navigation', { name: 'Themes' }));
+		};
+		/** A theme's heading control, by the id the rail focuses: `theme-<group id>`. */
+		const summaryOf = (id: string) => document.getElementById(`theme-${id}`) as HTMLElement;
+
+		it('opens a collapsed theme and moves focus to its heading', async () => {
+			const rail = withThemes();
+			await fireEvent.click(screen.getByRole('button', { name: 'Collapse all' }));
+			expect((summaryOf('report').parentElement as HTMLDetailsElement).open).toBe(false);
+
+			await fireEvent.click(rail.getByRole('button', { name: /^Report a problem/ }));
+			await tick();
+			const summary = summaryOf('report');
+			expect((summary.parentElement as HTMLDetailsElement).open).toBe(true);
+			expect(document.activeElement).toBe(summary);
+		});
+
+		it('clears a search that hides the theme before jumping to it', async () => {
+			const rail = withThemes();
+			const search = screen.getByLabelText('Search pages') as HTMLInputElement;
+			await fireEvent.input(search, { target: { value: 'mold' } });
+			expect(
+				within(screen.getByRole('region', { name: 'All pages' })).queryByText('Other pages', {
+					exact: true
+				})
+			).toBeNull();
+
+			await fireEvent.click(rail.getByRole('button', { name: /^Other pages/ }));
+			await tick();
+			expect(search.value).toBe('');
+			expect(document.activeElement).toBe(summaryOf('ungrouped'));
+		});
 	});
 });

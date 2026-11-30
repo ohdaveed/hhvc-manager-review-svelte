@@ -69,12 +69,15 @@
 </script>
 
 <!-- The progress card: the count, the bar and its key, and -- once nothing is
-     left to resume -- what is left instead. The one action that resumes the
-     review is the header's Continue button. -->
+     left to resume -- what is left instead. It sits in the page header's
+     right-hand slot; the action that resumes the review is the Start /
+     Continue button the page renders in `footer`. -->
 <section aria-label="Your progress" class="rounded-[4px] border border-sfds-grey-l2 bg-white">
 	<div class="space-y-3 p-4 sm:p-5">
 		<div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-			<p class="text-xl font-bold text-slate-900">{decided} of {total} decided</p>
+			<p class="font-heading text-2xl leading-8 font-semibold text-slate-900">
+				{decided} of {total} decided
+			</p>
 			{#if started || unreviewed > 0}
 				<p class="text-sm text-slate-700">
 					{#if started}<span class="tabular-nums">{pct}%</span>{/if}
@@ -117,20 +120,13 @@
 
 		<!-- `nextHref` is undefined only when every page has a decision: an
 		     unreviewed page counts as undecided (`review.resume`), so while one is
-		     left the header's Continue button leads to it. With nothing left the
-		     header has no button, and the card says why. -->
+		     left the Continue button leads to it. With nothing left there is no
+		     button, and the card says why. -->
 		{#if !nextHref}
-			<div
-				class="flex flex-col gap-3 border-t border-sfds-grey-l2 pt-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6"
-			>
+			<div class="flex flex-col gap-3 border-t border-sfds-grey-l2 pt-3">
 				<p class="font-medium text-slate-800">Every page has a decision.</p>
 				{#if blocked > 0}
-					<Button
-						variant="outline"
-						size="lg"
-						class="w-full sm:w-auto"
-						onclick={() => onShow('blocked')}
-					>
+					<Button variant="outline" size="lg" class="w-full" onclick={() => onShow('blocked')}>
 						Review blocked pages
 					</Button>
 				{/if}

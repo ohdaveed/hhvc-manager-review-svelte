@@ -181,8 +181,11 @@ test('no WCAG 2.1 AA violations on the signed-in landing page', async ({ page })
 		await expect(page.getByText(label, { exact: true }).first()).toBeVisible();
 	}
 
-	// A themed section, so the disclosure summaries are scanned too.
-	await expect(page.getByText('Report a problem', { exact: true })).toBeVisible();
+	// A themed section, so the disclosure summaries are scanned too. In the list,
+	// since the theme rail beside it names the same themes.
+	await expect(
+		page.getByRole('region', { name: 'All pages' }).getByText('Report a problem', { exact: true })
+	).toBeVisible();
 
 	await noViolations(page);
 });

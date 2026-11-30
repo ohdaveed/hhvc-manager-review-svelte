@@ -1,6 +1,6 @@
 <script lang="ts">
 	import ChevronDown from '@lucide/svelte/icons/chevron-down';
-	import { tick } from 'svelte';
+	import { tick, type Snippet } from 'svelte';
 	import { SvelteSet } from 'svelte/reactivity';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import { isDraftPath } from '#lib/corpus/draftPath.ts';
@@ -17,12 +17,22 @@
 
 	let {
 		query = $bindable(''),
-		status = $bindable<StatusFilter>('all')
+		status = $bindable<StatusFilter>('all'),
+		rail = true,
+		aside
 	}: {
 		/** The search box. Bindable so the page can clear it. */
 		query?: string;
 		/** The status filter. Bindable so the progress card's legend can set it. */
 		status?: StatusFilter;
+		/**
+		 * Whether the theme rail sits beside the list on a wide screen. The page
+		 * turns it off while the Propose panel is open, which needs the width;
+		 * the rail's other content then follows the list.
+		 */
+		rail?: boolean;
+		/** Rendered in the rail under the theme links: the review guide. */
+		aside?: Snippet;
 	} = $props();
 
 	const titleFor = (path: string) => pageTitleFor(path, pageStore.pages, $draftsStore);
@@ -277,125 +287,168 @@
 	// panel open beside it the list is ~680px on a 1280px screen, and four fixed
 	// columns left the title about 100px.
 	//
-	// Notes and Karl appear once some page has one: on a fresh review every cell
-	// in both is "—", two columns of nothing beside every row. Decided over the
-	// whole list, not the filtered rows, so filtering never moves a column.
-	// Every combination is a full literal: Tailwind generates only the class
-	// strings it finds in the source, so a template assembled from parts would
-	// leave the grid with no columns at all.
-	const showNotes = $derived(hasReview && notesCount > 0);
-	const showKarl = $derived(hasReview && allPaths.some((p) => statusOf(p) === 'approved'));
+	// There is no Notes column: a note is a glyph beside the page's path, so a
+	// review with no notes is not a column of dashes. The Karl column exists
+	// only once a page is approved, since only an approved page has a
+	// walkthrough to open.
+	const karlColumn = $derived(allPaths.some((p) => statusOf(p) === 'approved'));
 	const columns = $derived(
 		!hasReview
-			? '@3xl:grid-cols-[minmax(0,1fr)_8.5rem]'
-			: showNotes && showKarl
-				? '@3xl:grid-cols-[minmax(0,1fr)_8.5rem_8.5rem_4rem_10.5rem]'
-				: showNotes
-					? '@3xl:grid-cols-[minmax(0,1fr)_8.5rem_8.5rem_4rem]'
-					: showKarl
-						? '@3xl:grid-cols-[minmax(0,1fr)_8.5rem_8.5rem_10.5rem]'
-						: '@3xl:grid-cols-[minmax(0,1fr)_8.5rem_8.5rem]'
+			? '@3xl:grid-cols-[minmax(0,1fr)_9rem]'
+			: karlColumn
+				? '@3xl:grid-cols-[minmax(0,1fr)_9rem_8.5rem_10.5rem]'
+				: '@3xl:grid-cols-[minmax(0,1fr)_9rem_8.5rem]'
 	);
+
+	/** The themes the rail links to: section order only, since title order has no headings. */
+	const themes = $derived(sort === 'section' ? sections.filter((s) => s.heading) : []);
+
+	/**
+	 * A rail link opens its theme if it was collapsed, then moves focus to the
+	 * theme's heading, which also scrolls it into view: a keyboard user lands
+	 * on the control for that group, as a mouse user sees it. A search that
+	 * matches nothing in a theme hides the heading, so the search is cleared
+	 * first rather than jumping to nothing.
+	 */
+	async function jumpTo(id: string) {
+		if (!visibleState.visible.some((s) => s.id === id)) {
+			query = '';
+			status = 'all';
+			template = '';
+			withNotes = false;
+		}
+		collapsed[id] = false;
+		await tick();
+		document.getElementById(`theme-${id}`)?.focus();
+	}
 </script>
 
-<section
-	aria-labelledby="all-pages"
-	class="@container overflow-hidden rounded-[4px] border border-sfds-grey-l2 bg-white"
->
-	<AllPagesFilters
-		bind:query
-		bind:status
-		bind:template
-		bind:withNotes
-		bind:sort
-		bind:searchInput
-		{templates}
-		{hasReview}
-		filters={FILTERS}
-		{countFor}
-		{notesCount}
-		{filtering}
-		totalShown={visibleState.totalShown}
-		allCount={allPaths.length}
-		hasAnyOpen={hasAnyOpen()}
-		onToggleAll={toggleAll}
-	/>
-
-	{#if visibleState.totalShown === 0}
-		<div class="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-sfds-grey-l2 px-5 py-4">
-			<p role="status" class="text-slate-800">{emptyMessage}</p>
-			<Button variant="outline" onclick={clearAll}>Clear search and filters</Button>
-		</div>
-	{:else}
-		<!-- Column labels for the eye. Each row's link already carries its status,
-		     template and note in its name, so these are hidden from the
-		     accessibility tree rather than announced as a stray line of text. -->
-		<div
-			aria-hidden="true"
-			class="hidden gap-4 border-t border-sfds-grey-l2 bg-slate-50 px-5 py-2 text-xs font-semibold tracking-wide text-slate-700 uppercase @3xl:grid {columns}"
-		>
-			<span>Page</span>
-			<span>Template</span>
-			{#if hasReview}
-				<span>Decision</span>
-				{#if showNotes}<span>Notes</span>{/if}
-				{#if showKarl}<span>Karl</span>{/if}
-			{/if}
-		</div>
-	{/if}
-
-	{#each visibleState.visible as section (section.id)}
-		{#if section.heading}
-			{@const progress = decidedIn(section.paths)}
-			<!-- Native `<details>`, the same mechanism as the review guide, so the
-			     page has one disclosure pattern rather than two keyboard behaviours. -->
-			<details
-				open={filtering || !collapsed[section.id]}
-				ontoggle={(e) => (collapsed[section.id] = !e.currentTarget.open)}
-				class="group"
+<!-- Beside the list on a wide screen, the rail: the themes as links with
+     their progress, then the review guide. Below `lg`, or while the Propose
+     panel holds the width, the links are not shown (each theme heading is
+     already a collapsible control in the list) and the guide follows the list. -->
+<div class="grid gap-6 {rail ? 'lg:grid-cols-[15rem_minmax(0,1fr)] lg:items-start' : ''}">
+	<div class="order-last space-y-4 {rail ? 'lg:order-first' : ''}">
+		{#if rail && themes.length > 1}
+			<nav
+				aria-label="Themes"
+				class="hidden rounded-[4px] border border-sfds-grey-l2 bg-white py-2 lg:block"
 			>
-				<summary
-					class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 border-t border-sfds-grey-l2 bg-slate-100 px-4 py-2 marker:content-none hover:bg-sfds-blue-l1 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-sfds-black sm:px-5"
+				<p class="px-4 pt-1 pb-2 text-[0.8125rem] font-semibold text-slate-700">Themes</p>
+				<ul>
+					{#each themes as theme (theme.id)}
+						{@const progress = decidedIn(theme.paths)}
+						<li>
+							<button
+								type="button"
+								onclick={() => jumpTo(theme.id)}
+								class="flex min-h-11 w-full flex-col justify-center px-4 py-1.5 text-left transition-colors hover:bg-sfds-blue-l1/60 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-sfds-black"
+							>
+								<span class="text-[0.9375rem] leading-[1.375rem] font-medium text-sfds-action">
+									{theme.heading}
+								</span>
+								{#if hasReview && progress.of > 0}
+									<span class="text-[0.8125rem] leading-[1.125rem] text-slate-700 tabular-nums"
+										><span>{progress.decided} of {progress.of}</span><span class="sr-only">
+											decided</span
+										></span
+									>
+								{/if}
+							</button>
+						</li>
+					{/each}
+				</ul>
+			</nav>
+		{/if}
+		{@render aside?.()}
+	</div>
+
+	<section
+		aria-labelledby="all-pages"
+		class="@container min-w-0 overflow-hidden rounded-[4px] border border-sfds-grey-l2 bg-white"
+	>
+		<AllPagesFilters
+			bind:query
+			bind:status
+			bind:template
+			bind:withNotes
+			bind:sort
+			bind:searchInput
+			{templates}
+			{hasReview}
+			filters={FILTERS}
+			{countFor}
+			{notesCount}
+			{filtering}
+			totalShown={visibleState.totalShown}
+			allCount={allPaths.length}
+			hasAnyOpen={hasAnyOpen()}
+			onToggleAll={toggleAll}
+		/>
+
+		{#if visibleState.totalShown === 0}
+			<div
+				class="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-sfds-grey-l2 px-5 py-4"
+			>
+				<p role="status" class="text-slate-800">{emptyMessage}</p>
+				<Button variant="outline" onclick={clearAll}>Clear search and filters</Button>
+			</div>
+		{/if}
+
+		{#each visibleState.visible as section (section.id)}
+			{#if section.heading}
+				{@const progress = decidedIn(section.paths)}
+				<!-- Native `<details>`, the same mechanism as the review guide, so the
+			     page has one disclosure pattern rather than two keyboard behaviours. -->
+				<details
+					open={filtering || !collapsed[section.id]}
+					ontoggle={(e) => (collapsed[section.id] = !e.currentTarget.open)}
+					class="group"
 				>
-					<span class="flex min-w-0 items-center gap-2 font-semibold text-slate-900">
-						<ChevronDown
-							class="size-4 shrink-0 -rotate-90 text-slate-700 transition-transform group-open:rotate-0"
-							aria-hidden="true"
-						/>
-						<span>{section.heading}</span>
-					</span>
-					{#if hasReview && progress.of > 0}
-						<span class="shrink-0 text-sm whitespace-nowrap text-slate-700 tabular-nums">
-							{progress.decided} of {progress.of} decided
+					<summary
+						id="theme-{section.id}"
+						class="flex min-h-12 cursor-pointer scroll-mt-4 list-none items-center justify-between gap-3 border-t border-sfds-grey-l2 bg-slate-50 px-4 py-2 marker:content-none hover:bg-sfds-blue-l1 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-sfds-black sm:px-5"
+					>
+						<span
+							class="flex min-w-0 items-center gap-2 font-heading text-[1.0625rem] leading-6 font-medium text-slate-900"
+						>
+							<ChevronDown
+								class="size-4 shrink-0 -rotate-90 text-slate-700 transition-transform group-open:rotate-0"
+								aria-hidden="true"
+							/>
+							<span>{section.heading}</span>
 						</span>
-					{/if}
-				</summary>
+						{#if hasReview && progress.of > 0}
+							<span class="shrink-0 text-sm whitespace-nowrap text-slate-700 tabular-nums">
+								{progress.decided} of {progress.of} decided
+							</span>
+						{/if}
+					</summary>
+					<AllPagesRowList
+						paths={section.shown}
+						{hasReview}
+						{columns}
+						{karlColumn}
+						{titleFor}
+						{statusOf}
+						{metaFor}
+						{typeOf}
+						{hasNotes}
+					/>
+				</details>
+			{:else}
 				<AllPagesRowList
 					paths={section.shown}
 					{hasReview}
 					{columns}
-					{showNotes}
-					{showKarl}
+					{karlColumn}
 					{titleFor}
 					{statusOf}
 					{metaFor}
 					{typeOf}
 					{hasNotes}
 				/>
-			</details>
-		{:else}
-			<AllPagesRowList
-				paths={section.shown}
-				{hasReview}
-				{columns}
-				{showNotes}
-				{showKarl}
-				{titleFor}
-				{statusOf}
-				{metaFor}
-				{typeOf}
-				{hasNotes}
-			/>
-		{/if}
-	{/each}
-</section>
+			{/if}
+		{/each}
+	</section>
+</div>

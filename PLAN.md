@@ -1,3 +1,70 @@
+# PLAN — Landing page redesign (2026-11-30)
+
+Branch `claude/blissful-noether-f50885`. Owner asked for a full redesign of `/` over a tighter-fold
+pass. Built from two Figma patterns in "Public — User Interface Components"
+(`wv6CXpGGH0W8mAmkXKpiex`): **Basic Page Header** (page `7829:24249`: page-type eyebrow, Slab title,
+description, a 1:1 slot on the right) and **Listed Content** (page `9846:164829`: a blue title link,
+a metadata line, a tinted status pill). Values come from the existing `site-*` tokens, which are that
+file's transcription; no new hex.
+
+Problems it answers (seen at 1440 and 390, 0 decided): on a phone the page list sat two screens
+down under the header, the progress card and an open guide; at 0 decided the progress card said
+nothing the filter chips did not; the Notes, Karl and Decision columns were rows of "—" and grey
+"Undecided".
+
+Spec:
+
+- **Header = SF.gov page header.** White band, eyebrow pill, Slab `h1` "HHVC mockup review", the
+  description. The right-hand slot (Figma's 1:1 image) holds the status card: progress with the
+  Continue / Start button and Propose a page, or the signed-out / loading / failed / empty card.
+  Progress and the next action are above the fold on a phone.
+- **Guide starts closed for everyone.** PRODUCT.md: one author, nothing designed for onboarding.
+  It moves out of the progress card to sit beside the list.
+- **Theme jump list on wide screens**: each theme with "n of m decided", linking to its heading
+  (opens it if collapsed). Hidden when sorted by title.
+- **Rows = Listed Content.** Blue title link, meta line (path · template · note), status pill only
+  when decided; Undecided stays a text label (colour-plus-label rule). No empty columns, no column
+  header row. Karl walkthrough link unchanged.
+- **Kept as contracts**: every accessible name the jsdom and e2e suites read (region "Your
+  progress", "N of M decided", "Propose a page", "All pages", `Continue: `, the state strings),
+  the `+page.svelte` load/state/focus logic, `reviewHrefFor` on every link, `.site-skin` on `/` only.
+
+- [x] Header and status card rebuilt as the SF.gov page header
+- [x] Guide beside the list (open for a newcomer, per #339)
+- [x] Theme jump list (lg and up)
+- [x] Rows restyled as Listed Content; column header row removed
+- [x] Screenshots of signed-out, loading, failed, 0 decided, partial and all decided at 1440 and 390
+- [x] `verify`, `check:ratchet`, `lint:ratchet`, `format:ratchet`, and e2e `landing`, `proposePage`,
+      `accessibility*`, `focusContrast` green
+
+Notes from the build:
+
+- Signed-out and failed were not screenshotted on the dev server (dev auto sign-in runs on `/`, and
+  the failed card appears only after retries); the e2e specs cover both with stubs and pass.
+- `scripts/prettier-ratchet.ts` baseline 39 → 38: a landing file was in the unformatted set and is
+  formatted now. CLAUDE.md's two mentions updated with it.
+- `.site-skin [data-on-dark]` focus rule deleted from `app.css`: it served only the old blue header.
+- `tests/accessibilitySignedIn.e2e.ts` scopes its "Report a problem" wait to the All pages region,
+  since the theme rail names the same themes.
+- **Branch moved to `claude/landing-redesign`** (worktree `.claude/worktrees/landing-redesign`).
+  The first branch, `claude/blissful-noether-f50885`, was cut from a local commit that main later
+  squash-merged as #324, so merging `origin/main` into it conflicted on ~45 files; and a merge stages
+  main's files, so pre-commit failed on main's two baseline eslint errors. The redesign was rebuilt
+  as two commits on `origin/main` instead, with a tree identical to the one every gate passed. The
+  old branch and its worktree (left mid-merge) are abandoned; deleting them waits for the owner.
+- `claude/landing-tighten-fold` (another session's worktree) changes the same landing files. Only
+  one of the two can land without rework; the owner picks.
+- **Reconciled with #339** ("tighten the fold", merged while this was in review). Kept from #339:
+  the guide opens for a newcomer (0 decided) with the Karl steps in their own closed disclosure, and
+  the progress card is the count alone until the first decision. That reverses this spec's "guide
+  closed for everyone", whose only reason was the fold: in this layout the guide is in the rail,
+  after the list on a phone, so open it pushes nothing down. The rail is no longer sticky, since an
+  open guide can make it taller than the window. #339's Notes/Karl column logic is superseded (no
+  Notes column, no header row); its test now asserts the same thing on the new rows.
+- Tests added in `tests/landingPage.test.ts`: guide closed at 0 decided, legend only after the first
+  decision, no Karl walkthrough before an approval, and the theme rail (opens and focuses a
+  collapsed theme; clears a search that hid it). Each was checked by breaking the behaviour.
+
 # PLAN — Present shows the page as SF.gov would (2026-11-29)
 
 Branch `feat/present-preview`. The owner asked for a Preview mode with working accordions and
