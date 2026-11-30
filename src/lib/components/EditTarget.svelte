@@ -57,9 +57,11 @@
 
 	// Undefined while the session check is in flight: treat as editable so a
 	// signed-in reviewer never sees the controls flicker out and back.
-	// Never inside a read-only mockup (the Blueprint's), signed in or not.
+	// Never inside a read-only mockup (the Blueprint's), signed in or not, and
+	// never while presenting: Present is the page as SF.gov shows it, so copy is
+	// copy and its links are live (an `<a>` cannot sit inside the select button).
 	const readonly = isMockupReadonly();
-	const editable = $derived(!sessionStore.knownSignedOut && !readonly);
+	const editable = $derived(!sessionStore.knownSignedOut && !readonly && !pageStore.presenting);
 
 	// The Karl outline (see `$lib/karl/outlineContext`). `placement` is undefined
 	// when the outline is off, so every attribute below drops away with it.

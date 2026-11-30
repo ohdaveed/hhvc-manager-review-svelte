@@ -5,11 +5,11 @@ followable links. The toolbar's existing **Present** toggle already means "the m
 look on SF.gov", so it becomes that preview instead of a second toggle beside it. Outside Present
 nothing changes: copy stays click-to-select, links stay inert, accordions stay open.
 
-- [ ] In Present, no copy is an edit target (`EditTarget` and `Section` treat it as read-only)
-- [ ] In Present, `supporting` sections render as a real `<details>` accordion, closed by default, plus/minus icon
-- [ ] In Present, inline links, Related / link-grid titles, card titles and CTA buttons with a destination are real anchors (internal → `/review/<slug>`, external → new tab, `#` stays plain text)
-- [ ] Tests cover both Present and the unchanged review view; `verify`, the three ratchets and e2e green
-- [ ] Checked in the browser: accordion toggles, an internal and an external link navigate, console clean
+- [x] In Present, no copy is an edit target (`EditTarget` and `Section` treat it as read-only)
+- [x] In Present, `supporting` sections render as a real `<details>` accordion, closed by default, plus/minus icon
+- [x] In Present, inline links, Related / link-grid titles, card titles and CTA buttons with a destination are real anchors (internal → `/review/<slug>`, external → new tab, `#` stays plain text)
+- [x] Tests cover both Present and the unchanged review view (`tests/presentMode.test.ts`, `tests/presentMode.e2e.ts`); `verify` and the three ratchets green. Owner asked for fewer e2e runs, so locally only the new spec ran; the full e2e suite runs in CI
+- [x] Checked in the browser: accordion toggles by click and Enter, an internal link navigates, an external one targets a new tab, axe clean, console clean
 
 # PLAN — Comprehension and Karl-rendering guardrails (2026-11-29)
 

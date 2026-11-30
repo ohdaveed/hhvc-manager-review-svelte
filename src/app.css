@@ -742,8 +742,8 @@ input[type='checkbox'] {
 	   reviewer's eye, and from a screenshot sent to a supervisor. The heading is
 	   also an edit target, and a real <summary> would swallow the click that opens
 	   the editor.
-	   ponytail: chrome only. Make it a real <details> if reviewers ask to collapse,
-	   and move the disclosure onto its own control so the heading stays editable. */
+	   Present is the exception: nothing there is editable, so `Section.svelte`
+	   wraps it in a real <details>, closed by default as on live (rules below). */
 	/* Re-measured 2026-11-22 on the "Special cases" accordion of live
 	   `report-health-nuisance-or-hazards`: the summary is 12px 0 padding over a
 	   1px #707070 bottom rule (no top rule), title #2A60AF 16/24 bold, a 24px
@@ -779,6 +779,24 @@ input[type='checkbox'] {
 	}
 	& .page-section[data-component='supporting'] .page-section-body > :last-child {
 		margin-bottom: 0;
+	}
+	/* Present only. The summary carries no style of its own -- the heading
+	   inside it already draws live's title row -- and swaps the minus for
+	   live's plus while closed. */
+	& .page-section-accordion > summary {
+		display: block;
+		list-style: none;
+		cursor: pointer;
+	}
+	& .page-section-accordion > summary::-webkit-details-marker {
+		display: none;
+	}
+	& .page-section-accordion > summary:focus-visible {
+		outline: 2px solid var(--color-site-action-fill);
+		outline-offset: 2px;
+	}
+	& .page-section-accordion:not([open]) .section-heading::after {
+		mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M13 11V3H11V11H3V13H11V21H13V13H21V11H13Z'/%3E%3C/svg%3E");
 	}
 
 	/* Numbered steps, measured 2026-11-22 on "1. Check if your issue is on the
@@ -1210,7 +1228,8 @@ input[type='checkbox'] {
    rails open. `zoom` compounds, so the inverse here renders them at true
    size. The mockup copy itself keeps the preview scale: it is the page. */
 /* Present: the page as it would appear on SF.gov, so the review controls that
-   sit inside the mockup go. The edit targets stay -- they draw nothing at rest. */
+   sit inside the mockup go. Copy stops being an edit target there too
+   (`EditTarget`), which is what lets its links work. */
 .mock-page[data-presenting] .page-section-chrome {
 	display: none;
 }

@@ -238,8 +238,8 @@
 				aria-pressed={pageStore.presenting}
 				aria-label="Present"
 				title={pageStore.presenting
-					? 'Stop presenting: show the review controls again'
-					: 'Present: hide the review controls and show the page full size'}
+					? 'Stop presenting: make the copy editable again'
+					: 'Present: show the page as SF.gov would, with working links and accordions'}
 				data-testid="present-toggle"
 				onclick={onTogglePresent}
 			>

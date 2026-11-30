@@ -1049,7 +1049,10 @@ class PageStore {
 	 * both rails open, the frame was 716px, so Fit drew the 1024px desktop
 	 * layout at 70% -- 16px body copy read at ~11px. With both collapsed the
 	 * pane is wider than 1024px and the page renders at 100%. The layout also
-	 * hides the review controls inside the mockup (`data-presenting`).
+	 * hides the review controls inside the mockup (`data-presenting`), and the
+	 * copy stops being editable so it behaves as live does: links go where they
+	 * point (`MarkdownText`, `MockupLink`) and `supporting` sections collapse
+	 * into real accordions (`Section`).
 	 *
 	 * Not persisted, like the walkthrough: it is a moment, not a preference, and
 	 * a reload should land back in the review.
