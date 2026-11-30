@@ -57,36 +57,41 @@
 			.filter((entry) => entry.count > 0)
 	);
 
-	/**
-	 * Before the first decision the key would be one entry, "Undecided 41",
-	 * saying again what the count above it says. It appears with the first
-	 * decision, when there is more than one colour on the bar to key.
-	 */
-	const showLegend = $derived(legend.some((entry) => entry.status !== 'needs-review'));
-
 	const blocked = $derived(counts.blocked ?? 0);
+
+	/**
+	 * Nothing decided yet: the card is the count and nothing else. The bar would
+	 * be empty, the percentage 0%, and the key a single "Undecided" entry that
+	 * repeats the list's own filter chip -- three lines saying "not started"
+	 * above the list a new reviewer came to open.
+	 */
+	const started = $derived(decided > 0);
 </script>
 
 <!-- The progress card: the count, the bar and its key, and -- once nothing is
-     left to resume -- what is left instead. The one action that resumes the
-     review is the header's Continue button. -->
+     left to resume -- what is left instead. It sits in the page header's
+     right-hand slot; the action that resumes the review is the Start /
+     Continue button the page renders in `footer`. -->
 <section aria-label="Your progress" class="rounded-[4px] border border-sfds-grey-l2 bg-white">
 	<div class="space-y-3 p-4 sm:p-5">
 		<div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
 			<p class="font-heading text-2xl leading-8 font-semibold text-slate-900">
 				{decided} of {total} decided
 			</p>
-			<p class="text-sm text-slate-700">
-				<span class="tabular-nums">{pct}%</span>
-				{#if unreviewed > 0}
-					· {unreviewed} not in the review yet
-				{/if}
-			</p>
+			{#if started || unreviewed > 0}
+				<p class="text-sm text-slate-700">
+					{#if started}<span class="tabular-nums">{pct}%</span>{/if}
+					{#if started && unreviewed > 0}·{/if}
+					{#if unreviewed > 0}{unreviewed} not in the review yet{/if}
+				</p>
+			{/if}
 		</div>
 
-		<StatusBar size="lg" {counts} {total} />
+		{#if started}
+			<StatusBar size="lg" {counts} {total} />
+		{/if}
 
-		{#if showLegend}
+		{#if started && legend.length > 0}
 			<ul class="flex flex-wrap gap-x-5 gap-y-1" aria-label="Show pages by decision">
 				{#each legend as entry (entry.status)}
 					{@const label = STATUS_LABELS[entry.status].label}
@@ -115,8 +120,8 @@
 
 		<!-- `nextHref` is undefined only when every page has a decision: an
 		     unreviewed page counts as undecided (`review.resume`), so while one is
-		     left the header's Continue button leads to it. With nothing left the
-		     header has no button, and the card says why. -->
+		     left the Continue button leads to it. With nothing left there is no
+		     button, and the card says why. -->
 		{#if !nextHref}
 			<div class="flex flex-col gap-3 border-t border-sfds-grey-l2 pt-3">
 				<p class="font-medium text-slate-800">Every page has a decision.</p>

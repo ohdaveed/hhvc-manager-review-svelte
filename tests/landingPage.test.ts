@@ -353,6 +353,26 @@ describe('landing page', () => {
 		expect(list.queryByRole('link', { name: /^Report a problem/ })).toBeNull();
 	});
 
+	it('marks a note or a Karl walkthrough only on a row that has one', async () => {
+		session.signedIn = true;
+		pagesStore.set([row('topic-x--about', 'needs-review'), row('topic-x--report', 'needs-review')]);
+		render(Page);
+		const list = within(await screen.findByRole('region', { name: 'All pages' }));
+		await list.findByRole('link', { name: /^About vector control/ });
+		// A fresh review: no Notes or Karl column, no column header row, nothing to mark.
+		expect(list.queryByText('Decision')).toBeNull();
+		expect(list.queryByText('Note')).toBeNull();
+		expect(list.queryByRole('link', { name: /^Karl walkthrough/ })).toBeNull();
+
+		pagesStore.set([
+			{ ...row('topic-x--about', 'approved'), manager_notes: 'Check the hours' },
+			row('topic-x--report', 'needs-review')
+		]);
+		expect(await list.findByText('Note')).toBeTruthy();
+		expect(list.getByRole('link', { name: 'Karl walkthrough: About vector control' })).toBeTruthy();
+		expect(list.queryByRole('link', { name: 'Karl walkthrough: Report a problem' })).toBeNull();
+	});
+
 	it('sorts by title as one list, without the theme headings', async () => {
 		session.signedIn = false;
 		pageStore.pages = [
@@ -430,14 +450,21 @@ describe('landing page', () => {
 		expect(screen.queryByText('Approved')).toBeNull();
 	});
 
-	it('keeps the review guide closed, even before the first decision', async () => {
+	it('opens the review guide for a newcomer, and not for a returning reviewer', async () => {
 		session.signedIn = true;
+		const guideIsOpen = () =>
+			screen.getByRole('heading', { name: 'Review guide and Karl walkthrough' }).closest('details')
+				?.open;
 		pagesStore.set([row('topic-x--about', 'needs-review'), row('topic-x--report', 'needs-review')]);
-		render(Page);
+		const { unmount } = render(Page);
+		await findProgress(/0 of 2 decided/i);
+		await waitFor(() => expect(guideIsOpen()).toBe(true));
+		unmount();
 
-		expect(await findProgress(/0 of 2 decided/i)).toBeTruthy();
-		const guide = screen.getByRole('heading', { name: 'Review guide and Karl walkthrough' });
-		expect(guide.closest('details')?.open).toBe(false);
+		pagesStore.set([row('topic-x--about', 'approved'), row('topic-x--report', 'needs-review')]);
+		render(Page);
+		await findProgress(/1 of 2 decided/i);
+		expect(guideIsOpen()).toBe(false);
 	});
 
 	it('keys the progress bar only once a page has a decision', async () => {
@@ -455,16 +482,6 @@ describe('landing page', () => {
 		const key = within(progressCard().getByRole('list', { name: 'Show pages by decision' }));
 		expect(key.getByRole('button', { name: /^Approved 1/ })).toBeTruthy();
 		expect(key.getByRole('button', { name: /^Undecided 1/ })).toBeTruthy();
-	});
-
-	it('offers no Karl walkthrough until a page is approved', async () => {
-		session.signedIn = true;
-		pagesStore.set([row('topic-x--about', 'needs-review'), row('topic-x--report', 'needs-review')]);
-		render(Page);
-
-		const list = within(await screen.findByRole('region', { name: 'All pages' }));
-		await list.findByRole('link', { name: /^About vector control/ });
-		expect(list.queryByRole('link', { name: /^Karl walkthrough/ })).toBeNull();
 	});
 
 	describe('theme rail', () => {

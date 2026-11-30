@@ -328,7 +328,7 @@
      panel holds the width, the links are not shown (each theme heading is
      already a collapsible control in the list) and the guide follows the list. -->
 <div class="grid gap-6 {rail ? 'lg:grid-cols-[15rem_minmax(0,1fr)] lg:items-start' : ''}">
-	<div class="order-last space-y-4 {rail ? 'lg:sticky lg:top-6 lg:order-first' : ''}">
+	<div class="order-last space-y-4 {rail ? 'lg:order-first' : ''}">
 		{#if rail && themes.length > 1}
 			<nav
 				aria-label="Themes"

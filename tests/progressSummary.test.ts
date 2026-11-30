@@ -34,4 +34,13 @@ describe('ProgressSummary end state', () => {
 		expect(screen.queryByText(/has a decision/)).toBeNull();
 		expect(screen.getByText(/5 not in the review yet/)).toBeTruthy();
 	});
+
+	it('is the count alone before anything is decided', () => {
+		render(ProgressSummary, { ...base, counts: { 'needs-review': 41 }, decided: 0, total: 41 });
+		expect(screen.getByText('0 of 41 decided')).toBeTruthy();
+		// No empty bar, no 0%, and no one-entry key repeating the list's filter.
+		expect(screen.queryByText('0%')).toBeNull();
+		expect(screen.queryByRole('list', { name: 'Show pages by decision' })).toBeNull();
+		expect(screen.queryByRole('button', { name: /^Undecided/ })).toBeNull();
+	});
 });

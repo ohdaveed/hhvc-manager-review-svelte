@@ -89,6 +89,19 @@
 	});
 
 	/**
+	 * The review guide starts open for a reviewer who has decided nothing yet;
+	 * `undefined` until that is known, so a returning reviewer never sees it
+	 * flash open. Signed out it is not rendered at all (see the markup).
+	 */
+	const guideOpen = $derived(
+		card === 'progress'
+			? review.decided === 0
+			: card === 'failed' || card === 'empty'
+				? false
+				: undefined
+	);
+
+	/**
 	 * Propose a page is a side panel the header button opens, not a form always
 	 * on the page: it is an occasional action, and the list is the page's main
 	 * thing. Opening moves focus to the panel's heading so a keyboard or
@@ -245,7 +258,7 @@
 						     need an account: a visitor gets the sign-in card and then the
 						     pages, which is what they came to see. -->
 						{#if !sessionStore.knownSignedOut}
-							<ReviewGuide />
+							<ReviewGuide startOpen={guideOpen} />
 						{/if}
 					{/snippet}
 				</AllPagesList>

@@ -30,7 +30,7 @@ Spec:
   the `+page.svelte` load/state/focus logic, `reviewHrefFor` on every link, `.site-skin` on `/` only.
 
 - [x] Header and status card rebuilt as the SF.gov page header
-- [x] Guide closed by default, beside the list; `guideOpen` removed
+- [x] Guide beside the list (open for a newcomer, per #339)
 - [x] Theme jump list (lg and up)
 - [x] Rows restyled as Listed Content; column header row removed
 - [x] Screenshots of signed-out, loading, failed, 0 decided, partial and all decided at 1440 and 390
@@ -54,6 +54,13 @@ Notes from the build:
   old branch and its worktree (left mid-merge) are abandoned; deleting them waits for the owner.
 - `claude/landing-tighten-fold` (another session's worktree) changes the same landing files. Only
   one of the two can land without rework; the owner picks.
+- **Reconciled with #339** ("tighten the fold", merged while this was in review). Kept from #339:
+  the guide opens for a newcomer (0 decided) with the Karl steps in their own closed disclosure, and
+  the progress card is the count alone until the first decision. That reverses this spec's "guide
+  closed for everyone", whose only reason was the fold: in this layout the guide is in the rail,
+  after the list on a phone, so open it pushes nothing down. The rail is no longer sticky, since an
+  open guide can make it taller than the window. #339's Notes/Karl column logic is superseded (no
+  Notes column, no header row); its test now asserts the same thing on the new rows.
 - Tests added in `tests/landingPage.test.ts`: guide closed at 0 decided, legend only after the first
   decision, no Karl walkthrough before an approval, and the theme rail (opens and focuses a
   collapsed theme; clears a search that hid it). Each was checked by breaking the behaviour.
