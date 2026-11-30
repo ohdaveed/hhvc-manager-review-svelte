@@ -2,7 +2,6 @@
 	import Check from '@lucide/svelte/icons/check';
 	import Minus from '@lucide/svelte/icons/minus';
 	import Sparkles from '@lucide/svelte/icons/sparkles';
-	import { onDestroy } from 'svelte';
 	import { Textarea } from '$lib/components/ui/textarea/index.js';
 	import { fieldCopy } from '$lib/review/fieldCopy.svelte';
 	import { pageStore } from '$lib/stores/pageData.svelte';
@@ -46,7 +45,7 @@
 	// unmounts this panel just the same. Flush it instead.
 	let pendingNote: { pageId: string; value: string } | null = null;
 
-	onDestroy(() => {
+	$effect(() => () => {
 		clearTimeout(debounceTimeout);
 		clearTimeout(savedTimeout);
 		if (pendingNote) updatePageNotes(pendingNote.pageId, pendingNote.value);
@@ -185,6 +184,7 @@
 		class="flex flex-col gap-2.5 rounded-xl bg-white p-3.5 shadow-[0_0_0_1px_var(--color-sfds-grey-l2)]"
 	>
 		<div class="flex items-baseline justify-between gap-2">
+			<!-- svelte-doctor-ignore-next-line label-without-control -- paired with <Textarea id="notes"> below -->
 			<label for="notes" class="font-semibold">Notes</label>
 			<span class="flex items-baseline gap-2">
 				{#if missing}

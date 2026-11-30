@@ -23,18 +23,45 @@
 
 	const analysis = $derived(page ? analyzeReadability(page as never) : null);
 
+	function countLinkKinds(list: ReturnType<typeof extractLinkTargets>) {
+		let external = 0;
+		let internal = 0;
+		for (const l of list) {
+			if (l.kind === 'external') external++;
+			else if (l.kind === 'internal') internal++;
+		}
+		return { external, internal };
+	}
+
+	function filterLinksByKind(
+		list: ReturnType<typeof extractLinkTargets>,
+		filter: 'all' | 'external' | 'internal'
+	) {
+		return filter === 'all' ? list : list.filter((l) => l.kind === filter);
+	}
+
 	const links = $derived(
 		extractLinkTargets(page, pagesByKey as unknown as Record<string, Record<string, unknown>>)
 	);
-	const externalCount = $derived(links.filter((l) => l.kind === 'external').length);
-	const internalCount = $derived(links.filter((l) => l.kind === 'internal').length);
+	const linkCounts = $derived(countLinkKinds(links));
 	/** Targets longer than this keep their last `TAIL` characters on screen. */
 	const TAIL_FROM = 32;
 	const TAIL = 16;
-	const filteredLinks = $derived(
-		linkFilter === 'all' ? links : links.filter((l) => l.kind === linkFilter)
-	);
+	const filteredLinks = $derived(filterLinksByKind(links, linkFilter));
 </script>
+
+{#snippet linkText(displayUrl: string, rawTarget: string)}
+	{#if displayUrl.length > TAIL_FROM}
+		<span class="flex min-w-0 flex-1 font-mono text-xs text-sfds-black" title={rawTarget}>
+			<span class="truncate">{displayUrl.slice(0, -TAIL)}</span>
+			<span class="flex-none">{displayUrl.slice(-TAIL)}</span>
+		</span>
+	{:else}
+		<span class="min-w-0 flex-1 truncate font-mono text-xs text-sfds-black" title={rawTarget}>
+			{displayUrl}
+		</span>
+	{/if}
+{/snippet}
 
 <div>
 	<div class="space-y-4 p-4">
@@ -102,7 +129,7 @@
 					</h2>
 
 					<div class="mt-3 flex flex-wrap gap-1.5" role="group" aria-label="Filter link targets">
-						{#each [{ key: 'all', label: 'All', count: links.length }, { key: 'external', label: 'External', count: externalCount }, { key: 'internal', label: 'Internal', count: internalCount }] as const as tab (tab.key)}
+						{#each [{ key: 'all', label: 'All', count: links.length }, { key: 'external', label: 'External', count: linkCounts.external }, { key: 'internal', label: 'Internal', count: linkCounts.internal }] as const as tab (tab.key)}
 							{@const active = linkFilter === tab.key}
 							<button
 								type="button"
@@ -135,22 +162,7 @@
 							<li class="flex items-center justify-between gap-2 px-4 py-2.5">
 								<!-- A long target is cut in the MIDDLE: its end is the part that
 								     tells two sf.gov paths apart. A short one is one text node. -->
-								{#if link.displayUrl.length > TAIL_FROM}
-									<span
-										class="flex min-w-0 flex-1 font-mono text-xs text-sfds-black"
-										title={link.rawTarget}
-									>
-										<span class="truncate">{link.displayUrl.slice(0, -TAIL)}</span>
-										<span class="flex-none">{link.displayUrl.slice(-TAIL)}</span>
-									</span>
-								{:else}
-									<span
-										class="min-w-0 flex-1 truncate font-mono text-xs text-sfds-black"
-										title={link.rawTarget}
-									>
-										{link.displayUrl}
-									</span>
-								{/if}
+								{@render linkText(link.displayUrl, link.rawTarget)}
 								<Button
 									variant="outline"
 									size="sm"

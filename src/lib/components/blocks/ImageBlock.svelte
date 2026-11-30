@@ -11,11 +11,11 @@
 	 * the box before the image loads -- without them every image on a page
 	 * shifts the text below it when it arrives.
 	 */
-	let { image }: { image: SectionImage } = $props();
+	let { image, loading = 'eager' }: { image: SectionImage; loading?: 'eager' | 'lazy' } = $props();
 </script>
 
 <figure class="section-image">
-	<img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" />
+	<img src={image.src} alt={image.alt} width={image.width} height={image.height} {loading} />
 	<figcaption class="section-image-credit">
 		{#if image.credit.title}“{image.credit.title}” by{/if}
 		{image.credit.creator},

@@ -53,20 +53,35 @@
 		{ key: 'other', title: 'Other', link: false }
 	] as const;
 
+	type ChannelEntry = { value: string; i: number };
+	type ContactChannel = {
+		key: (typeof channelDefs)[number]['key'];
+		title: (typeof channelDefs)[number]['title'];
+		link: (typeof channelDefs)[number]['link'];
+		entries: ChannelEntry[];
+	};
+
 	// Same rule as `extractCopy`'s `set`: only strings are copy. Keeping the
 	// original index keeps the field id aligned with the corpus even if a
 	// non-string sits earlier in the array.
-	const channels = $derived(
-		channelDefs
-			.map((def) => {
-				const raw = contact?.[def.key];
-				const entries = (Array.isArray(raw) ? raw : [])
-					.map((value, i) => ({ value, i }))
-					.filter((e): e is { value: string; i: number } => typeof e.value === 'string');
-				return { ...def, entries };
-			})
-			.filter((c) => c.entries.length > 0)
-	);
+	function buildContactChannels(
+		c: { phone?: unknown; email?: unknown; other?: unknown } | undefined
+	): ContactChannel[] {
+		const result: ContactChannel[] = [];
+		for (const def of channelDefs) {
+			const raw = c?.[def.key];
+			if (!Array.isArray(raw)) continue;
+			const entries: ChannelEntry[] = [];
+			for (let i = 0; i < raw.length; i++) {
+				const value = raw[i];
+				if (typeof value === 'string') entries.push({ value, i });
+			}
+			if (entries.length > 0) result.push({ ...def, entries });
+		}
+		return result;
+	}
+
+	const channels = $derived(buildContactChannels(contact));
 </script>
 
 {#if channels.length > 0}
@@ -137,7 +152,7 @@
 		color: var(--color-site-ink);
 	}
 
-	:global(#mockPage) .contact-channel-title {
+	:global(.mock-page) .contact-channel-title {
 		margin-bottom: 12px;
 		font-family: var(--site-font-display);
 		font-size: 1.25rem;
@@ -151,8 +166,8 @@
 		gap: 28px;
 	}
 
-	:global(#mockPage) .contact-section :global(.contact-channel-link),
-	:global(#mockPage) .contact-section :global(.contact-channel-link .edit-target) {
+	:global(.mock-page) .contact-section :global(.contact-channel-link),
+	:global(.mock-page) .contact-section :global(.contact-channel-link .edit-target) {
 		color: var(--color-site-action-fill);
 		text-decoration: underline;
 		text-underline-offset: 3px;
@@ -178,7 +193,7 @@
 		}
 		/* "Other" has no glyph; keep its h3 level with its neighbours' (24px
 		   glyph + 12px). */
-		:global(#mockPage) .contact-channel-title:first-child {
+		:global(.mock-page) .contact-channel-title:first-child {
 			margin-top: 36px;
 		}
 	}
@@ -186,7 +201,7 @@
 		.contact-channel {
 			padding-right: 20px;
 		}
-		:global(#mockPage) .contact-channel-title {
+		:global(.mock-page) .contact-channel-title {
 			font-size: 1.5rem;
 			line-height: 2rem;
 		}

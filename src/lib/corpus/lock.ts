@@ -141,7 +141,7 @@ export function buildLock(pages: CorpusPage[], previous?: CorpusLock): CorpusLoc
  * - `stale` -- a well-formed file for a different corpus: someone changed
  *   `src/lib/data` without running `bun run corpus:lock`.
  */
-export type CorpusLockProblem =
+type CorpusLockProblem =
 	| { kind: 'version'; version: unknown }
 	| { kind: 'malformed' }
 	| { kind: 'inconsistent'; recomputedHash: string }

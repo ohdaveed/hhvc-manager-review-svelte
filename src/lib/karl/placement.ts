@@ -88,7 +88,7 @@ export function worstOf(statuses: readonly PlacementStatus[]): PlacementStatus {
 	return 'placed';
 }
 
-export type Placement = {
+type Placement = {
 	fieldId: string;
 	/** The panel's raw Wagtail name, or `null` for unplaced copy. */
 	rawName: string | null;
@@ -106,7 +106,7 @@ export type Placement = {
 	chip: boolean;
 };
 
-export type SectionPlacement = {
+type SectionPlacement = {
 	sectionKey: string;
 	heading: string;
 	rawName: string | null;
@@ -116,7 +116,7 @@ export type SectionPlacement = {
 };
 
 /** One finding for the "Won't carry over to Karl" tray. */
-export type UnplacedItem = {
+type UnplacedItem = {
 	/** What the reviewer sees: the section heading, or the page field's name. */
 	subject: string;
 	/** The transcript's own reason, which says where the copy could go where it knows. */
@@ -126,7 +126,7 @@ export type UnplacedItem = {
 };
 
 /** One Karl panel, as the Blueprint draws it. */
-export type PanelFill = {
+type PanelFill = {
 	rawName: string;
 	label: string;
 	required: boolean;
@@ -152,7 +152,7 @@ export type PanelFill = {
  * Karl limits steps per page ("You can add up to 15 steps"), so `count` is
  * every step in every section the limited panel takes, not one section's.
  */
-export type StepCount = {
+type StepCount = {
 	count: number;
 	/** The most Karl accepts. */
 	limit: number;

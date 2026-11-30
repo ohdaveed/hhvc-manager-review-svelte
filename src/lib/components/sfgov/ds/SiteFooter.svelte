@@ -88,7 +88,13 @@
 	<div class="ds-navy flex flex-col gap-7">
 		<div class="ds-navy-inner flex flex-wrap items-start justify-between gap-8">
 			<div class="flex flex-col gap-5 pt-6">
-				<img src={lockup} alt="City and County of San Francisco" class="ds-lockup block" />
+				<img
+					src={lockup}
+					alt="City and County of San Francisco"
+					width="2586"
+					height="582"
+					class="ds-lockup block"
+				/>
 				{#if social.length}
 					<div class="flex items-center gap-4">
 						{#each social as link, i (i)}
@@ -129,7 +135,7 @@
 		</div>
 
 		<div class="ds-skyline">
-			<img src={illustration} alt="" class="block" />
+			<img src={illustration} alt="" width="384" height="103" loading="lazy" class="block" />
 		</div>
 	</div>
 </footer>

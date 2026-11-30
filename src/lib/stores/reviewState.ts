@@ -253,7 +253,7 @@ export async function loadReview(): Promise<() => void> {
 		throw new Error('Could not load the review', { cause: reviewsError });
 	}
 	if (!reviews || reviews.length === 0) {
-		console.info('No review visible (signed out, or none exists).');
+		if (import.meta.env.DEV) console.info('No review visible (signed out, or none exists).');
 		return () => {};
 	}
 

@@ -77,7 +77,7 @@
 	const helpId = $derived(help ? `${uid}-help` : undefined);
 	const errorId = $derived(error ? `${uid}-error` : undefined);
 	const describedBy = $derived([helpId, errorId].filter(Boolean).join(' ') || undefined);
-	const hasAffix = $derived(!!prefix || !!suffix);
+	const hasAffix = $derived(Boolean(prefix) || Boolean(suffix));
 </script>
 
 <div class="ds-field flex flex-col gap-2 {className}" class:is-disabled={disabled}>
@@ -98,6 +98,7 @@
 		{#if prefix}
 			<span class="ds-affix ds-affix-start flex items-center self-stretch">{@render prefix()}</span>
 		{/if}
+		<!-- svelte-doctor-ignore-next-line input-without-label -- paired via <label for={uid}> above -->
 		<input
 			id={uid}
 			{name}

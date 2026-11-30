@@ -1317,10 +1317,4 @@ function renderTranscriptMarkdown(transcript) {
 	return lines.join('\n');
 }
 
-export {
-	buildTranscript,
-	renderTranscriptMarkdown,
-	resolveValue,
-	foldTextAndBullets,
-	extractInlineLinks
-};
+export { buildTranscript, renderTranscriptMarkdown };

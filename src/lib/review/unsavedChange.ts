@@ -104,7 +104,7 @@ export const MAX_INSTRUCTION_CHARS = 2_000;
  * field on the mockup (`setChange`, `cancelChange`) and prune by selection.
  * Which transitions are allowed, and when, is decided here.
  */
-export type ChangeBook = {
+type ChangeBook = {
 	/** Every suggestion, keyed by field id. */
 	readonly suggestions: Readonly<Record<string, Suggestion>>;
 	/** The field ids selected on the page on screen, in the order picked. */

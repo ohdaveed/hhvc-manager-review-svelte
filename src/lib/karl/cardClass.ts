@@ -14,7 +14,7 @@ import { classifySection } from '$lib/legacy-core/card-inheritance.js';
 export const CARD_CLASSES = ['authored', 'title-only', 'inherits'] as const;
 
 /** What a section may author as its `cardClass`. */
-export type CardClass = (typeof CARD_CLASSES)[number];
+type CardClass = (typeof CARD_CLASSES)[number];
 
 /** What a card section is classified as: its authored class, or undecided. */
 export type CardPublishing = CardClass | 'unknown';

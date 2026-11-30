@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { onMount, tick } from 'svelte';
+	import { tick, untrack } from 'svelte';
 	import Plus from '@lucide/svelte/icons/plus';
 	import X from '@lucide/svelte/icons/x';
 	import { resolve } from '$app/paths';
@@ -130,13 +130,15 @@
 		if (document.getElementById('propose-panel')?.contains(document.activeElement)) closePropose();
 	}
 
-	onMount(() => {
-		// The reviewer's dragged queue order, so the list and the resume point
-		// follow it here as they do in the workspace. Read on mount, not on
-		// import: `localStorage` does not exist during SSR.
-		pageStore.loadQueueSectionOrder();
-		return reviewLoad.teardown;
-	});
+	$effect(() =>
+		untrack(() => {
+			// The reviewer's dragged queue order, so the list and the resume point
+			// follow it here as they do in the workspace. Read on mount, not on
+			// import: `localStorage` does not exist during SSR.
+			pageStore.loadQueueSectionOrder();
+			return reviewLoad.teardown;
+		})
+	);
 </script>
 
 <!-- `max-w-6xl` now the list is a table: Template, Status, Notes and Karl

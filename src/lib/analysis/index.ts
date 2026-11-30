@@ -16,7 +16,7 @@ import {
 	type Readability
 } from './readability';
 
-export type FindingStatus = 'pass' | 'issue' | 'unavailable';
+type FindingStatus = 'pass' | 'issue' | 'unavailable';
 
 export type ReadabilityAnalysis = {
 	readability: Readability;
