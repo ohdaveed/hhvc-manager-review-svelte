@@ -1,14 +1,14 @@
 <script lang="ts">
-	import { page } from '$app/stores';
-	import * as Alert from '$lib/components/ui/alert/index.js';
+	import { page } from '$app/state';
+	import * as Alert from '#lib/components/ui/alert/index.js';
 
 	// A 404 shows the message `+page.ts` passed to `error()`. Anything else gets
 	// fixed copy rather than its status code or message: those name nothing a
 	// reviewer can act on.
-	const notFound = $derived($page.status === 404);
+	const notFound = $derived(page.status === 404);
 	const heading = $derived(notFound ? 'Page not found' : 'Something went wrong');
 	const detail = $derived(
-		notFound ? ($page.error?.message ?? '') : 'Reload the page, or go back to All pages.'
+		notFound ? (page.error?.message ?? '') : 'Reload the page, or go back to All pages.'
 	);
 </script>
 

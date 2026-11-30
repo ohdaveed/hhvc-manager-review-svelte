@@ -1,6 +1,6 @@
 import { error } from '@sveltejs/kit';
-import { routableId } from '$lib/corpus/pageId';
-import { allPages } from '$lib/data';
+import { routableId } from '#lib/corpus/pageId.ts';
+import { allPages } from '#lib/data/index.ts';
 import type { PageLoad } from './$types';
 
 /**

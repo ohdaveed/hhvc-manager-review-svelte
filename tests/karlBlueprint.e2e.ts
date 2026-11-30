@@ -384,7 +384,11 @@ test.describe('Blueprint', () => {
 		await expect(page.getByText('Built in Karl. Marked on this device.')).toBeVisible();
 		await shootViewport(page, 'karl-blueprint-built-1440');
 
-		await page.reload();
+		// Wait for the app to hydrate, as `gotoSignedIn` does after its `goto`:
+		// a reload re-renders the toolbar on the server, and a click that lands
+		// before hydration has nothing to run. Measured under six workers, 3 of 12
+		// runs clicked too early and never left Review.
+		await page.reload({ waitUntil: 'networkidle' });
 		await openBlueprint(page);
 		await expect(page.getByText('Built in Karl. Marked on this device.')).toBeVisible();
 		// Unchecking a panel unmarks the page.

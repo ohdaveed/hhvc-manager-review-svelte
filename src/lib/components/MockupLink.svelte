@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import { resolve } from '$app/paths';
-	import { resolveLinkTarget } from '$lib/corpus/links';
+	import { resolveLinkTarget } from '#lib/corpus/links.ts';
 
 	/**
 	 * A piece of mockup furniture that SF.gov draws as a link -- a Related or

@@ -14,8 +14,8 @@
  * fixture or a hand-built row can lack one; calling it expired would invent a
  * claim about copy nobody recorded.
  */
-import { hashTextBrowser } from '$lib/corpus/hashBrowser';
-import { overlayEdits, pageFieldKey } from '$lib/corpus/overlay';
+import { hashTextBrowser } from '#lib/corpus/hashBrowser.ts';
+import { overlayEdits, pageFieldKey } from '#lib/corpus/overlay.ts';
 import type { EditLike } from './applySavedEdits';
 
 export type EditStatus = 'current' | 'expired' | 'orphaned';

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import RotateCcw from '@lucide/svelte/icons/rotate-ccw';
-	import StatusBar from '$lib/components/review/StatusBar.svelte';
-	import type { ReviewStatus } from '$lib/review/statusLabels';
+	import StatusBar from '#lib/components/review/StatusBar.svelte';
+	import type { ReviewStatus } from '#lib/review/statusLabels.ts';
 
 	let {
 		loaded,

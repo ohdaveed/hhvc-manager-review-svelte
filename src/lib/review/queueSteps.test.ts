@@ -3,7 +3,7 @@
  * the held order, and the Build in Karl page list.
  */
 import { describe, it, expect } from 'vitest';
-import { PAGE_GROUPS } from '$lib/landing/groups';
+import { PAGE_GROUPS } from '#lib/landing/groups.ts';
 import { blueprintSteps, heldOrder, queueMembership, stepAround } from './queueSteps';
 
 const id = (s: string) => s;

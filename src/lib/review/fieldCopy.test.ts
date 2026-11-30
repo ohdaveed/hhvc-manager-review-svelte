@@ -16,7 +16,7 @@ import {
 	type FieldCopySources,
 	type StaleMap
 } from './fieldCopy';
-import type { Edit, ReviewPage } from '$lib/stores/reviewState';
+import type { Edit, ReviewPage } from '#lib/stores/reviewState.ts';
 
 const PAGE = 'topic-x--about';
 const base = {

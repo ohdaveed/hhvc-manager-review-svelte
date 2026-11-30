@@ -16,9 +16,9 @@
  * walking the page a third time.
  */
 
-import { extractCopy, type CorpusPage } from '$lib/corpus/fields';
-import { withoutInheritedCopy } from '$lib/karl/inheritedCards';
-import { withoutMarkdownLinks } from '$lib/corpus/markdown';
+import { extractCopy, type CorpusPage } from '#lib/corpus/fields.ts';
+import { withoutInheritedCopy } from '#lib/karl/inheritedCards.ts';
+import { withoutMarkdownLinks } from '#lib/corpus/markdown.ts';
 
 /**
  * What a string is for, which decides whether it is scored as prose.

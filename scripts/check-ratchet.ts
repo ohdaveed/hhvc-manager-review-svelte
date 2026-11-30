@@ -21,12 +21,13 @@
  *    run `supabase start` and 5 on one that had not. `--ignore` is NOT the
  *    answer here: it "only has an effect when using `--no-tsconfig`".
  *    Verified on 2026-11-22 with `start-secrets/` present on disk — zero
- *    diagnostics from that path, because `.svelte-kit/tsconfig.json`'s
- *    `include` is an explicit allowlist (`src/`, `test/`, `tests/`,
- *    `vite.config.ts`, generated `$types`) rather than a walk with exclusions.
+ *    diagnostics from that path, because the `include` is an explicit allowlist
+ *    rather than a walk with exclusions. Since SvelteKit 3 that allowlist is
+ *    `tsconfig.json`'s own (`src`, `tests`, `vite.config.ts`,
+ *    `playwright.config.ts`): `$app/tsconfig`, which it extends, sets none.
  *
- * 2. **It must run `svelte-kit sync` first.** `.svelte-kit/tsconfig.json` is
- *    generated, and `tsconfig.json` extends it. On a fresh clone it does not
+ * 2. **It must run `svelte-kit sync` first.** `tsconfig.json` extends
+ *    `$app/tsconfig`, which `sync` generates (into `node_modules/$app/`). On a fresh clone it does not
  *    exist yet, so the ratchet would measure a different project than CI does.
  *    `package.json`'s `check` script does this for the same reason.
  *

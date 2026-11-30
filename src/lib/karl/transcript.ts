@@ -27,9 +27,9 @@
  *   array: every lookup the transcript does is a target lookup by key, and
  *   handed the array it resolved none (130 chooser labels degraded to raw keys).
  */
-import { isDraftPath } from '$lib/corpus/draftPath';
-import { pagesByKey } from '$lib/data';
-import { buildTranscript, renderTranscriptMarkdown } from '$lib/legacy-core/karl-transcript.js';
+import { isDraftPath } from '#lib/corpus/draftPath.ts';
+import { pagesByKey } from '#lib/data/index.ts';
+import { buildTranscript, renderTranscriptMarkdown } from '#lib/legacy-core/karl-transcript.js';
 import { classifyDraftSection } from './cardClass';
 import type { ReviewRecord } from './reviewRecord';
 

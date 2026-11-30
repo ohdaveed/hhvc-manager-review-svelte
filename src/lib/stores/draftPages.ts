@@ -1,6 +1,6 @@
 import { writable } from 'svelte/store';
-import { supabase } from '$lib/supabase';
-import { requestGeneration } from '$lib/ai/generate';
+import { supabase } from '#lib/supabase.ts';
+import { requestGeneration } from '#lib/ai/generate.ts';
 import { pageStore } from './pageData.svelte';
 
 export type DraftPage = {

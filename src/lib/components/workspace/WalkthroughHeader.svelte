@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { Walkthrough } from '$lib/karl/walkthrough';
+	import type { Walkthrough } from '#lib/karl/walkthrough.ts';
 
 	/**
 	 * The navy bar that replaces the canvas toolbar while the walkthrough is

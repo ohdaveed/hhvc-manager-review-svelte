@@ -2,10 +2,10 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { get } from 'svelte/store';
 
 const requestGeneration = vi.fn();
-vi.mock('$lib/ai/generate', () => ({
+vi.mock('#lib/ai/generate.ts', () => ({
 	requestGeneration: (...args: unknown[]) => requestGeneration(...args)
 }));
-vi.mock('$lib/supabase', () => ({
+vi.mock('#lib/supabase.ts', () => ({
 	supabase: {
 		auth: {
 			getSession: async () => ({

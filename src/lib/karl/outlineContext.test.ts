@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { pagesByKey } from '$lib/data/index';
+import { pagesByKey } from '#lib/data/index.ts';
 import { pagePlacements } from './outlineContext';
 import { placementsFor } from './placement';
 

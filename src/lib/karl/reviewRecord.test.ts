@@ -1,10 +1,10 @@
 import { describe, it, expect } from 'vitest';
 import { reviewRecordFor } from './reviewRecord';
-import { STATUS_LABELS } from '$lib/review/statusLabels';
+import { STATUS_LABELS } from '#lib/review/statusLabels.ts';
 import { transcriptFor, transcriptMarkdown } from './transcript';
 import type { ReviewRecord } from './reviewRecord';
-import { pagesByKey } from '$lib/data';
-import type { Edit, ReviewPage } from '$lib/stores/reviewState';
+import { pagesByKey } from '#lib/data/index.ts';
+import type { Edit, ReviewPage } from '#lib/stores/reviewState.ts';
 
 /**
  * This fold is the only thing standing between a reviewer's saved edits and

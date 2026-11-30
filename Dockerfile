@@ -11,8 +11,8 @@ RUN bun install --frozen-lockfile
 # Copy the rest of the application code
 COPY . .
 
-# The two public Supabase values are read through `$env/static/public`, which
-# Vite inlines into the bundle at build time. They are therefore build args, not
+# The two public Supabase values are `static` variables in src/env.ts (read via
+# `$app/env/public`), which SvelteKit inlines into the bundle at build time. They are therefore build args, not
 # runtime environment: setting them on `docker run` or in Compose's
 # `environment:` changes nothing, because the values are already baked in.
 # Changing either one means rebuilding (`docker compose up --build`).

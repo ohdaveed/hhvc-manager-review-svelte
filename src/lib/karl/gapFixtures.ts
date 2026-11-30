@@ -15,7 +15,7 @@
  * everything else the tests read stays in step with the corpus. The copy is the
  * pre-audit wording, taken from the page modules at c0427d2.
  */
-import { pagesByKey } from '$lib/data/index';
+import { pagesByKey } from '#lib/data/index.ts';
 
 type Section = Record<string, unknown> & { heading?: string };
 type Page = Record<string, unknown> & { sections: Section[] };

@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
-import { allPages } from '$lib/data';
-import { deriveFieldKey } from '$lib/corpus/fieldKey';
-import { extractCopy, type CorpusPage } from '$lib/corpus/fields';
+import { allPages } from '#lib/data/index.ts';
+import { deriveFieldKey } from '#lib/corpus/fieldKey.ts';
+import { extractCopy, type CorpusPage } from '#lib/corpus/fields.ts';
 import { fieldIdForUnitPath, plainLanguageFindings } from './plainLanguage';
 
 const page = {

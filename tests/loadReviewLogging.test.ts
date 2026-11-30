@@ -7,7 +7,7 @@ import { describe, it, expect, vi, afterEach } from 'vitest';
 
 const result: { data: unknown[] | null; error: unknown } = { data: [], error: null };
 
-vi.mock('$lib/supabase', () => {
+vi.mock('#lib/supabase.ts', () => {
 	const self: Record<string, unknown> = {
 		then: (resolve: (v: unknown) => void) => resolve(result)
 	};

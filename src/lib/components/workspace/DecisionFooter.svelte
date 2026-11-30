@@ -1,18 +1,18 @@
 <script lang="ts">
-	import { review } from '$lib/review/review.svelte';
-	import * as ToggleGroup from '$lib/components/ui/toggle-group/index.js';
+	import { review } from '#lib/review/review.svelte.ts';
+	import * as ToggleGroup from '#lib/components/ui/toggle-group/index.js';
 	import { resolve } from '$app/paths';
 	import { goto } from '$app/navigation';
-	import { DECISION_KEYS, NEXT_UNDECIDED_KEY, isPlainKey } from '$lib/review/shortcuts';
-	import { reviewHrefFor } from '$lib/corpus/draftPath';
-	import { draftsStore } from '$lib/stores/draftPages';
-	import { pageTitleFor } from '$lib/corpus/pageTitle';
-	import { fieldCopy } from '$lib/review/fieldCopy.svelte';
-	import { pageStore } from '$lib/stores/pageData.svelte';
-	import { sessionStore } from '$lib/stores/session.svelte';
-	import { STATUS_LABELS } from '$lib/review/statusLabels';
-	import { Button } from '$lib/components/ui/button/index.js';
-	import { addPageToReview, updatePageStatus, pagesStore } from '$lib/stores/reviewState';
+	import { DECISION_KEYS, NEXT_UNDECIDED_KEY, isPlainKey } from '#lib/review/shortcuts.ts';
+	import { reviewHrefFor } from '#lib/corpus/draftPath.ts';
+	import { draftsStore } from '#lib/stores/draftPages.ts';
+	import { pageTitleFor } from '#lib/corpus/pageTitle.ts';
+	import { fieldCopy } from '#lib/review/fieldCopy.svelte.ts';
+	import { pageStore } from '#lib/stores/pageData.svelte.ts';
+	import { sessionStore } from '#lib/stores/session.svelte.ts';
+	import { STATUS_LABELS } from '#lib/review/statusLabels.ts';
+	import { Button } from '#lib/components/ui/button/index.js';
+	import { addPageToReview, updatePageStatus, pagesStore } from '#lib/stores/reviewState.ts';
 
 	type Decision = 'needs-review' | 'approved' | 'blocked' | 'revise';
 
@@ -182,7 +182,7 @@
 		}
 	};
 
-	// ---- keyboard shortcuts (see `$lib/review/shortcuts`) ------------------
+	// ---- keyboard shortcuts (see `#lib/review/shortcuts.ts`) ------------------
 
 	let root = $state<HTMLElement>();
 

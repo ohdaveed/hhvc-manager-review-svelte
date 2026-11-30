@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { pagesByKey } from '$lib/data/index';
+import { pagesByKey } from '#lib/data/index.ts';
 import {
 	PLACEMENT_LABELS,
 	STATUS_TEXT,
@@ -9,8 +9,8 @@ import {
 	worstOf
 } from './placement';
 import type { ReviewRecord } from './reviewRecord';
-import { toStorePage } from '$lib/stores/pageData.svelte';
-import { copyAsRecorded } from '$lib/corpus/overlay';
+import { toStorePage } from '#lib/stores/pageData.svelte.ts';
+import { copyAsRecorded } from '#lib/corpus/overlay.ts';
 import { gapPages, pagesByKeyWithGaps } from './gapFixtures';
 
 const page = (key: string) =>

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { STATUS_LABELS, type ReviewStatus } from '$lib/review/statusLabels';
+	import { STATUS_LABELS, type ReviewStatus } from '#lib/review/statusLabels.ts';
 
 	type Decided = Exclude<ReviewStatus, 'needs-review'>;
 

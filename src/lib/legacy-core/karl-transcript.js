@@ -293,7 +293,7 @@ function claim(context, path) {
  * @param {Record<string, object>} pages the corpus, for resolving link targets
  * @param {(section: object) => string} [classify] how a card section's class is
  *   read. The default reads the authored `cardClass` and is right for every
- *   corpus page; `$lib/karl/transcript` passes another only for an AI-drafted
+ *   corpus page; `#lib/karl/transcript.ts` passes another only for an AI-drafted
  *   page, whose sections were never given one.
  * @returns {object} the transcript
  */
@@ -477,7 +477,7 @@ function matchedSectionIndexes(context, source) {
  */
 function emitEmptyPanel(context, panel) {
 	// `yes (radio)` is a requirement inside a block the page need not have (Cost,
-	// field map E3) -- the same trap `blocksSave` in `$lib/karl/walkthrough`
+	// field map E3) -- the same trap `blocksSave` in `#lib/karl/walkthrough.ts`
 	// avoids. Flagging it would send the editor inventing a value.
 	if (panel.required && String(panel.requiredDoc ?? '').includes('radio')) {
 		const entry = newEntry(panel, 'TYPE');

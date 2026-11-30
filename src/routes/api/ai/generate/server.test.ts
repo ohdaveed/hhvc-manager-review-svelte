@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { pagesByKey } from '$lib/data';
+import { pagesByKey } from '#lib/data/index.ts';
 
 const env: Record<string, string | undefined> = {};
 // Getters, not values: `$app/env/private` exports named bindings, and these
@@ -101,9 +101,11 @@ describe('POST /api/ai/generate', () => {
 
 	it('413s on an oversized body', async () => {
 		const res = await call('x'.repeat(64 * 1024 + 1));
+		// SvelteKit 3 puts the status in every error body (`App.Error` always
+		// carries it). Still an exact match, so nothing else can ride along.
 		expect(res).toEqual({
 			status: 413,
-			body: { message: 'This page is too long for Rethink to read at once.' }
+			body: { message: 'This page is too long for Rethink to read at once.', status: 413 }
 		});
 	});
 
@@ -395,7 +397,10 @@ describe('POST /api/ai/generate', () => {
 		const res = await call({ task: 'rewrite-field', fieldText: 'Report rats.' });
 		expect(res).toEqual({
 			status: 500,
-			body: { message: 'The assistant couldn’t answer (status 500). Try again in a minute.' }
+			body: {
+				message: 'The assistant couldn’t answer (status 500). Try again in a minute.',
+				status: 500
+			}
 		});
 		consoleError.mockRestore();
 	});

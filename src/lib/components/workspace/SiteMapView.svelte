@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
-	import { buildSitemap, typeBreakdown, type Publishes } from '$lib/karl/sitemap';
+	import { buildSitemap, typeBreakdown, type Publishes } from '#lib/karl/sitemap.ts';
 	import { resolve } from '$app/paths';
-	import { isDraftPath, reviewHrefFor } from '$lib/corpus/draftPath';
-	import { pageStore } from '$lib/stores/pageData.svelte';
+	import { isDraftPath, reviewHrefFor } from '#lib/corpus/draftPath.ts';
+	import { pageStore } from '#lib/stores/pageData.svelte.ts';
 
 	/**
 	 * The corpus's pages and what they link to. Drafts are left out: a draft is

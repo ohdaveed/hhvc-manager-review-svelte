@@ -7,7 +7,7 @@
  * a claim this tool has not earned.
  */
 
-import type { CorpusPage } from '$lib/corpus/fields';
+import type { CorpusPage } from '#lib/corpus/fields.ts';
 import { analyzableCopy, readabilityTextFrom, type CopyEntry } from './pageCopy';
 import {
 	normalizeForReadability,

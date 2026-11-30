@@ -2,7 +2,7 @@
 	import EditTarget from '../EditTarget.svelte';
 	import ButtonBlock from './ButtonBlock.svelte';
 	import CalloutBlock from './CalloutBlock.svelte';
-	import { entryText, entryUnverified } from '$lib/corpus/fieldResolver';
+	import { entryText, entryUnverified } from '#lib/corpus/fieldResolver.ts';
 
 	/**
 	 * `section.steps`: a numbered "what to do" sequence. 12 sections carry

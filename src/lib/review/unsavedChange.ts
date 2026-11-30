@@ -15,7 +15,7 @@
  * and no component (`tests/unsavedChange.test.ts`). `./unsavedChange.svelte`
  * is the reactive face components use.
  */
-import { pageFieldKey } from '$lib/corpus/overlay';
+import { pageFieldKey } from '#lib/corpus/overlay.ts';
 
 /**
  * One AI rewrite of one field, keyed by the field it belongs to.
@@ -90,7 +90,7 @@ export type AgentRec = {
  * gets a number instead of a bare `API Error`.
  *
  * They repeat `fieldText: max(8000)` and `instruction: max(2000)` in
- * `$lib/server/ai/vendor/schemas.js`. That file is vendored and server-only,
+ * `#lib/server/ai/vendor/schemas.js`. That file is vendored and server-only,
  * so it cannot import these and the browser cannot import it: change both.
  */
 export const MAX_FIELD_TEXT_CHARS = 8_000;

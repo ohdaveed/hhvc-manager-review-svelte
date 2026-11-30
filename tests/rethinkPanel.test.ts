@@ -9,14 +9,14 @@ import { pageStore } from '../src/lib/stores/pageData.svelte.js';
 const requestGeneration = vi.fn();
 const updatePageNotes = vi.fn();
 
-vi.mock('$lib/ai/generate', () => ({
+vi.mock('#lib/ai/generate.ts', () => ({
 	requestGeneration: (payload: unknown, signal?: AbortSignal) => requestGeneration(payload, signal)
 }));
 
 const session = vi.hoisted(() => ({ knownSignedOut: false }));
-vi.mock('$lib/stores/session.svelte', () => ({ sessionStore: session }));
+vi.mock('#lib/stores/session.svelte.ts', () => ({ sessionStore: session }));
 
-vi.mock('$lib/supabase', () => ({ ensureDevSession: async () => {}, supabase: {} }));
+vi.mock('#lib/supabase.ts', () => ({ ensureDevSession: async () => {}, supabase: {} }));
 
 const { pagesStore } = await import('../src/lib/stores/reviewState.js');
 

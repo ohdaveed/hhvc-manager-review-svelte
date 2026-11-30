@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { supabase } from '$lib/supabase';
-	import { isStaleDraft, retryDraft, type DraftPage } from '$lib/stores/draftPages';
+	import { supabase } from '#lib/supabase.ts';
+	import { isStaleDraft, retryDraft, type DraftPage } from '#lib/stores/draftPages.ts';
 
 	let { draft }: { draft: DraftPage } = $props();
 

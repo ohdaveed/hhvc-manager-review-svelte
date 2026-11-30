@@ -1,10 +1,10 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
-	import SiteHeader from '$lib/components/sfgov/SiteHeader.svelte';
-	import SiteFooter from '$lib/components/sfgov/SiteFooter.svelte';
-	import WalkthroughDrawer from '$lib/components/workspace/WalkthroughDrawer.svelte';
-	import { outlineSummary, type PagePlacements } from '$lib/karl/placement';
-	import type { Walkthrough } from '$lib/karl/walkthrough';
+	import SiteHeader from '#lib/components/sfgov/SiteHeader.svelte';
+	import SiteFooter from '#lib/components/sfgov/SiteFooter.svelte';
+	import WalkthroughDrawer from '#lib/components/workspace/WalkthroughDrawer.svelte';
+	import { outlineSummary, type PagePlacements } from '#lib/karl/placement.ts';
+	import type { Walkthrough } from '#lib/karl/walkthrough.ts';
 
 	let {
 		children,

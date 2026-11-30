@@ -29,7 +29,7 @@ describe('ProgressSummary end state', () => {
 			decided: 33,
 			total: 38,
 			unreviewed: 5,
-			nextHref: '/review/report-mold'
+			nextHref: 'review/report-mold'
 		});
 		expect(screen.queryByText(/has a decision/)).toBeNull();
 		expect(screen.getByText(/5 not in the review yet/)).toBeTruthy();

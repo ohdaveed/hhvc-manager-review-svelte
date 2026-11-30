@@ -30,7 +30,7 @@
  * that belong to exactly one type and never read as ordinary prose.
  */
 import { describe, it, expect } from 'vitest';
-import { allPages } from '$lib/data/index';
+import { allPages } from '#lib/data/index.ts';
 
 /** Karl field names owned by exactly one page type. */
 const EXCLUSIVE: { name: string; owner: string }[] = [

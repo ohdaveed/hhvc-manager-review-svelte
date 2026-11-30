@@ -3,7 +3,7 @@
  *
  * **This adds rules; it does not re-list fields.** Every field's name, label,
  * order and required flag is read from `KARL_PANELS`
- * (`$lib/legacy-core/karl-blocks.js`), the inventory transcribed from the live
+ * (`#lib/legacy-core/karl-blocks.js`), the inventory transcribed from the live
  * Wagtail forms. A second hand-written list would be free to drift from it, and
  * the field-map tests only guard the first. What this file contributes is the
  * limits, keyed by `(type, rawName)`, each with a citation and a status:
@@ -24,7 +24,7 @@ import {
 	KARL_FLAGS,
 	formLabel as legacyFormLabel,
 	panelsFor
-} from '$lib/legacy-core/karl-blocks.js';
+} from '#lib/legacy-core/karl-blocks.js';
 import { COMPONENT_SUPPORT } from './componentSupport';
 import { RELATED_PERMITTED_TYPES } from './sitemap';
 import { CONTENT_TYPE_RULES, STEP_LIMIT, STEP_TARGET } from './contentTypeRules';

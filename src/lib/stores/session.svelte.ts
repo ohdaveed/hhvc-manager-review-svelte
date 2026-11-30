@@ -1,11 +1,11 @@
 import { browser } from '$app/env';
 import type { Session } from '@supabase/supabase-js';
-import { ensureDevSession, supabase } from '$lib/supabase';
+import { ensureDevSession, supabase } from '#lib/supabase.ts';
 
 /**
  * Whether anyone is signed in.
  *
- * The mockups themselves are static (`$lib/data`), so a signed-out visitor can
+ * The mockups themselves are static (`#lib/data/index.ts`), so a signed-out visitor can
  * still read every page — sharing one with a stakeholder who should not need an
  * account is a use we keep. What they must not get is an editable mockup whose
  * edits go nowhere: an edit is only writable as its own author, since the

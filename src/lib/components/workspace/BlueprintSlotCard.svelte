@@ -1,6 +1,6 @@
 <script lang="ts">
-	import KarlChip from '$lib/components/KarlChip.svelte';
-	import { PLACEMENT_LABELS, type PagePlacements } from '$lib/karl/placement';
+	import KarlChip from '#lib/components/KarlChip.svelte';
+	import { PLACEMENT_LABELS, type PagePlacements } from '#lib/karl/placement.ts';
 	import BlueprintValueList from './BlueprintValueList.svelte';
 	import './blueprint-slot.css';
 

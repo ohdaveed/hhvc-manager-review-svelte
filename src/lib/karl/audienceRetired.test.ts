@@ -11,9 +11,9 @@
  * Karl is unchanged. That is what these tests hold.
  */
 import { describe, it, expect } from 'vitest';
-import { buildTranscript } from '$lib/legacy-core/karl-transcript.js';
-import { allPages, pagesByKey } from '$lib/data/index';
-import { extractFields } from '$lib/corpus/fields';
+import { buildTranscript } from '#lib/legacy-core/karl-transcript.js';
+import { allPages, pagesByKey } from '#lib/data/index.ts';
+import { extractFields } from '#lib/corpus/fields.ts';
 
 type Entry = { rawName: string; fields: { label: string; value: string }[] };
 type Transcript = {

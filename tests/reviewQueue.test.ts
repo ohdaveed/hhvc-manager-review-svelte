@@ -6,11 +6,10 @@
  * the count pills go unseen in a browser. Each store is a plain Svelte 4
  * `writable`, so this fills them directly.
  *
- * `$lib/supabase` is mocked because `reviewState` imports it and it calls
+ * `#lib/supabase` is mocked because `reviewState` imports it and it calls
  * `createClient` at module scope.
  */
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { readable } from 'svelte/store';
 import { fireEvent, render, screen } from '@testing-library/svelte';
 import ReviewQueue from '../src/lib/components/workspace/ReviewQueue.svelte';
 import { pageStore } from '../src/lib/stores/pageData.svelte.js';
@@ -22,7 +21,7 @@ import { nextUndecidedPath, queueOrder, type ReviewPage } from '../src/lib/store
 // `SessionStore`'s constructor calls it at module scope.
 // Hoisted so a test can sign a reviewer in for "Add to review"; null elsewhere.
 const auth = vi.hoisted(() => ({ session: null as { access_token: string } | null }));
-vi.mock('$lib/supabase', () => ({
+vi.mock('#lib/supabase.ts', () => ({
 	ensureDevSession: async () => {},
 	supabase: {
 		auth: {
@@ -35,14 +34,14 @@ vi.mock('$lib/supabase', () => ({
 }));
 
 let currentSlug = 'topic-x--about';
-vi.mock('$app/stores', () => ({
-	page: readable({
+vi.mock('$app/state', () => ({
+	page: {
 		params: {
 			get slug() {
 				return currentSlug;
 			}
 		}
-	})
+	}
 }));
 
 const { pagesStore, editsStore } = await import('../src/lib/stores/reviewState.js');

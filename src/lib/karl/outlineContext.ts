@@ -11,7 +11,7 @@
  * components with no layout above it).
  */
 import { getContext, setContext } from 'svelte';
-import { pagesByKey } from '$lib/data';
+import { pagesByKey } from '#lib/data/index.ts';
 import { placementsFor, type PagePlacements } from './placement';
 
 const KEY = Symbol('karl-outline');

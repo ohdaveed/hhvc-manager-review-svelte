@@ -1,7 +1,7 @@
-import { requestGeneration } from '$lib/ai/generate';
-import { hashTextBrowser } from '$lib/corpus/hashBrowser';
-import { pageStore } from '$lib/stores/pageData.svelte';
-import { saveInlineEdit } from '$lib/stores/reviewState';
+import { requestGeneration } from '#lib/ai/generate.ts';
+import { hashTextBrowser } from '#lib/corpus/hashBrowser.ts';
+import { pageStore } from '#lib/stores/pageData.svelte.ts';
+import { saveInlineEdit } from '#lib/stores/reviewState.ts';
 import { createUnsavedChanges, noNotices, type ChangeNotices } from './unsavedChange';
 
 /**

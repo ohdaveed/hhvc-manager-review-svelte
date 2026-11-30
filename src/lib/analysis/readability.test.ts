@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { allPages } from '$lib/data';
+import { allPages } from '#lib/data/index.ts';
 import { analyzeReadability } from './index';
 import { normalizeForReadability, parseReadingTarget, scoreReadability } from './readability';
 

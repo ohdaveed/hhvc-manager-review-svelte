@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import { Button } from '$lib/components/ui/button/index.js';
-	import { ScrollArea } from '$lib/components/ui/scroll-area/index.js';
-	import ReviewQueue from '$lib/components/workspace/ReviewQueue.svelte';
-	import { sessionStore } from '$lib/stores/session.svelte';
+	import { Button } from '#lib/components/ui/button/index.js';
+	import { ScrollArea } from '#lib/components/ui/scroll-area/index.js';
+	import ReviewQueue from '#lib/components/workspace/ReviewQueue.svelte';
+	import { sessionStore } from '#lib/stores/session.svelte.ts';
 	import { ArrowLeft, ChevronsLeft, Plus } from '@lucide/svelte';
 
 	let {

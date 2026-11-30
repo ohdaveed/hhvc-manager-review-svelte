@@ -13,9 +13,9 @@ const goto = vi.fn();
 vi.mock('$app/navigation', () => ({ goto: (...args: unknown[]) => goto(...args) }));
 
 const session = { signedIn: false as boolean | undefined };
-vi.mock('$lib/stores/session.svelte', () => ({ sessionStore: session }));
+vi.mock('#lib/stores/session.svelte.ts', () => ({ sessionStore: session }));
 
-vi.mock('$lib/supabase', () => ({
+vi.mock('#lib/supabase.ts', () => ({
 	ensureDevSession: async () => {},
 	supabase: {
 		auth: {
@@ -28,8 +28,8 @@ vi.mock('$lib/supabase', () => ({
 }));
 
 const loadReview = vi.fn(async () => () => {});
-vi.mock('$lib/stores/reviewState', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/stores/reviewState')>()),
+vi.mock('#lib/stores/reviewState.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/stores/reviewState.ts')>()),
 	loadReview: () => loadReview()
 }));
 

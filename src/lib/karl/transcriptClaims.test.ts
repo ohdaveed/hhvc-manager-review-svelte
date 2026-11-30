@@ -9,8 +9,8 @@
  * `seoTitle` and `metaDescription` to `redirect_url` exactly that way).
  */
 import { describe, expect, it } from 'vitest';
-import { buildTranscript } from '$lib/legacy-core/karl-transcript.js';
-import { pagesByKey } from '$lib/data/index';
+import { buildTranscript } from '#lib/legacy-core/karl-transcript.js';
+import { pagesByKey } from '#lib/data/index.ts';
 
 type Transcript = { consumed: string[]; claims: Record<string, string> };
 const transcriptFor = (key: string) =>

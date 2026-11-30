@@ -1,7 +1,7 @@
-import { pagesByKey } from '$lib/data';
-import { routableId } from '$lib/corpus/pageId';
-import { reviewHrefFor } from '$lib/corpus/draftPath';
-import { fieldCopy } from '$lib/review/fieldCopy.svelte';
+import { pagesByKey } from '#lib/data/index.ts';
+import { routableId } from '#lib/corpus/pageId.ts';
+import { reviewHrefFor } from '#lib/corpus/draftPath.ts';
+import { fieldCopy } from '#lib/review/fieldCopy.svelte.ts';
 
 /**
  * What an inherited card shows: the linked page's title and summary as
@@ -11,7 +11,7 @@ import { fieldCopy } from '$lib/review/fieldCopy.svelte';
  */
 export function linkedPageCopy(
 	target: unknown
-): { title: string; summary: string; href: `/review/${string}` } | null {
+): { title: string; summary: string; href: `review/${string}` } | null {
 	if (typeof target !== 'string') return null;
 	const page = (pagesByKey as Record<string, { slug?: string; title?: string }>)[target];
 	if (!page) return null;

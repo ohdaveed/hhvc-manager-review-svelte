@@ -18,7 +18,7 @@ const db = vi.hoisted(() => ({
 	inserts: [] as { row: Record<string, unknown>; answer: (a: Answer) => void }[]
 }));
 
-vi.mock('$lib/supabase', () => ({
+vi.mock('#lib/supabase.ts', () => ({
 	ensureDevSession: async () => {},
 	supabase: {
 		auth: { getUser: async () => ({ data: { user: { id: 'u1' } } }) },
@@ -32,8 +32,8 @@ vi.mock('$lib/supabase', () => ({
 	}
 }));
 
-const { saveInlineEdit, editsStore } = await import('$lib/stores/reviewState');
-const { isInFlight } = await import('$lib/corpus/overlay');
+const { saveInlineEdit, editsStore } = await import('#lib/stores/reviewState.ts');
+const { isInFlight } = await import('#lib/corpus/overlay.ts');
 
 const older = {
 	id: 'e-b',

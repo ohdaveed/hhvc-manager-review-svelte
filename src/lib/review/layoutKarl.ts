@@ -1,10 +1,10 @@
 import { tick } from 'svelte';
-import { isDraftPath } from '$lib/corpus/draftPath';
-import { pagesByKey } from '$lib/data';
-import { outlineSummary, placementsFor } from '$lib/karl/placement';
-import { buildWalkthrough } from '$lib/karl/walkthrough';
-import { fieldCopy } from '$lib/review/fieldCopy.svelte';
-import { pageStore } from '$lib/stores/pageData.svelte';
+import { isDraftPath } from '#lib/corpus/draftPath.ts';
+import { pagesByKey } from '#lib/data/index.ts';
+import { outlineSummary, placementsFor } from '#lib/karl/placement.ts';
+import { buildWalkthrough } from '#lib/karl/walkthrough.ts';
+import { fieldCopy } from '#lib/review/fieldCopy.svelte.ts';
+import { pageStore } from '#lib/stores/pageData.svelte.ts';
 
 type PageEntry = (typeof pageStore.pages)[number];
 type HighlightTarget = NonNullable<typeof pageStore.highlight>;

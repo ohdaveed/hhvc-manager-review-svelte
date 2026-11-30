@@ -125,7 +125,7 @@ function panelByRawName(type, rawName) {
 }
 
 /** A uiLabel as Karl's form shows it: without the field map's trailing note.
- *  The one copy of this rule; `$lib/karl/schema`'s `formLabel` is this. */
+ *  The one copy of this rule; `#lib/karl/schema`'s `formLabel` is this. */
 function formLabel(uiLabel) {
 	return uiLabel.replace(/\s*\(.*\)\s*$/, '');
 }

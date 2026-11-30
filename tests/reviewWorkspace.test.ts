@@ -9,7 +9,7 @@ import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import ReviewWorkspace from '../src/lib/components/workspace/ReviewWorkspace.svelte';
 
-vi.mock('$lib/supabase', () => ({
+vi.mock('#lib/supabase.ts', () => ({
 	ensureDevSession: async () => {},
 	supabase: {
 		auth: {
@@ -20,18 +20,18 @@ vi.mock('$lib/supabase', () => ({
 		channel: () => ({ on: () => ({ subscribe: () => ({}) }) })
 	}
 }));
-vi.mock('$lib/ai/generate', () => ({ requestGeneration: vi.fn() }));
-vi.mock('$lib/stores/reviewState', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/stores/reviewState')>()),
+vi.mock('#lib/ai/generate.ts', () => ({ requestGeneration: vi.fn() }));
+vi.mock('#lib/stores/reviewState.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/stores/reviewState.ts')>()),
 	updatePageNotes: vi.fn(),
 	updatePageStatus: vi.fn(),
 	addPageToReview: vi.fn()
 }));
-vi.mock('$lib/stores/session.svelte', () => ({
+vi.mock('#lib/stores/session.svelte.ts', () => ({
 	sessionStore: { signedIn: true, knownSignedOut: false }
 }));
 
-const { pagesStore, updatePageStatus } = await import('$lib/stores/reviewState');
+const { pagesStore, updatePageStatus } = await import('#lib/stores/reviewState.ts');
 const saveStatus = vi.mocked(updatePageStatus);
 
 const pageOf = (id: string, title: string) => ({
@@ -78,7 +78,7 @@ describe('ReviewWorkspace', () => {
 	});
 
 	it('lists Karl readiness in the Karl tab, and its Highlight reaches the mockup', async () => {
-		const { pageStore } = await import('$lib/stores/pageData.svelte');
+		const { pageStore } = await import('#lib/stores/pageData.svelte.ts');
 		pageStore.highlight = null;
 		const { rerender } = render(ReviewWorkspace, { props: { pageData: FIRST } });
 		await fireEvent.click(screen.getByRole('radio', { name: 'Approved' }));

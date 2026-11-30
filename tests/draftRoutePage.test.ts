@@ -7,7 +7,7 @@ import { tick } from 'svelte';
 
 // What `loadDrafts`' query answers, set per test.
 let draftRows: { data: unknown; error: unknown } = { data: [], error: null };
-vi.mock('$lib/supabase', () => ({
+vi.mock('#lib/supabase.ts', () => ({
 	// `Page` reaches `reviewState` and the session store, which import these at
 	// module scope; nothing here calls them.
 	ensureDevSession: async () => {},
@@ -19,7 +19,7 @@ vi.mock('$lib/supabase', () => ({
 		from: () => ({ select: () => ({ eq: async () => draftRows }) })
 	}
 }));
-vi.mock('$lib/ai/generate', () => ({ requestGeneration: vi.fn() }));
+vi.mock('#lib/ai/generate.ts', () => ({ requestGeneration: vi.fn() }));
 
 const { default: DraftRoute } = await import('../src/routes/review/draft/[id]/+page.svelte');
 const { draftsLoaded, draftsStore, loadDrafts } = await import('../src/lib/stores/draftPages');

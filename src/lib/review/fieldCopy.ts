@@ -7,8 +7,8 @@
  * terms.
  *
  * The parts were already here and tested -- `copyAsRecorded` and the fold in
- * `$lib/corpus/overlay`, `classifyLatestEdits` in `$lib/stores/editStatus`,
- * `reviewRecordFor` in `$lib/karl/reviewRecord` -- and each caller joined them
+ * `#lib/corpus/overlay`, `classifyLatestEdits` in `$lib/stores/editStatus`,
+ * `reviewRecordFor` in `#lib/karl/reviewRecord.ts` -- and each caller joined them
  * by hand, handing in the two review stores and its own idea of which rows
  * count. This module is that join, written once. No Svelte and no Supabase:
  * `./fieldCopy.svelte` is the reactive face components read.
@@ -19,10 +19,10 @@ import {
 	liveRowFor,
 	overlayEdits,
 	pageFieldKey
-} from '$lib/corpus/overlay';
-import { reviewRecordFor, type ReviewRecord, type StaleEdits } from '$lib/karl/reviewRecord';
-import { classifyLatestEdits } from '$lib/stores/editStatus';
-import type { Edit, ReviewPage } from '$lib/stores/reviewState';
+} from '#lib/corpus/overlay.ts';
+import { reviewRecordFor, type ReviewRecord, type StaleEdits } from '#lib/karl/reviewRecord.ts';
+import { classifyLatestEdits } from '#lib/stores/editStatus.ts';
+import type { Edit, ReviewPage } from '#lib/stores/reviewState.ts';
 
 export { liveRowFor, pageFieldKey };
 

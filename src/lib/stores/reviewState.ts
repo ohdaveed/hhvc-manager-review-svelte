@@ -1,9 +1,9 @@
 import { writable, get } from 'svelte/store';
-import { supabase, ensureDevSession } from '$lib/supabase';
+import { supabase, ensureDevSession } from '#lib/supabase.ts';
 import { loadDrafts } from './draftPages';
-import { isDraftPath } from '$lib/corpus/draftPath';
-import { groupPaths, type QueueSectionOrder } from '$lib/landing/groups';
-import { IN_FLIGHT_PREFIX } from '$lib/corpus/overlay';
+import { isDraftPath } from '#lib/corpus/draftPath.ts';
+import { groupPaths, type QueueSectionOrder } from '#lib/landing/groups.ts';
+import { IN_FLIGHT_PREFIX } from '#lib/corpus/overlay.ts';
 
 // Define the shape of our data
 export type PageCheck = { status: string; message: string };
@@ -197,7 +197,7 @@ export function resumePath(
  *
  * NEVER MUTATE EITHER IN PLACE. Every write replaces the array (`set`, or an
  * `update` that returns a new one) and replaces any row it changes.
- * `fieldCopy` (`$lib/review/fieldCopy.svelte`) folds the review once and keeps
+ * `fieldCopy` (`#lib/review/fieldCopy.svelte.ts`) folds the review once and keeps
  * the fold for as long as these two values are the same objects, so a `push`
  * or an assignment to a row would leave every reader on a stale fold, silently.
  * `tests/reviewStoreIdentity.spec.ts` walks the writers.
@@ -223,7 +223,7 @@ export const isOwnEdit = (id: string) => ownEditIds.has(id);
 
 /**
  * Loads all pages for the most recent review and initializes realtime.
- * Called by the `ReviewLoad` instances in `$lib/review/reviewLoad.svelte`
+ * Called by the `ReviewLoad` instances in `#lib/review/reviewLoad.svelte.ts`
  * (the review layout's and the landing page's), once per mount.
  * Returns the unsubscribe cleanup function.
  *
@@ -285,7 +285,7 @@ export async function loadReview(): Promise<() => void> {
 	//
 	// Read `latest_edits`, not `edits`. The view is one row per
 	// (page_id, field_id), the newest, which is all any reader folds to
-	// (`$lib/corpus/overlay`). Querying the table
+	// (`#lib/corpus/overlay.ts`). Querying the table
 	// meant fetching an unbounded append-only history, and PostgREST truncates
 	// at max_rows (1000) without erroring: ascending order plus a
 	// last-write-wins fold made the silently dropped rows the NEWEST ones. See

@@ -1,6 +1,6 @@
 <script lang="ts">
-	import SiteHeader from '$lib/components/sfgov/ds/SiteHeader.svelte';
-	import SiteFooter from '$lib/components/sfgov/ds/SiteFooter.svelte';
+	import SiteHeader from '#lib/components/sfgov/ds/SiteHeader.svelte';
+	import SiteFooter from '#lib/components/sfgov/ds/SiteFooter.svelte';
 	import './specimen.css';
 </script>
 

@@ -63,7 +63,7 @@ const SESSION = JSON.stringify({
 const REVIEW_ID = '00000000-0000-4000-8000-000000000001';
 
 /**
- * Queue rows, keyed to REAL routable ids from `$lib/data`.
+ * Queue rows, keyed to REAL routable ids from `#lib/data/index.ts`.
  *
  * `ReviewQueue` resolves each row's title and type through the corpus by
  * `path`, so an invented path renders a row with no title -- which would scan

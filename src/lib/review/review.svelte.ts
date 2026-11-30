@@ -1,5 +1,5 @@
 import { fromStore } from 'svelte/store';
-import { pageStore } from '$lib/stores/pageData.svelte';
+import { pageStore } from '#lib/stores/pageData.svelte.ts';
 import {
 	nextUndecidedPath,
 	pagesStore,
@@ -7,8 +7,8 @@ import {
 	reconcileReview,
 	resumePath,
 	type ReviewPage
-} from '$lib/stores/reviewState';
-import type { ReviewStatus } from '$lib/review/statusLabels';
+} from '#lib/stores/reviewState.ts';
+import type { ReviewStatus } from '#lib/review/statusLabels.ts';
 
 /**
  * The review as a reviewer sees it: the `pages` table squared with the corpus.

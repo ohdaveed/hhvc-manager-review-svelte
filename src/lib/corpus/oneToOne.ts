@@ -1,4 +1,4 @@
-import { KARL_PANELS } from '$lib/legacy-core/karl-blocks.js';
+import { KARL_PANELS } from '#lib/legacy-core/karl-blocks.js';
 
 /**
  * The 1:1 rule: a mockup may not contain anything Karl has no field for.

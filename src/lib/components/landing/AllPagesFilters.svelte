@@ -1,8 +1,8 @@
 <script lang="ts">
 	import Search from '@lucide/svelte/icons/search';
-	import * as ToggleGroup from '$lib/components/ui/toggle-group/index.js';
-	import { Button } from '$lib/components/ui/button/index.js';
-	import type { StatusFilter } from '$lib/landing/filter';
+	import * as ToggleGroup from '#lib/components/ui/toggle-group/index.js';
+	import { Button } from '#lib/components/ui/button/index.js';
+	import type { StatusFilter } from '#lib/landing/filter.ts';
 
 	let {
 		query = $bindable(''),

@@ -30,7 +30,7 @@ const db = vi.hoisted(() => ({
 	}[]
 }));
 
-vi.mock('$lib/supabase', () => {
+vi.mock('#lib/supabase.ts', () => {
 	const rows: Record<string, unknown[]> = {
 		reviews: [{ id: 'r1' }],
 		pages: [{ id: 'live-1', review_id: 'r1', path: 'topic-x--about', status: 'needs-review' }]
@@ -67,8 +67,8 @@ vi.mock('$lib/supabase', () => {
 });
 
 const { saveInlineEdit, editsStore, isOwnEdit, loadReview } =
-	await import('$lib/stores/reviewState');
-const { isInFlight, overlayOn } = await import('$lib/corpus/overlay');
+	await import('#lib/stores/reviewState.ts');
+const { isInFlight, overlayOn } = await import('#lib/corpus/overlay.ts');
 
 const LIVE = 'live-1';
 const PAGE = 'topic-x--about';

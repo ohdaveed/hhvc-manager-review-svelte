@@ -1,10 +1,10 @@
 <script lang="ts">
 	import ClipboardList from '@lucide/svelte/icons/clipboard-list';
-	import { Button } from '$lib/components/ui/button/index.js';
-	import { pageStore } from '$lib/stores/pageData.svelte';
-	import { fieldCopy } from '$lib/review/fieldCopy.svelte';
-	import { outlineContext, pagePlacements } from '$lib/karl/outlineContext';
-	import { buildReadinessSummary, type ReadinessBadge } from '$lib/karl/readinessRows';
+	import { Button } from '#lib/components/ui/button/index.js';
+	import { pageStore } from '#lib/stores/pageData.svelte.ts';
+	import { fieldCopy } from '#lib/review/fieldCopy.svelte.ts';
+	import { outlineContext, pagePlacements } from '#lib/karl/outlineContext.ts';
+	import { buildReadinessSummary, type ReadinessBadge } from '#lib/karl/readinessRows.ts';
 
 	let {
 		pageId,

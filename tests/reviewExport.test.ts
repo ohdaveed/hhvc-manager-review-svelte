@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { buildReviewExport } from '$lib/data/exportReview';
-import type { ReviewPage, Edit } from '$lib/stores/reviewState';
+import { buildReviewExport } from '#lib/data/exportReview.ts';
+import type { ReviewPage, Edit } from '#lib/stores/reviewState.ts';
 
 describe('buildReviewExport', () => {
 	it('combines corpus metadata with live review decisions and edits', () => {

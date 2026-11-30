@@ -1,6 +1,6 @@
 /**
  * The rules of an unsaved change and of the suggestion it may come from
- * (`$lib/review/unsavedChange`), with no component mounted.
+ * (`#lib/review/unsavedChange.ts`), with no component mounted.
  *
  * The book is the real `pageStore`, so a change is on a real page object and
  * "the mockup shows it" is an assertion about that object. The insert, the hash

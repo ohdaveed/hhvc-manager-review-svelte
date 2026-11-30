@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { resolveLinkTarget } from './links';
 import { routableId } from './pageId';
-import { pagesByKey, allPages } from '$lib/data/index';
+import { pagesByKey, allPages } from '#lib/data/index.ts';
 import { extractCopy } from './fields';
 import { markdownLinksIn } from './markdown';
 

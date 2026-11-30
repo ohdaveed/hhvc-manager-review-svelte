@@ -8,6 +8,27 @@ import ts from 'typescript-eslint';
 
 const gitignorePath = path.resolve(import.meta.dirname, '.gitignore');
 
+const PRIVATE_SECRET_MESSAGE =
+	'Private env is server-only; outside src/routes/api and src/lib/server this ships a secret to the browser.';
+const PRIVATE_ENV_PATHS = ['$app/env/private', '$env/dynamic/private', '$env/static/private'].map(
+	(name) => ({ name, message: PRIVATE_SECRET_MESSAGE })
+);
+// Deprecated in SvelteKit 3 and removed in 4. Declare the variable in src/env.ts
+// and import it from `$app/env/public` or `$app/env/private` instead.
+const DEPRECATED_ENV_PATHS = [
+	'$env/dynamic/private',
+	'$env/static/private',
+	'$env/dynamic/public',
+	'$env/static/public',
+	'$app/environment'
+].map((name) => ({
+	name,
+	message:
+		name === '$app/environment'
+			? '$app/environment is $app/env in SvelteKit 3.'
+			: 'Deprecated in SvelteKit 3: declare the variable in src/env.ts and import it from $app/env/public or $app/env/private.'
+}));
+
 export default defineConfig(
 	includeIgnoreFile(gitignorePath),
 
@@ -57,44 +78,40 @@ export default defineConfig(
 			// auth and no `event.locals`; the server surfaces are
 			// `src/routes/api/**` and `src/lib/server/**`, both ignored above --
 			// SvelteKit itself fails the build if client code imports the
-			// latter. `GEMINI_API_KEY` is read there via `$env/dynamic/private`
+			// latter. `GEMINI_API_KEY` is read there via `$app/env/private`
 			// and must never reach a client bundle.
 			'no-restricted-imports': [
 				'error',
 				{
 					paths: [
-						{
-							name: '$env/dynamic/private',
-							message:
-								'Private env is server-only; outside src/routes/api this ships a secret to the browser.'
-						},
-						{
-							name: '$env/static/private',
-							message:
-								'Private env is server-only; outside src/routes/api this ships a secret to the browser.'
-						}
+						...PRIVATE_ENV_PATHS,
+						// The private ones already carry the sharper message.
+						...DEPRECATED_ENV_PATHS.filter((p) => !PRIVATE_ENV_PATHS.some((q) => q.name === p.name))
 					]
 				}
 			]
 		}
 	},
 	{
+		// The server surfaces may read private env, but not through the
+		// deprecated modules either.
+		files: ['src/routes/api/**', 'src/lib/server/**'],
+		rules: {
+			'no-restricted-imports': ['error', { paths: DEPRECATED_ENV_PATHS }]
+		}
+	},
+	{
 		files: ['src/**/*.ts', 'src/**/*.js', 'src/**/*.svelte'],
 		rules: {
-			// Two checks that need syntax selectors rather than a rule option.
+			// A check that needs a syntax selector rather than a rule option.
 			//
-			// The PUBLIC_ one cannot be `no-restricted-imports`: eslint 10's schema
-			// has no `importNamePattern`, and the offence is the imported NAME, not
-			// the module -- `$env/static/public` is legitimate, `PUBLIC_FOO` from it
-			// is not.
+			// There used to be a second, against importing a `PUBLIC_`-prefixed name
+			// (this app's prefix was `SVELTE_PUBLIC_`, and anything else resolved to
+			// a silent `undefined`). SvelteKit 3 has no prefix rule: a variable is
+			// public because src/env.ts declares it so, and importing one it does
+			// not declare is a type error, so that failure no longer exists.
 			'no-restricted-syntax': [
 				'error',
-				{
-					selector:
-						"ImportDeclaration[source.value='$env/static/public'] > ImportSpecifier[imported.name=/^PUBLIC_/]",
-					message:
-						"This project's public env prefix is SVELTE_PUBLIC_, not PUBLIC_ (vite.config.ts sets env.publicPrefix). A PUBLIC_ name is treated as PRIVATE and resolves to nothing, so the value is silently undefined in the browser."
-				},
 				{
 					selector: "CallExpression[callee.name='fetch'] > Literal[value='/api/ai/generate']",
 					message:

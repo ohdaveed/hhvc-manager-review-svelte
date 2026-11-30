@@ -28,12 +28,12 @@ permissions:
   contents: read
 
 env:
-  # SVELTE_PUBLIC_* are $env/static/public: inlined at build time, so the build
+  # SVELTE_PUBLIC_* are static public variables (src/env.ts): inlined at build time, so the build
   # hard-fails without them (src/lib/supabase.ts calls createClient at module
   # scope). These are deliberately placeholders, not secrets — CI is checking
   # that the app builds, not that it can reach Supabase, and placeholders keep
   # the workflow working on fork PRs where secrets are not injected.
-  # GEMINI_API_KEY is $env/dynamic/private and is not needed to build.
+  # GEMINI_API_KEY is a dynamic private variable and is not needed to build.
   SVELTE_PUBLIC_SUPABASE_URL: https://placeholder.supabase.co
   SVELTE_PUBLIC_SUPABASE_ANON_KEY: ci-placeholder-anon-key
 

@@ -7,12 +7,12 @@
 	import { RotateCw } from '@lucide/svelte';
 	import { untrack } from 'svelte';
 	import { resolve } from '$app/paths';
-	import { Button } from '$lib/components/ui/button/index.js';
-	import { requestGeneration } from '$lib/ai/generate';
-	import { pageStore, type SuggestionCategory } from '$lib/stores/pageData.svelte';
-	import { fieldCopy } from '$lib/review/fieldCopy.svelte';
-	import { updatePageNotes } from '$lib/stores/reviewState';
-	import { sessionStore } from '$lib/stores/session.svelte';
+	import { Button } from '#lib/components/ui/button/index.js';
+	import { requestGeneration } from '#lib/ai/generate.ts';
+	import { pageStore, type SuggestionCategory } from '#lib/stores/pageData.svelte.ts';
+	import { fieldCopy } from '#lib/review/fieldCopy.svelte.ts';
+	import { updatePageNotes } from '#lib/stores/reviewState.ts';
+	import { sessionStore } from '#lib/stores/session.svelte.ts';
 
 	let {
 		pageData,

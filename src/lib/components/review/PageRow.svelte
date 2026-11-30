@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import { resolve } from '$app/paths';
-	import { reviewHrefFor } from '$lib/corpus/draftPath';
+	import { reviewHrefFor } from '#lib/corpus/draftPath.ts';
 	import ChevronRight from '@lucide/svelte/icons/chevron-right';
 
 	let {

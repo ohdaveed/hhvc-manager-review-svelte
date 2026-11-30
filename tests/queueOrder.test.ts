@@ -8,7 +8,7 @@
  */
 import { describe, it, expect, vi } from 'vitest';
 
-vi.mock('$lib/supabase', () => ({ ensureDevSession: async () => {}, supabase: {} }));
+vi.mock('#lib/supabase.ts', () => ({ ensureDevSession: async () => {}, supabase: {} }));
 
 const { queueOrder, nextUndecidedPath, resumePath } =
 	await import('../src/lib/stores/reviewState.js');

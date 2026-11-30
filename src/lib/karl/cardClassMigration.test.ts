@@ -23,9 +23,9 @@
  * recorded as `unknown` being given a class.
  */
 import { describe, expect, it } from 'vitest';
-import { deriveFieldKey } from '$lib/corpus/fieldKey';
-import { pagesByKey } from '$lib/data/index';
-import { classifySection } from '$lib/legacy-core/card-inheritance.js';
+import { deriveFieldKey } from '#lib/corpus/fieldKey.ts';
+import { pagesByKey } from '#lib/data/index.ts';
+import { classifySection } from '#lib/legacy-core/card-inheritance.js';
 import oracle from './__fixtures__/cardClassOracle.json';
 
 type Section = { cards?: unknown; cardClass?: unknown };
