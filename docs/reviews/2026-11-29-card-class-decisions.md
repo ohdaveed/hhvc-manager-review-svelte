@@ -1,7 +1,7 @@
 # Card class for the 14 undecided card sections (D3), 2026-11-29
 
 **Approved and applied 2026-11-29**, all 12 as suggested. Findings C and D are
-fixed in the Karl notes; A, B and E are still open. Changing a `cardClass`
+fixed in the Karl notes, and A was done on 2026-11-30; B, E and F are still open. Changing a `cardClass`
 moves no `content_hash`, so no `corpus:lock` was needed.
 
 Applying the classes turned up a transcript bug. For an `inherits` or
@@ -79,6 +79,10 @@ destination, and no title-only card carries text.
   description, and every external entry on the live Topic page has one. So as
   written, those seven publish with an empty description. Someone needs to write
   that copy. It does not block the class.
+  **Done 2026-11-30:** each of the seven now has a description, written from the
+  linked document itself (read that day) rather than from its title. They are
+  split into short sentences, because the first draft pushed the Topic page's
+  average to 15.6 words per sentence, over the plain-language limit of 15.
 - **B. Row 11 still needs a Karl home.** It is four external links with their own
   text on an Information page. Related takes internal pages only, and there is no
   Title and text block to fold the links into. That is a placement question for
@@ -94,4 +98,10 @@ destination, and no title-only card carries text.
 - **E. Two different fee-schedule files.** Row 1 links
   `Website_Fees_FY25-26_1M8m5aT.pdf` on `media.api.sf.gov`. Row 10's last card
   links `Website_Fees_FY25-26_fgM2WjX.pdf` on `api.sf.gov`. One of them is
-  probably stale, and which one is current is not checked here.
+  probably stale, and which one is current is not checked here. The row 10 file
+  holds the fiscal year 2025–26 and 2024–25 fees (read 2026-11-30), so its new
+  description says 2025–26.
+- **F. "16 Steps to a Healthy Home" is titled "15 steps" inside.** The linked
+  document (`52246/16_Steps_to_a_Healthy_Home.html`) calls itself "15 steps to a
+  healthy home". The card title was left as it is; which name is right is a
+  content call.
