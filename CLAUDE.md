@@ -330,6 +330,8 @@ Note that `supabase link` sets `supabase/.temp/project-ref` for the whole checko
 
 The contexts are matched against the **job names** in `pr.yml`. Renaming a job there without updating the ruleset silently drops that gate — the check simply stops being reported under the required name.
 
+**Both required checks are aggregator jobs**, so the work can run in parallel under one required name: `test & build` passes only when `lint & ratchets`, `unit tests` and `build` all succeeded, and `e2e` only when all four shards did. A new blocking step goes in one of the jobs an aggregator `needs`; a step in a job outside that list blocks nothing. `pr.yml` does not run on push to `main` — `strict` means the merge commit is the tree the PR's run already tested — and `warm-cache.yml` runs there instead, only to save the caches PRs restore (a PR can read caches from its own ref and from `main`, nothing else).
+
 Consequences worth knowing before working here:
 
 - There is no direct push to `main`, for anyone. A `git push origin main` is rejected with `GH013: Repository rule violations found`.
