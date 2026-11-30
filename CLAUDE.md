@@ -324,15 +324,15 @@ Note that `supabase link` sets `supabase/.temp/project-ref` for the whole checko
 
 `main` is governed by repository ruleset **`main: require CI`** (id `21203092`), scoped to `~DEFAULT_BRANCH` so it follows a rename. It is `active` with **no bypass actors** — the repo owner is subject to it too, and `current_user_can_bypass` reads `never`.
 
-| Rule                     | Effect                                                                                       |
-| ------------------------ | -------------------------------------------------------------------------------------------- |
-| `required_status_checks` | `test & build` and `e2e` must pass; `strict`, so the branch must also be current with `main` |
-| `pull_request`           | changes must arrive via a PR (0 approvals — it gates the path, not review)                   |
-| `non_fast_forward`       | force-pushes to `main` are refused                                                           |
+| Rule                     | Effect                                                                                                       |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| `required_status_checks` | `test & build` and `e2e` must pass; not `strict` (since 2026-11-29), so a PR need not be current with `main` |
+| `pull_request`           | changes must arrive via a PR (0 approvals — it gates the path, not review)                                   |
+| `non_fast_forward`       | force-pushes to `main` are refused                                                                           |
 
 The contexts are matched against the **job names** in `pr.yml`. Renaming a job there without updating the ruleset silently drops that gate — the check simply stops being reported under the required name.
 
-**Both required checks are aggregator jobs**, so the work can run in parallel under one required name: `test & build` passes only when `lint & ratchets`, `unit tests` and `build` all succeeded, and `e2e` only when all four shards did. A new blocking step goes in one of the jobs an aggregator `needs`; a step in a job outside that list blocks nothing. `pr.yml` does not run on push to `main` — `strict` means the merge commit is the tree the PR's run already tested — and `warm-cache.yml` runs there instead, only to save the caches PRs restore (a PR can read caches from its own ref and from `main`, nothing else).
+**Both required checks are aggregator jobs**, so the work can run in parallel under one required name: `test & build` passes only when `lint & ratchets`, `unit tests` and `build` all succeeded, and `e2e` only when all four shards did. A new blocking step goes in one of the jobs an aggregator `needs`; a step in a job outside that list blocks nothing. **The ruleset is not `strict`**, turned off on 2026-11-29 because every PR that landed first sent the others back to merge `main` in and re-run CI. The cost is that two PRs green on their own can break `main` together, so `pr.yml` also runs on push to `main`: that run gates nothing (the merge already happened) and is how a broken `main` shows up. It is also what saves the caches PRs restore (a PR can read caches from its own ref and from `main`, nothing else). Turning `strict` back on makes that post-merge run redundant again.
 
 Consequences worth knowing before working here:
 
