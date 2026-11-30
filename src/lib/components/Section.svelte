@@ -55,9 +55,15 @@
 	// Undefined while the session check is in flight: treat as editable, so the
 	// control does not flicker out and back for a signed-in reviewer. Same rule
 	// `EditTarget` follows.
-	// Never inside a read-only mockup (the Blueprint's), signed in or not.
+	// Never inside a read-only mockup (the Blueprint's), signed in or not, nor
+	// while presenting (see `EditTarget`).
 	const readonly = isMockupReadonly();
-	const editable = $derived(!sessionStore.knownSignedOut && !readonly);
+	const editable = $derived(!sessionStore.knownSignedOut && !readonly && !pageStore.presenting);
+	// Present draws `supporting` as SF.gov does: a real accordion, closed until
+	// clicked. Everywhere else it stays open -- see the note in app.css.
+	const accordion = $derived(
+		pageStore.presenting && section.component === 'supporting' && !!section.heading
+	);
 	const sectionSelected = $derived(pageStore.selectedSectionKey === key);
 
 	// The Karl outline: where this section lands, read out before its heading so
@@ -110,6 +116,20 @@
 		</div>
 	{/if}
 
+	{#if accordion}
+		<!-- The heading stays an <h2> inside <summary>, which permits one, so the
+		     page outline is the same whether the accordion is open or not. -->
+		<details class="page-section-accordion">
+			<summary>{@render heading()}</summary>
+			{@render body()}
+		</details>
+	{:else}
+		{@render heading()}
+		{@render body()}
+	{/if}
+</div>
+
+{#snippet heading()}
 	{#if section.heading}
 		<EditTarget
 			as="h2"
@@ -120,7 +140,9 @@
 			value={section.heading}
 		/>
 	{/if}
+{/snippet}
 
+{#snippet body()}
 	<!-- Everything under the heading, as one box: the `supporting` accordion paints
 	     its open panel on it (app.css). Other sections give it no style. -->
 	<div class="page-section-body">
@@ -209,7 +231,7 @@
 			<ImageBlock image={section.image} loading="lazy" />
 		{/if}
 	</div>
-</div>
+{/snippet}
 
 {#snippet bulletsSnippet(bullets: unknown[])}
 	<!-- `list-style-position: outside` is the default and must stay: the badge on

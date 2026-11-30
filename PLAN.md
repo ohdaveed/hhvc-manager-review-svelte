@@ -1,3 +1,16 @@
+# PLAN — Present shows the page as SF.gov would (2026-11-29)
+
+Branch `feat/present-preview`. The owner asked for a Preview mode with working accordions and
+followable links. The toolbar's existing **Present** toggle already means "the mockup as it would
+look on SF.gov", so it becomes that preview instead of a second toggle beside it. Outside Present
+nothing changes: copy stays click-to-select, links stay inert, accordions stay open.
+
+- [x] In Present, no copy is an edit target (`EditTarget` and `Section` treat it as read-only)
+- [x] In Present, `supporting` sections render as a real `<details>` accordion, closed by default, plus/minus icon
+- [x] In Present, inline links, Related / link-grid titles, card titles and CTA buttons with a destination are real anchors (internal → `/review/<slug>`, external → new tab, `#` stays plain text)
+- [x] Tests cover both Present and the unchanged review view (`tests/presentMode.test.ts`, `tests/presentMode.e2e.ts`); `verify` and the three ratchets green. Owner asked for fewer e2e runs, so locally only the new spec ran; the full e2e suite runs in CI
+- [x] Checked in the browser: accordion toggles by click and Enter, an internal link navigates, an external one targets a new tab, axe clean, console clean
+
 # PLAN — Faster CI checks (2026-11-29)
 
 Branch `ci/faster-checks`. Hobby project, public repo (Actions minutes are free), so the target is
@@ -7,7 +20,8 @@ wall-clock time to green: ~172s on #328, set by `test & build` (169s) and e2e sh
 - [x] e2e balanced: `fullyParallel: true`, so the four shards split by test, not by file
 - [x] eslint cached (`--cache --cache-strategy content`), persisted by actions/cache; measured locally 53s cold, 1s warm, count unchanged at 2
 - [x] `pr.yml` no longer runs on push to `main`; `warm-cache.yml` runs there only to save the Bun, Playwright and eslint caches PRs restore
-- [ ] Measured on this PR's own run: wall time and the slowest job, against the 172s baseline
+- [x] Measured on #329's own runs: 117s with a cold eslint cache, 131s warm, against 172s (table in #329's description)
+- [x] Superseded in part by #334: the ruleset is no longer `strict`, so `pr.yml` runs on push to `main` again and `warm-cache.yml` is gone
 
 # PLAN — Comprehension and Karl-rendering guardrails (2026-11-29)
 

@@ -1,5 +1,7 @@
 <script>
 	import EditTarget from '../EditTarget.svelte';
+	import MarkdownText from '../MarkdownText.svelte';
+	import MockupLink from '../MockupLink.svelte';
 	import KarlOrphanNotice from '../KarlOrphanNotice.svelte';
 	import { pageStore } from '$lib/stores/pageData.svelte';
 	import InheritedCardNote from './InheritedCardNote.svelte';
@@ -13,7 +15,8 @@
 	 * points at) and `url` (a real destination) are two different shapes of
 	 * the same "cards" key; only `url` is reader-visible copy (`extractCopy`
 	 * reads it, not `target`), so a card with no `url` shows title/text only.
-	 * Titles never render as `<a href>` -- there is nothing in this tool for
+	 * Outside Present, titles never render as `<a href>` (in Present they are
+	 * real links, through `MockupLink`) -- there is nothing in this tool for
 	 * them to navigate to, and every reviewable string here already gets a
 	 * click-to-select affordance via `EditTarget`, which is the tool's real
 	 * interaction, not page navigation.
@@ -53,11 +56,29 @@
 		<li class="cards-block-item">
 			{#if inheritedOf(card)}
 				{@const linked = linkedPageCopy(card.target)}
-				<h3 class="cards-block-title">{linked ? linked.title : card.title}</h3>
+				<!-- Present: the title is the link live draws (`MockupLink`), and the
+				     provenance note goes -- it is review chrome, not page copy. -->
+				<h3 class="cards-block-title">
+					{#if pageStore.presenting}<MockupLink target={card.url ?? card.target}
+							>{linked ? linked.title : card.title}</MockupLink
+						>{:else}{linked ? linked.title : card.title}{/if}
+				</h3>
 				{#if linked && inheritedOf(card) === 'inherits' && linked.summary}
 					<p class="cards-block-desc">{linked.summary}</p>
 				{/if}
-				<InheritedCardNote href={linked ? linked.href : null} />
+				{#if !pageStore.presenting}
+					<InheritedCardNote href={linked ? linked.href : null} />
+				{/if}
+			{:else if card.title && pageStore.presenting}
+				<!-- Present: the title is the link live draws (`MockupLink`). -->
+				<h3
+					class="cards-block-title"
+					data-rewrite-field={`sections.${sectionKey}.cards.${i}.title`}
+				>
+					<MockupLink target={card.url ?? card.target}
+						><MarkdownText value={card.title} interactive={false} /></MockupLink
+					>
+				</h3>
 			{:else if card.title}
 				<EditTarget
 					as="h3"

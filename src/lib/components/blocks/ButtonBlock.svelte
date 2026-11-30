@@ -1,5 +1,7 @@
 <script>
 	import EditTarget from '../EditTarget.svelte';
+	import MarkdownText from '../MarkdownText.svelte';
+	import MockupLink from '../MockupLink.svelte';
 	import { pageStore } from '$lib/stores/pageData.svelte';
 
 	/**
@@ -14,7 +16,8 @@
 	 * "inert furniture" axe flags. The `url`, when present, is copy too
 	 * (extractCopy includes it) so it renders as its own small edit target
 	 * rather than a functional `href` -- but only while the button or its link
-	 * is selected, since sf.gov never prints a destination.
+	 * is selected, since sf.gov never prints a destination. Present is the
+	 * exception: nothing is selectable there, so the button is a real link.
 	 */
 	let { text, url, fieldId, urlFieldId, name, variant = 'primary' } = $props();
 </script>
@@ -23,7 +26,14 @@
 	<!-- `variant` is the corpus's `buttonStyle`. Only 'secondary' changes
 	     anything; any other value draws the primary button. -->
 	<div class="button-block" data-variant={variant}>
-		<EditTarget as="span" class="button-block-cta" {fieldId} name={`${name}`} value={text} />
+		{#if pageStore.presenting}
+			<!-- Present: the button goes where its `url` says (`MockupLink`). -->
+			<MockupLink target={url} class="button-block-cta"
+				><MarkdownText value={text} interactive={false} /></MockupLink
+			>
+		{:else}
+			<EditTarget as="span" class="button-block-cta" {fieldId} name={`${name}`} value={text} />
+		{/if}
 		<!-- The destination shows only while the button or its link is selected:
 		     sf.gov prints neither, and a hidden field is still one click away. -->
 		{#if url && (pageStore.isSelected(fieldId) || pageStore.isSelected(urlFieldId))}
@@ -77,6 +87,17 @@
 	.button-block[data-variant='secondary'] :global(.button-block-cta) {
 		border-color: var(--color-site-action-soft);
 		background: var(--color-site-action-soft);
+		color: var(--color-site-action-dark);
+	}
+
+	/* Present's anchor (`MockupLink`): `.mock-page a` paints every link blue and
+	   underlined, and outranks the class above. */
+	:global(.mock-page a.button-block-cta),
+	:global(.mock-page a.button-block-cta:hover) {
+		color: var(--color-site-surface);
+		text-decoration: none;
+	}
+	.button-block[data-variant='secondary'] :global(a.button-block-cta) {
 		color: var(--color-site-action-dark);
 	}
 
