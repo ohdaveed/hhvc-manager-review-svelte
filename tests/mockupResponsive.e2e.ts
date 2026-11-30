@@ -79,7 +79,8 @@ test.describe('the mockup scales with the space it has', () => {
 	}) => {
 		await page.setViewportSize({ width: 834, height: 1112 });
 		await page.goto(PAGE);
-		await page.getByRole('radio', { name: 'Tablet width, 768px' }).click();
+		await page.locator('#previewWidthButton').click();
+		await page.getByRole('menuitemradio', { name: 'Tablet width, 768px' }).click();
 
 		// The window is 834px either way; what decides the layout is the frame.
 		// The header is what changes at tablet: live sf.gov draws a 52px seal

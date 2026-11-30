@@ -122,6 +122,15 @@
 		proposeButton?.focus();
 	}
 
+	// `/?propose`: the queue rail's "Propose a page" link and the palette land
+	// here with the panel open, rather than on a page the reviewer has to search.
+	// On mount: arriving from the review workspace always mounts this route.
+	$effect(() =>
+		untrack(() => {
+			if (new URLSearchParams(location.search).has('propose')) void openPropose();
+		})
+	);
+
 	// Escape closes the panel when focus is inside it. On the window rather
 	// than the `<aside>`, which is not an interactive element to listen on.
 	// `defaultPrevented`: an Escape something inside already handled is its own.

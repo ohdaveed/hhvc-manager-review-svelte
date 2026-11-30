@@ -114,13 +114,12 @@ describe('FieldsPanel', () => {
 	it('shows the selection guidance when nothing is selected', () => {
 		render(FieldsPanel, { props: { pageData: fixture() } });
 		expect(screen.queryByRole('heading', { name: 'Karl readiness' })).toBeNull();
+		expect(screen.getByRole('heading', { name: 'Choose the copy to edit' })).toBeTruthy();
 		expect(
-			screen.getByText(
-				'Close this panel, then tap any piece of copy on the page to edit or rewrite it.'
-			)
+			screen.getByText('Close this panel, then tap a heading, paragraph or bullet on the page.')
 		).toBeTruthy();
 		expect(
-			screen.getByText('Click any piece of copy on the page to edit or rewrite it.')
+			screen.getByText('Click a heading, paragraph or bullet on the page. Shift-click to add more.')
 		).toBeTruthy();
 	});
 

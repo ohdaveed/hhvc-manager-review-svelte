@@ -6,9 +6,9 @@
  * have nothing on screen to choose a section with. They show at rest while
  * that tab is open, and using one opens the review panel on it.
  *
- * The tab asks the assistant for page suggestions as soon as it opens, so each
- * test answers that request itself: the signed-in session here is a stub the
- * real endpoint would refuse.
+ * Picking a section asks the assistant for suggestions, so each test answers
+ * that request itself: the signed-in session here is a stub the real endpoint
+ * would refuse.
  */
 import type { Page } from '@playwright/test';
 import { expect, test } from './fixtures';
@@ -55,6 +55,8 @@ test('the mockup shows its "Rethink section" buttons while the Rethink tab is op
 	await page.getByRole('radio', { name: 'Rethink' }).click();
 	// ...and show at rest while Rethink is open.
 	await expect.poll(() => opacities(onPage)).toEqual(Array(count).fill('1'));
+	// Opening the tab asks the assistant nothing; the button does.
+	await page.getByRole('button', { name: 'Suggest changes for this page' }).click();
 	await expect(
 		page.getByRole('tabpanel').getByText('Plain language', { exact: true })
 	).toBeVisible();

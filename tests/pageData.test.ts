@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { fitFrame, isChanged, pageStore } from '../src/lib/stores/pageData.svelte.js';
 
 describe('Page Data Store', () => {
@@ -129,13 +129,51 @@ describe('rails', () => {
 		pageStore.clearSectionSelection();
 	});
 
-	// Saved before the rails were exclusive: a layout that can no longer be
-	// reached by hand loads as the default.
-	it('loads a saved "both open" as the default', () => {
+	// Saved on a wide window: a layout this window cannot hold loads as the
+	// default. (jsdom has no matchMedia, so it counts as narrow.)
+	it('loads a saved "both open" as the default on a narrow window', () => {
 		localStorage.setItem('hhvc:railCollapsed', JSON.stringify({ queue: false, panel: false }));
 		pageStore.railCollapsed = { queue: true, panel: true };
 		pageStore.loadRailState();
 		expect(pageStore.railCollapsed).toEqual({ queue: true, panel: false });
+	});
+});
+
+describe('rails on a window wide enough for both', () => {
+	beforeEach(() => {
+		localStorage.clear();
+		if (pageStore.presenting) pageStore.togglePresent();
+		vi.stubGlobal('matchMedia', (q: string) => ({ matches: q.includes('min-width: 1600px') }));
+	});
+	afterEach(() => {
+		vi.unstubAllGlobals();
+		localStorage.clear();
+	});
+
+	// The queue is how a reviewer moves on; on a wide window that no longer
+	// costs them the panel where the AI and Karl tools are.
+	it('opening the queue keeps the review panel open', () => {
+		pageStore.railCollapsed = { queue: true, panel: false };
+		pageStore.toggleRail('queue');
+		expect(pageStore.railCollapsed).toEqual({ queue: false, panel: false });
+	});
+
+	it('keeps a saved "both open"', () => {
+		localStorage.setItem('hhvc:railCollapsed', JSON.stringify({ queue: false, panel: false }));
+		pageStore.loadRailState();
+		expect(pageStore.railCollapsed).toEqual({ queue: false, panel: false });
+	});
+
+	it('folds the queue, unsaved, when the window narrows', () => {
+		pageStore.railCollapsed = { queue: true, panel: false };
+		pageStore.toggleRail('queue');
+		vi.stubGlobal('matchMedia', () => ({ matches: false }));
+		pageStore.fitRailsToWindow();
+		expect(pageStore.railCollapsed).toEqual({ queue: true, panel: false });
+		expect(JSON.parse(localStorage.getItem('hhvc:railCollapsed') ?? '')).toEqual({
+			queue: false,
+			panel: false
+		});
 	});
 });
 
