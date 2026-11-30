@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { allPages, pagesByKey } from '$lib/data';
+import { deriveFieldKey } from '$lib/corpus/fieldKey';
 import { buildWalkthrough, karlFormUrl, staleEditsMarkdown } from './walkthrough';
 import { gapPages, pagesByKeyWithGaps } from './gapFixtures';
 import { toStorePage } from '$lib/stores/pageData.svelte';
@@ -247,6 +248,28 @@ describe('stale edits in the transcript', () => {
 		expect(section).toBeLessThan(w.markdown.indexOf('\n### '));
 		expect(w.markdown).toContain('Base copy now: Base title now');
 		expect(w.markdown).toContain('**Orphaned** `sections.gone.heading`');
+	});
+
+	it('names the linked page when the orphaned edit was on an inherited card', () => {
+		const agency = allPages.find(
+			(p) => p.slug === 'sf.gov/departments--healthy-housing-and-vector-control'
+		)!;
+		type S = { heading?: string; cardClass?: string; cards?: { target?: string }[] };
+		const sections = (agency as unknown as { sections: S[] }).sections;
+		const index = sections.findIndex((s) => s.cardClass === 'inherits');
+		const cardIndex = sections[index].cards!.findIndex((c) => c.target);
+		const fieldId = `sections.${deriveFieldKey(sections[index], index)}.cards.${cardIndex}.title`;
+		const target = sections[index].cards![cardIndex].target!;
+		const w = buildWalkthrough(agency, pagesByKey, {
+			section_edits: {},
+			decision: 'Undecided',
+			orphaned: { [fieldId]: 'A saved card title' }
+		});
+		const title = (pagesByKey as Record<string, { title: string }>)[target].title;
+		expect(w.stale).toEqual([
+			{ kind: 'orphaned', fieldId, accepted: 'A saved card title', linkedPage: title }
+		]);
+		expect(w.markdown).toContain(`this card's words come from the linked page "${title}"`);
 	});
 
 	it('renders nothing extra when no edit is stale', () => {
