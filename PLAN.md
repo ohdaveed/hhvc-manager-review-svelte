@@ -1,3 +1,14 @@
+# PLAN — Faster CI checks (2026-11-29)
+
+Branch `ci/faster-checks`. Hobby project, public repo (Actions minutes are free), so the target is
+wall-clock time to green: ~172s on #328, set by `test & build` (169s) and e2e shard 1 (152s).
+
+- [x] `test & build` split into `lint & ratchets`, `unit tests` and `build`, run in parallel, reported by an aggregator still named `test & build` (ruleset unchanged)
+- [x] e2e balanced: `fullyParallel: true`, so the four shards split by test, not by file
+- [x] eslint cached (`--cache --cache-strategy content`), persisted by actions/cache; measured locally 53s cold, 1s warm, count unchanged at 2
+- [x] `pr.yml` no longer runs on push to `main`; `warm-cache.yml` runs there only to save the Bun, Playwright and eslint caches PRs restore
+- [ ] Measured on this PR's own run: wall time and the slowest job, against the 172s baseline
+
 # PLAN — Comprehension and Karl-rendering guardrails (2026-11-29)
 
 > **For agentic workers:** use superpowers:executing-plans and work through the tasks in order. Tick each box, commit and push after every task.

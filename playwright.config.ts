@@ -12,6 +12,13 @@ export default defineConfig({
 	},
 	testMatch: '**/*.e2e.{ts,js}',
 
+	// Shard and schedule by TEST, not by file. pr.yml splits the suite four
+	// ways, and by file one heavy spec decided the slowest shard: on #328 shard
+	// 1 ran 118s while shard 4 ran 37s. No spec shares state between its tests
+	// (no `beforeAll`, no `describe.serial`), so they can run in any order. A
+	// spec that ever needs order should say so with `test.describe.serial`.
+	fullyParallel: true,
+
 	// A stray `test.only` cuts the run to one test and still reports green.
 	// `e2e` is a required check under ruleset `main: require CI`, so that is the
 	// gate silently disappearing rather than failing -- the same failure mode
