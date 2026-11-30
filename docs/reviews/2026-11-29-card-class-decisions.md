@@ -1,8 +1,16 @@
 # Card class for the 14 undecided card sections (D3), 2026-11-29
 
-Drafted for the owner to approve. Nothing in the corpus changes until it is
-approved, and then only the `cardClass` values in the table below. Changing a
-`cardClass` moves no `content_hash`, so no `corpus:lock` is needed.
+**Approved and applied 2026-11-29**, all 12 as suggested. Findings C and D are
+fixed in the Karl notes; A, B and E are still open. Changing a `cardClass`
+moves no `content_hash`, so no `corpus:lock` was needed.
+
+Applying the classes turned up a transcript bug. For an `inherits` or
+`title-only` section, `karl-transcript.js` printed a block title only for
+Agency subsections, so Topic Services/Resources blocks and Location Services
+lost their titles once they were decided. Both now keep them: Topic as `Title`,
+Location as `Subsection — Title`, as on the live pages below. Before this, the
+transcript also printed nothing at all for the undecided Fee schedule and
+guides-in-other-languages Related pages cards, beyond a flag.
 
 A card class says whose words Karl publishes for a section's cards: **authored**
 (the card's own words), **inherits** (the linked page's title and description;
