@@ -1,7 +1,7 @@
 /**
  * Plain-language findings for one mockup page, as the Analysis panel shows them.
  *
- * The rules are the vendored standards in `$lib/standards/plain-language.js`,
+ * The rules are the vendored standards in `#lib/standards/plain-language.js`,
  * the same ones the AI output validator applies, so a drafted rewrite and the
  * page it lands on are judged alike. This module only shapes the result for a
  * reviewer: failing checks, errors first, each offender joined to the field it
@@ -13,9 +13,10 @@
  * same declared target.
  */
 
-import { analyzePlainLanguage } from '$lib/standards/plain-language.js';
-import { deriveFieldKey } from '$lib/corpus/fieldKey';
-import { extractCopy, type CorpusPage } from '$lib/corpus/fields';
+import { analyzePlainLanguage } from '#lib/standards/plain-language.js';
+import { deriveFieldKey } from '#lib/corpus/fieldKey.ts';
+import { extractCopy, type CorpusPage } from '#lib/corpus/fields.ts';
+import { withoutInheritedCopy } from '#lib/karl/inheritedCards.ts';
 
 export type PlainLanguageOffender = {
 	text: string;
@@ -94,7 +95,8 @@ export function fieldIdForUnitPath(
 
 /** The page's failing plain-language checks, errors first, then in rule order. */
 export function plainLanguageFindings(page: CorpusPage): PlainLanguageResult {
-	const { checks, metrics } = analyzePlainLanguage(page) as VendorResult;
+	// Inherited cards are judged on the page they link to, not this one.
+	const { checks, metrics } = analyzePlainLanguage(withoutInheritedCopy(page)) as VendorResult;
 	const copy = extractCopy(page);
 	const shown = checks.filter((check) => !EXCLUDED.has(check.id));
 	const failing = shown

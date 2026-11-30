@@ -1,18 +1,18 @@
 <script lang="ts">
-	import { review } from '$lib/review/review.svelte';
-	import * as ToggleGroup from '$lib/components/ui/toggle-group/index.js';
+	import { review } from '#lib/review/review.svelte.ts';
+	import * as ToggleGroup from '#lib/components/ui/toggle-group/index.js';
 	import { resolve } from '$app/paths';
 	import { goto } from '$app/navigation';
-	import { DECISION_KEYS, NEXT_UNDECIDED_KEY, isPlainKey } from '$lib/review/shortcuts';
-	import { reviewHrefFor } from '$lib/corpus/draftPath';
-	import { draftsStore } from '$lib/stores/draftPages';
-	import { pageTitleFor } from '$lib/corpus/pageTitle';
-	import { fieldCopy } from '$lib/review/fieldCopy.svelte';
-	import { pageStore } from '$lib/stores/pageData.svelte';
-	import { sessionStore } from '$lib/stores/session.svelte';
-	import { STATUS_LABELS } from '$lib/review/statusLabels';
-	import { Button } from '$lib/components/ui/button/index.js';
-	import { addPageToReview, updatePageStatus, pagesStore } from '$lib/stores/reviewState';
+	import { DECISION_KEYS, NEXT_UNDECIDED_KEY, isPlainKey } from '#lib/review/shortcuts.ts';
+	import { reviewHrefFor } from '#lib/corpus/draftPath.ts';
+	import { draftsStore } from '#lib/stores/draftPages.ts';
+	import { pageTitleFor } from '#lib/corpus/pageTitle.ts';
+	import { fieldCopy } from '#lib/review/fieldCopy.svelte.ts';
+	import { pageStore } from '#lib/stores/pageData.svelte.ts';
+	import { sessionStore } from '#lib/stores/session.svelte.ts';
+	import { STATUS_LABELS } from '#lib/review/statusLabels.ts';
+	import { Button } from '#lib/components/ui/button/index.js';
+	import { addPageToReview, updatePageStatus, pagesStore } from '#lib/stores/reviewState.ts';
 
 	type Decision = 'needs-review' | 'approved' | 'blocked' | 'revise';
 
@@ -182,7 +182,7 @@
 		}
 	};
 
-	// ---- keyboard shortcuts (see `$lib/review/shortcuts`) ------------------
+	// ---- keyboard shortcuts (see `#lib/review/shortcuts.ts`) ------------------
 
 	let root = $state<HTMLElement>();
 
@@ -278,28 +278,6 @@
 			     false. With no page to name, say nothing: the draft banner above
 			     already explains the state. -->
 			<span>This page is not in the review yet.</span>
-		{:else if liveRecord}
-			<!-- The keys, and their off switch in one control: the label is the
-			     hint. A checkbox, not a line of text, because a single-key
-			     shortcut has to be something a reviewer can turn off (WCAG
-			     2.1.4): dictation types characters. -->
-			<label
-				class="flex items-center gap-1.5"
-				title="Keyboard shortcuts: A approved, R needs revision, B blocked, U undecided, ] next undecided page, \ page queue"
-			>
-				<input
-					type="checkbox"
-					class="size-3.5 accent-sfds-action"
-					checked={pageStore.shortcutsOn}
-					aria-describedby="decision-keys-help"
-					onchange={(e) => pageStore.setShortcuts(e.currentTarget.checked)}
-				/>
-				Keys: A · R · B · U
-			</label>
-			<span id="decision-keys-help" class="sr-only">
-				Keyboard shortcuts. A approved, R needs revision, B blocked, U undecided, right bracket for
-				the next undecided page, backslash for the page queue.
-			</span>
 		{/if}
 		{#if decisionError}
 			<span class="text-destructive" role="alert">Not saved — try again</span>

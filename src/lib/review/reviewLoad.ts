@@ -2,7 +2,7 @@
  * Loading the review for one mounted page, and letting go of it again. The
  * rules, pure; `reviewLoad.svelte.ts` wires them to `loadReview`.
  *
- * Not the auth session (`$lib/stores/session.svelte`): this is the fetch of
+ * Not the auth session (`#lib/stores/session.svelte.ts`): this is the fetch of
  * the review's rows and edits plus the realtime channels `loadReview` opens,
  * which have to be closed when the page that asked for them goes away.
  *

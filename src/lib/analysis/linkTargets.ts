@@ -1,6 +1,6 @@
-import { deriveFieldKey } from '$lib/corpus/fieldKey';
-import { markdownLinksIn } from '$lib/corpus/markdown';
-import { entryText } from '$lib/corpus/fieldResolver';
+import { deriveFieldKey } from '#lib/corpus/fieldKey.ts';
+import { markdownLinksIn } from '#lib/corpus/markdown.ts';
+import { entryText } from '#lib/corpus/fieldResolver.ts';
 
 type LinkTargetKind = 'external' | 'internal';
 

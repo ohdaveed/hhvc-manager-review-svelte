@@ -45,7 +45,8 @@ for (const preset of ['Phone width, 390px', 'Desktop width, 1024px']) {
 	test(`no field badge covers other copy (${preset})`, async ({ page }) => {
 		await page.setViewportSize({ width: 1800, height: 1200 });
 		await gotoSignedIn(page, PAGE);
-		await page.locator(`[aria-label="${preset}"]`).click();
+		await page.locator('#previewWidthButton').click();
+		await page.getByRole('menuitemradio', { name: preset }).click();
 
 		const ids = await page.evaluate(() => [
 			...new Set(

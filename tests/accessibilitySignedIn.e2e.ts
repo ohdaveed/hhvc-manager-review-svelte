@@ -128,6 +128,7 @@ test('no WCAG 2.1 AA violations in the Rethink panel', async ({ page }) => {
 	);
 	await gotoSignedIn(page, PAGE);
 	await page.getByRole('radio', { name: 'Rethink' }).click();
+	await page.getByRole('button', { name: 'Suggest changes for this page' }).click();
 	await expect(
 		page.getByRole('tabpanel').getByText('Plain language', { exact: true })
 	).toBeVisible();

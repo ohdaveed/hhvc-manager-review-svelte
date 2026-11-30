@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { allPages } from '$lib/data/index';
+import { allPages } from '#lib/data/index.ts';
 import { extractCopy, type CorpusPage } from './fields';
 import { hashText } from './hash';
 import { hashTextBrowser } from './hashBrowser';

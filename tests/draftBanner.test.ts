@@ -5,12 +5,12 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/svelte';
 
 const retryDraft = vi.fn();
-vi.mock('$lib/stores/draftPages', async (orig) => ({
+vi.mock('#lib/stores/draftPages.ts', async (orig) => ({
 	...(await orig<typeof import('../src/lib/stores/draftPages')>()),
 	retryDraft: (...a: unknown[]) => retryDraft(...a)
 }));
-vi.mock('$lib/ai/generate', () => ({ requestGeneration: vi.fn() }));
-vi.mock('$lib/supabase', () => ({
+vi.mock('#lib/ai/generate.ts', () => ({ requestGeneration: vi.fn() }));
+vi.mock('#lib/supabase.ts', () => ({
 	supabase: {
 		auth: { getSession: async () => ({ data: { session: { user: { id: 'u1' } } } }) },
 		from: () => ({})

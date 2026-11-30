@@ -9,12 +9,14 @@
 	import StepsBlock from './blocks/StepsBlock.svelte';
 	import TableBlock from './blocks/TableBlock.svelte';
 	import KarlChip from './KarlChip.svelte';
-	import { outlineContext } from '$lib/karl/outlineContext';
+	import { outlineContext } from '#lib/karl/outlineContext.ts';
 	import { isMockupReadonly } from './mockupReadonly';
-	import { RELATED_HEADING } from '$lib/karl/placement';
-	import { entryText, entryUnverified, sectionDisplayLabel } from '$lib/corpus/fieldResolver';
-	import { pageStore } from '$lib/stores/pageData.svelte';
-	import { sessionStore } from '$lib/stores/session.svelte';
+	import { RELATED_HEADING } from '#lib/karl/placement.ts';
+	import { entryText, entryUnverified, sectionDisplayLabel } from '#lib/corpus/fieldResolver.ts';
+	import { pageStore } from '#lib/stores/pageData.svelte.ts';
+	import { inheritedClassOf } from '#lib/karl/inheritedCards.ts';
+	import { isDraftPath } from '#lib/corpus/draftPath.ts';
+	import { sessionStore } from '#lib/stores/session.svelte.ts';
 
 	let { section, index } = $props();
 
@@ -25,11 +27,11 @@
 	 *
 	 * They were passed straight to `EditTarget`, so seven pages of a
 	 * copy-review tool rendered the literal string `[object Object]` where
-	 * SF.gov copy belongs. `extractCopy` in `$lib/corpus/fields` already
+	 * SF.gov copy belongs. `extractCopy` in `#lib/corpus/fields.ts` already
 	 * unwrapped them for hashing; the renderer never did, which is why the
 	 * corpus hash was right while the page a reviewer read was wrong.
 	 *
-	 * Writes go back through the same helper pair in `$lib/corpus/fieldResolver`
+	 * Writes go back through the same helper pair in `#lib/corpus/fieldResolver.ts`
 	 * so the panel and the page cannot disagree about what a field says.
 	 */
 
@@ -37,6 +39,11 @@
 	// heading cannot renumber its own section's edits. The fallback covers a
 	// section constructed outside the store, e.g. in a test fixture.
 	const key = $derived(section.fieldKey ?? `section-${index}`);
+
+	// Which of this section's cards take their words from the page they link
+	// to. A draft has no authored `cardClass`, so its class is read from its note.
+	const draft = $derived(isDraftPath(pageStore.activePageId ?? ''));
+	const inheritedOf = (card: { target?: unknown }) => inheritedClassOf(section, card, draft);
 
 	// Display only: what a reviewer reads in the Fields panel and on the
 	// selection tag ("Who we are · Paragraph 2"), never what identifies a
@@ -48,9 +55,15 @@
 	// Undefined while the session check is in flight: treat as editable, so the
 	// control does not flicker out and back for a signed-in reviewer. Same rule
 	// `EditTarget` follows.
-	// Never inside a read-only mockup (the Blueprint's), signed in or not.
+	// Never inside a read-only mockup (the Blueprint's), signed in or not, nor
+	// while presenting (see `EditTarget`).
 	const readonly = isMockupReadonly();
-	const editable = $derived(!sessionStore.knownSignedOut && !readonly);
+	const editable = $derived(!sessionStore.knownSignedOut && !readonly && !pageStore.presenting);
+	// Present draws `supporting` as SF.gov does: a real accordion, closed until
+	// clicked. Everywhere else it stays open -- see the note in app.css.
+	const accordion = $derived(
+		pageStore.presenting && section.component === 'supporting' && !!section.heading
+	);
 	const sectionSelected = $derived(pageStore.selectedSectionKey === key);
 
 	// The Karl outline: where this section lands, read out before its heading so
@@ -103,6 +116,20 @@
 		</div>
 	{/if}
 
+	{#if accordion}
+		<!-- The heading stays an <h2> inside <summary>, which permits one, so the
+		     page outline is the same whether the accordion is open or not. -->
+		<details class="page-section-accordion">
+			<summary>{@render heading()}</summary>
+			{@render body()}
+		</details>
+	{:else}
+		{@render heading()}
+		{@render body()}
+	{/if}
+</div>
+
+{#snippet heading()}
 	{#if section.heading}
 		<EditTarget
 			as="h2"
@@ -113,7 +140,9 @@
 			value={section.heading}
 		/>
 	{/if}
+{/snippet}
 
+{#snippet body()}
 	<!-- Everything under the heading, as one box: the `supporting` accordion paints
 	     its open panel on it (app.css). Other sections give it no style. -->
 	<div class="page-section-body">
@@ -168,9 +197,10 @@
 				label={`${label} · Card`}
 				columns={3}
 				checkRelated={section.component === 'related'}
+				{inheritedOf}
 			/>
 		{:else if section.cards}
-			<CardsBlock cards={section.cards} sectionKey={key} {label} />
+			<CardsBlock cards={section.cards} sectionKey={key} {label} {inheritedOf} />
 		{/if}
 
 		{#if section.facts}
@@ -201,7 +231,7 @@
 			<ImageBlock image={section.image} loading="lazy" />
 		{/if}
 	</div>
-</div>
+{/snippet}
 
 {#snippet bulletsSnippet(bullets: unknown[])}
 	<!-- `list-style-position: outside` is the default and must stay: the badge on

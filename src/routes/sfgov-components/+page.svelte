@@ -1,7 +1,7 @@
 <script lang="ts">
-	import SiteButton from '$lib/components/sfgov/ds/SiteButton.svelte';
-	import Icon from '$lib/components/sfgov/ds/Icon.svelte';
-	import Breadcrumbs from '$lib/components/sfgov/ds/Breadcrumbs.svelte';
+	import SiteButton from '#lib/components/sfgov/ds/SiteButton.svelte';
+	import Icon from '#lib/components/sfgov/ds/Icon.svelte';
+	import Breadcrumbs from '#lib/components/sfgov/ds/Breadcrumbs.svelte';
 	import SpecimenForms from './SpecimenForms.svelte';
 	import SpecimenContent from './SpecimenContent.svelte';
 	import SpecimenChrome from './SpecimenChrome.svelte';

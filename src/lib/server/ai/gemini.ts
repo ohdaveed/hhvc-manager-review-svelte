@@ -1,4 +1,9 @@
-import { env } from '$env/dynamic/private';
+import {
+	GEMINI_API_KEY,
+	GEMINI_BASE_URL,
+	GEMINI_MODEL,
+	GEMINI_THINKING_LEVEL
+} from '$app/env/private';
 import { ProviderTimeoutError, RefusalError } from './vendor/errors.js';
 import { numberFromEnv } from './vendor/env.js';
 
@@ -78,11 +83,11 @@ export class ModelOutputError extends Error {
 }
 
 export function isConfigured(): boolean {
-	return Boolean(env.GEMINI_API_KEY);
+	return Boolean(GEMINI_API_KEY);
 }
 
 function getModel(): string {
-	return env.GEMINI_MODEL || DEFAULT_MODEL;
+	return GEMINI_MODEL || DEFAULT_MODEL;
 }
 
 function normalizeUsage(usage: Record<string, unknown> | undefined) {
@@ -111,7 +116,7 @@ async function post(url: string, body: string, signal: AbortSignal | undefined, 
 	try {
 		return await fetch(url, {
 			method: 'POST',
-			headers: { 'Content-Type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY ?? '' },
+			headers: { 'Content-Type': 'application/json', 'x-goog-api-key': GEMINI_API_KEY ?? '' },
 			body,
 			signal: signal ? AbortSignal.any([signal, timeout]) : timeout
 		});
@@ -145,9 +150,9 @@ export async function generateObject({
 		if (ms <= 0) throw new ProviderTimeoutError(NAME);
 		return ms;
 	};
-	const base = env.GEMINI_BASE_URL || DEFAULT_API_BASE;
+	const base = GEMINI_BASE_URL || DEFAULT_API_BASE;
 	const url = `${base}/models/${encodeURIComponent(model)}:generateContent`;
-	const thinkingLevel = env.GEMINI_THINKING_LEVEL || DEFAULT_THINKING_LEVEL;
+	const thinkingLevel = GEMINI_THINKING_LEVEL || DEFAULT_THINKING_LEVEL;
 	const body = JSON.stringify({
 		systemInstruction: { parts: [{ text: system }] },
 		contents: [{ role: 'user', parts: [{ text: userPrompt }] }],

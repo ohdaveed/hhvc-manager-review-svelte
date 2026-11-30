@@ -1,10 +1,10 @@
 import { describe, it, expect, vi } from 'vitest';
 
-// `reviewState` imports `$lib/supabase`, which calls `createClient` at module
+// `reviewState` imports `#lib/supabase`, which calls `createClient` at module
 // scope. Only `QUEUE_STATUS_ORDER` is wanted from it here.
-vi.mock('$lib/supabase', () => ({ ensureDevSession: async () => {}, supabase: {} }));
+vi.mock('#lib/supabase.ts', () => ({ ensureDevSession: async () => {}, supabase: {} }));
 
-const { QUEUE_STATUS_ORDER } = await import('$lib/stores/reviewState');
+const { QUEUE_STATUS_ORDER } = await import('#lib/stores/reviewState.ts');
 const { STATUS_LABELS } = await import('./statusLabels');
 
 describe('STATUS_LABELS', () => {

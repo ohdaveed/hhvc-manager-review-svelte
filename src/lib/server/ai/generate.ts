@@ -1,4 +1,4 @@
-import { pagesByKey } from '$lib/data';
+import { pagesByKey } from '#lib/data/index.ts';
 import { NAME as GEMINI_NAME, generateObject } from './gemini';
 import {
 	buildContentSystemPrompt,
@@ -17,7 +17,7 @@ import {
 import { validateGeneratedPage, validateRewrite } from './vendor/validate-output.js';
 import { numberFromEnv } from './vendor/env.js';
 import { ProviderTimeoutError } from './vendor/errors.js';
-import { FACTS_DOCUMENT_NAME, factsPromptBlock } from '$lib/facts/prompt';
+import { FACTS_DOCUMENT_NAME, factsPromptBlock } from '#lib/facts/prompt.ts';
 import { z } from 'zod';
 
 /**

@@ -1,8 +1,13 @@
 <script lang="ts">
 	import EditTarget from '../EditTarget.svelte';
-	import { pageStore } from '$lib/stores/pageData.svelte';
+	import MarkdownText from '../MarkdownText.svelte';
+	import MockupLink from '../MockupLink.svelte';
+	import { pageStore } from '#lib/stores/pageData.svelte.ts';
 	import KarlOrphanNotice from '../KarlOrphanNotice.svelte';
-	import { pagesByKey } from '$lib/data';
+	import { pagesByKey } from '#lib/data/index.ts';
+	import InheritedCardNote from './InheritedCardNote.svelte';
+	import { linkedPageCopy } from './linkedPage';
+	import type { InheritedClass } from '#lib/karl/inheritedCards.ts';
 
 	/**
 	 * sf.gov's link list: "Partner agencies", "Departments" and "Related" all
@@ -22,7 +27,8 @@
 	 * - Links: Flex 400 16/24, `#2A60AF`, underlined. That is the button blue,
 	 *   not the `#1B519E` body-link blue.
 	 *
-	 * Inert, like the rest of the mockup furniture. A title is an `EditTarget`
+	 * Inert outside Present, like the rest of the mockup furniture (in Present a
+	 * title is a real link, through `MockupLink`). A title is an `EditTarget`
 	 * styled as a link, never an `<a href>`: a dead anchor fails axe, and
 	 * the tool has nowhere to navigate to. Field ids are `${fieldPrefix}.${i}.title`
 	 * (and `.text` / `.url`), which is the shape `extractCopy` emits for both
@@ -41,7 +47,8 @@
 		label,
 		columns = 2,
 		heading = undefined,
-		checkRelated = false
+		checkRelated = false,
+		inheritedOf = () => null
 	}: {
 		items: { title?: string; text?: string; url?: string; target?: string }[] | undefined;
 		fieldPrefix: string;
@@ -54,6 +61,11 @@
 		 *  cannot hold. Targets outside the corpus have no known type and are
 		 *  skipped, as the Analysis check skips them. */
 		checkRelated?: boolean;
+		/** The class an inherited card takes its words from, or null when they
+		 *  are its own (`#lib/karl/inheritedCards.ts`). An inherited item shows the
+		 *  linked page's title as recorded, read-only, under a note naming where
+		 *  to edit it. */
+		inheritedOf?: (item: { target?: string }) => InheritedClass | null;
 	} = $props();
 
 	const targetType = (target: string | undefined) =>
@@ -79,7 +91,29 @@
 		<div class="link-grid-list cols-{columns}" class:headed={heading}>
 			{#each items as item, i (i)}
 				<div class="link-grid-cell">
-					{#if item.title}
+					{#if inheritedOf(item)}
+						{@const linked = linkedPageCopy(item.target)}
+						<!-- Present: the title is the link live draws (`MockupLink`), and
+						     the provenance note goes -- it is review chrome, not page copy. -->
+						<div class="link-grid-title">
+							{#if pageStore.presenting}<MockupLink target={item.url ?? item.target}
+									>{linked ? linked.title : item.title}</MockupLink
+								>{:else}{linked ? linked.title : item.title}{/if}
+						</div>
+						{#if linked && inheritedOf(item) === 'inherits' && linked.summary}
+							<div class="link-grid-note">{linked.summary}</div>
+						{/if}
+						{#if !pageStore.presenting}
+							<InheritedCardNote href={linked ? linked.href : null} />
+						{/if}
+					{:else if item.title && pageStore.presenting}
+						<!-- Present: the title is the link live draws (`MockupLink`). -->
+						<div class="link-grid-title" data-rewrite-field={`${fieldPrefix}.${i}.title`}>
+							<MockupLink target={item.url ?? item.target}
+								><MarkdownText value={item.title} interactive={false} /></MockupLink
+							>
+						</div>
+					{:else if item.title}
 						<EditTarget
 							as="div"
 							class="link-grid-title"
@@ -88,7 +122,7 @@
 							value={item.title}
 						/>
 					{/if}
-					{#if item.text}
+					{#if item.text && !inheritedOf(item)}
 						<EditTarget
 							as="div"
 							class="link-grid-note"
@@ -99,7 +133,7 @@
 					{/if}
 					<!-- Live shows the title only. The URL is copy, so it appears while
 					     the item is being edited and stays out of the page otherwise. -->
-					{#if item.url && pageStore.hasSelectionUnder(`${fieldPrefix}.${i}.`)}
+					{#if item.url && !inheritedOf(item) && pageStore.hasSelectionUnder(`${fieldPrefix}.${i}.`)}
 						<EditTarget
 							as="div"
 							class="link-grid-note link-grid-url"
@@ -141,6 +175,9 @@
 		color: var(--color-site-action-fill);
 		text-decoration: underline;
 		text-underline-offset: 3px;
+	}
+	.link-grid :global(.link-grid-title a) {
+		color: inherit;
 	}
 
 	.link-grid :global(.link-grid-note) {

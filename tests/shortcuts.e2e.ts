@@ -12,10 +12,15 @@ import { gotoSignedIn } from './signedIn';
 // Undecided in the stub, and first in its section, so there is a next page.
 const PAGE = '/review/report-garbage-clutter-or-overgrown-plants';
 
-const badge = (page: Page) => page.getByTestId('toolbar-status');
 // Scoped to the pinned decision: the Fix tab's tool switch is a radio group too.
 const chosen = (page: Page) =>
 	page.locator('#reviewPanel footer [role="radio"][aria-checked="true"]');
+/** The decision as the panel shows it: Undecided presses none of the three. */
+const expectDecision = async (page: Page, label: string) =>
+	label === 'Undecided'
+		? expect(chosen(page)).toHaveCount(0)
+		: expect(chosen(page)).toHaveText(label);
+const shortcutsSwitch = (page: Page) => page.getByRole('checkbox', { name: /^Keyboard shortcuts/ });
 /** Put focus on the page itself, where a reviewer's keys land after a click. */
 const blur = (page: Page) =>
 	page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
@@ -23,11 +28,11 @@ const blur = (page: Page) =>
 test.beforeEach(async ({ page }) => {
 	await page.setViewportSize({ width: 1440, height: 900 });
 	await gotoSignedIn(page, PAGE);
-	await expect(badge(page)).toHaveText('Undecided');
+	await expectDecision(page, 'Undecided');
 	await blur(page);
 });
 
-test('A, R, B and U record the decision, shown in the panel and the toolbar', async ({ page }) => {
+test('A, R, B and U record the decision, shown in the panel', async ({ page }) => {
 	for (const [key, label] of [
 		['a', 'Approved'],
 		['r', 'Needs revision'],
@@ -35,13 +40,11 @@ test('A, R, B and U record the decision, shown in the panel and the toolbar', as
 	] as const) {
 		await page.keyboard.press(key);
 		await expect(chosen(page)).toHaveText(label);
-		await expect(badge(page)).toHaveText(label);
 	}
 
 	// Undecided presses nothing: the control has three options, not four.
 	await page.keyboard.press('u');
 	await expect(chosen(page)).toHaveCount(0);
-	await expect(badge(page)).toHaveText('Undecided');
 });
 
 test('typing, and keys meant for the browser, never record a decision', async ({ page }) => {
@@ -50,11 +53,11 @@ test('typing, and keys meant for the browser, never record a decision', async ({
 	await notes.click();
 	await page.keyboard.type('a bar');
 	await expect(notes).toHaveValue('a bar');
-	await expect(badge(page)).toHaveText('Undecided');
+	await expectDecision(page, 'Undecided');
 
 	await blur(page);
 	await page.keyboard.press('Control+a');
-	await expect(badge(page)).toHaveText('Undecided');
+	await expectDecision(page, 'Undecided');
 });
 
 // The decision is pinned under every tab, so it leaves the screen only when
@@ -63,26 +66,90 @@ test('the keys work only while the decision is on screen', async ({ page }) => {
 	await page.getByRole('button', { name: 'Collapse review panel' }).click();
 	await blur(page);
 	await page.keyboard.press('a');
-	await expect(badge(page)).toHaveText('Undecided');
+	// Collapsed, the toolbar carries the decision.
+	await expect(page.getByTestId('toolbar-status')).toHaveText('Undecided');
 
 	await page.getByRole('button', { name: 'Expand review panel' }).click();
 	await blur(page);
 	await page.keyboard.press('a');
-	await expect(badge(page)).toHaveText('Approved');
+	await expectDecision(page, 'Approved');
 });
 
+// The switch lives in the More menu, with every key listed under it.
 test('the keys can be turned off, and stay off after a reload', async ({ page }) => {
-	const keys = page.getByRole('checkbox', { name: /^Keys:/ });
+	await page.getByTestId('toolbar-more').click();
+	const keys = shortcutsSwitch(page);
 	await expect(keys).toBeChecked();
 	await keys.uncheck();
+	await page.keyboard.press('Escape');
 	await blur(page);
-	await page.keyboard.press('a');
-	await page.keyboard.press(']');
-	await expect(badge(page)).toHaveText('Undecided');
+	for (const k of ['a', ']', 'k', 'e']) await page.keyboard.press(k);
+	await expectDecision(page, 'Undecided');
 	await expect(page).toHaveURL(new RegExp(`${PAGE}$`));
+	await expect(page.getByTestId('mode-switch').locator('[aria-current="page"]')).toHaveText(
+		'Review'
+	);
 
 	await page.reload();
-	await expect(page.getByRole('checkbox', { name: /^Keys:/ })).not.toBeChecked();
+	await page.getByTestId('toolbar-more').click();
+	await expect(shortcutsSwitch(page)).not.toBeChecked();
+});
+
+test('K switches to Build in Karl and back, from the toolbar switch too', async ({ page }) => {
+	const mode = page.getByRole('navigation', { name: 'Mode' });
+	await page.keyboard.press('k');
+	await expect(mode.locator('[aria-current="page"]')).toHaveText('Build in Karl');
+	await blur(page);
+	await page.keyboard.press('k');
+	await expect(mode.locator('[aria-current="page"]')).toHaveText('Review');
+
+	await mode.getByRole('button', { name: 'Build in Karl' }).click();
+	await expect(mode.locator('[aria-current="page"]')).toHaveText('Build in Karl');
+	await mode.getByRole('button', { name: 'Review' }).click();
+	await expect(page.getByTestId('edit-with-ai')).toBeVisible();
+});
+
+test('O turns the Karl overlay on and off, as the toolbar toggle does', async ({ page }) => {
+	const toggle = page.getByRole('button', { name: 'Karl overlay' });
+	await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+	await page.keyboard.press('o');
+	await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+	await expect(page.locator('#mockPage [data-karl-status]').first()).toBeAttached();
+	await toggle.click();
+	await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+});
+
+test('E and Edit with AI open Fix > Fields, ready for a selection', async ({ page }) => {
+	await page.getByRole('tab', { name: 'Karl' }).click();
+	await blur(page);
+	await page.keyboard.press('e');
+	await expect(page.getByRole('radio', { name: /^Fields/ })).toHaveAttribute(
+		'aria-checked',
+		'true'
+	);
+	await expect(page.locator('#fields-empty')).toBeFocused();
+
+	// From a folded panel too: the panel that mounts answers the request.
+	await page.getByRole('button', { name: 'Collapse review panel' }).click();
+	await page.locator('#mockPage button[data-rewrite-field="title"]').click();
+	await page.getByTestId('edit-with-ai').click();
+	await expect(page.getByRole('textbox', { name: 'Rewrite instruction' })).toBeFocused();
+});
+
+test('Ctrl+K opens the palette: a page by title, or a command', async ({ page }) => {
+	await page.keyboard.press('Control+k');
+	const box = page.getByRole('combobox', { name: 'Go to a page or command' });
+	await expect(box).toBeFocused();
+	await box.fill('build in karl');
+	await page.keyboard.press('Enter');
+	await expect(
+		page.getByRole('navigation', { name: 'Mode' }).locator('[aria-current="page"]')
+	).toHaveText('Build in Karl');
+
+	await page.keyboard.press('Control+k');
+	await box.fill('pest problem start');
+	await page.keyboard.press('Enter');
+	await page.waitForURL('**/step-by-step-report-a-pest-problem');
 });
 
 test('] opens the next undecided page', async ({ page }) => {

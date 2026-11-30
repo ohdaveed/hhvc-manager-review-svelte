@@ -1,14 +1,14 @@
 import { error, json } from '@sveltejs/kit';
-import { isConfigured, ModelOutputError, ProviderHttpError } from '$lib/server/ai/gemini';
+import { isConfigured, ModelOutputError, ProviderHttpError } from '#lib/server/ai/gemini.ts';
 import {
 	generateContent,
 	generatePageSuggestions,
 	generateRewrite,
 	pageSuggestionsRequestSchema
-} from '$lib/server/ai/generate';
-import { ProviderTimeoutError, RefusalError } from '$lib/server/ai/vendor/errors.js';
-import { generateRequestSchema } from '$lib/server/ai/vendor/schemas.js';
-import { readJsonBody, requireUser } from '$lib/server/apiRequest';
+} from '#lib/server/ai/generate.ts';
+import { ProviderTimeoutError, RefusalError } from '#lib/server/ai/vendor/errors.js';
+import { generateRequestSchema } from '#lib/server/ai/vendor/schemas.js';
+import { readJsonBody, requireUser } from '#lib/server/apiRequest.ts';
 
 /**
  * Bounds the request before parsing -- the only cap that can apply to a body

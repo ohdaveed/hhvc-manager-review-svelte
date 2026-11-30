@@ -1,13 +1,10 @@
 <script lang="ts">
 	import ClipboardList from '@lucide/svelte/icons/clipboard-list';
-	import Layers from '@lucide/svelte/icons/layers';
-	import LayoutTemplate from '@lucide/svelte/icons/layout-template';
-	import PanelTop from '@lucide/svelte/icons/panel-top';
-	import { Button } from '$lib/components/ui/button/index.js';
-	import { pageStore } from '$lib/stores/pageData.svelte';
-	import { fieldCopy } from '$lib/review/fieldCopy.svelte';
-	import { outlineContext, pagePlacements } from '$lib/karl/outlineContext';
-	import { buildReadinessSummary, type ReadinessBadge } from '$lib/karl/readinessRows';
+	import { Button } from '#lib/components/ui/button/index.js';
+	import { pageStore } from '#lib/stores/pageData.svelte.ts';
+	import { fieldCopy } from '#lib/review/fieldCopy.svelte.ts';
+	import { outlineContext, pagePlacements } from '#lib/karl/outlineContext.ts';
+	import { buildReadinessSummary, type ReadinessBadge } from '#lib/karl/readinessRows.ts';
 
 	let {
 		pageId,
@@ -17,13 +14,11 @@
 		pageId?: string;
 		/** The page as shown, for the readiness list. */
 		pageData?: unknown;
-		/** Offer the three canvas views. Off on drafts, which have no Karl outline. */
+		/** False on drafts, which have no Karl outline: readiness says so. */
 		views?: boolean;
 	} = $props();
 
-	// How much of the page has a home in Karl, row by row. It sat in the Fields
-	// tool with its own outline switch and view buttons, a second copy of the
-	// views below; here it is beside the one set of controls that act on it.
+	// How much of the page has a home in Karl, row by row.
 	const outline = outlineContext();
 	const readiness = $derived(
 		pageData
@@ -48,61 +43,12 @@
 	// "N of M": the total needs the walkthrough built, and the panel is not the
 	// place to walk the page against the whole Karl inventory just to say it.
 	const copiedHere = $derived(pageId ? (pageStore.copiedSteps[pageId]?.length ?? 0) : 0);
-
-	/**
-	 * What the canvas shows. Three states of two store fields: the blueprint is
-	 * a mode of its own, and the overlay is the mockup with its Karl fields
-	 * outlined. One pressed button at a time, so it reads as a choice of view
-	 * rather than a switch and a button that could disagree.
-	 */
-	const view = $derived(
-		pageStore.mode === 'blueprint' ? 'blueprint' : pageStore.karlOutline ? 'overlay' : 'mockup'
-	);
-
-	const VIEWS = [
-		{ id: 'mockup', label: 'Mockup', hint: 'The page as it would appear', icon: PanelTop },
-		{
-			id: 'blueprint',
-			label: 'Build in Karl',
-			hint: 'Its Karl blocks, beside the mockup',
-			icon: LayoutTemplate
-		},
-		{ id: 'overlay', label: 'Overlay', hint: 'The mockup with Karl fields marked', icon: Layers }
-	] as const;
-
-	function show(id: (typeof VIEWS)[number]['id']) {
-		if (id === 'blueprint') {
-			pageStore.showBlueprint();
-			return;
-		}
-		if (pageStore.mode === 'blueprint') pageStore.showReview();
-		pageStore.setKarlOutline(id === 'overlay');
-	}
 </script>
 
 <div class="flex flex-col gap-4 p-3">
-	{#if views}
-		<div role="group" aria-label="Karl views" class="flex flex-col gap-2">
-			{#each VIEWS as v (v.id)}
-				<button
-					type="button"
-					aria-pressed={view === v.id}
-					onclick={() => show(v.id)}
-					class="flex min-h-16 items-center gap-3.5 rounded-xl px-4 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sfds-black {view ===
-					v.id
-						? 'border-2 border-sfds-action bg-sfds-blue-l1 text-sfds-blue-dark'
-						: 'border border-slate-300 bg-white text-sfds-black hover:bg-sfds-blue-l1/60'}"
-				>
-					<v.icon class="size-[1.375rem] shrink-0" aria-hidden="true" />
-					<span class="flex min-w-0 flex-col">
-						<span class="font-semibold">{v.label}</span>
-						<span class="text-[0.8125rem] font-normal text-sfds-slate-l3">{v.hint}</span>
-					</span>
-				</button>
-			{/each}
-		</div>
-	{/if}
-
+	<!-- Mockup, Build in Karl and the overlay were three cards here, a second
+	     copy of controls the toolbar now carries on every tab (with K and O),
+	     so they are not repeated. What stays is what only this tab has. -->
 	<!-- The way into the walkthrough, and its only entry besides the landing
 	     list's Karl walkthrough link. It says what it is for, because a button name alone
 	     did not tell anyone the transfer step existed. -->

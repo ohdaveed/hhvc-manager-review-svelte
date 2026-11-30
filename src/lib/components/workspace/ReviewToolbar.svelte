@@ -1,23 +1,22 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import { Button, buttonVariants } from '$lib/components/ui/button/index.js';
-	import * as ToggleGroup from '$lib/components/ui/toggle-group/index.js';
-	import { reviewHrefFor } from '$lib/corpus/draftPath';
-	import { review } from '$lib/review/review.svelte';
-	import { QUEUE_KEY } from '$lib/review/shortcuts';
-	import { STATUS_LABELS, type ReviewStatus } from '$lib/review/statusLabels';
-	import { pageStore, previewBand, type PreviewWidth } from '$lib/stores/pageData.svelte';
+	import { Button, buttonVariants } from '#lib/components/ui/button/index.js';
+	import { reviewHrefFor } from '#lib/corpus/draftPath.ts';
+	import { review } from '#lib/review/review.svelte.ts';
+	import { QUEUE_KEY } from '#lib/review/shortcuts.ts';
+	import { STATUS_LABELS, type ReviewStatus } from '#lib/review/statusLabels.ts';
+	import { pageStore } from '#lib/stores/pageData.svelte.ts';
 	import {
 		ArrowLeft,
 		ChevronLeft,
 		ChevronRight,
+		Layers,
 		List,
-		Maximize2,
-		Monitor,
 		Presentation,
-		Smartphone,
-		Tablet
+		Sparkles
 	} from '@lucide/svelte';
+	import ModeSwitch from './ModeSwitch.svelte';
+	import PreviewWidthMenu from './PreviewWidthMenu.svelte';
 	import ToolbarMoreMenu from './ToolbarMoreMenu.svelte';
 
 	let {
@@ -32,9 +31,14 @@
 		unsavedCount,
 		frameWidth,
 		scale,
+		panelCollapsed,
+		canBuild,
+		signOutError = '',
 		onOpenSheet,
 		onToggleQueueRail,
 		onTogglePresent,
+		onEditWithAi,
+		onOpenPalette,
 		onShowSitemap,
 		onExport,
 		onSignOut
@@ -50,32 +54,32 @@
 		unsavedCount: number;
 		frameWidth: number;
 		scale: number;
+		/** The review panel is folded away, so the decision has to show here. */
+		panelCollapsed: boolean;
+		/** The page has a Karl outline: Build in Karl and the overlay apply. Off on drafts. */
+		canBuild: boolean;
+		signOutError?: string;
 		onOpenSheet: (which: 'queue' | 'panel', event: MouseEvent) => void;
 		onToggleQueueRail: () => void;
 		onTogglePresent: () => void;
+		onEditWithAi: (event: MouseEvent) => void;
+		onOpenPalette: () => void;
 		onShowSitemap: () => void;
 		onExport: () => void;
 		onSignOut: () => void;
 	} = $props();
 
 	const ICON_OUTLINE_BTN = buttonVariants({ variant: 'outline', size: 'icon' });
-
-	const previewOptions: { value: PreviewWidth; label: string; icon: typeof Monitor }[] = [
-		{ value: 'fit', label: 'Fit to pane', icon: Maximize2 },
-		{ value: 'desktop', label: 'Desktop width, 1024px', icon: Monitor },
-		{ value: 'tablet', label: 'Tablet width, 768px', icon: Tablet },
-		{ value: 'phone', label: 'Phone width, 390px', icon: Smartphone }
-	];
-
-	function setPreview(value: string) {
-		if (value) pageStore.setPreviewWidth(value as PreviewWidth);
-	}
+	const key = (k: string) => (pageStore.shortcutsOn ? ` (${k})` : '');
 
 	function openQueueSheet(e: MouseEvent) {
 		onOpenSheet('queue', e);
 	}
 	function openPanelSheet(e: MouseEvent) {
 		onOpenSheet('panel', e);
+	}
+	function toggleOverlay() {
+		pageStore.setKarlOutline(!pageStore.karlOutline);
 	}
 </script>
 
@@ -96,6 +100,11 @@
 	></span>
 {/snippet}
 
+<!-- Three groups, in the order of the work: where you are (queue, mode, page),
+     what you do to it (edit with AI), and how you look at it (width, overlay,
+     present, more). Labels give way to icons under a 62rem bar -- measured,
+     that is the width at which the labelled bar stops fitting on one row with
+     the review panel open at 1440px. -->
 <nav
 	aria-label="Page toolbar"
 	class="review-toolbar @container/toolbar flex h-12 flex-none items-center justify-between border-b border-border bg-background px-3 sm:px-5"
@@ -104,7 +113,7 @@
 		<Button
 			variant="outline"
 			size="sm"
-			class="narrow-only h-7 flex-none gap-1.5 px-2.5 text-xs font-semibold"
+			class="narrow-only h-11 flex-none gap-1.5 px-3.5 text-xs font-semibold"
 			onclick={openQueueSheet}
 		>
 			Queue{@render queueCount()}
@@ -122,14 +131,14 @@
 			<Button
 				variant="outline"
 				size="sm"
-				class="wide-only h-7 flex-none gap-1.5 px-2.5 text-xs font-semibold @max-[50rem]/toolbar:px-1.5"
-				title="Open the page queue ({QUEUE_KEY})"
+				class="wide-only h-7 flex-none gap-1.5 px-2.5 text-xs font-semibold @max-[62rem]/toolbar:px-1.5"
+				title="Open the page queue{key(QUEUE_KEY)}"
 				data-testid="open-queue"
 				onclick={onToggleQueueRail}
 			>
 				<List class="size-3.5" aria-hidden="true" />
-				<span class="@max-[50rem]/toolbar:sr-only">Queue</span>
-				<span class="contents @max-[50rem]/toolbar:hidden">{@render queueCount()}</span>
+				<span class="@max-[62rem]/toolbar:sr-only">Queue</span>
+				<span class="contents @max-[62rem]/toolbar:hidden">{@render queueCount()}</span>
 			</Button>
 		{/if}
 		<Button
@@ -141,6 +150,15 @@
 			Review{#if status}<span class="sr-only">({statusLabel})</span>
 				{@render statusDot(status)}{/if}
 		</Button>
+		{#if canBuild}
+			<ModeSwitch
+				current="review"
+				size="sm"
+				showKey={pageStore.shortcutsOn}
+				onReview={() => {}}
+				onBuild={() => pageStore.showBlueprint()}
+			/>
+		{/if}
 		<div class="flex flex-none items-center gap-1">
 			{#if prevPath}
 				<a
@@ -176,11 +194,13 @@
 			{/if}
 		</div>
 		<span
-			class="w-0 min-w-40 grow truncate text-sm font-semibold text-sfds-black max-sm:hidden"
+			class="w-0 min-w-24 grow truncate text-sm font-semibold text-sfds-black max-sm:hidden"
 			title={pageSlug ?? ''}
 			data-testid="toolbar-title">{pageTitle ?? titleOf(currentPath ?? '')}</span
 		>
-		{#if status}
+		<!-- The decision is pinned under the review panel; it shows here only
+		     while that panel is folded away, so it is on screen once, not twice. -->
+		{#if status && panelCollapsed}
 			<span
 				class="wide-only inline-flex flex-none items-center rounded-full border px-2 py-0.5 text-xs font-medium {STATUS_LABELS[
 					status
@@ -190,7 +210,7 @@
 		{/if}
 	</div>
 
-	<div class="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm">
+	<div class="flex flex-wrap items-center gap-x-2 gap-y-1.5 text-sm">
 		{#if unsavedCount > 0}
 			<span
 				class="inline-flex items-center rounded-full border border-sfds-action/40 bg-sfds-blue-l1 px-2.5 py-[3px] text-xs font-semibold text-sfds-blue-dark"
@@ -199,55 +219,50 @@
 				{unsavedCount} unsaved {unsavedCount === 1 ? 'change' : 'changes'}
 			</span>
 		{/if}
-		<div class="flex min-w-0 flex-wrap items-center gap-2">
-			<span
-				class="text-[0.6875rem] font-semibold text-sfds-slate-l3 tabular-nums"
-				data-testid="preview-width"
-				title="Rendered at {frameWidth}px: the SF.gov {previewBand(
-					frameWidth
-				).toLowerCase()} layout"
-			>
-				{#if frameWidth > 0}
-					{previewBand(frameWidth)}{scale < 1 ? ` · ${Math.round(scale * 100)}%` : ''}
-				{/if}
-			</span>
-			<ToggleGroup.Root
-				type="single"
-				variant="outline"
-				size="sm"
-				spacing={0}
-				aria-label="Mockup preview width"
-				value={pageStore.previewWidth}
-				onValueChange={setPreview}
-			>
-				{#each previewOptions as option (option.value)}
-					<ToggleGroup.Item
-						value={option.value}
-						aria-label={option.label}
-						title={option.label}
-						class="size-7 max-lg:size-11"
-					>
-						<option.icon class="size-3.5" />
-					</ToggleGroup.Item>
-				{/each}
-			</ToggleGroup.Root>
+		<Button
+			variant="outline"
+			size="sm"
+			class="h-7 flex-none gap-1.5 border-sfds-action/50 px-2.5 text-xs font-semibold text-sfds-action max-lg:h-11 max-lg:px-3 @max-[62rem]/toolbar:px-1.5"
+			title="Edit with AI: rewrite the copy you select on the page{key('E')}"
+			data-testid="edit-with-ai"
+			onclick={onEditWithAi}
+		>
+			<Sparkles class="size-3.5" aria-hidden="true" />
+			<span class="@max-[62rem]/toolbar:sr-only">Edit with AI</span>
+		</Button>
+		<div class="flex min-w-0 flex-wrap items-center gap-1">
+			<PreviewWidthMenu {frameWidth} {scale} />
+			{#if canBuild}
+				<Button
+					variant={pageStore.karlOutline ? 'default' : 'outline'}
+					size="icon-sm"
+					class="size-7 max-lg:size-11"
+					aria-pressed={pageStore.karlOutline}
+					aria-label="Karl overlay"
+					title="{pageStore.karlOutline
+						? 'Hide the Karl overlay'
+						: 'Karl overlay: mark each Karl field on the mockup'}{key('O')}"
+					data-testid="overlay-toggle"
+					onclick={toggleOverlay}
+				>
+					<Layers class="size-3.5" aria-hidden="true" />
+				</Button>
+			{/if}
 			<Button
 				variant={pageStore.presenting ? 'default' : 'outline'}
-				size="icon-sm"
-				class="size-7"
+				size="sm"
+				class="h-7 flex-none gap-1.5 px-2.5 text-xs font-semibold max-lg:h-11 max-lg:px-3 @max-[62rem]/toolbar:px-1.5"
 				aria-pressed={pageStore.presenting}
-				aria-label="Present"
 				title={pageStore.presenting
-					? 'Stop presenting: show the review controls again'
-					: 'Present: hide the review controls and show the page full size'}
+					? 'Stop presenting: make the copy editable again'
+					: 'Present: show the page as SF.gov would, with working links and accordions'}
 				data-testid="present-toggle"
 				onclick={onTogglePresent}
 			>
 				<Presentation class="size-3.5" aria-hidden="true" />
+				<span class="@max-[62rem]/toolbar:sr-only">Present</span>
 			</Button>
-			{#if pageStore.railCollapsed.queue}
-				<ToolbarMoreMenu {onShowSitemap} {onExport} {onSignOut} />
-			{/if}
+			<ToolbarMoreMenu {signOutError} {onShowSitemap} {onExport} {onSignOut} {onOpenPalette} />
 		</div>
 	</div>
 </nav>

@@ -1,4 +1,4 @@
-import type { ReviewPage } from '$lib/stores/reviewState';
+import type { ReviewPage } from '#lib/stores/reviewState.ts';
 
 export type ReviewStatus = ReviewPage['status'];
 
@@ -13,7 +13,7 @@ export type ReviewStatus = ReviewPage['status'];
  * met "Undecided" and "Needs review" for one status, and "Needs review" and
  * "Needs revision" -- one word apart -- for two different ones.
  *
- * The Karl transcript's `**Decision:**` line uses these too: `$lib/karl/reviewRecord`
+ * The Karl transcript's `**Decision:**` line uses these too: `#lib/karl/reviewRecord.ts`
  * reads `label` from here. One label is load-bearing there -- `karl-transcript.js`
  * calls a page signed off when its decision is the string `Approved`, so
  * rewording that label would head an approved page "page not approved".

@@ -12,9 +12,8 @@ test('shows the signed-in address and signs out in place', async ({ page }) => {
 	await page.setViewportSize({ width: 1440, height: 900 });
 	await signedIn(page);
 	await page.goto(PAGE);
-	// The address and Sign out live in the queue's footer, and the queue is
-	// collapsed when the workspace opens.
-	await page.getByRole('button', { name: /^Queue/ }).click();
+	// The address and Sign out live in the toolbar's More menu.
+	await page.getByTestId('toolbar-more').click();
 
 	const email = page.getByTestId('signed-in-email');
 	await expect(email).toHaveText('e2e@hhvc.test');
@@ -29,15 +28,15 @@ test('shows the signed-in address and signs out in place', async ({ page }) => {
 	expect(page.url()).toBe(url);
 });
 
-test('the queue sheet carries the sign-out control on a phone', async ({ page }) => {
+test('the More menu carries the sign-out control on a phone', async ({ page }) => {
 	await page.setViewportSize({ width: 375, height: 812 });
 	await signedIn(page);
 	await page.goto(PAGE);
-	await page.getByRole('button', { name: /^Queue/ }).click();
+	await page.getByTestId('toolbar-more').click();
 	await expect(page.getByRole('button', { name: 'Sign out' })).toBeVisible();
 });
 
-test('a long address truncates instead of widening the rail', async ({ page }) => {
+test('a long address truncates instead of widening the menu', async ({ page }) => {
 	const long = 'a.very.long.reviewer.address.for.testing@example.test';
 	await page.setViewportSize({ width: 1440, height: 900 });
 	await signedIn(page);
@@ -53,12 +52,12 @@ test('a long address truncates instead of widening the rail', async ({ page }) =
 		};
 	}, long);
 	await page.goto(PAGE);
-	await page.getByRole('button', { name: /^Queue/ }).click();
+	await page.getByTestId('toolbar-more').click();
 
 	const email = page.getByTestId('signed-in-email');
 	await expect(email).toHaveAttribute('title', long);
 	const m = await email.evaluate((el) => {
-		const rail = el.closest('.queue-rail') as HTMLElement;
+		const rail = el.closest('#toolbarMore') as HTMLElement;
 		return {
 			emailScroll: el.scrollWidth,
 			emailClient: el.clientWidth,

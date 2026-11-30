@@ -1,4 +1,4 @@
-import { supabase } from '$lib/supabase';
+import { supabase } from '#lib/supabase.ts';
 
 /**
  * Thrown when the proxy (or the backend it forwards to) answers with a
@@ -19,6 +19,9 @@ export class GenerationError extends Error {
 		this.status = status;
 	}
 }
+
+/** What a reviewer reads when the proxy answers 401. */
+export const SESSION_EXPIRED = 'Your sign-in has expired. Sign in again to use the assistant.';
 
 /**
  * Calls the AI proxy on behalf of the signed-in user.
@@ -59,6 +62,10 @@ export async function requestGeneration(payload: Record<string, unknown>, signal
 			typeof (body as { message?: unknown }).message === 'string'
 				? (body as { message: string }).message
 				: '';
+		// A 401 is the proxy rejecting the session, and its body says only
+		// "Unauthorized" -- which is what a reviewer saw, with nothing to do about
+		// it. The fix is always the same, so say it.
+		if (res.status === 401) throw new GenerationError(401, SESSION_EXPIRED);
 		throw new GenerationError(
 			res.status,
 			backendMessage ||

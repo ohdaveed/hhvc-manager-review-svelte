@@ -31,6 +31,7 @@ export const healthyHousingTopic = {
 			karl: 'Maps to a Services block (Title = this heading, Links = the cards). The Pests half of the report group (Decided): the 5 pest condition pages (report regroup, completed 2026-11-25), then the Step by step as the overview. Decided: move the mosquito page up during mosquito season. The Step by step guide (Report a pest problem, start to finish) moved to Learn more on 2026-11-26 (page review): it explains the process, it is not a report form.',
 			kind: 'body',
 			component: 'services',
+			cardClass: 'inherits',
 			cards: [
 				{ title: 'Report rats or mice', target: 'rodentsReport' },
 				{ title: 'Report bed bugs', target: 'bedBugReport' },
@@ -44,6 +45,7 @@ export const healthyHousingTopic = {
 			karl: "Maps to a Services block. The Sanitation half of the report group (Decided): the 4 sanitation condition pages (report regroup, completed 2026-11-25). Animal waste is first because it is one of HHVC's largest complaint areas (Decided).",
 			kind: 'body',
 			component: 'services',
+			cardClass: 'inherits',
 			cards: [
 				{ title: 'Report animal waste on a property', target: 'animalWasteReport' },
 				{ title: 'Report a sewage leak or backup', target: 'sewageReport' },
@@ -56,6 +58,7 @@ export const healthyHousingTopic = {
 			karl: 'Maps to a Services block. Topic tab, suggested structure item 2, with the tenant Information page added beside the owner steps.',
 			kind: 'body',
 			component: 'services',
+			cardClass: 'inherits',
 			cards: [
 				{ title: 'Correct a violation and close your case', target: 'stepCorrectViolation' },
 				{
@@ -71,6 +74,7 @@ export const healthyHousingTopic = {
 			karl: 'Maps to a Services block. Topic tab, suggested structure item 3. The owner-duty pages are listed separately until their merge is decided.',
 			kind: 'body',
 			component: 'services',
+			cardClass: 'inherits',
 			cards: [
 				{
 					title: 'Pay your annual Healthy Housing fee for apartment buildings',
@@ -89,6 +93,7 @@ export const healthyHousingTopic = {
 			karl: 'Maps to a Services block. Holds what the retired Look up building records Resource Collection listed: the three lookup Transactions and the public records request. Its annual fee link is under For property owners. The annual summary joined from Learn more on 2026-11-26 (page review): it is the program’s inspection record.',
 			kind: 'body',
 			component: 'services',
+			cardClass: 'inherits',
 			cards: [
 				{ title: 'Find complaints and inspection records', target: 'findRecords' },
 				{ title: 'Find residential hotel and shelter records', target: 'findHotelRecords' },
@@ -106,6 +111,7 @@ export const healthyHousingTopic = {
 			karl: 'Maps to a Resources block. Topic tab, suggested structure item 5: the pages that explain how reporting works. Cut from 10 cards to 5 on 2026-11-26 (page review), because SF.gov keeps a list to 3 to 5 items: the programs and workshops moved to their own block below, the annual summary to Look up records, and Guides in other languages to Guides and forms. The Step by step guide joined from Report pests.',
 			kind: 'body',
 			component: 'resources',
+			cardClass: 'inherits',
 			cards: [
 				{ title: 'Learn what Healthy Housing and Vector Control can inspect', target: 'scopeInfo' },
 				{ title: 'Report a pest problem, start to finish', target: 'stepPestReport' },
@@ -119,6 +125,7 @@ export const healthyHousingTopic = {
 			karl: 'Maps to a Resources block (Title = this heading, Links = the cards). Split out of Learn more on 2026-11-26 (page review): the two programs and two free workshops are things to join, not explanations. The workshop Campaigns used to sit in their own Related section; Topic has no `related` field (U5).',
 			kind: 'body',
 			component: 'resources',
+			cardClass: 'inherits',
 			cards: [
 				{ title: 'Mosquito Control Program', target: 'mosquitoControl' },
 				{ title: 'Rat-free blocks', target: 'ratFreeBlocks' },
@@ -131,6 +138,7 @@ export const healthyHousingTopic = {
 			karl: 'Maps to a Resources block (Title = this heading, Links = the cards). The five community-education Information pages ported from HHVC_manager_review_current_tool_package, where they sit in the Healthy housing and pest resources collection this repo retired into the Topic. Placed after Learn more so prevention guidance follows the reporting and help routes.',
 			kind: 'body',
 			component: 'resources',
+			cardClass: 'inherits',
 			cards: [
 				{
 					title: 'Bed bugs: prevent them, find them, and get ready for treatment',
@@ -153,35 +161,43 @@ export const healthyHousingTopic = {
 			karl: 'Maps to a Resources block of External links. Carries every outside document and site the retired Healthy housing and pest resources collection linked, so the fold loses none of them. The api.sf.gov documents are Document Picker uploads in Karl; confirm the current file before publishing. Guides in other languages joined first on 2026-11-26 (page review), from Learn more.',
 			kind: 'body',
 			component: 'resources',
+			cardClass: 'inherits',
 			cards: [
 				{ title: 'Guides in other languages', target: 'languageGuides' },
 				{
 					title: 'Prepare your unit for bed bug treatment (PDF)',
-					url: 'https://api.sf.gov/documents/23140/GuidelinesforUnitPreparation_dP56n7G.pdf'
+					url: 'https://api.sf.gov/documents/23140/GuidelinesforUnitPreparation_dP56n7G.pdf',
+					text: 'How tenants get a unit ready for bed bug treatment. Lists help with laundry and large items.'
 				},
 				{
 					title: 'Residential building owner-operator guidelines for vector control',
-					url: 'https://api.sf.gov/documents/52936/R_Residential_Bldg_Owner-Operator_Guidelines_for_Vector_Control_2026_0SYmmSc.html'
+					url: 'https://api.sf.gov/documents/52936/R_Residential_Bldg_Owner-Operator_Guidelines_for_Vector_Control_2026_0SYmmSc.html',
+					text: 'Pest control steps for building owners and managers. Covers bed bugs, rats, mosquitoes, and pigeons.'
 				},
 				{
 					title: 'Pest control reporting form (XLS)',
-					url: 'https://api.sf.gov/documents/23712/PCOReportingForm_2.xls'
+					url: 'https://api.sf.gov/documents/23712/PCOReportingForm_2.xls',
+					text: 'For pest control companies. Report the units you treated for bed bugs each month.'
 				},
 				{
 					title: '16 Steps to a Healthy Home',
-					url: 'https://api.sf.gov/documents/52246/16_Steps_to_a_Healthy_Home.html'
+					url: 'https://api.sf.gov/documents/52246/16_Steps_to_a_Healthy_Home.html',
+					text: 'Simple steps to keep pests and mold out of your home.'
 				},
 				{
 					title: 'Watch a roach-prevention video',
-					url: 'https://www.youtube.com/watch?v=S-aJzCk-rNQ'
+					url: 'https://www.youtube.com/watch?v=S-aJzCk-rNQ',
+					text: 'A 3-minute video with 5 daily steps to keep roaches away.'
 				},
 				{
 					title: 'UC IPM resources for homes and buildings',
-					url: 'https://ipm.ucanr.edu/home-and-landscape/'
+					url: 'https://ipm.ucanr.edu/home-and-landscape/',
+					text: 'University of California guides to pests in homes and gardens. Learn ways to use fewer pesticides.'
 				},
 				{
 					title: 'Environmental Health Branch fee schedule (PDF)',
-					url: 'https://api.sf.gov/documents/17453/Website_Fees_FY25-26_fgM2WjX.pdf'
+					url: 'https://api.sf.gov/documents/17453/Website_Fees_FY25-26_fgM2WjX.pdf',
+					text: 'Environmental Health fees for permits, licenses, and inspections. Covers fiscal year 2025–26. Check for a newer one before you use it.'
 				}
 			]
 		}

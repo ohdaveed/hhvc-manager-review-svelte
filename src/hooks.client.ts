@@ -1,6 +1,8 @@
-import { dev } from '$app/environment';
+import { dev } from '$app/env';
 import * as Sentry from '@sentry/sveltekit';
 import { handleErrorWithSentry, replayIntegration } from '@sentry/sveltekit';
+import type { HandleClientError } from '@sveltejs/kit/hooks';
+import { isExpectedError } from '#lib/expectedError.ts';
 
 Sentry.init({
 	dsn: 'https://e4c7ea0261da54a48a483333866a05cd@o4511996254093312.ingest.us.sentry.io/4511996261629952',
@@ -35,5 +37,12 @@ Sentry.init({
 	}
 });
 
-// If you have a custom error handler, pass it to `handleErrorWithSentry`
-export const handleError = handleErrorWithSentry();
+const sentryHandleError = handleErrorWithSentry();
+
+// SvelteKit 3 sends expected errors here too; see `isExpectedError`. Sentry 10
+// already skips them on the client, but its fallback still logged each one to
+// the console.
+export const handleError: HandleClientError = (input) => {
+	if (isExpectedError(input)) return;
+	return sentryHandleError(input as Parameters<typeof sentryHandleError>[0]);
+};

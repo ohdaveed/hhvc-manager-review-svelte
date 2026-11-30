@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
-import { allPages } from '$lib/data';
-import { deriveFieldKey } from '$lib/corpus/fieldKey';
-import { extractCopy, type CorpusPage } from '$lib/corpus/fields';
+import { allPages } from '#lib/data/index.ts';
+import { deriveFieldKey } from '#lib/corpus/fieldKey.ts';
+import { extractCopy, type CorpusPage } from '#lib/corpus/fields.ts';
 import { fieldIdForUnitPath, plainLanguageFindings } from './plainLanguage';
 
 const page = {
@@ -130,5 +130,38 @@ describe('plainLanguageFindings', () => {
 		expect(alt?.offenders[0].fieldId).toBe(
 			`sections.${deriveFieldKey({ heading: 'Signs' }, 0)}.image.alt`
 		);
+	});
+});
+
+describe('inherited cards are judged on the page they link to (D2)', () => {
+	const words = 'Utilize this facility to commence the remediation of the infestation.';
+	const page = (cardClass: string) =>
+		({
+			title: 'Services',
+			sections: [
+				{
+					heading: 'Services',
+					paragraphs: ['Report a problem to us.'],
+					cardClass,
+					cards: [{ title: words, text: words, target: 'pest' }]
+				}
+			]
+		}) as unknown as CorpusPage;
+
+	it('leaves an inherited card out of this page’s findings', () => {
+		const offenders = (cardClass: string) =>
+			plainLanguageFindings(page(cardClass))
+				.failing.flatMap((f) => f.offenders)
+				.filter((o) => o.text.includes('Utilize'));
+		expect(offenders('authored').length).toBeGreaterThan(0);
+		expect(offenders('inherits')).toEqual([]);
+	});
+
+	it('leaves an inherited card out of the copy reading level is scored on', async () => {
+		const { analyzableCopy } = await import('./pageCopy');
+		const keys = (cardClass: string) => analyzableCopy(page(cardClass)).map((e) => e.key);
+		expect(keys('authored')).toContain('sections.services.cards.0.text');
+		expect(keys('inherits')).not.toContain('sections.services.cards.0.text');
+		expect(keys('inherits')).toContain('sections.services.paragraphs.0');
 	});
 });

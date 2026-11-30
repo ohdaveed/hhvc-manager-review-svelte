@@ -76,11 +76,11 @@ fi
 # the bare prefix in its own `e.startsWith('sb_secret_')` format check, so the
 # prefix alone matches the library on every build. Measured: bare prefix hits 1
 # file, the key-shaped form hits 0 and still catches a real key.
-# `/api/invite` reads SUPABASE_SERVICE_ROLE_KEY from `$env/dynamic/private`,
-# which is never inlined, and SvelteKit refuses at build time to import private
+# `/api/invite` reads SUPABASE_SERVICE_ROLE_KEY from `$app/env/private` (a
+# dynamic variable in src/env.ts), which is never inlined, and SvelteKit refuses at build time to import private
 # env into client code -- that refusal is the real control. This backstops the
-# two ways around it: renaming the key to a `SVELTE_PUBLIC_*` variable, or
-# hardcoding the value.
+# two ways around it: declaring the key `public` in src/env.ts, or hardcoding
+# the value.
 #
 # `-l` not `-o`: on failure this prints FILE NAMES, never the matching line,
 # so a leaked secret is never written to the terminal or to $LOG.
@@ -138,7 +138,7 @@ forbid() { # <file> <literal string> <why it must not come back>
 }
 
 require Dockerfile 'ARG SVELTE_PUBLIC_SUPABASE_URL' \
-	'public Supabase URL as a build arg -- $env/static/public is inlined at build time, so runtime env never reaches it'
+	'public Supabase URL as a build arg -- it is a static variable in src/env.ts, inlined at build time, so runtime env never reaches it'
 require Dockerfile 'ARG SVELTE_PUBLIC_SUPABASE_ANON_KEY' \
 	'public anon key as a build arg, same reason'
 require docker-compose.yml 'args:' \
@@ -200,6 +200,14 @@ elif [ -z "$served" ]; then
 	fail "published commit — $SITE_URL/_app/version.json served no version"
 elif [ "$served" = "$expected" ]; then
 	pass "published commit is ${served:0:7}"
+# netlify.toml skips production builds that change nothing the build reads, so
+# main can move ahead of the published commit while serving the same site.
+# Both commits have to be local to compare; a clone that is behind falls
+# through to the failure below rather than guessing.
+elif git cat-file -e "$served^{commit}" 2>/dev/null &&
+	git cat-file -e "$expected^{commit}" 2>/dev/null &&
+	bash "$(dirname "$0")/netlify-ignore.sh" "$served" "$expected"; then
+	pass "published commit is ${served:0:7}; main (${expected:0:7}) differs only in paths the build skips"
 else
 	fail "published commit is ${served:0:7}, expected ${expected:0:7} — the deploy is not what main says"
 fi

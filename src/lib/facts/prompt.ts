@@ -1,7 +1,7 @@
 /**
  * The registry, rendered for a system prompt.
  *
- * Appended in `$lib/server/ai/generate.ts` rather than in `vendor/prompts.js`,
+ * Appended in `#lib/server/ai/generate.ts` rather than in `vendor/prompts.js`,
  * which is kept diffable against the upstream tool package. Byte-stable for a
  * given registry (no timestamps), so it does not defeat prompt caching.
  */

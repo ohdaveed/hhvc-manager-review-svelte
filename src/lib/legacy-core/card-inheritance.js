@@ -5,16 +5,18 @@
    DESTINATION page's title and description, its title alone, or the card's own
    authored words.
 
-   An ES module with no imports and no DOM dependency. Three callers, by import:
+   An ES module with no imports and no DOM dependency. Four callers, by import:
 
    - `karl-transcript.js`, which tells the editor rebuilding the page which
      card words to type and which Karl fills in from the destination page.
-   - `$lib/karl/sitemap.ts`, whose Sitemap view says which card text will not
+   - `#lib/karl/sitemap.ts`, whose Sitemap view says which card text will not
      appear on SF.gov.
-   - `$lib/karl/cardInheritanceAudit.ts`, whose corpus test fails when a card
+   - `#lib/karl/cardInheritanceAudit.ts`, whose corpus test fails when a card
      carries copy Karl will not publish.
+   - `#lib/karl/inheritedCards.ts`, which says which cards are inherited, so
+     the mockup draws them with the linked page's words, read-only.
 
-   One classifier for all three is the point: two readings of the card class
+   One classifier for all four is the point: two readings of the card class
    would let them disagree about what inherits, invisibly until a reviewer
    approved copy that cannot ship.
 
@@ -23,14 +25,13 @@
    inferred by regex from the section's Karl mapping (`section.karl`), which is
    commentary written by a person -- so rewording a note could move a card
    section to a different Karl panel with no test noticing.
-   `$lib/karl/cardClassMigration.test.ts` holds every class the regexes had
+   `#lib/karl/cardClassMigration.test.ts` holds every class the regexes had
    decided on the day they were removed, so one does not change unnoticed.
 
-   The mockup renderer does NOT consult it. In the vanilla app this was ported
-   from, the renderer read it too and drew inherited cards as Karl would; no
-   Svelte component does, so the mockup shows card text Karl will drop and only
-   the Sitemap view says so. Whether the mockup should mark that text is a
-   design question, not a missing import. */
+   The mockup renderer consults it through `#lib/karl/inheritedCards.ts`
+   (decision D2, 2026-11-29): an internal card in an inherits or title-only
+   section shows the linked page's title (and, for inherits, its summary) as
+   recorded, read-only, under a "From the linked page" link. */
 
 /**
  * Karl blocks that render the destination's Title AND its Description. An

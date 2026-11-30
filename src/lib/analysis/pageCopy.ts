@@ -16,8 +16,9 @@
  * walking the page a third time.
  */
 
-import { extractCopy, type CorpusPage } from '$lib/corpus/fields';
-import { withoutMarkdownLinks } from '$lib/corpus/markdown';
+import { extractCopy, type CorpusPage } from '#lib/corpus/fields.ts';
+import { withoutInheritedCopy } from '#lib/karl/inheritedCards.ts';
+import { withoutMarkdownLinks } from '#lib/corpus/markdown.ts';
 
 /**
  * What a string is for, which decides whether it is scored as prose.
@@ -73,7 +74,9 @@ export function classifyKey(key: string): CopyKind {
  * Analysis judge the saved wording under a field the reviewer was retyping.
  */
 export function analyzableCopy(page: CorpusPage): CopyEntry[] {
-	return Object.entries(extractCopy(page))
+	// An inherited card's words belong to the page it links to and are judged
+	// there, so one sentence cannot fail two pages (decision D2).
+	return Object.entries(extractCopy(withoutInheritedCopy(page)))
 		.filter(([, text]) => typeof text === 'string' && text.trim().length > 0)
 		.map(([key, text]) => ({ key, text, kind: classifyKey(key) }));
 }

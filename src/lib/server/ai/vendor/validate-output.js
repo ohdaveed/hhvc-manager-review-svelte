@@ -25,7 +25,7 @@ import {
 	findUnsafeUrls
 } from './data-checks.js';
 // DIVERGES FROM UPSTREAM: the standards moved to $lib/standards so the browser can import them.
-import { analyzePlainLanguage } from '$lib/standards/plain-language.js';
+import { analyzePlainLanguage } from '#lib/standards/plain-language.js';
 
 // Same list validate.js applies. HHVC's remit is Health Code Article 11;
 // structural problems belong to the Department of Building Inspection.

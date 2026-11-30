@@ -14,7 +14,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 
 const tablesQueried: string[] = [];
 
-vi.mock('$lib/supabase', () => {
+vi.mock('#lib/supabase.ts', () => {
 	const rows: Record<string, unknown[]> = {
 		reviews: [{ id: 'r1' }],
 		pages: [{ id: 'p1', review_id: 'r1', path: 'topic-x--about', status: 'needs-review' }],

@@ -1,22 +1,23 @@
 // src/lib/stores/pageData.svelte.ts
-import { allPages } from '$lib/data';
-import { deriveFieldKey } from '$lib/corpus/fieldKey.js';
-import { routableId } from '$lib/corpus/pageId';
-import { resolveField } from '$lib/corpus/fieldResolver';
-import { extractCopy, type CopyMap, type CorpusPage } from '$lib/corpus/fields';
-import { pageFieldKey } from '$lib/corpus/overlay';
+import { allPages } from '#lib/data/index.ts';
+import { deriveFieldKey } from '#lib/corpus/fieldKey.js';
+import { routableId } from '#lib/corpus/pageId.ts';
+import { resolveField } from '#lib/corpus/fieldResolver.ts';
+import { extractCopy, type CopyMap, type CorpusPage } from '#lib/corpus/fields.ts';
+import { pageFieldKey } from '#lib/corpus/overlay.ts';
+import { inheritedFieldIds } from '#lib/karl/inheritedCards.ts';
 import { hydrateMockup, type EditLike } from './applySavedEdits';
 import {
 	isChanged,
 	type AgentRec,
 	type Suggestion,
 	type UnsavedChange
-} from '$lib/review/unsavedChange';
+} from '#lib/review/unsavedChange.ts';
 import type { DraftPage } from './draftPages';
-import type { QueueSectionOrder } from '$lib/landing/groups';
+import type { QueueSectionOrder } from '#lib/landing/groups.ts';
 
 // The shapes and rules of an unsaved change and a suggestion live in
-// `$lib/review/unsavedChange`; this store is where they are kept.
+// `#lib/review/unsavedChange.ts`; this store is where they are kept.
 export { isChanged };
 
 type Page = {
@@ -65,10 +66,31 @@ const SHORTCUTS_KEY = 'hhvc:shortcuts';
  * With both rails open a 1440px window left the mockup a 716px frame, drawn at
  * 70% (16px copy read at 11.2px); with the queue collapsed the frame is 944px.
  *
- * The rails are also EXCLUSIVE: opening one closes the other (`toggleRail`),
- * so the mockup never loses both columns at once. Both may be collapsed.
+ * Below `BOTH_RAILS_MIN_WIDTH` the rails are EXCLUSIVE: opening one closes the
+ * other (`toggleRail`), so the mockup never loses both columns at once. Both
+ * may be collapsed.
  */
 const DEFAULT_RAILS = { queue: true, panel: false } as const;
+
+/**
+ * The window width from which the queue and the review panel may both be open.
+ *
+ * Exclusive everywhere, opening the queue to move on hid Fields, Rethink and
+ * Karl until it was closed again. Allowed everywhere, it brings back what made
+ * the rails exclusive: 280px + 380px of rails leave a 1440px window a ~716px
+ * pane, so Fit drew the page at 70%, and 1280px leaves ~560px (55%). At 1600px
+ * the pane is ~876px and the page draws at ~85%, which reads.
+ */
+export const BOTH_RAILS_MIN_WIDTH = 1600;
+
+/** Whether this window is wide enough for both rails. False without a window. */
+function roomForBothRails(): boolean {
+	return (
+		typeof window !== 'undefined' &&
+		typeof window.matchMedia === 'function' &&
+		window.matchMedia(`(min-width: ${BOTH_RAILS_MIN_WIDTH}px)`).matches
+	);
+}
 const PREVIEW_WIDTH_KEY = 'hhvc:previewWidth';
 const KARL_OUTLINE_KEY = 'hhvc:karlOutline';
 
@@ -190,7 +212,7 @@ class PageStore {
 	 * the number on its badge on the mockup and on its suggestion card, which is
 	 * what ties the two together for the reviewer — so this is ordered, not a Set.
 	 *
-	 * Ids only. Values and setters come from `$lib/corpus/fieldResolver` on
+	 * Ids only. Values and setters come from `#lib/corpus/fieldResolver.ts` on
 	 * demand, because a captured value goes stale the moment an edit lands and a
 	 * captured setter can close over a detached object after a re-render.
 	 */
@@ -295,14 +317,20 @@ class PageStore {
 
 	/** Records `page` as its id's base. Every place a page is (re)built calls this. */
 	private captureBase(page: Page) {
-		this.baseCopy[page.id] = extractCopy(page as CorpusPage);
+		// An inherited card's words belong to the page it links to, so they are
+		// not fields here: an edit saved against one has no base copy on this
+		// page and reads as orphaned. `extractCopy` itself keeps them, because the
+		// corpus lock hashes it and a `cardClass` change must not move a hash.
+		const copy = extractCopy(page as CorpusPage);
+		for (const id of inheritedFieldIds(page)) delete copy[id];
+		this.baseCopy[page.id] = copy;
 		this.basePages[page.id] = structuredClone($state.snapshot(page)) as Page;
 	}
 
 	/**
 	 * One page as built: its base copy as a whole page object, or undefined for
 	 * a page this store never built. What the copy as recorded is laid on --
-	 * see `fieldCopy.recordedPage` in `$lib/review/fieldCopy.svelte`.
+	 * see `fieldCopy.recordedPage` in `#lib/review/fieldCopy.svelte.ts`.
 	 */
 	basePageOf(pageId: string): Page | undefined {
 		return this.basePages[pageId];
@@ -698,11 +726,11 @@ class PageStore {
 			const parsed = JSON.parse(raw);
 			const queue = parsed?.queue === true;
 			const panel = parsed?.panel === true;
-			// "Both open" was a state a reviewer could save before the rails
-			// became exclusive (2026-11-27). It is no longer one they can reach,
-			// so it loads as the default rather than as a layout with no way back
-			// to it.
-			this.railCollapsed = !queue && !panel ? { ...DEFAULT_RAILS } : { queue, panel };
+			// "Both open" is a layout only a wide window can hold. Saved on one
+			// and loaded on a narrower one, it loads as the default rather than
+			// squeezing the page.
+			this.railCollapsed =
+				!queue && !panel && !roomForBothRails() ? { ...DEFAULT_RAILS } : { queue, panel };
 		} catch {
 			// Private mode, disabled storage, or a value someone hand-edited.
 			// Chrome preferences are not worth failing a page load over.
@@ -714,16 +742,33 @@ class PageStore {
 		// chrome back. The rails stay as they now are rather than jumping back to
 		// the pre-Present state, which would undo the toggle just made.
 		this.#endPresenting();
-		// Opening one closes the other. Closing one leaves the other alone, so
-		// both can be collapsed for a wide look at the page.
+		// Opening one closes the other, unless the window has room for both.
+		// Closing one leaves the other alone, so both can be collapsed for a
+		// wide look at the page.
 		if (this.railCollapsed[which]) this.#openRail(which);
 		else this.#saveRails({ ...this.railCollapsed, [which]: true });
 	}
 
-	/** Open `which`, closing the other: the rails are exclusive. */
+	/** Open `which`; below `BOTH_RAILS_MIN_WIDTH` that closes the other. */
 	#openRail(which: 'queue' | 'panel') {
+		if (roomForBothRails()) {
+			this.#saveRails({ ...this.railCollapsed, [which]: false });
+			return;
+		}
 		const other = which === 'queue' ? 'panel' : 'queue';
 		this.#saveRails({ [which]: false, [other]: true } as { queue: boolean; panel: boolean });
+	}
+
+	/**
+	 * The window narrowed below `BOTH_RAILS_MIN_WIDTH` with both rails open:
+	 * keep the panel, where the work is, and fold the queue. Not saved, so
+	 * widening the window again does not need the reviewer to reopen it --
+	 * the saved choice still says both.
+	 */
+	fitRailsToWindow() {
+		if (!this.railCollapsed.queue && !this.railCollapsed.panel && !roomForBothRails()) {
+			this.railCollapsed = { queue: true, panel: false };
+		}
 	}
 
 	#saveRails(next: { queue: boolean; panel: boolean }) {
@@ -738,7 +783,7 @@ class PageStore {
 	// ---- keyboard shortcuts ------------------------------------------------
 
 	/**
-	 * Whether the workspace's single-key shortcuts are on (`$lib/review/shortcuts`).
+	 * Whether the workspace's single-key shortcuts are on (`#lib/review/shortcuts.ts`).
 	 * On by default; the off switch is the one WCAG 2.1.4 asks for, and the
 	 * choice is kept per device, like the rails.
 	 */
@@ -1049,7 +1094,10 @@ class PageStore {
 	 * both rails open, the frame was 716px, so Fit drew the 1024px desktop
 	 * layout at 70% -- 16px body copy read at ~11px. With both collapsed the
 	 * pane is wider than 1024px and the page renders at 100%. The layout also
-	 * hides the review controls inside the mockup (`data-presenting`).
+	 * hides the review controls inside the mockup (`data-presenting`), and the
+	 * copy stops being editable so it behaves as live does: links go where they
+	 * point (`MarkdownText`, `MockupLink`) and `supporting` sections collapse
+	 * into real accordions (`Section`).
 	 *
 	 * Not persisted, like the walkthrough: it is a moment, not a preference, and
 	 * a reload should land back in the review.
@@ -1119,6 +1167,58 @@ class PageStore {
 		if (this.mode !== 'blueprint') this.#railsBeforeBlueprint = { ...this.railCollapsed };
 		this.railCollapsed = { queue: true, panel: true };
 		this.mode = 'blueprint';
+	}
+
+	/**
+	 * Asks the review panel to open on Fix > Fields: "Edit with AI" in the
+	 * toolbar, its `E` key and the command palette. A counter, not a flag, so the
+	 * same request twice in a row is still two requests; `ReviewWorkspace`
+	 * watches it. Opens the panel rail here, beside the page; below 1024px the
+	 * layout opens the panel's sheet itself, since that needs focus handling.
+	 */
+	aiEditRequest = $state(0);
+	/**
+	 * The last request the panel acted on. Here, not in the panel: a request
+	 * made while the panel is collapsed is answered by a panel that mounts
+	 * AFTER it, which would otherwise take it as already seen.
+	 */
+	#aiEditHandled = 0;
+	#rethinkHandled = 0;
+
+	/** True once per request: the panel calls it from an effect. */
+	takeAiEditRequest(): boolean {
+		if (this.aiEditRequest === this.#aiEditHandled) return false;
+		this.#aiEditHandled = this.aiEditRequest;
+		return true;
+	}
+
+	takeRethinkRequest(): boolean {
+		if (this.rethinkRequest === this.#rethinkHandled) return false;
+		this.#rethinkHandled = this.rethinkRequest;
+		return true;
+	}
+
+	requestAiEdit() {
+		if (this.mode === 'blueprint' || this.mode === 'sitemap') this.showReview();
+		if (this.presenting) this.togglePresent();
+		if (this.railCollapsed.panel) this.#openRail('panel');
+		this.aiEditRequest++;
+	}
+
+	/** As `aiEditRequest`, for Fix > Rethink: the palette's "Rethink this page". */
+	rethinkRequest = $state(0);
+
+	requestRethink() {
+		if (this.mode === 'blueprint' || this.mode === 'sitemap') this.showReview();
+		if (this.presenting) this.togglePresent();
+		if (this.railCollapsed.panel) this.#openRail('panel');
+		this.rethinkRequest++;
+	}
+
+	/** `Review | Build in Karl` and its `K` key: one switch between the two modes. */
+	toggleBlueprint() {
+		if (this.mode === 'blueprint') this.showReview();
+		else this.showBlueprint();
 	}
 
 	showReview() {

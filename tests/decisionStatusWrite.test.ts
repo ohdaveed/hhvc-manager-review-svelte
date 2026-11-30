@@ -16,7 +16,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 
 let failNextWrite = false;
 
-vi.mock('$lib/supabase', () => {
+vi.mock('#lib/supabase.ts', () => {
 	const builder = () => {
 		const self: Record<string, unknown> = {
 			then: (resolve: (v: unknown) => void) => resolve({ data: [], error: null })

@@ -3,7 +3,7 @@
  * heading, and in what order.
  *
  * The strings in `pages` are ROUTABLE IDS, as produced by `routableId()` in
- * `$lib/corpus/pageId` -- the `pages.path` / `pageStore.pages[].id` form that
+ * `#lib/corpus/pageId` -- the `pages.path` / `pageStore.pages[].id` form that
  * `/review/[slug]` matches. They are NOT module filenames:
  * `src/lib/data/hhvc-inspection-scope.ts` has the slug
  * `sf.gov/information/learn-what-hhvc-can-inspect` and so appears here as
@@ -19,7 +19,7 @@
  * naming the id, when a corpus page is in no group, in two groups, or when a
  * group names an id the corpus does not have.
  */
-import { isDraftPath } from '$lib/corpus/draftPath';
+import { isDraftPath } from '#lib/corpus/draftPath.ts';
 
 export const PAGE_GROUPS = [
 	{

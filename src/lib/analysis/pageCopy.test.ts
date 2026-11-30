@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { analyzableCopy, classifyKey, readabilityTextFrom } from './pageCopy';
-import { allPages } from '$lib/data/index';
+import { allPages } from '#lib/data/index.ts';
 
 describe('classifyKey', () => {
 	it('treats destinations as urls, never as prose', () => {

@@ -9,9 +9,9 @@
  */
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { flushSync } from 'svelte';
-import type { Edit, ReviewPage } from '$lib/stores/reviewState';
+import type { Edit, ReviewPage } from '#lib/stores/reviewState.ts';
 
-vi.mock('$lib/supabase', () => ({
+vi.mock('#lib/supabase.ts', () => ({
 	ensureDevSession: async () => {},
 	supabase: {
 		auth: {
@@ -35,9 +35,9 @@ vi.mock('../src/lib/review/fieldCopy', async (original) => {
 	};
 });
 
-const { pageStore } = await import('$lib/stores/pageData.svelte');
-const { editsStore, pagesStore } = await import('$lib/stores/reviewState');
-const { fieldCopy } = await import('$lib/review/fieldCopy.svelte');
+const { pageStore } = await import('#lib/stores/pageData.svelte.ts');
+const { editsStore, pagesStore } = await import('#lib/stores/reviewState.ts');
+const { fieldCopy } = await import('#lib/review/fieldCopy.svelte.ts');
 
 const TARGETS = 150;
 const page = pageStore.pages.find((p) => p.id === 'report-rats-or-mice')!;

@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
-import { allPages, pagesByKey } from '$lib/data';
-import { deriveFieldKey } from '$lib/corpus/fieldKey';
-import { routableId } from '$lib/corpus/pageId';
+import { allPages, pagesByKey } from '#lib/data/index.ts';
+import { deriveFieldKey } from '#lib/corpus/fieldKey.ts';
+import { routableId } from '#lib/corpus/pageId.ts';
 import {
 	buildSitemap,
 	findOrphans,

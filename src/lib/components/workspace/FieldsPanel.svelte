@@ -9,12 +9,13 @@
 	 * or writes. A selection that no longer names a live field resolves to
 	 * `null` and is reported as stale rather than written to.
 	 */
-	import { Button } from '$lib/components/ui/button/index.js';
-	import { Separator } from '$lib/components/ui/separator/index.js';
-	import { resolveFields } from '$lib/corpus/fieldResolver';
-	import { pageStore } from '$lib/stores/pageData.svelte';
-	import { unsavedChange } from '$lib/review/unsavedChange.svelte';
-	import { sessionStore } from '$lib/stores/session.svelte';
+	import { Button } from '#lib/components/ui/button/index.js';
+	import { Separator } from '#lib/components/ui/separator/index.js';
+	import Sparkles from '@lucide/svelte/icons/sparkles';
+	import { resolveFields } from '#lib/corpus/fieldResolver.ts';
+	import { pageStore } from '#lib/stores/pageData.svelte.ts';
+	import { unsavedChange } from '#lib/review/unsavedChange.svelte.ts';
+	import { sessionStore } from '#lib/stores/session.svelte.ts';
 	import { resolve } from '$app/paths';
 	import FieldAssistantSection from './FieldAssistantSection.svelte';
 	import FieldSuggestions from './FieldSuggestions.svelte';
@@ -88,7 +89,7 @@
 
 	// What the reviewer does to a field -- type, cancel, save, accept, reject,
 	// undo, ask the assistant -- is `unsavedChange`'s to decide
-	// (`$lib/review/unsavedChange`). The panel says which page and which row.
+	// (`#lib/review/unsavedChange.ts`). The panel says which page and which row.
 	const errorFor = (fieldId: string) => unsavedChange.errorOf(pageId, fieldId);
 	const isSavingChange = (fieldId: string) => unsavedChange.isSaving(pageId, fieldId);
 	const typeChange = (fieldId: string, value: string) => unsavedChange.type(pageId, fieldId, value);
@@ -176,13 +177,28 @@
 		{#if selected.length === 0}
 			<!-- Below 1024px this panel is a sheet over the page, so it has to be
 			     closed first; beside the page it does not. -->
-			<p class="px-4 pb-4 text-xs leading-5 text-sfds-slate-l3">
-				<span class="lg:hidden"
-					>Close this panel, then tap any piece of copy on the page to edit or rewrite it.</span
-				><span class="hidden lg:inline"
-					>Click any piece of copy on the page to edit or rewrite it.</span
-				>
-			</p>
+			<!-- The way into the AI rewrite, so it says how: nothing on screen
+			     otherwise tells a reviewer that clicking the page's copy is it.
+			     Focusable, as "Edit with AI" lands here with nothing selected. -->
+			<section
+				id="fields-empty"
+				tabindex="-1"
+				aria-labelledby="fields-empty-title"
+				class="m-4 rounded-lg border border-dashed border-sfds-action/50 bg-sfds-blue-l1/40 p-4 focus:outline-2 focus:outline-sfds-action"
+			>
+				<h3 id="fields-empty-title" class="flex items-center gap-2 text-sm font-semibold">
+					<Sparkles class="size-4 flex-none text-sfds-action" aria-hidden="true" />
+					Choose the copy to edit
+				</h3>
+				<p class="mt-1.5 text-xs leading-5 text-sfds-black">
+					<span class="lg:hidden"
+						>Close this panel, then tap a heading, paragraph or bullet on the page.</span
+					><span class="hidden lg:inline"
+						>Click a heading, paragraph or bullet on the page. Shift-click to add more.</span
+					>
+					Then type your own wording, or ask the assistant to rewrite it in plain language or shorter.
+				</p>
+			</section>
 		{:else}
 			<Separator />
 			<SelectedFieldsList

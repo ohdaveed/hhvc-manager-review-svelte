@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import { tokenizeMarkdown } from '$lib/corpus/markdown';
-	import { resolveLinkTarget } from '$lib/corpus/links';
+	import { tokenizeMarkdown } from '#lib/corpus/markdown.ts';
+	import { resolveLinkTarget } from '#lib/corpus/links.ts';
 
 	/**
 	 * One corpus string, rendered as the reader sees it.

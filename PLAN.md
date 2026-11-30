@@ -1,3 +1,28 @@
+# PLAN — Present shows the page as SF.gov would (2026-11-29)
+
+Branch `feat/present-preview`. The owner asked for a Preview mode with working accordions and
+followable links. The toolbar's existing **Present** toggle already means "the mockup as it would
+look on SF.gov", so it becomes that preview instead of a second toggle beside it. Outside Present
+nothing changes: copy stays click-to-select, links stay inert, accordions stay open.
+
+- [x] In Present, no copy is an edit target (`EditTarget` and `Section` treat it as read-only)
+- [x] In Present, `supporting` sections render as a real `<details>` accordion, closed by default, plus/minus icon
+- [x] In Present, inline links, Related / link-grid titles, card titles and CTA buttons with a destination are real anchors (internal → `/review/<slug>`, external → new tab, `#` stays plain text)
+- [x] Tests cover both Present and the unchanged review view (`tests/presentMode.test.ts`, `tests/presentMode.e2e.ts`); `verify` and the three ratchets green. Owner asked for fewer e2e runs, so locally only the new spec ran; the full e2e suite runs in CI
+- [x] Checked in the browser: accordion toggles by click and Enter, an internal link navigates, an external one targets a new tab, axe clean, console clean
+
+# PLAN — Faster CI checks (2026-11-29)
+
+Branch `ci/faster-checks`. Hobby project, public repo (Actions minutes are free), so the target is
+wall-clock time to green: ~172s on #328, set by `test & build` (169s) and e2e shard 1 (152s).
+
+- [x] `test & build` split into `lint & ratchets`, `unit tests` and `build`, run in parallel, reported by an aggregator still named `test & build` (ruleset unchanged)
+- [x] e2e balanced: `fullyParallel: true`, so the four shards split by test, not by file
+- [x] eslint cached (`--cache --cache-strategy content`), persisted by actions/cache; measured locally 53s cold, 1s warm, count unchanged at 2
+- [x] `pr.yml` no longer runs on push to `main`; `warm-cache.yml` runs there only to save the Bun, Playwright and eslint caches PRs restore
+- [x] Measured on #329's own runs: 117s with a cold eslint cache, 131s warm, against 172s (table in #329's description)
+- [x] Superseded in part by #334: the ruleset is no longer `strict`, so `pr.yml` runs on push to `main` again and `warm-cache.yml` is gone
+
 # PLAN — Comprehension and Karl-rendering guardrails (2026-11-29)
 
 > **For agentic workers:** use superpowers:executing-plans and work through the tasks in order. Tick each box, commit and push after every task.
@@ -37,10 +62,17 @@
 ### Decisions for the owner (the tasks that wait on each are named)
 
 - **D1. Gate or advise. DECIDED 2026-11-29: ratchet in CI.** Task 4 runs as a ratchet. It fails when a page gets harder to read or gains a plain-language error, and does not fail on today's 20 over-target pages. Warnings never gate. Alternative: no CI gate, panel only, in which case Task 4 is dropped.
-- **D2. Inherited cards in the mockup.** `card-inheritance.js` calls this a design question. Recommended: render them as Karl will (Task 6). This is the gap where a manager approves copy that renders differently on the live site.
-- **D3. `cardClass` for the 14 undecided card sections.** This is a content decision: 9 on `topics--healthy-housing-conditions`, plus one each on `property-owner-responsibilities-hhvc`, `mosquito-control-program`, `location/environmental-health-office`, `resource/guides-in-other-languages` and `report/healthy-housing-inspections-annual-summary`. Task 5 does not guess them.
-- **D4. `reading-target-match` in the panel. APPLIED AS THE DEFAULT in Task 3, not yet confirmed: left out.** Reversing it is one line, `EXCLUDED` in `src/lib/analysis/plainLanguage.ts`. It judges the declared target against a per-type table and fails 31 pages, which would put a second reading-level verdict beside the ARI card.
-- **D5. The Fix tab has a second reading-level verdict, found 2026-11-29.** `scripts/sync-checks.ts` writes `page_checks.readingLevel`, which `PageChecks.svelte` shows on the same tab as the Analysis card. It is computed by a hand-rolled Flesch-Kincaid formula whose vowel-group syllable count the legacy `reading-level.js` measured as reading easier than it is, against a fixed Grade 8 target rather than the page's own. Recommended: drop `readingLevel` from that script and delete those rows, because the Analysis card covers reading level. The alternative is to have the script call `analyzeReadability`. Either way, someone has to re-run the script against production with the service-role key, so it needs approval and is not in this PR.
+- **D2. Inherited cards in the mockup. DECIDED 2026-11-29: render as Karl will, read-only.** An inherited card shows its destination's title (and, for `inherits`, its description), is not a field, and links to the destination page; changing its words means editing that page. Task 6.
+  Settled with it, 2026-11-29:
+  - **Saved edits already on an inherited card become orphaned**, with nothing special: kept, not shown, flagged in the transcript, whose entry names the linked page the words come from. How many exist in production is unmeasured (the read was not authorised this session).
+  - **The card shows the linked page's copy as recorded**: its corpus text with saved edits, never another page's unsaved changes.
+  - **Its words are judged only on the linked page.** Page A's reading level and plain-language findings exclude inherited cards, so one sentence cannot fail two pages.
+  - **A missing linked page** shows the card's own title, marked "linked page not found: Karl will show nothing here", still read-only. The corpus audit already fails CI on this; it can still happen on a draft page.
+- **D3. `cardClass` for the 14 undecided card sections. DECIDED 2026-11-29: Claude drafts a per-section table (Karl note, likely panel, suggested class, evidence); the owner approves it; it lands as its own PR.** **APPLIED 2026-11-29 (#327):** 12 decided as `docs/reviews/2026-11-29-card-class-decisions.md` proposed; `mosquito-control-program` and the annual summary's Related pages stay undecided until each has a Karl home. This is a content decision: 9 on `topics--healthy-housing-conditions`, plus one each on `property-owner-responsibilities-hhvc`, `mosquito-control-program`, `location/environmental-health-office`, `resource/guides-in-other-languages` and `report/healthy-housing-inspections-annual-summary`. Task 5 does not guess them.
+- **D4. `reading-target-match` in the panel. DECIDED 2026-11-29: left out.** If the per-type table is right, the corpus targets are what change. Reversing it is one line, `EXCLUDED` in `src/lib/analysis/plainLanguage.ts`. It judges the declared target against a per-type table and fails 31 pages, which would put a second reading-level verdict beside the ARI card.
+- **D5. The Fix tab has a second reading-level verdict, found 2026-11-29. DECIDED 2026-11-29: drop `readingLevel` from `sync-checks.ts` and delete its rows; the production re-run still needs approval when it happens.** **CODE DONE 2026-11-30:** `sync-checks.ts` no longer writes `readingLevel`, and `PageChecks.svelte` skips a stale one. `page_checks` is written whole, so the next production run of the script removes the stored values; that run still needs approval. `scripts/sync-checks.ts` writes `page_checks.readingLevel`, which `PageChecks.svelte` shows on the same tab as the Analysis card. It is computed by a hand-rolled Flesch-Kincaid formula whose vowel-group syllable count the legacy `reading-level.js` measured as reading easier than it is, against a fixed Grade 8 target rather than the page's own. Recommended: drop `readingLevel` from that script and delete those rows, because the Analysis card covers reading level. The alternative is to have the script call `analyzeReadability`. Either way, someone has to re-run the script against production with the service-role key, so it needs approval and is not in this PR.
+
+- **D6. What the comprehension ratchet guards. DECIDED 2026-11-29: the corpus only.** Saved edits live in the database, so CI cannot see them; the Analysis panel judges the copy as shown. Recorded in `CLAUDE.md`.
 
 ### Tasks
 
@@ -88,7 +120,7 @@
       - One fixture per rule, plus the external negative case.
       - The real corpus, `auditCardInheritance(allPages, pagesByKey)`, `toEqual([])`.
       It reads pages directly, because `buildSitemap` skips external cards. Remove the "not ported" clause from the `card-inheritance.js` header.
-- [ ] **Task 6. Inherited cards render as Karl will (waits on D2).** In `CardsBlock.svelte` and the Related `LinkGrid.svelte`, an internal card in an `inherits` or `title-only` section changes like this:
+- [x] **Task 6. Inherited cards render as Karl will (waits on D2).** (Done 2026-11-29. `$lib/karl/inheritedCards` is the one definition; `pageStore.baseCopy` drops those fields, so their saved edits read as orphaned, and `analyzableCopy`/`plainLanguageFindings` skip them. `extractCopy` is unchanged on purpose: the corpus lock hashes it, and a `cardClass` change must not move a `content_hash`. The comprehension ratchet did not move. Verified with `tests/inheritedCards.e2e.ts` and screenshots of the Agency, Topic and a Related page; the accessibility suites stay green. An orphaned edit on an inherited card is listed in the transcript with the title of the page its words come from. **Not done:** the production count of saved edits on inherited card fields, which needs an approved read-only query.) In `CardsBlock.svelte` and the Related `LinkGrid.svelte`, an internal card in an `inherits` or `title-only` section changes like this:
       - It shows the destination's title, read-only, with a short "From the linked page" note in words.
       - An `inherits` card also shows the destination's summary. A `title-only` card shows no description.
       - These fields are not `EditTarget`s.

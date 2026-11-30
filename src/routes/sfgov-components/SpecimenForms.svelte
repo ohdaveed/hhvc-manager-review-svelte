@@ -1,8 +1,8 @@
 <script lang="ts">
-	import TextField from '$lib/components/sfgov/ds/TextField.svelte';
-	import TextAreaField from '$lib/components/sfgov/ds/TextAreaField.svelte';
-	import ChoiceGroup from '$lib/components/sfgov/ds/ChoiceGroup.svelte';
-	import Dropdown from '$lib/components/sfgov/ds/Dropdown.svelte';
+	import TextField from '#lib/components/sfgov/ds/TextField.svelte';
+	import TextAreaField from '#lib/components/sfgov/ds/TextAreaField.svelte';
+	import ChoiceGroup from '#lib/components/sfgov/ds/ChoiceGroup.svelte';
+	import Dropdown from '#lib/components/sfgov/ds/Dropdown.svelte';
 	import './specimen.css';
 
 	// Demo bindings. Named so the panel below reads as a form, not as noise.

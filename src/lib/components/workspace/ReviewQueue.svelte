@@ -1,19 +1,19 @@
 <script lang="ts">
-	import { page as routePage } from '$app/stores';
+	import { page as routePage } from '$app/state';
 	import { resolve } from '$app/paths';
 	import { SvelteMap } from 'svelte/reactivity';
-	import { pagesStore } from '$lib/stores/reviewState';
-	import { groupPaths, movePageInSections } from '$lib/landing/groups';
+	import { pagesStore } from '#lib/stores/reviewState.ts';
+	import { groupPaths, movePageInSections } from '#lib/landing/groups.ts';
 	import { dndState, type DragDropState } from '@thisux/sveltednd';
-	import { review } from '$lib/review/review.svelte';
-	import { fieldCopy } from '$lib/review/fieldCopy.svelte';
-	import { pageStore } from '$lib/stores/pageData.svelte';
-	import { isDraftPath, routePathFor } from '$lib/corpus/draftPath';
-	import { pageTitleFor } from '$lib/corpus/pageTitle';
-	import { draftsStore } from '$lib/stores/draftPages';
-	import { sessionStore } from '$lib/stores/session.svelte';
-	import { STATUS_LABELS } from '$lib/review/statusLabels';
-	import { Button } from '$lib/components/ui/button/index.js';
+	import { review } from '#lib/review/review.svelte.ts';
+	import { fieldCopy } from '#lib/review/fieldCopy.svelte.ts';
+	import { pageStore } from '#lib/stores/pageData.svelte.ts';
+	import { isDraftPath, routePathFor } from '#lib/corpus/draftPath.ts';
+	import { pageTitleFor } from '#lib/corpus/pageTitle.ts';
+	import { draftsStore } from '#lib/stores/draftPages.ts';
+	import { sessionStore } from '#lib/stores/session.svelte.ts';
+	import { STATUS_LABELS } from '#lib/review/statusLabels.ts';
+	import { Button } from '#lib/components/ui/button/index.js';
 	import QueuePinnedHeader from './QueuePinnedHeader.svelte';
 	import QueueSectionList from './QueueSectionList.svelte';
 	import QueueUnreviewedSection from './QueueUnreviewedSection.svelte';
@@ -45,9 +45,9 @@
 	const corpusFor = (path: string) => pageStore.pages.find((p) => p.id === path);
 	const draftFor = (path: string) => $draftsStore.find((d) => d.path === path);
 	const titleFor = (path: string) => pageTitleFor(path, pageStore.pages, $draftsStore);
-	const currentPath = $derived(routePathFor($routePage.params));
+	const currentPath = $derived(routePathFor(routePage.params));
 
-	// The review squared with the corpus (`review`, from `$lib/review/review.svelte`):
+	// The review squared with the corpus (`review`, from `#lib/review/review.svelte.ts`):
 	// retired pages' rows are left out, corpus pages with no row are listed and
 	// counted, and the landing page reads the same numbers. `loaded` is about the
 	// load, not the corpus -- the empty, loading and failed states below key on it.
@@ -69,8 +69,17 @@
 	// page too (the queue files it under "AI-drafted pages"), so the toggle keeps it.
 	let proposedOnly = $state(false);
 	const isProposed = (path: string) => isDraftPath(path) || corpusFor(path)?.proposed === true;
+	// The step after the decision: approved, and not yet marked built in Build
+	// in Karl. Progress is per device (`pageStore.blueprintProgress`), as the
+	// Blueprint keeps it.
+	let karlTodoOnly = $state(false);
+	const awaitingKarl = (path: string) =>
+		!isDraftPath(path) &&
+		fieldCopy.liveRow(path)?.status === 'approved' &&
+		!pageStore.isPageBuilt(path);
 	const matches = (path: string) =>
 		(!proposedOnly || isProposed(path)) &&
+		(!karlTodoOnly || awaitingKarl(path)) &&
 		(needle === '' ||
 			titleFor(path).toLowerCase().includes(needle) ||
 			path.toLowerCase().includes(needle));
@@ -98,8 +107,20 @@
 			STATUS_LABELS[p.status]?.label,
 			...pageFacts(p.path),
 			edits > 0 && `${edits} edited ${edits === 1 ? 'field' : 'fields'}`,
-			p.manager_notes?.trim() && 'has a note'
+			p.manager_notes?.trim() && 'has a note',
+			karlMeta(p.path)
 		]);
+	};
+
+	// Where the page stands in Karl, from Build in Karl's checkboxes: built, or
+	// how many panels are entered. A count, not "N of M": the total needs the
+	// page's Karl placements, which the queue does not build for every row.
+	const karlMeta = (path: string) => {
+		const progress = pageStore.blueprintProgress[path];
+		if (!progress) return undefined;
+		if (progress.built) return 'In Karl';
+		const n = progress.entered.length;
+		return n > 0 ? `Karl: ${n} ${n === 1 ? 'panel' : 'panels'} entered` : undefined;
 	};
 
 	const counts = $derived(review.counts);
@@ -174,7 +195,7 @@
 	// Dragging is off while the list is filtered: a drop between two visible rows
 	// would land among rows the filter is hiding, somewhere the reviewer cannot
 	// see. The saved order is kept, and returns when the filter is cleared.
-	const filtering = $derived(needle !== '' || proposedOnly);
+	const filtering = $derived(needle !== '' || proposedOnly || karlTodoOnly);
 
 	const queueView = $derived(
 		computeQueueView(
@@ -293,15 +314,18 @@
 			{counts}
 			bind:query
 			bind:proposedOnly
+			bind:karlTodoOnly
 			hasCustomOrder={Boolean(pageStore.queueSectionOrder)}
 			onResetOrder={resetOrder}
 		/>
 		{#if (browsing ? queueView.corpusShown.length : queueView.shown.length + queueView.unreviewedShown.length) === 0}
 			<p role="status" class="text-sm text-sfds-slate-l3">
-				{#if proposedOnly && query.trim() === ''}
+				{#if karlTodoOnly && query.trim() === ''}
+					No {proposedOnly ? 'proposed ' : ''}pages are ready for Karl.
+				{:else if proposedOnly && query.trim() === ''}
 					No proposed pages.
 				{:else}
-					No {proposedOnly ? 'proposed ' : ''}pages match “{query.trim()}”.
+					No {proposedOnly ? 'proposed ' : ''}{karlTodoOnly ? 'Karl-ready ' : ''}pages match “{query.trim()}”.
 				{/if}
 			</p>
 		{/if}

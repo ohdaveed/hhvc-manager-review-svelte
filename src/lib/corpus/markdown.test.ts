@@ -5,7 +5,7 @@ import {
 	markdownLinksIn,
 	normalizeLabel
 } from './markdown';
-import { allPages } from '$lib/data/index';
+import { allPages } from '#lib/data/index.ts';
 import { extractCopy } from './fields';
 
 describe('tokenizeMarkdown', () => {

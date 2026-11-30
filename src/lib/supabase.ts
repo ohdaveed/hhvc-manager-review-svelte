@@ -1,6 +1,6 @@
 import { createClient } from '@supabase/supabase-js';
 // svelte-doctor-ignore-next-line no-public-env-secrets -- Supabase anon key is intentionally public (RLS-protected)
-import { SVELTE_PUBLIC_SUPABASE_URL, SVELTE_PUBLIC_SUPABASE_ANON_KEY } from '$env/static/public';
+import { SVELTE_PUBLIC_SUPABASE_URL, SVELTE_PUBLIC_SUPABASE_ANON_KEY } from '$app/env/public';
 
 // Initialize the Supabase client
 export const supabase = createClient(SVELTE_PUBLIC_SUPABASE_URL, SVELTE_PUBLIC_SUPABASE_ANON_KEY);

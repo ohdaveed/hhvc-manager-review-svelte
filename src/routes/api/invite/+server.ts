@@ -4,7 +4,7 @@ import {
 	requireUser,
 	rethrowHttpError,
 	serviceRoleClient
-} from '$lib/server/apiRequest';
+} from '#lib/server/apiRequest.ts';
 
 /**
  * Creates the `auth.users` row a magic link requires.

@@ -9,6 +9,13 @@
  * | U   | Undecided                                | `DecisionFooter`    |
  * | ]   | Next undecided page                      | `DecisionFooter`    |
  * | \   | Open or close the page queue             | review layout       |
+ * | E   | Edit with AI (Fix > Fields)              | review layout       |
+ * | K   | Build in Karl, and back to Review        | review layout       |
+ * | O   | The Karl overlay on the mockup           | review layout       |
+ *
+ * Ctrl/Cmd+K opens the command palette. It needs a modifier, so it is not a
+ * single-key shortcut, dictation cannot type it, and it stays on with the
+ * switch below off.
  *
  * A decision is the one thing this tool exists to record, so a key that makes
  * one is deliberately narrow:
@@ -23,7 +30,7 @@
  *   any shortcut made of a single character, because speech input types
  *   characters: a dictated word would otherwise run as a string of commands.
  */
-import type { ReviewStatus } from '$lib/review/statusLabels';
+import type { ReviewStatus } from '#lib/review/statusLabels.ts';
 
 export const DECISION_KEYS: Readonly<Record<string, ReviewStatus>> = {
 	a: 'approved',

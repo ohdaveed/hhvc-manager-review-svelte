@@ -2,10 +2,12 @@
 	import ArrowLeft from '@lucide/svelte/icons/arrow-left';
 	import ArrowRight from '@lucide/svelte/icons/arrow-right';
 	import { resolve } from '$app/paths';
-	import { reviewHrefFor } from '$lib/corpus/draftPath';
-	import { queueSteps } from '$lib/review/queueSteps.svelte';
-	import type { BlueprintStep } from '$lib/review/queueSteps';
-	import { STATUS_LABELS, type ReviewStatus } from '$lib/review/statusLabels';
+	import { reviewHrefFor } from '#lib/corpus/draftPath.ts';
+	import { queueSteps } from '#lib/review/queueSteps.svelte.ts';
+	import type { BlueprintStep } from '#lib/review/queueSteps.ts';
+	import { STATUS_LABELS, type ReviewStatus } from '#lib/review/statusLabels.ts';
+	import { pageStore } from '#lib/stores/pageData.svelte.ts';
+	import ModeSwitch from './ModeSwitch.svelte';
 
 	let {
 		pageId,
@@ -45,12 +47,13 @@
 
 <header class="bp-header">
 	<h2 class="sr-only">Build in Karl</h2>
-	<!-- The two modes of one page. "Review" is a button, not a link: it
-	     changes the view, not the address. -->
-	<nav class="bp-modes" aria-label="Mode">
-		<button type="button" class="bp-mode" onclick={onExit}>Review</button>
-		<span class="bp-mode" aria-current="page">Build in Karl</span>
-	</nav>
+	<!-- The two modes of one page, the same control the review toolbar draws. -->
+	<ModeSwitch
+		current="blueprint"
+		onReview={onExit}
+		onBuild={() => {}}
+		showKey={pageStore.shortcutsOn}
+	/>
 
 	<!-- The queue, as a stepper. Previous and Next are real links, so they
 	     open in a new tab and announce where they go; at either end the
@@ -135,41 +138,6 @@
 		padding: 12px 24px;
 		background: #ffffff;
 		border-bottom: 1px solid var(--sfds-color-grey-l2);
-	}
-
-	.bp-modes {
-		flex: none;
-		display: flex;
-		gap: 4px;
-		padding: 4px;
-		border-radius: 8px;
-		background: #eef1f4;
-	}
-
-	.bp-mode {
-		display: flex;
-		align-items: center;
-		min-height: 40px;
-		padding: 0 14px;
-		border: 0;
-		border-radius: 6px;
-		background: none;
-		color: #3d4550;
-		font-size: 0.875rem;
-		font-weight: 500;
-		cursor: pointer;
-	}
-
-	button.bp-mode:hover {
-		background: #e1e6eb;
-	}
-
-	.bp-mode[aria-current] {
-		background: #ffffff;
-		color: #13294b;
-		font-weight: 600;
-		box-shadow: 0 1px 2px rgba(16, 24, 40, 0.12);
-		cursor: default;
 	}
 
 	.bp-stepper {

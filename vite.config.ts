@@ -99,17 +99,12 @@ export default defineConfig({
 				runes: ({ filename }) =>
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
-			env: {
-				publicPrefix: 'SVELTE_PUBLIC_'
-			},
 			version: {
 				name: buildCommit()
 			},
-			experimental: {
-				instrumentation: {
-					server: true
-				}
-			},
+			// No `env.publicPrefix`: SvelteKit 3 reads variables by name from
+			// src/env.ts. No `experimental.instrumentation`: server instrumentation
+			// now loads whenever src/instrumentation.server.ts exists.
 			adapter: adapter()
 		}),
 		svelteTesting()
@@ -125,7 +120,9 @@ export default defineConfig({
 					name: 'server',
 					environment: 'node',
 					include: ['src/**/*.{test,spec}.{js,ts}', 'tests/**/*.{test,spec}.{js,ts}'],
-					exclude: ['src/**/*.svelte.{test,spec}.{js,ts}', 'tests/**/*.test.ts']
+					exclude: ['src/**/*.svelte.{test,spec}.{js,ts}', 'tests/**/*.test.ts'],
+					// SvelteKit 3's `$app/env/public` needs a global Vitest does not set.
+					setupFiles: ['tests/setup/sveltekitGlobals.ts']
 				}
 			},
 			{
@@ -145,7 +142,7 @@ export default defineConfig({
 					environment: 'jsdom',
 					include: ['tests/**/*.test.ts'],
 					// Node 25+'s own `localStorage` hides jsdom's; this puts it back.
-					setupFiles: ['tests/setup/jsdomStorage.ts']
+					setupFiles: ['tests/setup/jsdomStorage.ts', 'tests/setup/sveltekitGlobals.ts']
 				}
 			}
 		]

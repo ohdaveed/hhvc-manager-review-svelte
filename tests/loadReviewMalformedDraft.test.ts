@@ -10,7 +10,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 
 const draftRows: unknown[] = [];
 
-vi.mock('$lib/supabase', () => {
+vi.mock('#lib/supabase.ts', () => {
 	const rows = (table: string): unknown[] =>
 		table === 'reviews'
 			? [{ id: 'r1' }]

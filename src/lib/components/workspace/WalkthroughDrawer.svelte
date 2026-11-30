@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { tick } from 'svelte';
-	import { pageStore } from '$lib/stores/pageData.svelte';
-	import type { Walkthrough, WalkthroughStep } from '$lib/karl/walkthrough';
+	import { pageStore } from '#lib/stores/pageData.svelte.ts';
+	import type { Walkthrough, WalkthroughStep } from '#lib/karl/walkthrough.ts';
 	import WalkthroughStepCard from './WalkthroughStepCard.svelte';
 	import WalkthroughGaps from './WalkthroughGaps.svelte';
 

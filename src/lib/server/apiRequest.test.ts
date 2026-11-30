@@ -6,8 +6,14 @@ const createClient = vi.fn<(...args: unknown[]) => unknown>(() => ({ auth: { get
 vi.mock('@supabase/supabase-js', () => ({ createClient }));
 
 const privateEnv: Record<string, string | undefined> = {};
-vi.mock('$env/dynamic/private', () => ({ env: privateEnv }));
-vi.mock('$env/static/public', () => ({
+// Getters, not values: `$app/env/private` exports named bindings, and these
+// tests set and clear a key between cases.
+vi.mock('$app/env/private', () => ({
+	get SUPABASE_SERVICE_ROLE_KEY() {
+		return privateEnv.SUPABASE_SERVICE_ROLE_KEY;
+	}
+}));
+vi.mock('$app/env/public', () => ({
 	SVELTE_PUBLIC_SUPABASE_URL: 'https://placeholder.supabase.co',
 	SVELTE_PUBLIC_SUPABASE_ANON_KEY: 'anon'
 }));

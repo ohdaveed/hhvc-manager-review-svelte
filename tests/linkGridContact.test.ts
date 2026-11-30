@@ -6,7 +6,8 @@
  * and `contact.<channel>.<i>`, and `corpus.lock` hashes that set. A renderer
  * whose `data-rewrite-field` drifts from it saves edits under a key nothing
  * reads. They are also mockup furniture, so nothing may render as a live
- * `<a href>`, signed in or out.
+ * `<a href>`, signed in or out -- outside Present, which `presentMode.test.ts`
+ * covers.
  */
 import { describe, it, expect, beforeEach } from 'vitest';
 import { render } from '@testing-library/svelte';

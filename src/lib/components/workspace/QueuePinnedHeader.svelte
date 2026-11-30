@@ -1,7 +1,7 @@
 <script lang="ts">
 	import RotateCcw from '@lucide/svelte/icons/rotate-ccw';
-	import StatusBar from '$lib/components/review/StatusBar.svelte';
-	import type { ReviewStatus } from '$lib/review/statusLabels';
+	import StatusBar from '#lib/components/review/StatusBar.svelte';
+	import type { ReviewStatus } from '#lib/review/statusLabels.ts';
 
 	let {
 		loaded,
@@ -11,6 +11,7 @@
 		counts,
 		query = $bindable(''),
 		proposedOnly = $bindable(false),
+		karlTodoOnly = $bindable(false),
 		hasCustomOrder,
 		onResetOrder
 	}: {
@@ -21,6 +22,7 @@
 		counts: Partial<Record<ReviewStatus, number>>;
 		query?: string;
 		proposedOnly?: boolean;
+		karlTodoOnly?: boolean;
 		hasCustomOrder: boolean;
 		onResetOrder: () => void;
 	} = $props();
@@ -59,7 +61,7 @@
 			autocomplete="off"
 			class="w-full rounded-[3px] border border-input bg-white px-2.5 py-1.5 text-[0.8125rem] text-sfds-black placeholder:text-sfds-slate-l3 focus:border-sfds-action focus:ring-1 focus:ring-sfds-action focus:outline-none max-lg:min-h-11"
 		/>
-		<div class="mt-2 flex flex-wrap items-center justify-between gap-2 max-lg:mt-1">
+		<div class="mt-2 flex flex-col items-start gap-1.5 max-lg:mt-1 max-lg:gap-0">
 			<label class="flex items-center gap-2 text-[0.8125rem] text-sfds-black max-lg:min-h-11">
 				<input
 					type="checkbox"
@@ -68,6 +70,19 @@
 				/>
 				Proposed pages only
 			</label>
+			{#if loaded}
+				<label
+					class="flex items-center gap-2 text-[0.8125rem] text-sfds-black max-lg:min-h-11"
+					title="Approved, and not yet marked built in Build in Karl on this device"
+				>
+					<input
+						type="checkbox"
+						bind:checked={karlTodoOnly}
+						class="accent-sfds-action max-lg:size-5"
+					/>
+					Ready for Karl
+				</label>
+			{/if}
 			{#if hasCustomOrder}
 				<button
 					type="button"

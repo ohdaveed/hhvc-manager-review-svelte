@@ -44,9 +44,15 @@ export function isDraftPath(path: string): boolean {
 	return draftIdFrom(path) !== undefined;
 }
 
-export function reviewHrefFor(path: string): `/review/${string}` {
+/**
+ * A pathname for `resolve()` from `$app/paths`, so no leading `/`: in SvelteKit
+ * 3 only route ids start with one, and `resolve` adds the base path back, so
+ * the link still renders as `/review/<slug>`. Every caller passes it through
+ * `resolve`; it is not an href on its own.
+ */
+export function reviewHrefFor(path: string): `review/${string}` {
 	const id = draftIdFrom(path);
-	return id === undefined ? `/review/${path}` : `/review/draft/${id}`;
+	return id === undefined ? `review/${path}` : `review/draft/${id}`;
 }
 
 /**

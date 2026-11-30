@@ -3,7 +3,7 @@
 	import TriangleAlert from '@lucide/svelte/icons/triangle-alert';
 	import CircleHelp from '@lucide/svelte/icons/circle-help';
 	import CircleX from '@lucide/svelte/icons/circle-x';
-	import { STATUS_TEXT, type PlacementStatus } from '$lib/karl/placement';
+	import { STATUS_TEXT, type PlacementStatus } from '#lib/karl/placement.ts';
 
 	/**
 	 * Review-tool annotation, not sf.gov chrome: where this copy lands in Karl.

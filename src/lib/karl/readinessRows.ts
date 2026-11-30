@@ -1,6 +1,6 @@
-import { deriveFieldKey } from '$lib/corpus/fieldKey';
-import { sectionDisplayLabel } from '$lib/corpus/fieldResolver';
-import type { CorpusPage } from '$lib/corpus/fields';
+import { deriveFieldKey } from '#lib/corpus/fieldKey.ts';
+import { sectionDisplayLabel } from '#lib/corpus/fieldResolver.ts';
+import type { CorpusPage } from '#lib/corpus/fields.ts';
 import { PLACEMENT_LABELS, type PagePlacements, type PlacementStatus } from './placement';
 
 export type ReadinessBadge =

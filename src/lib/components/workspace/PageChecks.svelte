@@ -1,17 +1,25 @@
 <script lang="ts">
-	import * as Card from '$lib/components/ui/card/index.js';
-	import { Badge } from '$lib/components/ui/badge/index.js';
+	import * as Card from '#lib/components/ui/card/index.js';
+	import { Badge } from '#lib/components/ui/badge/index.js';
 	import { Check, CircleAlert } from '@lucide/svelte';
-	import { fieldCopy } from '$lib/review/fieldCopy.svelte';
-	import type { PageCheck } from '$lib/stores/reviewState';
+	import { fieldCopy } from '#lib/review/fieldCopy.svelte.ts';
+	import type { PageCheck } from '#lib/stores/reviewState.ts';
 
 	let { pageId }: { pageId?: string } = $props();
 
-	const checks = $derived(Object.entries(fieldCopy.liveRow(pageId)?.page_checks ?? {}));
+	/**
+	 * Checks no longer synced. `readingLevel` was a fixed-Grade-8 Flesch-Kincaid
+	 * guess beside the Analysis panel's ARI score on the page's own target, so
+	 * the tab gave two reading-level verdicts (decision D5). Rows an older sync
+	 * wrote keep it until the next run, which writes `page_checks` whole.
+	 */
+	const RETIRED = new Set(['readingLevel']);
+	const checks = $derived(
+		Object.entries(fieldCopy.liveRow(pageId)?.page_checks ?? {}).filter(([id]) => !RETIRED.has(id))
+	);
 
-	/** Each check's title, written out; `scripts/sync-checks.ts` records these two. */
+	/** Each check's title, written out; `scripts/sync-checks.ts` records this one. */
 	const CHECK_TITLES: Record<string, string> = {
-		readingLevel: 'Reading level',
 		linkTargets: 'Link targets'
 	};
 	/** An unlisted id still reads as words: `someCheck` -> "Some check". */

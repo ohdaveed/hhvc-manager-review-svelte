@@ -5,7 +5,7 @@ let listener: Listener = () => {};
 const getSession = vi.fn();
 
 vi.mock('$app/environment', () => ({ browser: true }));
-vi.mock('$lib/supabase', () => ({
+vi.mock('#lib/supabase.ts', () => ({
 	supabase: {
 		auth: {
 			getSession,

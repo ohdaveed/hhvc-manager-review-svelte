@@ -1,11 +1,11 @@
 <script lang="ts">
-	import { pageStore } from '$lib/stores/pageData.svelte';
-	import { fieldCopy } from '$lib/review/fieldCopy.svelte';
-	import { sessionStore } from '$lib/stores/session.svelte';
+	import { pageStore } from '#lib/stores/pageData.svelte.ts';
+	import { fieldCopy } from '#lib/review/fieldCopy.svelte.ts';
+	import { sessionStore } from '#lib/stores/session.svelte.ts';
 	import MarkdownText from './MarkdownText.svelte';
 	import KarlChip from './KarlChip.svelte';
-	import { sectionKeyOf } from '$lib/corpus/fieldKey';
-	import { outlineContext } from '$lib/karl/outlineContext';
+	import { sectionKeyOf } from '#lib/corpus/fieldKey.ts';
+	import { outlineContext } from '#lib/karl/outlineContext.ts';
 	import { isMockupReadonly } from './mockupReadonly';
 
 	/**
@@ -57,11 +57,13 @@
 
 	// Undefined while the session check is in flight: treat as editable so a
 	// signed-in reviewer never sees the controls flicker out and back.
-	// Never inside a read-only mockup (the Blueprint's), signed in or not.
+	// Never inside a read-only mockup (the Blueprint's), signed in or not, and
+	// never while presenting: Present is the page as SF.gov shows it, so copy is
+	// copy and its links are live (an `<a>` cannot sit inside the select button).
 	const readonly = isMockupReadonly();
-	const editable = $derived(!sessionStore.knownSignedOut && !readonly);
+	const editable = $derived(!sessionStore.knownSignedOut && !readonly && !pageStore.presenting);
 
-	// The Karl outline (see `$lib/karl/outlineContext`). `placement` is undefined
+	// The Karl outline (see `#lib/karl/outlineContext`). `placement` is undefined
 	// when the outline is off, so every attribute below drops away with it.
 	const outline = outlineContext();
 	const placement = $derived(outline?.placements?.fields.get(fieldId));

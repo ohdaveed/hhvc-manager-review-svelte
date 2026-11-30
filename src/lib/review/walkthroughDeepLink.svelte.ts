@@ -15,7 +15,7 @@ import {
  *
  * The layout owns the router: it calls `navigated` from `afterNavigate`,
  * `arm` at the end of the `onMount` that reads the rail state, opens the
- * walkthrough when `takeOpen` says so, and calls `replaceState` when
+ * walkthrough when `takeOpen` says so, and calls a shallow `goto` when
  * `urlIsStale` does. One per mounted layout.
  */
 export class WalkthroughDeepLink {

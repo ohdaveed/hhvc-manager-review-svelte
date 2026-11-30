@@ -7,10 +7,10 @@
  */
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/svelte';
-import type { PageCheck } from '$lib/stores/reviewState';
+import type { PageCheck } from '#lib/stores/reviewState.ts';
 import ReviewPanel from './ReviewPanelHarness.svelte';
 
-vi.mock('$lib/supabase', () => ({
+vi.mock('#lib/supabase.ts', () => ({
 	ensureDevSession: async () => {},
 	supabase: {
 		auth: {
@@ -22,8 +22,8 @@ vi.mock('$lib/supabase', () => ({
 	}
 }));
 
-vi.mock('$lib/stores/reviewState', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/stores/reviewState')>()),
+vi.mock('#lib/stores/reviewState.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/stores/reviewState.ts')>()),
 	updatePageNotes: vi.fn(),
 	updatePageStatus: vi.fn(),
 	addPageToReview: vi.fn()
@@ -33,11 +33,11 @@ const session = vi.hoisted(() => ({
 	signedIn: true as boolean | undefined,
 	knownSignedOut: false
 }));
-vi.mock('$lib/stores/session.svelte', () => ({ sessionStore: session }));
+vi.mock('#lib/stores/session.svelte.ts', () => ({ sessionStore: session }));
 
 const { pagesStore, updatePageNotes, updatePageStatus, addPageToReview } =
-	await import('$lib/stores/reviewState');
-const { pageStore } = await import('$lib/stores/pageData.svelte');
+	await import('#lib/stores/reviewState.ts');
+const { pageStore } = await import('#lib/stores/pageData.svelte.ts');
 const addPage = vi.mocked(addPageToReview);
 const saveNotes = vi.mocked(updatePageNotes);
 const saveStatus = vi.mocked(updatePageStatus);
@@ -126,7 +126,7 @@ describe('ReviewPanel', () => {
 	});
 
 	it('makes each change in the Notes log a way to its field on the page', async () => {
-		const { editsStore } = await import('$lib/stores/reviewState');
+		const { editsStore } = await import('#lib/stores/reviewState.ts');
 		editsStore.set([
 			{
 				id: 'e1',
@@ -156,6 +156,24 @@ describe('ReviewPanel', () => {
 		render(ReviewPanel, { pageData: { id: PATH } });
 		expect(screen.getByRole('heading', { name: 'Page checks' })).toBeTruthy();
 		expect(screen.getByText('Title present')).toBeTruthy();
+	});
+
+	// D5: the Analysis panel owns reading level, so a `readingLevel` an older
+	// sync recorded is not shown as a second verdict.
+	it('does not show a retired readingLevel check', () => {
+		setRow({ readingLevel: { status: 'check', message: 'Grade 9.2, above the target.' } });
+		const { unmount } = render(ReviewPanel, { pageData: { id: PATH } });
+		expect(screen.queryByRole('heading', { name: 'Page checks' })).toBeNull();
+		unmount();
+
+		setRow({
+			readingLevel: { status: 'check', message: 'Grade 9.2, above the target.' },
+			linkTargets: { status: 'pass', message: 'All links resolve.' }
+		});
+		render(ReviewPanel, { pageData: { id: PATH } });
+		expect(screen.getByText('All links resolve.')).toBeTruthy();
+		expect(screen.queryByText('Grade 9.2, above the target.')).toBeNull();
+		expect(screen.queryByText('Reading level')).toBeNull();
 	});
 
 	describe('with no live record', () => {

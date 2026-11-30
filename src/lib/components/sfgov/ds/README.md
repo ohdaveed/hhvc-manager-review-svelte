@@ -25,13 +25,13 @@ them. They are staged, not shipped.
 
 **A mockup page cannot use them, and that is structural rather than pending
 work.** The review canvas renders `src/lib/data/` modules through
-`$lib/components/blocks/*` and the deliberately INERT `$lib/components/sfgov/*`
+`#lib/components/blocks/*` and the deliberately INERT `#lib/components/sfgov/*`
 chrome, where nav items and the search box are `<span>`s because a
 non-functional control exposed as a real one fails the axe gate. These
 components are the opposite by design — real links, a real `<select>`, a real
 `<form>` — so adding or consolidating mockup pages creates no demand for them.
 Demand would have to come from the tool's own non-canvas surfaces, and those are
-shadcn (`$lib/components/ui/**`) everywhere except `/login`.
+shadcn (`#lib/components/ui/**`) everywhere except `/login`.
 
 **Whether to keep the twelve is an open question, not a settled one.** A
 repo-wide audit proposed cutting them on 2026-11-22; the cuts that landed

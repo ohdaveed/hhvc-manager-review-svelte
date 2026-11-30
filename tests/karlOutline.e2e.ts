@@ -108,12 +108,9 @@ const noViolations = async (page: Page) => {
 	).toEqual([]);
 };
 
-/** Turn the outline on the way a keyboard user would, from the panel's Karl tab. */
+/** Turn the outline on the way a keyboard user would, from the toolbar's toggle. */
 async function switchOnByKeyboard(page: Page) {
-	await page.getByRole('tab', { name: 'Karl' }).click();
-	const toggle = page
-		.getByRole('group', { name: 'Karl views' })
-		.getByRole('button', { name: /^Overlay/ });
+	const toggle = page.locator('nav.review-toolbar').getByRole('button', { name: 'Karl overlay' });
 	await expect(toggle).toBeVisible();
 	await toggle.focus();
 	await page.keyboard.press('Space');
@@ -207,8 +204,10 @@ test.describe('Karl outline', () => {
 
 	test('is not offered on an AI-drafted page', async ({ page }) => {
 		await gotoSignedIn(page, `/review/draft/${DRAFT_IDS.ready}`, { drafts: true });
+		const bar = page.locator('nav.review-toolbar');
+		await expect(bar.getByRole('button', { name: 'Build in Karl' })).toHaveCount(0);
+		await expect(bar.getByRole('button', { name: 'Karl overlay' })).toHaveCount(0);
 		await page.getByRole('tab', { name: 'Karl' }).click();
-		await expect(page.getByRole('group', { name: 'Karl views' })).toHaveCount(0);
 		await expect(
 			page.getByRole('button', { name: /^(Start|Resume) the Karl walkthrough$/ })
 		).toBeVisible();

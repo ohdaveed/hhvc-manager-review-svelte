@@ -18,9 +18,9 @@
  * Nothing is stored. Placements are recomputed from the page and its record,
  * so `edits.field_id`, the record fold and the export are untouched.
  */
-import { PROMOTE_PANEL, panelByRawName } from '$lib/legacy-core/karl-blocks.js';
-import { deriveFieldKey, sectionKeyOf } from '$lib/corpus/fieldKey';
-import { extractCopy, type CorpusPage } from '$lib/corpus/fields';
+import { PROMOTE_PANEL, panelByRawName } from '#lib/legacy-core/karl-blocks.js';
+import { deriveFieldKey, sectionKeyOf } from '#lib/corpus/fieldKey.ts';
+import { extractCopy, type CorpusPage } from '#lib/corpus/fields.ts';
 import type { ReviewRecord } from './reviewRecord';
 import { transcriptFor, type Corpus } from './transcript';
 import { formLabel, schemaFor, type FieldRule } from './schema';

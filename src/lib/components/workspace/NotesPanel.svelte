@@ -2,10 +2,10 @@
 	import Check from '@lucide/svelte/icons/check';
 	import Minus from '@lucide/svelte/icons/minus';
 	import Sparkles from '@lucide/svelte/icons/sparkles';
-	import { Textarea } from '$lib/components/ui/textarea/index.js';
-	import { fieldCopy } from '$lib/review/fieldCopy.svelte';
-	import { pageStore } from '$lib/stores/pageData.svelte';
-	import { updatePageNotes } from '$lib/stores/reviewState';
+	import { Textarea } from '#lib/components/ui/textarea/index.js';
+	import { fieldCopy } from '#lib/review/fieldCopy.svelte.ts';
+	import { pageStore } from '#lib/stores/pageData.svelte.ts';
+	import { updatePageNotes } from '#lib/stores/reviewState.ts';
 
 	let {
 		pageData,

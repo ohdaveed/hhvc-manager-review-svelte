@@ -3,20 +3,16 @@
  */
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/svelte';
-import { writable } from 'svelte/store';
 import ReviewError from '../src/routes/review/+error.svelte';
 
-// `+error.svelte` reads the status and message from `$app/stores`' `page`.
-const page = vi.hoisted(() => ({ store: null as unknown }));
-vi.mock('$app/stores', () => ({
-	page: { subscribe: (run: (v: unknown) => void) => (page.store as Store).subscribe(run) }
-}));
-
-type Store = ReturnType<typeof writable<{ status: number; error: { message: string } }>>;
-page.store = writable({ status: 404, error: { message: '' } });
+// `+error.svelte` reads the status and message from `$app/state`'s `page`, a
+// plain object whose properties are read during render.
+const page = vi.hoisted(() => ({ status: 404, error: { message: '' } as { message: string } }));
+vi.mock('$app/state', () => ({ page }));
 
 function renderAt(status: number, message: string) {
-	(page.store as Store).set({ status, error: { message } });
+	page.status = status;
+	page.error = { message };
 	render(ReviewError);
 }
 

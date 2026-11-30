@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { allPages } from '$lib/data/index';
+import { allPages } from '#lib/data/index.ts';
 import { OPEN_QUESTIONS, VERIFIED_FACTS } from './registry';
 import { factsPromptBlock } from './prompt';
 import { findUnverified } from './unverified';

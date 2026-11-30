@@ -15,8 +15,8 @@
  * rules behind them (the save protocol, the caps, what a late answer may
  * touch) are `tests/unsavedChange.test.ts`, with no component.
  *
- * `$lib/ai/generate` and `$lib/stores/reviewState` are mocked, which also keeps
- * `$lib/supabase` -- a `createClient` at module scope -- out of the run.
+ * `#lib/ai/generate` and `$lib/stores/reviewState` are mocked, which also keeps
+ * `#lib/supabase` -- a `createClient` at module scope -- out of the run.
  */
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { render, fireEvent, screen } from '@testing-library/svelte';
@@ -26,7 +26,7 @@ import { pageFieldKey } from '../src/lib/review/fieldCopy';
 import { fieldCopy } from '../src/lib/review/fieldCopy.svelte';
 import { unsavedChange } from '../src/lib/review/unsavedChange.svelte';
 import { hashTextBrowser } from '../src/lib/corpus/hashBrowser';
-import { editsStore, pagesStore, type ReviewPage } from '$lib/stores/reviewState';
+import { editsStore, pagesStore, type ReviewPage } from '#lib/stores/reviewState.ts';
 
 /** Any edit anchor: sha256 hex of the field's base copy (ADR 0001). */
 const ANCHOR = expect.stringMatching(/^[0-9a-f]{64}$/);
@@ -34,8 +34,8 @@ const ANCHOR = expect.stringMatching(/^[0-9a-f]{64}$/);
 const requestGeneration = vi.fn();
 const saveInlineEdit = vi.fn();
 
-vi.mock('$lib/ai/generate', () => ({ requestGeneration: (p: unknown) => requestGeneration(p) }));
-vi.mock('$lib/stores/reviewState', async () => {
+vi.mock('#lib/ai/generate.ts', () => ({ requestGeneration: (p: unknown) => requestGeneration(p) }));
+vi.mock('#lib/stores/reviewState.ts', async () => {
 	const { writable } = await import('svelte/store');
 	return {
 		pagesStore: writable([]),
@@ -44,7 +44,7 @@ vi.mock('$lib/stores/reviewState', async () => {
 	};
 });
 const session = vi.hoisted(() => ({ knownSignedOut: false }));
-vi.mock('$lib/stores/session.svelte', () => ({ sessionStore: session }));
+vi.mock('#lib/stores/session.svelte.ts', () => ({ sessionStore: session }));
 
 const fixture = () => ({
 	id: 'topic-x--about',
@@ -114,13 +114,12 @@ describe('FieldsPanel', () => {
 	it('shows the selection guidance when nothing is selected', () => {
 		render(FieldsPanel, { props: { pageData: fixture() } });
 		expect(screen.queryByRole('heading', { name: 'Karl readiness' })).toBeNull();
+		expect(screen.getByRole('heading', { name: 'Choose the copy to edit' })).toBeTruthy();
 		expect(
-			screen.getByText(
-				'Close this panel, then tap any piece of copy on the page to edit or rewrite it.'
-			)
+			screen.getByText('Close this panel, then tap a heading, paragraph or bullet on the page.')
 		).toBeTruthy();
 		expect(
-			screen.getByText('Click any piece of copy on the page to edit or rewrite it.')
+			screen.getByText('Click a heading, paragraph or bullet on the page. Shift-click to add more.')
 		).toBeTruthy();
 	});
 

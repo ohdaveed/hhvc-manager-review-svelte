@@ -1,9 +1,9 @@
 <script lang="ts">
-	import * as Tabs from '$lib/components/ui/tabs/index.js';
-	import * as ToggleGroup from '$lib/components/ui/toggle-group/index.js';
-	import { Button } from '$lib/components/ui/button/index.js';
+	import * as Tabs from '#lib/components/ui/tabs/index.js';
+	import * as ToggleGroup from '#lib/components/ui/toggle-group/index.js';
+	import { Button } from '#lib/components/ui/button/index.js';
 	import { ChevronsRight } from '@lucide/svelte';
-	import { tick } from 'svelte';
+	import { tick, untrack } from 'svelte';
 	import DecisionFooter from './DecisionFooter.svelte';
 	import NotesPanel from './NotesPanel.svelte';
 	import KarlPanel from './KarlPanel.svelte';
@@ -11,9 +11,9 @@
 	import FieldsPanel from './FieldsPanel.svelte';
 	import RethinkPanel from './RethinkPanel.svelte';
 	import AnalysisPanel from './AnalysisPanel.svelte';
-	import { pageStore } from '$lib/stores/pageData.svelte';
-	import { fieldCopy } from '$lib/review/fieldCopy.svelte';
-	import type { PageCheck } from '$lib/stores/reviewState';
+	import { pageStore } from '#lib/stores/pageData.svelte.ts';
+	import { fieldCopy } from '#lib/review/fieldCopy.svelte.ts';
+	import type { PageCheck } from '#lib/stores/reviewState.ts';
 
 	let {
 		pageData,
@@ -61,6 +61,32 @@
 				tool = 'fields';
 			}
 		}
+	});
+
+	// "Edit with AI" (toolbar, `E`, palette): Fix > Fields, and the cursor where
+	// the next thing to do is -- the rewrite instruction once copy is selected,
+	// otherwise the prompt that says how to select it.
+	$effect(() => {
+		void pageStore.aiEditRequest;
+		if (!untrack(() => pageStore.takeAiEditRequest())) return;
+		activeTab = 'fix';
+		tool = 'fields';
+		void tick().then(() => {
+			const target =
+				pageStore.selectedFieldIds.length > 0
+					? document.querySelector<HTMLElement>(
+							'#reviewWorkspace [aria-label="Rewrite instruction"]'
+						)
+					: document.getElementById('fields-empty');
+			target?.focus();
+		});
+	});
+
+	$effect(() => {
+		void pageStore.rethinkRequest;
+		if (!untrack(() => pageStore.takeRethinkRequest())) return;
+		activeTab = 'fix';
+		tool = 'rethink';
 	});
 
 	// Selecting a section is a request to work on it, so the panel follows.

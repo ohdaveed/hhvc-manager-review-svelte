@@ -2,16 +2,16 @@
 	import ChevronDown from '@lucide/svelte/icons/chevron-down';
 	import { tick } from 'svelte';
 	import { SvelteSet } from 'svelte/reactivity';
-	import { Button } from '$lib/components/ui/button/index.js';
-	import { isDraftPath } from '$lib/corpus/draftPath';
-	import { pageTitleFor } from '$lib/corpus/pageTitle';
-	import { filterPages, type StatusFilter } from '$lib/landing/filter';
-	import { groupPaths } from '$lib/landing/groups';
-	import { STATUS_LABELS } from '$lib/review/statusLabels';
-	import { draftsStore, isStaleDraft } from '$lib/stores/draftPages';
-	import { fieldCopy } from '$lib/review/fieldCopy.svelte';
-	import { pageStore } from '$lib/stores/pageData.svelte';
-	import { pagesStore, QUEUE_STATUS_ORDER } from '$lib/stores/reviewState';
+	import { Button } from '#lib/components/ui/button/index.js';
+	import { isDraftPath } from '#lib/corpus/draftPath.ts';
+	import { pageTitleFor } from '#lib/corpus/pageTitle.ts';
+	import { filterPages, type StatusFilter } from '#lib/landing/filter.ts';
+	import { groupPaths } from '#lib/landing/groups.ts';
+	import { STATUS_LABELS } from '#lib/review/statusLabels.ts';
+	import { draftsStore, isStaleDraft } from '#lib/stores/draftPages.ts';
+	import { fieldCopy } from '#lib/review/fieldCopy.svelte.ts';
+	import { pageStore } from '#lib/stores/pageData.svelte.ts';
+	import { pagesStore, QUEUE_STATUS_ORDER } from '#lib/stores/reviewState.ts';
 	import AllPagesFilters from './AllPagesFilters.svelte';
 	import AllPagesRowList from './AllPagesRowList.svelte';
 

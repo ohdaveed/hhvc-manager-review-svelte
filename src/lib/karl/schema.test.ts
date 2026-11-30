@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { panelsFor } from '$lib/legacy-core/karl-blocks.js';
+import { panelsFor } from '#lib/legacy-core/karl-blocks.js';
 import { SCHEMA_TYPES, declaredRules, requiredToSave, schemaFor } from './schema';
 
 type Row = { rawName: string; order: number };

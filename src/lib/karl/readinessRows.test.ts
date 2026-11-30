@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { pagesByKey } from '$lib/data';
+import { pagesByKey } from '#lib/data/index.ts';
 import { placementsFor } from './placement';
 import { buildReadinessSummary } from './readinessRows';
 
