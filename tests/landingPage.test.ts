@@ -359,8 +359,10 @@ describe('landing page', () => {
 		render(Page);
 		const list = within(await screen.findByRole('region', { name: 'All pages' }));
 		await list.findByRole('link', { name: /^About vector control/ });
-		// A fresh review: no Notes or Karl column, no column header row, nothing to mark.
-		expect(list.queryByText('Decision')).toBeNull();
+		// A fresh review: the column labels name Page, Template and Decision, and
+		// there is no Notes or Karl column, so nothing to label or mark for either.
+		expect(list.getByText('Decision')).toBeTruthy();
+		expect(list.queryByText('Karl')).toBeNull();
 		expect(list.queryByText('Note')).toBeNull();
 		expect(list.queryByRole('link', { name: /^Karl walkthrough/ })).toBeNull();
 
@@ -369,6 +371,7 @@ describe('landing page', () => {
 			row('topic-x--report', 'needs-review')
 		]);
 		expect(await list.findByText('Note')).toBeTruthy();
+		expect(list.getByText('Karl')).toBeTruthy();
 		expect(list.getByRole('link', { name: 'Karl walkthrough: About vector control' })).toBeTruthy();
 		expect(list.queryByRole('link', { name: 'Karl walkthrough: Report a problem' })).toBeNull();
 	});

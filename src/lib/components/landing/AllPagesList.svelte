@@ -393,6 +393,24 @@
 				<p role="status" class="text-slate-800">{emptyMessage}</p>
 				<Button variant="outline" onclick={clearAll}>Clear search and filters</Button>
 			</div>
+		{:else}
+			<!-- Column labels for the eye, only where the rows are columns (`@3xl`).
+			     Quiet on purpose: small secondary text on white, no band, so they
+			     name the columns without competing with the theme headings. Each
+			     row's link already carries its template and decision in its name,
+			     so these are hidden from the accessibility tree rather than read
+			     as a stray line. A Karl label only once the column exists. -->
+			<div
+				aria-hidden="true"
+				class="hidden gap-4 border-t border-sfds-grey-l2 px-4 pt-2.5 pb-2 text-[0.75rem] leading-4 font-semibold text-slate-700 sm:px-5 @3xl:grid {columns}"
+			>
+				<span>Page</span>
+				<span>Template</span>
+				{#if hasReview}
+					<span>Decision</span>
+					{#if karlColumn}<span>Karl</span>{/if}
+				{/if}
+			</div>
 		{/if}
 
 		{#each visibleState.visible as section (section.id)}
