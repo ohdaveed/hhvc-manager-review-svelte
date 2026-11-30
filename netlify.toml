@@ -4,6 +4,10 @@
 	# overrode them with npm.
 	command = "bun run build"
 	publish = "build"
+	# Skip a PRODUCTION build whose commits change only tests, docs, plans or
+	# tooling: each production deploy costs 15 credits, previews cost none.
+	# Exit 0 skips, 1 builds; the script builds whenever it is unsure.
+	ignore = "bash ./scripts/netlify-ignore.sh"
 
 [build.environment]
 	# vite@8 requires ^20.19.0 || >=22.12.0; match the local toolchain.

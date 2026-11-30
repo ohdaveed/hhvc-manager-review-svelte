@@ -200,6 +200,14 @@ elif [ -z "$served" ]; then
 	fail "published commit — $SITE_URL/_app/version.json served no version"
 elif [ "$served" = "$expected" ]; then
 	pass "published commit is ${served:0:7}"
+# netlify.toml skips production builds that change nothing the build reads, so
+# main can move ahead of the published commit while serving the same site.
+# Both commits have to be local to compare; a clone that is behind falls
+# through to the failure below rather than guessing.
+elif git cat-file -e "$served^{commit}" 2>/dev/null &&
+	git cat-file -e "$expected^{commit}" 2>/dev/null &&
+	bash "$(dirname "$0")/netlify-ignore.sh" "$served" "$expected"; then
+	pass "published commit is ${served:0:7}; main (${expected:0:7}) differs only in paths the build skips"
 else
 	fail "published commit is ${served:0:7}, expected ${expected:0:7} — the deploy is not what main says"
 fi
