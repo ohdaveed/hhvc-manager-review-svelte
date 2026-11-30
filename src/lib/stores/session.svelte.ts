@@ -1,4 +1,4 @@
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import type { Session } from '@supabase/supabase-js';
 import { ensureDevSession, supabase } from '$lib/supabase';
 

@@ -99,17 +99,12 @@ export default defineConfig({
 				runes: ({ filename }) =>
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
-			env: {
-				publicPrefix: 'SVELTE_PUBLIC_'
-			},
 			version: {
 				name: buildCommit()
 			},
-			experimental: {
-				instrumentation: {
-					server: true
-				}
-			},
+			// No `env.publicPrefix`: SvelteKit 3 reads variables by name from
+			// src/env.ts. No `experimental.instrumentation`: server instrumentation
+			// now loads whenever src/instrumentation.server.ts exists.
 			adapter: adapter()
 		}),
 		svelteTesting()

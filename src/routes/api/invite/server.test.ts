@@ -14,13 +14,20 @@ const createClient = vi.fn(() => ({ auth: { getUser, admin: { generateLink } } }
 vi.mock('@supabase/supabase-js', () => ({ createClient }));
 
 /**
- * Mutable on purpose. `$env/dynamic/private` is read at request time, not at
- * module scope, so a test can take the key away without resetting modules.
+ * Mutable on purpose. The key is read at request time, not at module scope,
+ * and the mock below exposes it through a getter, so a test can take it away
+ * without resetting modules.
  */
 const privateEnv: Record<string, string | undefined> = {
 	SUPABASE_SERVICE_ROLE_KEY: 'test-service-key'
 };
-vi.mock('$env/dynamic/private', () => ({ env: privateEnv }));
+// Getters, not values: `$app/env/private` exports named bindings, and these
+// tests set and clear a key between cases.
+vi.mock('$app/env/private', () => ({
+	get SUPABASE_SERVICE_ROLE_KEY() {
+		return privateEnv.SUPABASE_SERVICE_ROLE_KEY;
+	}
+}));
 
 const { POST } = await import('./+server');
 

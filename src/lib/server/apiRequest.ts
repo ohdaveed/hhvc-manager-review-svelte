@@ -1,6 +1,6 @@
-import { env } from '$env/dynamic/private';
+import { SUPABASE_SERVICE_ROLE_KEY } from '$app/env/private';
 // svelte-doctor-ignore-next-line no-public-env-secrets -- Supabase anon key is intentionally public (RLS-protected)
-import { SVELTE_PUBLIC_SUPABASE_ANON_KEY, SVELTE_PUBLIC_SUPABASE_URL } from '$env/static/public';
+import { SVELTE_PUBLIC_SUPABASE_ANON_KEY, SVELTE_PUBLIC_SUPABASE_URL } from '$app/env/public';
 import { error } from '@sveltejs/kit';
 import { createClient, type SupabaseClient, type User } from '@supabase/supabase-js';
 
@@ -101,7 +101,7 @@ export function isPlainObject(value: unknown): value is Record<string, unknown> 
  */
 export function serviceRoleClient(caller: User): SupabaseClient {
 	if (!caller?.id) throw error(401, 'Unauthorized');
-	const serviceRoleKey = env.SUPABASE_SERVICE_ROLE_KEY;
+	const serviceRoleKey = SUPABASE_SERVICE_ROLE_KEY;
 	if (!serviceRoleKey) {
 		throw error(500, 'SUPABASE_SERVICE_ROLE_KEY is not set for this deploy context');
 	}

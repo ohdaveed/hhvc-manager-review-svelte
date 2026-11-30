@@ -2,8 +2,26 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { pagesByKey } from '$lib/data';
 
 const env: Record<string, string | undefined> = {};
-vi.mock('$env/dynamic/private', () => ({ env }));
-vi.mock('$env/static/public', () => ({
+// Getters, not values: `$app/env/private` exports named bindings, and these
+// tests set and clear a key between cases.
+vi.mock('$app/env/private', () => ({
+	get SUPABASE_SERVICE_ROLE_KEY() {
+		return env.SUPABASE_SERVICE_ROLE_KEY;
+	},
+	get GEMINI_API_KEY() {
+		return env.GEMINI_API_KEY;
+	},
+	get GEMINI_MODEL() {
+		return env.GEMINI_MODEL;
+	},
+	get GEMINI_BASE_URL() {
+		return env.GEMINI_BASE_URL;
+	},
+	get GEMINI_THINKING_LEVEL() {
+		return env.GEMINI_THINKING_LEVEL;
+	}
+}));
+vi.mock('$app/env/public', () => ({
 	SVELTE_PUBLIC_SUPABASE_URL: 'https://placeholder.supabase.co',
 	SVELTE_PUBLIC_SUPABASE_ANON_KEY: 'anon'
 }));
