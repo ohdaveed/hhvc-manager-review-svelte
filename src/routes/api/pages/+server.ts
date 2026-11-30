@@ -1,4 +1,4 @@
-import { error, json } from '@sveltejs/kit';
+import { error } from '@sveltejs/kit';
 import { draftPathFor, MAX_DESCRIPTION_CHARS } from '#lib/corpus/draftPath.ts';
 import { allPages } from '#lib/data/index.ts';
 import { routableId } from '#lib/corpus/pageId.ts';
@@ -110,7 +110,7 @@ export async function POST({ request }) {
 			throw pageError;
 		}
 
-		return json({ id, path, title, state: 'drafting' }, { status: 201 });
+		return Response.json({ id, path, title, state: 'drafting' }, { status: 201 });
 	} catch (err) {
 		rethrowHttpError(err, 'Draft create failed');
 	}
@@ -177,7 +177,7 @@ export async function PUT({ request }) {
 			.single();
 		if (readError) throw readError;
 
-		return json(row);
+		return Response.json(row);
 	} catch (err) {
 		rethrowHttpError(err, 'Page add failed');
 	}
@@ -254,7 +254,7 @@ export async function PATCH({ request }) {
 		if (updateError) throw updateError;
 		if (!data || data.length === 0) throw error(404, 'No such draft');
 
-		return json({ ok: true });
+		return Response.json({ ok: true });
 	} catch (err) {
 		rethrowHttpError(err, 'Draft update failed');
 	}

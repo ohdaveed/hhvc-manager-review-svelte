@@ -1,4 +1,4 @@
-import { error, json } from '@sveltejs/kit';
+import { error } from '@sveltejs/kit';
 import { isConfigured, ModelOutputError, ProviderHttpError } from '#lib/server/ai/gemini.ts';
 import {
 	generateContent,
@@ -82,7 +82,7 @@ export async function POST({ request }) {
 		if (!isConfigured()) throw error(501, NOT_CONFIGURED);
 		const signal = request.signal;
 		try {
-			return json(
+			return Response.json(
 				await generatePageSuggestions({
 					page: suggestionsParsed.data.page,
 					sectionKey: suggestionsParsed.data.sectionKey,
@@ -103,10 +103,12 @@ export async function POST({ request }) {
 	const input = parsed.data;
 	try {
 		if (input.task === 'content') {
-			return json(await generateContent({ prompt: input.prompt, page: input.page, signal }));
+			return Response.json(
+				await generateContent({ prompt: input.prompt, page: input.page, signal })
+			);
 		}
 		if (input.task === 'rewrite-field') {
-			return json(
+			return Response.json(
 				await generateRewrite({
 					fieldText: input.fieldText,
 					instruction: input.instruction,
