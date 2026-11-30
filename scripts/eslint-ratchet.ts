@@ -29,7 +29,22 @@ const BASELINE = 2;
 
 type EslintFileResult = { filePath: string; errorCount: number };
 
-const run = spawnSync('bunx', ['eslint', '.', '-f', 'json'], {
+// Cached, because a cold run is the slowest gate in CI (38s measured on #328).
+// `content`, not the default `metadata`: CI restores the cache onto a fresh
+// checkout, where every mtime is new, so a metadata cache would miss on every
+// file. The cache stores each file's results, errors included, and ESLint
+// drops it when the config changes, so the count is the same either way.
+// pr.yml persists the directory between runs; under node_modules so nothing
+// new needs ignoring.
+const CACHE = [
+	'--cache',
+	'--cache-strategy',
+	'content',
+	'--cache-location',
+	'node_modules/.cache/eslint/'
+];
+
+const run = spawnSync('bunx', ['eslint', '.', '-f', 'json', ...CACHE], {
 	encoding: 'utf-8',
 	maxBuffer: 64 * 1024 * 1024
 });

@@ -792,13 +792,29 @@ function emitSection(context, panel, source, section, index) {
 		// External link"; field map E1). So the heading is the Subsection's
 		// Title, and the intro prose is NOT emitted: left unconsumed, the sweep
 		// reports it as U20 rather than this transcript inventing a Text field.
+		// Location's Services panel has the same Subsection shape: on the live
+		// sf.gov/location--san-francisco-city-hall (2026-11-29) each group of
+		// service links sits under its own subsection heading.
 		const subsection =
-			context.type === 'Agency' && (panel.rawName === 'services' || panel.rawName === 'resources');
+			(context.type === 'Agency' &&
+				(panel.rawName === 'services' || panel.rawName === 'resources')) ||
+			(context.type === 'Location' && panel.rawName === 'services');
 		if (subsection && heading.value) {
 			entry.fields.push({ label: 'Subsection — Title', value: String(heading.value) });
 		}
 		emitCardChoices(context, entry, section, index, cardClass);
-		if (scope === 'all' && !subsection) emitSectionProse(context, entry, section, index, {});
+		// A Topic's Services and Resources blocks carry a Title of their own (the
+		// live sf.gov/topics--healthy-housing-conditions titles each one), unlike
+		// a Related panel, so a Topic block keeps its heading.
+		const titledBlock = context.type === 'Topic' && panel.rawName === 'content_fields';
+		if (scope === 'all' && !subsection)
+			emitSectionProse(
+				context,
+				entry,
+				section,
+				index,
+				titledBlock ? { heading: heading.value } : {}
+			);
 		context.transcript.entries.push(entry);
 		return;
 	}

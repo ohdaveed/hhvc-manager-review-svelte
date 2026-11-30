@@ -61,6 +61,7 @@ export const ehOffice = {
 			karl: 'Maps to the Services panel. Location has its own services field, like Agency — the field map calls that out specifically, which is why this is a Services section rather than more Body copy.',
 			kind: 'body',
 			component: 'services',
+			cardClass: 'inherits',
 			cards: [
 				{ title: 'Make a public records request', target: 'publicRecords' },
 				{ title: 'Pay your annual Healthy Housing fee for apartment buildings', target: 'payFee' },

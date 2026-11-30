@@ -69,8 +69,9 @@ export const languageGuides = {
 		},
 		{
 			heading: 'Related pages',
-			karl: 'Maps to the Custom section or to Related, depending on how Digital Services renders a card group here. Cards publish the destination page’s own title.',
+			karl: 'Resource Collection has no Related field, so this maps to a second Body → Resources → "Resource section" item (Title = "Related pages"), the same shape as property-owner-responsibilities-hhvc. Cards publish the destination page’s own title and nothing else.',
 			kind: 'body',
+			cardClass: 'title-only',
 			cards: [
 				{ title: 'Healthy housing conditions', target: 'healthyHousingTopic' },
 				{ title: 'Learn what Healthy Housing and Vector Control can inspect', target: 'scopeInfo' },

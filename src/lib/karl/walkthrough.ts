@@ -25,6 +25,7 @@ import { KARL_NAV, panelByRawName } from '$lib/legacy-core/karl-blocks.js';
 import type { ReviewRecord } from './reviewRecord';
 import { transcriptFor, transcriptMarkdown, type Corpus } from './transcript';
 import { requiredToSave } from './schema';
+import { inheritedTargetOf } from './inheritedCards';
 
 /* eslint-disable-next-line @typescript-eslint/no-explicit-any --
    the legacy Karl modules are untyped JS, so this is the boundary where their
@@ -41,10 +42,23 @@ const panelFor = (type: string, rawName: string): KarlPanel =>
 /** One saved edit that no longer answers its base copy (ADR 0001). */
 export type StaleEdit =
 	| { kind: 'expired'; fieldId: string; accepted: string; base: string }
-	| { kind: 'orphaned'; fieldId: string; accepted: string };
+	| {
+			kind: 'orphaned';
+			fieldId: string;
+			accepted: string;
+			/** Title of the page an inherited card's words now come from (D2). */
+			linkedPage?: string;
+	  };
 
-/** The record's expired and orphaned edits, expired first, each by field id. */
-function staleEditsOf(record: ReviewRecord | null): StaleEdit[] {
+/**
+ * The record's expired and orphaned edits, expired first, each by field id. An
+ * orphaned edit on an inherited card names the page its words now come from.
+ */
+function staleEditsOf(
+	record: ReviewRecord | null,
+	page: AnyEntry = {},
+	pages: Corpus = {}
+): StaleEdit[] {
 	if (!record) return [];
 	const byId = (a: [string, unknown], b: [string, unknown]) => a[0].localeCompare(b[0]);
 	return [
@@ -53,7 +67,13 @@ function staleEditsOf(record: ReviewRecord | null): StaleEdit[] {
 			.map(([fieldId, e]): StaleEdit => ({ kind: 'expired', fieldId, ...e })),
 		...Object.entries(record.orphaned ?? {})
 			.sort(byId)
-			.map(([fieldId, accepted]): StaleEdit => ({ kind: 'orphaned', fieldId, accepted }))
+			.map(([fieldId, accepted]): StaleEdit => {
+				const target = inheritedTargetOf(page, fieldId);
+				const title = target ? (pages as Record<string, { title?: unknown }>)[target]?.title : null;
+				return typeof title === 'string'
+					? { kind: 'orphaned', fieldId, accepted, linkedPage: title }
+					: { kind: 'orphaned', fieldId, accepted };
+			})
 	];
 }
 
@@ -81,6 +101,11 @@ export function staleEditsMarkdown(stale: StaleEdit[]): string {
 			lines.push(`- **Expired** \`${e.fieldId}\` — the base copy changed after this was saved.`);
 			lines.push(`  - Saved wording: ${e.accepted}`);
 			lines.push(`  - Base copy now: ${e.base}`);
+		} else if (e.linkedPage) {
+			lines.push(
+				`- **Orphaned** \`${e.fieldId}\` — this card's words come from the linked page "${e.linkedPage}". Change them there.`
+			);
+			lines.push(`  - Saved wording: ${e.accepted}`);
 		} else {
 			lines.push(`- **Orphaned** \`${e.fieldId}\` — this field is no longer on the page.`);
 			lines.push(`  - Saved wording: ${e.accepted}`);
@@ -366,7 +391,7 @@ export function buildWalkthrough(
 	record: ReviewRecord | null = null
 ): Walkthrough {
 	const transcript = transcriptFor(page, record, pages);
-	const stale = staleEditsOf(record);
+	const stale = staleEditsOf(record, page, pages);
 	const type = String(transcript.type ?? '');
 	const entries: AnyEntry[] = Array.isArray(transcript.entries) ? transcript.entries : [];
 

@@ -54,9 +54,18 @@ const fixture = {
 			heading: 'Resources',
 			fieldKey: deriveFieldKey({ heading: 'Resources' }, 3),
 			cards: [{ title: 'Outside help', url: 'https://example.org/help' }]
+		},
+		{
+			// Karl publishes the linked page's own words for these cards, so they
+			// render that page's title, read-only, under a provenance note.
+			heading: 'Next steps',
+			cardClass: 'inherits',
+			fieldKey: deriveFieldKey({ heading: 'Next steps' }, 4),
+			cards: [{ title: 'Stale words of our own', target: INTERNAL_KEY }]
 		}
 	]
 };
+const linkedTitle = (pagesByKey as Record<string, { title: string }>)[INTERNAL_KEY].title;
 
 const renderPage = () => render(Page, { props: { page: structuredClone(fixture) } });
 const anchorNamed = (container: HTMLElement, text: string) =>
@@ -133,6 +142,14 @@ describe('Present', () => {
 		expect(details!.open).toBe(true);
 	});
 
+	it('links an inherited card by the linked page’s title and drops the review note', () => {
+		const { container } = renderPage();
+		const link = anchorNamed(container, linkedTitle);
+		expect(link?.getAttribute('href')).toBe(`/review/${internalSlug}`);
+		expect(container.textContent).not.toContain('Stale words of our own');
+		expect(container.textContent).not.toContain('From the linked page');
+	});
+
 	it('leaves other sections alone', () => {
 		const { container } = renderPage();
 		expect(container.querySelectorAll('details')).toHaveLength(1);
@@ -143,7 +160,10 @@ describe('outside Present (the review)', () => {
 	it('keeps copy editable, links inert and the accordion open', () => {
 		const { container } = renderPage();
 		expect(container.querySelectorAll('button.edit-target').length).toBeGreaterThan(0);
-		expect(container.querySelectorAll('a[href]')).toHaveLength(0);
+		// The one anchor is the inherited card's note, which is review chrome.
+		const anchors = [...container.querySelectorAll('a[href]')].map((a) => a.textContent?.trim());
+		expect(anchors).toEqual(['From the linked page']);
+		expect(anchorNamed(container, linkedTitle)).toBeUndefined();
 		expect(container.querySelector('details')).toBeNull();
 		expect(container.textContent).toContain('Tips for renters.');
 	});

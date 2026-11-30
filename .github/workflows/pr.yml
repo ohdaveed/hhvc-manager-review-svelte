@@ -4,6 +4,14 @@ name: PR
 # gates until now, so this mirrors `bun run verify` — but as discrete steps
 # rather than the script, because verify/ hides output in $TMPDIR and that log
 # does not survive the runner.
+#
+# Also on push to `main`, after every merge. Ruleset `main: require CI` is not
+# `strict` (turned off 2026-11-29, so a green PR merges without first catching
+# up with `main` and re-running), which means the merge commit is NOT the tree
+# a PR's run tested: two PRs green on their own can break `main` together. This
+# run is how that shows up. It gates nothing -- the merge already happened --
+# and it is also what saves the caches PRs restore, since a PR can read caches
+# only from its own ref and from `main`.
 on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
@@ -30,15 +38,31 @@ env:
   SVELTE_PUBLIC_SUPABASE_ANON_KEY: ci-placeholder-anon-key
 
 jobs:
-  # The blocking gate. Both steps were verified green before this file landed.
-  test:
-    name: test & build
+  # The blocking gate is `test & build` at the bottom of this group: three jobs
+  # that run side by side and one that reports them under the name the ruleset
+  # requires. They were one job, 169s end to end on #328, whose unit tests
+  # (68s) and eslint (38s) ran one after the other.
+  checks:
+    name: lint & ratchets
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - uses: ./.github/actions/setup
+
+      # scripts/eslint-ratchet.ts runs eslint with `--cache`. Keyed per commit
+      # so every run saves what it learned; restore-keys pick up the newest
+      # cache for the same lockfile and config, from this PR or from `main`
+      # (this workflow's post-merge run). A miss only costs the cold run it
+      # replaced.
+      - name: Cache eslint results
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: node_modules/.cache/eslint
+          key: ${{ runner.os }}-eslint-${{ hashFiles('bun.lock', 'eslint.config.js') }}-${{ github.sha }}
+          restore-keys: |
+            ${{ runner.os }}-eslint-${{ hashFiles('bun.lock', 'eslint.config.js') }}-
 
       # Blocking. Unlike prettier/eslint/svelte-check it has no baseline --
       # it reported zero problems when added -- so there is nothing to ratchet
@@ -111,8 +135,26 @@ jobs:
       - name: Check corpus lock
         run: bun run corpus:check
 
+  unit:
+    name: unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: ./.github/actions/setup
+
       - name: Unit tests
         run: bun run test:unit -- --run
+
+  build:
+    name: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: ./.github/actions/setup
 
       - name: Production build
         run: bun run build
@@ -120,8 +162,9 @@ jobs:
       # The same scan `bun run verify` runs locally, repeated here because the
       # local one lives in a lefthook pre-commit job -- skippable with
       # --no-verify, absent from a non-shell git client, and absent from a
-      # worktree where the hook cannot run. `main` is protected by this job's
-      # name, so a gate that is not in this job does not guard the branch.
+      # worktree where the hook cannot run. `main` is protected by the name
+      # `test & build`, so a gate in no job that aggregator needs does not
+      # guard the branch.
       #
       # Sourcemaps are included deliberately: code behind `import.meta.env.DEV`
       # is tree-shaken out of the `.js` and survives verbatim in a map's
@@ -134,6 +177,27 @@ jobs:
             echo "server-only value(s) in the published bundle:"; echo "$leaked"; exit 1
           fi
           echo "clean"
+
+  # Aggregator so ruleset `main: require CI` still sees a single `test & build`
+  # check, as `e2e` does below. It must fail on anything but success in every
+  # job it needs: `always()` is what lets it run, and report, when one failed.
+  test:
+    name: test & build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    needs: [checks, unit, build]
+    if: always() && !cancelled()
+    steps:
+      - name: Check job results
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          bad=$(printf '%s\n' "$RESULTS" | tr ' ' '\n' | grep -vx success || true)
+          if [ -n "$bad" ]; then
+            echo "A job this gate needs did not pass: $RESULTS"
+            exit 1
+          fi
+          echo "lint & ratchets, unit tests and build all passed."
 
   # Sharded E2E: splits Playwright tests across 4 parallel runners.
   e2e-shard:

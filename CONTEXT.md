@@ -170,6 +170,34 @@ _Avoid_: orphan (reserved for edits whose field id no longer resolves)
 documentation leaves unsettled or contradicts.
 _Avoid_: unknown, gray
 
+**Card class** — whose words Karl publishes for a section's cards. **Authored**:
+the card's own words. **Inherits**: the linked page's title and description, so
+an internal card's own text never publishes (an external link keeps its own).
+**Title-only**: the linked page's title and nothing else. **Undecided**: nobody
+has said yet, and the transcript flags it rather than guessing.
+_Avoid_: unknown (reserved sense of Unconfirmed), card type
+
+**Inherited card** — a card in an inherits or title-only section that links to
+another page in the corpus. Its words belong to the page it links to, not to the
+page it sits on, so it is not a field there: changing what it says means
+editing the linked page. It shows the linked page's copy as recorded, and its
+words are judged for reading level and plain language on the linked page only.
+
 **Karl outline** — the view of a mockup page that marks each section with its
 placement and status. Shown on top of the rendered page, not instead of it.
 _Avoid_: overlay (reserved for accepted edits), Karl tags
+
+## Comprehension
+
+**Reading target** — the grade level a page declares it is written for. A range
+such as Grade 4–6 is met only at or below its upper bound.
+
+**Reading level** — the grade a page's copy actually reads at, measured one way
+across the whole tool, so two views of the same page never give two grades.
+
+**Plain-language finding** — one of the city's plain-language standards that a
+page's copy fails, with the copy that fails it. Its severity is **must fix**,
+which the corpus may not gain more of, or **advice**, which never blocks
+anything. Neither is a placement status: a page can be placed and still have a
+must-fix finding.
+_Avoid_: needs a fix (reserved for placement), error, violation

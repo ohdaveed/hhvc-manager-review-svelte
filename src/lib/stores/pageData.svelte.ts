@@ -5,6 +5,7 @@ import { routableId } from '$lib/corpus/pageId';
 import { resolveField } from '$lib/corpus/fieldResolver';
 import { extractCopy, type CopyMap, type CorpusPage } from '$lib/corpus/fields';
 import { pageFieldKey } from '$lib/corpus/overlay';
+import { inheritedFieldIds } from '$lib/karl/inheritedCards';
 import { hydrateMockup, type EditLike } from './applySavedEdits';
 import {
 	isChanged,
@@ -295,7 +296,13 @@ class PageStore {
 
 	/** Records `page` as its id's base. Every place a page is (re)built calls this. */
 	private captureBase(page: Page) {
-		this.baseCopy[page.id] = extractCopy(page as CorpusPage);
+		// An inherited card's words belong to the page it links to, so they are
+		// not fields here: an edit saved against one has no base copy on this
+		// page and reads as orphaned. `extractCopy` itself keeps them, because the
+		// corpus lock hashes it and a `cardClass` change must not move a hash.
+		const copy = extractCopy(page as CorpusPage);
+		for (const id of inheritedFieldIds(page)) delete copy[id];
+		this.baseCopy[page.id] = copy;
 		this.basePages[page.id] = structuredClone($state.snapshot(page)) as Page;
 	}
 
