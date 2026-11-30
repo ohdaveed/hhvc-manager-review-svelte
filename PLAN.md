@@ -36,7 +36,7 @@
 
 ### Decisions for the owner (the tasks that wait on each are named)
 
-- **D1. Gate or advise.** Recommended: Task 4 runs as a ratchet. It fails when a page gets harder to read or gains a plain-language error, and does not fail on today's 20 over-target pages. Warnings never gate. Alternative: no CI gate, panel only, in which case Task 4 is dropped.
+- **D1. Gate or advise. DECIDED 2026-11-29: ratchet in CI.** Task 4 runs as a ratchet. It fails when a page gets harder to read or gains a plain-language error, and does not fail on today's 20 over-target pages. Warnings never gate. Alternative: no CI gate, panel only, in which case Task 4 is dropped.
 - **D2. Inherited cards in the mockup.** `card-inheritance.js` calls this a design question. Recommended: render them as Karl will (Task 6). This is the gap where a manager approves copy that renders differently on the live site.
 - **D3. `cardClass` for the 14 undecided card sections.** This is a content decision: 9 on `topics--healthy-housing-conditions`, plus one each on `property-owner-responsibilities-hhvc`, `mosquito-control-program`, `location/environmental-health-office`, `resource/guides-in-other-languages` and `report/healthy-housing-inspections-annual-summary`. Task 5 does not guess them.
 - **D4. `reading-target-match` in the panel.** Recommended: leave it out. It judges the declared target against a per-type table and fails 31 pages, which would put a second reading-level verdict beside the ARI card.
@@ -72,7 +72,7 @@
       - Each check lists up to 5 offenders. An offender with a field id gets an Inspect button that calls `pageStore.highlightTarget('field', fieldId)`.
       Time `plainLanguageFindings` on the longest page and record the number in this box.
       Verify with Playwright screenshots of one Transaction page and one Report page, with a clean console, and confirm `tests/accessibility.e2e.ts` is still green.
-- [ ] **Task 4. Corpus comprehension ratchet (waits on D1).** Add `src/lib/analysis/corpusComprehension.test.ts` and `__fixtures__/comprehensionBaseline.json`, shaped `{ readingOverTarget: { [slug]: ariScore }, plainLanguageErrors: { [slug]: checkId[] } }`. It fails both ways:
+- [ ] **Task 4. Corpus comprehension ratchet (D1: ratchet).** Add `src/lib/analysis/corpusComprehension.test.ts` and `__fixtures__/comprehensionBaseline.json`, shaped `{ readingOverTarget: { [slug]: ariScore }, plainLanguageErrors: { [slug]: checkId[] } }`. It fails both ways:
       - A page over its target that is missing from the fixture, or scores above its recorded value, fails.
       - A fixture page that now scores lower, or meets its target, fails with "lower the baseline" or "remove it".
       - The plain-language error set must equal the fixture exactly.
