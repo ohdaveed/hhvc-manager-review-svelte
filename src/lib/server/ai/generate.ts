@@ -1,5 +1,5 @@
 import { pagesByKey } from '$lib/data';
-import * as gemini from './gemini';
+import { NAME as GEMINI_NAME, generateObject } from './gemini';
 import {
 	buildContentSystemPrompt,
 	buildContentUserPrompt,
@@ -80,7 +80,7 @@ function addUsage(total: Usage, next: Usage | undefined): Usage {
 	return total;
 }
 
-type Generated = Awaited<ReturnType<typeof gemini.generateObject>>;
+type Generated = Awaited<ReturnType<typeof generateObject>>;
 
 /**
  * The shared loop. `validate` judges one draft; `previous` picks what the
@@ -119,7 +119,7 @@ async function generateValidated({
 		const retry = generated ? { issues, previousDraft: previous(generated.object) } : undefined;
 		let next: Generated;
 		try {
-			next = await gemini.generateObject({
+			next = await generateObject({
 				system,
 				userPrompt: userPrompt(retry),
 				jsonSchema,
@@ -144,7 +144,7 @@ async function generateValidated({
 
 	return {
 		task,
-		provider: gemini.NAME,
+		provider: GEMINI_NAME,
 		model: generated!.model,
 		attempts,
 		valid: issues.length === 0,

@@ -154,4 +154,46 @@ describe('WalkthroughDrawer', () => {
 			/Empty|Choose|Blocking/
 		);
 	});
+
+	it('previews a value’s Markdown as formatted text, and still copies it raw', async () => {
+		const raw = 'The team:\n\n- **Inspectors** visit homes.\n- **Staff** answer questions.';
+		const md = step(1, {
+			uiLabel: 'Text',
+			rawName: 'text',
+			values: [{ label: 'Text', value: raw }]
+		});
+		render(WalkthroughDrawer, { walkthrough: { ...walkthrough, steps: [md] }, pageId });
+		const card = screen.getByRole('group', { name: 'Text' });
+		expect([...card.querySelectorAll('li strong')].map((b) => b.textContent)).toEqual([
+			'Inspectors',
+			'Staff'
+		]);
+		expect(card.textContent).not.toContain('**');
+		await fireEvent.click(screen.getByRole('button', { name: 'Copy only' }));
+		expect(writeText).toHaveBeenCalledWith(raw);
+	});
+
+	it('names a page-level gap by its section heading, and shows a path that names nothing raw', () => {
+		const page = pageStore.pages.find((p) =>
+			(p.sections as { heading?: unknown }[] | undefined)?.some(
+				(s) => typeof s.heading === 'string'
+			)
+		)!;
+		const i = (page.sections as { heading?: unknown }[]).findIndex(
+			(s) => typeof s.heading === 'string'
+		);
+		const heading = String((page.sections as { heading: string }[])[i].heading).trim();
+		const gaps = [
+			{ path: `sections.${i}.cards`, reason: 'It isn’t settled.', kind: 'flag' },
+			{ path: 'nowhere.field', reason: 'No panel takes it.', kind: 'unmapped' }
+		];
+		render(WalkthroughDrawer, {
+			walkthrough: { ...walkthrough, gaps } as Walkthrough,
+			pageId: page.id
+		});
+		expect(screen.getByText(`“${heading}” — It isn’t settled.`)).toBeTruthy();
+		const raw = screen.getByText('nowhere.field');
+		expect(raw.tagName).toBe('CODE');
+		expect(screen.queryByText(/sections\.\d+\.cards/)).toBeNull();
+	});
 });

@@ -57,6 +57,7 @@ export const findHotelRecords = {
 			heading: 'Related pages',
 			karl: 'Maps to the related panel: repeatable field "Page *" with a "Choose a page" button. Resolved schema gap: related has no custom title/text per item.',
 			kind: 'placement',
+			cardClass: 'title-only',
 			cards: [
 				{
 					title: 'Find complaints and inspection records',

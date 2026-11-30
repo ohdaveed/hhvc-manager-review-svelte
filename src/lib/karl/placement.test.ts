@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { pagesByKey } from '$lib/data/index';
-import { outlineSummary, placementsFor, plainReason, worstOf } from './placement';
+import {
+	PLACEMENT_LABELS,
+	STATUS_TEXT,
+	outlineSummary,
+	placementsFor,
+	plainReason,
+	worstOf
+} from './placement';
 import type { ReviewRecord } from './reviewRecord';
 import { toStorePage } from '$lib/stores/pageData.svelte';
 import { copyAsRecorded } from '$lib/corpus/overlay';
@@ -25,7 +32,7 @@ const of = (key: string, record: ReviewRecord | null = null) =>
 	placementsFor(copyAsRecorded(page(key), editsOf(record)), record, pagesByKey);
 const record = (over: Partial<ReviewRecord>): ReviewRecord => ({
 	section_edits: {},
-	decision: 'Needs review',
+	decision: 'Undecided',
 	...over
 });
 const statusOf = (p: ReturnType<typeof of>, id: string) => p.fields.get(id)?.status;
@@ -149,7 +156,9 @@ describe('what happens after you report (Information pilot)', () => {
 		const g = gap('afterReport');
 		const s = g.sections.get('how-a-report-moves-through-the-city');
 		expect(s?.status).toBe('unplaced');
-		expect(s?.reasons[0]).toBe('Steps on an Information page.');
+		expect(s?.reasons[0]).toBe(
+			'Steps on an Information page have no place in Karl: Information has no What to do container.'
+		);
 		expect(statusOf(g, 'sections.how-a-report-moves-through-the-city.heading')).toBe('unplaced');
 		const tray = g.unplaced.find((u) => u.subject.includes('How a report moves'));
 		expect(tray?.fieldIds[0]).toBe('sections.how-a-report-moves-through-the-city.heading');
@@ -406,6 +415,94 @@ describe('Step by step', () => {
 	});
 });
 
+describe('step count', () => {
+	const steps = (n: number) => Array.from({ length: n }, (_, i) => ({ title: `Step ${i + 1}` }));
+	const stepPage = (...counts: number[]) =>
+		placementsFor(
+			{
+				type: 'Step by step',
+				title: 'Do the thing',
+				sections: counts.map((n, i) => ({ heading: `Part ${i + 1}`, steps: steps(n) }))
+			} as never,
+			null,
+			pagesByKey
+		);
+
+	it('is judged once, and the section reason reads that judgement', () => {
+		const p = of('stepPestReport');
+		expect(p.stepCount).toEqual({ count: 6, limit: 15, target: 5, verdict: 'over-target' });
+		expect(stepPage(5).stepCount?.verdict).toBe('within');
+		expect(stepPage(16).stepCount?.verdict).toBe('over-limit');
+	});
+
+	it('says both that the limit is broken and that the aim is missed, in that order', () => {
+		const s = stepPage(16).sections.get('part-1');
+		expect(s?.status).toBe('needs-fix');
+		expect(s?.reasons).toEqual([
+			'This page has 16 steps; Karl allows up to 15.',
+			'This page has 16 steps; Karl suggests aiming for no more than 5.'
+		]);
+	});
+
+	// Karl's limit is on the page. Counting each section alone let two sections
+	// of eight steps pass here while the Analysis tab, which counted the page,
+	// called the same page over the limit.
+	it('counts the page, not the section: two sections of eight are sixteen steps', () => {
+		const p = stepPage(8, 8);
+		expect(p.stepCount).toEqual({ count: 16, limit: 15, target: 5, verdict: 'over-limit' });
+		for (const key of ['part-1', 'part-2']) {
+			expect(p.sections.get(key)?.status, key).toBe('needs-fix');
+			expect(p.sections.get(key)?.reasons, key).toContain(
+				'This page has 16 steps; Karl allows up to 15.'
+			);
+		}
+	});
+
+	it('is null where Karl limits no steps: a Transaction’s What to do', () => {
+		expect(of('rodentsReport').stepCount).toBeNull();
+	});
+});
+
+describe('status labels', () => {
+	// The visible wording on each surface, pinned. The chip and the readiness
+	// badge were three different words apart until the 2026-11-29 copy review
+	// settled them (F079, F080); this keeps them agreed.
+	it('keeps every surface’s wording', () => {
+		expect(PLACEMENT_LABELS).toEqual({
+			placed: {
+				chip: 'Goes into Karl',
+				counted: ['goes into Karl', 'go into Karl'],
+				readiness: 'Goes into Karl',
+				spoken: 'goes into Karl'
+			},
+			'needs-fix': {
+				chip: 'Needs a fix',
+				counted: ['needs a fix', 'need a fix'],
+				readiness: 'Needs a fix',
+				spoken: 'needs a fix'
+			},
+			unconfirmed: {
+				chip: 'Karl’s rule unconfirmed',
+				counted: ['unconfirmed', 'unconfirmed'],
+				readiness: 'Karl’s rule unconfirmed',
+				spoken: 'unconfirmed'
+			},
+			unplaced: {
+				chip: 'Won’t carry over to Karl',
+				counted: ['thing won’t carry over to Karl', 'things won’t carry over to Karl'],
+				readiness: 'Won’t carry over to Karl',
+				spoken: 'will not carry over'
+			}
+		});
+	});
+
+	it('gives the chip its wording from the same table', () => {
+		for (const status of ['placed', 'needs-fix', 'unconfirmed', 'unplaced'] as const) {
+			expect(STATUS_TEXT[status]).toBe(PLACEMENT_LABELS[status].chip);
+		}
+	});
+});
+
 describe('Topic', () => {
 	const p = of('healthyHousingTopic');
 
@@ -637,7 +734,7 @@ describe('Agency', () => {
 		const g = gap('pestsTopic');
 		const f = g.fields.get('sections.if-you-rent.paragraphs.0');
 		expect(f?.status).toBe('unplaced');
-		expect(f?.reasons[0]).toMatch(/Title and a links list/);
+		expect(f?.reasons[0]).toMatch(/Title and a list of links/);
 		expect(g.sections.get('if-you-rent')?.status).toBe('placed');
 		expect(g.unplaced.map((u) => u.subject)).toEqual([
 			'“Get help with pests, mold, or trash”',
@@ -748,7 +845,7 @@ describe('About us', () => {
 });
 
 // The component checks the Analysis panel used to run itself, now owned by
-// placements (they moved out of karlComponentChecks). One case each.
+// placements. One case each.
 describe('component checks the placements took over', () => {
 	const at = (page: object) => placementsFor(page as never, null, pagesByKey);
 

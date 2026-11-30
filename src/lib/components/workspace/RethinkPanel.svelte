@@ -2,43 +2,49 @@
 <script lang="ts">
 	/**
 	 * The Rethink tab: AI-generated page suggestions grouped into Plain language,
-	 * Structure, and Code & scope cards, each sendable to Decision notes.
+	 * Structure, and Code & scope cards, each sendable to the page's Notes.
 	 */
-	import { ArrowRight, RotateCw } from '@lucide/svelte';
+	import { RotateCw } from '@lucide/svelte';
 	import { untrack } from 'svelte';
 	import { resolve } from '$app/paths';
 	import { Button } from '$lib/components/ui/button/index.js';
 	import { requestGeneration } from '$lib/ai/generate';
 	import { pageStore, type SuggestionCategory } from '$lib/stores/pageData.svelte';
-	import { pagesStore, updatePageNotes } from '$lib/stores/reviewState';
+	import { fieldCopy } from '$lib/review/fieldCopy.svelte';
+	import { updatePageNotes } from '$lib/stores/reviewState';
 	import { sessionStore } from '$lib/stores/session.svelte';
 
 	let {
 		pageData,
-		active = true,
-		onGoToDecision
+		active = true
 	}: {
 		pageData: unknown;
 		active?: boolean;
-		onGoToDecision?: () => void;
 	} = $props();
 
 	const pageId = $derived((pageData as { id?: string } | undefined)?.id);
 	const sectionKey = $derived(pageStore.selectedSectionKey);
 	const suggestionState = $derived(pageStore.getPageSuggestions(pageId));
-	const liveRecord = $derived($pagesStore.find((p) => p.path === pageId));
+	const liveRecord = $derived(fieldCopy.liveRow(pageId));
 
 	const CATEGORIES: { key: SuggestionCategory; label: string }[] = [
 		{ key: 'plainLanguage', label: 'Plain language' },
 		{ key: 'structure', label: 'Structure' },
-		{ key: 'codeAndScope', label: 'Code & scope' }
+		{ key: 'codeAndScope', label: 'Karl scope' }
 	];
 
 	let controller: AbortController | undefined;
 	let sendingCategory = $state<SuggestionCategory | null>(null);
 	let sendError = $state('');
+	/**
+	 * Pages whose last failure retrying cannot fix: 501 (the assistant is not
+	 * configured) and 413 (the page is too large to send). Try again is hidden
+	 * for those; a timeout or a dead upstream can succeed on a retry.
+	 */
+	let noRetry = $state<Record<string, boolean>>({});
 
 	async function generate(force = false) {
+		// svelte-doctor-ignore-next-line prop-mutation -- boolean guard, not a prop mutation
 		if (!pageId || !pageData || typeof pageData !== 'object') return;
 		if (sessionStore.knownSignedOut) return;
 		const currentState = pageStore.getPageSuggestions(pageId);
@@ -87,6 +93,8 @@
 				}
 				return;
 			}
+			const status = (err as { status?: unknown } | null)?.status;
+			noRetry[requestPageId] = status === 501 || status === 413;
 			pageStore.setPageSuggestions(requestPageId, {
 				status: 'error',
 				message: err instanceof Error ? err.message : 'Could not reach the assistant.'
@@ -127,7 +135,7 @@
 		if (saved) {
 			pageStore.markSuggestionSent(pageId, category);
 		} else {
-			sendError = 'Could not save to Decision notes. Try again.';
+			sendError = 'Could not save to Notes. Try again.';
 		}
 	}
 </script>
@@ -159,14 +167,16 @@
 		{:else if suggestionState.status === 'error'}
 			<div class="rounded-lg border border-sfds-red bg-sfds-red-l1 p-4">
 				<p class="text-xs leading-5 text-sfds-red" role="alert">{suggestionState.message}</p>
-				<Button
-					variant="outline"
-					size="sm"
-					class="mt-3 h-7 bg-background text-xs"
-					onclick={() => generate(true)}
-				>
-					Try again
-				</Button>
+				{#if !(pageId && noRetry[pageId])}
+					<Button
+						variant="outline"
+						size="sm"
+						class="mt-3 h-7 bg-background text-xs"
+						onclick={() => generate(true)}
+					>
+						Try again
+					</Button>
+				{/if}
 			</div>
 		{:else if suggestionState.status === 'idle'}
 			<div class="rounded-lg border border-border bg-background p-4">
@@ -218,9 +228,9 @@
 							{#if sendingCategory === cat.key}
 								Sending…
 							{:else if sent}
-								Sent to Decision notes
+								Sent to Notes
 							{:else}
-								Send to Decision notes
+								Send to Notes
 							{/if}
 						</Button>
 					</div>
@@ -229,7 +239,8 @@
 
 			{#if !liveRecord}
 				<p class="text-xs text-sfds-slate-l3">
-					No review record loaded — open a review session to send suggestions to Decision notes.
+					This page isn’t in the review yet, so suggestions can’t be sent to Notes. Add it to the
+					review first.
 				</p>
 			{/if}
 
@@ -240,19 +251,4 @@
 			{/if}
 		{/if}
 	</div>
-
-	<!-- Only where the decision is somewhere else to go to. In the workspace it
-	     is pinned under the tabs, so there the panel is handed no callback. -->
-	{#if onGoToDecision}
-		<div class="flex-none border-t border-border bg-background px-4 py-3">
-			<button
-				type="button"
-				class="flex w-full items-center justify-between gap-2 text-sm font-semibold text-sfds-black hover:text-sfds-action"
-				onclick={onGoToDecision}
-			>
-				<span>Go to Decision</span>
-				<ArrowRight class="size-4 shrink-0" aria-hidden="true" />
-			</button>
-		</div>
-	{/if}
 </div>

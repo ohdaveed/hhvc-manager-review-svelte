@@ -124,68 +124,10 @@ function panelByRawName(type, rawName) {
 	return panelsFor(type).find((panel) => panel.rawName === rawName) || null;
 }
 
-/** A uiLabel as it should read inside a breadcrumb. The inventory keeps the
- *  document's own label verbatim, including the parenthetical the field map
- *  adds to disambiguate Topic's outer StreamField from the block choice of the
- *  same name — useful in the record, noise in a path an editor follows. */
-function crumbLabel(panel) {
-	return formLabel(panel.uiLabel);
-}
-
 /** A uiLabel as Karl's form shows it: without the field map's trailing note.
  *  The one copy of this rule; `$lib/karl/schema`'s `formLabel` is this. */
 function formLabel(uiLabel) {
 	return uiLabel.replace(/\s*\(.*\)\s*$/, '');
-}
-
-/**
- * The Karl navigation path to one panel, as an editor clicks it.
- *
- * Every level here is DERIVED from the transcription rather than authored, so
- * the drift guard covers the path as well as the fields:
- *
- * - the parent chain comes from `subPanelOf`, itself asserted against the
- *   field map's `↳` prefix;
- * - a repeated uiLabel is qualified by the nearest preceding panel with a
- *   different label, which is what the form itself shows — Agency's two
- *   "Subsection" panels are told apart by the "Section title 1"/"Section
- *   title 2" heading immediately above each, and panel ORDER is transcribed;
- * - `within` names a block type from the panel's own chooser and is checked
- *   against `blockTypesDoc` by the caller's own test, so it cannot invent a
- *   level either.
- *
- * @param {string} type
- * @param {object|null} panel
- * @param {string} [within] a block type from this panel's chooser
- * @returns {string} e.g. 'Content → Section title 1 → Subsection'
- */
-function breadcrumbFor(type, panel, within) {
-	if (!panel) return '';
-	const panels = panelsFor(type);
-	const chain = [];
-	const seen = new Set([panel.rawName]);
-	let current = panel;
-	while (current.subPanelOf && !seen.has(current.subPanelOf)) {
-		seen.add(current.subPanelOf);
-		const parent = panelByRawName(type, current.subPanelOf);
-		if (!parent) break;
-		chain.unshift(parent);
-		current = parent;
-	}
-	const parts = [];
-	const root = chain[0] || panel;
-	if (panels.filter((entry) => entry.uiLabel === root.uiLabel).length > 1) {
-		const index = panels.indexOf(root);
-		for (let i = index - 1; i >= 0; i -= 1) {
-			if (panels[i].uiLabel !== root.uiLabel) {
-				parts.push(crumbLabel(panels[i]));
-				break;
-			}
-		}
-	}
-	parts.push(...chain.map(crumbLabel), crumbLabel(panel));
-	if (within) parts.push(within);
-	return ['Content', ...parts].join(' → ');
 }
 
 /**
@@ -289,82 +231,6 @@ const PROMOTE_PANEL = {
 		}
 	]
 };
-
-/**
- * The unresolved register, as SHAPE RULES rather than as a list of page keys.
- *
- * A path allowlist was rejected: it would let a newly authored section inherit
- * an old exemption just by landing at the same index, which is precisely the
- * case the ratchet exists to catch. Closing a register entry upstream therefore
- * means deleting its rule here, and every section it covered fails until it is
- * mapped — which is the behaviour wanted, since a closed entry means a
- * destination now exists.
- *
- * `docLine` cites the row in docs/karl-export-field-map.md's "Unresolved
- * register" that documents the decision this rule defers to.
- */
-const UNRESOLVED = [
-	{
-		id: 'U1',
-		shape: 'section-button-outside-step',
-		docLine: 836,
-		reason:
-			"Section-level buttons outside a step. Transaction's only Button link slot sits inside a what_to_do Section, and Report's only inside the Spotlight. Blocked on a Digital Services decision."
-	},
-	{
-		id: 'U3',
-		shape: 'information-steps',
-		docLine: 838,
-		reason:
-			'Steps on an Information page. Information has no what_to_do-style container. Karl’s Step by step type fits the steps exactly but has no page-level cost and no things_to_know, so retyping would drop whatToKnow entirely. Blocked on a content decision.'
-	},
-	{
-		id: 'U5',
-		shape: 'topic-related',
-		docLine: 840,
-		reason:
-			'A Related panel on a Topic page. Topic has no `related` field, confirmed at E1. Either the panel moves into content_fields as a Resources block, or the page drops it. Blocked on a content decision.'
-	},
-	{
-		id: 'U20',
-		shape: 'agency-subsection-paragraphs',
-		docLine: 855,
-		reason:
-			'Intro paragraphs on an Agency Services/Resources section. The Subsection carries a single optional Title and a links list — there is no description field, so the paragraph has nowhere to go. This is U4’s shape measured on Agency rather than Topic, and it needs the same answer. Blocked on a Digital Services decision.'
-	},
-	// U21 is one register entry over three shapes rather than three entries: the
-	// gap is a property of the type, so the same open question lands under a
-	// different name on each of the three types that have it. Splitting it would
-	// suggest three decisions where there is one.
-	{
-		id: 'U21',
-		shape: 'campaign-page-summary',
-		docLine: 856,
-		reason:
-			'Campaign has no page `description` field, and both Campaign pages declare a summary the mockup renders under the title. `about_campaign` is an About SECTION rather than a page description, so folding it in is a content decision. Blocked on a content decision.'
-	},
-	{
-		id: 'U21',
-		shape: 'about-us-page-summary',
-		docLine: 856,
-		reason:
-			'About us has no page `description` field — its whole Content tab is four panels — and `aboutHhvcTeam` declares a summary. Blocked on a content decision.'
-	},
-	{
-		id: 'U21',
-		shape: 'report-page-summary',
-		docLine: 856,
-		reason:
-			'Report has no page `description` field, and `article11Guide` declares a summary. Blocked on a content decision.'
-	},
-	{
-		id: 'U22',
-		shape: 'information-page-contact',
-		docLine: 857,
-		reason:
-			'Information has no Contact us panel — `get_help` is Transaction’s, and the `Contact` block belongs to Campaign and Agency — yet two Information pages carry `contact`. Blocked on a content decision.'
-	}
-];
 
 const KARL_PANELS = {
 	Transaction: [
@@ -2243,8 +2109,6 @@ export {
 	KARL_NAV,
 	KARL_FLAGS,
 	PROMOTE_PANEL,
-	UNRESOLVED,
-	breadcrumbFor,
 	formLabel,
 	matchesSection,
 	panelByRawName,

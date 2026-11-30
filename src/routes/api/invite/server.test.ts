@@ -84,6 +84,28 @@ describe('POST /api/invite', () => {
 		expect(generateLink).not.toHaveBeenCalled();
 	});
 
+	it('caps the body at 4KB before parsing it', async () => {
+		const oversized = { email: `${'a'.repeat(4 * 1024)}@sfgov.org` };
+
+		await expect(POST(buildEvent(AUTHED, oversized) as never)).rejects.toMatchObject({
+			status: 413
+		});
+		// Anon client only: the cap answers before the service-role client exists.
+		expect(createClient).toHaveBeenCalledTimes(1);
+		expect(generateLink).not.toHaveBeenCalled();
+	});
+
+	it.each([
+		['null', null],
+		['an array', ['new@sfgov.org']]
+	])('rejects a body that is %s as a 400, not a crash', async (_label, body) => {
+		await expect(POST(buildEvent(AUTHED, body) as never)).rejects.toMatchObject({
+			status: 400,
+			body: { message: 'Body must be a JSON object' }
+		});
+		expect(generateLink).not.toHaveBeenCalled();
+	});
+
 	/**
 	 * The single most important assertion in this file. A `magiclink` for an
 	 * address that ALREADY has an account returns a link that signs the holder
@@ -213,7 +235,7 @@ describe('POST /api/invite', () => {
 
 		await expect(POST(buildEvent(AUTHED) as never)).rejects.toMatchObject({
 			status: 429,
-			body: { message: expect.stringContaining('shared with sign-in') }
+			body: { message: expect.stringContaining('Too many sign-in and invite links') }
 		});
 	});
 
@@ -225,7 +247,7 @@ describe('POST /api/invite', () => {
 
 		await expect(POST(buildEvent(AUTHED) as never)).rejects.toMatchObject({
 			status: 500,
-			body: { message: expect.stringContaining('misconfigured') }
+			body: { message: expect.stringContaining('Invitations aren’t working') }
 		});
 	});
 

@@ -74,6 +74,7 @@ export const appealNotice = {
 			heading: 'Related pages',
 			karl: 'Maps to the Related panel. Cards publish the destination page’s own title.',
 			kind: 'body',
+			cardClass: 'title-only',
 			cards: [
 				{ title: 'Pay a Healthy Housing citation', target: 'payCitation' },
 				{ title: 'Tenant rights when reporting housing conditions', target: 'tenantRights' }

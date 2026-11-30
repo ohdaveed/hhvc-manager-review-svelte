@@ -23,7 +23,10 @@ const ids = new Set(allPages.map((page) => routableId(page)));
 
 export const load: PageLoad = ({ params }) => {
 	if (!ids.has(params.slug)) {
-		throw error(404, `No mockup page at /review/${params.slug}`);
+		throw error(
+			404,
+			"This page isn't in the review. Pick one from the queue or go back to all pages."
+		);
 	}
 
 	return { slug: params.slug };

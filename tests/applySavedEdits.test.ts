@@ -1,10 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import {
-	applySavedEdits,
-	editKey,
-	hydrateMockup,
-	latestEdits
-} from '../src/lib/stores/applySavedEdits';
+import { applySavedEdits, hydrateMockup } from '../src/lib/stores/applySavedEdits';
+import { latestEdits, pageFieldKey } from '../src/lib/corpus/overlay';
 
 const page = () => ({
 	id: 'topic-x--about',
@@ -102,9 +98,30 @@ describe('applySavedEdits and optimistic rows', () => {
 		expect(p.title).toBe('Original title');
 	});
 
-	it('does not fall back to an older confirmed row while a newer one is in flight', () => {
+	// The overlay is the newest CONFIRMED edit, so during a save it still names
+	// the older row. What keeps that row off the mockup is the unsaved change,
+	// which stays on its field until the save settles.
+	it('holds the older confirmed row off the mockup while the newer one is saving', () => {
 		const p = page();
-		p.title = 'Shown now';
+		p.title = 'Being saved';
+		const heldBack: string[] = [];
+		const n = applySavedEdits(
+			[p],
+			live,
+			[
+				{ ...edit('title', 'Older', '2026-11-26T00:00:00Z'), id: 'row-a' },
+				{ ...edit('title', 'Being saved', '2026-11-26T01:00:00Z'), id: 'temp-1' }
+			],
+			(_pageId, fieldId) => fieldId === 'title',
+			(_pageId, _fieldId, held) => heldBack.push(held.id ?? '')
+		);
+		expect(n).toBe(0);
+		expect(p.title).toBe('Being saved');
+		expect(heldBack).toEqual(['row-a']);
+	});
+
+	it('names the older confirmed row for a field with no unsaved change', () => {
+		const p = page();
 		applySavedEdits(
 			[p],
 			live,
@@ -114,7 +131,7 @@ describe('applySavedEdits and optimistic rows', () => {
 			],
 			never
 		);
-		expect(p.title).toBe('Shown now');
+		expect(p.title).toBe('Older');
 	});
 
 	it('applies the row once the insert returns it under its real id', () => {
@@ -163,8 +180,8 @@ describe('latestEdits', () => {
 			{ ...edit('title', 'Old', '2026-11-26T00:00:00Z'), id: 'row-1' },
 			{ ...edit('title', 'New', '2026-11-26T01:00:00Z'), id: 'row-2' }
 		]);
-		expect(newest.get(editKey('topic-x--about', 'title'))?.id).toBe('row-2');
-		expect(newest.get(editKey('topic-x--about', 'summary'))).toBeUndefined();
+		expect(newest.get(pageFieldKey('topic-x--about', 'title'))?.id).toBe('row-2');
+		expect(newest.get(pageFieldKey('topic-x--about', 'summary'))).toBeUndefined();
 	});
 });
 

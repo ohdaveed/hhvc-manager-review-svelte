@@ -74,7 +74,7 @@ describe('RethinkPanel', () => {
 
 		expect(await screen.findByText('Plain language')).toBeTruthy();
 		expect(screen.getByText('Structure')).toBeTruthy();
-		expect(screen.getByText('Code & scope')).toBeTruthy();
+		expect(screen.getByText('Karl scope')).toBeTruthy();
 		expect(screen.getByText(/Shorten the opening paragraph/)).toBeTruthy();
 		expect(requestGeneration).toHaveBeenCalledTimes(1);
 
@@ -84,11 +84,11 @@ describe('RethinkPanel', () => {
 		expect(requestGeneration).toHaveBeenCalledTimes(1);
 	});
 
-	it('sends a suggestion to Decision notes and marks the card as sent', async () => {
+	it('sends a suggestion to Notes and marks the card as sent', async () => {
 		requestGeneration.mockResolvedValueOnce(sampleReply);
 		render(RethinkPanel, { props: { pageData } });
 
-		const sendButtons = await screen.findAllByRole('button', { name: 'Send to Decision notes' });
+		const sendButtons = await screen.findAllByRole('button', { name: 'Send to Notes' });
 		await fireEvent.click(sendButtons[0]);
 
 		expect(updatePageNotes).toHaveBeenCalledWith(
@@ -96,27 +96,35 @@ describe('RethinkPanel', () => {
 			'Existing note.\n\n[Plain language] Shorten the opening paragraph to two short sentences.'
 		);
 		await waitFor(() => {
-			expect(screen.getByRole('button', { name: 'Sent to Decision notes' })).toBeTruthy();
+			expect(screen.getByRole('button', { name: 'Sent to Notes' })).toBeTruthy();
 		});
 	});
 
 	it('shows an error and allows retrying when generation fails', async () => {
-		requestGeneration.mockRejectedValueOnce(new Error('Generation timed out.'));
+		requestGeneration.mockRejectedValueOnce(
+			new Error('The assistant took too long to answer. Try again.')
+		);
 		render(RethinkPanel, { props: { pageData } });
 
-		expect((await screen.findByRole('alert')).textContent).toContain('Generation timed out.');
+		expect((await screen.findByRole('alert')).textContent).toContain(
+			'The assistant took too long to answer. Try again.'
+		);
 
 		requestGeneration.mockResolvedValueOnce(sampleReply);
 		await fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
 		expect(await screen.findByText('Plain language')).toBeTruthy();
 	});
 
-	it('invokes onGoToDecision from the footer button', async () => {
-		requestGeneration.mockResolvedValueOnce(sampleReply);
-		const onGoToDecision = vi.fn();
-		render(RethinkPanel, { props: { pageData, onGoToDecision } });
+	// Retrying cannot help when the assistant is not configured (501) or the
+	// page is too large to send (413), so those errors offer no Try again.
+	it.each([
+		[501, 'AI assistance is not configured.'],
+		[413, 'This page is too large to send.']
+	])('offers no Try again after a %i', async (status, message) => {
+		requestGeneration.mockRejectedValueOnce(Object.assign(new Error(message), { status }));
+		render(RethinkPanel, { props: { pageData } });
 
-		await fireEvent.click(screen.getByRole('button', { name: /Go to Decision/i }));
-		expect(onGoToDecision).toHaveBeenCalledTimes(1);
+		expect((await screen.findByRole('alert')).textContent).toContain(message);
+		expect(screen.queryByRole('button', { name: 'Try again' })).toBeNull();
 	});
 });

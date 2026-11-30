@@ -104,14 +104,12 @@ describe('landing page', () => {
 		loadReview.mockRejectedValueOnce(new Error('network down'));
 		render(Page);
 
-		expect(await screen.findByText(/your progress didn't load/i)).toBeTruthy();
+		expect(await screen.findByText(/your progress didn’t load/i)).toBeTruthy();
 		expect(screen.queryByText(/loading your progress/i)).toBeNull();
 		expect(warnSpy).toHaveBeenCalledOnce();
 		expect(errorSpy).not.toHaveBeenCalled();
 		// Everything else on the page is unaffected.
-		expect(
-			screen.getByRole('heading', { name: 'Review guide and moving pages into Karl' })
-		).toBeTruthy();
+		expect(screen.getByRole('heading', { name: 'Review guide and Karl walkthrough' })).toBeTruthy();
 		expect(screen.getByRole('region', { name: 'All pages' })).toBeTruthy();
 	});
 
@@ -126,7 +124,7 @@ describe('landing page', () => {
 		await fireEvent.click(retry);
 
 		expect(await findProgress(/1 of 2 decided/i)).toBeTruthy();
-		expect(screen.queryByText(/didn't load/i)).toBeNull();
+		expect(screen.queryByText(/didn’t load/i)).toBeNull();
 		expect(loadReview).toHaveBeenCalledTimes(2);
 	});
 
@@ -230,6 +228,18 @@ describe('landing page', () => {
 		).toBe('/review/draft/abc');
 	});
 
+	it('continues to an unreviewed page once every row is decided', async () => {
+		session.signedIn = true;
+		// 1 of 2 decided: `topic-x--report` has no row, so the count says a page
+		// is left and Continue has to lead to it.
+		pagesStore.set([row('topic-x--about', 'approved')]);
+		render(Page);
+		expect(await screen.findByText(/1 of 2 decided/i)).toBeTruthy();
+		const cont = screen.getByRole('link', { name: /^continue: report a problem/i });
+		expect(cont.getAttribute('href')).toBe('/review/topic-x--report');
+		expect(screen.queryByText(/^Every page.* has a decision/i)).toBeNull();
+	});
+
 	it('counts drafts in the total', async () => {
 		session.signedIn = true;
 		pagesStore.set([row('topic-x--about', 'approved'), row('draft:abc', 'needs-review')]);
@@ -269,7 +279,7 @@ describe('landing page', () => {
 		).toBe('/review/draft/abc');
 	});
 
-	it('keeps a READY draft under Proposed pages, not Other pages', () => {
+	it('keeps a READY draft under AI-drafted pages, not Other pages', () => {
 		session.signedIn = false;
 		pageStore.pages = [
 			...pageStore.pages,
@@ -278,7 +288,7 @@ describe('landing page', () => {
 		render(Page);
 		const link = screen.getByRole('link', { name: /^Report a noisy site/ });
 		expect(link.closest('details')?.querySelector('summary')?.textContent).toMatch(
-			/Proposed pages/
+			/AI-drafted pages/
 		);
 	});
 
@@ -306,10 +316,10 @@ describe('landing page', () => {
 			'About vector control, Approved, About us'
 		);
 		// The Karl column: straight into the walkthrough, through reviewHrefFor.
-		const karl = list.getByRole('link', { name: 'Move to Karl: About vector control' });
+		const karl = list.getByRole('link', { name: 'Karl walkthrough: About vector control' });
 		expect(karl.getAttribute('href')).toBe('/review/topic-x--about?view=walkthrough');
 		// Only approved pages are ready to move.
-		expect(list.queryByRole('link', { name: 'Move to Karl: Report a problem' })).toBeNull();
+		expect(list.queryByRole('link', { name: 'Karl walkthrough: Report a problem' })).toBeNull();
 	});
 
 	it('filters by template, and says which when nothing matches', async () => {
@@ -406,7 +416,7 @@ describe('landing page', () => {
 			render(Page);
 			expect(screen.queryByRole('button', { name: 'Propose a page' })).toBeNull();
 			expect(
-				screen.queryByRole('heading', { name: 'Review guide and moving pages into Karl' })
+				screen.queryByRole('heading', { name: 'Review guide and Karl walkthrough' })
 			).toBeNull();
 		} finally {
 			Object.assign(session, { knownSignedOut: undefined });

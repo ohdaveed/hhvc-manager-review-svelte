@@ -25,12 +25,21 @@
 			<img
 				src="/sfgov/Lockup_CCSF_White.png"
 				alt="City and County of San Francisco"
+				width="2586"
+				height="582"
 				class="footer-lockup"
 			/>
 			<div class="footer-social">
 				{#each social as icon (icon.alt)}
 					<span class="footer-social-icon">
-						<img src={icon.src} alt={icon.alt} class="block h-6 w-6 brightness-0 invert" />
+						<img
+							src={icon.src}
+							alt={icon.alt}
+							width="24"
+							height="24"
+							loading="lazy"
+							class="block h-6 w-6 brightness-0 invert"
+						/>
 					</span>
 				{/each}
 			</div>
@@ -49,8 +58,22 @@
 	</div>
 
 	<div aria-hidden="true" class="flex items-end justify-between overflow-hidden">
-		<img src="/sfgov/Illustration-Left.svg" alt="" class="block h-[92px] w-auto flex-none" />
-		<img src="/sfgov/Illustration-Right.svg" alt="" class="block h-[92px] w-auto flex-none" />
+		<img
+			src="/sfgov/Illustration-Left.svg"
+			alt=""
+			width="384"
+			height="103"
+			loading="lazy"
+			class="block h-[92px] w-auto flex-none"
+		/>
+		<img
+			src="/sfgov/Illustration-Right.svg"
+			alt=""
+			width="344"
+			height="103"
+			loading="lazy"
+			class="block h-[92px] w-auto flex-none"
+		/>
 	</div>
 </footer>
 

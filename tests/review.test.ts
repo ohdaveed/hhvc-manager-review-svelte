@@ -62,6 +62,49 @@ describe('review', () => {
 		expect(review.nextUndecided('c')).toBe('a');
 	});
 
+	it('counts every decided status, not just approved', () => {
+		pagesStore.set([row('a', 'approved'), row('b', 'revise'), row('c', 'blocked'), row('draft:x')]);
+		expect(review.decided).toBe(3);
+		expect(review.total).toBe(4);
+	});
+
+	it('resumes at the first undecided page, and nowhere once all are decided', () => {
+		pagesStore.set([row('a', 'approved'), row('b'), row('c')]);
+		expect(review.resume).toBe('b');
+		pagesStore.set([row('a', 'approved'), row('b', 'revise'), row('c', 'blocked')]);
+		expect(review.resume).toBeUndefined();
+	});
+
+	it('counts an unreviewed page as undecided, after every row', () => {
+		// c has no row: it is in the total, so it is somewhere left to go.
+		pagesStore.set([row('a', 'approved'), row('b')]);
+		expect(review.resume).toBe('b');
+		expect(review.nextUndecided('b')).toBe('c');
+		pagesStore.set([row('a', 'approved'), row('b', 'revise')]);
+		expect(review.decided).toBeLessThan(review.total);
+		expect(review.resume).toBe('c');
+		expect(review.nextUndecided('b')).toBe('c');
+		expect(review.nextUndecided('c')).toBeUndefined();
+	});
+
+	it('never resumes at a retired page', () => {
+		pagesStore.set([row('gone-page'), row('a', 'approved'), row('b', 'approved'), row('c')]);
+		expect(review.resume).toBe('c');
+	});
+
+	it('orders every page a reviewer can open: rows, then unreviewed pages', () => {
+		pagesStore.set([row('b'), row('gone-page'), row('draft:x')]);
+		expect(review.order).toEqual(['b', 'draft:x', 'a', 'c']);
+		expect(review.order).toHaveLength(review.total);
+	});
+
+	it('is corpus order with nothing to resume before a review loads', () => {
+		expect(review.order).toEqual(['a', 'b', 'c']);
+		expect(review.resume).toBeUndefined();
+		expect(review.nextUndecided('a')).toBeUndefined();
+		expect(review.decided).toBe(0);
+	});
+
 	it('tells loaded apart from a corpus-only total', () => {
 		expect(review.loaded).toBe(false);
 		expect(review.total).toBe(3);

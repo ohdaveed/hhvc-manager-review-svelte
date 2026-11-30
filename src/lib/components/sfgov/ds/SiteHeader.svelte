@@ -64,7 +64,7 @@
 
 <header class="ds-header flex flex-wrap items-center gap-4 {className}">
 	<a href={resolve('/')} class="ds-home flex-none">
-		<img src={lockup} alt={lockupAlt} class="ds-lockup block" />
+		<img src={lockup} alt={lockupAlt} width="123" height="38" class="ds-lockup block" />
 	</a>
 
 	{#if nav.length}

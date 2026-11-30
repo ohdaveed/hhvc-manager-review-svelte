@@ -2,7 +2,8 @@ import { writable, get } from 'svelte/store';
 import { supabase, ensureDevSession } from '$lib/supabase';
 import { loadDrafts } from './draftPages';
 import { isDraftPath } from '$lib/corpus/draftPath';
-import { groupPaths } from '$lib/landing/groups';
+import { groupPaths, type QueueSectionOrder } from '$lib/landing/groups';
+import { IN_FLIGHT_PREFIX } from '$lib/corpus/overlay';
 
 // Define the shape of our data
 export type PageCheck = { status: string; message: string };
@@ -58,11 +59,27 @@ export const QUEUE_STATUS_ORDER = [
  * "next" is always the row below the current one on screen. A decision does
  * not change it, because the groups are themes rather than statuses.
  *
- * Empty when no review is loaded; callers fall back to corpus order, which is
- * what the queue lists while browsing signed out.
+ * With no rows it is `unreviewed` alone: when no review is loaded that is every
+ * corpus page in corpus order, which is what the queue lists while browsing
+ * signed out.
+ *
+ * `saved` is the reviewer's own order from dragging rows in the queue
+ * (`pageStore.queueSectionOrder`). Every function here that walks the order
+ * takes it too, so a dragged row is where "next" goes as well as where it is
+ * drawn.
  */
-export function queueOrder(pages: ReviewPage[], unreviewed: readonly string[] = []): string[] {
-	return [...groupPaths(pages.map((p) => p.path)).flatMap((s) => s.paths), ...unreviewed];
+export function queueOrder(
+	pages: ReviewPage[],
+	unreviewed: readonly string[] = [],
+	saved: QueueSectionOrder | null = null
+): string[] {
+	return [
+		...groupPaths(
+			pages.map((p) => p.path),
+			saved
+		).flatMap((s) => s.paths),
+		...unreviewed
+	];
 }
 
 /**
@@ -93,26 +110,98 @@ export function reconcileReview(
 }
 
 /**
+ * The pages with no decision, in `queueOrder`: every `needs-review` row, then
+ * every unreviewed page.
+ *
+ * An unreviewed page counts. It is in `reconcileReview`'s `total` and can
+ * never be in the decided count, so leaving it out here let the progress line
+ * read "3 of 5 decided" beside a resume point that said nothing was left.
+ * Counting it makes the two inseparable: there is an undecided page exactly
+ * when fewer pages are decided than `total`. Opening one offers "Add to
+ * review", which is the work it still needs.
+ *
+ * Empty when the review has no rows. Every corpus page is unreviewed then, but
+ * that is no review loaded (signed out, or none exists), and with no review to
+ * add a page to there is nothing to resume.
+ */
+function undecidedInOrder(
+	pages: ReviewPage[],
+	unreviewed: readonly string[],
+	saved: QueueSectionOrder | null
+): string[] {
+	if (pages.length === 0) return [];
+	const awaiting = new Set(pages.filter((p) => p.status === 'needs-review').map((p) => p.path));
+	return [...queueOrder(pages, [], saved).filter((path) => awaiting.has(path)), ...unreviewed];
+}
+
+/**
  * The page after `current` that still has no decision, so a reviewer can move on
  * without going back to the sidebar.
  *
- * Searches in `queueOrder` -- the order the sidebar renders -- starting after
- * `current` and wrapping round, so it names the next undecided row below the
- * current one on screen. Deciding `current` does not move it, so "next" still
- * means the row that came after it. Never returns `current`; `undefined` once
- * every page has a decision.
+ * Undecided rows first: the next `needs-review` row below `current` in
+ * `queueOrder`, wrapping round to the rows above it. Deciding `current` does
+ * not move it, so "next" still means the row that came after it. Only when no
+ * other row is undecided does it name an unreviewed page -- the one after
+ * `current` if `current` is itself unreviewed, wrapping among them -- so the
+ * unreviewed pages are reached only after every undecided row, as they are for
+ * `resumePath`. A `current` that is not in the order searches from the top.
+ *
+ * Never returns `current`; `undefined` once every other page has a decision,
+ * and when the review has no rows (see `undecidedInOrder`).
  */
-export function nextUndecidedPath(pages: ReviewPage[], current: string): string | undefined {
-	const statusOf = new Map(pages.map((p) => [p.path, p.status]));
-	const order = queueOrder(pages);
+export function nextUndecidedPath(
+	pages: ReviewPage[],
+	current: string,
+	unreviewed: readonly string[] = [],
+	saved: QueueSectionOrder | null = null
+): string | undefined {
+	const undecided = undecidedInOrder(pages, unreviewed, saved);
+	const rows = undecided.slice(0, undecided.length - unreviewed.length);
+	return (
+		firstAfter(queueOrder(pages, [], saved), current, new Set(rows)) ??
+		firstAfter(unreviewed, current, new Set(undecided.slice(rows.length)))
+	);
+}
+
+/** The first of `wanted` after `current` in `order`, wrapping; from the top when `current` is not in it. Never `current`. */
+function firstAfter(
+	order: readonly string[],
+	current: string,
+	wanted: ReadonlySet<string>
+): string | undefined {
 	const start = order.indexOf(current) + 1;
 	for (let i = 0; i < order.length; i++) {
 		const path = order[(start + i) % order.length];
-		if (statusOf.get(path) === 'needs-review' && path !== current) return path;
+		if (wanted.has(path) && path !== current) return path;
 	}
 	return undefined;
 }
 
+/**
+ * Where a reviewer picks the review back up: the first undecided page in
+ * `queueOrder`, from the top. A different question from `nextUndecidedPath`,
+ * which starts below the page a reviewer is on; both answer it over the same
+ * order and the same idea of "undecided" (`undecidedInOrder`). `undefined`
+ * once every page has a decision, and when no review is loaded.
+ */
+export function resumePath(
+	pages: ReviewPage[],
+	unreviewed: readonly string[] = [],
+	saved: QueueSectionOrder | null = null
+): string | undefined {
+	return undecidedInOrder(pages, unreviewed, saved)[0];
+}
+
+/**
+ * The live rows and the live edits of the loaded review.
+ *
+ * NEVER MUTATE EITHER IN PLACE. Every write replaces the array (`set`, or an
+ * `update` that returns a new one) and replaces any row it changes.
+ * `fieldCopy` (`$lib/review/fieldCopy.svelte`) folds the review once and keeps
+ * the fold for as long as these two values are the same objects, so a `push`
+ * or an assignment to a row would leave every reader on a stale fold, silently.
+ * `tests/reviewStoreIdentity.spec.ts` walks the writers.
+ */
 export const pagesStore = writable<ReviewPage[]>([]);
 export const editsStore = writable<Edit[]>([]);
 /**
@@ -134,7 +223,8 @@ export const isOwnEdit = (id: string) => ownEditIds.has(id);
 
 /**
  * Loads all pages for the most recent review and initializes realtime.
- * Call this once from the review layout's onMount.
+ * Called by the `ReviewLoad` instances in `$lib/review/reviewLoad.svelte`
+ * (the review layout's and the landing page's), once per mount.
  * Returns the unsubscribe cleanup function.
  *
  * REJECTS when a query fails, and resolves with a no-op cleanup when no review
@@ -163,7 +253,7 @@ export async function loadReview(): Promise<() => void> {
 		throw new Error('Could not load the review', { cause: reviewsError });
 	}
 	if (!reviews || reviews.length === 0) {
-		console.info('No review visible (signed out, or none exists).');
+		if (import.meta.env.DEV) console.info('No review visible (signed out, or none exists).');
 		return () => {};
 	}
 
@@ -194,8 +284,8 @@ export async function loadReview(): Promise<() => void> {
 	// builds a Karl walkthrough with none of the reviewer's previous edits in it.
 	//
 	// Read `latest_edits`, not `edits`. The view is one row per
-	// (page_id, field_id), which is what this store holds anyway --
-	// saveInlineEdit filters that pair out before appending. Querying the table
+	// (page_id, field_id), the newest, which is all any reader folds to
+	// (`$lib/corpus/overlay`). Querying the table
 	// meant fetching an unbounded append-only history, and PostgREST truncates
 	// at max_rows (1000) without erroring: ascending order plus a
 	// last-write-wins fold made the silently dropped rows the NEWEST ones. See
@@ -391,13 +481,15 @@ export async function updatePageNotes(pageId: string, notes: string): Promise<bo
 }
 
 /**
- * Saves an inline text edit optimistically.
+ * Saves one edit, holding an optimistic row in `editsStore` (id prefixed
+ * `IN_FLIGHT_PREFIX`) until the insert answers.
  *
- * Returns whether the row actually reached the database. Both failure paths
- * below roll the optimistic entry back, and before this returned a boolean they
- * did so silently: `saveAccepted` treated the resolved promise as a save, wrote
- * the rewrite into the corpus and dropped the suggestion, so a reviewer was told
- * an edit was saved that no longer existed anywhere and had no retry path.
+ * Returns whether the row reached the database, and never throws: a refusal, no
+ * session and a thrown client error all answer false, for the caller to keep
+ * the unsaved change and offer a retry. The optimistic row is this function's
+ * alone to manage -- appended beside the field's older rows, swapped for the
+ * confirmed row on success, and taken back by id on every other way out.
+ * `tests/saveInlineEdit.spec.ts` pins each of those.
  */
 export async function saveInlineEdit(
 	pageId: string,
@@ -406,66 +498,104 @@ export async function saveInlineEdit(
 	/** sha256 of the field's base copy as the reviewer saw it -- the edit's anchor. */
 	baseHash: string
 ): Promise<boolean> {
+	// The id the row will have in the database, chosen here: it names the
+	// optimistic row too, so two saves can never share one.
+	const editId = crypto.randomUUID();
 	const optimisticEdit: Edit = {
-		id: 'temp-' + Date.now(),
+		id: IN_FLIGHT_PREFIX + editId,
 		page_id: pageId,
 		field_id: fieldId,
 		new_content: newContent,
 		base_hash: baseHash,
 		created_at: new Date().toISOString()
 	};
+	// Takes back this save's row and nothing else. Restoring a snapshot of the
+	// whole store undid every save that had confirmed since it was taken.
+	const rollBack = () =>
+		editsStore.update((edits) => edits.filter((e) => e.id !== optimisticEdit.id));
 
-	// 1. Optimistic Update
-	const previousEdits = get(editsStore);
-	editsStore.update((edits) => {
-		// Replace if editing the same field ON THIS PAGE, otherwise append. Filtering
-		// on field_id alone dropped other pages' edits for the same field name.
-		const filtered = edits.filter((e) => !(e.page_id === pageId && e.field_id === fieldId));
-		return [...filtered, optimisticEdit];
-	});
-
-	// 2. Background Sync
+	// 2. Background Sync (step 1, the optimistic row, is the first thing in the `try`)
 	// user_id has to be set explicitly, and once was not -- every insert failed
 	// regardless of session. What refuses an unauthored row is now the `edits`
 	// INSERT policy, `WITH CHECK ((select auth.uid()) = user_id)`: NULL = uid()
 	// is NULL rather than true. It used to be the column's own NOT NULL, which
 	// 20260827100000 dropped so that deleting a reviewer nulls their edits
 	// instead of cascading them away.
-	const {
-		data: { user }
-	} = await supabase.auth.getUser();
+	//
+	// `confirmed` is what `finally` goes by: whatever ends this function without
+	// a row from the database -- a refusal, no session, a throw from the client
+	// or from a store subscriber -- takes the optimistic row back, so nothing
+	// can strand it in the store.
+	let confirmed = false;
+	try {
+		// 1. Optimistic Update
+		// Appended, never swapped in for the field's older rows. `edits` is
+		// append-only and every reader folds to the newest row, so an older
+		// confirmed edit stays what the database says until this insert answers.
+		// Removing it here left the field with no saved edit for as long as the
+		// request took. Inside the `try`, because a subscriber can throw on it:
+		// outside, that throw escaped with the row already in the store.
+		editsStore.update((edits) => [...edits, optimisticEdit]);
 
-	if (!user) {
-		console.error('Cannot save edit: no authenticated user.');
-		editsStore.set(previousEdits);
-		return false;
+		const {
+			data: { user }
+		} = await supabase.auth.getUser();
+
+		if (!user) {
+			console.error('Cannot save edit: no authenticated user.');
+			return false;
+		}
+
+		ownEditIds.add(editId);
+		const { data, error } = await supabase
+			.from('edits')
+			.insert({
+				id: editId,
+				page_id: pageId,
+				field_id: fieldId,
+				new_content: newContent,
+				base_hash: baseHash,
+				user_id: user.id
+			})
+			.select()
+			.single();
+
+		if (error) {
+			console.error('Failed to save edit:', error);
+			return false;
+		}
+
+		if (data) {
+			// The optimistic row becomes the confirmed one. The realtime echo of this
+			// insert can arrive before the insert's own answer, and it is filed under
+			// the real id, which the optimistic row never had -- so if the confirmed
+			// row is already here, the optimistic one just leaves.
+			// Set before the store is touched: the row is in the database from here
+			// on. A subscriber that threw during the update below used to land in
+			// `catch` with this still false, report a save that had persisted as
+			// failed, and take back a row the database holds. What this guarantees
+			// is the answer and the store's VALUE. It does not repair the store's
+			// notifications: after a subscriber throws, `svelte/store` leaves its
+			// subscriber queue wedged and later updates notify nobody until reload.
+			confirmed = true;
+			editsStore.update((edits) =>
+				edits.some((e) => e.id === data.id)
+					? edits.filter((e) => e.id !== optimisticEdit.id)
+					: edits.map((e) => (e.id === optimisticEdit.id ? data : e))
+			);
+		}
+		return true;
+	} catch (thrown) {
+		// A throw before the database answered is a save that did not happen,
+		// reported like any other: the caller keeps the unsaved change and offers
+		// a retry. A throw after it -- from a store subscriber -- is not: the edit
+		// is saved, and saying otherwise would invite a second copy of it.
+		console.error(
+			confirmed ? 'Edit saved; a store subscriber threw:' : 'Failed to save edit:',
+			thrown
+		);
+		return confirmed;
+	} finally {
+		if (!confirmed) rollBack();
 	}
-
-	const editId = crypto.randomUUID();
-	ownEditIds.add(editId);
-	const { data, error } = await supabase
-		.from('edits')
-		.insert({
-			id: editId,
-			page_id: pageId,
-			field_id: fieldId,
-			new_content: newContent,
-			base_hash: baseHash,
-			user_id: user.id
-		})
-		.select()
-		.single();
-
-	// 3. Rollback or confirm
-	if (error) {
-		console.error('Failed to save edit:', error);
-		editsStore.set(previousEdits);
-		return false;
-	}
-
-	if (data) {
-		// Swap temporary ID with real database ID
-		editsStore.update((edits) => edits.map((e) => (e.id === optimisticEdit.id ? data : e)));
-	}
-	return true;
 }

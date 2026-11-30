@@ -2,6 +2,8 @@
 	import { tick } from 'svelte';
 	import { pageStore } from '$lib/stores/pageData.svelte';
 	import type { Walkthrough, WalkthroughStep } from '$lib/karl/walkthrough';
+	import WalkthroughStepCard from './WalkthroughStepCard.svelte';
+	import WalkthroughGaps from './WalkthroughGaps.svelte';
 
 	/**
 	 * The Karl rebuild drawer: steps on the left, the mockup beside it.
@@ -44,10 +46,9 @@
 	let announcement = $state('');
 
 	const steps = $derived(walkthrough.steps);
-	const flagGaps = $derived(walkthrough.gaps.filter((g) => g.kind === 'flag'));
-	const unmappedGaps = $derived(walkthrough.gaps.filter((g) => g.kind === 'unmapped'));
 	const index = $derived(Math.min(pageStore.stepIndex, Math.max(steps.length - 1, 0)));
 	const active = $derived(steps[index]);
+	const page = $derived(pageStore.pages.find((p) => p.id === pageId));
 
 	/**
 	 * Focus moves into the drawer on open, onto the active step's card. The
@@ -148,20 +149,6 @@
 	}
 
 	/**
-	 * Split a value label like `Then add an Image block — alt text` into the
-	 * group it belongs to and its own name, so three image values read as one
-	 * "Then add an Image block" heading over File / Alt text / Attribution
-	 * rather than the same prefix three times. Display only: the copy state
-	 * and the accessible name keep the full label.
-	 */
-	function labelParts(label: string): { group: string; name: string } {
-		const at = label.indexOf(' — ');
-		if (at < 0) return { group: '', name: label };
-		const name = label.slice(at + 3);
-		return { group: label.slice(0, at), name: name.charAt(0).toUpperCase() + name.slice(1) };
-	}
-
-	/**
 	 * A row's badge when there is nothing to paste, so an editor can see which
 	 * steps those are without opening each one. Named by what the step asks
 	 * for: a chooser and a gap are not blanks, and calling them "Empty" would
@@ -178,14 +165,6 @@
 	}
 </script>
 
-<!-- A gap's reason is written for the Markdown export, so a field name in it is
-     wrapped in backticks. Shown as text, those backticks reached the reviewer
-     literally; split on them instead, every odd part being code. -->
-{#snippet reasonText(reason: string)}
-	{#each reason.split('`') as part, i (i)}{#if i % 2 === 1}<code>{part}</code
-			>{:else}{part}{/if}{/each}
-{/snippet}
-
 <div class="drawer" aria-label="Karl rebuild steps">
 	<div class="drawer-head">
 		<div class="drawer-head-row">
@@ -197,17 +176,12 @@
 			     animating width relayouts the header each time. -->
 			<div
 				class="drawer-bar-fill"
-				style="transform: scaleX({steps.length ? (index + 1) / steps.length : 0})"
+				style:transform="scaleX({steps.length ? (index + 1) / steps.length : 0})"
 			></div>
 		</div>
 		<!-- Screen-reader-only: the navy bar above shows the title and the copied
 		     count, and repeating both here pushed the step list down. -->
-		<h2 class="sr-only">Rebuild {walkthrough.title} in Karl</h2>
-		<p class="drawer-sub">
-			<!-- Over all steps, not "N of copyableCount": the badged rows are the
-			     rest, so the two numbers and the list agree. -->
-			{walkthrough.copyableCount} of {steps.length} have values to paste
-		</p>
+		<h2 class="sr-only">Karl walkthrough: {walkthrough.title}</h2>
 		<p class="sr-only" aria-live="polite">{announcement}</p>
 	</div>
 
@@ -220,157 +194,17 @@
 				bind:this={() => stepEls[step.id] ?? null, (el) => el && (stepEls[step.id] = el)}
 			>
 				{#if isActive}
-					<div
-						bind:this={cardEl}
-						class="step-card"
-						class:step-card-blocking={step.severity === 'blocking'}
-						class:step-card-advisory={step.severity === 'advisory'}
-						role="group"
-						aria-labelledby={`step-name-${i}`}
-						tabindex="-1"
-					>
-						<!-- One header: the name, then one muted line naming where it goes
-						     in Karl -- the panel to add from the block menu (when the
-						     heading replaced it as the name) and the raw field name. -->
-						<div class="step-card-head">
-							<span
-								class="numeral numeral-active"
-								class:numeral-blocking={step.severity === 'blocking'}>{step.n}</span
-							>
-							<span class="step-card-titles">
-								<span class="step-card-name" id={`step-name-${i}`}
-									>{step.heading ?? step.uiLabel}</span
-								>
-								<span class="step-card-panel"
-									>{#if step.heading}{step.uiLabel} ·
-									{/if}<code>{step.rawName}</code></span
-								>
-							</span>
-						</div>
-
-						<!-- No FLAG hint: the coloured box below says the same thing. -->
-						{#if step.outcome === 'CHOOSE'}
-							<p class="step-hint">A chooser: search Karl for the entry rather than typing it.</p>
-						{/if}
-
-						{#if step.outcome === 'FLAG'}
-							<div
-								class="gap"
-								class:gap-blocking={step.severity === 'blocking'}
-								class:gap-advisory={step.severity === 'advisory'}
-							>
-								<p class="gap-title">
-									{step.severity === 'blocking'
-										? 'Karl requires this and the mockup cannot supply it'
-										: 'Needs a decision, but does not block saving'}
-								</p>
-								{#each step.notes as note, n (n)}
-									<p class="gap-body">{note}</p>
-								{/each}
-							</div>
-						{/if}
-
-						{#if step.choices.length > 0}
-							<div class="choices">
-								<p class="choices-label">Karl asks you to choose</p>
-								<ul class="choices-list">
-									{#each step.choices as choice, c (c)}
-										<!-- The label is what a reviewer types into Karl's page chooser,
-										     so it leads. The corpus key follows only where it differs
-										     from the label, which is the case worth seeing: it means the
-										     target resolved to a page whose title is not its key. -->
-										<li class="choice">
-											{choice.label}
-											{#if choice.pageKey && choice.pageKey !== choice.label}
-												<code class="choice-key">{choice.pageKey}</code>
-											{/if}
-										</li>
-									{/each}
-								</ul>
-							</div>
-						{/if}
-
-						{#each step.values as value, v (v)}
-							{@const part = labelParts(value.label)}
-							{#if part.group && part.group !== labelParts(step.values[v - 1]?.label ?? '').group}
-								<p class="value-group">{part.group}</p>
-							{/if}
-							<div class="value" class:value-in-group={part.group}>
-								<div class="value-strip">
-									<!-- A lone value named like its panel ("Page title" under
-									     "Page title") is the header said again. -->
-									{#if value.label !== step.uiLabel || step.values.length > 1}
-										<span class="value-label">{part.name}</span>
-									{/if}
-									<!-- Kept beside Copy & next: re-copying a value without
-									     advancing is a normal thing to need mid-paste. -->
-									<button
-										type="button"
-										class="value-copy"
-										aria-label={step.values.length > 1 ? `Copy ${value.label}` : undefined}
-										onclick={() => copyValue(step, value.label, value.value)}
-									>
-										{justCopied === `${step.id}:${value.label}`
-											? 'Copied'
-											: step.values.length === 1
-												? 'Copy only'
-												: 'Copy'}
-									</button>
-								</div>
-								<p class="value-text">{value.value}</p>
-							</div>
-						{/each}
-
-						{#if step.links.length > 0}
-							<!-- Not decoration, and not a Copy target. Pasting the markdown
-							     into a Wagtail rich-text field stores the brackets as literal
-							     text, so each link has to be rebuilt with Karl's own Link
-							     tool. The transcript has always said so; the drawer did not. -->
-							<div class="links">
-								<p class="links-label">Rebuild these with Karl's Link tool</p>
-								<ul class="links-list">
-									{#each step.links as link, l (l)}
-										<li class="link">
-											<span class="link-text">“{link.label}”</span>
-											<span class="link-target">{link.representation}</span>
-										</li>
-									{/each}
-								</ul>
-								<p class="links-note">Do not paste the link markup into the field.</p>
-							</div>
-						{/if}
-
-						{#if step.notes.length > 0 && step.outcome !== 'FLAG'}
-							<!-- The prose lives here, collapsed. The header carries the structure. -->
-							<details class="why">
-								<summary>Why this mapping</summary>
-								{#each step.notes as note, n (n)}
-									<p class="why-body">{note}</p>
-								{/each}
-							</details>
-						{/if}
-
-						<!-- One click only where one clipboard write can serve the step.
-						     Title + Text, image file/alt/credit and the like go into
-						     separate Wagtail fields, so those keep a Copy per value. -->
-						<div class="step-actions">
-							{#if step.values.length === 1}
-								<button type="button" class="btn-primary" onclick={() => copyAndNext(step)}>
-									Copy &amp; next →
-								</button>
-							{:else}
-								<button type="button" class="btn-primary" onclick={() => advance(step)}>
-									{step.values.length > 1 ? 'Done · next →' : 'Mark done · next →'}
-								</button>
-							{/if}
-							<button type="button" class="btn-ghost" onclick={() => goTo(index + 1)}>Skip</button>
-						</div>
-						{#if copyFailed === step.id}
-							<p class="copy-failed" role="alert">
-								Couldn’t reach the clipboard. Select the text above and copy it by hand.
-							</p>
-						{/if}
-					</div>
+					<WalkthroughStepCard
+						{step}
+						stepIndex={i}
+						{justCopied}
+						copyFailed={copyFailed === step.id}
+						bind:cardEl
+						onCopyValue={copyValue}
+						onCopyAndNext={copyAndNext}
+						onAdvance={advance}
+						onSkip={goTo}
+					/>
 				{:else}
 					{@const badge = badgeFor(step)}
 					{@const name = step.heading ?? step.uiLabel}
@@ -394,56 +228,16 @@
 			</div>
 		{/each}
 
-		<!-- Two registers, kept apart because they ask for different things. A
-		     flag is work to do before saving; an unmapped finding has nowhere to
-		     be typed at all, and is listed so that content leaving the migration
-		     is visible rather than silently absent. -->
-		{#if flagGaps.length > 0}
-			<div class="gap gap-advisory page-gap">
-				<p class="gap-title">Resolve before saving</p>
-				{#each flagGaps as gap (gap.path)}
-					<p class="gap-body"><code>{gap.path}</code> — {@render reasonText(gap.reason)}</p>
-				{/each}
-			</div>
-		{/if}
-
-		{#if unmappedGaps.length > 0}
-			<div class="gap page-gap gap-unmapped">
-				<p class="gap-title">No Karl field for this content</p>
-				<p class="gap-body gap-lede">
-					Nothing here has a field to be typed into. It is listed rather than dropped, because an
-					absence reads as “there was nothing there”.
-				</p>
-				{#each unmappedGaps as gap (gap.path)}
-					<p class="gap-body"><code>{gap.path}</code> — {@render reasonText(gap.reason)}</p>
-				{/each}
-			</div>
-		{/if}
-
-		<!-- Saved edits that no longer answer their base copy (ADR 0001): settle
-		     these before typing anything into Karl. -->
-		{#if walkthrough.stale.length > 0}
-			<div class="gap gap-advisory page-gap">
-				<p class="gap-title">Saved edits that need a decision</p>
-				{#each walkthrough.stale as edit (edit.fieldId)}
-					<p class="gap-body">
-						<code>{edit.fieldId}</code> —
-						{#if edit.kind === 'expired'}
-							expired: the base copy changed after “{edit.accepted}” was saved. Base copy now: “{edit.base}”.
-						{:else}
-							orphaned: the field is no longer on the page. Saved wording: “{edit.accepted}”.
-						{/if}
-					</p>
-				{/each}
-			</div>
-		{/if}
+		<WalkthroughGaps gaps={walkthrough.gaps} stale={walkthrough.stale} {page} />
 	</div>
 </div>
 
 <style>
 	.drawer {
 		flex: none;
-		width: 440px;
+		/* Never wider than the screen: at 390 a fixed 440px clipped the step
+		   count, the actions and the badges at the right edge. */
+		width: min(440px, 100%);
 		background: #ffffff;
 		border-right: 1px solid var(--sfds-color-grey-l2);
 		box-shadow: 4px 0 12px rgba(12, 20, 100, 0.06);
@@ -494,12 +288,6 @@
 		transition: transform 150ms ease;
 	}
 
-	.drawer-sub {
-		margin: 8px 0 0;
-		font-size: 0.75rem;
-		color: var(--color-sfds-slate-l3);
-	}
-
 	.drawer-list {
 		flex: 1;
 		min-height: 0;
@@ -528,18 +316,6 @@
 		background: #eaf5eb;
 		border-color: #eaf5eb;
 		color: #16651f;
-	}
-
-	.numeral-active {
-		background: var(--color-sfds-action, #495ed4);
-		border-color: var(--color-sfds-action, #495ed4);
-		color: #ffffff;
-	}
-
-	.numeral-blocking {
-		background: #c0392b;
-		border-color: #c0392b;
-		color: #ffffff;
 	}
 
 	.step-row {
@@ -613,356 +389,9 @@
 		gap: 8px;
 	}
 
-	.gap-body code {
-		font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-		font-size: 0.6875rem;
-		color: var(--color-sfds-slate-l3);
-	}
-
 	.step-row-copied {
 		font-size: 0.6875rem;
 		font-weight: 700;
 		color: #16651f;
-	}
-
-	.step-card {
-		display: flex;
-		flex-direction: column;
-		border: 2px solid var(--color-sfds-action, #495ed4);
-		border-radius: 6px;
-		padding: 14px;
-		background: #ffffff;
-		box-shadow:
-			0 2px 4px rgba(12, 20, 100, 0.06),
-			0 4px 12px rgba(12, 20, 100, 0.1);
-	}
-
-	.step-card-blocking {
-		border-color: #c0392b;
-		background: #fff1f0;
-	}
-
-	.step-card-advisory {
-		border-color: #f2c94c;
-		background: #fff7e6;
-	}
-
-	/* Top-aligned: a heading that wraps would otherwise float the numeral
-	   between its lines. */
-	.step-card-head {
-		display: flex;
-		align-items: flex-start;
-		gap: 10px;
-		margin-bottom: 10px;
-	}
-
-	.step-card:focus-visible {
-		outline: 2px solid var(--color-sfds-action, #495ed4);
-		outline-offset: 3px;
-	}
-
-	.step-card-titles {
-		flex: 1;
-		min-width: 0;
-		display: flex;
-		flex-direction: column;
-	}
-
-	.step-card-name {
-		font-size: 0.9375rem;
-		line-height: 1.25rem;
-		font-weight: 700;
-	}
-
-	.step-card-panel {
-		font-size: 0.75rem;
-		color: var(--color-sfds-slate-l3);
-	}
-
-	.step-card-panel code {
-		font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-		font-size: 0.6875rem;
-	}
-
-	.copy-failed {
-		margin: 8px 0 0;
-		font-size: 0.75rem;
-		color: #8f1d15;
-	}
-
-	.step-hint {
-		margin: 0 0 10px;
-		font-size: 0.75rem;
-		line-height: 1.0625rem;
-		color: var(--color-sfds-slate-l3);
-	}
-
-	.gap {
-		border-radius: 4px;
-		padding: 10px 12px;
-		margin-bottom: 8px;
-	}
-
-	.gap-blocking {
-		background: #fff1f0;
-		border-left: 4px solid #c0392b;
-	}
-
-	.gap-advisory {
-		background: #fff7e6;
-		border-left: 4px solid #f2c94c;
-	}
-
-	.page-gap {
-		margin-top: 12px;
-	}
-
-	.gap-title {
-		margin: 0 0 4px;
-		font-size: 0.8125rem;
-		font-weight: 700;
-		color: #8f1d15;
-	}
-
-	.gap-advisory .gap-title {
-		color: #6f4a00;
-	}
-
-	.gap-body {
-		margin: 0 0 4px;
-		font-size: 0.8125rem;
-		line-height: 1.1875rem;
-		color: #8f1d15;
-	}
-
-	.gap-advisory .gap-body {
-		color: #6f4a00;
-	}
-
-	.choices {
-		border: 1px solid #c2c2c2;
-		border-radius: 4px;
-		padding: 10px;
-		margin-bottom: 8px;
-	}
-
-	.choices-label {
-		margin: 0 0 8px;
-		font-size: 0.6875rem;
-		font-weight: 700;
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
-		color: var(--color-sfds-slate-l3);
-	}
-
-	.choices-list {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 6px;
-		margin: 0;
-		padding: 0;
-		list-style: none;
-	}
-
-	/* `min-height`, not `height`. These used to be short because every label
-	   was the string "[object Object]"; a real page title is up to 50
-	   characters and wrapped straight out through the bottom of a fixed 26px
-	   pill. Observed in Chromium at 1600x1000 on the Agency page. */
-	.choice {
-		display: inline-flex;
-		align-items: baseline;
-		gap: 6px;
-		min-height: 26px;
-		padding: 4px 12px;
-		border-radius: 13px;
-		border: 1px solid #c2c2c2;
-		font-size: 0.75rem;
-		line-height: 1.0625rem;
-	}
-
-	.choice-key {
-		flex: none;
-		font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-		font-size: 0.6875rem;
-		color: var(--color-sfds-slate-l3);
-	}
-
-	/* Bordered like .choices rather than coloured like .gap: a link to rebuild
-	   is part of the step's work, not a problem with the page. */
-	.links {
-		border: 1px solid #c2c2c2;
-		border-radius: 4px;
-		padding: 10px;
-		margin-bottom: 8px;
-	}
-
-	.links-label {
-		margin: 0 0 8px;
-		font-size: 0.6875rem;
-		font-weight: 700;
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
-		color: var(--color-sfds-slate-l3);
-	}
-
-	.links-list {
-		display: flex;
-		flex-direction: column;
-		gap: 6px;
-		margin: 0;
-		padding: 0;
-		list-style: none;
-	}
-
-	.link {
-		display: flex;
-		flex-direction: column;
-		gap: 2px;
-		font-size: 0.75rem;
-		line-height: 1.0625rem;
-	}
-
-	.link-text {
-		font-weight: 600;
-	}
-
-	.link-target {
-		font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-		font-size: 0.6875rem;
-		color: var(--color-sfds-slate-l3);
-	}
-
-	.links-note {
-		margin: 8px 0 0;
-		font-size: 0.6875rem;
-		color: var(--color-sfds-slate-l3);
-	}
-
-	/* Grey, not amber: there is nothing here for the reviewer to fix, so
-	   colouring it like a flag would send them looking for an action. */
-	.gap-unmapped {
-		background: var(--sfds-color-grey-l3, #f4f4f4);
-		border-left: 4px solid #c2c2c2;
-	}
-
-	.gap-unmapped .gap-title,
-	.gap-unmapped .gap-body {
-		color: var(--sfds-color-black, #1c1c1c);
-	}
-
-	.gap-lede {
-		color: var(--color-sfds-slate-l3);
-	}
-
-	.gap-unmapped .gap-lede {
-		color: var(--color-sfds-slate-l3);
-	}
-
-	/* Values are the content, so they carry the least chrome: a small
-	   sentence-case label with Copy beside it, then the text on a light panel.
-	   The bordered box, grey strip and uppercase tracking each value used to
-	   get made five values read as five forms. */
-	.value {
-		margin-bottom: 12px;
-	}
-
-	.value-group {
-		margin: 4px 0 6px;
-		font-size: 0.8125rem;
-		font-weight: 700;
-	}
-
-	.value-in-group {
-		padding-left: 10px;
-		border-left: 2px solid var(--sfds-color-grey-l2);
-	}
-
-	.value-strip {
-		display: flex;
-		align-items: center;
-		gap: 8px;
-		margin-bottom: 4px;
-	}
-
-	.value-label {
-		font-size: 0.75rem;
-		font-weight: 600;
-		color: var(--color-sfds-slate-l3);
-	}
-
-	.value-copy {
-		margin-left: auto;
-		flex: none;
-		height: 24px;
-		padding: 0 10px;
-		border: 1px solid var(--color-sfds-action, #495ed4);
-		border-radius: 6px;
-		background: #ffffff;
-		color: var(--color-sfds-action, #495ed4);
-		font-size: 0.75rem;
-		font-weight: 600;
-		cursor: pointer;
-	}
-
-	/* `pre-line`: the text arrives with its paragraph breaks and one bullet per
-	   line, and collapsing them ran a whole list into a single paragraph.
-	   `anywhere`: an image credit carries a bare URL, which did not wrap and
-	   gave the whole step list a sideways scrollbar (bed-bugs page, step 9).
-	   Both display only -- Copy still writes the value exactly as it is. */
-	.value-text {
-		white-space: pre-line;
-		overflow-wrap: anywhere;
-		margin: 0;
-		padding: 8px 10px;
-		border-radius: 4px;
-		background: #f7f7f7;
-		font-size: 0.8125rem;
-		line-height: 1.25rem;
-	}
-
-	.why {
-		margin-bottom: 8px;
-	}
-
-	.why summary {
-		font-size: 0.8125rem;
-		font-weight: 600;
-		color: var(--color-sfds-action, #495ed4);
-		cursor: pointer;
-	}
-
-	.why-body {
-		margin: 6px 0 0;
-		font-size: 0.75rem;
-		line-height: 1.125rem;
-		color: var(--color-sfds-slate-l3);
-	}
-
-	.step-actions {
-		display: flex;
-		gap: 8px;
-	}
-
-	.btn-primary {
-		flex: 1;
-		height: 34px;
-		border: 0;
-		border-radius: 6px;
-		background: var(--color-sfds-action, #495ed4);
-		color: #ffffff;
-		font-size: 0.8125rem;
-		font-weight: 600;
-		cursor: pointer;
-	}
-
-	.btn-ghost {
-		flex: none;
-		height: 34px;
-		padding: 0 12px;
-		border: 1px solid #c2c2c2;
-		border-radius: 6px;
-		background: #ffffff;
-		font-size: 0.8125rem;
-		cursor: pointer;
 	}
 </style>

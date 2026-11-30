@@ -8,6 +8,21 @@
  * `corpus/fields.ts` (which hashes it). Two copies would be free to drift, and
  * a drifted key silently files edits under an id nothing reads.
  */
+/**
+ * The section key a field id is filed under, or `undefined` for a page-level
+ * field (`title`, `whatToKnow.cost`).
+ *
+ * The one reading of `sections.<key>…`, for the same reason `deriveFieldKey` is
+ * the one writing of it. It takes a field id (`sections.<key>.heading`), a
+ * container id (`sections.<key>.cards`) and the bare section id
+ * (`sections.<key>`). Four of the five copies this replaced insisted on a dot
+ * after the key and one did not; no id in use today tells them apart, and a
+ * reader that found no section in `sections.<key>` would be the surprising one.
+ */
+export function sectionKeyOf(fieldId: string): string | undefined {
+	return fieldId.match(/^sections\.([^.]+)(?:\.|$)/)?.[1];
+}
+
 export function deriveFieldKey(
 	section: { heading?: unknown; fieldKey?: unknown },
 	index: number

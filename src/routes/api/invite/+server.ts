@@ -1,7 +1,10 @@
-import { env } from '$env/dynamic/private';
-import { SVELTE_PUBLIC_SUPABASE_ANON_KEY, SVELTE_PUBLIC_SUPABASE_URL } from '$env/static/public';
 import { error, json } from '@sveltejs/kit';
-import { createClient } from '@supabase/supabase-js';
+import {
+	readJsonObject,
+	requireUser,
+	rethrowHttpError,
+	serviceRoleClient
+} from '$lib/server/apiRequest';
 
 /**
  * Creates the `auth.users` row a magic link requires.
@@ -18,24 +21,6 @@ import { createClient } from '@supabase/supabase-js';
  * status and manager notes of every page. So the caller is verified BEFORE the
  * service-role client is constructed, and a test asserts that by call count.
  */
-async function requireUser(request: Request) {
-	const header = request.headers.get('Authorization');
-	const token = header?.startsWith('Bearer ') ? header.slice('Bearer '.length) : null;
-	if (!token) throw error(401, 'Unauthorized');
-
-	// Per-request client: no session is persisted or refreshed on the server.
-	const supabase = createClient(SVELTE_PUBLIC_SUPABASE_URL, SVELTE_PUBLIC_SUPABASE_ANON_KEY, {
-		auth: { persistSession: false, autoRefreshToken: false }
-	});
-
-	const {
-		data: { user },
-		error: authError
-	} = await supabase.auth.getUser(token);
-	if (authError || !user) throw error(401, 'Unauthorized');
-
-	return user;
-}
 
 /** Bounds the request before it is parsed -- the only cap that can apply to a
  *  body that has not been read yet. A single address needs nothing near this. */
@@ -52,35 +37,14 @@ export async function POST({ request, url }) {
 	const caller = await requireUser(request);
 
 	try {
-		const raw = await request.text();
-		if (new TextEncoder().encode(raw).length > MAX_BODY_BYTES) {
-			throw error(413, 'Request body too large');
-		}
-
-		let payload: Record<string, unknown>;
-		try {
-			payload = JSON.parse(raw);
-		} catch {
-			throw error(400, 'Invalid JSON body');
-		}
+		const payload = await readJsonObject(request, MAX_BODY_BYTES);
 
 		const email = typeof payload.email === 'string' ? payload.email.trim() : '';
 		if (!EMAIL_PATTERN.test(email) || email.length > MAX_EMAIL_CHARS) {
 			throw error(400, 'That does not look like an email address');
 		}
 
-		// Checked before the client is built, so an unset variable reads as what
-		// it is. Without it the admin client is constructed with `undefined`,
-		// GoTrue answers 401, and it reaches the inviter as THEIR session being
-		// bad -- a misdiagnosis that points at the wrong half of the system.
-		const serviceRoleKey = env.SUPABASE_SERVICE_ROLE_KEY;
-		if (!serviceRoleKey) {
-			throw error(500, 'SUPABASE_SERVICE_ROLE_KEY is not set for this deploy context');
-		}
-
-		const admin = createClient(SVELTE_PUBLIC_SUPABASE_URL, serviceRoleKey, {
-			auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }
-		});
+		const admin = serviceRoleClient(caller);
 
 		// `url.origin` rather than a configured site URL: a deploy preview must
 		// invite back to that preview, not to production. Both projects'
@@ -131,7 +95,10 @@ export async function POST({ request, url }) {
 			// prevent -- and the likelier of the two once the variable is set.
 			if (inviteError.status === 401 || inviteError.status === 403) {
 				console.error('Invite rejected by Supabase admin API:', inviteError.message);
-				throw error(500, 'The invite service is misconfigured for this deploy.');
+				throw error(
+					500,
+					'Invitations aren’t working on this site right now. Ask whoever runs this tool to check its settings.'
+				);
 			}
 
 			// The hourly cap is shared with sign-in links, so a reviewer who sends
@@ -140,7 +107,7 @@ export async function POST({ request, url }) {
 			if (inviteError.code === 'over_email_send_rate_limit') {
 				throw error(
 					429,
-					`${inviteError.message} — this project’s hourly email cap is shared with sign-in links. Wait and try again.`
+					'Too many sign-in and invite links were requested in the last hour. Wait an hour and try again.'
 				);
 			}
 
@@ -162,7 +129,7 @@ export async function POST({ request, url }) {
 			// No link and no error should be impossible, but a silent 200 with
 			// nothing to deliver would leave the caller believing an invitation
 			// went out.
-			throw error(500, 'Supabase returned no invite link.');
+			throw error(500, 'The invite link wasn’t created. Try again.');
 		}
 
 		// WHO asked and FOR WHOM -- never the link itself, which is a credential
@@ -181,10 +148,6 @@ export async function POST({ request, url }) {
 
 		return json({ email, actionLink });
 	} catch (err) {
-		// Rethrow deliberate HTTP errors so upstream status codes survive.
-		if (typeof err === 'object' && err !== null && 'status' in err) throw err;
-
-		console.error('Invite failed:', err);
-		throw error(500, 'Could not create the invite link');
+		rethrowHttpError(err, 'Invite failed', 'Could not create the invite link');
 	}
 }

@@ -83,7 +83,10 @@ describe('POST /api/ai/generate', () => {
 
 	it('413s on an oversized body', async () => {
 		const res = await call('x'.repeat(64 * 1024 + 1));
-		expect(res.status).toBe(413);
+		expect(res).toEqual({
+			status: 413,
+			body: { message: 'This page is too long for Rethink to read at once.' }
+		});
 	});
 
 	it('400s on a schema violation and names the field', async () => {
@@ -345,8 +348,10 @@ describe('POST /api/ai/generate', () => {
 		expect(fetchMock).toHaveBeenCalled();
 	});
 
-	it("states the same prompt cap as the browser's mirror", async () => {
-		const { MAX_PROMPT_CHARS } = await import('$lib/rethink/prompt');
+	it('caps a content prompt at 16,000 characters', async () => {
+		// Stated in `src/lib/server/ai/vendor/schemas.js` (`content` task, `prompt`),
+		// where it diverges from upstream's 8,000.
+		const MAX_PROMPT_CHARS = 16_000;
 		fetchMock.mockResolvedValueOnce(geminiReply({}));
 		const atCap = await call({ task: 'content', prompt: 'x'.repeat(MAX_PROMPT_CHARS) });
 		expect(atCap.status).not.toBe(400);
@@ -370,7 +375,10 @@ describe('POST /api/ai/generate', () => {
 		const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
 		fetchMock.mockRejectedValue(new Error('connect ECONNREFUSED 10.0.0.4:8080'));
 		const res = await call({ task: 'rewrite-field', fieldText: 'Report rats.' });
-		expect(res).toEqual({ status: 500, body: { message: 'Internal Server Error' } });
+		expect(res).toEqual({
+			status: 500,
+			body: { message: 'The assistant couldn’t answer (status 500). Try again in a minute.' }
+		});
 		consoleError.mockRestore();
 	});
 

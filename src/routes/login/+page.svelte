@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { goto } from '$app/navigation';
+	import { resolve } from '$app/paths';
 	import { supabase } from '$lib/supabase';
 	import { sessionStore } from '$lib/stores/session.svelte';
 	import PageAlert from '$lib/components/sfgov/ds/PageAlert.svelte';
@@ -133,6 +135,7 @@
 				data: { session }
 			} = await supabase.auth.getSession();
 
+			// svelte-doctor-ignore-next-line no-client-fetch -- POST /api/invite in form submit handler
 			const response = await fetch('/api/invite', {
 				method: 'POST',
 				headers: {
@@ -194,12 +197,11 @@
 		<h1 class="mb-2 text-3xl font-bold text-foreground">Sign in</h1>
 
 		{#if sessionStore.signedIn}
-			<p class="mb-6 text-base text-muted-foreground">You are signed in.</p>
 			<PageAlert kind="success" title="Signed in">
 				Edits you make will be saved and attributed to your account.
 			</PageAlert>
 			<div class="mt-6 flex gap-3">
-				<SiteButton onclick={() => (window.location.href = '/')}>Go to the review queue</SiteButton>
+				<SiteButton onclick={() => goto(resolve('/'))}>Go to all pages</SiteButton>
 				<SiteButton variant="secondary" onclick={signOut}>Sign out</SiteButton>
 			</div>
 
@@ -280,8 +282,8 @@
 			</div>
 		{:else}
 			<p class="mb-6 text-base text-muted-foreground">
-				Reviewers sign in with a link sent by email — there is no password. You can read every
-				mockup without signing in; an account is what lets your edits be saved.
+				Reviewers sign in with a link sent by email — there is no password. You can read every page
+				without signing in; an account is what lets your edits be saved.
 			</p>
 
 			{#if errorMessage}

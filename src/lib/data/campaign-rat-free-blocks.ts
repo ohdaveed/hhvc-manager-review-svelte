@@ -86,6 +86,7 @@ export const ratFreeBlocks = {
 			heading: 'Related pages',
 			karl: 'Maps to the Related field (`related_links`). Campaign is not linked automatically from anything, so every route into this page has to be placed by hand — on the Agency page, a Topic, or an Information page.',
 			kind: 'body',
+			cardClass: 'title-only',
 			cards: [
 				{
 					title: 'Integrated pest management for property owners and managers',

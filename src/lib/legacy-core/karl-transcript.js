@@ -175,14 +175,14 @@ function foldTextAndBullets(paragraphs, bullets, ordered = false) {
  */
 function linkRepresentation(target, pages) {
 	if (target === '#') {
-		return 'no destination — the mockup uses `#` as an inert sentinel; resolve it before typing';
+		return 'No destination yet';
 	}
-	if (/^https?:\/\//.test(target)) return 'shape 5 — rich text Link tool → External link';
+	if (/^https?:\/\//.test(target)) return 'External link';
 	const destination = pages && pages[target];
 	if (destination) {
-		return `shape 5 — rich text Link tool → Internal link → "${destination.title}"`;
+		return `Internal link → “${destination.title}”`;
 	}
-	return 'unresolved target — neither a page key in this corpus nor an http(s) URL';
+	return 'Unknown destination';
 }
 
 /**
@@ -291,9 +291,13 @@ function claim(context, path) {
  * @param {object} page a page object from pages/*.js
  * @param {object|null|undefined} reviewRecord this browser's saved review record
  * @param {Record<string, object>} pages the corpus, for resolving link targets
+ * @param {(section: object) => string} [classify] how a card section's class is
+ *   read. The default reads the authored `cardClass` and is right for every
+ *   corpus page; `$lib/karl/transcript` passes another only for an AI-drafted
+ *   page, whose sections were never given one.
  * @returns {object} the transcript
  */
-function buildTranscript(page, reviewRecord, pages) {
+function buildTranscript(page, reviewRecord, pages, classify = classifySection) {
 	const type = page && page.type;
 	const panels = panelsFor(type);
 	const transcript = {
@@ -302,7 +306,7 @@ function buildTranscript(page, reviewRecord, pages) {
 		title: (page && page.title) || '',
 		slug: resolveValue(page, reviewRecord, 'slug').value || '',
 		navPath: KARL_NAV[type] || '',
-		decision: (reviewRecord && reviewRecord.decision) || 'Needs review',
+		decision: (reviewRecord && reviewRecord.decision) || 'Undecided',
 		reviewer: (reviewRecord && reviewRecord.reviewer) || '',
 		reviewDate: (reviewRecord && reviewRecord.review_date) || '',
 		reviewed: Boolean(reviewRecord),
@@ -331,7 +335,7 @@ function buildTranscript(page, reviewRecord, pages) {
 				{ uiLabel: 'Unknown content type', rawName: String(type), docLine: 0 },
 				'UNMAPPED'
 			),
-			notes: [`No Karl panel inventory for content type "${type}".`]
+			notes: [`This tool has no list of Karl panels for ${type} pages.`]
 		});
 		return transcript;
 	}
@@ -341,7 +345,7 @@ function buildTranscript(page, reviewRecord, pages) {
 	// a matcher would put a second copy of the card-publishing rule in play, and
 	// two copies free to disagree is the exact drift js/core/card-inheritance.js
 	// exists to prevent.
-	const classes = sections.map((section) => (section.cards ? classifySection(section) : null));
+	const classes = sections.map((section) => (section.cards ? classify(section) : null));
 	const consumed = new Set();
 	const claims = new Map();
 	const context = {
@@ -548,7 +552,7 @@ function emitPathPanel(context, panel, source) {
 	if (usedPath === 'partnerAgencies') {
 		entry.outcome = 'CHOOSE';
 		entry.notes.push(
-			'A page chooser restricted to Agency pages. These entries name real sf.gov department pages outside this mockup, so search Karl for each by title.'
+			'A page chooser restricted to Agency pages. These entries name real SF.gov department pages outside this mockup, so search Karl for each by title.'
 		);
 		for (const card of value) {
 			entry.choices.push({ label: card.title, pageKey: '', slug: card.url || '' });
@@ -622,7 +626,7 @@ function pushImageFields(context, entry, image, altPath, labelPrefix) {
 	const attribution = `${credit.title ? `“${credit.title}” by ` : ''}${credit.creator}, ${credit.license} — ${credit.sourceUrl}`;
 	const required = /^CC BY/i.test(String(credit.license || ''));
 	entry.fields.push({
-		label: `${labelPrefix} — attribution${required ? ' (REQUIRED by the licence)' : ' (not required)'}`,
+		label: `${labelPrefix} — attribution${required ? ' (required by the licence)' : ' (not required)'}`,
 		value: attribution
 	});
 }
@@ -727,7 +731,7 @@ function emitSection(context, panel, source, section, index) {
 	if (panel.note) entry.notes.push(panel.note);
 	if (entry.inferred) {
 		entry.notes.push(
-			'Inferred mapping — the field map documents this panel only for supporting/flat sections. Transaction has no generic body stream and this is its only repeatable Title-and-text panel, so verify the destination before saving.'
+			'Inferred mapping — the field map documents this panel only for supporting sections. A Transaction page has no general body, and this is its only repeatable Title-and-text panel, so verify the destination before saving.'
 		);
 	}
 
@@ -745,7 +749,7 @@ function emitSection(context, panel, source, section, index) {
 		// point — an editor who sees the mockup heading and no instruction for it
 		// will otherwise go looking for a field that does not exist.
 		entry.notes.push(
-			`The mockup heading "${heading.value || ''}" is not typed anywhere — Karl's What to Do panel carries its own label. Each step below becomes one Section block.`
+			`The mockup heading “${heading.value || ''}” is not typed anywhere — Karl’s What to Do panel carries its own label. Each step below becomes one Section block.`
 		);
 		emitSteps(context, entry, section, index);
 		context.transcript.entries.push(entry);
@@ -765,7 +769,7 @@ function emitSection(context, panel, source, section, index) {
 		});
 		claim(context, `sections.${index}.facts`);
 		entry.notes.push(
-			'Fact items carry no reviewer overlay — this tool records no edit for them, so these are the authored values rather than reviewed ones.'
+			'Fact items can’t be edited in this review, so these are the authored values rather than reviewed ones.'
 		);
 		emitSectionProse(context, entry, section, index, { headingAlreadyEmitted: true });
 		context.transcript.entries.push(entry);
@@ -814,7 +818,7 @@ function emitSection(context, panel, source, section, index) {
 		}
 		claim(context, `sections.${index}.cards`);
 		entry.notes.push(
-			'Report has no page-card block (U15) — each of these becomes a hyperlink inside the Body rich text, and the card’s own description is dropped.'
+			'Report has no page-card block — each of these becomes a hyperlink inside the Body rich text, and the card’s own description is dropped.'
 		);
 		context.transcript.entries.push(entry);
 		return;
@@ -827,7 +831,8 @@ function emitSection(context, panel, source, section, index) {
 		// executes — and guessing CHOOSE would silently drop authored copy.
 		context.transcript.flags.push({
 			path: `sections.${index}.cards`,
-			reason: `The card-inheritance classifier returns "unknown" for this section, so whether these cards publish their own words or the destination page's is undecided. Its karl note reads: "${(section.karl || '').slice(0, 160)}". Resolve it before typing anything from them.`
+			reason:
+				'It isn’t settled whether these cards publish their own text or the linked page’s. Ask the content team before typing anything from them.'
 		});
 		claim(context, `sections.${index}.cards`);
 	}
@@ -877,7 +882,7 @@ function emitSectionProse(context, entry, section, index, options) {
 		if (context.type === 'Report') {
 			entry.fields.push({ label: 'Body — Heading 2', value: String(options.heading || '') });
 			entry.notes.push(
-				'Every Body block on this page can live in ONE Body field: Heading 2 auto-generates the table of contents and Heading 3 appears under "See all sections". Do not use Heading 4, 5 or 6 — they never render.'
+				'Every Body block on this page can go in one Body field: Heading 2 auto-generates the table of contents and Heading 3 appears under "See all sections". Do not use Heading 4, 5 or 6 — they never render.'
 			);
 		} else {
 			entry.fields.push({ label: 'Title', value: String(options.heading || '') });
@@ -902,7 +907,7 @@ function emitSectionProse(context, entry, section, index, options) {
 		if (context.type === 'Report') {
 			entry.table = table.value;
 			entry.notes.push(
-				'Table block: choose the header option first, then add a column per heading. Use 2 or 3 columns — more forces horizontal scrolling on a phone — and note that text inside a table is NOT machine translated while the rest of sf.gov is.'
+				'Table block: choose the header option first, then add a column per heading. Use 2 or 3 columns — more forces horizontal scrolling on a phone — and note that text inside a table is not machine translated while the rest of sf.gov is.'
 			);
 			claim(context, tablePath);
 		}
@@ -953,7 +958,7 @@ function emitCallout(context, entry, callout, basePath) {
 			context.transcript.flags.push({
 				path: textPath,
 				reason:
-					'U18 — Report’s content chooser offers Body and Table only, so this callout has no block of its own. Fold it into the Body rich text as a bolded lead-in; the component matrix claiming Callout: Yes for Report is wrong (O11).'
+					'Report’s content chooser offers Body and Table only, so this callout has no block of its own. Fold it into the Body rich text as a bolded lead-in.'
 			});
 		}
 		collectLinks(context, entry, String(text.value));
@@ -967,7 +972,7 @@ function emitCallout(context, entry, callout, basePath) {
 		// leaves the decision with the person who owns the copy.
 		context.transcript.flags.push({
 			path: titlePath,
-			reason: `Callout title "${title.value}" has no Karl field — every Karl Callout is a single rich text field with no title (U2). Fold it into the rich text as a bolded lead-in, or get a field added.`
+			reason: `Callout title "${title.value}" has no Karl field — every Karl Callout is a single rich text field with no title. Fold it into the rich text as a bolded lead-in, or get a field added.`
 		});
 		claim(context, titlePath);
 	}
@@ -978,8 +983,8 @@ function emitCardChoices(context, entry, section, index, cardClass) {
 	entry.outcome = 'CHOOSE';
 	entry.notes.push(
 		cardClass === 'inherits'
-			? 'This block publishes the destination page’s title AND its summary. Choose the page and type no description — anything typed here cannot appear.'
-			: 'This block publishes the destination page’s title and a link, and NOTHING else. Choose the page and type no description.'
+			? 'This block publishes the destination page’s title and its summary. Choose the page and type no description — anything typed here cannot appear.'
+			: 'This block publishes the destination page’s title and a link, and nothing else. Choose the page and type no description.'
 	);
 	section.cards.forEach((card, cardIndex) => {
 		if (card.target) {
@@ -1096,7 +1101,7 @@ function emitSteps(context, entry, section, index) {
 	entry.notes.push(
 		stepByStep
 			? 'Each step is one Step block: its Title, then its Step description (text and bullets together). A step can link to one Transaction page or none, chosen with the page chooser rather than typed.'
-			: 'A step with text, a button and a callout becomes ONE Section block whose Section specifics holds a Text, a Button link and a Callout as siblings — not fields on the step.'
+			: 'A step with text, a button and a callout becomes one Section block whose Section specifics holds a Text, a Button link and a Callout as siblings — not fields on the step.'
 	);
 }
 
@@ -1118,7 +1123,7 @@ function emitPromoteTab(context) {
 			entry.fields.push({ label: `${field.label} (\`${field.rawName}\`)`, value: String(value) });
 	}
 	entry.notes.push(
-		'The slug is REQUIRED and lives on the Promote tab, so a page cannot be saved from the Content tab alone.'
+		'The slug is required and lives on the Promote tab, so a page cannot be saved from the Content tab alone.'
 	);
 	if (entry.fields.length) context.transcript.entries.push(entry);
 }
@@ -1145,7 +1150,7 @@ function sweepUnconsumed(context) {
 		transcript.unmapped.push({
 			path: field,
 			shape: `${kebab(type)}-page-${kebab(field)}`,
-			reason: `The page carries \`${field}\`, and no ${type} panel documented in the field map accepts it.`
+			reason: `No ${type} panel documented in the field map accepts this content.`
 		});
 	}
 
@@ -1178,7 +1183,7 @@ function sweepUnconsumed(context) {
 				transcript.unmapped.push({
 					path,
 					shape: `${kebab(type)}-step-${field}`,
-					reason: `Step field \`${field}\` reached no Karl block on a ${type} page.`
+					reason: `This step content has no Karl block on ${type} pages.`
 				});
 			}
 		}
@@ -1188,13 +1193,13 @@ function sweepUnconsumed(context) {
 /** Why one unconsumed field has no home, in the words the register uses. */
 function unmappedReason(type, section, field) {
 	if (field === 'button' || field === 'buttonUrl') {
-		return "U1 — a section-level button outside any step. Transaction's only Button link slot sits inside a what_to_do Section, and Report's only inside the Spotlight, so this has no documented Karl destination.";
+		return 'A button outside any step has no place in Karl: a Transaction’s only button sits inside a What to do section, and a Report’s only inside the Spotlight.';
 	}
 	if (field === 'steps' && type === 'Information') {
-		return 'U3 — steps on an Information page. Information has no what_to_do-style container. Karl’s Step by step type fits the steps but has no cost and no things_to_know, so retyping the page would drop its whatToKnow entirely.';
+		return 'Steps on an Information page have no place in Karl: Information has no What to do container. Karl’s Step by step type fits the steps but has no Cost and no Things to know, so retyping the page would drop its What to know entirely.';
 	}
 	if (field === 'cards' && type === 'Topic') {
-		return 'U5 — Topic has no `related` field, confirmed at E1. Either this panel moves into content_fields as a Resources block, or the page drops it.';
+		return 'A Topic page has no Related field. Either this panel moves into the page’s content as a Resources block, or the page drops it.';
 	}
 	if (field === 'table') {
 		return 'Report is the only Karl content type with a Table block, so a table on this type has nowhere to go.';
@@ -1204,9 +1209,9 @@ function unmappedReason(type, section, field) {
 		type === 'Agency' &&
 		(section.component === 'services' || section.component === 'resources')
 	) {
-		return 'U20 — an Agency Services/Resources Subsection carries a single optional Title and a links list. There is no description field, so this prose has nowhere to go.';
+		return 'An Agency Services or Resources subsection carries a single optional Title and a list of links. There is no description field, so this prose has nowhere to go.';
 	}
-	return `\`${field}\` on this section reached no panel in the ${type} inventory.`;
+	return `This part of the section has no panel on ${type} pages.`;
 }
 
 /**
@@ -1301,9 +1306,7 @@ function renderTranscriptMarkdown(transcript) {
 	if (transcript.unmapped.length) {
 		lines.push('## Unmapped — no documented Karl destination');
 		lines.push('');
-		lines.push(
-			'Nothing below has a field to be typed into. It is listed rather than dropped, because an absence reads as "there was nothing there".'
-		);
+		lines.push('Nothing below has a field to be typed into.');
 		lines.push('');
 		for (const finding of transcript.unmapped) {
 			lines.push(`- \`${finding.path}\` — ${finding.reason}`);
@@ -1314,10 +1317,4 @@ function renderTranscriptMarkdown(transcript) {
 	return lines.join('\n');
 }
 
-export {
-	buildTranscript,
-	renderTranscriptMarkdown,
-	resolveValue,
-	foldTextAndBullets,
-	extractInlineLinks
-};
+export { buildTranscript, renderTranscriptMarkdown };

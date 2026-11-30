@@ -56,7 +56,7 @@ const setRow = (page_checks: Record<string, PageCheck> | null = null) =>
 	]);
 
 const typeNote = (value: string) =>
-	fireEvent.input(screen.getByLabelText('Feedback'), { target: { value } });
+	fireEvent.input(screen.getByLabelText('Notes'), { target: { value } });
 
 describe('ReviewPanel', () => {
 	beforeEach(() => {
@@ -125,6 +125,26 @@ describe('ReviewPanel', () => {
 		expect(screen.queryByText('Saved')).toBeNull();
 	});
 
+	it('makes each change in the Notes log a way to its field on the page', async () => {
+		const { editsStore } = await import('$lib/stores/reviewState');
+		editsStore.set([
+			{
+				id: 'e1',
+				page_id: 'row-1',
+				field_id: 'summary',
+				new_content: 'A shorter summary.',
+				user_id: 'u1',
+				created_at: '2026-11-28T00:00:00Z'
+			} as never
+		]);
+		pageStore.highlight = null;
+		render(ReviewPanel, { pageData: { id: PATH } });
+
+		await fireEvent.click(screen.getByRole('button', { name: /A shorter summary\./ }));
+		expect(pageStore.highlight).toMatchObject({ kind: 'field', target: 'summary' });
+		editsStore.set([]);
+	});
+
 	it('renders no Page checks section when the page has no checks', () => {
 		render(ReviewPanel, { pageData: { id: PATH } });
 		expect(screen.queryByRole('heading', { name: 'Page checks' })).toBeNull();
@@ -148,7 +168,7 @@ describe('ReviewPanel', () => {
 
 			expect(radios()).toHaveLength(3);
 			for (const r of radios()) expect(r.disabled).toBe(true);
-			expect((screen.getByLabelText('Feedback') as HTMLTextAreaElement).disabled).toBe(true);
+			expect((screen.getByLabelText('Notes') as HTMLTextAreaElement).disabled).toBe(true);
 			expect(screen.getByRole('link', { name: 'Sign in' }).getAttribute('href')).toBe('/login');
 			expect(screen.getByText(/to record a decision/)).toBeTruthy();
 
@@ -162,7 +182,7 @@ describe('ReviewPanel', () => {
 			pagesStore.set([]);
 			render(ReviewPanel, { pageData: { id: PATH } });
 			for (const r of radios()) expect(r.disabled).toBe(true);
-			expect(screen.queryByText('No review record exists for this page')).toBeNull();
+			expect(screen.queryByText('This page is not in the review yet.')).toBeNull();
 			expect(screen.queryByRole('link', { name: 'Sign in' })).toBeNull();
 		});
 
@@ -171,7 +191,7 @@ describe('ReviewPanel', () => {
 			pagesStore.set([]);
 			render(ReviewPanel, { pageData: { id: PATH } });
 			for (const r of radios()) expect(r.disabled).toBe(true);
-			expect(screen.queryByText('No review record exists for this page')).toBeNull();
+			expect(screen.queryByText('This page is not in the review yet.')).toBeNull();
 			expect(screen.queryByText(/to record a decision/)).toBeNull();
 		});
 
@@ -188,7 +208,7 @@ describe('ReviewPanel', () => {
 			]);
 			render(ReviewPanel, { pageData: { id: PATH } });
 			for (const r of radios()) expect(r.disabled).toBe(true);
-			expect(screen.getByText('No review record exists for this page')).toBeTruthy();
+			expect(screen.getByText('This page is not in the review yet.')).toBeTruthy();
 			expect(screen.queryByRole('link', { name: 'Sign in' })).toBeNull();
 		});
 
@@ -226,7 +246,7 @@ describe('ReviewPanel', () => {
 
 				expect(addPage).toHaveBeenCalledWith(PATH);
 				expect(screen.queryByRole('button', { name: 'Add to review' })).toBeNull();
-				expect(screen.queryByText('No review record exists for this page')).toBeNull();
+				expect(screen.queryByText('This page is not in the review yet.')).toBeNull();
 				for (const r of radios()) expect(r.disabled).toBe(false);
 			});
 
@@ -237,7 +257,7 @@ describe('ReviewPanel', () => {
 				await fireEvent.click(screen.getByRole('button', { name: 'Add to review' }));
 				await vi.advanceTimersByTimeAsync(0);
 
-				expect(screen.getByRole('alert').textContent).toMatch(/Couldn't add it/);
+				expect(screen.getByRole('alert').textContent).toMatch(/Couldn’t add it/);
 				expect(screen.getByRole('button', { name: 'Add to review' })).toBeTruthy();
 				for (const r of radios()) expect(r.disabled).toBe(true);
 			});
@@ -272,7 +292,7 @@ describe('ReviewPanel', () => {
 			]);
 			render(ReviewPanel, { pageData: undefined });
 			for (const r of radios()) expect(r.disabled).toBe(true);
-			expect(screen.queryByText('No review record exists for this page')).toBeNull();
+			expect(screen.queryByText('This page is not in the review yet.')).toBeNull();
 		});
 	});
 
@@ -281,7 +301,7 @@ describe('ReviewPanel', () => {
 		render(ReviewPanel, { pageData: { id: PATH } });
 		const radios = screen.getAllByRole('radio') as HTMLButtonElement[];
 		for (const r of radios) expect(r.disabled).toBe(false);
-		expect((screen.getByLabelText('Feedback') as HTMLTextAreaElement).disabled).toBe(false);
+		expect((screen.getByLabelText('Notes') as HTMLTextAreaElement).disabled).toBe(false);
 		expect(screen.queryByText(/to record a decision/)).toBeNull();
 
 		await fireEvent.click(screen.getByRole('radio', { name: 'Approved' }));
@@ -331,7 +351,7 @@ describe('ReviewPanel after a decision', () => {
 		const onWriteFeedback = vi.fn();
 		render(ReviewPanel, { pageData: { id: PATH }, onWriteFeedback });
 		expect(screen.getByText('Required to send back')).toBeTruthy();
-		await fireEvent.click(screen.getByRole('button', { name: 'Write feedback to send back' }));
+		await fireEvent.click(screen.getByRole('button', { name: 'Write a note to send back' }));
 		expect(onWriteFeedback).toHaveBeenCalledOnce();
 	});
 
@@ -339,7 +359,7 @@ describe('ReviewPanel after a decision', () => {
 		rowWith('revise', 'Add the phone number');
 		render(ReviewPanel, { pageData: { id: PATH }, onWriteFeedback: () => {} });
 		expect(screen.queryByText('Required to send back')).toBeNull();
-		expect(screen.queryByRole('button', { name: 'Write feedback to send back' })).toBeNull();
+		expect(screen.queryByRole('button', { name: 'Write a note to send back' })).toBeNull();
 	});
 
 	it('tells the workspace about a saved decision, so it can open Karl', async () => {

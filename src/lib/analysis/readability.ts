@@ -69,8 +69,7 @@ export type Readability = {
 /**
  * The extension's text cleanup, applied before any counting.
  *
- * Only `http(s)://` addresses are stripped, NOT bare `www.` ones -- an asymmetry
- * with the raw-URL check in `textChecks.ts`, which recognises both. It is the
+ * Only `http(s)://` addresses are stripped, NOT bare `www.` ones. It is the
  * extension's asymmetry, transcribed rather than corrected, because the whole
  * point of this module is that both tools report one number and a bare `www.`
  * address would otherwise score differently in each. There are none in the
@@ -284,12 +283,18 @@ export function scoreReadability(text: string): Readability {
  * live SF.gov page carries no target to check against. This is the one piece of
  * the readability surface that is better here than in the extension.
  *
+ * A range (`'Grade 4–6'`, `'Grade 4-6'`, `'Grade 4 to 6'`) is its UPPER bound:
+ * the check asks whether copy is harder than intended, and a page inside its
+ * own range is not. Reading the first number instead judged five pages against
+ * the low end of their range.
+ *
  * Returns null for a value this cannot parse, which the panel renders as "no
  * target declared" rather than silently comparing against a default.
  */
 export function parseReadingTarget(reading: unknown): number | null {
 	if (typeof reading !== 'string') return null;
-	const match = reading.match(/(\d{1,2})/);
+	const match =
+		reading.match(/\d{1,2}\s*(?:[–—-]|to)\s*(\d{1,2})\b/i) ?? reading.match(/(\d{1,2})/);
 	if (match) {
 		const grade = Number(match[1]);
 		return Number.isFinite(grade) && grade >= 0 && grade <= 20 ? grade : null;

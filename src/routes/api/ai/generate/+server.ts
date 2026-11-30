@@ -1,6 +1,4 @@
-import { SVELTE_PUBLIC_SUPABASE_ANON_KEY, SVELTE_PUBLIC_SUPABASE_URL } from '$env/static/public';
 import { error, json } from '@sveltejs/kit';
-import { createClient } from '@supabase/supabase-js';
 import { isConfigured, ModelOutputError, ProviderHttpError } from '$lib/server/ai/gemini';
 import {
 	generateContent,
@@ -10,27 +8,7 @@ import {
 } from '$lib/server/ai/generate';
 import { ProviderTimeoutError, RefusalError } from '$lib/server/ai/vendor/errors.js';
 import { generateRequestSchema } from '$lib/server/ai/vendor/schemas.js';
-
-/**
- * Verifies the caller's Supabase session. Without this the route is an open
- * relay: it spends GEMINI_API_KEY on whatever it is handed.
- */
-async function requireUser(request: Request) {
-	const header = request.headers.get('Authorization');
-	const token = header?.startsWith('Bearer ') ? header.slice('Bearer '.length) : null;
-	if (!token) throw error(401, 'Unauthorized');
-
-	// Per-request client: no session is persisted or refreshed on the server.
-	const supabase = createClient(SVELTE_PUBLIC_SUPABASE_URL, SVELTE_PUBLIC_SUPABASE_ANON_KEY, {
-		auth: { persistSession: false, autoRefreshToken: false }
-	});
-
-	const {
-		data: { user },
-		error: authError
-	} = await supabase.auth.getUser(token);
-	if (authError || !user) throw error(401, 'Unauthorized');
-}
+import { readJsonBody, requireUser } from '$lib/server/apiRequest';
 
 /**
  * Bounds the request before parsing -- the only cap that can apply to a body
@@ -39,6 +17,20 @@ async function requireUser(request: Request) {
  * `generateRequestSchema`'s, the same ones the Railway backend enforced.
  */
 const MAX_BODY_BYTES = 64 * 1024;
+
+/**
+ * Only Rethink sends a whole page here, so only Rethink can pass the cap: a
+ * field rewrite is bounded at 8,000 characters and a draft prompt at 16,000.
+ * "Rethink section" sends the same whole page (the section is a focus hint),
+ * so it is not offered as a way round this.
+ */
+const TOO_LARGE_MESSAGE = 'This page is too long for Rethink to read at once.';
+
+/** No `GEMINI_API_KEY` in this deploy context: 501, and the reviewer can carry on by hand. */
+const NOT_CONFIGURED =
+	'AI suggestions aren’t available on this site right now. You can still edit the copy by hand.';
+
+const TIMED_OUT = 'The assistant took too long to answer. Try again.';
 
 /** Names the first schema issue, so the reviewer sees which field, not "Invalid request". */
 function describeIssue(issue: { path: (string | number)[]; message: string }): string {
@@ -54,44 +46,40 @@ function describeIssue(issue: { path: (string | number)[]; message: string }): s
  */
 function generationError(err: unknown, signal: AbortSignal): never {
 	if (err instanceof RefusalError) throw error(422, (err as Error).message);
-	if (err instanceof ProviderTimeoutError) throw error(504, 'Generation timed out.');
+	if (err instanceof ProviderTimeoutError) throw error(504, TIMED_OUT);
 	const name = (err as { name?: string } | null)?.name;
 	if (signal.aborted || name === 'AbortError') throw error(499, 'Request cancelled');
-	if (name === 'TimeoutError') throw error(504, 'Generation timed out.');
+	if (name === 'TimeoutError') throw error(504, TIMED_OUT);
 	if (err instanceof ProviderHttpError) {
 		console.error(`Gemini returned ${err.status}:`, err.message);
-		throw error(502, `The model provider returned ${err.status}.`);
+		throw error(
+			502,
+			`The assistant couldn’t answer (status ${err.status}). Try again in a minute.`
+		);
 	}
 	if (err instanceof ModelOutputError) throw error(502, err.message);
 	// Anything else -- a network failure, a bug -- can carry an internal
 	// address or detail, so it is logged here and never echoed to the caller.
+	// The message is a fixed literal for the same reason.
 	console.error('AI generate error:', err);
-	throw error(500, 'Internal Server Error');
+	throw error(500, 'The assistant couldn’t answer (status 500). Try again in a minute.');
 }
 
 export async function POST({ request }) {
-	// Outside any try: a thrown HttpError is not an Error instance, so a
-	// catch-all would otherwise flatten this 401 into a 500.
+	// Outside any try, and first: without it the route is an open relay that
+	// spends GEMINI_API_KEY on whatever it is handed.
 	await requireUser(request);
 
-	const raw = await request.text();
-	if (new TextEncoder().encode(raw).length > MAX_BODY_BYTES) {
-		throw error(413, 'Request body too large');
-	}
-
-	let body: unknown;
-	try {
-		body = JSON.parse(raw);
-	} catch {
-		throw error(400, 'Invalid JSON body');
-	}
+	// Not `readJsonObject`: the request schemas below name what is wrong with a
+	// body of any shape.
+	const body = await readJsonBody(request, MAX_BODY_BYTES, TOO_LARGE_MESSAGE);
 
 	if ((body as { task?: unknown } | null)?.task === 'page-suggestions') {
 		const suggestionsParsed = pageSuggestionsRequestSchema.safeParse(body);
 		if (!suggestionsParsed.success) {
 			throw error(400, describeIssue(suggestionsParsed.error.issues[0]));
 		}
-		if (!isConfigured()) throw error(501, 'AI assistance is not configured on this server.');
+		if (!isConfigured()) throw error(501, NOT_CONFIGURED);
 		const signal = request.signal;
 		try {
 			return json(
@@ -109,7 +97,7 @@ export async function POST({ request }) {
 	const parsed = generateRequestSchema.safeParse(body);
 	if (!parsed.success) throw error(400, describeIssue(parsed.error.issues[0]));
 
-	if (!isConfigured()) throw error(501, 'AI assistance is not configured on this server.');
+	if (!isConfigured()) throw error(501, NOT_CONFIGURED);
 
 	const signal = request.signal;
 	const input = parsed.data;

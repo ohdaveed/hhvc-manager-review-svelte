@@ -121,6 +121,7 @@ export const afterReport = {
 			heading: 'Related pages',
 			karl: 'Maps to the Related field: a generic unrestricted "Page" chooser, repeatable.',
 			kind: 'placement',
+			cardClass: 'title-only',
 			cards: [
 				{
 					title: 'Learn what Healthy Housing and Vector Control can inspect',

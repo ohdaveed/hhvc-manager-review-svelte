@@ -178,6 +178,44 @@ describe('ReviewQueue', () => {
 		expect(screen.getByText('Undecided · About us · 2 edited fields')).toBeTruthy();
 	});
 
+	it('counts a field once however many times it was saved, and not a save still in flight', () => {
+		pagesStore.set([row('topic-x--about', 'needs-review')]);
+		const at = (n: number) => `2026-11-27T00:00:0${n}Z`;
+		editsStore.set([
+			{
+				id: 'e1',
+				page_id: 'id-topic-x--about',
+				field_id: 'title',
+				new_content: 'a',
+				created_at: at(1)
+			},
+			{
+				id: 'e2',
+				page_id: 'id-topic-x--about',
+				field_id: 'title',
+				new_content: 'b',
+				created_at: at(2)
+			},
+			{
+				id: 'temp-1',
+				page_id: 'id-topic-x--about',
+				field_id: 'title',
+				new_content: 'c',
+				created_at: at(3)
+			},
+			{
+				id: 'temp-2',
+				page_id: 'id-topic-x--about',
+				field_id: 'summary',
+				new_content: 'd',
+				created_at: at(3)
+			}
+		]);
+		render(ReviewQueue);
+
+		expect(screen.getByText('Undecided · About us · 1 edited field')).toBeTruthy();
+	});
+
 	it('marks the page being reviewed as the current one', () => {
 		pagesStore.set([row('topic-x--about', 'needs-review'), row('topic-x--report', 'needs-review')]);
 		render(ReviewQueue);
@@ -219,7 +257,7 @@ describe('ReviewQueue', () => {
 		]);
 		const { container } = render(ReviewQueue);
 
-		expect(screen.getByText('Undecided · About us · has notes')).toBeTruthy();
+		expect(screen.getByText('Undecided · About us · has a note')).toBeTruthy();
 		// Whitespace-only notes are not notes.
 		expect(screen.getByText('Undecided · Transaction')).toBeTruthy();
 		// The per-row status dot only repeated the group's colour; it is gone.
@@ -239,7 +277,7 @@ describe('ReviewQueue', () => {
 			expect(screen.getByText('1 of 2 decided')).toBeTruthy();
 			const group = screen.getByTestId('queue-unreviewed');
 			expect(group.textContent).toContain('Not in the review yet');
-			expect(group.textContent).toMatch(/no review record yet/);
+			expect(group.textContent).toMatch(/not in the review yet\. Add one to decide it\./);
 			expect(screen.getByRole('link', { name: /Report a problem/ }).getAttribute('href')).toBe(
 				'/review/topic-x--report'
 			);
@@ -306,7 +344,7 @@ describe('ReviewQueue', () => {
 				await fireEvent.click(
 					screen.getByRole('button', { name: 'Add “Report a problem” to the review' })
 				);
-				expect((await screen.findByRole('alert')).textContent).toMatch(/Couldn't add it/);
+				expect((await screen.findByRole('alert')).textContent).toMatch(/Couldn’t add it/);
 				expect(screen.getByTestId('queue-unreviewed')).toBeTruthy();
 				expect(screen.getByText('1 of 2 decided')).toBeTruthy();
 			} finally {
@@ -495,7 +533,7 @@ describe('ReviewQueue', () => {
 			const onRetry = vi.fn(async () => {});
 			render(ReviewQueue, { loadState: 'failed', onRetry });
 
-			expect(screen.getByRole('alert').textContent).toMatch(/The queue didn't load/);
+			expect(screen.getByRole('alert').textContent).toMatch(/The queue didn’t load/);
 			expect(screen.queryByText(/no pages yet/)).toBeNull();
 			await fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
 			expect(onRetry).toHaveBeenCalledOnce();
@@ -625,5 +663,74 @@ describe('nextUndecidedPath', () => {
 	it('starts from the top when the current page is not in the review', () => {
 		const pages = [row('a', 'approved'), row('b', 'needs-review')];
 		expect(nextUndecidedPath(pages, 'not-loaded')).toBe('b');
+	});
+});
+
+// Dragging itself needs a real browser (`tests/queueDragDrop.e2e.ts`). These
+// pin what the queue draws for a saved order, and what it offers around one.
+describe('ReviewQueue reordering', () => {
+	const pathsIn = (heading: string) =>
+		[
+			...(screen
+				.getByText(heading)
+				.closest('section')
+				?.querySelectorAll<HTMLAnchorElement>('a[href]') ?? [])
+		].map((a) => a.getAttribute('href')?.split('/').pop());
+
+	beforeEach(() => {
+		currentSlug = 'report-mold';
+		editsStore.set([]);
+		pageStore.queueSectionOrder = null;
+		pageStore.pages = [
+			{ id: 'report-rats-or-mice', title: 'Report rats', type: 'Transaction', sections: [] },
+			{ id: 'report-mold', title: 'Report mold', type: 'Transaction', sections: [] },
+			{ id: 'rat-free-blocks', title: 'Rat-free blocks', type: 'Campaign', sections: [] }
+		];
+		pagesStore.set([
+			row('report-rats-or-mice', 'needs-review'),
+			row('report-mold', 'needs-review'),
+			row('rat-free-blocks', 'needs-review')
+		]);
+	});
+
+	it('draws the saved order, a moved page under its new heading', () => {
+		pageStore.queueSectionOrder = {
+			report: ['report-mold'],
+			prevention: ['report-rats-or-mice', 'rat-free-blocks']
+		};
+		render(ReviewQueue);
+		expect(pathsIn('Report a problem')).toEqual(['report-mold']);
+		expect(pathsIn('Pests and prevention')).toEqual(['report-rats-or-mice', 'rat-free-blocks']);
+	});
+
+	it('offers Reset order only once there is an order to reset, and resetting restores the default', async () => {
+		render(ReviewQueue);
+		expect(screen.queryByRole('button', { name: 'Reset order' })).toBeNull();
+
+		pageStore.setQueueSectionOrder({ report: ['report-mold', 'report-rats-or-mice'] });
+		await fireEvent.click(await screen.findByRole('button', { name: 'Reset order' }));
+		expect(pageStore.queueSectionOrder).toBeNull();
+		expect(pathsIn('Report a problem')).toEqual(['report-rats-or-mice', 'report-mold']);
+		localStorage.clear();
+	});
+
+	it('names each grip and says how to move it from the keyboard, and drops the grips while filtered', async () => {
+		const { container } = render(ReviewQueue);
+		expect(container.querySelectorAll('.queue-drag-handle')).toHaveLength(3);
+		// The grip is the keyboard control, so it carries the name and the help.
+		const grip = screen.getByRole('button', { name: 'Move “Report rats”' });
+		expect(grip.classList.contains('queue-drag-handle')).toBe(true);
+		expect(grip.getAttribute('aria-describedby')).toBe('queue-reorder-help');
+		expect(document.getElementById('queue-reorder-help')?.textContent).toMatch(/Press Space/);
+
+		const box = screen.getByRole('searchbox', { name: 'Filter pages' });
+		await fireEvent.input(box, { target: { value: 'mold' } });
+		expect(container.querySelectorAll('.queue-drag-handle')).toHaveLength(0);
+	});
+
+	it('shows no empty "drop here" sections when nothing is being dragged', () => {
+		render(ReviewQueue);
+		expect(screen.queryByText('Drop a page here')).toBeNull();
+		expect(screen.queryByText('About HHVC')).toBeNull();
 	});
 });

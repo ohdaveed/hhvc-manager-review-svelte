@@ -1,3 +1,186 @@
+# PLAN — Comprehension and Karl-rendering guardrails (2026-11-29)
+
+> **For agentic workers:** use superpowers:executing-plans and work through the tasks in order. Tick each box, commit and push after every task.
+
+**Goal:** give reviewers, and CI, automated checks for reading level and plain language (the cognitive-accessibility gap #51 names, which axe cannot test), and catch card copy that Karl will not publish.
+
+**Branch:** `claude/reading-level-plain-language-86949e`, cut from `bd35ca2`.
+
+**Measured on this tree, 41 pages:** ARI reading level is above the declared target on 21 pages. The vendored plain-language checks fail as errors on 2 pages (`subheading-cadence`, `heading-case`) and as warnings on many more (`reading-target-match` 31, `active-voice` 23, `list-conversion` 18, `modal-scheme` 15). Cards: 136 sit in `inherits`/`title-only` sections. All 6 that carry their own text are external entries in an inheriting subsection, which Karl keeps (2026-08-09 census). Every internal card title matches its destination. 14 card sections have no `cardClass`.
+
+### Where each requested module stands
+
+| Legacy module                   | State here                                                                                                                                    | Plan                                                                                                                                                                                                                                                   |
+| ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `js/standards/reading-level.js` | Replaced by `$lib/analysis/readability.ts`, an ARI port of Karl Jr., which the Analysis panel shows. A range target is read as its low end. | **Do not port** the Flesch-Kincaid formula. A second formula reproduces the two disagreeing numbers that file's own header describes. Fix range targets (Task 1) and gate the corpus (Task 4).                                                          |
+| `js/standards/plain-language.js` | Vendored at `src/lib/server/ai/vendor/plain-language.js`. Only the AI output validator uses it, so no reviewer and no CI gate sees its results. | Move it where the browser can import it (Task 2), show it in the Analysis panel (Task 3), gate its errors (Task 4).                                                                                                                                     |
+| `js/core/card-inheritance.js`   | Ported as `$lib/legacy-core/card-inheritance.js`, read by the transcript and the Sitemap. The audit (`build_scripts/audit-card-inheritance.js`) is not ported, and the mockup ignores the class. | Port the audit as a corpus test (Task 5). Rendering inherited cards as Karl does is Task 6 and waits on decision D2.                                                                                                                                    |
+| `js/mockup/karl-tag-meta.js`    | Superseded. `KarlChip`, `$lib/karl/placement` and the walkthrough (raw field names, required-to-save) replace the tag kinds, guide panel and legend. | **Do not port.** `GAP_LABEL_PATTERN` matches no note in `src/lib/data`, and driving behaviour from note prose is what D3 removed for `cardClass`. The one guide status still missing, "Inherited value" on the field itself, is delivered by Task 6. |
+
+### Global constraints
+
+- No new dependencies. `text-readability` stays out.
+- `plain-language.js` stays diffable against `HHVC_manager_review_current_tool_package/js/standards/plain-language.js`, and any divergence is marked `DIVERGES FROM UPSTREAM` inline.
+- Gates: `bun run verify`, `check:ratchet` (0), `lint:ratchet` (2), `format:ratchet` (39) and `test:e2e` stay green, and no ratchet baseline moves unless a task says so.
+- No tree-wide formatting.
+- A status is never shown by colour alone: each status gets a word and an icon, following the `KarlChip` rule.
+- Merging to `main` deploys production, so ask before every merge.
+
+### Review focus
+
+- **Typing in a field reruns plain language on every keystroke.** `$derived` recomputes it. Task 3 measures the longest page, and the run has to stay under 16 ms or be debounced.
+- **A page with almost no text.** The vendored `sentence-length-average` check passes on zero sentences. The panel has to say "Not enough text to check" rather than "all pass", for the same reason `analyzeReadability` reports `unavailable`. Task 3 tests this.
+- **An offender with no rendered field** (alt text, `seoTitle`, `metaDescription`). The panel shows its excerpt with no Inspect button and does not throw. Task 3 tests this.
+- **Range targets written another way:** `Grade 4-6` (hyphen) and `Grade 4 to 6`. Task 1 tests both.
+- **An external entry in an inheriting subsection that carries text.** This is correct per the census and must not be flagged. Task 5 tests this.
+
+### Decisions for the owner (the tasks that wait on each are named)
+
+- **D1. Gate or advise. DECIDED 2026-11-29: ratchet in CI.** Task 4 runs as a ratchet. It fails when a page gets harder to read or gains a plain-language error, and does not fail on today's 20 over-target pages. Warnings never gate. Alternative: no CI gate, panel only, in which case Task 4 is dropped.
+- **D2. Inherited cards in the mockup.** `card-inheritance.js` calls this a design question. Recommended: render them as Karl will (Task 6). This is the gap where a manager approves copy that renders differently on the live site.
+- **D3. `cardClass` for the 14 undecided card sections.** This is a content decision: 9 on `topics--healthy-housing-conditions`, plus one each on `property-owner-responsibilities-hhvc`, `mosquito-control-program`, `location/environmental-health-office`, `resource/guides-in-other-languages` and `report/healthy-housing-inspections-annual-summary`. Task 5 does not guess them.
+- **D4. `reading-target-match` in the panel. APPLIED AS THE DEFAULT in Task 3, not yet confirmed: left out.** Reversing it is one line, `EXCLUDED` in `src/lib/analysis/plainLanguage.ts`. It judges the declared target against a per-type table and fails 31 pages, which would put a second reading-level verdict beside the ARI card.
+- **D5. The Fix tab has a second reading-level verdict, found 2026-11-29.** `scripts/sync-checks.ts` writes `page_checks.readingLevel`, which `PageChecks.svelte` shows on the same tab as the Analysis card. It is computed by a hand-rolled Flesch-Kincaid formula whose vowel-group syllable count the legacy `reading-level.js` measured as reading easier than it is, against a fixed Grade 8 target rather than the page's own. Recommended: drop `readingLevel` from that script and delete those rows, because the Analysis card covers reading level. The alternative is to have the script call `analyzeReadability`. Either way, someone has to re-run the script against production with the service-role key, so it needs approval and is not in this PR.
+
+### Tasks
+
+- [x] **Task 1. Range reading targets.** `parseReadingTarget` in `src/lib/analysis/readability.ts` returns a range's upper bound.
+      Tests go in `readability.test.ts`:
+      - `'Grade 4–6'`, `'Grade 4-6'` and `'Grade 4 to 6'` → `6`; `'Grade 6'` → `6`; `'Kindergarten'` → `0`; `'Grade 6–25'` → `null`.
+      - `analyzeReadability` on the page with slug `sf.gov/information/get-rid-of-cockroaches-without-heavy-pesticides` gives `target: 6` and `targetStatus: 'pass'`. That page is ARI 5 and reads "Above target" today.
+      Update the doc comment.
+- [x] **Task 2. Move plain language out of `$lib/server`.** Run `git mv src/lib/server/ai/vendor/plain-language.js src/lib/standards/plain-language.js`. Add one header line saying it moved because the browser imports it. Repoint `validate-output.js`, its only importer, to `$lib/standards/plain-language.js`, with a `DIVERGES FROM UPSTREAM` note. The header's eslint comment says "see README.md here", but no README exists, so reword it. Update the AI proxy paragraph of `CLAUDE.md`.
+      Done when `bun run test:unit -- --run src/lib/server` passes, `bun run build` passes, and the three ratchets print their unchanged baselines.
+- [x] **Task 3. Plain language in the Analysis panel.** (Done: 2.1 ms on the longest page, `health-code-article-11`, so no debounce. All 168 corpus offenders map to a field; alt text does map, since `extractCopy` carries `image.alt`. Verified in Chromium on three pages, console clean.)
+      Create `src/lib/analysis/plainLanguage.ts`:
+      - `plainLanguageFindings(page: CorpusPage): { measured: boolean; failing: PlainLanguageFinding[]; passedCount: number }`, where `PlainLanguageFinding = { id; label; severity: 'error' | 'warning'; detail; citation; offenders: { text; note?; fieldId: string | null }[] }`.
+      - Errors come first, then source order. `reading-target-match` is excluded (D4).
+      - `citation` is built from the check's `section` and its `SOURCES` entry.
+      - `measured` is false when `metrics.sentenceCount === 0`.
+      Add `fieldIdForUnitPath(page, path): string | null`, which turns the vendor's index paths into mockup field ids through `deriveFieldKey`:
+      - `sections[i].steps[0].text[1]` → `sections.<key>.steps.0.text.1`
+      - `sections[i].table[2][1]` → `sections.<key>.table.2.1`
+      - `whatToKnow.thingsToKnow[0]` → `whatToKnow.thingsToKnow.0`
+      - It returns a candidate only if that candidate is a key of `extractCopy(page)`, and `null` otherwise.
+      Tests in `plainLanguage.test.ts`:
+      - Each path shape above maps as listed.
+      - `sections[99].heading` → `null`.
+      - A corpus-wide property: every non-null offender `fieldId` is a key of `extractCopy(page)`.
+      - An empty page gives `measured: false`.
+      - An alt-text offender has `fieldId: null`.
+      UI: add a "Plain language" card under Reading level in `AnalysisPanel.svelte`.
+      - It shows the count of passed checks, then each failing check: label, severity in words ("Must fix" or "Advice"), detail and citation.
+      - Each check lists up to 5 offenders. An offender with a field id gets an Inspect button that calls `pageStore.highlightTarget('field', fieldId)`.
+      Time `plainLanguageFindings` on the longest page and record the number in this box.
+      Verify with Playwright screenshots of one Transaction page and one Report page, with a clean console, and confirm `tests/accessibility.e2e.ts` is still green.
+- [x] **Task 4. Corpus comprehension ratchet (D1: ratchet).** (Done: the fixture has 19 reading entries, one fewer than estimated because #324 changed one page, and 2 plain-language errors. Both directions were checked by nudging the fixture.) Add `src/lib/analysis/corpusComprehension.test.ts` and `__fixtures__/comprehensionBaseline.json`, shaped `{ readingOverTarget: { [slug]: ariScore }, plainLanguageErrors: { [slug]: checkId[] } }`. It fails both ways:
+      - A page over its target that is missing from the fixture, or scores above its recorded value, fails.
+      - A fixture page that now scores lower, or meets its target, fails with "lower the baseline" or "remove it".
+      - The plain-language error set must equal the fixture exactly.
+      Generate the fixture from the first failing run (20 reading entries once Task 1 is in), not by hand. Document it in `CLAUDE.md` beside the other ratchets.
+- [x] **Task 5. Card inheritance audit.** (Done: the corpus test is green, and a second test retitles one real inherited card in a copy and expects exactly one finding, so the green is not vacuous.) Add `src/lib/karl/cardInheritanceAudit.ts` with `auditCardInheritance(pages, byKey): CardFinding[]`, where `CardFinding = { slug; section: number; card: number; rule; detail }`. The rules are:
+      - `title-only-has-text`, for any title-only card, internal or external.
+      - `inherits-internal-has-text`.
+      - `title-differs-from-destination`, for internal cards in either class, compared after trimming.
+      - `target-missing`.
+      Inheriting external cards with text, `authored` sections and `unknown` sections produce nothing.
+      Tests in `cardInheritanceAudit.test.ts`:
+      - One fixture per rule, plus the external negative case.
+      - The real corpus, `auditCardInheritance(allPages, pagesByKey)`, `toEqual([])`.
+      It reads pages directly, because `buildSitemap` skips external cards. Remove the "not ported" clause from the `card-inheritance.js` header.
+- [ ] **Task 6. Inherited cards render as Karl will (waits on D2).** In `CardsBlock.svelte` and the Related `LinkGrid.svelte`, an internal card in an `inherits` or `title-only` section changes like this:
+      - It shows the destination's title, read-only, with a short "From the linked page" note in words.
+      - An `inherits` card also shows the destination's summary. A `title-only` card shows no description.
+      - These fields are not `EditTarget`s.
+      External cards and `authored` sections are unchanged, and drafts classify through `classifyDraftSection`.
+      Before shipping, count production `edits` on the affected card field ids (a read-only query, run after approval). Any saved edit there is copy that cannot publish, and goes to the owner.
+      Tests:
+      - An e2e on `departments--healthy-housing-and-vector-control` checks that an internal Services card shows its destination's summary and has no edit affordance.
+      - Playwright screenshots of that page, with a clean console.
+      Update `CLAUDE.md` and the `card-inheritance.js` header, which says the renderer does not consult the class.
+- [ ] **Task 7. Ship.** Run `verify`, the three ratchets and `test:e2e`, then open a PR, then ask before merging.
+
+---
+
+# PLAN — Remove the dead analysis checks (2026-11-29)
+
+Branch `chore/remove-dead-analysis-checks`. Since #306 the Analysis panel calls only
+`analyzeReadability` and `extractLinkTargets`, so `analyzePage` and the checks under it have no
+production caller. Owner chose deletion over wiring them back into a panel.
+
+Kept on purpose: `analyzeReadability`, `readability.ts`, `pageCopy.ts`, `linkTargets.ts`;
+`$lib/karl/contentTypeRules.ts` (read by `karl/schema.ts`); `$lib/corpus/sectionImage.ts` and
+`oneToOne.ts` (their tests assert the whole corpus is clean, so they are CI content gates).
+
+- [x] `src/lib/analysis/index.ts` exports only what the Analysis panel uses (readability API and types)
+- [x] Deleted: `textChecks`, `domChecks`, `karlComponentChecks`, `karlContentTypeChecks`,
+      `karlPlacementChecks`, `karlHelp`, their tests, `emptyDenominator.test.ts`, `tests/analysisDom.test.ts`
+- [x] No comment names a removed module (`Section.svelte`, `facts/unverified.ts`, `TableBlock.svelte`,
+      `placement.test.ts`)
+- [x] `verify`, `check:ratchet`, `lint:ratchet`, `format:ratchet` and e2e green; PR open
+
+# PLAN — Deepening refactor (2026-11-28)
+
+Integration branch `refactor/deepening`, cut from `origin/main` (`6529e8b`), in worktree
+`../wt-deepening`. Seven group PRs target this branch; one final PR takes it to `main`, so production
+deploys once. Branches are brought current by merging, never rebasing. Each group has its own worktree
+`../wt-<group>` on `feat/<group>`, one implementer subagent and one reviewer subagent; a group is done
+when its PR is merged here with CI green and its changed files inside its owned set.
+
+Decisions (approved 2026-11-28): section-Rethink code is deleted, `CONTEXT.md` keeps Proposal / Op;
+card class becomes an authored field on each section, pinned by a test against the old regex result;
+both probable bugs found in the field-copy join are fixed in D4 (in-flight fallback in `recordedPage`,
+and the transcript Decision line saying "Needs review" where the interface says "Undecided").
+
+Known collision: PR #289 (`ux-ui-improvements`) and `wt-karl-sidebar-ux` touch the same workspace
+components. Whichever lands second resolves the conflicts.
+
+Status (2026-11-29): D1-D7 are merged here. A comment and dead-code sweep runs in `../wt-deepening-sweep`; then D8. Open owner questions from D3: which callout rule is right for Campaign pages; one wording per
+placement status. Follow-up sweep: stale Rethink comments in `schemas.js`, `ai/generate.ts`,
+`gemini.ts`, `pageCopy.ts`, `app.css`, and `src/lib/rethink/prompt.ts` (test-only constant).
+
+Wave 1 (parallel):
+
+- [x] **D1. `api-preamble`.** (#303; `serviceRoleClient` also requires the verified caller.) One server module does bearer verification (401, outside any try), body
+      cap (413) then JSON parse (400), and the service-role client; `api/ai/generate`, `api/pages` and
+      `api/invite` use it and keep no copy. 401/413 are tested once against the module; invite gains a
+      413 case.
+- [x] **D2. `rethink-removal`.** (#302; `prompt.ts` keeps `MAX_PROMPT_CHARS` until the API test stops importing it.) `requestRethink`, `rethink/diff`, the op state on `pageStore`
+      (`rethink`, `isOpAccepted`, `setOpAccepted`, `acceptedOpCount`) and their tests are gone;
+      anything still used (`selectSection`, page suggestions) stays. `CLAUDE.md` no longer describes a
+      section Rethink as shipped.
+- [x] **D3. `placement`.** (#304; callout rule left un-unified pending an owner decision, `record` parameter kept.) Card class is an authored field on every section; `classifySection` no
+      longer reads Karl mapping prose; a test proves the authored value equals the old regex result for
+      every section. Placement for a page is computed in one place and the five callers read that
+      result; callout support, step limit, section-key parsing and the status labels each have one
+      definition.
+
+Wave 2:
+
+- [x] **D4. `field-copy`.** (#305; `src/lib/review/fieldCopy`. In the save window copy as recorded reads base copy, because `saveInlineEdit` discards the older row; D5 changes that.) One module answers copy as shown, copy as recorded, field status and the
+      review record; no component reads both state systems to assemble them. One key function, one
+      latest-edit fold with one in-flight rule. Both bugs above fixed with tests.
+
+Wave 3 (parallel):
+
+- [x] **D5. `unsaved-change`.** (#309, #310; `src/lib/review/unsavedChange`. Known limits are in #310's body.) Accept, save (guard, base-copy anchor per ADR-0001, persist,
+      reconcile) and cancel live in a module tested without mounting a component; `FieldsPanel` calls
+      it. Owns the optimistic row's lifecycle in `reviewState.ts` `saveInlineEdit` (append, rollback by
+      id, try/finally), after which copy as recorded reads the newest CONFIRMED edit during a save.
+      `ReviewQueue.editCount`, the JSON export and `EditTarget` read through `fieldCopy`.
+- [x] **D6. `review-progress`.** (#307; unreviewed pages count as undecided, rows first. D7: `review.order` replaces the layout order at ~:227-237 but returns a fresh array per store emission.) Resume point and "next undecided" have one definition on the review
+      module; `landing/progress.ts` is gone; `routes/+page.svelte` no longer overwrites a total.
+
+Wave 4:
+
+- [x] **D7. `review-session`.** (#311; three modules: `queueSteps`, `ReviewLoad`, `WalkthroughDeepLink`.) Review load lifecycle, queue order and stepping, and the walkthrough
+      deep-link handshake live in a module with unit tests; the review layout keeps DOM effects and
+      markup; `routes/+page.svelte` and `BlueprintView` reuse it.
+- [ ] **D8. Final gate.** `bun run verify`, `check:ratchet`, `lint:ratchet`, `format:ratchet` and
+      `test:e2e` green on `refactor/deepening`; final PR to `main` opened; merge waits for approval.
+
+---
+
 # PLAN — Leg 1: land what's waiting, decide what's blocked, start the UI copy review
 
 Branch `docs/ui-copy-review-plan`, cut from `origin/main` (`f9f54b8`), in worktree `../wt-ui-copy-review`
@@ -104,21 +287,128 @@ PLAN in git history).
       (Fields, Rethink, Analysis, Review, queue, site map, blueprint), the Karl walkthrough, a draft in
       each state (drafting / ready / failed / stale), `/review/<bad-slug>` (404), an empty queue, an AI
       error (501 with no key; 400 over-length). Screenshot each; done when every state has a shot.
-- [ ] **4. Classify.** One row per finding: surface, `file:line`, current text, category, severity
-      (blocks understanding / noise / polish), proposed action (delete, rewrite to X, move to tooltip or
-      `sr-only`). Wrapping and clipping come from task 3 only — the CSV cannot see them.
-- [ ] **5. Guard check.** For each proposed change, grep `tests/**` and `**/*.e2e.ts` for the string
-      (`getByText`, `getByRole({ name })`); note which tests must change with it.
-- [ ] **6. Report.** Findings in `docs/reviews/<date>-ui-copy-review.md`, grouped by surface, highest
-      severity first; screenshots referenced, not committed. Reviewed with the user before any fix.
-- [ ] **7. Fixes (after approval).** One branch / PR per surface (landing, review workspace, walkthrough,
-      drafts, errors). Each PR: unit + e2e green, `check:ratchet`, `lint:ratchet`, `format:ratchet`,
-      and before/after screenshots of the changed states.
+### Re-baseline before task 4 (measured 2026-11-29)
+
+Tasks 2–3 no longer hold, for three reasons. Since `f9f54b8`, 18 commits have changed in-scope UI:
+the right-sidebar redesign, the Karl panel, the toolbar More menu and the review-panel split. Two
+open PRs change it again: #314 (deepening) and #289 (`ux-ui-improvements`). The 615-row CSV and the
+78 shots lived in a scratchpad that is gone, and `../wt-ui-copy-review` has been removed. One gain:
+task 3's draft-state blocker is fixed (`20261127100100_grant_service_role_privileges.sql` grants
+`SELECT ON reviews TO service_role`), so all four draft states can now be shot.
+
+- [x] **P1. Settle the UI that is in flight.** #314 merged (`331374c`, live and `verify:live` green
+      2026-11-29). #289 closed as superseded by #306/#308/#314; its branch and the uncommitted work in
+      `../wt-ux-ui-improvements` are kept. **Baseline: `331374c`.**
+- [x] **P2. Re-run the inventory on the new baseline.** **1194 rows** at `331374c`, in
+      `docs/reviews/2026-11-29-ui-copy-inventory.csv` (branch `docs/ui-copy-inventory`, `55f8df2`).
+      The scope also took in `legacy-core/karl-transcript.js` and the reviewer-visible messages in
+      `src/lib/{corpus,review,stores}`. `karl-blocks.js` stays out, because its labels are Karl's own
+      field names. AI preset instructions sent to the model are not copy. Files with no rows are
+      listed in the commit's report: `KarlChip`, `PageRow`, and eight analysis/karl modules that
+      only hold ids or templates. Same extraction as task 2, plus the gap that
+      task 2 recorded: reviewer-visible strings in `src/lib/{analysis,karl}/**`, `Section.svelte` and
+      `WhatToKnow.svelte`. This time, commit the CSV as `docs/reviews/<date>-ui-copy-inventory.csv` so
+      task 4 rows can cite it. The script stays in the scratchpad. Done = row count recorded, and every
+      in-scope file appears at least once or is listed as having no fixed copy.
+- [x] **P3. Re-shoot the rendered walk.** **139 shots** at `331374c` in `~/hhvc-copy-review/331374c/`,
+      indexed in `index.md` there, which also lists console errors and the local-stack changes with
+      undo SQL. **Not reached:**
+      - A server 400. Every UI path is capped in the browser first. The one uncapped path, Rethink,
+        hits the 64 KB body cap and answers 413, which is shot instead.
+      - The More menu at 390px. By design it is hidden at that width.
+      - The decision footer after a decision, and draft Retry. Both write rows, so neither was clicked.
+      - PageChecks with synced checks. None exist locally.
+
+      Original wording of this step: at 1440 px and 390 px, using a local stack and a dev server on
+      a free port. Save shots outside the repo, in `~/hhvc-copy-review/<sha>/`, so a cleanup can't take
+      them again. Surfaces, named the way the current code names them:
+  - Landing: signed-out `/`, `/login`, and signed-in `/` (`StatusCard`, `ProgressSummary`,
+    `ProposePageForm`, `ReviewGuide`, `AllPagesList`).
+  - Workspace: on `/review/<slug>`, each panel (`FieldsPanel`, `RethinkPanel`, `AnalysisPanel`,
+    `KarlPanel`, `NotesPanel`, `PageChecks`), plus `DecisionFooter`, the toolbar More menu,
+    `ReviewQueue`, `SiteMapView`, `BlueprintView` and `StatusBar`.
+  - Walkthrough: `WalkthroughHeader` and `WalkthroughDrawer`.
+  - Drafts: one draft in each state (drafting / ready / stale / failed), under `DraftBanner`.
+  - Errors: `/review/<bad-slug>` (404), an empty queue, AI 501 (no key), and AI 400 (over-length). For
+    the 400, set a dummy `GEMINI_API_KEY` and point `GEMINI_BASE_URL` at a dead stub. The request is
+    rejected before any model call.
+
+  Done = every surface above has a shot at both widths, or a note saying why it can't be reached.
+
+### Tasks 4–7
+
+- [x] **4. Classify.** **82 findings**: 12 blocks understanding, 16 noise and 54 polish. By
+      category: Format 21, Inconsistent 20, Internal 16, Dead end 13, Redundant 12. They are in
+      `docs/reviews/2026-11-29-ui-copy-findings.csv` (branch `docs/ui-copy-inventory`). The table
+      merges the text pass (47) and the shot pass (41), with 6 duplicates folded together. Its
+      `sources` column keeps the T/S ids.
+  - **Copy no reviewer can see.** About 300 inventory rows never render:
+    - `analyzePage` has no caller outside `src/lib/analysis`. The Analysis panel only calls
+      `analyzeReadability`.
+    - `findImageIssues` and `oneToOne` are reached only from tests.
+    - The citation-only strings in `schema.ts` are never read.
+    - The `/api/pages` error bodies are dropped, because `authedFetch` discards the body.
+    - These rows are not findings. They show where copy has outlived its UI.
+  - **Still open from P3.** The landing and queue load-failed states were caught mid-retry. A 503
+    is retried, so they need a re-shoot with a status that is not retried.
+
+      Original wording of this step: Do this in two passes, into one table. Columns: id, surface, `file:line` (CSV
+      row), current text, category (Format / Redundant / Internal / Dead end / Inconsistent), severity,
+      proposed action (delete / rewrite to "…" / move to tooltip or `sr-only`), and shot.
+  - **4a. Text pass, over the CSV:** Redundant, Internal and Inconsistent findings, plus Format
+    findings that are visible in the string itself (`1 pages`, `(0)`, case, `…`/`...`, `→`/`->`).
+  - **4b. Shot pass, over P3:** wrap, clipping and overflow, plus Dead end states. Neither can be seen
+    in the CSV.
+  - Severity: **blocks understanding** means a reviewer can't tell what to do or what happened.
+    **Noise** means it costs reading time and adds nothing. **Polish** covers the rest.
+  - Done = every row has every column filled, and the count per severity is recorded here.
+- [x] **5. Guard check.** Of the 82 findings, 47 touch no test. The rest touch tests: the transcript
+      snapshot (8 findings), `reviewQueue` (5) and `karlBlueprint.e2e` (5) most often. Seven
+      proposed actions conflicted with behaviour that tests pin on purpose, so 3 were withdrawn and
+      4 narrowed. The detail is in the findings CSV's `tests` / `guard_notes` / `status` columns.
+
+      Original wording of this step: For each row with an action other than "keep", search for the exact string
+      in `tests/**`, `**/*.e2e.ts` and `src/**/*.test.ts`. Search for literals and for
+      `getByText` / `getByRole({ name })` / `toHaveText` patterns. Also flag a string that is an
+      element's accessible name, because the axe specs in `tests/accessibility*.e2e.ts` and role
+      queries depend on it. Done = every row says either "tests: none" or names the tests that change.
+- [x] **6. Report: written; all 79 findings approved 2026-11-29**, merges with #315. `docs/reviews/2026-11-29-ui-copy-review.md` holds 79
+      findings to decide, with the deletions listed together. Tick this once every row has a verdict.
+
+      Original wording of this step: Write `docs/reviews/<date>-ui-copy-review.md`: counts by severity and surface,
+      then one section per surface with the most severe first. Each row cites its CSV row and shot
+      path; shots are not committed. Deletions are listed under "Decisions needed", because
+      removing copy is a product call. Open it as a docs-only PR, then go through it with the user
+      and record a verdict per row (approve / reject / change to "…") in the doc. Done = every row has
+      a verdict, and the PR is merged.
+- [x] **7. Fixes (approved rows only).** All 79 approved findings were merged on 2026-11-29, in
+      five PRs: errors #318, drafts #316, landing #317, walkthrough #319 and workspace #320. Each was
+      green in CI and checked live. Where a finding was narrowed against the code, the PR says why:
+      - F002: "Use Rethink section" was dropped, because section mode sends the whole page too.
+      - F073: only "Check" became "Open".
+      - F061 / F078: the bracketed names remain in the off-limits `components/blocks/**`.
+      - F062: the "close this panel" wording shows below 1024 px only.
+      - **Still open:** the 413 message has no next step. Sending less in section mode is a product
+        call. The landing and queue load-failed states were never shot.
+
+      Original wording of this step: One branch / PR per surface, in this order: errors (fewest
+      tests touched), drafts, landing, walkthrough, review workspace (most tests touched).
+  - Each PR changes its tests in the same commit as the copy.
+  - Each PR passes unit and e2e tests, plus `check:ratchet`, `lint:ratchet` and `format:ratchet`,
+    and carries before/after shots of each changed state.
+  - Server messages in `src/routes/api/**` keep their status codes, because the panels key on
+    status. The generic 500 stays generic.
+  - Nothing in `src/lib/data/**`, `src/lib/components/{sfgov,blocks}/**` or
+    `src/lib/server/ai/vendor/**` changes.
+  - Merging to `main` publishes production, so each merge is asked for first.
+  - Done = every approved row is in a merged PR, and this box links the PRs.
 
 ## Decisions
 
 - Review first, fix later: deleting copy is a product call, so nothing is removed on the strength of
   the inventory alone.
+- (2026-11-29) The inventory CSV is committed and the shots are kept outside the scratchpad, because
+  the first set was lost to a scratchpad cleanup.
 
 ## Leg 3 — architecture deepening (review of 2026-11-26)
 

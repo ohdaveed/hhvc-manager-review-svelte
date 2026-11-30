@@ -47,6 +47,7 @@ export const ownerGuidance = {
 				'Integrated pest management (IPM) prevents pests first. It uses inspection, maintenance, sanitation, sealing entry points, monitoring, and targeted treatment, and limits heavy pesticide use.',
 				'HHVC recommends the University of California IPM program (UC IPM) guide for multi-unit housing. It has policies, checklists, monitoring forms, and resident handouts. Where it differs from the San Francisco Health Code or SFDPH Director’s Rules, follow the San Francisco rules.'
 			],
+			cardClass: 'authored',
 			cards: [
 				{
 					title: 'UC IPM: Guide for property managers',
@@ -103,6 +104,7 @@ export const ownerGuidance = {
 				'**Garbage management:** Provide enough rigid plastic or metal containers with tight-fitting lids. Keep the garbage area clean and serviced often enough that it never overflows.',
 				'**Staff training:** Train building staff on pest recognition, sanitation, exclusion, and safe disposal of infested items.'
 			],
+			cardClass: 'authored',
 			cards: [
 				{
 					title: 'Property owner responsibilities',
@@ -188,6 +190,7 @@ export const ownerGuidance = {
 			component: 'related',
 			karl: 'Maps to the Related field: a generic unrestricted "Page" chooser, repeatable. Property owner responsibilities left this list on 2026-11-26 (Karl’s Related takes only Transaction, Information, Campaign and Topic pages (Help Center › Components › Related), and this is a Resource Collection); "1. Follow San Francisco owner responsibilities" already links it in the body.',
 			kind: 'placement',
+			cardClass: 'title-only',
 			cards: [
 				{
 					title: 'Report rats or mice',

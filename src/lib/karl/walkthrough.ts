@@ -44,7 +44,7 @@ export type StaleEdit =
 	| { kind: 'orphaned'; fieldId: string; accepted: string };
 
 /** The record's expired and orphaned edits, expired first, each by field id. */
-export function staleEditsOf(record: ReviewRecord | null): StaleEdit[] {
+function staleEditsOf(record: ReviewRecord | null): StaleEdit[] {
 	if (!record) return [];
 	const byId = (a: [string, unknown], b: [string, unknown]) => a[0].localeCompare(b[0]);
 	return [
@@ -91,7 +91,7 @@ export function staleEditsMarkdown(stale: StaleEdit[]): string {
 }
 
 /** One copyable value inside a step: a sub-field of the Karl panel. */
-export type StepValue = {
+type StepValue = {
 	/** Sub-field name, e.g. `Title`, `Cost description`. */
 	label: string;
 	/**
@@ -111,7 +111,7 @@ export type StepValue = {
  * reviewer searches Karl for; the key is what the corpus calls it, and is
  * shown beside the label because the two differ often enough to matter.
  */
-export type StepChoice = {
+type StepChoice = {
 	label: string;
 	/** The corpus page key, where the target resolved to one. */
 	pageKey: string;
@@ -128,7 +128,7 @@ export type StepChoice = {
  * as literal text in a Wagtail rich-text field. 89 of them across the corpus
  * reached the markdown export and none reached the walkthrough.
  */
-export type StepLink = {
+type StepLink = {
 	/** The link text as it appears in the copy. */
 	label: string;
 	/** `Internal link -> "Title"`, or the external URL. The transcript's own wording. */
@@ -143,7 +143,7 @@ export type StepLink = {
  * - `CHOOSE` a chooser -- the value is not text, it is a page/snippet to pick (46)
  * - `FLAG`   the mockup cannot supply what Karl wants (30)
  */
-export type StepOutcome = 'TYPE' | 'CHOOSE' | 'FLAG';
+type StepOutcome = 'TYPE' | 'CHOOSE' | 'FLAG';
 
 /**
  * Red blocks a save, amber needs a human decision but does not.
@@ -164,7 +164,7 @@ export type StepOutcome = 'TYPE' | 'CHOOSE' | 'FLAG';
  *
  * So a conditional requirement inside an optional block is advisory.
  */
-export type GapSeverity = 'blocking' | 'advisory';
+type GapSeverity = 'blocking' | 'advisory';
 
 export type WalkthroughStep = {
 	/**
@@ -231,10 +231,11 @@ export type Walkthrough = {
 	 */
 	gaps: { path: string; reason: string; kind: 'flag' | 'unmapped' }[];
 	/**
-	 * How many steps offer something to copy. Shown beside the step total, not
-	 * as the copied count's denominator: every step can be marked copied,
-	 * choosers and flagged steps included, so "N of copyableCount" could exceed
-	 * its total (the drawer reads "0 of 13 steps copied · 8 have values to paste").
+	 * How many steps offer something to copy. Not the copied count's
+	 * denominator: every step can be marked copied, choosers and flagged steps
+	 * included, so "N of copyableCount" could exceed its total. The header counts
+	 * against the step total instead, and the badged rows show which steps have
+	 * nothing to paste.
 	 */
 	copyableCount: number;
 	/** Saved edits that no longer answer their base copy, for the editor to settle first. */
@@ -350,7 +351,7 @@ function finding(
  *
  * @param page the copy as recorded (`CONTEXT.md`): the page the reviewer
  *   approved, saved edits applied and unsaved changes left out --
- *   `pageStore.recordedPage`. The page carries the copy; see `./transcript`.
+ *   `fieldCopy.recordedPage`. The page carries the copy; see `./transcript`.
  * @param pages the full corpus keyed by page key (`pagesByKey`), which
  *   `buildTranscript` needs to resolve the page's own key and its
  *   cross-references.

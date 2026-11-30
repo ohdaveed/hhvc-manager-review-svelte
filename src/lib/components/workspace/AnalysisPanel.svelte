@@ -1,91 +1,88 @@
 <script lang="ts">
-	import { ArrowRight } from '@lucide/svelte';
-	import { tick } from 'svelte';
-	import { resolve } from '$app/paths';
 	import { Button } from '$lib/components/ui/button/index.js';
-	import { analyzePage, SFGOV_READING_GUIDELINE } from '$lib/analysis';
-	import { MOCKUP_ROOT_SELECTOR } from '$lib/analysis/domChecks';
+	import { analyzeReadability, SFGOV_READING_GUIDELINE } from '$lib/analysis';
 	import { extractLinkTargets } from '$lib/analysis/linkTargets';
-	import { reviewHrefFor } from '$lib/corpus/draftPath';
-	import { pageTitleFor } from '$lib/corpus/pageTitle';
+	import { plainLanguageFindings } from '$lib/analysis/plainLanguage';
+	import CircleAlert from '@lucide/svelte/icons/circle-alert';
+	import Info from '@lucide/svelte/icons/info';
 	import { pagesByKey } from '$lib/data';
-	import { reviewRecordFor } from '$lib/karl/reviewRecord';
-	import { review } from '$lib/review/review.svelte';
-	import { draftsStore } from '$lib/stores/draftPages';
 	import { pageStore } from '$lib/stores/pageData.svelte';
-	import { editsStore, pagesStore } from '$lib/stores/reviewState';
 
-	let {
-		pageData,
-		embedded = false
-	}: {
-		pageData?: unknown;
-		/** Inside the Fix tab: the tab scrolls, and the decision pinned under it
-		 *  already offers the next undecided page, so the panel does neither. */
-		embedded?: boolean;
-	} = $props();
+	// Rendered inside the Fix tab, which scrolls it; the decision pinned under
+	// the tabs offers the next undecided page, so this panel does neither.
+	let { pageData }: { pageData?: unknown } = $props();
 
 	const page = $derived(
 		pageData && typeof pageData === 'object' ? (pageData as Record<string, unknown>) : undefined
 	);
-	const pageId = $derived(typeof page?.id === 'string' ? page.id : undefined);
 
-	let mockupRoot = $state<ParentNode | null>(null);
 	let linkFilter = $state<'all' | 'external' | 'internal'>('all');
 
+	// A filter belongs to the page it was chosen on.
 	$effect(() => {
-		const id = page?.id;
+		void page?.id;
 		linkFilter = 'all';
-		let cancelled = false;
-		tick().then(() => {
-			if (cancelled) return;
-			void id;
-			mockupRoot = document.querySelector(MOCKUP_ROOT_SELECTOR);
-		});
-		return () => {
-			cancelled = true;
-		};
 	});
 
-	const record = $derived(
-		pageId
-			? reviewRecordFor(pageId, $pagesStore, $editsStore, pageStore.staleEditsOn(pageId))
-			: null
-	);
+	const analysis = $derived(page ? analyzeReadability(page as never) : null);
+	// ~2 ms on the longest corpus page, so it reruns on every keystroke undebounced.
+	const plain = $derived(page ? plainLanguageFindings(page as never) : null);
+	/** Offenders listed per check before the rest are counted instead. */
+	const OFFENDERS_SHOWN = 5;
 
-	const analysis = $derived(
-		page ? analyzePage({ page: page as never, record, root: mockupRoot }) : null
-	);
+	function countLinkKinds(list: ReturnType<typeof extractLinkTargets>) {
+		let external = 0;
+		let internal = 0;
+		for (const l of list) {
+			if (l.kind === 'external') external++;
+			else if (l.kind === 'internal') internal++;
+		}
+		return { external, internal };
+	}
+
+	function filterLinksByKind(
+		list: ReturnType<typeof extractLinkTargets>,
+		filter: 'all' | 'external' | 'internal'
+	) {
+		return filter === 'all' ? list : list.filter((l) => l.kind === filter);
+	}
 
 	const links = $derived(
 		extractLinkTargets(page, pagesByKey as unknown as Record<string, Record<string, unknown>>)
 	);
-	const externalCount = $derived(links.filter((l) => l.kind === 'external').length);
-	const internalCount = $derived(links.filter((l) => l.kind === 'internal').length);
-	const filteredLinks = $derived(
-		linkFilter === 'all' ? links : links.filter((l) => l.kind === linkFilter)
-	);
-
-	const liveRecord = $derived(pageId ? $pagesStore.find((p) => p.path === pageId) : undefined);
-	const nextPath = $derived(pageId ? review.nextUndecided(pageId) : undefined);
-	const nextTitle = $derived(
-		nextPath ? pageTitleFor(nextPath, pageStore.pages, $draftsStore, 'empty') : ''
-	);
+	const linkCounts = $derived(countLinkKinds(links));
+	/** Targets longer than this keep their last `TAIL` characters on screen. */
+	const TAIL_FROM = 32;
+	const TAIL = 16;
+	const filteredLinks = $derived(filterLinksByKind(links, linkFilter));
 </script>
 
-<div class={embedded ? '' : 'flex h-full min-h-0 flex-col'}>
-	<div class="space-y-4 p-4 {embedded ? '' : 'min-h-0 flex-1 overflow-y-auto'}">
+{#snippet linkText(displayUrl: string, rawTarget: string)}
+	{#if displayUrl.length > TAIL_FROM}
+		<span class="flex min-w-0 flex-1 font-mono text-xs text-sfds-black" title={rawTarget}>
+			<span class="truncate">{displayUrl.slice(0, -TAIL)}</span>
+			<span class="flex-none">{displayUrl.slice(-TAIL)}</span>
+		</span>
+	{:else}
+		<span class="min-w-0 flex-1 truncate font-mono text-xs text-sfds-black" title={rawTarget}>
+			{displayUrl}
+		</span>
+	{/if}
+{/snippet}
+
+<div>
+	<div class="space-y-4 p-4">
 		{#if !analysis}
-			<p class="text-sm text-sfds-slate-l3">No page selected.</p>
+			<p class="text-sm text-sfds-slate-l3">Checks run once this page has content.</p>
 		{:else}
-			<!-- Reading Level card -->
+			<!-- Reading level card -->
 			<section
 				class="overflow-hidden rounded-lg border border-border bg-background"
 				aria-labelledby="analysis-reading-level"
 			>
 				<div class="p-4">
 					<h2 id="analysis-reading-level" class="text-sm font-semibold text-sfds-black">
-						Reading Level
+						Reading level
 					</h2>
 					{#if !analysis.readability.hasContent}
 						<p class="mt-2 text-xs text-sfds-slate-l3">Not enough text on this page to score.</p>
@@ -128,21 +125,104 @@
 				{/if}
 			</section>
 
-			<!-- Link Targets card -->
+			<!-- Plain language card -->
+			{#if plain}
+				<section
+					class="overflow-hidden rounded-lg border border-border bg-background"
+					aria-labelledby="analysis-plain-language"
+				>
+					<div class="p-4">
+						<h2 id="analysis-plain-language" class="text-sm font-semibold text-sfds-black">
+							Plain language
+						</h2>
+						{#if !plain.measured}
+							<p class="mt-2 text-xs text-sfds-slate-l3">Not enough text on this page to check.</p>
+						{:else if plain.failing.length === 0}
+							<p class="mt-2 text-xs text-sfds-slate-l3">
+								All {plain.passedCount} checks pass.
+							</p>
+						{:else}
+							<p class="mt-2 text-xs text-sfds-slate-l3">
+								{plain.passedCount} of {plain.passedCount + plain.failing.length} checks pass.
+							</p>
+						{/if}
+					</div>
+					{#if plain.measured && plain.failing.length > 0}
+						<ul
+							class="divide-y divide-border border-t border-border"
+							aria-label="Plain language issues"
+						>
+							{#each plain.failing as finding (finding.id)}
+								<li class="px-4 py-3">
+									<div class="flex flex-wrap items-center gap-2">
+										<span
+											class="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[0.6875rem] font-semibold {finding.severity ===
+											'error'
+												? 'bg-sfds-amber-l1 text-sfds-amber'
+												: 'bg-muted text-sfds-slate-l3'}"
+										>
+											{#if finding.severity === 'error'}
+												<CircleAlert class="size-3" aria-hidden="true" />
+												Must fix
+											{:else}
+												<Info class="size-3" aria-hidden="true" />
+												Advice
+											{/if}
+										</span>
+										<span class="text-sm font-medium text-sfds-black">{finding.label}</span>
+									</div>
+									<p class="mt-1 text-xs text-sfds-black">{finding.detail}</p>
+									<p class="mt-0.5 text-[0.6875rem] text-sfds-slate-l3">{finding.citation}</p>
+									{#if finding.offenders.length > 0}
+										<ul class="mt-2 space-y-1.5">
+											{#each finding.offenders.slice(0, OFFENDERS_SHOWN) as offender, i (i)}
+												<li class="flex items-start justify-between gap-2">
+													<span class="min-w-0 flex-1 text-xs text-sfds-black">
+														“{offender.text}”
+														{#if offender.note}
+															<span class="text-sfds-slate-l3">· {offender.note}</span>
+														{/if}
+													</span>
+													{#if offender.fieldId}
+														{@const fieldId = offender.fieldId}
+														<Button
+															variant="outline"
+															size="sm"
+															class="h-7 flex-none px-2.5 text-xs"
+															aria-label="Inspect “{offender.text}”"
+															onclick={() => pageStore.highlightTarget('field', fieldId)}
+														>
+															Inspect
+														</Button>
+													{/if}
+												</li>
+											{/each}
+										</ul>
+										{#if finding.offenders.length > OFFENDERS_SHOWN}
+											<p class="mt-1.5 text-xs text-sfds-slate-l3">
+												{finding.offenders.length - OFFENDERS_SHOWN} more on this page.
+											</p>
+										{/if}
+									{/if}
+								</li>
+							{/each}
+						</ul>
+					{/if}
+				</section>
+			{/if}
+
+			<!-- Link targets card -->
 			<section
 				class="overflow-hidden rounded-lg border border-border bg-background"
 				aria-labelledby="analysis-link-targets"
 			>
 				<div class="p-4 pb-3">
 					<h2 id="analysis-link-targets" class="text-sm font-semibold text-sfds-black">
-						Link Targets
+						Link targets
 					</h2>
-					<p class="mt-0.5 text-xs text-sfds-slate-l3">
-						{links.length} checked · {externalCount} external
-					</p>
 
 					<div class="mt-3 flex flex-wrap gap-1.5" role="group" aria-label="Filter link targets">
-						{#each [{ key: 'all', label: 'All', count: links.length }, { key: 'external', label: 'External', count: externalCount }, { key: 'internal', label: 'Internal', count: internalCount }] as const as tab (tab.key)}
+						{#each [{ key: 'all', label: 'All', count: links.length }, { key: 'external', label: 'External', count: linkCounts.external }, { key: 'internal', label: 'Internal', count: linkCounts.internal }] as const as tab (tab.key)}
 							{@const active = linkFilter === tab.key}
 							<button
 								type="button"
@@ -173,12 +253,9 @@
 					<ul class="divide-y divide-border border-t border-border" aria-label="Link targets">
 						{#each filteredLinks as link (link.id)}
 							<li class="flex items-center justify-between gap-2 px-4 py-2.5">
-								<span
-									class="min-w-0 flex-1 truncate font-mono text-xs text-sfds-black"
-									title={link.rawTarget}
-								>
-									{link.displayUrl}
-								</span>
+								<!-- A long target is cut in the MIDDLE: its end is the part that
+								     tells two sf.gov paths apart. A short one is one text node. -->
+								{@render linkText(link.displayUrl, link.rawTarget)}
 								<Button
 									variant="outline"
 									size="sm"
@@ -195,21 +272,4 @@
 			</section>
 		{/if}
 	</div>
-
-	{#if !embedded && (nextPath || liveRecord)}
-		<div class="flex-none border-t border-border bg-background px-4 py-3">
-			{#if nextPath}
-				<a
-					href={resolve(reviewHrefFor(nextPath))}
-					title={nextTitle}
-					class="flex items-center justify-between gap-2 text-sm font-semibold text-sfds-black hover:text-sfds-action"
-				>
-					<span>Next undecided page</span>
-					<ArrowRight class="size-4 shrink-0" aria-hidden="true" />
-				</a>
-			{:else if liveRecord}
-				<p class="text-xs text-sfds-slate-l3">Every page in the review has a decision.</p>
-			{/if}
-		</div>
-	{/if}
 </div>

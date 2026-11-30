@@ -39,7 +39,7 @@
 	const key = $derived(section.fieldKey ?? `section-${index}`);
 
 	// Display only: what a reviewer reads in the Fields panel and on the
-	// selection tag ("Who we are · Paragraph [2]"), never what identifies a
+	// selection tag ("Who we are · Paragraph 2"), never what identifies a
 	// field. `fieldId` below is the identity. Named by heading because that is
 	// what the reviewer sees on the page and looks for in Karl; a positional
 	// "Section [2]" had to be counted out by eye.
@@ -122,13 +122,13 @@
 		     Information-section Image block after the Title and text block, so it
 		     renders after the copy (see the end of this box). -->
 		{#if section.image && section.component === 'spotlight'}
-			<ImageBlock image={section.image} />
+			<ImageBlock image={section.image} loading="eager" />
 		{/if}
 
 		{#if section.paragraphs}
 			{#each section.paragraphs as p, i (i)}
 				<EditTarget
-					name={`${label} · Paragraph [${i + 1}]`}
+					name={`${label} · Paragraph ${i + 1}`}
 					fieldId={`sections.${key}.paragraphs.${i}`}
 					value={entryText(p)}
 					unverified={entryUnverified(p)}
@@ -160,7 +160,7 @@
 		     keying on the tag alone drew them as stacked cards. The orphan check
 		     stays on the tag: on some page types placement puts an untagged
 		     Related section in another panel, and flagging it here would
-		     contradict the Analysis panel (`karlComponentChecks`). -->
+		     contradict the Karl outline's placements. -->
 		{#if section.cards && (section.component === 'related' || RELATED_HEADING.test(section.heading ?? ''))}
 			<LinkGrid
 				items={section.cards}
@@ -198,7 +198,7 @@
 		{/if}
 
 		{#if section.image && section.component !== 'spotlight'}
-			<ImageBlock image={section.image} />
+			<ImageBlock image={section.image} loading="lazy" />
 		{/if}
 	</div>
 </div>
@@ -219,7 +219,7 @@
 			<EditTarget
 				as="li"
 				class="my-1"
-				name={`${label} · Bullet [${i + 1}]`}
+				name={`${label} · Bullet ${i + 1}`}
 				fieldId={`sections.${key}.bullets.${i}`}
 				value={entryText(b)}
 				unverified={entryUnverified(b)}
@@ -234,8 +234,8 @@
 		text={callout.text}
 		titleFieldId={`sections.${key}.callout.title`}
 		textFieldId={`sections.${key}.callout.text`}
-		titleName="Callout Title"
-		textName="Callout Text"
+		titleName="Callout title"
+		textName="Callout text"
 	/>
 {/snippet}
 

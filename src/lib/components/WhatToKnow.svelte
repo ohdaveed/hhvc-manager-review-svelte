@@ -59,7 +59,7 @@
 			<div class="what-to-know-orphan">
 				<span class="what-to-know-orphan-icon" aria-hidden="true">!</span>
 				<span class="what-to-know-orphan-text">
-					No Karl field on an Information page. Cost and Things to Know are Transaction fields —
+					No Karl field on an Information page. Cost and Things to know are Transaction fields —
 					this copy stays in the mockup and cannot be rebuilt.
 				</span>
 			</div>
@@ -88,35 +88,33 @@
 			</section>
 		{/if}
 
-		{#if whatToKnow.thingsToKnow && whatToKnow.thingsToKnow.length > 0}
-			{#each whatToKnow.thingsToKnow as entry, i (i)}
-				<section>
-					{#if typeof entry === 'string'}
-						<EditTarget
-							name={`Things to Know [${i + 1}]`}
-							fieldId={`whatToKnow.thingsToKnow.${i}`}
-							value={entry}
-						/>
-					{:else}
-						{#if entry.label}
-							<EditTarget
-								as="h3"
-								name={`Things to Know [${i + 1}] Label`}
-								fieldId={`whatToKnow.thingsToKnow.${i}.label`}
-								value={entry.label}
-							/>
-						{/if}
-						{#if entry.text}
-							<EditTarget
-								name={`Things to Know [${i + 1}] Text`}
-								fieldId={`whatToKnow.thingsToKnow.${i}.text`}
-								value={entry.text}
-							/>
-						{/if}
-					{/if}
-				</section>
-			{/each}
-		{/if}
+		{#each whatToKnow.thingsToKnow ?? [] as entry, i (i)}
+			{@const obj = typeof entry === 'string' ? null : entry}
+			<section>
+				{#if typeof entry === 'string'}
+					<EditTarget
+						name={`Things to Know [${i + 1}]`}
+						fieldId={`whatToKnow.thingsToKnow.${i}`}
+						value={entry}
+					/>
+				{/if}
+				{#if obj?.label}
+					<EditTarget
+						as="h3"
+						name={`Things to Know [${i + 1}] Label`}
+						fieldId={`whatToKnow.thingsToKnow.${i}.label`}
+						value={obj.label}
+					/>
+				{/if}
+				{#if obj?.text}
+					<EditTarget
+						name={`Things to Know [${i + 1}] Text`}
+						fieldId={`whatToKnow.thingsToKnow.${i}.text`}
+						value={obj.text}
+					/>
+				{/if}
+			</section>
+		{/each}
 	</div>
 {/if}
 
@@ -150,13 +148,13 @@
 
 	/* `#mockPage h2` sets the live h2 ladder (Slab 500, 28/36 -> 40/52), which is
 	   exactly what sf.gov uses here, so only the margin is overridden. */
-	:global(#mockPage) .what-to-know-title {
+	:global(.mock-page) .what-to-know-title {
 		margin: 0;
 	}
 
-	/* `#mockPage h3` is the body-face h3; this box's h3s are Slab, as on the
-	   site. The ID selector is what outranks it. */
-	:global(#mockPage) .what-to-know :global(h3) {
+	/* `.mock-page h3` is the body-face h3; this box's h3s are Slab, as on the
+	   site. */
+	:global(.mock-page) .what-to-know :global(h3) {
 		margin: 0 0 12px;
 		font-family: var(--site-font-display);
 		font-size: 1.25rem;
@@ -180,7 +178,7 @@
 			width: 40px;
 			height: 40px;
 		}
-		:global(#mockPage) .what-to-know :global(h3) {
+		:global(.mock-page) .what-to-know :global(h3) {
 			font-size: 1.5rem;
 			line-height: 2rem;
 		}

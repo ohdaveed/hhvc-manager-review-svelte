@@ -50,10 +50,12 @@ const USER = {
 };
 
 const SESSION = JSON.stringify({
+	// svelte-doctor-ignore-next-line no-secrets -- E2E test stub token
 	access_token: 'e2e-stub-access-token',
 	token_type: 'bearer',
 	expires_in: 2_000_000_000,
 	expires_at: EXPIRES_AT,
+	// svelte-doctor-ignore-next-line no-secrets -- E2E test stub token
 	refresh_token: 'e2e-stub-refresh-token',
 	user: USER
 });
@@ -231,13 +233,13 @@ export type SignedInOptions = {
 	/**
 	 * Add the drafts and decide every corpus row, so the first undecided page is a
 	 * draft. Store order cannot do this: the queue lists drafts last, under
-	 * "Proposed pages", whatever order the rows arrive in.
+	 * "AI-drafted pages", whatever order the rows arrive in.
 	 */
 	corpusDecided?: boolean;
 	/**
 	 * Put the decided rows ahead of the first undecided one, so "the first row"
 	 * and "the first undecided row" are different rows. Without it the first
-	 * fixture row is both, and a `reviewProgress` that ignored status would pass.
+	 * fixture row is both, and a resume point that ignored status would pass.
 	 */
 	decidedFirst?: boolean;
 	/**

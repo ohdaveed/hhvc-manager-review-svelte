@@ -37,18 +37,20 @@
 	 * by `Section.svelte`; the `label` ("Section 2" for a section with no heading) is the fallback
 	 * for a section constructed without one, e.g. in a test fixture.
 	 *
-	 * Karl's table editor carries a caption setting of its own
-	 * (`$lib/analysis/karlHelp.ts` -> `tables`: "Where the caption and
-	 * header-row settings live in the table editor"), so a caption is
+	 * Karl's table editor carries a caption setting of its own (Karl Editor Help
+	 * Center, using-karl-the-cms/components/tables), so a caption is
 	 * publishable in the real CMS rather than a mockup-only affordance.
 	 */
 	const captionText = $derived(
 		typeof caption === 'string' && caption.trim() ? caption.trim() : `${label} table`
 	);
 
-	const rows = $derived(Array.isArray(table) ? table : []);
-	const header = $derived(rows[0] ?? []);
-	const body = $derived(rows.slice(1));
+	const EMPTY_ROWS: string[][] = [];
+	const EMPTY_ROW: string[] = [];
+
+	const rows = $derived(Array.isArray(table) ? table : EMPTY_ROWS);
+	const header = $derived(rows[0] ?? EMPTY_ROW);
+	const body = $derived(rows.length > 1 ? rows.slice(1) : EMPTY_ROWS);
 </script>
 
 {#if rows.length}

@@ -1,21 +1,19 @@
 <script lang="ts">
-	import ArrowRight from '@lucide/svelte/icons/arrow-right';
 	import ChevronDown from '@lucide/svelte/icons/chevron-down';
-	import MessageSquare from '@lucide/svelte/icons/message-square';
-	import Search from '@lucide/svelte/icons/search';
-	import * as ToggleGroup from '$lib/components/ui/toggle-group/index.js';
 	import { tick } from 'svelte';
-	import { resolve } from '$app/paths';
+	import { SvelteSet } from 'svelte/reactivity';
 	import { Button } from '$lib/components/ui/button/index.js';
-	import { isDraftPath, reviewHrefFor } from '$lib/corpus/draftPath';
+	import { isDraftPath } from '$lib/corpus/draftPath';
 	import { pageTitleFor } from '$lib/corpus/pageTitle';
-	import { WALKTHROUGH_QUERY } from '$lib/karl/walkthroughLink';
 	import { filterPages, type StatusFilter } from '$lib/landing/filter';
 	import { groupPaths } from '$lib/landing/groups';
 	import { STATUS_LABELS } from '$lib/review/statusLabels';
 	import { draftsStore, isStaleDraft } from '$lib/stores/draftPages';
+	import { fieldCopy } from '$lib/review/fieldCopy.svelte';
 	import { pageStore } from '$lib/stores/pageData.svelte';
 	import { pagesStore, QUEUE_STATUS_ORDER } from '$lib/stores/reviewState';
+	import AllPagesFilters from './AllPagesFilters.svelte';
+	import AllPagesRowList from './AllPagesRowList.svelte';
 
 	let {
 		query = $bindable(''),
@@ -39,7 +37,7 @@
 	 * which is why the status column and the filters are hidden rather than
 	 * showing 39 Undecided.
 	 */
-	const rowOf = (path: string) => $pagesStore.find((p) => p.path === path);
+	const rowOf = (path: string) => fieldCopy.liveRow(path);
 	const statusOf = (path: string) => rowOf(path)?.status;
 	const hasNotes = (path: string) => (rowOf(path)?.manager_notes ?? '').trim() !== '';
 
@@ -55,26 +53,41 @@
 	 * Both sources are read, deduplicated, so a ready draft whose row has not
 	 * reached `draftsStore` is still listed here.
 	 */
-	const draftPaths = $derived([
-		...new Set([
-			...$draftsStore.map((d) => d.path),
-			...pageStore.pages.map((p) => p.id).filter(isDraftPath)
-		])
-	]);
+	function buildListIndex(
+		pages: typeof pageStore.pages,
+		drafts: typeof $draftsStore,
+		queueOrder: typeof pageStore.queueSectionOrder
+	) {
+		const draftSet = new SvelteSet<string>();
+		for (const d of drafts) draftSet.add(d.path);
 
-	/**
-	 * Every corpus page and every draft, under the themed headings. `groupPaths`
-	 * lists a corpus page no group claims under "Other pages" rather than
-	 * dropping it -- `groups.spec.ts` asserts there are none, but this component
-	 * must not depend on an invariant enforced in a different file: a page nobody
-	 * can see is a page nobody decides. The review queue sorts by the same helper.
-	 */
-	const sections = $derived(
-		groupPaths([
-			...pageStore.pages.map((p) => p.id).filter((id) => !isDraftPath(id)),
-			...draftPaths
-		])
+		const nonDraftIds: string[] = [];
+		const templateSet = new SvelteSet<string>();
+		for (const p of pages) {
+			if (isDraftPath(p.id)) {
+				draftSet.add(p.id);
+			} else {
+				nonDraftIds.push(p.id);
+			}
+			if (p.type) templateSet.add(p.type);
+		}
+
+		const draftPaths = [...draftSet];
+		const sections = groupPaths([...nonDraftIds, ...draftPaths], queueOrder);
+		const allPaths: string[] = [];
+		for (const s of sections) {
+			for (const p of s.paths) allPaths.push(p);
+		}
+		const templates = [...templateSet].sort((a, b) => a.localeCompare(b));
+		return { sections, allPaths, templates };
+	}
+
+	const listIndex = $derived(
+		buildListIndex(pageStore.pages, $draftsStore, pageStore.queueSectionOrder)
 	);
+	const sections = $derived(listIndex.sections);
+	const allPaths = $derived(listIndex.allPaths);
+	const templates = $derived(listIndex.templates);
 
 	// Review data is `TO authenticated`, so signed out there is no status to show
 	// and nothing to filter by. The corpus still renders -- that is the point of
@@ -96,13 +109,6 @@
 		return typeof slug === 'string' ? slug.replace(/^sf\.gov/, '') || '/' : '';
 	};
 
-	/** The templates in the corpus, for the template filter. */
-	const templates = $derived(
-		[...new Set(pageStore.pages.map((p) => p.type).filter((t): t is string => !!t))].sort((a, b) =>
-			a.localeCompare(b)
-		)
-	);
-
 	let template = $state('');
 	let withNotes = $state(false);
 	let sort = $state<'section' | 'title'>('section');
@@ -120,25 +126,33 @@
 			hasNotes
 		});
 
-	const allPaths = $derived(sections.flatMap((s) => s.paths));
-
 	/**
 	 * What is listed. In section order, the themed headings with their matches
 	 * (a heading with none is dropped, so a filter never leaves a count with
 	 * nothing under it). Sorted by title, one list with no headings: a title
 	 * order that restarted under every heading would not be one.
 	 */
-	const visible = $derived.by(() => {
-		if (sort === 'title') {
-			const shown = shownIn(allPaths).sort((a, b) => titleFor(a).localeCompare(titleFor(b)));
-			return shown.length > 0 ? [{ id: 'by-title', heading: '', paths: allPaths, shown }] : [];
+	function computeVisible(secs: typeof sections, paths: string[], sortMode: 'section' | 'title') {
+		if (sortMode === 'title') {
+			const shown = shownIn(paths).sort((a, b) => titleFor(a).localeCompare(titleFor(b)));
+			return {
+				visible: shown.length > 0 ? [{ id: 'by-title', heading: '', paths, shown }] : [],
+				totalShown: shown.length
+			};
 		}
-		return sections
-			.map((s) => ({ ...s, shown: shownIn(s.paths) }))
-			.filter((s) => s.shown.length > 0);
-	});
+		const visible: ((typeof secs)[number] & { shown: string[] })[] = [];
+		let totalShown = 0;
+		for (const s of secs) {
+			const shown = shownIn(s.paths);
+			if (shown.length > 0) {
+				visible.push({ ...s, shown });
+				totalShown += shown.length;
+			}
+		}
+		return { visible, totalShown };
+	}
 
-	const totalShown = $derived(visible.reduce((n, s) => n + s.shown.length, 0));
+	const visibleState = $derived(computeVisible(sections, allPaths, sort));
 	const filtering = $derived(
 		query.trim() !== '' || status !== 'all' || template !== '' || withNotes
 	);
@@ -157,9 +171,23 @@
 	 * exactly the pages with no review row, which belong to no status. The query
 	 * is deliberately ignored, so a chip reads the same whatever is typed.
 	 */
-	const countFor = (s: StatusFilter) =>
-		s === 'all' ? allPaths.length : allPaths.filter((p) => statusOf(p) === s).length;
-	const notesCount = $derived(allPaths.filter(hasNotes).length);
+	const countFor = (s: StatusFilter) => {
+		if (s === 'all') return allPaths.length;
+		let count = 0;
+		for (const p of allPaths) {
+			if (statusOf(p) === s) count++;
+		}
+		return count;
+	};
+
+	function countNotes(paths: string[]) {
+		let count = 0;
+		for (const p of paths) {
+			if (hasNotes(p)) count++;
+		}
+		return count;
+	}
+	const notesCount = $derived(countNotes(allPaths));
 
 	/**
 	 * A status with no pages gets no chip: clicking it would show an empty list,
@@ -168,13 +196,16 @@
 	 * Approved and then un-approved its last page can still see, and leave,
 	 * the filter that is running. "Has notes" follows the same rule.
 	 */
-	const FILTERS = $derived([
-		{ value: 'all' as StatusFilter, label: 'All' },
-		...QUEUE_STATUS_ORDER.filter((s) => s === status || countFor(s) > 0).map((s) => ({
-			value: s as StatusFilter,
-			label: STATUS_LABELS[s].label
-		}))
-	]);
+	function buildFilters(paths: string[], activeStatus: StatusFilter) {
+		const out: { value: StatusFilter; label: string }[] = [{ value: 'all', label: 'All' }];
+		for (const s of QUEUE_STATUS_ORDER) {
+			if (s === activeStatus || paths.some((p) => statusOf(p) === s)) {
+				out.push({ value: s, label: STATUS_LABELS[s].label });
+			}
+		}
+		return out;
+	}
+	const FILTERS = $derived(buildFilters(allPaths, status));
 
 	/**
 	 * A draft's meta line is its drafting state, not its path: a reviewer who
@@ -188,15 +219,8 @@
 		if (isStaleDraft(draft)) return { meta: 'Drafting stalled — open to retry', tone: 'danger' };
 		if (draft.state === 'drafting')
 			return { meta: 'Drafting, about a minute. Safe to keep reviewing.', tone: 'progress' };
-		return { meta: 'Draft ready', tone: 'default' };
+		return { meta: 'Draft ready — needs edits', tone: 'default' };
 	};
-
-	/** The columns in words, for the row link's name: ", Approved, Transaction, has a note". */
-	const srDetails = (s: ReturnType<typeof statusOf>, type: string, noted: boolean) =>
-		[s && STATUS_LABELS[s].label, type, noted && 'has a note']
-			.filter(Boolean)
-			.map((part) => `, ${part}`)
-			.join('');
 
 	/** "1 of 7 decided" for a heading: of its pages that have a review row. */
 	const decidedIn = (paths: string[]) => {
@@ -240,10 +264,10 @@
 	 * pages" and be nowhere on screen.
 	 */
 	let collapsed = $state<Record<string, boolean>>({});
-	const anyOpen = $derived(visible.some((s) => filtering || !collapsed[s.id]));
+	const hasAnyOpen = () => visibleState.visible.some((s) => filtering || !collapsed[s.id]);
 
 	function toggleAll() {
-		const close = anyOpen;
+		const close = hasAnyOpen();
 		collapsed = Object.fromEntries(sections.map((s) => [s.id, close]));
 	}
 
@@ -254,129 +278,35 @@
 	// columns left the title about 100px.
 	const columns = $derived(
 		hasReview
-			? '@3xl:grid-cols-[minmax(0,1fr)_8.5rem_8.5rem_4rem_8.5rem]'
+			? '@3xl:grid-cols-[minmax(0,1fr)_8.5rem_8.5rem_4rem_10.5rem]'
 			: '@3xl:grid-cols-[minmax(0,1fr)_8.5rem]'
 	);
-
-	const pill = 'inline-flex shrink-0 items-center rounded-full border px-2.5 py-0.5 text-xs';
-	const chip =
-		'h-9 rounded-full! border! border-slate-300! px-3 text-sm font-normal text-slate-900 hover:bg-sfds-blue-l1/60';
-	const chipOn =
-		'data-[state=on]:border-sfds-action! data-[state=on]:bg-sfds-blue-l1 data-[state=on]:font-semibold data-[state=on]:text-sfds-blue-dark data-[state=on]:hover:bg-sfds-blue-l1';
-	const control =
-		'h-10 rounded-[4px] border border-slate-300 bg-white text-sm text-sfds-black focus:border-sfds-action focus:ring-1 focus:ring-sfds-action focus:outline-none';
 </script>
 
 <section
 	aria-labelledby="all-pages"
 	class="@container overflow-hidden rounded-[4px] border border-sfds-grey-l2 bg-white"
 >
-	<div class="space-y-3 p-4 sm:p-5">
-		<div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-			<div class="flex items-baseline gap-2">
-				<!-- `tabindex="-1"`: the progress card's legend moves focus here, so a
-				     keyboard or screen-reader user lands where the filtered rows begin.
-				     The count sits outside the heading so the region keeps its name. -->
-				<h2
-					id="all-pages"
-					tabindex="-1"
-					class="scroll-mt-4 font-heading text-xl leading-7 font-medium text-slate-900 focus:outline-none"
-				>
-					All pages
-				</h2>
-				<span class="font-heading text-xl leading-7 font-medium text-slate-900 tabular-nums"
-					>({allPaths.length})</span
-				>
-			</div>
-			<div class="flex flex-wrap items-center gap-2">
-				<label for="page-sort" class="text-sm text-slate-700">Sort</label>
-				<select id="page-sort" bind:value={sort} class="{control} h-9 px-2">
-					<option value="section">Section order</option>
-					<option value="title">Title A–Z</option>
-				</select>
-				{#if sort === 'section'}
-					<Button variant="ghost" class="h-9 text-sfds-action" onclick={toggleAll}>
-						{anyOpen ? 'Collapse all' : 'Expand all'}
-					</Button>
-				{/if}
-			</div>
-		</div>
+	<AllPagesFilters
+		bind:query
+		bind:status
+		bind:template
+		bind:withNotes
+		bind:sort
+		bind:searchInput
+		{templates}
+		{hasReview}
+		filters={FILTERS}
+		{countFor}
+		{notesCount}
+		{filtering}
+		totalShown={visibleState.totalShown}
+		allCount={allPaths.length}
+		hasAnyOpen={hasAnyOpen()}
+		onToggleAll={toggleAll}
+	/>
 
-		<div class="flex flex-wrap items-center gap-2">
-			<label class="sr-only" for="page-search">Search pages</label>
-			<div class="relative min-w-0 flex-[1_1_16rem]">
-				<Search
-					class="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-sfds-slate-l3"
-					aria-hidden="true"
-				/>
-				<input
-					id="page-search"
-					type="search"
-					bind:this={searchInput}
-					bind:value={query}
-					placeholder="Search by title or path"
-					autocomplete="off"
-					class="{control} w-full pr-3 pl-9 placeholder:text-sfds-slate-l3"
-				/>
-			</div>
-			<label class="sr-only" for="page-template">Template</label>
-			<select id="page-template" bind:value={template} class="{control} px-2.5">
-				<option value="">All templates</option>
-				{#each templates as t (t)}
-					<option value={t}>{t}</option>
-				{/each}
-			</select>
-		</div>
-
-		{#if hasReview}
-			<div class="flex flex-wrap items-center gap-2">
-				<ToggleGroup.Root
-					type="single"
-					variant="outline"
-					spacing={2}
-					class="flex flex-wrap justify-start gap-2"
-					aria-label="Filter by status"
-					bind:value={status}
-				>
-					<!-- The selected chip is tinted, bordered in the action blue and set
-					     in bold dark blue: three cues at once, because a faint ring alone
-					     was too hard to find in a row of five -- seen on screen, not in a
-					     test. sfds-blue-dark on blue-l1 is well past 4.5:1. -->
-					{#each FILTERS as f (f.value)}
-						<ToggleGroup.Item value={f.value} class="{chip} {chipOn}">
-							{f.label}
-							<span class="ml-1 tabular-nums">{countFor(f.value)}</span>
-						</ToggleGroup.Item>
-					{/each}
-				</ToggleGroup.Root>
-				{#if notesCount > 0 || withNotes}
-					<span class="mx-1 h-6 w-px bg-sfds-grey-l2" aria-hidden="true"></span>
-					<button
-						type="button"
-						aria-pressed={withNotes}
-						onclick={() => (withNotes = !withNotes)}
-						class="inline-flex h-9 items-center gap-1 rounded-full border px-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sfds-black {withNotes
-							? 'border-sfds-action bg-sfds-blue-l1 font-semibold text-sfds-blue-dark'
-							: 'border-slate-300 text-slate-900 hover:bg-sfds-blue-l1/60'}"
-					>
-						Has notes
-						<span class="tabular-nums">{notesCount}</span>
-					</button>
-				{/if}
-			</div>
-		{/if}
-
-		<!-- A filter changes what is on screen without moving focus, so a sighted
-		     user sees it and a screen-reader user is told. Only while filtering:
-		     an unconditional live region would announce on first paint. -->
-		<p role="status" class="text-sm text-slate-700 empty:hidden">
-			{#if filtering}
-				{totalShown} of {allPaths.length} pages
-			{/if}
-		</p>
-	</div>
-
-	{#if totalShown === 0}
+	{#if visibleState.totalShown === 0}
 		<div class="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-sfds-grey-l2 px-5 py-4">
 			<p role="status" class="text-slate-800">{emptyMessage}</p>
 			<Button variant="outline" onclick={clearAll}>Clear search and filters</Button>
@@ -392,115 +322,14 @@
 			<span>Page</span>
 			<span>Template</span>
 			{#if hasReview}
-				<span>Status</span>
+				<span>Decision</span>
 				<span>Notes</span>
 				<span>Karl</span>
 			{/if}
 		</div>
 	{/if}
 
-	{#snippet rows(paths: string[])}
-		<ul>
-			{#each paths as path (path)}
-				{@const s = statusOf(path)}
-				{@const m = metaFor(path)}
-				{@const type = typeOf(path)}
-				{@const noted = hasNotes(path)}
-				{@const title = titleFor(path)}
-				<!-- The stretched link: ONE anchor whose `::after` covers the row, so
-				     the hit area is the row and not the words, and a list of 39 pages
-				     is 39 tab stops. Only the Move to Karl link sits above it
-				     (`relative z-10`) -- a second, different destination. -->
-				<li
-					class="relative flex flex-col gap-2 border-t border-sfds-grey-l2 px-4 py-3 transition-colors hover:bg-sfds-blue-l1/60 sm:px-5 @3xl:grid @3xl:items-center @3xl:gap-4 {columns} {m.tone ===
-					'progress'
-						? 'bg-sfds-blue-l1/60 shadow-[inset_3px_0_0_var(--color-sfds-action)]'
-						: ''}"
-				>
-					<div class="min-w-0">
-						<a
-							href={resolve(reviewHrefFor(path))}
-							class="block font-medium text-sfds-black after:absolute after:inset-0 after:content-[''] hover:text-sfds-action hover:underline focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-sfds-black"
-						>
-							<!-- What the columns show, in the name a screen reader reads on tab: the
-							     visible pills are `aria-hidden`, so it is said once. Inside the title's
-							     span, so no whitespace node splits ", Approved" from the title. -->
-							<span class="block"
-								>{title}<span class="sr-only">{srDetails(s, type, noted)}{m.meta ? ',' : ''}</span
-								></span
-							>
-							{#if m.meta}
-								<span
-									data-slot="page-row-meta"
-									class="mt-0.5 block text-[0.8125rem] leading-[1.125rem] font-normal {m.tone ===
-									'danger'
-										? 'text-sfds-red'
-										: 'text-sfds-slate-l3'}"
-								>
-									{#if m.tone === 'progress'}
-										<span
-											class="mr-1.5 inline-block size-2 rounded-full bg-sfds-action align-[1px] motion-safe:animate-pulse"
-											aria-hidden="true"
-										></span>
-									{/if}
-									{m.meta}
-								</span>
-							{/if}
-						</a>
-					</div>
-					<div class="flex flex-wrap items-center gap-2 empty:hidden @3xl:contents">
-						{#if type}
-							<span aria-hidden="true" class="{pill} justify-self-start border-slate-300"
-								>{type}</span
-							>
-						{:else}
-							<span aria-hidden="true" class="hidden text-slate-500 @3xl:inline">—</span>
-						{/if}
-						{#if hasReview}
-							{#if s}
-								<span
-									aria-hidden="true"
-									data-slot="page-row-badge"
-									class="{pill} justify-self-start font-medium {STATUS_LABELS[s].badge}"
-									>{STATUS_LABELS[s].label}</span
-								>
-							{:else}
-								<span aria-hidden="true" class="hidden text-slate-500 @3xl:inline">—</span>
-							{/if}
-							{#if noted}
-								<span
-									aria-hidden="true"
-									class="inline-flex items-center gap-1 text-[0.8125rem] text-slate-700"
-								>
-									<MessageSquare class="size-3.5" />Note
-								</span>
-							{:else}
-								<span aria-hidden="true" class="hidden text-slate-500 @3xl:inline">—</span>
-							{/if}
-							{#if s === 'approved'}
-								<!-- Straight into the walkthrough: `?view=walkthrough` is the
-								     deep link the review layout reads. The name starts with the
-								     visible words (WCAG 2.5.3) and says which page. -->
-								<Button
-									href="{resolve(reviewHrefFor(path))}{WALKTHROUGH_QUERY}"
-									size="sm"
-									aria-label="Move to Karl: {title}"
-									class="relative z-10 justify-self-start"
-								>
-									Move to Karl
-									<ArrowRight aria-hidden="true" data-icon="inline-end" />
-								</Button>
-							{:else}
-								<span aria-hidden="true" class="hidden text-slate-500 @3xl:inline">—</span>
-							{/if}
-						{/if}
-					</div>
-				</li>
-			{/each}
-		</ul>
-	{/snippet}
-
-	{#each visible as section (section.id)}
+	{#each visibleState.visible as section (section.id)}
 		{#if section.heading}
 			{@const progress = decidedIn(section.paths)}
 			<!-- Native `<details>`, the same mechanism as the review guide, so the
@@ -513,24 +342,41 @@
 				<summary
 					class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 border-t border-sfds-grey-l2 bg-slate-100 px-4 py-2 marker:content-none hover:bg-sfds-blue-l1 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-sfds-black sm:px-5"
 				>
-					<span class="flex items-center gap-2 font-semibold text-slate-900">
+					<span class="flex min-w-0 items-center gap-2 font-semibold text-slate-900">
 						<ChevronDown
 							class="size-4 shrink-0 -rotate-90 text-slate-700 transition-transform group-open:rotate-0"
 							aria-hidden="true"
 						/>
 						<span>{section.heading}</span>
-						<span class="font-normal text-slate-700 tabular-nums">({section.shown.length})</span>
 					</span>
 					{#if hasReview && progress.of > 0}
-						<span class="text-sm text-slate-700 tabular-nums">
+						<span class="shrink-0 text-sm whitespace-nowrap text-slate-700 tabular-nums">
 							{progress.decided} of {progress.of} decided
 						</span>
 					{/if}
 				</summary>
-				{@render rows(section.shown)}
+				<AllPagesRowList
+					paths={section.shown}
+					{hasReview}
+					{columns}
+					{titleFor}
+					{statusOf}
+					{metaFor}
+					{typeOf}
+					{hasNotes}
+				/>
 			</details>
 		{:else}
-			{@render rows(section.shown)}
+			<AllPagesRowList
+				paths={section.shown}
+				{hasReview}
+				{columns}
+				{titleFor}
+				{statusOf}
+				{metaFor}
+				{typeOf}
+				{hasNotes}
+			/>
 		{/if}
 	{/each}
 </section>

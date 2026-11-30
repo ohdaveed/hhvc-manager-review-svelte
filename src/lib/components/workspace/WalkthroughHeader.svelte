@@ -71,7 +71,7 @@
 
 <nav class="wt-header" aria-label="Walkthrough">
 	<div class="wt-left">
-		<span class="wt-title">Rebuild in Karl</span>
+		<span class="wt-title">Karl walkthrough</span>
 		<span class="wt-page">{walkthrough.title} · {walkthrough.type}</span>
 	</div>
 	<div class="wt-right">
@@ -185,5 +185,27 @@
 
 	.wt-exit:hover {
 		background: rgba(255, 255, 255, 0.1);
+	}
+
+	/* Below 640px one 48px row cannot hold the title, the count and four
+	   controls: the title drew over the count and the exports ran off screen.
+	   The title takes its own row and the actions wrap onto the next. */
+	@media (max-width: 639px) {
+		.wt-header {
+			height: auto;
+			flex-wrap: wrap;
+			gap: 8px;
+			padding: 8px 12px;
+		}
+
+		.wt-left,
+		.wt-right {
+			flex: 1 1 100%;
+		}
+
+		.wt-right {
+			flex-wrap: wrap;
+			gap: 8px 12px;
+		}
 	}
 </style>

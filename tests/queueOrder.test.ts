@@ -10,9 +10,9 @@ import { describe, it, expect, vi } from 'vitest';
 
 vi.mock('$lib/supabase', () => ({ ensureDevSession: async () => {}, supabase: {} }));
 
-const { queueOrder, nextUndecidedPath } = await import('../src/lib/stores/reviewState.js');
+const { queueOrder, nextUndecidedPath, resumePath } =
+	await import('../src/lib/stores/reviewState.js');
 const { groupPaths } = await import('../src/lib/landing/groups.js');
-const { reviewProgress } = await import('../src/lib/landing/progress.js');
 
 type Status = import('../src/lib/stores/reviewState.js').ReviewPage['status'];
 const row = (path: string, status: Status) => ({
@@ -54,8 +54,9 @@ describe('queueOrder', () => {
 		expect(queueOrder([row(ABOUT, 'approved')], [RATS])).toEqual([ABOUT, RATS]);
 	});
 
-	it('is empty when no review is loaded', () => {
+	it('is the unreviewed pages alone when the review has no rows', () => {
 		expect(queueOrder([])).toEqual([]);
+		expect(queueOrder([], [ABOUT, RATS])).toEqual([ABOUT, RATS]);
 	});
 });
 
@@ -71,9 +72,46 @@ describe('nextUndecidedPath follows the queue order, not store order', () => {
 	});
 });
 
-describe('reviewProgress resumes at the first undecided row on screen', () => {
+describe('resumePath resumes at the first undecided row on screen', () => {
 	it('skips a page that is only earlier in store order', () => {
 		const pages = [row(ABOUT, 'needs-review'), row(BED_BUGS, 'needs-review')];
-		expect(reviewProgress(pages).nextPath).toBe(BED_BUGS);
+		expect(resumePath(pages)).toBe(BED_BUGS);
+	});
+});
+
+// The order a reviewer leaves by dragging rows in the queue. Previous/next, the
+// next undecided page and the resume point must follow it, or Next would go to
+// a row that is no longer below the current one on screen.
+describe('a saved (dragged) order', () => {
+	const pages = [
+		row(RATS, 'needs-review'),
+		row(BED_BUGS, 'needs-review'),
+		row(ABOUT, 'needs-review')
+	];
+	// Default: rats, bed bugs, About. Bed bugs dragged above rats -- not a
+	// rotation of the default, so a wrapping walk can tell the two apart.
+	const saved = { report: [BED_BUGS, RATS] };
+
+	it('reorders queueOrder the way the sidebar draws it', () => {
+		expect(queueOrder(pages)).toEqual([RATS, BED_BUGS, ABOUT]);
+		expect(queueOrder(pages, [], saved)).toEqual([BED_BUGS, RATS, ABOUT]);
+		expect(queueOrder(pages, [], saved)).toEqual(
+			groupPaths(
+				pages.map((p) => p.path),
+				saved
+			).flatMap((s) => s.paths)
+		);
+	});
+
+	it('is the order nextUndecidedPath walks', () => {
+		expect(nextUndecidedPath(pages, BED_BUGS, [], saved)).toBe(RATS);
+		expect(nextUndecidedPath(pages, RATS, [], saved)).toBe(ABOUT);
+		expect(nextUndecidedPath(pages, BED_BUGS)).toBe(ABOUT);
+		expect(nextUndecidedPath(pages, RATS)).toBe(BED_BUGS);
+	});
+
+	it('is the order resumePath starts from', () => {
+		expect(resumePath(pages, [], saved)).toBe(BED_BUGS);
+		expect(resumePath(pages)).toBe(RATS);
 	});
 });

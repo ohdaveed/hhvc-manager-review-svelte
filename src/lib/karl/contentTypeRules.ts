@@ -47,5 +47,3 @@ export const CONTENT_TYPE_RULES = {
 		says: 'Information — Use for: Non-actionable information or reference. If there’s something the user must do with the City, use a transaction instead.'
 	}
 } as const satisfies Record<string, ContentTypeRule>;
-
-export type ContentTypeRuleKey = keyof typeof CONTENT_TYPE_RULES;

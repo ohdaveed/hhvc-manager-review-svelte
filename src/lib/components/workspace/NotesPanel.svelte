@@ -2,11 +2,10 @@
 	import Check from '@lucide/svelte/icons/check';
 	import Minus from '@lucide/svelte/icons/minus';
 	import Sparkles from '@lucide/svelte/icons/sparkles';
-	import { onDestroy } from 'svelte';
 	import { Textarea } from '$lib/components/ui/textarea/index.js';
-	import { latestByField } from '$lib/corpus/overlay';
+	import { fieldCopy } from '$lib/review/fieldCopy.svelte';
 	import { pageStore } from '$lib/stores/pageData.svelte';
-	import { editsStore, pagesStore, updatePageNotes } from '$lib/stores/reviewState';
+	import { updatePageNotes } from '$lib/stores/reviewState';
 
 	let {
 		pageData,
@@ -17,7 +16,7 @@
 		openIssues?: number | null;
 	} = $props();
 
-	let liveRecord = $derived($pagesStore.find((p) => p.path === pageData?.id));
+	let liveRecord = $derived(fieldCopy.liveRow(pageData?.id));
 
 	// Sending a page back without saying why leaves the content team guessing,
 	// so the hint says the feedback is needed. Shown, not enforced: the decision
@@ -46,7 +45,7 @@
 	// unmounts this panel just the same. Flush it instead.
 	let pendingNote: { pageId: string; value: string } | null = null;
 
-	onDestroy(() => {
+	$effect(() => () => {
 		clearTimeout(debounceTimeout);
 		clearTimeout(savedTimeout);
 		if (pendingNote) updatePageNotes(pendingNote.pageId, pendingNote.value);
@@ -140,12 +139,22 @@
 		if (!id || !pageData?.id) return [];
 		const unsaved = pageStore.unsavedChangesOn(pageData.id);
 		const pending = new Set(unsaved.map((c) => c.fieldId));
-		const saved = [...latestByField($editsStore.filter((e) => e.page_id === id)).values()]
+		const saved = [...fieldCopy.savedEditsOn(pageData.id).values()]
 			.filter((e) => !pending.has(e.field_id))
-			.map((e) => ({ key: `s:${e.field_id}`, saved: true, text: excerpt(e.new_content) }));
+			.map((e) => ({
+				key: `s:${e.field_id}`,
+				fieldId: e.field_id,
+				saved: true,
+				text: excerpt(e.new_content)
+			}));
 		return [
 			...saved,
-			...unsaved.map((c) => ({ key: `u:${c.fieldId}`, saved: false, text: excerpt(c.value) }))
+			...unsaved.map((c) => ({
+				key: `u:${c.fieldId}`,
+				fieldId: c.fieldId,
+				saved: false,
+				text: excerpt(c.value)
+			}))
 		];
 	});
 
@@ -175,7 +184,8 @@
 		class="flex flex-col gap-2.5 rounded-xl bg-white p-3.5 shadow-[0_0_0_1px_var(--color-sfds-grey-l2)]"
 	>
 		<div class="flex items-baseline justify-between gap-2">
-			<label for="notes" class="font-semibold">Feedback</label>
+			<!-- svelte-doctor-ignore-next-line label-without-control -- paired with <Textarea id="notes"> below -->
+			<label for="notes" class="font-semibold">Notes</label>
 			<span class="flex items-baseline gap-2">
 				{#if missing}
 					<span class="text-[0.8125rem] font-semibold text-sfds-red">Required to send back</span>
@@ -240,15 +250,23 @@
 						>
 							{#if entry.saved}<Check class="size-3.5" />{:else}<Minus class="size-3.5" />{/if}
 						</span>
-						<span class="min-w-0 flex-1">
+						<!-- The entry is the way to its field: the list named a change by
+						     its new wording and left the reviewer to find it on the page. -->
+						<button
+							type="button"
+							class="min-w-0 flex-1 text-left underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sfds-black"
+							title="Show on the page"
+							onclick={() => pageStore.highlightTarget('field', entry.fieldId)}
+						>
 							<span class="sr-only">{entry.saved ? 'Saved edit:' : 'Not saved yet:'}</span>
 							{entry.text}
+							<span class="sr-only">. Show on the page.</span>
 							{#if !entry.saved}
 								<span class="block text-xs text-sfds-slate-l3" aria-hidden="true"
 									>Not saved yet</span
 								>
 							{/if}
-						</span>
+						</button>
 					</li>
 				{/each}
 			</ul>

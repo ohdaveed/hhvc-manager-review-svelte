@@ -23,6 +23,7 @@ export const ownerHub = {
 			heading: 'Owner obligations',
 			karl: 'Maps to Body → Resources → one "Resource section" item (Title = "Owner obligations"). Each card below becomes an SF.gov page block in that section\'s Links stream.',
 			kind: 'body',
+			cardClass: 'title-only',
 			cards: [
 				{
 					title: 'Article 11 compliance for property owners',
@@ -68,6 +69,7 @@ export const ownerHub = {
 			heading: 'Related pages',
 			karl: 'Resource Collection has no dedicated Related field (confirmed live) — maps to a second Body → Resources → "Resource section" item (Title = "Related pages"), using the same SF.gov page link blocks as the section above rather than a separate right-panel field. A Find complaints and inspection records card was dropped here on 2026-11-26: the same card is already under Owner obligations.',
 			kind: 'placement',
+			cardClass: 'title-only',
 			cards: [
 				{
 					title: 'Healthy Housing and Vector Control',
