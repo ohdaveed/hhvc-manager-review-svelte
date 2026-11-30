@@ -44,7 +44,12 @@
 	 * The Karl half used to be its own disclosure that opened once a page was
 	 * approved, carrying a "Ready to move" link per approved page. Those links
 	 * are now the All pages list's Karl column, so nothing here depends on the
-	 * review and the one rule above decides both halves.
+	 * review.
+	 *
+	 * The Karl half is a closed disclosure of its own inside the guide. It is for
+	 * an approved page, which a newcomer -- the one reviewer the guide opens for --
+	 * does not have yet, and open it was nine steps where four were needed: on a
+	 * phone the guide alone pushed All pages a screen and a half down.
 	 */
 	let open = $state(false);
 	let latched = false;
@@ -85,18 +90,29 @@
 				aria-hidden="true"
 			/>
 		</summary>
-		<div class="grid gap-6 px-4 pt-2 pb-5 sm:px-5 md:grid-cols-2">
-			<div>
-				<h3 class="font-semibold text-slate-900">How it works</h3>
-				<ol class="mt-2 list-decimal space-y-2 pl-5 text-sm text-slate-800">
-					{#each steps as step (step)}
-						<li>{step}</li>
-					{/each}
-				</ol>
-			</div>
-			<div>
+		<div class="px-4 pt-2 pb-4 sm:px-5">
+			<h3 class="font-semibold text-slate-900">How it works</h3>
+			<ol
+				class="mt-2 list-decimal space-y-2 pl-5 text-sm text-slate-800 md:grid md:grid-cols-2 md:space-y-0 md:gap-x-10 md:gap-y-2"
+			>
+				{#each steps as step (step)}
+					<li>{step}</li>
+				{/each}
+			</ol>
+		</div>
+		<details class="group/karl border-t border-sfds-grey-l2">
+			<summary
+				class="flex min-h-11 cursor-pointer list-none items-center gap-2 px-4 py-2.5 marker:content-none hover:bg-sfds-blue-l1/60 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-sfds-black sm:px-5"
+			>
+				<ChevronDown
+					class="size-4 shrink-0 -rotate-90 text-sfds-slate-l3 transition-transform group-open/karl:rotate-0"
+					aria-hidden="true"
+				/>
 				<h3 class="font-semibold text-slate-900">Karl walkthrough</h3>
-				<p class="mt-2 text-sm text-slate-800">
+				<span class="text-sm text-slate-700">for approved pages</span>
+			</summary>
+			<div class="px-4 pb-5 sm:px-5">
+				<p class="text-sm text-slate-800">
 					The Karl walkthrough rebuilds a page in Karl, SF.gov’s content system, one field at a
 					time, so nothing is retyped and nothing is missed. Approved pages have a
 					<strong class="font-semibold">Karl walkthrough</strong> link in the list below.
@@ -123,6 +139,6 @@
 					</li>
 				</ol>
 			</div>
-		</div>
+		</details>
 	</details>
 </section>

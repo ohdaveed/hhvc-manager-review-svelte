@@ -11,6 +11,8 @@
 		paths,
 		hasReview,
 		columns,
+		showNotes = true,
+		showKarl = true,
 		titleFor,
 		statusOf,
 		metaFor,
@@ -20,6 +22,9 @@
 		paths: string[];
 		hasReview: boolean;
 		columns: string;
+		/** Whether the grid has a Notes / Karl column; without one, no cell is drawn for it. */
+		showNotes?: boolean;
+		showKarl?: boolean;
 		titleFor: (path: string) => string;
 		statusOf: (path: string) => ReviewStatus | undefined;
 		metaFor: (path: string) => { meta: string; tone: 'default' | 'progress' | 'danger' };
@@ -102,17 +107,17 @@
 					{:else}
 						<span aria-hidden="true" class="hidden text-slate-500 @3xl:inline">—</span>
 					{/if}
-					{#if noted}
+					{#if noted && showNotes}
 						<span
 							aria-hidden="true"
 							class="inline-flex items-center gap-1 text-[0.8125rem] text-slate-700"
 						>
 							<MessageSquare class="size-3.5" />Note
 						</span>
-					{:else}
+					{:else if showNotes}
 						<span aria-hidden="true" class="hidden text-slate-500 @3xl:inline">—</span>
 					{/if}
-					{#if s === 'approved'}
+					{#if s === 'approved' && showKarl}
 						<!-- Straight into the walkthrough: `?view=walkthrough` is the
 						     deep link the review layout reads. The name starts with the
 						     visible words (WCAG 2.5.3) and says which page. -->
@@ -125,7 +130,7 @@
 							Karl walkthrough
 							<ArrowRight aria-hidden="true" data-icon="inline-end" />
 						</Button>
-					{:else}
+					{:else if showKarl}
 						<span aria-hidden="true" class="hidden text-slate-500 @3xl:inline">—</span>
 					{/if}
 				{/if}
