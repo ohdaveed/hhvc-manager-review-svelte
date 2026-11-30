@@ -1,23 +1,6 @@
 <script lang="ts">
 	import ChevronDown from '@lucide/svelte/icons/chevron-down';
 
-	let {
-		startOpen,
-		attached = false
-	}: {
-		/**
-		 * Whether the guide should start open, or `undefined` while that is not
-		 * known yet. The page decides: open for a reviewer who has decided
-		 * nothing yet. (It is not rendered for a signed-out visitor.)
-		 */
-		startOpen: boolean | undefined;
-		/**
-		 * The footer of the progress card rather than a card of its own: no outer
-		 * border, a rule above it, and only the bottom corners rounded.
-		 */
-		attached?: boolean;
-	} = $props();
-
 	const steps = [
 		'Open a page from the queue. Each mockup renders the way it would appear on SF.gov.',
 		'Read it and edit the copy inline. An AI rewrite can suggest alternatives for any field.',
@@ -26,35 +9,16 @@
 	];
 
 	/**
-	 * Open for someone finding out what the tool is; closed for a reviewer who
-	 * came back to carry on. Ten steps of instructions above the page list work
-	 * against the progress card's "pick up where you left off" job on every visit
-	 * after the first.
-	 *
-	 * Starts CLOSED, and settles once `startOpen` is known. A returning reviewer
-	 * is who must not see a flash of it; a newcomer gets it a beat late instead,
-	 * which is the cheaper of the two.
-	 *
-	 * `latched` and `touched` are plain `let`, not `$state`, so reading them here
-	 * creates no dependency and the effect settles the initial state ONCE. Without
-	 * that, a reviewer who collapsed this would have it reopened under them the
-	 * next time the session re-resolved -- `onAuthStateChange` fires on token
-	 * refresh, not just sign-in.
+	 * Closed until opened, on every visit. This is a one-author tool (PRODUCT.md:
+	 * nothing is designed for onboarding), and the page's job is to show the
+	 * pages and resume the review: ten steps of instructions open above the list
+	 * pushed both below the fold. It used to start open at 0 decided.
 	 *
 	 * The Karl half used to be its own disclosure that opened once a page was
 	 * approved, carrying a "Ready to move" link per approved page. Those links
-	 * are now the All pages list's Karl column, so nothing here depends on the
-	 * review and the one rule above decides both halves.
+	 * are now the All pages list's Karl walkthrough buttons, so nothing here
+	 * depends on the review.
 	 */
-	let open = $state(false);
-	let latched = false;
-	let touched = false;
-
-	$effect(() => {
-		if (latched || touched || startOpen === undefined) return;
-		latched = true;
-		open = startOpen;
-	});
 </script>
 
 <!-- One native `<details>`, the page's one disclosure pattern. The `<section>`
@@ -63,21 +27,17 @@
      inside it, stay. -->
 <section
 	aria-labelledby="review-guide"
-	class={attached
-		? 'border-t border-sfds-grey-l2'
-		: 'rounded-[4px] border border-sfds-grey-l2 bg-white'}
+	class="@container rounded-[4px] border border-sfds-grey-l2 bg-white"
 >
-	<details bind:open ontoggle={() => (touched = true)} class="group">
+	<details class="group">
 		<!-- The h2 sits inside the summary so the heading stays in the document
 		     outline and the summary still provides the control's accessible name.
 		     `marker:content-none` removes the default triangle in favour of the
 		     chevron, which rotates -- an affordance a disclosure needs either way. -->
 		<summary
-			class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 px-4 py-2.5 marker:content-none hover:bg-sfds-blue-l1/60 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-sfds-black sm:px-5 {attached
-				? 'rounded-b-[3px] bg-slate-50'
-				: 'rounded-[4px]'}"
+			class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-[4px] px-4 py-2.5 marker:content-none hover:bg-sfds-blue-l1/60 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-sfds-black"
 		>
-			<h2 id="review-guide" class="font-medium text-slate-900">
+			<h2 id="review-guide" class="font-heading font-medium text-slate-900">
 				Review guide and Karl walkthrough
 			</h2>
 			<ChevronDown
@@ -85,7 +45,7 @@
 				aria-hidden="true"
 			/>
 		</summary>
-		<div class="grid gap-6 px-4 pt-2 pb-5 sm:px-5 md:grid-cols-2">
+		<div class="grid gap-6 px-4 pt-2 pb-5 @2xl:grid-cols-2">
 			<div>
 				<h3 class="font-semibold text-slate-900">How it works</h3>
 				<ol class="mt-2 list-decimal space-y-2 pl-5 text-sm text-slate-800">

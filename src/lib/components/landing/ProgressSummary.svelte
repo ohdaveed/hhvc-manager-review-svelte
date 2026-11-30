@@ -57,6 +57,13 @@
 			.filter((entry) => entry.count > 0)
 	);
 
+	/**
+	 * Before the first decision the key would be one entry, "Undecided 41",
+	 * saying again what the count above it says. It appears with the first
+	 * decision, when there is more than one colour on the bar to key.
+	 */
+	const showLegend = $derived(legend.some((entry) => entry.status !== 'needs-review'));
+
 	const blocked = $derived(counts.blocked ?? 0);
 </script>
 
@@ -66,7 +73,9 @@
 <section aria-label="Your progress" class="rounded-[4px] border border-sfds-grey-l2 bg-white">
 	<div class="space-y-3 p-4 sm:p-5">
 		<div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-			<p class="text-xl font-bold text-slate-900">{decided} of {total} decided</p>
+			<p class="font-heading text-2xl leading-8 font-semibold text-slate-900">
+				{decided} of {total} decided
+			</p>
 			<p class="text-sm text-slate-700">
 				<span class="tabular-nums">{pct}%</span>
 				{#if unreviewed > 0}
@@ -77,7 +86,7 @@
 
 		<StatusBar size="lg" {counts} {total} />
 
-		{#if legend.length > 0}
+		{#if showLegend}
 			<ul class="flex flex-wrap gap-x-5 gap-y-1" aria-label="Show pages by decision">
 				{#each legend as entry (entry.status)}
 					{@const label = STATUS_LABELS[entry.status].label}
@@ -109,17 +118,10 @@
 		     left the header's Continue button leads to it. With nothing left the
 		     header has no button, and the card says why. -->
 		{#if !nextHref}
-			<div
-				class="flex flex-col gap-3 border-t border-sfds-grey-l2 pt-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6"
-			>
+			<div class="flex flex-col gap-3 border-t border-sfds-grey-l2 pt-3">
 				<p class="font-medium text-slate-800">Every page has a decision.</p>
 				{#if blocked > 0}
-					<Button
-						variant="outline"
-						size="lg"
-						class="w-full sm:w-auto"
-						onclick={() => onShow('blocked')}
-					>
+					<Button variant="outline" size="lg" class="w-full" onclick={() => onShow('blocked')}>
 						Review blocked pages
 					</Button>
 				{/if}

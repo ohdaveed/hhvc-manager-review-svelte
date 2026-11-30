@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { tick, untrack } from 'svelte';
+	import ArrowRight from '@lucide/svelte/icons/arrow-right';
 	import Plus from '@lucide/svelte/icons/plus';
 	import X from '@lucide/svelte/icons/x';
 	import { resolve } from '$app/paths';
@@ -88,19 +89,6 @@
 	});
 
 	/**
-	 * The review guide starts open for a reviewer who has decided nothing yet;
-	 * `undefined` until that is known, so a returning reviewer never sees it
-	 * flash open. Signed out it is not rendered at all (see the markup).
-	 */
-	const guideOpen = $derived(
-		card === 'progress'
-			? review.decided === 0
-			: card === 'failed' || card === 'empty'
-				? false
-				: undefined
-	);
-
-	/**
 	 * Propose a page is a side panel the header button opens, not a form always
 	 * on the page: it is an occasional action, and the list is the page's main
 	 * thing. Opening moves focus to the panel's heading so a keyboard or
@@ -150,81 +138,61 @@
 	);
 </script>
 
-<!-- `max-w-6xl` now the list is a table: Template, Status, Notes and Karl
-     columns use the width that, as a two-line list, left a row's title at the
-     far left and its status 1,100px away at the far right. -->
 <svelte:window onkeydown={onWindowKeydown} />
 
-<!-- The page's anchor: a full-width band across the top in the site's dark
-     action blue, the colour sf.gov's own header wears, with the title on the
-     left and the page's two actions on the right. It was a white bar until the
-     page took the site palette; white on the #fcfcfc ground no longer read as
-     a bar at all. The page under it sits on the site's blue tint, so the white
-     cards read as cards. A `<header>` outside `<main>` is the page's banner
-     landmark. `data-on-dark` switches its buttons to the white-first focus
-     ring (app.css). -->
+<!-- The page is laid out as an SF.gov page about the review: Figma's Basic
+     Page Header (eyebrow, Slab title, description, and a slot on the right
+     where SF.gov puts a 1:1 image) over its Listed Content. The slot holds
+     the status card, so where the review stands and the one action that
+     resumes it are above the fold on a phone, not under a guide. -->
 <div class="site-skin min-h-screen bg-site-tint!">
-	<header data-on-dark class="bg-site-action-dark text-white">
+	<header class="border-b border-site-border-subtle bg-white">
 		<div
-			class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-4 px-4 py-6"
+			class="mx-auto grid max-w-6xl gap-x-12 gap-y-6 px-5 py-8 sm:px-7 lg:grid-cols-[minmax(0,1fr)_26rem] lg:items-start lg:px-10 lg:py-12"
 		>
-			<!-- Grows and wraps its own text, so the actions stay on the right of a
-		     wide screen rather than dropping under a long subtitle. -->
-			<div class="min-w-0 flex-[1_1_28rem] space-y-1">
-				<h1 class="font-heading text-[2rem] leading-10 font-semibold text-white">
+			<div class="min-w-0">
+				<!-- The page-type eyebrow the mockups wear (`.page-type-eyebrow`),
+				     so this reads as the same kind of page. -->
+				<p
+					class="mb-3 w-fit rounded-[4px] bg-site-spotlight-bg px-2.5 py-1.5 leading-6 font-extrabold text-site-action"
+				>
+					Review tool
+				</p>
+				<h1
+					class="font-heading text-[2rem] leading-10 font-semibold text-site-ink sm:text-[2.75rem] sm:leading-[3.5rem] sm:tracking-[-1px]"
+				>
 					HHVC mockup review
 				</h1>
 				<!-- What the pages ARE, for anyone opening this to look at them -- the
-			     manager first. Everything else on the page is about the review. -->
-				<p class="text-balance text-white">
+				     manager first. Everything else on the page is about the review. -->
+				<p
+					class="mt-3 max-w-[38rem] text-lg leading-7 text-pretty text-site-ink sm:text-xl sm:leading-[1.875rem]"
+				>
 					Proposed SF.gov pages for Healthy Housing and Vector Control, shown the way they would
 					appear on SF.gov.
 				</p>
+				<!-- Signed out, proposing a page needs an account. `knownSignedOut`, so
+				     the button is not hidden during the session check and then
+				     flashed in. -->
+				{#if !sessionStore.knownSignedOut}
+					<Button
+						variant="outline"
+						size="lg"
+						bind:ref={proposeButton}
+						aria-expanded={proposeOpen}
+						aria-controls="propose-panel"
+						onclick={() => (proposeOpen ? closePropose() : openPropose())}
+						class="mt-6 h-11 px-4 {proposeOpen
+							? 'border-site-action bg-site-action-soft text-site-action-dark hover:bg-site-action-soft-strong hover:text-site-action-dark'
+							: 'border-site-action bg-white text-site-action hover:bg-site-action-soft hover:text-site-action-dark'}"
+					>
+						<Plus aria-hidden="true" data-icon="inline-start" />
+						Propose a page
+					</Button>
+				{/if}
 			</div>
-			<!-- Signed out, neither action applies: proposing a page needs an account,
-		     and there is no review to resume. `knownSignedOut`, so the button is not
-		     hidden during the session check and then flashed in. -->
-			{#if !sessionStore.knownSignedOut || (card === 'progress' && resumeHref)}
-				<div class="flex max-w-full min-w-0 flex-wrap items-center gap-2">
-					{#if !sessionStore.knownSignedOut}
-						<Button
-							variant="outline"
-							size="lg"
-							bind:ref={proposeButton}
-							aria-expanded={proposeOpen}
-							aria-controls="propose-panel"
-							onclick={() => (proposeOpen ? closePropose() : openPropose())}
-							class="h-11 px-4 {proposeOpen
-								? 'border-site-action-soft bg-site-action-soft text-site-action-dark hover:bg-site-action-soft-strong hover:text-site-action-dark'
-								: 'border-white bg-transparent text-white hover:bg-white/15 hover:text-white'}"
-						>
-							<Plus aria-hidden="true" data-icon="inline-start" />
-							Propose a page
-						</Button>
-					{/if}
-					<!-- `resumeHref` is undefined once every page in the review has a
-				     decision; the progress card then says so in place of a button. -->
-					{#if card === 'progress' && resumeHref}
-						<Button
-							href={resolve(resumeHref)}
-							size="lg"
-							class="h-11 max-w-full min-w-0 bg-site-surface px-4 font-semibold text-site-action-dark hover:bg-site-action-soft"
-						>
-							<span class="truncate">{verb}: {nextTitle}</span>
-						</Button>
-					{/if}
-				</div>
-			{/if}
-		</div>
-	</header>
 
-	<main class="mx-auto max-w-6xl space-y-6 px-4 py-6 sm:py-8">
-		<!-- With the panel open, the list and the panel share the row on a wide
-	     screen; narrower, the panel comes first, where the button that opened it
-	     is. `min-w-0` on the column: a flex item defaults to `min-width: auto`,
-	     and a long title would otherwise widen it past a 375px phone. -->
-		<div class="flex flex-col gap-6 lg:flex-row lg:items-start">
-			<div class="min-w-0 flex-1 space-y-6">
+			<div class="min-w-0">
 				{#if card === 'progress'}
 					<ProgressSummary
 						decided={review.decided}
@@ -235,46 +203,67 @@
 						onShow={showStatus}
 					>
 						{#snippet footer()}
-							<ReviewGuide startOpen={guideOpen} attached />
+							<!-- `resumeHref` is undefined once every page in the review has a
+							     decision; the card then says so in place of a button. -->
+							{#if resumeHref}
+								<div class="border-t border-site-border-subtle p-4 sm:p-5">
+									<Button
+										href={resolve(resumeHref)}
+										size="lg"
+										class="h-11 w-full min-w-0 bg-site-action px-4 font-semibold text-white hover:bg-site-action-hover"
+									>
+										<span class="truncate">{verb}: {nextTitle}</span>
+										<ArrowRight aria-hidden="true" data-icon="inline-end" />
+									</Button>
+								</div>
+							{/if}
 						{/snippet}
 					</ProgressSummary>
+				{:else if card === 'checking' || card === 'loading'}
+					<StatusCard
+						kind="loading"
+						loadingLabel={card === 'checking' ? 'Checking your session…' : 'Loading your progress…'}
+					/>
 				{:else}
-					<div class="space-y-3">
-						{#if card === 'checking' || card === 'loading'}
-							<StatusCard
-								kind="loading"
-								loadingLabel={card === 'checking'
-									? 'Checking your session…'
-									: 'Loading your progress…'}
-							/>
-						{:else}
-							<StatusCard kind={card} {retrying} onRetry={reviewLoad.retry} />
-						{/if}
-						<!-- Signed out, the guide describes a review and a Karl move that
-					     need an account: a visitor gets the sign-in card and then the
-					     pages, which is what they came to see. -->
-						{#if !sessionStore.knownSignedOut}
-							<ReviewGuide startOpen={guideOpen} />
-						{/if}
-					</div>
+					<StatusCard kind={card} {retrying} onRetry={reviewLoad.retry} />
 				{/if}
+			</div>
+		</div>
+	</header>
 
-				<AllPagesList bind:query bind:status />
+	<main class="mx-auto max-w-6xl px-5 py-6 sm:px-7 sm:py-8 lg:px-10">
+		<!-- With the panel open, the list and the panel share the row on a wide
+		     screen and the theme rail steps under the list; narrower, the panel
+		     comes first, where the button that opened it is. `min-w-0` on the
+		     column: a flex item defaults to `min-width: auto`, and a long title
+		     would otherwise widen it past a 375px phone. -->
+		<div class="flex flex-col gap-6 lg:flex-row lg:items-start">
+			<div class="min-w-0 flex-1">
+				<AllPagesList bind:query bind:status rail={!proposeOpen}>
+					{#snippet aside()}
+						<!-- Signed out, the guide describes a review and a Karl move that
+						     need an account: a visitor gets the sign-in card and then the
+						     pages, which is what they came to see. -->
+						{#if !sessionStore.knownSignedOut}
+							<ReviewGuide />
+						{/if}
+					{/snippet}
+				</AllPagesList>
 			</div>
 
 			{#if proposeOpen}
 				<aside
 					id="propose-panel"
 					aria-labelledby="propose-a-page"
-					class="order-first rounded-[4px] border border-sfds-grey-l2 bg-white lg:sticky lg:top-6 lg:order-none lg:w-[26rem] lg:flex-none"
+					class="order-first rounded-[4px] border border-site-border bg-white lg:sticky lg:top-6 lg:order-none lg:w-[26rem] lg:flex-none"
 				>
 					<div
-						class="flex items-center justify-between gap-3 border-b border-sfds-grey-l2 py-2 pr-2 pl-4 sm:pl-5"
+						class="flex items-center justify-between gap-3 border-b border-site-border-subtle py-2 pr-2 pl-4 sm:pl-5"
 					>
 						<h2
 							id="propose-a-page"
 							tabindex="-1"
-							class="font-heading text-xl leading-7 font-medium text-slate-900 focus:outline-none"
+							class="font-heading text-xl leading-7 font-medium text-site-ink focus:outline-none"
 						>
 							Propose a new page
 						</h2>
