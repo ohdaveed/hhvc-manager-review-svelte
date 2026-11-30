@@ -5,15 +5,18 @@ name: PR
 # rather than the script, because verify/ hides output in $TMPDIR and that log
 # does not survive the runner.
 #
-# Not on push to `main`. Ruleset `main: require CI` is `strict`, so a PR merges
-# only when it is current with `main` and green, which makes the merge commit
-# the tree this workflow just tested; re-running it there repeated every check
-# for nothing. warm-cache.yml runs on `main` instead, because caches saved on
-# `main` are the only ones every PR can restore. `workflow_dispatch` stays for
-# running the full suite against `main` by hand.
+# Also on push to `main`, after every merge. Ruleset `main: require CI` is not
+# `strict` (turned off 2026-11-29, so a green PR merges without first catching
+# up with `main` and re-running), which means the merge commit is NOT the tree
+# a PR's run tested: two PRs green on their own can break `main` together. This
+# run is how that shows up. It gates nothing -- the merge already happened --
+# and it is also what saves the caches PRs restore, since a PR can read caches
+# only from its own ref and from `main`.
 on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
+  push:
+    branches: [main]
   workflow_dispatch:
 
 # A second push to the same PR makes the first run irrelevant.
@@ -51,7 +54,8 @@ jobs:
       # scripts/eslint-ratchet.ts runs eslint with `--cache`. Keyed per commit
       # so every run saves what it learned; restore-keys pick up the newest
       # cache for the same lockfile and config, from this PR or from `main`
-      # (warm-cache.yml). A miss only costs the cold run it replaced.
+      # (this workflow's post-merge run). A miss only costs the cold run it
+      # replaced.
       - name: Cache eslint results
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
