@@ -48,7 +48,7 @@
       - `'Grade 4–6'`, `'Grade 4-6'` and `'Grade 4 to 6'` → `6`; `'Grade 6'` → `6`; `'Kindergarten'` → `0`; `'Grade 6–25'` → `null`.
       - `analyzeReadability` on the page with slug `sf.gov/information/get-rid-of-cockroaches-without-heavy-pesticides` gives `target: 6` and `targetStatus: 'pass'`. That page is ARI 5 and reads "Above target" today.
       Update the doc comment.
-- [ ] **Task 2. Move plain language out of `$lib/server`.** Run `git mv src/lib/server/ai/vendor/plain-language.js src/lib/standards/plain-language.js`. Add one header line saying it moved because the browser imports it. Repoint `validate-output.js`, its only importer, to `$lib/standards/plain-language.js`, with a `DIVERGES FROM UPSTREAM` note. The header's eslint comment says "see README.md here", but no README exists, so reword it. Update the AI proxy paragraph of `CLAUDE.md`.
+- [x] **Task 2. Move plain language out of `$lib/server`.** Run `git mv src/lib/server/ai/vendor/plain-language.js src/lib/standards/plain-language.js`. Add one header line saying it moved because the browser imports it. Repoint `validate-output.js`, its only importer, to `$lib/standards/plain-language.js`, with a `DIVERGES FROM UPSTREAM` note. The header's eslint comment says "see README.md here", but no README exists, so reword it. Update the AI proxy paragraph of `CLAUDE.md`.
       Done when `bun run test:unit -- --run src/lib/server` passes, `bun run build` passes, and the three ratchets print their unchanged baselines.
 - [ ] **Task 3. Plain language in the Analysis panel.**
       Create `src/lib/analysis/plainLanguage.ts`:
