@@ -46,6 +46,17 @@ Notes from the build:
 - `.site-skin [data-on-dark]` focus rule deleted from `app.css`: it served only the old blue header.
 - `tests/accessibilitySignedIn.e2e.ts` scopes its "Report a problem" wait to the All pages region,
   since the theme rail names the same themes.
+- **Branch moved to `claude/landing-redesign`** (worktree `.claude/worktrees/landing-redesign`).
+  The first branch, `claude/blissful-noether-f50885`, was cut from a local commit that main later
+  squash-merged as #324, so merging `origin/main` into it conflicted on ~45 files; and a merge stages
+  main's files, so pre-commit failed on main's two baseline eslint errors. The redesign was rebuilt
+  as two commits on `origin/main` instead, with a tree identical to the one every gate passed. The
+  old branch and its worktree (left mid-merge) are abandoned; deleting them waits for the owner.
+- `claude/landing-tighten-fold` (another session's worktree) changes the same landing files. Only
+  one of the two can land without rework; the owner picks.
+- Tests added in `tests/landingPage.test.ts`: guide closed at 0 decided, legend only after the first
+  decision, no Karl walkthrough before an approval, and the theme rail (opens and focuses a
+  collapsed theme; clears a search that hid it). Each was checked by breaking the behaviour.
 
 # PLAN — Present shows the page as SF.gov would (2026-11-29)
 

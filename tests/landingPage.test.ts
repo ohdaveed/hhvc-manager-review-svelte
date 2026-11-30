@@ -429,4 +429,83 @@ describe('landing page', () => {
 		expect(screen.queryByText('Undecided')).toBeNull();
 		expect(screen.queryByText('Approved')).toBeNull();
 	});
+
+	it('keeps the review guide closed, even before the first decision', async () => {
+		session.signedIn = true;
+		pagesStore.set([row('topic-x--about', 'needs-review'), row('topic-x--report', 'needs-review')]);
+		render(Page);
+
+		expect(await findProgress(/0 of 2 decided/i)).toBeTruthy();
+		const guide = screen.getByRole('heading', { name: 'Review guide and Karl walkthrough' });
+		expect(guide.closest('details')?.open).toBe(false);
+	});
+
+	it('keys the progress bar only once a page has a decision', async () => {
+		session.signedIn = true;
+		pagesStore.set([row('topic-x--about', 'needs-review'), row('topic-x--report', 'needs-review')]);
+		const { unmount } = render(Page);
+		await findProgress(/0 of 2 decided/i);
+		// One entry, "Undecided 2", would only repeat the count above it.
+		expect(progressCard().queryByRole('list', { name: 'Show pages by decision' })).toBeNull();
+		unmount();
+
+		pagesStore.set([row('topic-x--about', 'approved'), row('topic-x--report', 'needs-review')]);
+		render(Page);
+		await findProgress(/1 of 2 decided/i);
+		const key = within(progressCard().getByRole('list', { name: 'Show pages by decision' }));
+		expect(key.getByRole('button', { name: /^Approved 1/ })).toBeTruthy();
+		expect(key.getByRole('button', { name: /^Undecided 1/ })).toBeTruthy();
+	});
+
+	it('offers no Karl walkthrough until a page is approved', async () => {
+		session.signedIn = true;
+		pagesStore.set([row('topic-x--about', 'needs-review'), row('topic-x--report', 'needs-review')]);
+		render(Page);
+
+		const list = within(await screen.findByRole('region', { name: 'All pages' }));
+		await list.findByRole('link', { name: /^About vector control/ });
+		expect(list.queryByRole('link', { name: /^Karl walkthrough/ })).toBeNull();
+	});
+
+	describe('theme rail', () => {
+		const withThemes = () => {
+			session.signedIn = false;
+			pageStore.pages = [
+				...pageStore.pages,
+				{ id: 'report-mold', title: 'Report mold', type: 'Transaction', sections: [] }
+			];
+			render(Page);
+			return within(screen.getByRole('navigation', { name: 'Themes' }));
+		};
+		/** A theme's heading control, by the id the rail focuses: `theme-<group id>`. */
+		const summaryOf = (id: string) => document.getElementById(`theme-${id}`) as HTMLElement;
+
+		it('opens a collapsed theme and moves focus to its heading', async () => {
+			const rail = withThemes();
+			await fireEvent.click(screen.getByRole('button', { name: 'Collapse all' }));
+			expect((summaryOf('report').parentElement as HTMLDetailsElement).open).toBe(false);
+
+			await fireEvent.click(rail.getByRole('button', { name: /^Report a problem/ }));
+			await tick();
+			const summary = summaryOf('report');
+			expect((summary.parentElement as HTMLDetailsElement).open).toBe(true);
+			expect(document.activeElement).toBe(summary);
+		});
+
+		it('clears a search that hides the theme before jumping to it', async () => {
+			const rail = withThemes();
+			const search = screen.getByLabelText('Search pages') as HTMLInputElement;
+			await fireEvent.input(search, { target: { value: 'mold' } });
+			expect(
+				within(screen.getByRole('region', { name: 'All pages' })).queryByText('Other pages', {
+					exact: true
+				})
+			).toBeNull();
+
+			await fireEvent.click(rail.getByRole('button', { name: /^Other pages/ }));
+			await tick();
+			expect(search.value).toBe('');
+			expect(document.activeElement).toBe(summaryOf('ungrouped'));
+		});
+	});
 });
