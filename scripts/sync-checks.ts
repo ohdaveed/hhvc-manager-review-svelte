@@ -15,44 +15,6 @@ const supabase = createClient(supabaseUrl, supabaseKey, {
 	auth: { persistSession: false }
 });
 
-function computeReadingLevel(text: string) {
-	// Flesch-Kincaid Grade Level approximation
-	const sentences = text.split(/[.!?]+/).filter((s) => s.trim().length > 0);
-	const words = text.split(/\s+/).filter((w) => w.trim().length > 0);
-	const syllables = words.reduce((count, word) => count + countSyllables(word), 0);
-
-	if (sentences.length === 0 || words.length === 0) {
-		return { status: 'check', message: 'Could not compute reading level (no content).' };
-	}
-
-	const avgSentenceLength = words.length / sentences.length;
-	const avgSyllablesPerWord = syllables / words.length;
-	// Flesch-Kincaid Grade Level formula
-	const grade = 0.39 * avgSentenceLength + 11.8 * avgSyllablesPerWord - 15.59;
-
-	if (grade <= 8) {
-		return {
-			status: 'pass',
-			message: `Reading level is approximately Grade ${grade.toFixed(1)} (target: ≤8).`
-		};
-	}
-	return {
-		status: 'check',
-		message: `Reading level is approximately Grade ${grade.toFixed(1)}, above the Grade 6–8 target.`
-	};
-}
-
-function countSyllables(word: string): number {
-	word = word.toLowerCase().replace(/[^a-z]/g, '');
-	if (word.length === 0) return 0;
-	// Count vowel groups as syllables
-	const matches = word.match(/[aeiouy]+/g);
-	let count = matches ? matches.length : 1;
-	// Subtract silent trailing 'e'
-	if (word.endsWith('e') && word.length > 2) count -= 1;
-	return Math.max(1, count);
-}
-
 // URL-like pattern: detects http/https links and sf.gov relative paths
 const URL_PATTERN = /https?:\/\/[^\s"'<>)]+|(?:^|\s)\/[a-z0-9/-]+/gi;
 // Placeholder patterns that indicate an unresolved link
@@ -71,37 +33,6 @@ const METADATA_KEYS = new Set([
 	'unverified',
 	'unverifiedReason'
 ]);
-
-const NON_COPY_KEYS = new Set([
-	...METADATA_KEYS,
-	'slug',
-	'type',
-	'kind',
-	'url',
-	'buttonUrl',
-	'target',
-	'id'
-]);
-
-/**
- * Every user-visible string on a page, wherever it lives. The corpus nests copy
- * under `steps[]`, `cards[]`, `callout`, `button.label` and tagged text objects,
- * so walking generically is what keeps this honest as the shape changes -- an
- * explicit field list silently graded a fragment and passed the rest.
- */
-function collectCopy(node: unknown, into: string[] = []): string[] {
-	if (typeof node === 'string') {
-		into.push(node);
-	} else if (Array.isArray(node)) {
-		for (const item of node) collectCopy(item, into);
-	} else if (node && typeof node === 'object') {
-		for (const [key, value] of Object.entries(node)) {
-			if (NON_COPY_KEYS.has(key)) continue;
-			collectCopy(value, into);
-		}
-	}
-	return into;
-}
 
 type FoundLink = { url: string; target?: string };
 
@@ -186,12 +117,10 @@ async function syncChecks() {
 			? page.slug.replace('sf.gov/', '').replace(/\//g, '-')
 			: page.title.replace(/\s+/g, '-').toLowerCase();
 
-		// Grade the whole page, not just title/summary/paragraphs: most of the
-		// instructional copy lives under steps[], cards[] and callouts.
-		const fullText = collectCopy(page).join(' ');
-
+		// Reading level is not synced here: the Analysis panel scores it live, on
+		// the page's own target (decision D5). Writing `page_checks` whole also
+		// clears a `readingLevel` an older run of this script recorded.
 		const checks = {
-			readingLevel: computeReadingLevel(fullText),
 			linkTargets: verifyLinks(page)
 		};
 
