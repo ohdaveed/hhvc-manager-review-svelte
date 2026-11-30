@@ -180,7 +180,8 @@ _Avoid_: unknown (reserved sense of Unconfirmed), card type
 **Inherited card** — a card in an inherits or title-only section that links to
 another page in the corpus. Its words belong to the page it links to, not to the
 page it sits on, so it is not a field there: changing what it says means
-editing the linked page.
+editing the linked page. It shows the linked page's copy as recorded, and its
+words are judged for reading level and plain language on the linked page only.
 
 **Karl outline** — the view of a mockup page that marks each section with its
 placement and status. Shown on top of the rendered page, not instead of it.
