@@ -14,6 +14,8 @@
 	import { RELATED_HEADING } from '$lib/karl/placement';
 	import { entryText, entryUnverified, sectionDisplayLabel } from '$lib/corpus/fieldResolver';
 	import { pageStore } from '$lib/stores/pageData.svelte';
+	import { inheritedClassOf } from '$lib/karl/inheritedCards';
+	import { isDraftPath } from '$lib/corpus/draftPath';
 	import { sessionStore } from '$lib/stores/session.svelte';
 
 	let { section, index } = $props();
@@ -37,6 +39,11 @@
 	// heading cannot renumber its own section's edits. The fallback covers a
 	// section constructed outside the store, e.g. in a test fixture.
 	const key = $derived(section.fieldKey ?? `section-${index}`);
+
+	// Which of this section's cards take their words from the page they link
+	// to. A draft has no authored `cardClass`, so its class is read from its note.
+	const draft = $derived(isDraftPath(pageStore.activePageId ?? ''));
+	const inheritedOf = (card: { target?: unknown }) => inheritedClassOf(section, card, draft);
 
 	// Display only: what a reviewer reads in the Fields panel and on the
 	// selection tag ("Who we are · Paragraph 2"), never what identifies a
@@ -168,9 +175,10 @@
 				label={`${label} · Card`}
 				columns={3}
 				checkRelated={section.component === 'related'}
+				{inheritedOf}
 			/>
 		{:else if section.cards}
-			<CardsBlock cards={section.cards} sectionKey={key} {label} />
+			<CardsBlock cards={section.cards} sectionKey={key} {label} {inheritedOf} />
 		{/if}
 
 		{#if section.facts}
