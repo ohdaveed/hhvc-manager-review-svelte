@@ -72,7 +72,7 @@
       - Each check lists up to 5 offenders. An offender with a field id gets an Inspect button that calls `pageStore.highlightTarget('field', fieldId)`.
       Time `plainLanguageFindings` on the longest page and record the number in this box.
       Verify with Playwright screenshots of one Transaction page and one Report page, with a clean console, and confirm `tests/accessibility.e2e.ts` is still green.
-- [ ] **Task 4. Corpus comprehension ratchet (D1: ratchet).** Add `src/lib/analysis/corpusComprehension.test.ts` and `__fixtures__/comprehensionBaseline.json`, shaped `{ readingOverTarget: { [slug]: ariScore }, plainLanguageErrors: { [slug]: checkId[] } }`. It fails both ways:
+- [x] **Task 4. Corpus comprehension ratchet (D1: ratchet).** (Done: the fixture has 19 reading entries, one fewer than estimated because #324 changed one page, and 2 plain-language errors. Both directions were checked by nudging the fixture.) Add `src/lib/analysis/corpusComprehension.test.ts` and `__fixtures__/comprehensionBaseline.json`, shaped `{ readingOverTarget: { [slug]: ariScore }, plainLanguageErrors: { [slug]: checkId[] } }`. It fails both ways:
       - A page over its target that is missing from the fixture, or scores above its recorded value, fails.
       - A fixture page that now scores lower, or meets its target, fails with "lower the baseline" or "remove it".
       - The plain-language error set must equal the fixture exactly.

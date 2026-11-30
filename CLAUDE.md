@@ -226,6 +226,8 @@ The last two are **suppressed, not fixed, and deliberately so.** Svelte's `a11y_
 
 The ratchet passes `--tsconfig`, which bounds svelte-check to `.svelte-kit/tsconfig.json`'s `include` allowlist. That is load-bearing: without it svelte-check walks every subdirectory but `node_modules`, which would pull in `supabase/.temp` and make the count depend on whether `supabase start` has been run — the defect that had eslint counting 213 on one machine and 5 on another. `--ignore` is not an alternative; it only applies with `--no-tsconfig`.
 
+**Reading level and plain-language errors are ratcheted per page**, by `src/lib/analysis/corpusComprehension.test.ts` against `__fixtures__/comprehensionBaseline.json`. axe cannot test cognitive accessibility (#51), so this is the automated guardrail on whether the public can understand a page. It runs in the unit suite, so it gates `test & build`. It fails both ways: a page that reads harder than recorded, newly exceeds its declared `reading` target, or gains an error-severity plain-language finding fails; so does a page that improved without the fixture being lowered. A failing run prints the fixture it expects, so update it by copying that, never by hand. Plain-language warnings are advice and never gate. A range target such as `Grade 4–6` is judged against its upper bound.
+
 **A green test suite does not mean the build passes.** Unit tests don't import the legacy modules, so a broken one there (e.g. duplicate `export { ... }` blocks in `karl-blocks.js`, which rolldown rejects) fails only at build. Run `bun run verify` before claiming a change is good.
 
 ## Deployment
