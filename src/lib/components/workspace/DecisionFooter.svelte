@@ -18,6 +18,7 @@
 	import { STATUS_LABELS } from '#lib/review/statusLabels.ts';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import { Ban, Check, PencilLine } from '@lucide/svelte';
+	import NoteSection from './NoteSection.svelte';
 	import { addPageToReview, updatePageStatus, pagesStore } from '#lib/stores/reviewState.ts';
 
 	type Decision = 'needs-review' | 'approved' | 'blocked' | 'revise';
@@ -34,7 +35,7 @@
 		karlReadiness?: string | null;
 		/** A decision was saved. The workspace opens the Karl tab on an approval. */
 		onDecided?: (status: Decision) => void;
-		/** Open the Notes tab: the page is being sent back with no feedback yet. */
+		/** The page is being sent back with no feedback yet: the Note section opens. */
 		onWriteFeedback?: () => void;
 		/**
 		 * Open the Karl tab, whose readiness list names each item the summary
@@ -236,6 +237,12 @@
 	// ---- keyboard shortcuts (see `#lib/review/shortcuts.ts`) ------------------
 
 	let root = $state<HTMLElement>();
+	let note = $state<{ focusNote: () => Promise<void> }>();
+
+	/** Open the Note section and put the cursor in it. */
+	export function focusNote() {
+		return note?.focusNote() ?? Promise.resolve();
+	}
 
 	/**
 	 * Shift+A, R, B and U record a decision; ] opens the next undecided page.
@@ -466,6 +473,8 @@
 			</button>
 		{/if}
 	</div>
+
+	<NoteSection bind:this={note} {pageData} />
 
 	{#if liveRecord && missingNote && onWriteFeedback}
 		<button

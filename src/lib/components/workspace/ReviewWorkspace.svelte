@@ -4,12 +4,10 @@
 	import { PanelRightClose } from '@lucide/svelte';
 	import { tick, untrack } from 'svelte';
 	import DecisionFooter from './DecisionFooter.svelte';
-	import NotesPanel from './NotesPanel.svelte';
 	import KarlPanel from './KarlPanel.svelte';
 	import FieldsPanel from './FieldsPanel.svelte';
 	import AnalysisPanel from './AnalysisPanel.svelte';
 	import { pageStore } from '#lib/stores/pageData.svelte.ts';
-	import { fieldCopy } from '#lib/review/fieldCopy.svelte.ts';
 	import { analyzeReadability } from '#lib/analysis/index.ts';
 	import { plainLanguageFindings } from '#lib/analysis/plainLanguage.ts';
 	import { outlineContext, pagePlacements } from '#lib/karl/outlineContext.ts';
@@ -39,9 +37,9 @@
 	const title = $derived(typeof page?.title === 'string' ? page.title : '');
 
 	// One row of tabs, in the order of the job: see what is wrong (Checks), put
-	// the copy right (Edit), say what is left (Notes), move it into Karl. The
+	// the copy right (Edit), move it into Karl. The
 	// decision is not a tab -- it is pinned under them, on screen throughout.
-	let activeTab = $state<'checks' | 'edit' | 'notes' | 'karl'>('checks');
+	let activeTab = $state<'checks' | 'edit' | 'karl'>('checks');
 
 	// Selecting copy in the mockup is a request to work on it, so the panel
 	// follows. Deliberately one-way: a reviewer who then opens Checks stays
@@ -121,23 +119,8 @@
 		}
 		return n;
 	});
-	// The Notes badge: a tick once there is feedback, a warning while a page is
-	// being sent back without any.
-	function summarizeLiveRecord(record: ReturnType<typeof fieldCopy.liveRow>) {
-		if (!record) return { hasNotes: false, missingNote: false };
-		const notesPresent = (record.manager_notes ?? '').trim() !== '';
-		const noteMissing =
-			!notesPresent && (record.status === 'revise' || record.status === 'blocked');
-		return { hasNotes: notesPresent, missingNote: noteMissing };
-	}
-
-	const recordSummary = $derived(summarizeLiveRecord(fieldCopy.liveRow(page?.id)));
-
-	async function writeFeedback() {
-		activeTab = 'notes';
-		await tick();
-		document.getElementById('notes')?.focus();
-	}
+	let footer = $state<{ focusNote: () => Promise<void> }>();
+	const writeFeedback = () => footer?.focusNote();
 
 	const BADGE =
 		'inline-flex min-w-5 items-center justify-center rounded-full px-1.5 py-px text-xs font-semibold';
@@ -187,18 +170,6 @@
 						</span>
 					{/if}
 				</Tabs.Trigger>
-				<Tabs.Trigger value="notes" class={TRIGGER}>
-					Notes
-					{#if recordSummary.hasNotes}
-						<span class="{BADGE} {NEUTRAL}">
-							<span aria-hidden="true">✓</span><span class="sr-only">written</span>
-						</span>
-					{:else if recordSummary.missingNote}
-						<span class="{BADGE} {WARN}">
-							<span aria-hidden="true">!</span><span class="sr-only">needed</span>
-						</span>
-					{/if}
-				</Tabs.Trigger>
 				<Tabs.Trigger value="karl" class={TRIGGER}>Karl</Tabs.Trigger>
 			</Tabs.List>
 			{#if onCollapse}
@@ -227,14 +198,12 @@
 			<FieldsPanel {pageData} {livePageId} />
 		</div>
 	</Tabs.Content>
-	<Tabs.Content value="notes" class="min-h-0 flex-1 overflow-y-auto">
-		<NotesPanel pageData={page} {openIssues} />
-	</Tabs.Content>
 	<Tabs.Content value="karl" class="min-h-0 flex-1 overflow-y-auto">
 		<KarlPanel pageId={page?.id} {pageData} views={karlViews} />
 	</Tabs.Content>
 
 	<DecisionFooter
+		bind:this={footer}
 		pageData={page}
 		{karlReadiness}
 		onDecided={(status) => {

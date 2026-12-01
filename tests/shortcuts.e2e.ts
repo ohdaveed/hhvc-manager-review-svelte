@@ -66,7 +66,7 @@ test('a bare letter decides nothing, and Undo restores the previous decision', a
 });
 
 test('typing, and keys meant for the browser, never record a decision', async ({ page }) => {
-	await page.getByRole('tab', { name: /^Notes/ }).click();
+	await page.getByText('Note', { exact: true }).click();
 	const notes = page.getByRole('textbox', { name: 'Notes' });
 	await notes.click();
 	await page.keyboard.type('a bar');
