@@ -3,7 +3,12 @@
 	import * as ToggleGroup from '#lib/components/ui/toggle-group/index.js';
 	import { resolve } from '$app/paths';
 	import { goto } from '$app/navigation';
-	import { NEXT_UNDECIDED_KEY, decisionFor, isPlainKey } from '#lib/review/shortcuts.ts';
+	import {
+		DECISION_KEYS,
+		NEXT_UNDECIDED_KEY,
+		decisionFor,
+		isPlainKey
+	} from '#lib/review/shortcuts.ts';
 	import { reviewHrefFor } from '#lib/corpus/draftPath.ts';
 	import { draftsStore } from '#lib/stores/draftPages.ts';
 	import { pageTitleFor } from '#lib/corpus/pageTitle.ts';
@@ -111,6 +116,15 @@
 	// foreground on a tint).
 	// `rest` is the unselected cell's text: the status colour on white,
 	// measured 2026-12-01 at green 5.4:1, amber 5.7:1, red 6.4:1.
+	/**
+	 * The letter that records a status with Shift, read from `DECISION_KEYS` so
+	 * the hint on a cell cannot drift from the key that actually works.
+	 */
+	function keyFor(status: Decision): string {
+		const letter = Object.keys(DECISION_KEYS).find((k) => DECISION_KEYS[k] === status);
+		return letter ? letter.toUpperCase() : '';
+	}
+
 	type DecisionOption = { value: Decision; tone: string; rest: string; glyph: typeof Check };
 	const decisions = (
 		[
@@ -133,7 +147,7 @@
 				glyph: Ban
 			}
 		] satisfies DecisionOption[]
-	).map((d) => ({ ...d, label: STATUS_LABELS[d.value].label }));
+	).map((d) => ({ ...d, label: STATUS_LABELS[d.value].label, key: keyFor(d.value) }));
 
 	/** What the control should show for the stored row: Undecided presses nothing. */
 	const stored = () =>
@@ -406,10 +420,21 @@
 			<ToggleGroup.Item
 				value={decision.value}
 				aria-label={decision.label}
-				class="h-auto min-h-11 min-w-0 flex-col gap-0.5 rounded-[9px]! border-0! bg-white px-1! py-1.5 text-sm leading-tight font-semibold whitespace-normal shadow-xs hover:bg-muted disabled:opacity-100 data-[state=off]:disabled:bg-transparent data-[state=off]:disabled:text-sfds-slate-l3 data-[state=off]:disabled:shadow-none data-[state=on]:text-white data-[state=on]:shadow-sm data-[state=on]:hover:text-white data-[state=on]:disabled:opacity-75 {decision.rest} {decision.tone}"
+				aria-keyshortcuts={pageStore.shortcutsOn && decision.key
+					? `Shift+${decision.key}`
+					: undefined}
+				class="relative h-auto min-h-11 min-w-0 flex-col gap-0.5 rounded-[9px]! border-0! bg-white px-1! py-1.5 text-sm leading-tight font-semibold whitespace-normal shadow-xs hover:bg-muted disabled:opacity-100 data-[state=off]:disabled:bg-transparent data-[state=off]:disabled:text-sfds-slate-l3 data-[state=off]:disabled:shadow-none data-[state=on]:text-white data-[state=on]:shadow-sm data-[state=on]:hover:text-white data-[state=on]:disabled:opacity-75 {decision.rest} {decision.tone}"
 			>
 				<Glyph class="size-4 flex-none" aria-hidden="true" />
 				{decision.label}
+				{#if pageStore.shortcutsOn && decision.key}
+					<!-- In the corner, so the cell keeps its height. Decorative: the
+					     key is in aria-keyshortcuts for a screen reader. -->
+					<kbd
+						class="absolute top-1 right-1.5 font-mono text-[0.6875rem] leading-none font-semibold"
+						aria-hidden="true">⇧{decision.key}</kbd
+					>
+				{/if}
 			</ToggleGroup.Item>
 		{/each}
 	</ToggleGroup.Root>
