@@ -1,5 +1,5 @@
 export const ehOffice = {
-	slug: 'sf.gov/location/environmental-health-office',
+	slug: 'sf.gov/environmental-health-office',
 	type: 'Location',
 	title: 'Environmental Health office',
 	summary: 'Visit, mail, or call the Healthy Housing and Vector Control team.',

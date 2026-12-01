@@ -1,5 +1,5 @@
 export const cockroachesPrevention = {
-	slug: 'sf.gov/information/get-rid-of-cockroaches-without-heavy-pesticides',
+	slug: 'sf.gov/get-rid-of-cockroaches-without-heavy-pesticides',
 	type: 'Information',
 	title: 'Get rid of cockroaches without heavy pesticides',
 	summary:

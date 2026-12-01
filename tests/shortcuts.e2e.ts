@@ -167,7 +167,7 @@ test('Ctrl+K opens the palette: a page by title, or a command', async ({ page })
 	await page.keyboard.press('Control+k');
 	await box.fill('pest problem start');
 	await page.keyboard.press('Enter');
-	await page.waitForURL('**/step-by-step-report-a-pest-problem');
+	await page.waitForURL('**/report-a-pest-problem');
 });
 
 test('] opens the next undecided page', async ({ page }) => {

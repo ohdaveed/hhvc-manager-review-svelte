@@ -138,10 +138,10 @@ const SUBSECTION_INTROS: Record<string, string> = {
 	'Other City housing services':
 		'Lead safety, water service, noise, asbestos, and structural construction concerns may be handled by another City program.'
 };
-const pestsTopic: Page = Object.entries(SUBSECTION_INTROS).reduce(
+const hhvcAgency: Page = Object.entries(SUBSECTION_INTROS).reduce(
 	(page, [heading, text]) => withSection(page, heading, (s) => ({ ...s, paragraphs: [text] })),
 	{
-		...base('pestsTopic')
+		...base('hhvcAgency')
 	} as Page
 );
 
@@ -179,7 +179,7 @@ export const gapPages = {
 	afterReport,
 	...stepPages,
 	healthyHousingTopic,
-	pestsTopic,
+	hhvcAgency,
 	aboutHhvcTeam,
 	mosquitoWorkshop,
 	ipmEducation,

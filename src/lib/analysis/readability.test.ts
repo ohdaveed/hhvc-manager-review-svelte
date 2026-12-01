@@ -130,7 +130,7 @@ describe('parseReadingTarget', () => {
 describe('analyzeReadability against a range target', () => {
 	it('passes a page that scores inside its declared range', () => {
 		const page = allPages.find(
-			(p) => p.slug === 'sf.gov/information/get-rid-of-cockroaches-without-heavy-pesticides'
+			(p) => p.slug === 'sf.gov/get-rid-of-cockroaches-without-heavy-pesticides'
 		);
 		expect(page?.reading).toBe('Grade 4–6');
 		const result = analyzeReadability(page as never);

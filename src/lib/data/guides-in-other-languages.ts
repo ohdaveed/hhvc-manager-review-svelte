@@ -1,5 +1,5 @@
 export const languageGuides = {
-	slug: 'sf.gov/resource/guides-in-other-languages',
+	slug: 'sf.gov/guides-in-other-languages',
 	type: 'Resource Collection',
 	title: 'Guides in other languages',
 	summary: 'Get pest, mold, and tenant rights guides in a language besides English.',

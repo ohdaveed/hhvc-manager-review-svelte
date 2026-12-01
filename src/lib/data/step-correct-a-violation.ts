@@ -1,5 +1,5 @@
 export const stepCorrectViolation = {
-	slug: 'sf.gov/step-by-step/correct-a-violation-and-close-your-case',
+	slug: 'sf.gov/correct-a-violation-and-close-your-case',
 	type: 'Step by step',
 	title: 'Correct a violation and close your case',
 	summary:

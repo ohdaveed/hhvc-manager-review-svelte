@@ -713,7 +713,7 @@ describe('Report', () => {
 });
 
 describe('Agency', () => {
-	const p = of('pestsTopic');
+	const p = of('hhvcAgency');
 
 	it('tells the two Subsection panels apart by the section they sit under', () => {
 		expect(p.sections.get('get-help-with-pests-mold-or-trash')?.label).toBe(
@@ -731,7 +731,7 @@ describe('Agency', () => {
 
 	it('reports Subsection intro paragraphs as unplaced (U20), not placed', () => {
 		expect(p.unplaced).toEqual([]);
-		const g = gap('pestsTopic');
+		const g = gap('hhvcAgency');
 		const f = g.fields.get('sections.if-you-rent.paragraphs.0');
 		expect(f?.status).toBe('unplaced');
 		expect(f?.reasons[0]).toMatch(/Title and a list of links/);

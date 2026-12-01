@@ -51,7 +51,7 @@ const PILOTS = [
 		tray: 0
 	},
 	{
-		slug: 'information-what-happens-after-you-report-housing-pest-problem',
+		slug: 'what-happens-after-you-report-housing-pest-problem',
 		first: ['title', 'description', 'primary_agency', 'part_of', 'information_section'],
 		empty: ['Primary agency (empty)', 'Part of (empty)'],
 		tray: 0
@@ -70,7 +70,7 @@ const PILOTS = [
 		tray: 0
 	},
 	{
-		slug: 'step-by-step-report-a-pest-problem',
+		slug: 'report-a-pest-problem',
 		first: ['title', 'primary_agency', 'description', 'intro', 'steps'],
 		empty: ['Primary agency (empty)', 'Topics (empty)'],
 		tray: 0
@@ -88,7 +88,7 @@ const PILOTS = [
 		tray: 0
 	},
 	{
-		slug: 'report-health-code-article-11-plain-language',
+		slug: 'health-code-article-11-plain-language',
 		first: ['title', 'date', 'primary_agency', 'spotlight', 'content'],
 		empty: ['Primary agency (empty)', 'Print version (empty)'],
 		tray: 0
@@ -100,7 +100,7 @@ const PILOTS = [
 		tray: 0
 	},
 	{
-		slug: 'location-environmental-health-office',
+		slug: 'environmental-health-office',
 		first: ['title', 'primary_agency', 'description', 'alert', 'image', 'body', 'intro'],
 		empty: ['Primary agency (empty)', 'Alert (empty)'],
 		tray: 0
@@ -115,7 +115,7 @@ const PILOTS = [
 
 test.describe('Blueprint', () => {
 	test('Location: Karl’s groups name the fields, and both page notes lead', async ({ page }) => {
-		await gotoSignedIn(page, '/review/location-environmental-health-office');
+		await gotoSignedIn(page, '/review/environmental-health-office');
 		await openBlueprint(page);
 		await expect(page.locator('.bp-page-caveat')).toHaveCount(2);
 		await expect(
@@ -144,7 +144,7 @@ test.describe('Blueprint', () => {
 	test('Report: tables are named, and table text not being translated is Good to know', async ({
 		page
 	}) => {
-		await gotoSignedIn(page, '/review/report-health-code-article-11-plain-language');
+		await gotoSignedIn(page, '/review/health-code-article-11-plain-language');
 		await openBlueprint(page);
 		const content = page.locator('[data-karl-panel="content"]');
 		await expect(content.locator('.bp-note')).toHaveText(
@@ -170,7 +170,7 @@ test.describe('Blueprint', () => {
 	test('Step by step: steps are Step blocks, with Karl’s advice and the Topics caveat', async ({
 		page
 	}) => {
-		await gotoSignedIn(page, '/review/step-by-step-report-a-pest-problem');
+		await gotoSignedIn(page, '/review/report-a-pest-problem');
 		await openBlueprint(page);
 		const steps = page.locator('[data-karl-panel="steps"]');
 		await expect(steps).toContainText('Step 1 — Title');
@@ -269,10 +269,7 @@ test.describe('Blueprint', () => {
 	});
 
 	test('a required empty panel says Karl will not save without it', async ({ page }) => {
-		await gotoSignedIn(
-			page,
-			'/review/information-what-happens-after-you-report-housing-pest-problem'
-		);
+		await gotoSignedIn(page, '/review/what-happens-after-you-report-housing-pest-problem');
 		await openBlueprint(page);
 		await expect(
 			page.locator('[data-karl-panel="primary_agency"]').getByText(/Karl won’t save the page/)
@@ -282,7 +279,7 @@ test.describe('Blueprint', () => {
 	test('"Show on page" lands on the field, focused, with the outline on', async ({ page }) => {
 		// The Step by step intro: no report page keeps an inferred Custom Section
 		// since each folded its Health Code line into its steps (2026-11-26).
-		await gotoSignedIn(page, '/review/step-by-step-report-a-pest-problem');
+		await gotoSignedIn(page, '/review/report-a-pest-problem');
 		await openBlueprint(page);
 		// A slot, not a tray item: the tray is empty on every corpus page since
 		// the 2026-11-26 audit.
@@ -402,7 +399,7 @@ test.describe('Blueprint', () => {
 		await expect(page.getByRole('note')).toContainText(
 			'Not approved yet This page is marked “Needs revision” in the review'
 		);
-		await gotoSignedIn(page, '/review/step-by-step-report-a-pest-problem');
+		await gotoSignedIn(page, '/review/report-a-pest-problem');
 		await openBlueprint(page);
 		await expect(page.getByRole('note')).toHaveCount(0);
 	});

@@ -73,11 +73,11 @@ const REVIEW_ID = '00000000-0000-4000-8000-000000000001';
  */
 const PAGE_ROWS = [
 	{ path: 'report-garbage-clutter-or-overgrown-plants', status: 'needs-review' },
-	{ path: 'step-by-step-correct-a-violation-and-close-your-case', status: 'approved' },
+	{ path: 'correct-a-violation-and-close-your-case', status: 'approved' },
 	{ path: 'property-owner-responsibilities-hhvc', status: 'revise' },
 	{ path: 'find-complaints-and-inspection-records', status: 'blocked' },
 	{ path: 'find-healthy-housing-inspector-by-neighborhood', status: 'needs-review' },
-	{ path: 'step-by-step-report-a-pest-problem', status: 'approved' }
+	{ path: 'report-a-pest-problem', status: 'approved' }
 ].map((row, i) => ({
 	id: `00000000-0000-4000-8000-00000000010${i}`,
 	review_id: REVIEW_ID,

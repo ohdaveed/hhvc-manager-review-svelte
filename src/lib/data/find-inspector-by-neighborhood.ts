@@ -37,7 +37,7 @@ export const inspectorLookup = {
 					text: [
 						'Select your neighborhood to see the assigned inspector and their contact information.'
 					],
-					bullets: ['[Healthy Housing and Vector Control](pestsTopic)'],
+					bullets: ['[Healthy Housing and Vector Control](hhvcAgency)'],
 					button: 'Find your inspector',
 					buttonUrl: '#',
 					callout: {

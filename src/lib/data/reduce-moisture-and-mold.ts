@@ -1,5 +1,5 @@
 export const reduceMoisture = {
-	slug: 'sf.gov/information/reduce-moisture-and-mold-in-your-home',
+	slug: 'sf.gov/reduce-moisture-and-mold-in-your-home',
 	type: 'Information',
 	title: 'Reduce moisture and mold in your home',
 	summary:

@@ -89,7 +89,7 @@ test('keeps stepping from where the reviewer was after a decision', async ({ pag
 
 	const next = page.getByTestId('next-page');
 	const before = await next.getAttribute('href');
-	expect(before).toContain('step-by-step-report-a-pest-problem');
+	expect(before).toContain('report-a-pest-problem');
 
 	await page.getByRole('radio', { name: 'Approved' }).click();
 	await expect(page.getByRole('radio', { name: 'Approved' })).toHaveAttribute(
@@ -99,7 +99,7 @@ test('keeps stepping from where the reviewer was after a decision', async ({ pag
 	await expect(next).toHaveAttribute('href', before!);
 
 	await next.click();
-	await page.waitForURL('**/step-by-step-report-a-pest-problem');
+	await page.waitForURL('**/report-a-pest-problem');
 	await expect(page.getByTestId('prev-page')).toHaveJSProperty(
 		'href',
 		new URL(FIRST, page.url()).href

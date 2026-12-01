@@ -1,5 +1,5 @@
 export const scopeInfo = {
-	slug: 'sf.gov/information/learn-what-hhvc-can-inspect',
+	slug: 'sf.gov/learn-what-hhvc-can-inspect',
 	type: 'Information',
 	title: 'Learn what Healthy Housing and Vector Control can inspect',
 	summary:
@@ -85,7 +85,7 @@ export const scopeInfo = {
 			bullets: [
 				'**Dead birds:** [Report a dead bird to the State West Nile virus program](https://westnile.ca.gov/report)',
 				'**Health Code Article 11:** [Read Article 11 in plain language](article11Guide)',
-				'**Every report in one place:** [Healthy Housing and Vector Control](pestsTopic)'
+				'**Every report in one place:** [Healthy Housing and Vector Control](hhvcAgency)'
 			]
 		},
 		{

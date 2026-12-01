@@ -48,26 +48,23 @@ describe('corpus field keys', () => {
 	// the edits filed under it are orphaned rather than moved.
 	it.each([
 		['sf.gov/departments--healthy-housing-and-vector-control', 'need-another-city-housing-service'],
-		['sf.gov/information--article-11-compliance-for-property-owners', 'what-you-re-required-to-do'],
+		['sf.gov/article-11-compliance-for-property-owners', 'what-you-re-required-to-do'],
 		['sf.gov/integrated-pest-management-education', 'what-you-ll-learn'],
 		// Meta headings rewritten as tasks, per Karl's heading guidance.
 		['sf.gov/property-owner-responsibilities-hhvc', 'about-this-collection'],
-		['sf.gov/report/health-code-article-11-plain-language', 'how-to-use-this-guide'],
+		['sf.gov/health-code-article-11-plain-language', 'how-to-use-this-guide'],
 		[
-			'sf.gov/information/what-happens-after-you-report-housing-pest-problem',
+			'sf.gov/what-happens-after-you-report-housing-pest-problem',
 			'what-this-page-does-not-promise'
 		],
+		['sf.gov/integrated-pest-management-for-property-owners-and-managers', 'why-it-matters'],
 		[
-			'sf.gov/information/integrated-pest-management-for-property-owners-and-managers',
-			'why-it-matters'
-		],
-		[
-			'sf.gov/information/integrated-pest-management-for-property-owners-and-managers',
+			'sf.gov/integrated-pest-management-for-property-owners-and-managers',
 			'primary-source-uc-ipm-guide-for-property-managers'
 		],
-		['sf.gov/information/learn-what-hhvc-can-inspect', 'how-to-choose-the-right-page'],
-		['sf.gov/resource/guides-in-other-languages', 'about-these-guides'],
-		['sf.gov/report/healthy-housing-inspections-annual-summary', 'about-these-figures'],
+		['sf.gov/learn-what-hhvc-can-inspect', 'how-to-choose-the-right-page'],
+		['sf.gov/guides-in-other-languages', 'about-these-guides'],
+		['sf.gov/healthy-housing-inspections-annual-summary', 'about-these-figures'],
 		// C2: the What to do sections keep the key of the heading they replaced.
 		['sf.gov/find-healthy-housing-inspector-by-neighborhood', 'open-the-lookup-tool'],
 		['sf.gov/find-residential-hotel-and-shelter-records', 'open-the-lookup-tool'],

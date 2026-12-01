@@ -1,27 +1,27 @@
 {
 	"readingOverTarget": {
 		"sf.gov/find-healthy-housing-inspector-by-neighborhood": 10,
-		"sf.gov/report/health-code-article-11-plain-language": 8,
+		"sf.gov/health-code-article-11-plain-language": 8,
 		"sf.gov/departments--healthy-housing-and-vector-control--about": 14,
 		"sf.gov/property-owner-responsibilities-hhvc": 11,
 		"sf.gov/make-public-records-request-environmental-health": 9,
 		"sf.gov/find-residential-hotel-and-shelter-records": 10,
 		"sf.gov/departments--healthy-housing-and-vector-control": 9,
-		"sf.gov/information/tenant-steps-after-notice-of-violation": 8,
-		"sf.gov/information/tenant-rights-and-reporting-housing-conditions": 8,
+		"sf.gov/tenant-steps-after-notice-of-violation": 8,
+		"sf.gov/tenant-rights-and-reporting-housing-conditions": 8,
 		"sf.gov/find-complaints-and-inspection-records": 10,
 		"sf.gov/mosquito-education-workshop": 10,
 		"sf.gov/topics--healthy-housing-conditions": 7,
-		"sf.gov/information--article-11-compliance-for-property-owners": 9,
+		"sf.gov/article-11-compliance-for-property-owners": 9,
 		"sf.gov/mosquito-control-program": 9,
-		"sf.gov/information/integrated-pest-management-for-property-owners-and-managers": 10,
+		"sf.gov/integrated-pest-management-for-property-owners-and-managers": 10,
 		"sf.gov/integrated-pest-management-education": 9,
-		"sf.gov/resource/guides-in-other-languages": 8,
+		"sf.gov/guides-in-other-languages": 8,
 		"sf.gov/rat-free-blocks": 7,
-		"sf.gov/report/healthy-housing-inspections-annual-summary": 14
+		"sf.gov/healthy-housing-inspections-annual-summary": 14
 	},
 	"plainLanguageErrors": {
-		"sf.gov/information--article-11-compliance-for-property-owners": ["subheading-cadence"],
-		"sf.gov/resource/guides-in-other-languages": ["heading-case"]
+		"sf.gov/article-11-compliance-for-property-owners": ["subheading-cadence"],
+		"sf.gov/guides-in-other-languages": ["heading-case"]
 	}
 }

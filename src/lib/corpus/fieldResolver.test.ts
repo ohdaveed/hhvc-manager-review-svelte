@@ -220,7 +220,7 @@ describe('resolveField — extractCopy parity (Group D)', () => {
 	});
 
 	it('sections.<key>.cards.N.{title,text,url}, and leaves cards.N.target null', () => {
-		const page = findPage('sf.gov/report/health-code-article-11-plain-language');
+		const page = findPage('sf.gov/health-code-article-11-plain-language');
 		const base = 'sections.mold-and-lead-hazards.cards.1';
 		expect(resolveField(page, `${base}.title`)!.value).toBe(
 			'Find Citywide healthy housing services'
@@ -242,7 +242,7 @@ describe('resolveField — extractCopy parity (Group D)', () => {
 	});
 
 	it('sections.<key>.table.R.C', () => {
-		const page = findPage('sf.gov/report/health-code-article-11-plain-language');
+		const page = findPage('sf.gov/health-code-article-11-plain-language');
 		const id = 'sections.article-11-sections-at-a-glance.table.1.0';
 		expect(resolveField(page, id)!.value).toBe('**Sec. 581(a)**');
 		resolveField(page, id)!.set('Sec. 581(a)');
@@ -294,7 +294,7 @@ describe('resolveField — extractCopy parity (Group D)', () => {
 	});
 
 	it('sections.<key>.steps.N.bullets.J', () => {
-		const page = findPage('sf.gov/step-by-step/report-a-pest-problem');
+		const page = findPage('sf.gov/report-a-pest-problem');
 		const id = 'sections.what-to-do.steps.2.bullets.2';
 		expect(resolveField(page, id)!.value).toMatch(/photos of the condition/);
 		resolveField(page, id)!.set('Rewritten bullet.');
@@ -339,7 +339,7 @@ describe('resolveField — extractCopy parity (Group D)', () => {
 	});
 
 	it('spotlight.{title,paragraphs.N,button,buttonUrl}', () => {
-		const page = findPage('sf.gov/report/health-code-article-11-plain-language');
+		const page = findPage('sf.gov/health-code-article-11-plain-language');
 		expect(resolveField(page, 'spotlight.title')!.value).toBe('Read the full Health Code');
 		expect(resolveField(page, 'spotlight.paragraphs.0')!.value).toMatch(/plain-language summary/);
 		// Compared against the corpus's own value, not a literal: this test is
@@ -371,7 +371,7 @@ describe('resolveField — extractCopy parity (Group D)', () => {
 	});
 
 	it('page-level metaDescription, reportDate, seoTitle, topicTag', () => {
-		const article11 = findPage('sf.gov/report/health-code-article-11-plain-language');
+		const article11 = findPage('sf.gov/health-code-article-11-plain-language');
 		expect(resolveField(article11, 'reportDate')!.value).toBe('August 7, 2026');
 		expect(resolveField(article11, 'seoTitle')!.value).toBe(
 			'Health Code Article 11 in plain language | SF.gov'
@@ -379,14 +379,14 @@ describe('resolveField — extractCopy parity (Group D)', () => {
 		resolveField(article11, 'metaDescription')!.set('Updated description.');
 		expect(resolveField(article11, 'metaDescription')!.value).toBe('Updated description.');
 
-		const compliance = findPage('sf.gov/information--article-11-compliance-for-property-owners');
+		const compliance = findPage('sf.gov/article-11-compliance-for-property-owners');
 		expect(resolveField(compliance, 'topicTag')!.value).toBe(
 			'Agency: Healthy Housing and Vector Control'
 		);
 	});
 
 	it('returns null for structural/annotation paths extractCopy also excludes', () => {
-		const page = findPage('sf.gov/report/health-code-article-11-plain-language');
+		const page = findPage('sf.gov/health-code-article-11-plain-language');
 		expect(resolveField(page, 'slug')).toBeNull();
 		expect(resolveField(page, 'type')).toBeNull();
 		expect(resolveField(page, 'reading')).toBeNull();

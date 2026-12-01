@@ -25,7 +25,7 @@ const PILOTS = [
 		sections: { placed: 4, unconfirmed: 0, unplaced: 0 }
 	},
 	{
-		slug: 'information-what-happens-after-you-report-housing-pest-problem',
+		slug: 'what-happens-after-you-report-housing-pest-problem',
 		// 6 sections since "Who can report" took the shared report text (2026-11-25);
 		// 10 since "If a problem is found" split into three sections (2026-11-26);
 		// 9 since "If a deadline is missed" moved to the owner page (2026-11-26).
@@ -40,7 +40,7 @@ const PILOTS = [
 	{
 		// Rollout step 1: Step by step. Intro is an inferred mapping, and Step by
 		// step has no Related panel.
-		slug: 'step-by-step-report-a-pest-problem',
+		slug: 'report-a-pest-problem',
 		summary: '2 sections: 1 goes into Karl, 1 unconfirmed.',
 		sections: { placed: 1, unconfirmed: 1, unplaced: 0 }
 	},
@@ -73,7 +73,7 @@ const PILOTS = [
 		// Rollout step 4: Report. "More Healthy Housing resources" folded into
 		// authored body bullets (2026-11-30), so all 6 sections place; 18
 		// PLACEHOLDER table cells remain.
-		slug: 'report-healthy-housing-inspections-annual-summary',
+		slug: 'healthy-housing-inspections-annual-summary',
 		summary: '6 sections go into Karl. 18 details need a fix.',
 		sections: { placed: 6 }
 	},
@@ -87,7 +87,7 @@ const PILOTS = [
 	{
 		// Rollout step 6: Location. Every mapping is inferred (U26); the address
 		// and hours are placeholders, and belong in the Address snippet.
-		slug: 'location-environmental-health-office',
+		slug: 'environmental-health-office',
 		summary: '5 sections: 1 needs a fix, 4 unconfirmed. 5 details need a fix.',
 		caveat: 'A Location’s address and opening hours come from its Address snippet',
 		sections: { 'needs-fix': 1, unconfirmed: 4 }

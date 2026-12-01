@@ -1,5 +1,5 @@
 export const tenantNoticeSteps = {
-	slug: 'sf.gov/information/tenant-steps-after-notice-of-violation',
+	slug: 'sf.gov/tenant-steps-after-notice-of-violation',
 	type: 'Information',
 	title: 'What tenants need to do after a Notice of Violation',
 	summary: 'Learn your part when corrective actions are listed for your unit or building.',

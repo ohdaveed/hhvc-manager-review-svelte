@@ -1,5 +1,5 @@
 export const bedBugsInfo = {
-	slug: 'sf.gov/information/bed-bugs-prevent-find-and-prepare-for-treatment',
+	slug: 'sf.gov/bed-bugs-prevent-find-and-prepare-for-treatment',
 	type: 'Information',
 	title: 'Bed bugs: prevent them, find them, and get ready for treatment',
 	summary:

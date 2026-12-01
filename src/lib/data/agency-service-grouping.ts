@@ -1,4 +1,4 @@
-export const pestsTopic = {
+export const hhvcAgency = {
 	slug: 'sf.gov/departments--healthy-housing-and-vector-control',
 	type: 'Agency',
 	title: 'Healthy Housing and Vector Control',

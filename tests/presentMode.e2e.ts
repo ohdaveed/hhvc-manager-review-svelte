@@ -53,9 +53,7 @@ test('Present shows the page as SF.gov would: accordions and links work', async 
 
 	// Internal: opens that page's review.
 	await details.locator('a', { hasText: 'Bed bugs: prevent them' }).click();
-	await expect(page).toHaveURL(
-		/\/review\/information-bed-bugs-prevent-find-and-prepare-for-treatment$/
-	);
+	await expect(page).toHaveURL(/\/review\/bed-bugs-prevent-find-and-prepare-for-treatment$/);
 
 	// Leaving Present makes the copy editable and the accordion open chrome again.
 	await toggle.click();

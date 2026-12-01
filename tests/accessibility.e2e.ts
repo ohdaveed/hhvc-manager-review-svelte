@@ -43,7 +43,7 @@ const PAGES = [
 	'/',
 	'/review/departments--healthy-housing-and-vector-control--about',
 	// 7 tables, page-level spotlight, cards
-	'/review/report-health-code-article-11-plain-language',
+	'/review/health-code-article-11-plain-language',
 	// whatToKnow (Cost + Things to know), cards, steps, section button
 	'/review/report-garbage-clutter-or-overgrown-plants',
 	// Top facts (<dl>), including an entry flagged unverified

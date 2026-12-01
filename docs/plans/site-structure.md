@@ -35,11 +35,11 @@ changed pages, CI green. Merging publishes production on Netlify — ask first.
 
 ## PR 4 — Consistent slugs and keys (touches the database)
 
-> **2026-11-26:** the slug scheme (SS-4) is not approved; this PR waits on a ruling. See `docs/reviews/2026-11-26-open-decisions.md`.
+> **2026-11-30:** ruled flat `sf.gov/[slug]` (SS-4) for all non-Agency/About/Topic types, plus `pestsTopic` → `hhvcAgency` and migration `20261130200000_flat_page_paths.sql`. Production audited 2026-11-30: 0 edits and 0 comments on all 17 renamed paths.
 
-- [ ] Slugs: `<type>/<name>` for non-transactions, `<name>` for transactions
-- [ ] Rename misleading keys/files (`pestsTopic`, `respond-to-notice-of-violation.ts`) — the file went in #212; `pestsTopic` remains
-- [ ] `pages.path` migration, shaped like `20260829120000_rename_agency_page_paths.sql`
+- [x] Slugs: flat `sf.gov/[slug]` for non-Agency/About/Topic pages (17 pages flattened)
+- [x] Rename misleading keys/files (`pestsTopic` → `hhvcAgency`, `respond-to-notice-of-violation.ts`) — the file went in #212; `pestsTopic` renamed here
+- [x] `pages.path` migration: `supabase/migrations/20261130200000_flat_page_paths.sql`
 - [ ] Merge applies the migration to production (no staging project since 2026-11-26)
 
 ## PR 5 — Proposed pages flagged in data
