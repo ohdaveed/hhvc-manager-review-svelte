@@ -2,7 +2,6 @@
 	import { Button } from '#lib/components/ui/button/index.js';
 	import ReviewWorkspace from '#lib/components/workspace/ReviewWorkspace.svelte';
 	import type { pageStore } from '#lib/stores/pageData.svelte.ts';
-	import { STATUS_LABELS, type ReviewStatus } from '#lib/review/statusLabels.ts';
 	import { ChevronsLeft } from '@lucide/svelte';
 
 	type PageEntry = (typeof pageStore.pages)[number];
@@ -15,9 +14,6 @@
 		livePageId,
 		karlReadiness,
 		karlViews,
-		status,
-		statusLabel,
-		unsavedCount,
 		onExpand,
 		onCollapseOrClose
 	}: {
@@ -28,9 +24,6 @@
 		livePageId: string | undefined;
 		karlReadiness: string | null;
 		karlViews: boolean;
-		status: ReviewStatus | undefined;
-		statusLabel: string;
-		unsavedCount: number;
 		onExpand: () => void;
 		onCollapseOrClose: () => void;
 	} = $props();
@@ -62,30 +55,6 @@
 					<ChevronsLeft class="size-3.5" />
 				</Button>
 			</div>
-			{#if status}
-				<span
-					role="img"
-					aria-label="Decision: {statusLabel}"
-					title="Decision: {statusLabel}"
-					class="flex size-7 items-center justify-center"
-				>
-					<span
-						class="inline-block size-2.5 flex-none rounded-full {status === 'needs-review'
-							? 'border border-sfds-slate-l2 bg-white'
-							: STATUS_LABELS[status].bar}"
-						aria-hidden="true"
-					></span>
-				</span>
-			{/if}
-			{#if unsavedCount > 0}
-				<span
-					class="inline-flex size-6 items-center justify-center rounded-full bg-sfds-action text-[0.6875rem] font-bold text-white"
-					role="status"
-					aria-label="{unsavedCount} unsaved {unsavedCount === 1 ? 'change' : 'changes'}"
-				>
-					{unsavedCount}
-				</span>
-			{/if}
 		</div>
 	{:else}
 		<ReviewWorkspace

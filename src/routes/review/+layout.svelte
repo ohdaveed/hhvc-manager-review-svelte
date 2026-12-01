@@ -342,10 +342,6 @@
 		pageStore.exitWalkthrough();
 	}
 
-	function hideKarlOutline() {
-		pageStore.setKarlOutline(false);
-	}
-
 	function goToPage(path: string) {
 		void goto(resolve(reviewHrefFor(path)));
 	}
@@ -362,7 +358,7 @@
 	});
 
 	$effect(() => {
-		const wide = window.matchMedia('(min-width: 1024px)');
+		const wide = window.matchMedia('(min-width: 1025px)');
 		const onChange = () => {
 			if (wide.matches && pageStore.mobileSheet !== 'none') pageStore.closeSheet();
 		};
@@ -459,9 +455,9 @@
 		></button>
 	{/if}
 
-	<a href="#reviewPanel" class="skip-to-panel" inert={pageStore.mobileSheet !== 'none'}
-		>Skip to review panel</a
-	>
+	<a href="#reviewPanel" class="skip-to-panel" inert={pageStore.mobileSheet !== 'none'}>
+		Skip to review panel
+	</a>
 
 	<ReviewQueueRail
 		{queueCollapsed}
@@ -504,7 +500,6 @@
 		onTogglePresent={togglePresent}
 		onShowSitemap={showSitemap}
 		onSignOut={signOut}
-		onHideOutline={hideKarlOutline}
 		canBuild={!karlState.onDraft}
 		{signOutError}
 		onEditWithAi={editWithAi}
@@ -519,9 +514,6 @@
 		{livePageId}
 		karlReadiness={karlState.karlReadiness}
 		karlViews={!karlState.onDraft}
-		{status}
-		{statusLabel}
-		{unsavedCount}
 		onExpand={expandPanel}
 		onCollapseOrClose={collapseOrClosePanel}
 	/>

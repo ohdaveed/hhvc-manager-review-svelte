@@ -30,7 +30,7 @@
 	const ITEM = $derived(
 		size === 'sm'
 			? 'h-7 gap-1.5 px-2.5 text-xs max-lg:h-11 max-lg:px-3'
-			: 'min-h-10 gap-2 px-3.5 text-sm'
+			: 'min-h-10 gap-2 px-3.5 text-sm max-lg:min-h-11'
 	);
 	const MODES = [
 		{ id: 'review', label: 'Review', icon: PanelTop },

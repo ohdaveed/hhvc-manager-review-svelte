@@ -33,7 +33,6 @@
 		scale,
 		panelCollapsed,
 		canBuild,
-		signOutError = '',
 		onOpenSheet,
 		onToggleQueueRail,
 		onTogglePresent,
@@ -58,7 +57,6 @@
 		panelCollapsed: boolean;
 		/** The page has a Karl outline: Build in Karl and the overlay apply. Off on drafts. */
 		canBuild: boolean;
-		signOutError?: string;
 		onOpenSheet: (which: 'queue' | 'panel', event: MouseEvent) => void;
 		onToggleQueueRail: () => void;
 		onTogglePresent: () => void;
@@ -85,9 +83,9 @@
 
 {#snippet queueCount()}
 	{#if review.loaded}
-		<span class="font-normal text-sfds-slate-l3 tabular-nums" aria-hidden="true"
-			>{review.decided}/{review.total}</span
-		><span class="sr-only"> {review.decided} of {review.total} decided</span>
+		<span class="font-normal text-sfds-slate-l3 tabular-nums" aria-hidden="true">
+			{review.decided}/{review.total}
+		</span><span class="sr-only"> {review.decided} of {review.total} decided</span>
 	{/if}
 {/snippet}
 
@@ -107,7 +105,7 @@
      the review panel open at 1440px. -->
 <nav
 	aria-label="Page toolbar"
-	class="review-toolbar @container/toolbar flex h-12 flex-none items-center justify-between border-b border-border bg-background px-3 sm:px-5"
+	class="review-toolbar @container/toolbar flex flex-none items-center justify-between border-b border-border bg-background px-3 sm:px-5"
 >
 	<div class="flex min-w-0 grow flex-wrap items-center gap-2">
 		<Button
@@ -173,8 +171,10 @@
 			{:else}
 				<span
 					class="flex size-7 items-center justify-center text-slate-400 max-lg:size-11"
-					aria-hidden="true"><ChevronLeft class="size-3.5" /></span
+					aria-hidden="true"
 				>
+					<ChevronLeft class="size-3.5" />
+				</span>
 			{/if}
 			{#if nextPath}
 				<a
@@ -189,15 +189,19 @@
 			{:else}
 				<span
 					class="flex size-7 items-center justify-center text-slate-400 max-lg:size-11"
-					aria-hidden="true"><ChevronRight class="size-3.5" /></span
+					aria-hidden="true"
 				>
+					<ChevronRight class="size-3.5" />
+				</span>
 			{/if}
 		</div>
 		<span
 			class="w-0 min-w-24 grow truncate text-sm font-semibold text-sfds-black max-sm:hidden"
 			title={pageSlug ?? ''}
-			data-testid="toolbar-title">{pageTitle ?? titleOf(currentPath ?? '')}</span
+			data-testid="toolbar-title"
 		>
+			{pageTitle ?? titleOf(currentPath ?? '')}
+		</span>
 		<!-- The decision is pinned under the review panel; it shows here only
 		     while that panel is folded away, so it is on screen once, not twice. -->
 		{#if status && panelCollapsed}
@@ -205,8 +209,10 @@
 				class="wide-only inline-flex flex-none items-center rounded-full border px-2 py-0.5 text-xs font-medium {STATUS_LABELS[
 					status
 				].badge}"
-				data-testid="toolbar-status">{statusLabel}</span
+				data-testid="toolbar-status"
 			>
+				{statusLabel}
+			</span>
 		{/if}
 	</div>
 
@@ -222,7 +228,7 @@
 		<Button
 			variant="outline"
 			size="sm"
-			class="h-7 flex-none gap-1.5 border-sfds-action/50 px-2.5 text-xs font-semibold text-sfds-action max-lg:h-11 max-lg:px-3 @max-[62rem]/toolbar:px-1.5"
+			class="h-7 flex-none gap-1.5 border-sfds-action/50 px-2.5 text-xs font-semibold text-sfds-action max-lg:h-11 max-lg:min-w-11 max-lg:px-3 @max-[62rem]/toolbar:px-1.5"
 			title="Edit with AI: rewrite the copy you select on the page{key('E')}"
 			data-testid="edit-with-ai"
 			onclick={onEditWithAi}
@@ -251,7 +257,7 @@
 			<Button
 				variant={pageStore.presenting ? 'default' : 'outline'}
 				size="sm"
-				class="h-7 flex-none gap-1.5 px-2.5 text-xs font-semibold max-lg:h-11 max-lg:px-3 @max-[62rem]/toolbar:px-1.5"
+				class="h-7 flex-none gap-1.5 px-2.5 text-xs font-semibold max-lg:h-11 max-lg:min-w-11 max-lg:px-3 @max-[62rem]/toolbar:px-1.5"
 				aria-pressed={pageStore.presenting}
 				title={pageStore.presenting
 					? 'Stop presenting: make the copy editable again'
@@ -262,7 +268,7 @@
 				<Presentation class="size-3.5" aria-hidden="true" />
 				<span class="@max-[62rem]/toolbar:sr-only">Present</span>
 			</Button>
-			<ToolbarMoreMenu {signOutError} {onShowSitemap} {onExport} {onSignOut} {onOpenPalette} />
+			<ToolbarMoreMenu {onShowSitemap} {onExport} {onSignOut} {onOpenPalette} />
 		</div>
 	</div>
 </nav>

@@ -27,6 +27,7 @@
 				alt="City and County of San Francisco"
 				width="2586"
 				height="582"
+				loading="lazy"
 				class="footer-lockup"
 			/>
 			<div class="footer-social">
