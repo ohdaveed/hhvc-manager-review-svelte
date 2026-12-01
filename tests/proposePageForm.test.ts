@@ -109,6 +109,14 @@ describe('ProposePageForm', () => {
 		expect(createDraft).not.toHaveBeenCalled();
 	});
 
+	it('allows submitting at the exact character cap without an over-limit alert', async () => {
+		render(ProposePageForm);
+		await type('x'.repeat(MAX_DESCRIPTION_CHARS));
+		expect(submit().disabled).toBe(false);
+		expect(document.getElementById('propose-over')).toBeNull();
+		expect(field().getAttribute('aria-invalid')).not.toBe('true');
+	});
+
 	it('sends the section, template and path as lines after the description', async () => {
 		pending();
 		render(ProposePageForm);

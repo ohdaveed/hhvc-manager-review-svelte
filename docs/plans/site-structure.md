@@ -17,7 +17,7 @@ changed pages, CI green. Merging publishes production on Netlify — ask first.
 - [x] `inspectionsAnnual` linked from `recordsHub`
 - [x] Reachability guard: reused the existing `findOrphans` pin in `src/lib/karl/sitemap.test.ts` (15 → 10) rather than adding a second definition
 - [x] Also linked the six pages that were only reachable from each other: Agency → About; "Fix your violation" → correct / question / pay
-- [ ] Follow-up decision: `findOrphans` follows cards only, not `[text](pageKey)` links in copy, so its 10 overstates — every page is reachable once prose links count
+- [x] Follow-up decision: `findOrphans` follows cards only, not `[text](pageKey)` links in copy, so its 10 overstates — every page is reachable once prose links count — shipped in #264.
 
 ## PR 2 — One role per hub
 
@@ -44,7 +44,7 @@ changed pages, CI green. Merging publishes production on Netlify — ask first.
 
 ## PR 5 — Proposed pages flagged in data
 
-- [ ] `proposed: true` instead of the comment in `index.ts`; queue can filter on it
+- [x] `proposed: true` instead of the comment in `index.ts`; queue can filter on it — shipped in #266.
 
 ## Open decisions
 

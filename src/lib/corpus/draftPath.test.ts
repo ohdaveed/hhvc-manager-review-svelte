@@ -7,7 +7,8 @@ import {
 	draftIdFrom,
 	draftPathFor,
 	isDraftPath,
-	reviewHrefFor
+	reviewHrefFor,
+	routePathFor
 } from './draftPath.js';
 
 describe('draft paths', () => {
@@ -59,6 +60,15 @@ describe('reviewHrefFor', () => {
 	it('routes each kind of path to its own route', () => {
 		expect(reviewHrefFor('mosquito-education-workshop')).toBe('review/mosquito-education-workshop');
 		expect(reviewHrefFor('draft:abc')).toBe('review/draft/abc');
+	});
+});
+
+describe('routePathFor', () => {
+	it('resolves corpus slugs, draft ids, and empty params', () => {
+		expect(routePathFor({ slug: 'report-mold' })).toBe('report-mold');
+		expect(routePathFor({ id: '9f1c' })).toBe('draft:9f1c');
+		expect(routePathFor({ slug: 'report-mold', id: '9f1c' })).toBe('draft:9f1c');
+		expect(routePathFor({})).toBeUndefined();
 	});
 });
 

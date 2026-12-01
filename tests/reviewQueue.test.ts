@@ -33,12 +33,16 @@ vi.mock('#lib/supabase.ts', () => ({
 	}
 }));
 
-let currentSlug = 'topic-x--about';
+let currentSlug: string | undefined = 'topic-x--about';
+let currentDraftId: string | undefined = undefined;
 vi.mock('$app/state', () => ({
 	page: {
 		params: {
 			get slug() {
 				return currentSlug;
+			},
+			get id() {
+				return currentDraftId;
 			}
 		}
 	}
@@ -62,6 +66,7 @@ const row = (path: string, status: ReviewPage['status']): ReviewPage => ({
 describe('ReviewQueue', () => {
 	beforeEach(() => {
 		currentSlug = 'topic-x--about';
+		currentDraftId = undefined;
 		editsStore.set([]);
 		// The queue reads titles and page types from the static corpus, keyed by
 		// the derived routable id -- not from the pages table, which has neither.
@@ -585,6 +590,7 @@ describe('ReviewQueue', () => {
 describe('queueOrder is the order the sidebar renders', () => {
 	beforeEach(() => {
 		currentSlug = 'topic-x--about';
+		currentDraftId = undefined;
 		editsStore.set([]);
 		pageStore.pages = [
 			{ id: 'topic-x--about', title: 'About vector control', type: 'About us', sections: [] },
@@ -618,6 +624,7 @@ describe('queueOrder is the order the sidebar renders', () => {
 describe('ReviewQueue drafts', () => {
 	beforeEach(() => {
 		currentSlug = 'topic-x--about';
+		currentDraftId = undefined;
 		editsStore.set([]);
 		pageStore.pages = [];
 		draftsStore.set([]);
@@ -657,6 +664,21 @@ describe('ReviewQueue drafts', () => {
 		render(ReviewQueue);
 		expect(screen.getByText('Model title')).toBeTruthy();
 		expect(screen.queryByText('Words I typed')).toBeNull();
+	});
+
+	it('highlights the active draft row when on /review/draft/<id>', () => {
+		currentSlug = undefined;
+		currentDraftId = '9f1c';
+		pageStore.pages = [
+			{ id: 'topic-x--about', title: 'About vector control', type: 'About us', sections: [] }
+		];
+		pagesStore.set([row('topic-x--about', 'needs-review'), draftRow('9f1c')]);
+		draftsStore.set([{ id: '9f1c', path: 'draft:9f1c', title: 'Rat bait stations' } as never]);
+		render(ReviewQueue);
+		const draftLink = screen.getByRole('link', { name: /Rat bait stations/ });
+		const corpusLink = screen.getByRole('link', { name: /About vector control/ });
+		expect(draftLink.getAttribute('aria-current')).toBe('page');
+		expect(corpusLink.getAttribute('aria-current')).toBeNull();
 	});
 });
 
@@ -713,6 +735,7 @@ describe('ReviewQueue reordering', () => {
 
 	beforeEach(() => {
 		currentSlug = 'report-mold';
+		currentDraftId = undefined;
 		editsStore.set([]);
 		pageStore.queueSectionOrder = null;
 		pageStore.pages = [

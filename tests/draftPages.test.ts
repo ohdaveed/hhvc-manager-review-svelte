@@ -2,15 +2,14 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { get } from 'svelte/store';
 
 const requestGeneration = vi.fn();
+const getSession = vi.hoisted(() => vi.fn());
 vi.mock('#lib/ai/generate.ts', () => ({
 	requestGeneration: (...args: unknown[]) => requestGeneration(...args)
 }));
 vi.mock('#lib/supabase.ts', () => ({
 	supabase: {
 		auth: {
-			getSession: async () => ({
-				data: { session: { access_token: 'tok', user: { id: 'u1' } } }
-			})
+			getSession: (...args: unknown[]) => getSession(...args)
 		},
 		from: () => ({})
 	}
@@ -57,6 +56,10 @@ beforeEach(() => {
 	pageStore.pages = pageStore.pages.filter((p) => !p.id.startsWith('draft:'));
 	draftsStore.set([]);
 	requestGeneration.mockReset();
+	getSession.mockReset();
+	getSession.mockResolvedValue({
+		data: { session: { access_token: 'tok', user: { id: 'u1' } } }
+	});
 	vi.unstubAllGlobals();
 });
 
@@ -197,11 +200,28 @@ describe('createDraft', () => {
 		expect(seen).toHaveLength(1);
 		expect(seen[0].state).toBe('drafting');
 	});
+
+	it('reads the session once before POST so a later session failure cannot orphan the row', async () => {
+		stubFetch([]);
+		let callsBeforeGenerate = 0;
+		requestGeneration.mockImplementation(async () => {
+			callsBeforeGenerate = getSession.mock.calls.length;
+			return { valid: true, issues: [], result: content };
+		});
+		const draft = await createDraft('a page');
+		expect(callsBeforeGenerate).toBe(1);
+		expect(draft.created_by).toBe('u1');
+	});
 });
 
 describe('isStaleDraft', () => {
 	it('treats a drafting row older than 90s as stale', () => {
 		expect(isStaleDraft({ state: 'drafting', updated_at: iso(Date.now() - 91_000) })).toBe(true);
+	});
+	it('treats exactly 90s as not stale and 90,001ms as stale', () => {
+		const now = 1_000_000;
+		expect(isStaleDraft({ state: 'drafting', updated_at: iso(now - 90_000) }, now)).toBe(false);
+		expect(isStaleDraft({ state: 'drafting', updated_at: iso(now - 90_001) }, now)).toBe(true);
 	});
 	it('does not treat a fresh or a settled row as stale', () => {
 		expect(isStaleDraft({ state: 'drafting', updated_at: iso(Date.now() - 10_000) })).toBe(false);
@@ -250,5 +270,35 @@ describe('retryDraft', () => {
 		});
 		await retryDraft(failed);
 		expect(seen?.state).toBe('drafting');
+	});
+
+	it('marks the existing row failed when retry generation throws', async () => {
+		const methods: string[] = [];
+		const bodies: Record<string, unknown>[] = [];
+		vi.stubGlobal(
+			'fetch',
+			vi.fn(async (_url: string, init: RequestInit) => {
+				methods.push(init.method!);
+				bodies.push(JSON.parse(init.body as string));
+				return new Response(JSON.stringify({ ok: true }), { status: 200 });
+			})
+		);
+		const failed = readyDraft({ state: 'failed', content: null, valid: null, issues: null });
+		draftsStore.set([failed]);
+		requestGeneration.mockRejectedValue(new Error('model down'));
+
+		const errSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+		let out: DraftPage;
+		try {
+			out = await retryDraft(failed);
+		} finally {
+			errSpy.mockRestore();
+		}
+
+		expect(methods).toEqual(['PATCH']);
+		expect(bodies[0]).toEqual({ id: 'abc', failed: true });
+		expect(get(draftsStore)).toHaveLength(1);
+		expect(get(draftsStore)[0].state).toBe('failed');
+		expect(out.state).toBe('failed');
 	});
 });

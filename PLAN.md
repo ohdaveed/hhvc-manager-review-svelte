@@ -4,6 +4,8 @@
 
 Branch `feat/queue-rail-cleanup`. Replaces the landing-page PLAN.md (merged in #341; it is in git history).
 
+**Carried over from the previous PLAN.md, still open:** two production operations wait on prod approval — the D5 sync-checks re-run, and the Task 6 inherited-card edits count (noted in #346; see `git show 21eb055:PLAN.md`).
+
 **Goal:** Make the left-hand review queue rail quieter, more compact and consistent with the toolbar, without changing what it lists or how it orders pages.
 
 **Architecture:** Presentation-only changes to `ReviewQueueRail` and the `Queue*` components, plus one shared helper (`pageTypeLabel`) that the page badge, queue rows and landing list all read. No store, schema or API changes.
