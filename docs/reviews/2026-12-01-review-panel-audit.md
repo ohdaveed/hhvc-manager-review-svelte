@@ -41,6 +41,8 @@ Two independent passes on the dev server against the local Supabase stack. One w
 
 ## Track 1: Quick wins
 
+**Status:** Q1–Q6 are done on `claude/sidebar-ux-streamline-0443a6`, along with the readiness-label wrap. Q7 is skipped, because S3 makes it moot.
+
 Each is one or two files, changes no data and needs no migration. Do them in any order.
 
 | #   | Fix                                             | Files                                                                                             | Change                                                                                                                                                                                                                                        |
@@ -54,6 +56,8 @@ Each is one or two files, changes no data and needs no migration. Do them in any
 | Q7  | Fields count badge only on Fields               | `ReviewWorkspace.svelte:263-269`                                                                  | Moot once S3 removes the tool switch. Skip it if S3 is going ahead.                                                                                                                                                                           |
 
 ## Track 2: Structural changes
+
+**S8 is already done.** #362 (`a47679d`) removed the Link targets card outright, which goes further than the summary line proposed here. Skip it.
 
 These are ordered so that each step leaves `main` working. Read the data table below before S1, S2 and S4.
 
