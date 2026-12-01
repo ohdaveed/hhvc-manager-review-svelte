@@ -52,6 +52,18 @@ pre-commit:
       # --force-exclude: typos skips _typos.toml's extend-exclude for paths
       # passed explicitly, which is every path lefthook hands it.
       run: bash scripts/local-tool.sh typos --force-exclude {staged_files}
+    # Svelte-specific diagnostics (reactivity, a11y, security, SvelteKit
+    # patterns). Staged files only and errors only: a full scan takes ~3.5 min
+    # and the tree carries 315 warnings (0 errors) as of 2026-12-01, so gating
+    # on warnings would block every commit. Its lint rules cost ~20s even on
+    # one staged file (`--no-lint` is 0.7s but skips most of what it checks);
+    # parallel: true overlaps that with eslint. Pinned in devDependencies so every
+    # clone runs the reviewed version. Not `svelte-doctor install-hook`: it
+    # writes `.lefthook/` scripts and, with --force, overwrites hooks this repo
+    # wires by hand (see the note at the top).
+    svelte-doctor:
+      glob: '*.{js,ts,svelte}'
+      run: bunx svelte-doctor check --staged --fail-on error --no-dead-code
 
 # A pre-push entry here is NOT an option: it would overwrite the machine's
 # ggshield pre-push scan (see the note at the top).
