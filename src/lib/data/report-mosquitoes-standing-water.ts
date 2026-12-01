@@ -110,7 +110,7 @@ export const mosquitoReport = {
 					target: 'afterReport'
 				},
 				{
-					title: 'Free mosquito education workshop',
+					title: 'Free mosquito education workshop for youth',
 					target: 'mosquitoWorkshop'
 				},
 				{

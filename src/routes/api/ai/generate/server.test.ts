@@ -105,7 +105,11 @@ describe('POST /api/ai/generate', () => {
 		// carries it). Still an exact match, so nothing else can ride along.
 		expect(res).toEqual({
 			status: 413,
-			body: { message: 'This page is too long for Rethink to read at once.', status: 413 }
+			body: {
+				message:
+					'This page is too long for Rethink to read at once. Select a field in the mockup and use Fields to rewrite it individually.',
+				status: 413
+			}
 		});
 	});
 

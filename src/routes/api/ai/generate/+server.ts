@@ -24,7 +24,8 @@ const MAX_BODY_BYTES = 64 * 1024;
  * "Rethink section" sends the same whole page (the section is a focus hint),
  * so it is not offered as a way round this.
  */
-const TOO_LARGE_MESSAGE = 'This page is too long for Rethink to read at once.';
+const TOO_LARGE_MESSAGE =
+	'This page is too long for Rethink to read at once. Select a field in the mockup and use Fields to rewrite it individually.';
 
 /** No `GEMINI_API_KEY` in this deploy context: 501, and the reviewer can carry on by hand. */
 const NOT_CONFIGURED =
