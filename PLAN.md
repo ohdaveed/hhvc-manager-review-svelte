@@ -60,7 +60,7 @@ Files: `src/lib/components/workspace/BlueprintHeader.svelte`, `tests/karlBluepri
 
 ### Task 4: Verify and ship
 
-- [ ] **Step 1:** `bun run verify && bun run check:ratchet && bun run lint:ratchet && bun run format:ratchet`: all PASS at baseline (0 / 2 / 38).
-- [ ] **Step 2:** `bun run test:e2e -- --workers=4`. Re-run any failure alone before calling it flaky.
-- [ ] **Step 3:** Playwright screenshots of Build in Karl at 1440×900, 768×1024 and 375×812 (the last with the menu open), plus a keyboard pass through the header. Console clean. Compare against the review's baseline: header 73 / 133 / 221px.
-- [ ] **Step 4:** Tick this file, push, open the PR against `main`, watch CI, and ask before merging (a merge to `main` deploys production).
+- [x] **Step 1:** `bun run verify && bun run check:ratchet && bun run lint:ratchet && bun run format:ratchet`: all PASS at baseline (0 / 2 / 38).
+- [x] **Step 2:** `bun run test:e2e -- --workers=4`. Re-run any failure alone before calling it flaky.
+- [x] **Step 3:** Playwright screenshots of Build in Karl at 1440×900, 768×1024 and 375×812 (the last with the menu open), plus a keyboard pass through the header. Console clean. Compare against the review's baseline: header 73 / 133 / 221px. (2026-12-01: header 73 / 133 / 165px at 1440 / 768 / 375, against 73 / 133 / 221. 1280 is 129px both before and after this branch, two rows; out of scope. Console clean.)
+- [x] **Step 4:** Tick this file, push, open the PR against `main`, watch CI, and ask before merging (a merge to `main` deploys production).
