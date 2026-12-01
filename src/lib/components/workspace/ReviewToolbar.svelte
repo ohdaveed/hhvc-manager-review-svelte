@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import Tip from '#lib/components/Tip.svelte';
 	import { Button, buttonVariants } from '#lib/components/ui/button/index.js';
 	import { reviewHrefFor } from '#lib/corpus/draftPath.ts';
 	import { review } from '#lib/review/review.svelte.ts';
@@ -15,6 +16,7 @@
 		Presentation,
 		Sparkles
 	} from '@lucide/svelte';
+	import { mergeProps } from 'bits-ui';
 	import ModeSwitch from './ModeSwitch.svelte';
 	import PreviewWidthMenu from './PreviewWidthMenu.svelte';
 	import ToolbarMoreMenu from './ToolbarMoreMenu.svelte';
@@ -121,31 +123,38 @@
 		     A narrow toolbar hides it to stay on one row -- but only while the queue
 		     is closed. Open, the Queue button is gone and frees the room, and hiding
 		     this too would leave no visible way back at all. -->
-		<a
-			href={resolve('/')}
-			class="{ICON_OUTLINE_BTN} wide-only size-7 flex-none text-sfds-action {pageStore.railCollapsed
-				.queue
-				? '@max-[50rem]/toolbar:hidden!'
-				: ''}"
-			title="All pages"
-			aria-label="All pages"
-			data-testid="all-pages-link-toolbar"
-		>
-			<ArrowLeft class="size-3.5" aria-hidden="true" />
-		</a>
+		<Tip text="All pages">
+			{#snippet children(props)}
+				<a
+					href={resolve('/')}
+					class="{ICON_OUTLINE_BTN} wide-only size-7 flex-none text-sfds-action {pageStore
+						.railCollapsed.queue
+						? '@max-[50rem]/toolbar:hidden!'
+						: ''}"
+					aria-label="All pages"
+					data-testid="all-pages-link-toolbar"
+					{...props}
+				>
+					<ArrowLeft class="size-3.5" aria-hidden="true" />
+				</a>
+			{/snippet}
+		</Tip>
 		{#if pageStore.railCollapsed.queue}
-			<Button
-				variant="outline"
-				size="sm"
-				class="wide-only h-7 flex-none gap-1.5 px-2.5 text-xs font-semibold @max-[62rem]/toolbar:px-1.5"
-				title="Open the page queue{key(QUEUE_KEY)}"
-				data-testid="open-queue"
-				onclick={onToggleQueueRail}
-			>
-				<List class="size-3.5" aria-hidden="true" />
-				<span class="@max-[62rem]/toolbar:sr-only">Queue</span>
-				<span class="contents @max-[62rem]/toolbar:hidden">{@render queueCount()}</span>
-			</Button>
+			<Tip text="Open the page queue{key(QUEUE_KEY)}">
+				{#snippet children(props)}
+					<Button
+						variant="outline"
+						size="sm"
+						class="wide-only h-7 flex-none gap-1.5 px-2.5 text-xs font-semibold @max-[62rem]/toolbar:px-1.5"
+						data-testid="open-queue"
+						{...mergeProps(props, { onclick: onToggleQueueRail })}
+					>
+						<List class="size-3.5" aria-hidden="true" />
+						<span class="@max-[62rem]/toolbar:sr-only">Queue</span>
+						<span class="contents @max-[62rem]/toolbar:hidden">{@render queueCount()}</span>
+					</Button>
+				{/snippet}
+			</Tip>
 		{/if}
 		<Button
 			variant="outline"
@@ -167,15 +176,19 @@
 		{/if}
 		<div class="flex flex-none items-center gap-1">
 			{#if prevPath}
-				<a
-					href={resolve(reviewHrefFor(prevPath))}
-					class="{ICON_OUTLINE_BTN} size-7 max-lg:size-11"
-					aria-label="Previous page: {titleOf(prevPath)}"
-					title="Previous page: {titleOf(prevPath)}"
-					data-testid="prev-page"
-				>
-					<ChevronLeft class="size-3.5" aria-hidden="true" />
-				</a>
+				<Tip text="Previous page: {titleOf(prevPath)}">
+					{#snippet children(props)}
+						<a
+							href={resolve(reviewHrefFor(prevPath))}
+							class="{ICON_OUTLINE_BTN} size-7 max-lg:size-11"
+							aria-label="Previous page: {titleOf(prevPath)}"
+							data-testid="prev-page"
+							{...props}
+						>
+							<ChevronLeft class="size-3.5" aria-hidden="true" />
+						</a>
+					{/snippet}
+				</Tip>
 			{:else}
 				<span
 					class="flex size-7 items-center justify-center text-slate-400 max-lg:size-11"
@@ -185,15 +198,19 @@
 				</span>
 			{/if}
 			{#if nextPath}
-				<a
-					href={resolve(reviewHrefFor(nextPath))}
-					class="{ICON_OUTLINE_BTN} size-7 max-lg:size-11"
-					aria-label="Next page: {titleOf(nextPath)}"
-					title="Next page: {titleOf(nextPath)}"
-					data-testid="next-page"
-				>
-					<ChevronRight class="size-3.5" aria-hidden="true" />
-				</a>
+				<Tip text="Next page: {titleOf(nextPath)}">
+					{#snippet children(props)}
+						<a
+							href={resolve(reviewHrefFor(nextPath))}
+							class="{ICON_OUTLINE_BTN} size-7 max-lg:size-11"
+							aria-label="Next page: {titleOf(nextPath)}"
+							data-testid="next-page"
+							{...props}
+						>
+							<ChevronRight class="size-3.5" aria-hidden="true" />
+						</a>
+					{/snippet}
+				</Tip>
 			{:else}
 				<span
 					class="flex size-7 items-center justify-center text-slate-400 max-lg:size-11"
@@ -233,49 +250,62 @@
 				{unsavedCount} unsaved {unsavedCount === 1 ? 'change' : 'changes'}
 			</span>
 		{/if}
-		<Button
-			variant="outline"
-			size="sm"
-			class="h-7 flex-none gap-1.5 border-sfds-action/50 px-2.5 text-xs font-semibold text-sfds-action max-lg:h-11 max-lg:min-w-11 max-lg:px-3 @max-[62rem]/toolbar:px-1.5"
-			title="Edit with AI: rewrite the copy you select on the page{key('E')}"
-			data-testid="edit-with-ai"
-			onclick={onEditWithAi}
-		>
-			<Sparkles class="size-3.5" aria-hidden="true" />
-			<span class="@max-[62rem]/toolbar:sr-only">Edit with AI</span>
-		</Button>
+		<Tip text="Edit with AI: rewrite the copy you select on the page{key('E')}">
+			{#snippet children(props)}
+				<Button
+					variant="outline"
+					size="sm"
+					class="h-7 flex-none gap-1.5 border-sfds-action/50 px-2.5 text-xs font-semibold text-sfds-action max-lg:h-11 max-lg:min-w-11 max-lg:px-3 @max-[62rem]/toolbar:px-1.5"
+					data-testid="edit-with-ai"
+					{...mergeProps(props, { onclick: onEditWithAi })}
+				>
+					<Sparkles class="size-3.5" aria-hidden="true" />
+					<span class="@max-[62rem]/toolbar:sr-only">Edit with AI</span>
+				</Button>
+			{/snippet}
+		</Tip>
 		<div class="flex min-w-0 flex-wrap items-center gap-1">
 			<PreviewWidthMenu {frameWidth} {scale} />
 			{#if canBuild}
-				<Button
-					variant={pageStore.karlOutline ? 'default' : 'outline'}
-					size="icon-sm"
-					class="size-7 max-lg:size-11"
-					aria-pressed={pageStore.karlOutline}
-					aria-label="Karl overlay"
-					title="{pageStore.karlOutline
+				<Tip
+					text="{pageStore.karlOutline
 						? 'Hide the Karl overlay'
 						: 'Karl overlay: mark each Karl field on the mockup'}{key('O')}"
-					data-testid="overlay-toggle"
-					onclick={toggleOverlay}
 				>
-					<Layers class="size-3.5" aria-hidden="true" />
-				</Button>
+					{#snippet children(props)}
+						<Button
+							variant={pageStore.karlOutline ? 'default' : 'outline'}
+							size="icon-sm"
+							class="size-7 max-lg:size-11"
+							aria-pressed={pageStore.karlOutline}
+							aria-label="Karl overlay"
+							data-testid="overlay-toggle"
+							{...mergeProps(props, { onclick: toggleOverlay })}
+						>
+							<Layers class="size-3.5" aria-hidden="true" />
+						</Button>
+					{/snippet}
+				</Tip>
 			{/if}
-			<Button
-				variant={pageStore.presenting ? 'default' : 'outline'}
-				size="sm"
-				class="h-7 flex-none gap-1.5 px-2.5 text-xs font-semibold max-lg:h-11 max-lg:min-w-11 max-lg:px-3 @max-[62rem]/toolbar:px-1.5"
-				aria-pressed={pageStore.presenting}
-				title={pageStore.presenting
+			<Tip
+				text={pageStore.presenting
 					? 'Stop presenting: make the copy editable again'
 					: 'Present: show the page as SF.gov would, with working links and accordions'}
-				data-testid="present-toggle"
-				onclick={onTogglePresent}
 			>
-				<Presentation class="size-3.5" aria-hidden="true" />
-				<span class="@max-[62rem]/toolbar:sr-only">Present</span>
-			</Button>
+				{#snippet children(props)}
+					<Button
+						variant={pageStore.presenting ? 'default' : 'outline'}
+						size="sm"
+						class="h-7 flex-none gap-1.5 px-2.5 text-xs font-semibold max-lg:h-11 max-lg:min-w-11 max-lg:px-3 @max-[62rem]/toolbar:px-1.5"
+						aria-pressed={pageStore.presenting}
+						data-testid="present-toggle"
+						{...mergeProps(props, { onclick: onTogglePresent })}
+					>
+						<Presentation class="size-3.5" aria-hidden="true" />
+						<span class="@max-[62rem]/toolbar:sr-only">Present</span>
+					</Button>
+				{/snippet}
+			</Tip>
 			<ToolbarMoreMenu {onShowSitemap} {onExport} {onSignOut} {onOpenPalette} />
 		</div>
 	</div>
