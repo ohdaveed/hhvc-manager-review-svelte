@@ -16,7 +16,7 @@ test('the Analysis panel shows Reading Level, Link Targets filters, and passes a
 
 	const panel = page.getByRole('tabpanel');
 	await expect(panel.getByRole('heading', { name: 'Reading Level' })).toBeVisible();
-	await expect(panel.getByRole('button', { name: 'Highlight on page' })).toBeVisible();
+	await expect(panel.getByRole('button', { name: 'Show on page' })).toBeVisible();
 	await expect(panel.getByRole('heading', { name: 'Link Targets' })).toBeVisible();
 
 	await panel.getByRole('button', { name: /External/i }).click();

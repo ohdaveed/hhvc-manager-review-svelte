@@ -255,12 +255,12 @@
 						<button
 							type="button"
 							class="min-w-0 flex-1 text-left underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sfds-black"
-							title="Show on the page"
+							title="Show on page"
 							onclick={() => pageStore.highlightTarget('field', entry.fieldId)}
 						>
 							<span class="sr-only">{entry.saved ? 'Saved edit:' : 'Not saved yet:'}</span>
 							{entry.text}
-							<span class="sr-only">. Show on the page.</span>
+							<span class="sr-only">. Show on page.</span>
 							{#if !entry.saved}
 								<span class="block text-xs text-sfds-slate-l3" aria-hidden="true"
 									>Not saved yet</span

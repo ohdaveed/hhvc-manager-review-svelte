@@ -119,7 +119,7 @@
 							class="text-xs font-medium text-sfds-action underline underline-offset-2 hover:text-sfds-blue-dark"
 							onclick={() => pageStore.highlightTarget('readability', 'page')}
 						>
-							Highlight on page
+							Show on page
 						</button>
 					</div>
 				{/if}
@@ -189,10 +189,10 @@
 															variant="outline"
 															size="sm"
 															class="h-7 flex-none px-2.5 text-xs"
-															aria-label="Inspect “{offender.text}”"
+															aria-label="Show on page: “{offender.text}”"
 															onclick={() => pageStore.highlightTarget('field', fieldId)}
 														>
-															Inspect
+															Show on page
 														</Button>
 													{/if}
 												</li>
@@ -260,10 +260,10 @@
 									variant="outline"
 									size="sm"
 									class="h-7 flex-none px-2.5 text-xs"
-									aria-label="Inspect {link.displayUrl}"
+									aria-label="Show on page: {link.displayUrl}"
 									onclick={() => pageStore.highlightTarget('link', link.fieldId)}
 								>
-									Inspect
+									Show on page
 								</Button>
 							</li>
 						{/each}

@@ -56,16 +56,16 @@ describe('AnalysisPanel', () => {
 		]);
 	});
 
-	it('renders Reading level with Highlight on page trigger', async () => {
+	it('renders Reading level with Show on page trigger', async () => {
 		render(AnalysisPanel, { pageData: shownPage() });
 		expect(screen.getByRole('heading', { name: 'Reading level' })).toBeTruthy();
 		expect(screen.getByText(/^Grade \d/)).toBeTruthy();
 
-		await fireEvent.click(screen.getByRole('button', { name: 'Highlight on page' }));
+		await fireEvent.click(screen.getByRole('button', { name: 'Show on page' }));
 		expect(pageStore.highlight).toMatchObject({ kind: 'readability', target: 'page' });
 	});
 
-	it('lists Link targets, filters by All / External / Internal, and inspects a link', async () => {
+	it('lists Link targets, filters by All / External / Internal, and shows a link on the page', async () => {
 		render(AnalysisPanel, { pageData: shownPage() });
 		expect(screen.getByRole('heading', { name: 'Link targets' })).toBeTruthy();
 		// The counts are the filter chips'; the separate "3 checked · 2 external"
@@ -82,7 +82,7 @@ describe('AnalysisPanel', () => {
 		expect(screen.getByText('sf.gov/housing')).toBeTruthy();
 		expect(screen.queryByText('cdc.gov/rodents/index.html')).toBeNull();
 
-		await fireEvent.click(screen.getByRole('button', { name: 'Inspect sf.gov/housing' }));
+		await fireEvent.click(screen.getByRole('button', { name: 'Show on page: sf.gov/housing' }));
 		expect(pageStore.highlight).toMatchObject({ kind: 'link', target: 'summary' });
 	});
 });

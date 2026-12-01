@@ -120,10 +120,10 @@
 								variant="outline"
 								size="sm"
 								class="h-7 flex-none px-2.5 text-xs"
-								aria-label="Highlight {row.label} on page"
+								aria-label="Show on page: {row.label}"
 								onclick={() => pageStore.highlightTarget(row.highlightKind, row.highlightTarget)}
 							>
-								Highlight
+								Show on page
 							</Button>
 						</li>
 					{/each}
