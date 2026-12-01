@@ -102,10 +102,16 @@
 	// headings as the landing page, so the decision is the first thing said here
 	// -- as a word, which needs no colour key (WCAG 1.4.1). Then the per-row
 	// facts worth a glance: type, edits, notes.
+	// Undecided is the default, so it is not said: at 0 decided every row
+	// carried the same word. A decided row says its status, and a dot in the
+	// status colour leads the line (`dotFor`); the word is what carries it.
+	const decidedStatus = (p: (typeof $pagesStore)[number]) =>
+		p.status === 'needs-review' ? undefined : STATUS_LABELS[p.status];
+	const dotFor = (p: (typeof $pagesStore)[number]) => decidedStatus(p)?.bar;
 	const metaFor = (p: (typeof $pagesStore)[number]) => {
 		const edits = editCount(p.path);
 		return joinMeta([
-			STATUS_LABELS[p.status]?.label,
+			decidedStatus(p)?.label,
 			...pageFacts(p.path),
 			edits > 0 && `${edits} edited ${edits === 1 ? 'field' : 'fields'}`,
 			p.manager_notes?.trim() && 'has a note',
@@ -136,7 +142,7 @@
 	// order from dragging rows, which `review.order` (previous/next, the next
 	// undecided page, the resume point) takes too. Signed out there are no rows,
 	// so the corpus is grouped instead, with the page type as the meta.
-	type Row = { path: string; title: string; meta: string | undefined };
+	type Row = { path: string; title: string; meta: string | undefined; dot?: string };
 
 	function computeQueueView(
 		rows: typeof review.rows,
@@ -183,7 +189,7 @@
 				const r = rowsByPath.get(path);
 				sectionRows.push(
 					r
-						? { path, title: titleFor(path), meta: metaFor(r) }
+						? { path, title: titleFor(path), meta: metaFor(r), dot: dotFor(r) }
 						: { path, title: titleFor(path), meta: joinMeta(pageFacts(path)) }
 				);
 			}

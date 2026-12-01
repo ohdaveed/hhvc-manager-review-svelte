@@ -4,7 +4,7 @@
 	import { Badge } from '#lib/components/ui/badge/index.js';
 	import PageRow from '#lib/components/review/PageRow.svelte';
 
-	type Row = { path: string; title: string; meta: string | undefined };
+	type Row = { path: string; title: string; meta: string | undefined; dot?: string };
 	type ThemedSection = { id: string; heading: string; rows: Row[] };
 	type DragItem = { path: string };
 
@@ -100,6 +100,7 @@
 							path={row.path}
 							title={row.title}
 							meta={row.meta}
+							dot={row.dot}
 							current={currentPath === row.path}
 							badge={isDraft(row.path) ? draftBadge : undefined}
 						/>

@@ -162,7 +162,21 @@ describe('ReviewQueue', () => {
 		render(ReviewQueue);
 
 		expect(screen.getByText('About vector control')).toBeTruthy();
-		expect(screen.getByText('Undecided · About us')).toBeTruthy();
+		expect(screen.getByText('About us')).toBeTruthy();
+		// Undecided is the default, so the row does not say it.
+		expect(screen.queryByText(/Undecided/)).toBeNull();
+	});
+
+	it('names a decided page’s status with a word and a dot', () => {
+		pagesStore.set([row('topic-x--about', 'approved'), row('topic-x--report', 'needs-review')]);
+		const { container } = render(ReviewQueue);
+
+		expect(screen.getByText('Approved · About us')).toBeTruthy();
+		// One dot, on the decided row, in the status colour; never the only signal.
+		const dots = container.querySelectorAll('[data-status-dot]');
+		expect(dots).toHaveLength(1);
+		expect(dots[0].classList.contains('bg-sfds-green')).toBe(true);
+		expect(dots[0].getAttribute('aria-hidden')).toBe('true');
 	});
 
 	it('shows how many fields on a page have been edited', () => {
@@ -174,7 +188,7 @@ describe('ReviewQueue', () => {
 		]);
 		render(ReviewQueue);
 
-		expect(screen.getByText('Undecided · About us · 2 edited fields')).toBeTruthy();
+		expect(screen.getByText('About us · 2 edited fields')).toBeTruthy();
 	});
 
 	it('counts a field once however many times it was saved, and not a save still in flight', () => {
@@ -212,7 +226,7 @@ describe('ReviewQueue', () => {
 		]);
 		render(ReviewQueue);
 
-		expect(screen.getByText('Undecided · About us · 1 edited field')).toBeTruthy();
+		expect(screen.getByText('About us · 1 edited field')).toBeTruthy();
 	});
 
 	it('marks the page being reviewed as the current one', () => {
@@ -256,11 +270,11 @@ describe('ReviewQueue', () => {
 		]);
 		const { container } = render(ReviewQueue);
 
-		expect(screen.getByText('Undecided · About us · has a note')).toBeTruthy();
+		expect(screen.getByText('About us · has a note')).toBeTruthy();
 		// Whitespace-only notes are not notes.
-		expect(screen.getByText('Undecided · Service')).toBeTruthy();
-		// The per-row status dot only repeated the group's colour; it is gone.
-		expect(container.querySelector('li .rounded-full')).toBeNull();
+		expect(screen.getByText('Service')).toBeTruthy();
+		// An undecided row carries no status dot.
+		expect(container.querySelector('[data-status-dot]')).toBeNull();
 	});
 
 	/**
@@ -322,7 +336,8 @@ describe('ReviewQueue', () => {
 				});
 				// Now a row like any other: counted, and listed under a decision group.
 				expect(screen.getByText('1 of 2 decided')).toBeTruthy();
-				expect(screen.getByText(/Undecided/)).toBeTruthy();
+				expect(screen.getByRole('link', { name: /Report a problem/ })).toBeTruthy();
+				expect(screen.queryByText(/Undecided/)).toBeNull();
 			} finally {
 				auth.session = null;
 				vi.unstubAllGlobals();
