@@ -27,7 +27,7 @@ import { DRAFT_IDS, gotoSignedIn } from './signedIn';
  */
 const RULES = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
 
-/** The row `signedIn.ts` gives `page_checks` and an edit. */
+/** The row `signedIn.ts` gives an edit. */
 const PAGE = '/review/report-garbage-clutter-or-overgrown-plants';
 
 const noViolations = async (page: Page) => {
@@ -79,12 +79,11 @@ test('no WCAG 2.1 AA violations in the signed-in queue and decision panel', asyn
 test('no WCAG 2.1 AA violations in the page checks under the decision', async ({ page }) => {
 	await gotoSignedIn(page, PAGE);
 
-	// No click: the page checks sit under the analysis findings, in the Checks
-	// tool of the Fix tab, which is what the panel opens on.
+	// No click: the analysis findings sit in the Checks tool of the Fix tab,
+	// which is what the panel opens on.
 	await expect(page.getByRole('tab', { name: /^Fix/ })).toHaveAttribute('data-state', 'active');
 
-	// `page_checks` rows, which exist on this page only in the fixture.
-	await expect(page.getByRole('tabpanel')).toContainText('2 images have no alt text.');
+	await expect(page.getByRole('tabpanel')).toContainText(/Reading Level/i);
 
 	await noViolations(page);
 });

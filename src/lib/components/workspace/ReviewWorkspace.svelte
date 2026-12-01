@@ -7,12 +7,13 @@
 	import DecisionFooter from './DecisionFooter.svelte';
 	import NotesPanel from './NotesPanel.svelte';
 	import KarlPanel from './KarlPanel.svelte';
-	import PageChecks from './PageChecks.svelte';
 	import FieldsPanel from './FieldsPanel.svelte';
 	import AnalysisPanel from './AnalysisPanel.svelte';
 	import { pageStore } from '#lib/stores/pageData.svelte.ts';
 	import { fieldCopy } from '#lib/review/fieldCopy.svelte.ts';
-	import type { PageCheck } from '#lib/stores/reviewState.ts';
+	import { analyzeReadability } from '#lib/analysis/index.ts';
+	import { plainLanguageFindings } from '#lib/analysis/plainLanguage.ts';
+	import { outlineContext, pagePlacements } from '#lib/karl/outlineContext.ts';
 
 	let {
 		pageData,
@@ -109,22 +110,33 @@
 		karlOpenedByApproval = false;
 	});
 
-	// The Fix badge: the synced page checks that have not passed. It counted
-	// the Checks tool's own findings until that tool became the Analysis
-	// panel, which measures rather than records a pass or fail. `null`
-	// with no row to read, so nothing is claimed about a page not in the review.
+	// The Fix badge: live problems on this page. Reading level above target,
+	// plain-language findings at error severity, and Karl sections that need a
+	// fix or have no home -- the same functions the Analysis panel and the Karl
+	// outline use, not a second measurement. `null` with no page to read.
+	const outline = outlineContext();
+	const openIssues = $derived.by(() => {
+		if (!page || typeof pageData !== 'object' || !pageData) return null;
+		let n = 0;
+		if (analyzeReadability(pageData as never).targetStatus === 'issue') n++;
+		const plain = plainLanguageFindings(pageData as never);
+		if (plain.measured) n += plain.failing.filter((f) => f.severity === 'error').length;
+		const placements = pagePlacements(outline, pageData as never);
+		if (placements) {
+			for (const sec of placements.sections.values()) {
+				if (sec.status === 'needs-fix' || sec.status === 'unplaced') n++;
+			}
+		}
+		return n;
+	});
 	// The Notes badge: a tick once there is feedback, a warning while a page is
 	// being sent back without any.
 	function summarizeLiveRecord(record: ReturnType<typeof fieldCopy.liveRow>) {
-		if (!record) return { openIssues: null, hasNotes: false, missingNote: false };
-		let issues = 0;
-		for (const check of Object.values(record.page_checks ?? {})) {
-			if ((check as PageCheck).status !== 'pass') issues++;
-		}
+		if (!record) return { hasNotes: false, missingNote: false };
 		const notesPresent = (record.manager_notes ?? '').trim() !== '';
 		const noteMissing =
 			!notesPresent && (record.status === 'revise' || record.status === 'blocked');
-		return { openIssues: issues, hasNotes: notesPresent, missingNote: noteMissing };
+		return { hasNotes: notesPresent, missingNote: noteMissing };
 	}
 
 	const recordSummary = $derived(summarizeLiveRecord(fieldCopy.liveRow(page?.id)));
@@ -169,9 +181,9 @@
 			>
 				<Tabs.Trigger value="fix" class={TRIGGER}>
 					Fix
-					{#if recordSummary.openIssues}
+					{#if openIssues}
 						<span class="{BADGE} {WARN}">
-							{recordSummary.openIssues}<span class="sr-only"> to fix</span>
+							{openIssues}<span class="sr-only"> to fix</span>
 						</span>
 					{/if}
 				</Tabs.Trigger>
@@ -243,11 +255,6 @@
 			</ToggleGroup.Root>
 		</div>
 		{#if tool === 'checks'}
-			<!-- Reading level and plain language, measured here, then the
-			     `page_checks` rows synced into Supabase. Two sources with two
-			     owners -- a synced check is someone's recorded judgement, the rest
-			     is this session's measurement -- in one place to read. -->
-			<PageChecks pageId={page?.id} />
 			<AnalysisPanel {pageData} />
 		{:else if tool === 'fields'}
 			<div class="mt-3 min-h-0 flex-1 overflow-hidden border-t border-sfds-grey-l2 bg-background">
@@ -256,7 +263,7 @@
 		{/if}
 	</Tabs.Content>
 	<Tabs.Content value="notes" class="min-h-0 flex-1 overflow-y-auto">
-		<NotesPanel pageData={page} openIssues={recordSummary.openIssues} />
+		<NotesPanel pageData={page} {openIssues} />
 	</Tabs.Content>
 	<Tabs.Content value="karl" class="min-h-0 flex-1 overflow-y-auto">
 		<KarlPanel pageId={page?.id} {pageData} views={karlViews} />
