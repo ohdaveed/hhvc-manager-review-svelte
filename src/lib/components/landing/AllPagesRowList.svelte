@@ -103,7 +103,9 @@
 					     "Undecided" from reading as one phrase; in columns it goes. -->
 					<span
 						aria-hidden="true"
-						class="text-[0.8125rem] leading-[1.125rem] text-sfds-slate-l3 {hasReview
+						class="text-[0.8125rem] leading-[1.125rem] text-sfds-slate-l3 {hasReview &&
+						s &&
+						s !== 'needs-review'
 							? "after:ml-3 after:content-['·'] @3xl:after:content-none"
 							: ''}">{type}</span
 					>
@@ -134,18 +136,11 @@
 							{/if}
 						</span>
 					{:else}
-						<!-- Undecided is the resting state, so it is a word, not a pill:
-						     the pills are then only the decisions, which are what a
-						     manager scans for. Still a label, never a blank. -->
-						{#if s}
-							<span
-								aria-hidden="true"
-								class="text-[0.8125rem] leading-[1.125rem] text-sfds-slate-l3"
-								>{STATUS_LABELS[s].label}</span
-							>
-						{:else}
-							<span aria-hidden="true" class="hidden @3xl:block"></span>
-						{/if}
+						<!-- Undecided is the resting state, so its cell is BLANK: the pills
+						     are then only the decisions, which are what a manager scans for,
+						     and "Undecided" forty-one times was noise (critique, 2026-12-01).
+						     The row link's name still says it (`srDetails` above). -->
+						<span aria-hidden="true" class="hidden @3xl:block"></span>
 					{/if}
 				{/if}
 			</div>

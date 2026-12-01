@@ -12,7 +12,7 @@ stacked on `feat/toolbar-tooltips` (PR #353).
 - [x] **bolder** — Approved / Needs revision / Blocked read as choices before one is picked
       (status colour plus glyph); Skip for now demoted to a link-weight control; the receipt
       sits beside the chosen decision.
-- [ ] **distill** — Present hides the Undecided pill, Edit with AI, width menu and overlay
+- [x] **distill** — Present hides the Undecided pill, Edit with AI, width menu and overlay
       toggle; landing leaves undecided rows blank and hides the Undecided chip while it
       equals All.
 - [ ] **clarify** — one Karl state vocabulary across the footer, Karl tab and Build;

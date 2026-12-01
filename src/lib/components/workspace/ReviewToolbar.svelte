@@ -110,36 +110,41 @@
 	class="review-toolbar @container/toolbar flex flex-none items-center justify-between border-b border-border bg-background px-3 sm:px-5"
 >
 	<div class="flex min-w-0 grow flex-wrap items-center gap-2">
-		<Button
-			variant="outline"
-			size="sm"
-			class="narrow-only h-11 flex-none gap-1.5 px-3.5 text-xs font-semibold"
-			onclick={openQueueSheet}
-		>
-			Queue{@render queueCount()}
-		</Button>
-		<!-- The one way back to `/` on a wide screen, open queue or not: the rail's
-		     header no longer carries it, so it does not move when the queue opens.
-		     A narrow toolbar hides it to stay on one row -- but only while the queue
-		     is closed. Open, the Queue button is gone and frees the room, and hiding
-		     this too would leave no visible way back at all. -->
-		<Tip text="All pages">
-			{#snippet children(props)}
-				<a
-					href={resolve('/')}
-					class="{ICON_OUTLINE_BTN} wide-only size-7 flex-none text-sfds-action {pageStore
-						.railCollapsed.queue
-						? '@max-[50rem]/toolbar:hidden!'
-						: ''}"
-					aria-label="All pages"
-					data-testid="all-pages-link-toolbar"
-					{...props}
-				>
-					<ArrowLeft class="size-3.5" aria-hidden="true" />
-				</a>
-			{/snippet}
-		</Tip>
-		{#if pageStore.railCollapsed.queue}
+		<!-- Present shows the page and as little tool as possible: Previous,
+		     Next, the title and the way out (critique, 2026-12-01). Everything
+		     that reviews, edits or reconfigures the view waits until it ends. -->
+		{#if !pageStore.presenting}
+			<Button
+				variant="outline"
+				size="sm"
+				class="narrow-only h-11 flex-none gap-1.5 px-3.5 text-xs font-semibold"
+				onclick={openQueueSheet}
+			>
+				Queue{@render queueCount()}
+			</Button>
+			<!-- The one way back to `/` on a wide screen, open queue or not: the rail's
+			     header no longer carries it, so it does not move when the queue opens.
+			     A narrow toolbar hides it to stay on one row -- but only while the queue
+			     is closed. Open, the Queue button is gone and frees the room, and hiding
+			     this too would leave no visible way back at all. -->
+			<Tip text="All pages">
+				{#snippet children(props)}
+					<a
+						href={resolve('/')}
+						class="{ICON_OUTLINE_BTN} wide-only size-7 flex-none text-sfds-action {pageStore
+							.railCollapsed.queue
+							? '@max-[50rem]/toolbar:hidden!'
+							: ''}"
+						aria-label="All pages"
+						data-testid="all-pages-link-toolbar"
+						{...props}
+					>
+						<ArrowLeft class="size-3.5" aria-hidden="true" />
+					</a>
+				{/snippet}
+			</Tip>
+		{/if}
+		{#if pageStore.railCollapsed.queue && !pageStore.presenting}
 			<Tip text="Open the page queue{key(QUEUE_KEY)}">
 				{#snippet children(props)}
 					<Button
@@ -156,23 +161,25 @@
 				{/snippet}
 			</Tip>
 		{/if}
-		<Button
-			variant="outline"
-			size="sm"
-			class="narrow-only h-11 flex-none gap-1.5 px-3.5 text-xs font-semibold"
-			onclick={openPanelSheet}
-		>
-			Review{#if status}<span class="sr-only">({statusLabel})</span>
-				{@render statusDot(status)}{/if}
-		</Button>
-		{#if canBuild}
-			<ModeSwitch
-				current="review"
+		{#if !pageStore.presenting}
+			<Button
+				variant="outline"
 				size="sm"
-				showKey={pageStore.shortcutsOn}
-				onReview={() => {}}
-				onBuild={() => pageStore.showBlueprint()}
-			/>
+				class="narrow-only h-11 flex-none gap-1.5 px-3.5 text-xs font-semibold"
+				onclick={openPanelSheet}
+			>
+				Review{#if status}<span class="sr-only">({statusLabel})</span>
+					{@render statusDot(status)}{/if}
+			</Button>
+			{#if canBuild}
+				<ModeSwitch
+					current="review"
+					size="sm"
+					showKey={pageStore.shortcutsOn}
+					onReview={() => {}}
+					onBuild={() => pageStore.showBlueprint()}
+				/>
+			{/if}
 		{/if}
 		<div class="flex flex-none items-center gap-1">
 			{#if prevPath}
@@ -229,7 +236,7 @@
 		</span>
 		<!-- The decision is pinned under the review panel; it shows here only
 		     while that panel is folded away, so it is on screen once, not twice. -->
-		{#if status && panelCollapsed}
+		{#if status && panelCollapsed && !pageStore.presenting}
 			<span
 				class="wide-only inline-flex flex-none items-center rounded-full border px-2 py-0.5 text-xs font-medium {STATUS_LABELS[
 					status
@@ -242,7 +249,7 @@
 	</div>
 
 	<div class="flex flex-wrap items-center gap-x-2 gap-y-1.5 text-sm">
-		{#if unsavedCount > 0}
+		{#if unsavedCount > 0 && !pageStore.presenting}
 			<span
 				class="inline-flex items-center rounded-full border border-sfds-action/40 bg-sfds-blue-l1 px-2.5 py-[3px] text-xs font-semibold text-sfds-blue-dark"
 				role="status"
@@ -250,23 +257,27 @@
 				{unsavedCount} unsaved {unsavedCount === 1 ? 'change' : 'changes'}
 			</span>
 		{/if}
-		<Tip text="Edit with AI: rewrite the copy you select on the page{key('E')}">
-			{#snippet children(props)}
-				<Button
-					variant="outline"
-					size="sm"
-					class="h-7 flex-none gap-1.5 border-sfds-action/50 px-2.5 text-xs font-semibold text-sfds-action max-lg:h-11 max-lg:min-w-11 max-lg:px-3 @max-[62rem]/toolbar:px-1.5"
-					data-testid="edit-with-ai"
-					{...mergeProps(props, { onclick: onEditWithAi })}
-				>
-					<Sparkles class="size-3.5" aria-hidden="true" />
-					<span class="@max-[62rem]/toolbar:sr-only">Edit with AI</span>
-				</Button>
-			{/snippet}
-		</Tip>
+		{#if !pageStore.presenting}
+			<Tip text="Edit with AI: rewrite the copy you select on the page{key('E')}">
+				{#snippet children(props)}
+					<Button
+						variant="outline"
+						size="sm"
+						class="h-7 flex-none gap-1.5 border-sfds-action/50 px-2.5 text-xs font-semibold text-sfds-action max-lg:h-11 max-lg:min-w-11 max-lg:px-3 @max-[62rem]/toolbar:px-1.5"
+						data-testid="edit-with-ai"
+						{...mergeProps(props, { onclick: onEditWithAi })}
+					>
+						<Sparkles class="size-3.5" aria-hidden="true" />
+						<span class="@max-[62rem]/toolbar:sr-only">Edit with AI</span>
+					</Button>
+				{/snippet}
+			</Tip>
+		{/if}
 		<div class="flex min-w-0 flex-wrap items-center gap-1">
-			<PreviewWidthMenu {frameWidth} {scale} />
-			{#if canBuild}
+			{#if !pageStore.presenting}
+				<PreviewWidthMenu {frameWidth} {scale} />
+			{/if}
+			{#if canBuild && !pageStore.presenting}
 				<Tip
 					text="{pageStore.karlOutline
 						? 'Hide the Karl overlay'
@@ -302,11 +313,18 @@
 						{...mergeProps(props, { onclick: onTogglePresent })}
 					>
 						<Presentation class="size-3.5" aria-hidden="true" />
-						<span class="@max-[62rem]/toolbar:sr-only">Present</span>
+						{#if pageStore.presenting}
+							<!-- The way out, and the one control left: always labelled. -->
+							<span>Stop presenting</span>
+						{:else}
+							<span class="@max-[62rem]/toolbar:sr-only">Present</span>
+						{/if}
 					</Button>
 				{/snippet}
 			</Tip>
-			<ToolbarMoreMenu {onShowSitemap} {onExport} {onSignOut} {onOpenPalette} />
+			{#if !pageStore.presenting}
+				<ToolbarMoreMenu {onShowSitemap} {onExport} {onSignOut} {onOpenPalette} />
+			{/if}
 		</div>
 	</div>
 </nav>
