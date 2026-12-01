@@ -10,6 +10,7 @@
 	import { pageStore } from '#lib/stores/pageData.svelte.ts';
 	import { isDraftPath, routePathFor } from '#lib/corpus/draftPath.ts';
 	import { pageTitleFor } from '#lib/corpus/pageTitle.ts';
+	import { pageTypeLabel } from '#lib/corpus/pageTypeLabel.ts';
 	import { draftsStore } from '#lib/stores/draftPages.ts';
 	import { sessionStore } from '#lib/stores/session.svelte.ts';
 	import { STATUS_LABELS } from '#lib/review/statusLabels.ts';
@@ -93,7 +94,7 @@
 	// and "Proposed" as a word for a page not yet in the reviewed set.
 	const pageFacts = (path: string) => {
 		const page = corpusFor(path);
-		return [page?.type, page?.proposed && 'Proposed'];
+		return [pageTypeLabel(page?.type), page?.proposed && 'Proposed'];
 	};
 	const joinMeta = (parts: unknown[]) => parts.filter(Boolean).join(' · ') || undefined;
 

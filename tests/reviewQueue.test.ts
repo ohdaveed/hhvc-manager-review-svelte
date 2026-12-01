@@ -108,7 +108,7 @@ describe('ReviewQueue', () => {
 		expect(report.getAttribute('href')).toBe('/review/topic-x--report');
 		expect(report.getAttribute('aria-current')).toBe('page');
 		expect(about.getAttribute('aria-current')).toBeNull();
-		expect(screen.getByText('Transaction')).toBeTruthy();
+		expect(screen.getByText('Service')).toBeTruthy();
 
 		expect(screen.queryByRole('region', { name: 'Review progress' })).toBeNull();
 		expect(screen.queryByText(/decided/)).toBeNull();
@@ -246,7 +246,7 @@ describe('ReviewQueue', () => {
 		expect(screen.getByText('Other pages').parentElement?.textContent).toContain('2');
 		// Empty themes are not drawn.
 		expect(screen.queryByText('About HHVC')).toBeNull();
-		expect(screen.getByText('Blocked · Transaction')).toBeTruthy();
+		expect(screen.getByText('Blocked · Service')).toBeTruthy();
 	});
 
 	it('says in words when a page has decision notes, with no colour-only marker', () => {
@@ -258,7 +258,7 @@ describe('ReviewQueue', () => {
 
 		expect(screen.getByText('Undecided · About us · has a note')).toBeTruthy();
 		// Whitespace-only notes are not notes.
-		expect(screen.getByText('Undecided · Transaction')).toBeTruthy();
+		expect(screen.getByText('Undecided · Service')).toBeTruthy();
 		// The per-row status dot only repeated the group's colour; it is gone.
 		expect(container.querySelector('li .rounded-full')).toBeNull();
 	});
@@ -467,7 +467,7 @@ describe('ReviewQueue', () => {
 		it('says "Proposed" in the meta line, as a word', () => {
 			render(ReviewQueue);
 			const idea = screen.getByRole('link', { name: /An idea/ });
-			expect(idea.textContent).toContain('Step by step · Proposed');
+			expect(idea.textContent).toContain('Step-by-step · Proposed');
 			const unrowed = screen.getByRole('link', { name: /No row yet/ });
 			expect(unrowed.textContent).toContain('Campaign · Proposed');
 			const report = screen.getByRole('link', { name: /Report a problem/ });
