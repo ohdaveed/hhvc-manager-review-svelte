@@ -140,6 +140,35 @@
 	color: #3d4551;
 }
 
+/* Code-Is-Data: the URL is a string the builder types into Karl. */
+.bp-url-value {
+	font-family: var(--font-mono);
+	font-size: 0.8125rem;
+	overflow-wrap: anywhere;
+}
+
+.bp-url-copy {
+	margin-inline: 6px 8px;
+	padding: 0;
+	border: 0;
+	background: none;
+	font: inherit;
+	font-weight: 600;
+	color: var(--color-sfds-action);
+	text-decoration: underline;
+	text-underline-offset: 2px;
+	cursor: pointer;
+}
+
+.bp-url-copy:hover {
+	color: var(--color-sfds-blue-dark);
+}
+
+.bp-url-copy:focus-visible {
+	outline: 2px solid var(--color-sfds-black);
+	outline-offset: 2px;
+}
+
 .bp-slots {
 	margin: 0;
 	padding: 0;

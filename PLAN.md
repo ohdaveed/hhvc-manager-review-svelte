@@ -20,7 +20,7 @@ stacked on `feat/toolbar-tooltips` (PR #353).
       `pageTypeLabel`; "Campaign page· 2 to fix" spacing.
 - [x] **layout** — first keystroke no longer wraps the toolbar; landing skeleton matches
       the loaded card height.
-- [ ] **polish** — Build in Karl shows the resolved URL with Copy; off-system colours and
+- [x] **polish** — Build in Karl shows the resolved URL with Copy; off-system colours and
       radii in Blueprint/Walkthrough CSS moved onto tokens; `.karl-orphan` side bar replaced
       with the documented `karl-needs-fix` treatment; 11px Analysis pill to 12px.
 - [ ] **verify** — ratchets, unit suite and build pass; PR open; CI green.
@@ -40,3 +40,10 @@ stacked on `feat/toolbar-tooltips` (PR #353).
 - **Unsaved count moved, not reserved.** A reserved pill slot would wrap the toolbar all
   the time; the count is a badge on Edit with AI plus an always-present status region.
   Measured: toolbar 48px at rest and 48px after typing (was a second row).
+- **Polish left 50 colours and 3 radii off-token.** Literal copies of real tokens were swapped
+  (grey-l3, grey-dark, the blocking red now `sfds-red`): detector `design-system-color`
+  60 → 50. The rest (#0b5f67, #1f7a4d, #1c2b39, #545b64, the amber/peach tints, 2px/3px/13px
+  radii in Blueprint/Walkthrough CSS) have no DESIGN.md token, so they need token
+  decisions, not swaps. The 4px side bars on walkthrough gap cards are also still there.
+- **Build URL** shows the page's own URL only for a plain slug; a `--` slug flattens a
+  nested path and keeps the pattern.

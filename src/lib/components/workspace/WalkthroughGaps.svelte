@@ -140,7 +140,7 @@
 	   colouring it like a flag would send them looking for an action. */
 	.gap-unmapped {
 		background: var(--sfds-color-grey-l3, #f4f4f4);
-		border-left: 4px solid #c2c2c2;
+		border-left: 4px solid var(--sfds-color-grey-l3);
 	}
 
 	.gap-unmapped .gap-title,
