@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { onNavigate } from '$app/navigation';
+	import * as Tooltip from '#lib/components/ui/tooltip/index.js';
 	import '../app.css';
 	let { children } = $props();
 
@@ -32,6 +33,10 @@
 
 <!-- Not <main>: each route owns its landmark (`review/+layout`, `login`,
      `/`), and a <main> here nested a second one inside every page. -->
-<div class="min-h-screen bg-slate-200/70 antialiased">
-	{@render children?.()}
-</div>
+<!-- One provider for every tooltip, so moving along the toolbar opens the next
+     tip at once instead of waiting out the delay again. -->
+<Tooltip.Provider delayDuration={400} disableHoverableContent>
+	<div class="min-h-screen bg-slate-200/70 antialiased">
+		{@render children?.()}
+	</div>
+</Tooltip.Provider>
