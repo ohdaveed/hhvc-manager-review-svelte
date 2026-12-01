@@ -120,21 +120,25 @@
 			type="button"
 			class="bp-tool"
 			title="Edit with AI: back to review, to rewrite the copy you select on the page"
+			aria-label="Edit with AI, in review"
 			data-testid="bp-edit-with-ai"
 			onclick={() => openTool(() => pageStore.requestAiEdit())}
 		>
 			<Sparkles class="size-4" aria-hidden="true" />
 			Edit with AI
+			<ArrowRight class="size-4" aria-hidden="true" />
 		</button>
 		<button
 			type="button"
 			class="bp-tool"
 			title="Analysis: back to review, to this page's reading level, plain language and links"
+			aria-label="Analysis, in review"
 			data-testid="bp-analysis"
 			onclick={() => openTool(() => pageStore.requestAnalysis())}
 		>
 			<ChartColumn class="size-4" aria-hidden="true" />
 			Analysis
+			<ArrowRight class="size-4" aria-hidden="true" />
 		</button>
 	</div>
 	<button type="button" class="bp-link bp-export" onclick={onExport}>Export</button>
@@ -254,10 +258,10 @@
 		gap: 6px;
 		min-height: 44px;
 		padding: 0 14px;
-		border: 1px solid color-mix(in srgb, var(--color-sfds-action) 50%, transparent);
+		border: 1px solid var(--border);
 		border-radius: 6px;
 		background: var(--background);
-		color: var(--color-sfds-action);
+		color: var(--color-sfds-black);
 		font-size: 0.875rem;
 		font-weight: 600;
 		cursor: pointer;
@@ -265,7 +269,7 @@
 
 	.bp-tool:hover {
 		border-color: var(--color-sfds-action);
-		background: var(--color-sfds-blue-l1);
+		color: var(--color-sfds-action);
 	}
 
 	.bp-tool:focus-visible {

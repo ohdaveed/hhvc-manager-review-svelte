@@ -443,6 +443,23 @@ test.describe('Blueprint', () => {
 		await noViolations(page);
 	});
 
+	test('the header tools say they open the review', async ({ page }) => {
+		await page.setViewportSize({ width: 1440, height: 900 });
+		await gotoSignedIn(page, '/review/report-rats-or-mice');
+		await openBlueprint(page);
+		await expect(page.getByRole('button', { name: 'Edit with AI, in review' })).toBeVisible();
+		await expect(page.getByRole('button', { name: 'Analysis, in review' })).toBeVisible();
+	});
+
+	test('the header tools share the stepper’s quiet outline', async ({ page }) => {
+		await page.setViewportSize({ width: 1440, height: 900 });
+		await gotoSignedIn(page, '/review/report-rats-or-mice');
+		await openBlueprint(page);
+		const border = (el: Element) => getComputedStyle(el).borderTopColor;
+		const step = await page.getByRole('link', { name: /^Next page: / }).evaluate(border);
+		expect(await page.getByTestId('bp-edit-with-ai').evaluate(border)).toBe(step);
+	});
+
 	test('Analysis opens the review sheet on a narrow window', async ({ page }) => {
 		await page.setViewportSize({ width: 390, height: 844 });
 		await gotoSignedIn(page, '/review/report-rats-or-mice');

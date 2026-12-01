@@ -23,13 +23,14 @@ From the 2026-12-01 UI review of the Build in Karl view (`BlueprintHeader.svelte
 
 Files: `src/lib/components/workspace/BlueprintHeader.svelte`, `tests/karlBlueprint.e2e.ts`
 
-- [ ] **Step 1: Write failing e2e tests** at 1440×900 on `report-rats-or-mice`:
+- [x] **Step 1: Write failing e2e tests** at 1440×900 on `report-rats-or-mice`:
   - `getByRole('button', { name: 'Edit with AI, in review' })` and `{ name: 'Analysis, in review' }` are visible.
   - The computed `border-color` of `bp-edit-with-ai` equals that of the "Next page" link (`.bp-step`), so it is the same quiet style and is not compared against a hard-coded colour.
-- [ ] **Step 2: Run** `bun run test:e2e -- tests/karlBlueprint.e2e.ts --workers=4`. Expect both new tests to FAIL.
-- [ ] **Step 3: Implement.** Restyle `.bp-tool` to the `.bp-step` palette (keep `min-height: 44px`). Add the trailing `ArrowRight` (`aria-hidden`) and `<span class="sr-only">, in review</span>`. Keep the `title`s.
-- [ ] **Step 4: Run** the step-2 command. Expect all to pass, including the existing "AA at 1280 and 375" axe tests.
-- [ ] **Step 5: Commit** `fix(blueprint): quiet the header tools and say they open the review`
+- [x] **Step 2: Run** `bun run test:e2e -- tests/karlBlueprint.e2e.ts --workers=4`. Expect both new tests to FAIL.
+- [x] **Step 3: Implement.** Restyle `.bp-tool` to the `.bp-step` palette (keep `min-height: 44px`). Add the trailing `ArrowRight` (`aria-hidden`) and `<span class="sr-only">, in review</span>`. Keep the `title`s.
+- [x] **Step 4: Run** the step-2 command. Expect all to pass, including the existing "AA at 1280 and 375" axe tests.
+- [x] **Step 5: Commit** `fix(blueprint): quiet the header tools and say they open the review`
+  - _Deviation:_ the names come from `aria-label` on each button, not a `sr-only` span. Chromium puts a space before an absolutely positioned `sr-only` child, so the span gave "Edit with AI , in review" and the exact-name test failed. The visible label still starts the name (WCAG 2.5.3).
 
 ### Task 2: Export says what it does and is a full-size button
 
