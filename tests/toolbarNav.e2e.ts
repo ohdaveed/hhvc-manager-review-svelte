@@ -13,12 +13,18 @@ import { gotoSignedIn } from './signedIn';
  */
 const FIRST = '/review/report-garbage-clutter-or-overgrown-plants';
 
-test('links back to the landing page from the queue', async ({ page }) => {
+test('keeps the way back to the landing page in the toolbar while the queue is open', async ({
+	page
+}) => {
 	await page.goto(FIRST);
-	// Collapsed when the workspace opens; the labelled link is in the open rail.
 	await page.getByRole('button', { name: /^Queue/ }).click();
-	const home = page.getByTestId('all-pages-link');
-	await expect(home).toHaveText('All pages');
+	await expect(
+		page.locator('#reviewQueueRail').getByRole('heading', { name: 'Pages' })
+	).toBeVisible();
+	// One place for it: the toolbar, whether or not the queue is open.
+	await expect(page.locator('#reviewQueueRail').getByTestId('all-pages-link')).toHaveCount(0);
+	const home = page.getByTestId('all-pages-link-toolbar');
+	await expect(home).toBeVisible();
 	await home.click();
 	await page.waitForURL((url) => url.pathname === '/');
 });

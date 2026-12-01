@@ -116,16 +116,18 @@
 		>
 			Queue{@render queueCount()}
 		</Button>
+		<!-- The one way back to `/` on a wide screen, open queue or not: the rail's
+		     header no longer carries it, so it does not move when the queue opens. -->
+		<a
+			href={resolve('/')}
+			class="{ICON_OUTLINE_BTN} wide-only size-7 flex-none text-sfds-action @max-[50rem]/toolbar:hidden!"
+			title="All pages"
+			aria-label="All pages"
+			data-testid="all-pages-link-toolbar"
+		>
+			<ArrowLeft class="size-3.5" aria-hidden="true" />
+		</a>
 		{#if pageStore.railCollapsed.queue}
-			<a
-				href={resolve('/')}
-				class="{ICON_OUTLINE_BTN} wide-only size-7 flex-none text-sfds-action @max-[50rem]/toolbar:hidden!"
-				title="All pages"
-				aria-label="All pages"
-				data-testid="all-pages-link-toolbar"
-			>
-				<ArrowLeft class="size-3.5" aria-hidden="true" />
-			</a>
 			<Button
 				variant="outline"
 				size="sm"

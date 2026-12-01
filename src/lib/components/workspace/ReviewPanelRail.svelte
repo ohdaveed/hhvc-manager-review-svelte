@@ -2,7 +2,7 @@
 	import { Button } from '#lib/components/ui/button/index.js';
 	import ReviewWorkspace from '#lib/components/workspace/ReviewWorkspace.svelte';
 	import type { pageStore } from '#lib/stores/pageData.svelte.ts';
-	import { ChevronsLeft } from '@lucide/svelte';
+	import { PanelRightOpen } from '@lucide/svelte';
 
 	type PageEntry = (typeof pageStore.pages)[number];
 
@@ -47,12 +47,12 @@
 				<Button
 					variant="outline"
 					size="icon"
-					class="size-7"
+					class="size-10"
 					title="Expand review panel"
 					aria-label="Expand review panel"
 					onclick={onExpand}
 				>
-					<ChevronsLeft class="size-3.5" />
+					<PanelRightOpen class="size-4" />
 				</Button>
 			</div>
 		</div>
