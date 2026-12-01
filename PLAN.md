@@ -22,13 +22,17 @@ Branch `feat/queue-rail-cleanup`. Replaces the landing-page PLAN.md (merged in #
 - Ratchets stay at baseline: svelte-check 0/0, eslint 2, prettier 38.
 - Do not change queue grouping, ordering, filtering logic or drag-and-drop semantics.
 
+## Priority: desktop first (decided 2026-11-30)
+
+Very few reviewers use the app on a phone. Desktop (≥1025px) is the target and the only width this plan adds tests or screenshots for. Phone use is **low priority**: keep the cheap one-line accommodations below so nothing regresses, add no new phone tests, and let the existing phone e2e (`mobileSheet.e2e.ts`) keep running unchanged. *Previewing a mockup at phone width* is a separate thing, and it already works: the toolbar's width menu → "Phone width, 390px". This plan does not change it.
+
 ## Review Focus
 
-1. **Queue open as a phone sheet:** the sheet covers the toolbar, so "All pages" must be reachable inside the sheet. → Task 3, step 1 (`mobileSheet.e2e.ts`).
-2. **Keyboard reordering:** a hover-only grip must still appear when a row receives keyboard focus. → Task 4, step 1.
-3. **Touch devices (`hover: none`):** grips must be visible with no hover. → Task 4, step 1 (Pixel 7 emulation).
-4. **Signed-out browsing:** no progress line, no "Ready for Karl" chip, no "Propose a page" footer; filters still work. → Task 5, step 1.
-5. **A draft page with no `type`:** the label helper must return nothing, not the string "undefined". → Task 1, step 1.
+1. **Keyboard reordering:** a hover-only grip must still appear when a row receives keyboard focus. → Task 4, step 1.
+2. **Signed-out browsing:** no progress line, no "Ready for Karl" chip, no "Propose a page" footer; filters still work. → Task 5, step 1.
+3. **A draft page with no `type`:** the label helper must return nothing, not the string "undefined". → Task 1, step 1.
+4. **Queue open as a phone sheet (low priority):** the sheet covers the toolbar, so the sheet header keeps "All pages". No new test; the existing `mobileSheet.e2e.ts` must still pass.
+5. **Touch devices (low priority):** grips stay visible via `[@media(hover:none)]:opacity-100`. No test.
 
 ---
 
@@ -106,14 +110,14 @@ it('names a decided page’s status with a word and a dot', () => {
 **Interfaces:**
 - Test ids: rail header link `all-pages-link` exists **only while the rail is a sheet** (`isSheetOpen`); toolbar link `all-pages-link-toolbar` renders whenever the toolbar does on wide screens; footer link keeps `propose-page-link`.
 
-- [ ] **Step 1: Update e2e.** `toolbarNav.e2e.ts` "links back to the landing page": open the queue, assert `all-pages-link-toolbar` is still visible, click it, expect `/`. `mobileSheet.e2e.ts`: after opening the queue sheet at the phone viewport, assert `getByTestId('all-pages-link')` is visible inside `#reviewQueueRail` and navigates to `/`.
-- [ ] **Step 2: Run** `bun run test:e2e -- tests/toolbarNav.e2e.ts tests/mobileSheet.e2e.ts` — expect FAIL (toolbar link hidden while queue open).
+- [ ] **Step 1: Update e2e.** `toolbarNav.e2e.ts` "links back to the landing page": open the queue, assert `all-pages-link-toolbar` is still visible, click it, expect `/`.
+- [ ] **Step 2: Run** `bun run test:e2e -- tests/toolbarNav.e2e.ts` — expect FAIL (toolbar link hidden while queue open).
 - [ ] **Step 3: Implement.**
   - Rail header (`h-12`, unchanged): `<h2>` "Pages" (`text-sfds-small font-semibold`) when docked; when `isSheetOpen`, the `← All pages` link (`all-pages-link`) in its place. Collapse button: `size-10 max-lg:size-11`, icon `PanelLeftClose` (`size-4`), labels unchanged.
   - Footer: `flex-none border-t px-5 py-3` below the `ScrollArea`, holding the existing "Propose a page" link and its `knownSignedOut` guard.
   - Toolbar: move the `{#if pageStore.railCollapsed.queue}` so it wraps only the open-queue button; the back link always renders (keep its `wide-only` and container-query classes).
   - Review panel: `ReviewWorkspace` collapse icon → `PanelRightClose`; `ReviewPanelRail` expand icon → `PanelRightOpen`; both buttons `size-10`, icons `size-4`.
-- [ ] **Step 4: Run** the step-2 command plus `tests/karlOutline.e2e.ts tests/shortcuts.e2e.ts` — expect PASS.
+- [ ] **Step 4: Run** the step-2 command plus `tests/karlOutline.e2e.ts tests/shortcuts.e2e.ts tests/mobileSheet.e2e.ts` — expect PASS.
 - [ ] **Step 5: Commit** `feat(queue): one-job rail header, footer for Propose, distinct panel toggles`
 
 ### Task 4: Drag grip on hover, focus and touch
@@ -125,7 +129,6 @@ it('names a decided page’s status with a word and a dot', () => {
 - [ ] **Step 1: Write failing e2e** in `queueDragDrop.e2e.ts`:
   - "grips show on hover only": a row's grip has computed `opacity` `0`; after `row.hover()` it is `1`.
   - "a focused grip is visible": `grip.focus()` → opacity `1`.
-  - in a `test.describe` with `test.use({ ...devices['Pixel 7'] })`: the grip's opacity is `1` with no hover.
 - [ ] **Step 2: Run** `bun run test:e2e -- tests/queueDragDrop.e2e.ts` — expect the first test to FAIL (opacity 1 before hover).
 - [ ] **Step 3: Implement** with classes only: `li` gets `group`; the grip gets `opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100`. The grip keeps its width, so titles do not shift. No change to `draggable`/`droppable` options.
 - [ ] **Step 4: Run** the step-2 command and `bun run test:unit -- --run tests/reviewQueue.test.ts` (grip count tests unchanged) — expect PASS.
@@ -173,5 +176,5 @@ it('names a decided page’s status with a word and a dot', () => {
 
 - [ ] **Step 1:** `bun run verify && bun run check:ratchet && bun run lint:ratchet && bun run format:ratchet`: all PASS, at baseline.
 - [ ] **Step 2:** `bun run test:e2e`: all pass, including `tests/accessibility*.e2e.ts` (axe).
-- [ ] **Step 3:** Playwright screenshots, queue open, at 1440×900 and 390×844 (touch). Check against the spec: "Pages" header, grips hidden at 1440 and visible on touch, chips on one row, no "Undecided" on rows, "Info Page" labels, footer link, distinct panel icons, clean console. Restart the dev server before the screenshots (layout edits break HMR).
+- [ ] **Step 3:** Playwright screenshots, queue open, at 1440×900 and 1920×1080. Check against the spec: "Pages" header, grips hidden until hover, chips on one row, no "Undecided" on rows, "Info Page" labels, footer link, distinct panel icons, clean console. Restart the dev server before the screenshots (layout edits break HMR).
 - [ ] **Step 4:** Tick this file, commit, push, open the PR.
