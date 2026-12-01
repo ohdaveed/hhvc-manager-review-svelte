@@ -462,6 +462,22 @@ describe('ReviewQueue', () => {
 	// `proposed: true` marks a page drafted from the page-ideas plan. The toggle
 	// narrows every list the queue renders: reviewed rows, corpus pages with no
 	// row (proposed pages are the likeliest to lack one), and the signed-out list.
+	it('groups the filter chips under a name', () => {
+		pagesStore.set([row('topic-x--about', 'approved')]);
+		render(ReviewQueue);
+		const group = within(screen.getByRole('group', { name: 'Show only' }));
+		expect(group.getByRole('button', { name: 'Proposed' })).toBeTruthy();
+		expect(group.getByRole('button', { name: 'Ready for Karl' })).toBeTruthy();
+	});
+
+	it('says the filter matches titles and paths', () => {
+		pagesStore.set([row('topic-x--about', 'approved')]);
+		render(ReviewQueue);
+		expect(
+			screen.getByRole('searchbox', { name: 'Filter pages' }).getAttribute('placeholder')
+		).toBe('Filter by title or path');
+	});
+
 	describe('Proposed pages only', () => {
 		const toggle = () => screen.getByRole('button', { name: 'Proposed' });
 		const hrefs = () => screen.getAllByRole('link').map((a) => a.getAttribute('href'));
