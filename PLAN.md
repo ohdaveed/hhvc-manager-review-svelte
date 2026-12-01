@@ -197,7 +197,7 @@ wall-clock time to green: ~172s on #328, set by `test & build` (169s) and e2e sh
       - An e2e on `departments--healthy-housing-and-vector-control` checks that an internal Services card shows its destination's summary and has no edit affordance.
       - Playwright screenshots of that page, with a clean console.
       Update `CLAUDE.md` and the `card-inheritance.js` header, which says the renderer does not consult the class.
-- [ ] **Task 7. Ship.** Run `verify`, the three ratchets and `test:e2e`, then open a PR, then ask before merging.
+- [x] **Task 7. Ship.** Run `verify`, the three ratchets and `test:e2e`, then open a PR, then ask before merging. (Shipped in #325 and #330; the two production ops — D5 sync-checks re-run and Task 6 inherited-card edits count — still wait on prod approval.)
 
 ---
 
@@ -275,8 +275,8 @@ Wave 4:
 - [x] **D7. `review-session`.** (#311; three modules: `queueSteps`, `ReviewLoad`, `WalkthroughDeepLink`.) Review load lifecycle, queue order and stepping, and the walkthrough
       deep-link handshake live in a module with unit tests; the review layout keeps DOM effects and
       markup; `routes/+page.svelte` and `BlueprintView` reuse it.
-- [ ] **D8. Final gate.** `bun run verify`, `check:ratchet`, `lint:ratchet`, `format:ratchet` and
-      `test:e2e` green on `refactor/deepening`; final PR to `main` opened; merge waits for approval.
+- [x] **D8. Final gate.** `bun run verify`, `check:ratchet`, `lint:ratchet`, `format:ratchet` and
+      `test:e2e` green on `refactor/deepening`; final PR to `main` opened; merge waits for approval. (Merged to main in #314, commit 331374c.)
 
 ---
 

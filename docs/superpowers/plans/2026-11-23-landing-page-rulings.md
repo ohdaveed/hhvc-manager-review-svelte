@@ -197,29 +197,29 @@ whole-branch review triaged all of them and ruled that none blocked the merge (R
 four were struck as closed by measurement rather than deferred. Kept here because the
 execution ledger that held them is scratch and has been removed.
 
-**Do first:** a direct test for `routePathFor`, and one pinning that a draft route
+~~**Do first:** a direct test for `routePathFor`, and one pinning that a draft route
 highlights its queue row — `currentPath` is literally the line that was resolved by hand
-in the merge conflict.
+in the merge conflict.~~ **(closed 2026-11-30: `src/lib/corpus/draftPath.test.ts` and `tests/reviewQueue.test.ts`)**
 
 **Do not "fix":** the stub treating a missing `review_id` as "return all rows". The
 foreign-review decoy row is what makes the dropped-filter mutation fail, and a stricter
 stub would weaken that signal.
 
-- **Task 4** — `getSession` is called twice in `createDraft` (draftPages.ts:106-108).
-- **Task 4** — the 90s `isStaleDraft` boundary is untested (91s and 10s are covered).
+- ~~**Task 4** — `getSession` is called twice in `createDraft` (draftPages.ts:106-108).~~ **(closed 2026-11-30: `authedFetch` returns `userId`)**
+- ~~**Task 4** — the 90s `isStaleDraft` boundary is untested (91s and 10s are covered).~~ **(closed 2026-11-30: deterministic 90s / 90,001ms boundary test in `tests/draftPages.test.ts`)**
 - **Task 5** — `<aside>` inside the layout's `<main>` may trip
 - **Task 5** — `text-sfds-red` on `bg-sfds-blue-l1` is unmeasured contrast
 - **Task 5** — a draft id absent from `draftsStore` shows "Loading draft…" with no
-- **Task 5** — `routePathFor` has no direct test; the queue mock exercises only the
-- **Task 5** — no coverage for `retryDraft` where generation throws again
+- ~~**Task 5** — `routePathFor` has no direct test; the queue mock exercises only the~~ **(closed 2026-11-30: `src/lib/corpus/draftPath.test.ts`)**
+- ~~**Task 5** — no coverage for `retryDraft` where generation throws again~~ **(closed 2026-11-30: `tests/draftPages.test.ts`)**
 - **Task 5** — ⚠️ unverified — how `ReviewWorkspace` behaves when `pageData` is
 - **Task 6** — `loaded` never resets, so signed-in → out → in shows stale
 - **Task 6** — no test for a signed-in `loadReview` rejection, nor for the effect's
 - **Task 6** — the brief suggested shadcn `Card`/`Separator`; only `Button` is used.
 - **Task 6** — `text-sfds-action` link contrast on the slate/white background is
-- **Task 7** — no boundary test at exactly 2000 chars, so `over <= 0` vs `< 0` is
+- ~~**Task 7** — no boundary test at exactly 2000 chars, so `over <= 0` vs `< 0` is~~ **(closed 2026-11-30: `tests/proposePageForm.test.ts`)**
 - **Task 7** — the `<label>` is a two-sentence paragraph, so the textarea's
-- **Task 7** — if `supabase.auth.getSession()` throws AFTER a successful POST
+- ~~**Task 7** — if `supabase.auth.getSession()` throws AFTER a successful POST~~ **(closed 2026-11-30: `createDraft` reuses the pre-POST session)**
 - **Task 7** — 5 of 8 tests were observed failing only for "module not found"
 - **Task 7** — a superseded draft's late failure is only `console.warn`ed; the form
 - **Task 8** — `aria-allowed-role` on `.cursor-default`, pre-existing across all

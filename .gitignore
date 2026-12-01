@@ -91,3 +91,6 @@ design/
 # context for every session and teammate, so it is the one file let through.
 .impeccable/*
 !.impeccable/design.json
+
+# Svelte Doctor local cache/history
+.svelte-doctor/

@@ -65,7 +65,7 @@ async function authedFetch(method: 'POST' | 'PATCH', body: Record<string, unknow
 		body: JSON.stringify(body)
 	});
 	if (!res.ok) throw new Error(`Draft request failed with status ${res.status}.`);
-	return res;
+	return { res, userId: session.user?.id ?? null };
 }
 
 function replaceDraft(next: DraftPage) {
@@ -125,15 +125,13 @@ async function generateAndRecord(drafting: DraftPage): Promise<DraftPage> {
  * issues, because the reviewer's job is to edit an imperfect draft.
  */
 export async function createDraft(description: string): Promise<DraftPage> {
-	const created = (await (await authedFetch('POST', { description })).json()) as {
+	const { res, userId } = await authedFetch('POST', { description });
+	const created = (await res.json()) as {
 		id: string;
 		path: string;
 		title: string;
 	};
 	const now = new Date().toISOString();
-	const {
-		data: { session }
-	} = await supabase.auth.getSession();
 	const drafting: DraftPage = {
 		id: created.id,
 		path: created.path,
@@ -144,7 +142,7 @@ export async function createDraft(description: string): Promise<DraftPage> {
 		valid: null,
 		issues: null,
 		model: null,
-		created_by: session?.user?.id ?? null,
+		created_by: userId,
 		created_at: now,
 		updated_at: now
 	};
