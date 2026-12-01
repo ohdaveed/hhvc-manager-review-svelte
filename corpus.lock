@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "corpusHash": "af9dfc0acffbb060c2a66ff2cdcca2e9bda1baae4a0743e8ff218cb229e728be",
+  "corpusHash": "3ff66e6a778f31dd1caaded5c2d9c4aa0d382c54ebb5f57eca2c3cca15fe110e",
   "pages": {
     "departments--healthy-housing-and-vector-control": {
       "contentHash": "7077b3cf705929f7db958a317b6c1d1fd57ac61b054415721d2603f3e47dcbbf",
@@ -195,7 +195,7 @@
       }
     },
     "information-get-rid-of-cockroaches-without-heavy-pesticides": {
-      "contentHash": "2ae77ab2233e8f8cfe9fa463eb7a1fdf694ae88ca70747b52e852b9102e9c202",
+      "contentHash": "c3f2ae67ed7b47a59d5a754853e18f7566d8e1c254eef2d3dcecad30a30e2a9e",
       "fieldHashes": {
         "sections.learn-more-about-cockroaches.bullets.0": "1866da90889078b450d4112ea996ed1ba39a2818cb1f4314f9adfe4c840ce675",
         "sections.learn-more-about-cockroaches.bullets.1": "4df619dea5de6fb3f103a921e049f7f4c94161de09a454e0dcd62d724987943d",
@@ -314,7 +314,7 @@
       }
     },
     "information-keep-rats-and-mice-out-of-your-home": {
-      "contentHash": "d5dad77f24fd7c4c4d4fd39fe2d17b334e914e38b2dca48b6025a4ddc45149f8",
+      "contentHash": "dafb3f41c98b9c39f151762f9b65979ac83ea35280f4c3a58063eb93fe068792",
       "fieldHashes": {
         "sections.clean-up-droppings-safely.heading": "44a01c8d18ff68846a64e1305397e689b70175ac9ae94a2ae4d111763c9b67bb",
         "sections.clean-up-droppings-safely.paragraphs.0": "833ac3412d92976d2b6c4f521657a4db88a2ab2f32ef7eee65c2b024171c01c9",
@@ -630,7 +630,7 @@
       }
     },
     "integrated-pest-management-education": {
-      "contentHash": "7bba92902c21247ce915e3550eecf5a43f9af37123bcf22c56df9aa56eb2e4cd",
+      "contentHash": "1a6e2f4c96167af29011af55359f51a68bf34a0e5122807e4ab8bdfc7a613fe2",
       "fieldHashes": {
         "sections.grounded-in-san-francisco-health-code-and-uc-ipm-guidance.bullets.0": "62917ac28bf9593c2157e7377604ea83f2ac6ce563a8042f1da991eb7da123b7",
         "sections.grounded-in-san-francisco-health-code-and-uc-ipm-guidance.bullets.1": "b29d224889421ca854a05404d420a792f111786c3c5b95abbd283e987a3eb12b",
@@ -662,7 +662,7 @@
         "sections.who-can-request-a-session.bullets.3": "f3cb9daa23c25af87e64cdc17e45c233e44cce7ae05d30631b37fa1e81dec987",
         "sections.who-can-request-a-session.heading": "c53f7c333ae2991ce22770760141ae43ff8ce276a918f0ae037b29f3b50f7fa5",
         "sections.who-can-request-a-session.paragraphs.0": "e3b9d95b0dc48c765f8a62ca7d8e3694dd3e423bdd9c9cc313fdb11aae768d3d",
-        "title": "a3a7ee60e5c4dd754f51231699fa44a583e02f73fc23d7f3847d2145db702c4a"
+        "title": "c5d1f252ca820d8d82f7bd92d4dd17dc994cf498429975b3a65dcf6b56cbb755"
       }
     },
     "location-environmental-health-office": {
@@ -708,8 +708,12 @@
       }
     },
     "mosquito-control-program": {
-      "contentHash": "13fe31cec7219cbfa66d9be3326917b63a781c70f19620f3214275ab9d007bd7",
+      "contentHash": "d8955fa0649c637faf42ffa17fe0cff9049c5fefe69338063c81973beb73d9ca",
       "fieldHashes": {
+        "sections.more-mosquito-resources.bullets.0": "1669d810604887ba846de0cd1c6ad035c34c6359dce8a892d5e710bfe1e8eb1a",
+        "sections.more-mosquito-resources.bullets.1": "93a0e53b29692b9a75ca7b739b27a1988e6a8d7dcde387fc88f1f09807f951d2",
+        "sections.more-mosquito-resources.bullets.2": "c7ae129d9d6366fe04bbe4930a4d2ff9117c33fe5f557a412393d2334daec0d9",
+        "sections.more-mosquito-resources.bullets.3": "c2b7cdd6bf12268c1e38d5b29cec3714f2d64c3437e25e8dd71c9d2b6e5a1f5b",
         "sections.more-mosquito-resources.heading": "ac31cbee0208a508219874fbe7233bd59c9e0e0064695b12f43f884390c2314f",
         "sections.prevent-mosquitoes-on-your-property.heading": "bf708e7bfc080735730c513df63487744f893d48009b9154aa9819b2ad92ed35",
         "sections.what-the-program-does.heading": "36513c509408175f880efc2161b033a401b3b0492621a0aa30479c74b6b3aa9f",
@@ -722,7 +726,7 @@
       }
     },
     "mosquito-education-workshop": {
-      "contentHash": "ab08c05c9b3f8ee280daa394425e201f6e9ec71477ca82396c32dffa592fd852",
+      "contentHash": "cd038b3c92650174bbea66892eb4fa8b55d7b84498f60293f64f98192876d230",
       "fieldHashes": {
         "sections.aligned-with-california-education-standards.bullets.0": "96c484416a37bb9ffe2c03febc6a78685d1e3b3124626728bfdf3f897cf82a97",
         "sections.aligned-with-california-education-standards.bullets.1": "11ffb777af0f6dba7b9242ae1d9b0967d79ac1d01530346fad90d49e943c2e75",
@@ -755,7 +759,7 @@
         "sections.who-can-request-a-workshop.bullets.3": "f17d18f3524b5aa7adb7f20f60c759ff4d050e1b582d0b4c6119f76aacf7185d",
         "sections.who-can-request-a-workshop.heading": "97c20ec8f632891bd58c90f5bd95a31c0aa37e00e40ab1e541a47f88c90bedf4",
         "sections.who-can-request-a-workshop.paragraphs.0": "9d521edf0376c0d3edb609540dbfd0dbd165bfcaeb57a7522233367d18aad1f2",
-        "title": "d78f8f0d7cc5899f72f6a025e430d3a7877f06269e82c2ed07bb626b2462e6d6"
+        "title": "15c53dd718dcbf908fbe2b50d3d6b55dfa386854c0cecca242c831ad1708f11f"
       }
     },
     "pay-healthy-housing-citation": {
@@ -779,7 +783,7 @@
       }
     },
     "property-owner-responsibilities-hhvc": {
-      "contentHash": "5794be1f9197f8aaed297fab9f30819a3c85a4ec2f42e8c30d7ed9f33e51cab9",
+      "contentHash": "e3ccf5dc54e51787b7f891ebdaa8237173e45f971c7cd8510f8564046e142980",
       "fieldHashes": {
         "sections.about-this-collection.heading": "4d07da7c322136cd91b01bf97e8ad975d8d8abdc6620e8bc46e7a1ba5c6d48e3",
         "sections.about-this-collection.paragraphs.0": "a58faf8cff678feeae67236a3de0b9035e5e0303a160d0384e1e032d1a280fb9",
@@ -803,7 +807,7 @@
       }
     },
     "rat-free-blocks": {
-      "contentHash": "85beadbe31f08e2d21ff9eb51af5fc0a51f95584b8652674193f5cf4bd884d6d",
+      "contentHash": "4e958ffc9089ac7cbf073a36a9ff47dff63dd0ae52f935c033a0885be17612b3",
       "fieldHashes": {
         "sections.about-this-campaign.heading": "5d54006165017a68cd3e3ed65cb38d2867de0fa10b9e8341daa0796a89458197",
         "sections.about-this-campaign.paragraphs.0~2": "edb2d9aa01e3744b8aa366551c49bb562ff30592a80ac4467246f62de08303ca",
@@ -918,7 +922,7 @@
       }
     },
     "report-healthy-housing-inspections-annual-summary": {
-      "contentHash": "7e6d77ec789475679ddffa355cf25bcce1da3f0e7893493abf785be84d412763",
+      "contentHash": "aa5c9be9c9f86bd84bc815a8902bad4b09789ad28e41abd95787199e41bd2e9b",
       "fieldHashes": {
         "sections.about-these-figures.bullets.0": "248f1c1a28c3968e472d80be4fb8e28b617efa9cf23b65eb3c7a974ad4bcf263",
         "sections.about-these-figures.bullets.1": "d5dae9a4bb7b943d86ab48f3b4e93efb67ca2c6bb73dd55fe4fb0b7427d32164",
@@ -932,7 +936,10 @@
         "sections.how-to-read-these-numbers.heading": "5218f28d34b1a6a81b0a06ac7664991b0e4584bbe2ed5892e7681967258b41c8",
         "sections.how-to-read-these-numbers.paragraphs.0": "b57414e925c6d0336333323a01289889dfeba93c092e257381ee1b32015d4136",
         "sections.inspections-by-outcome.heading": "b52bbf58e4e4e182e4a1774470857e92afe855fb6e527c7c6b68717df32bf88f",
-        "sections.related-pages.heading": "a3aae40a974e7f32803330a6f1d580ad7223dbb71dbf6b5c50bd5ed71cd2efbe",
+        "sections.more-healthy-housing-resources.bullets.0": "1735297b8260f66c8b9103e647b60c43c3db3ec643071e25e8fb3c188d7650c4",
+        "sections.more-healthy-housing-resources.bullets.1": "1481a239fd9e18eda114950fea2d5d01e0859bf4097284e2255936e8757b761e",
+        "sections.more-healthy-housing-resources.bullets.2": "57c41db1d7622086a2048ac435bb4128fff55a4c596dc9e18f51f59216519542",
+        "sections.more-healthy-housing-resources.heading": "13ca9673cfddabc5ce9400b72a0bbe199634ef54c43adb7a05f9fc56abdcf683",
         "sections.violations-by-condition.heading": "a74d0b745d4910d5ca74b4af8f1667109a96b8a06c8a8ff08a456e9c959c90a7",
         "sections.where-inspections-happened.heading": "804b42452b8e7ff9d0f8ee262d15f490a2f0aca02c88e7170c824ab2031593b0",
         "title": "1419cc5700b4fd34e353918480979f852d66412ad3453035dac8c3fe694ec43e"
@@ -952,7 +959,7 @@
       }
     },
     "report-mosquitoes-or-standing-water": {
-      "contentHash": "2dfc9e5b784d2ec4dbc3d33351577eeb94ff79dd2afb7f56c152c1ce6a2154d2",
+      "contentHash": "f74c5a7c75e16ea2b29e4409fe6f0465dbbfe3694d64f72fb8b36c1191312ed0",
       "fieldHashes": {
         "primaryAgency": "8a2847f0ee854052d30378a2ef091f979c9737bbd8219086a1e04dc0abd84f9f",
         "sections.related-pages.heading": "a3aae40a974e7f32803330a6f1d580ad7223dbb71dbf6b5c50bd5ed71cd2efbe",
@@ -1053,7 +1060,7 @@
       }
     },
     "topics--healthy-housing-conditions": {
-      "contentHash": "5de10d30f669159c9d734158d1000f1c0b9d60987f982b06c5e728fc5ca89ed2",
+      "contentHash": "fb6729e901c9cea6f7e3e1194317bab96a5bb9575c4818aab15c9bd353107660",
       "fieldHashes": {
         "sections.for-property-owners.heading": "fca6336d9bef709786da917ca412021c730fa863ed15bf41988496491d349365",
         "sections.general-housing-issues.heading": "2e449dfec10b378d8e3fbaccd2386fd723c7652a174cdee05cf6ed98402a6929",

@@ -130,7 +130,7 @@ export const cockroachesPrevention = {
 					target: 'insectsReport'
 				},
 				{
-					title: 'Free IPM education workshop',
+					title: 'Free integrated pest management workshop for residents',
 					target: 'ipmEducation'
 				},
 				{

@@ -27,33 +27,13 @@ export const mosquitoControl = {
 		},
 		{
 			heading: 'More mosquito resources',
-			karl: 'FLAG — unconfirmed, no clean mapping: this section has no paragraph/rich-text content of its own, only 3 external-URL cards. It doesn\'t fit "Related" (an internal-page-only chooser, no external URLs), and unlike other external-link cards on other pages there\'s no accompanying Title and text block whose rich text these could be folded into as Link-tool External links, since this section has nothing but a heading and cards. Raise this shape with Digital Services rather than assuming either a Title and text block (with no paragraph content to justify one) or a Related-field entry (wrong link type) applies.',
-			kind: 'placement',
-			cards: [
-				{
-					title: 'San Francisco Mosquito Control Program (SFMosquito.org)',
-					text: 'Find program information, surveillance updates, and West Nile virus resources.',
-					url: 'https://www.sfmosquito.org/',
-					karl: 'External-URL card with no clean mapping in the verified Information schema — see section-level karl note above. Do not force this into "Related" (internal pages only) or invent a link block; flag for Digital Services.'
-				},
-				{
-					title: 'West Nile virus information (California)',
-					text: 'State guidance on West Nile virus risk, dead bird reporting, and prevention.',
-					url: 'https://www.westnile.ca.gov/',
-					karl: 'External-URL card with no clean mapping in the verified Information schema — same gap as the sibling card above; flag for Digital Services rather than forcing a "Related" or Title and text home.'
-				},
-				{
-					title: 'Report a dead bird to the State',
-					text: 'Dead birds help track West Nile virus. Report them to the State West Nile virus program.',
-					url: 'https://westnile.ca.gov/report',
-					karl: 'External-URL card with no clean mapping in the verified Information schema — same gap as the siblings above. Replaces the retired City dead-bird transaction page — the State runs this reporting line (manager decision at plan review).'
-				},
-				{
-					title: 'UC IPM Pest Notes: Mosquitoes',
-					text: 'University of California guidance on reducing mosquitoes around the home.',
-					url: 'https://ipm.ucanr.edu/home-and-landscape/mosquitoes/',
-					karl: 'External-URL card with no clean mapping in the verified Information schema, same gap as the siblings above. Moved here on 2026-11-26 from the Report mosquitoes or standing water accordion, which now keeps only tips a resident can act on.'
-				}
+			karl: 'Maps to an "Information section" → Title and text block: Title = this heading, Text = the bulleted list of external links in rich text (resolves D3 Finding B — Information has no external-link Related chooser).',
+			kind: 'body',
+			bullets: [
+				'[SFMosquito.org](https://www.sfmosquito.org/) — program news, trap data, and West Nile tips.',
+				'[California West Nile virus info](https://www.westnile.ca.gov/) — State guide on West Nile risk and control.',
+				'[Report a dead bird to the State](https://westnile.ca.gov/report) — dead birds help track West Nile. Report them to the State.',
+				'[UC IPM Pest Notes: Mosquitoes](https://ipm.ucanr.edu/home-and-landscape/mosquitoes/) — UC guide on cutting mosquitoes at home.'
 			]
 		},
 		{
@@ -63,7 +43,7 @@ export const mosquitoControl = {
 			cardClass: 'title-only',
 			cards: [
 				{
-					title: 'Free mosquito education workshop',
+					title: 'Free mosquito education workshop for youth',
 					target: 'mosquitoWorkshop'
 				},
 				{
