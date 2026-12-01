@@ -443,6 +443,34 @@ test.describe('Blueprint', () => {
 		await noViolations(page);
 	});
 
+	test('the header tools say they open the review', async ({ page }) => {
+		await page.setViewportSize({ width: 1440, height: 900 });
+		await gotoSignedIn(page, '/review/report-rats-or-mice');
+		await openBlueprint(page);
+		await expect(page.getByRole('button', { name: 'Edit with AI, in review' })).toBeVisible();
+		await expect(page.getByRole('button', { name: 'Analysis, in review' })).toBeVisible();
+	});
+
+	test('the header tools share the stepper’s quiet outline', async ({ page }) => {
+		await page.setViewportSize({ width: 1440, height: 900 });
+		await gotoSignedIn(page, '/review/report-rats-or-mice');
+		await openBlueprint(page);
+		const border = (el: Element) => getComputedStyle(el).borderTopColor;
+		const step = await page.getByRole('link', { name: /^Next page: / }).evaluate(border);
+		expect(await page.getByTestId('bp-edit-with-ai').evaluate(border)).toBe(step);
+	});
+
+	test('Export says what it exports and is a full-size button', async ({ page }) => {
+		await page.setViewportSize({ width: 1440, height: 900 });
+		await gotoSignedIn(page, '/review/report-rats-or-mice');
+		await openBlueprint(page);
+		const exp = page.locator('.bp-header').getByRole('button', { name: 'Export review data' });
+		await expect(exp).toBeVisible();
+		const box = await exp.boundingBox();
+		expect(box?.width).toBeGreaterThanOrEqual(44);
+		expect(box?.height).toBeGreaterThanOrEqual(44);
+	});
+
 	test('Analysis opens the review sheet on a narrow window', async ({ page }) => {
 		await page.setViewportSize({ width: 390, height: 844 });
 		await gotoSignedIn(page, '/review/report-rats-or-mice');
@@ -450,7 +478,79 @@ test.describe('Blueprint', () => {
 			.getByRole('navigation', { name: 'Mode' })
 			.getByRole('button', { name: 'Build in Karl' })
 			.click();
+		// At this width the header actions are in the More actions menu.
+		await page.getByRole('button', { name: 'More actions' }).click();
 		await page.getByTestId('bp-analysis').click();
+		await expect(page.getByRole('heading', { name: 'Reading level', level: 2 })).toBeVisible();
+	});
+
+	const openBlueprintOnPhone = async (page: Page) => {
+		await page.setViewportSize({ width: 375, height: 812 });
+		await gotoSignedIn(page, '/review/report-rats-or-mice');
+		await page
+			.getByRole('navigation', { name: 'Mode' })
+			.getByRole('button', { name: 'Build in Karl' })
+			.click();
+		await expect(page.getByRole('heading', { name: 'Build in Karl', level: 2 })).toBeVisible();
+	};
+
+	test('on a phone the header actions fold into one menu', async ({ page }) => {
+		await openBlueprintOnPhone(page);
+		const header = await page.locator('.bp-header').boundingBox();
+		console.log(`.bp-header height at 375x812: ${header?.height}px`);
+		expect(header?.height).toBeLessThanOrEqual(170);
+
+		const more = page.getByRole('button', { name: 'More actions' });
+		const box = await more.boundingBox();
+		expect(box?.width).toBeGreaterThanOrEqual(44);
+		expect(box?.height).toBeGreaterThanOrEqual(44);
+		await expect(page.getByRole('button', { name: 'Analysis, in review' })).toBeHidden();
+
+		await more.click();
+		await expect(page.getByRole('button', { name: 'Edit with AI, in review' })).toBeVisible();
+		await expect(page.getByRole('button', { name: 'Analysis, in review' })).toBeVisible();
+		const exp = page.getByRole('button', { name: 'Export review data' });
+		await expect(exp).toBeVisible();
+		await noViolations(page);
+		await shootViewport(page, 'karl-blueprint-more-actions-375');
+
+		await exp.click();
+		await expect(exp).toBeHidden();
+		await expect(more).toBeFocused();
+	});
+
+	test('the header is one row at 1440 and no taller than before at 768', async ({ page }) => {
+		await page.setViewportSize({ width: 1440, height: 900 });
+		await gotoSignedIn(page, '/review/report-rats-or-mice');
+		await openBlueprint(page);
+		const header = page.locator('.bp-header');
+		const wide = (await header.boundingBox())?.height;
+		console.log(`.bp-header height at 1440x900: ${wide}px`);
+		expect(wide).toBeLessThanOrEqual(80);
+		await page.setViewportSize({ width: 768, height: 1024 });
+		await expect(page.getByRole('button', { name: 'More actions' })).toBeHidden();
+		const mid = (await header.boundingBox())?.height;
+		console.log(`.bp-header height at 768x1024: ${mid}px`);
+		expect(mid).toBeLessThanOrEqual(133);
+	});
+
+	test('widening the window closes the More actions menu', async ({ page }) => {
+		await openBlueprintOnPhone(page);
+		await page.getByRole('button', { name: 'More actions' }).click();
+		const menu = page.locator('#bpActions');
+		const isOpen = () => menu.evaluate((el) => el.matches(':popover-open'));
+		await expect.poll(isOpen).toBe(true);
+		await page.setViewportSize({ width: 1440, height: 900 });
+		await expect.poll(isOpen).toBe(false);
+	});
+
+	test('on a phone, Analysis from the menu leaves the view at the reading level', async ({
+		page
+	}) => {
+		await openBlueprintOnPhone(page);
+		await page.getByRole('button', { name: 'More actions' }).click();
+		await page.getByRole('button', { name: 'Analysis, in review' }).click();
+		await expect(page.getByRole('heading', { name: 'Build in Karl', level: 2 })).toHaveCount(0);
 		await expect(page.getByRole('heading', { name: 'Reading level', level: 2 })).toBeVisible();
 	});
 
