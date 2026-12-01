@@ -104,6 +104,26 @@ test.describe('review queue drag and drop', () => {
 		await expect.poll(() => opacity(grip)).toBe('1');
 	});
 
+	test('does not fade the grip under reduced motion', async ({ page }) => {
+		await page.emulateMedia({ reducedMotion: 'reduce' });
+		const grip = section(page, 'Report a problem').locator('.queue-drag-handle').first();
+		await expect
+			.poll(() => grip.evaluate((el) => getComputedStyle(el).transitionDuration))
+			.toBe('0s');
+	});
+
+	test.describe('on a device that can touch', () => {
+		// A touchscreen laptop: the mouse is still the primary pointer, so
+		// `hover: none` does not match, but there is no hover for a finger.
+		test.use({ hasTouch: true });
+
+		test('shows grips without a hover', async ({ page }) => {
+			await page.mouse.move(900, 450);
+			const grip = section(page, 'Report a problem').locator('.queue-drag-handle').first();
+			await expect.poll(() => opacity(grip)).toBe('1');
+		});
+	});
+
 	test('shows a grip that has keyboard focus', async ({ page }) => {
 		await page.mouse.move(900, 450);
 		const grip = section(page, 'Report a problem')
