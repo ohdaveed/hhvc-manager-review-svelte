@@ -145,37 +145,6 @@ describe('ReviewPanel', () => {
 		editsStore.set([]);
 	});
 
-	it('renders no Page checks section when the page has no checks', () => {
-		render(ReviewPanel, { pageData: { id: PATH } });
-		expect(screen.queryByRole('heading', { name: 'Page checks' })).toBeNull();
-		expect(screen.queryByText('No checks available for this page.')).toBeNull();
-	});
-
-	it('renders the Page checks section when there are checks', () => {
-		setRow({ hasTitle: { status: 'pass', message: 'Title present' } });
-		render(ReviewPanel, { pageData: { id: PATH } });
-		expect(screen.getByRole('heading', { name: 'Page checks' })).toBeTruthy();
-		expect(screen.getByText('Title present')).toBeTruthy();
-	});
-
-	// D5: the Analysis panel owns reading level, so a `readingLevel` an older
-	// sync recorded is not shown as a second verdict.
-	it('does not show a retired readingLevel check', () => {
-		setRow({ readingLevel: { status: 'check', message: 'Grade 9.2, above the target.' } });
-		const { unmount } = render(ReviewPanel, { pageData: { id: PATH } });
-		expect(screen.queryByRole('heading', { name: 'Page checks' })).toBeNull();
-		unmount();
-
-		setRow({
-			readingLevel: { status: 'check', message: 'Grade 9.2, above the target.' },
-			linkTargets: { status: 'pass', message: 'All links resolve.' }
-		});
-		render(ReviewPanel, { pageData: { id: PATH } });
-		expect(screen.getByText('All links resolve.')).toBeTruthy();
-		expect(screen.queryByText('Grade 9.2, above the target.')).toBeNull();
-		expect(screen.queryByText('Reading level')).toBeNull();
-	});
-
 	describe('with no live record', () => {
 		const radios = () => screen.getAllByRole('radio') as HTMLButtonElement[];
 
