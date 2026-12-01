@@ -519,6 +519,31 @@ test.describe('Blueprint', () => {
 		await expect(more).toBeFocused();
 	});
 
+	test('the header is one row at 1440 and no taller than before at 768', async ({ page }) => {
+		await page.setViewportSize({ width: 1440, height: 900 });
+		await gotoSignedIn(page, '/review/report-rats-or-mice');
+		await openBlueprint(page);
+		const header = page.locator('.bp-header');
+		const wide = (await header.boundingBox())?.height;
+		console.log(`.bp-header height at 1440x900: ${wide}px`);
+		expect(wide).toBeLessThanOrEqual(80);
+		await page.setViewportSize({ width: 768, height: 1024 });
+		await expect(page.getByRole('button', { name: 'More actions' })).toBeHidden();
+		const mid = (await header.boundingBox())?.height;
+		console.log(`.bp-header height at 768x1024: ${mid}px`);
+		expect(mid).toBeLessThanOrEqual(133);
+	});
+
+	test('widening the window closes the More actions menu', async ({ page }) => {
+		await openBlueprintOnPhone(page);
+		await page.getByRole('button', { name: 'More actions' }).click();
+		const menu = page.locator('#bpActions');
+		const isOpen = () => menu.evaluate((el) => el.matches(':popover-open'));
+		await expect.poll(isOpen).toBe(true);
+		await page.setViewportSize({ width: 1440, height: 900 });
+		await expect.poll(isOpen).toBe(false);
+	});
+
 	test('on a phone, Analysis from the menu leaves the view at the reading level', async ({
 		page
 	}) => {

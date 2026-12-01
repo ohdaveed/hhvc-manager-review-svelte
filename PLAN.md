@@ -56,6 +56,8 @@ Files: `src/lib/components/workspace/BlueprintHeader.svelte`, `tests/karlBluepri
 - [x] **Step 5: Commit** `fix(blueprint): fold the header actions into one menu on a phone`
   - _Measured:_ `.bp-header` is 164.5px at 375×812 (276.5px before this task: Task 2's full-size Export had wrapped onto a row of its own, so the starting point was higher than the 221 above).
 
+  - _Review follow-up (two regressions):_ (1) The bigger actions pushed the desktop header onto two rows (129px at 1440, 165px at 768). `.bp-progress` now stacks its text over its meter with a `224px` basis, so the 380px stepper basis and the label "Export review data" stay as they were. On a phone it goes back to text beside meter. Measured: 73px at 1440×900, 133px at 768×1024, 164.5px at 375×812. 1280 still wraps to two rows, as it did before this branch. (2) An open More actions popover stayed in the top layer at (0, 0) after the window widened past 640px. A `matchMedia('(max-width: 640px)')` listener in an `$effect` now closes it and is removed on unmount. New e2e tests cover both heights and the close. `karlBlueprint` + `accessibility`: 41 passed. `check:ratchet`: PASS at 0/0.
+
 ### Task 4: Verify and ship
 
 - [ ] **Step 1:** `bun run verify && bun run check:ratchet && bun run lint:ratchet && bun run format:ratchet`: all PASS at baseline (0 / 2 / 38).

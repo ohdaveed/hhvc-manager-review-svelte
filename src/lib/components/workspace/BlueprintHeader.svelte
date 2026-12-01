@@ -85,6 +85,17 @@
 		return true;
 	}
 
+	// Widening past 640px turns the popover back into a row, but an open
+	// popover would stay in the top layer, stranded at (0, 0). Close it.
+	$effect(() => {
+		const phone = window.matchMedia('(max-width: 640px)');
+		const onChange = () => {
+			if (!phone.matches) closeMenu();
+		};
+		phone.addEventListener('change', onChange);
+		return () => phone.removeEventListener('change', onChange);
+	});
+
 	function handleExport() {
 		const fromMenu = closeMenu();
 		onExport();
@@ -281,22 +292,24 @@
 		text-overflow: ellipsis;
 	}
 
+	/* Text over its meter, so the header's flex bases (mode switch, stepper
+	   380px, this, the actions) fit one row at 1440 and two at 768. */
 	.bp-progress {
 		display: flex;
-		align-items: center;
-		gap: 10px;
-		flex: none;
+		flex-direction: column;
+		gap: 6px;
+		flex: 0 1 224px;
+		min-width: 0;
 	}
 
 	.bp-progress-text {
 		font-size: 0.8125rem;
 		color: var(--color-sfds-slate-l3);
-		white-space: nowrap;
 	}
 
 	.bp-meter {
 		display: block;
-		width: 120px;
+		width: 100%;
 		height: 8px;
 		border-radius: 4px;
 		background: var(--sfds-color-grey-l2);
@@ -359,6 +372,23 @@
 	@media (max-width: 640px) {
 		.bp-more {
 			display: inline-flex;
+		}
+
+		/* A phone row has the width to itself: text beside its meter again. */
+		.bp-progress {
+			flex: 1 1 auto;
+			flex-direction: row;
+			align-items: center;
+			gap: 10px;
+		}
+
+		.bp-progress-text {
+			white-space: nowrap;
+		}
+
+		.bp-meter {
+			flex: none;
+			width: 120px;
 		}
 
 		.bp-actions {
