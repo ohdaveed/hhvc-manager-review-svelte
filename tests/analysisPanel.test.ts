@@ -65,24 +65,17 @@ describe('AnalysisPanel', () => {
 		expect(pageStore.highlight).toMatchObject({ kind: 'readability', target: 'page' });
 	});
 
-	it('lists Link targets, filters by All / External / Internal, and shows a link on the page', async () => {
-		render(AnalysisPanel, { pageData: shownPage() });
-		expect(screen.getByRole('heading', { name: 'Link targets' })).toBeTruthy();
-		// The counts are the filter chips'; the separate "3 checked · 2 external"
-		// line that repeated them is gone (F024).
-		expect(screen.getByRole('button', { name: 'All 3' })).toBeTruthy();
-		expect(screen.getByRole('button', { name: 'External 2' })).toBeTruthy();
-		expect(screen.queryByText(/checked ·/)).toBeNull();
+	it('flags a vague button label under Descriptive link text, and shows it on the page', async () => {
+		const shown = shownPage();
+		shown.sections[0].button = 'Learn more';
+		render(AnalysisPanel, { pageData: shown });
+		expect(screen.queryByRole('heading', { name: 'Link targets' })).toBeNull();
+		expect(screen.getByText('Descriptive link text')).toBeTruthy();
 
-		await fireEvent.click(screen.getByRole('button', { name: /External/i }));
-		expect(screen.getByText('cdc.gov/rodents/index.html')).toBeTruthy();
-		expect(screen.queryByText('sf.gov/housing')).toBeNull();
-
-		await fireEvent.click(screen.getByRole('button', { name: /Internal/i }));
-		expect(screen.getByText('sf.gov/housing')).toBeTruthy();
-		expect(screen.queryByText('cdc.gov/rodents/index.html')).toBeNull();
-
-		await fireEvent.click(screen.getByRole('button', { name: 'Show on page: sf.gov/housing' }));
-		expect(pageStore.highlight).toMatchObject({ kind: 'link', target: 'summary' });
+		await fireEvent.click(screen.getByRole('button', { name: 'Show on page: “Learn more”' }));
+		expect(pageStore.highlight).toMatchObject({
+			kind: 'field',
+			target: 'sections.report-online.button'
+		});
 	});
 });

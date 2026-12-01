@@ -139,8 +139,8 @@
 	});
 
 	// The Fix badge: the synced page checks that have not passed. It counted
-	// the Checks tool's own findings until that tool became Reading Level and
-	// Link Targets, which measure and list rather than pass or fail. `null`
+	// the Checks tool's own findings until that tool became the Analysis
+	// panel, which measures rather than records a pass or fail. `null`
 	// with no row to read, so nothing is claimed about a page not in the review.
 	// The Notes badge: a tick once there is feedback, a warning while a page is
 	// being sent back without any.
@@ -272,7 +272,7 @@
 			</ToggleGroup.Root>
 		</div>
 		{#if tool === 'checks'}
-			<!-- Reading level and link targets, measured here, then the
+			<!-- Reading level and plain language, measured here, then the
 			     `page_checks` rows synced into Supabase. Two sources with two
 			     owners -- a synced check is someone's recorded judgement, the rest
 			     is this session's measurement -- in one place to read. -->

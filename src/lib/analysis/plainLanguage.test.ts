@@ -165,3 +165,37 @@ describe('inherited cards are judged on the page they link to (D2)', () => {
 		expect(keys('inherits')).toContain('sections.services.paragraphs.0');
 	});
 });
+
+describe('descriptive link text on buttons', () => {
+	const withButtons = (button: string, stepButton: string) =>
+		({
+			type: 'Transaction',
+			title: 'Report rats',
+			summary: 'Tell us about rats in your building.',
+			sections: [
+				{
+					heading: 'Report online',
+					paragraphs: ['Use the form to tell us where you saw them.'],
+					button,
+					steps: [{ title: 'Call', text: ['Call 311 to report.'], button: stepButton }]
+				}
+			]
+		}) as unknown as CorpusPage;
+
+	const linkFinding = (p: CorpusPage) =>
+		plainLanguageFindings(p).failing.find((f) => f.id === 'descriptive-links');
+
+	it('flags a generic section or step button label and points at its field', () => {
+		const key = deriveFieldKey({ heading: 'Report online' }, 0);
+		const finding = linkFinding(withButtons('Learn more', 'https://sf311.org'));
+		expect(finding?.severity).toBe('error');
+		expect(finding?.offenders.map((o) => [o.text, o.fieldId])).toEqual([
+			['Learn more', `sections.${key}.button`],
+			['https://sf311.org', `sections.${key}.steps.0.button`]
+		]);
+	});
+
+	it('passes a button label that names its destination', () => {
+		expect(linkFinding(withButtons('Report through 311', 'Call 311'))).toBeUndefined();
+	});
+});

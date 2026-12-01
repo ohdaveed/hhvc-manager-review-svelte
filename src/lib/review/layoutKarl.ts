@@ -78,7 +78,7 @@ export function applySidebarHighlight(target: HighlightTarget) {
 		prev.removeAttribute('data-sidebar-highlight');
 	}
 	let match: Element | null = null;
-	if (target.kind === 'field' || target.kind === 'link') {
+	if (target.kind === 'field') {
 		match = root.querySelector(`[data-rewrite-field="${CSS.escape(target.target)}"]`);
 	} else if (target.kind === 'section') {
 		match = root.querySelector(`[data-section-key="${CSS.escape(target.target)}"]`);
