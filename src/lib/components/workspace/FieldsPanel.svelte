@@ -13,6 +13,7 @@
 	import { Separator } from '#lib/components/ui/separator/index.js';
 	import Sparkles from '@lucide/svelte/icons/sparkles';
 	import { resolveFields } from '#lib/corpus/fieldResolver.ts';
+	import { isLabelField } from '#lib/corpus/fieldKind.ts';
 	import { pageStore } from '#lib/stores/pageData.svelte.ts';
 	import { unsavedChange } from '#lib/review/unsavedChange.svelte.ts';
 	import { sessionStore } from '#lib/stores/session.svelte.ts';
@@ -61,6 +62,9 @@
 	}
 
 	const selected = $derived(resolveFields(pageData as never, pageStore.selectedFieldIds));
+	// The prose presets need some running copy to work on; names, links and
+	// labels alone get only the instruction box.
+	const prosePresets = $derived(selected.some(({ fieldId }) => !isLabelField(fieldId)));
 	const selectionParts = $derived(partitionSelection(selected, pageStore.selectedFieldIds));
 
 	// Ids that no longer resolve: the corpus changed shape, or the reviewer
@@ -245,6 +249,7 @@
 
 			<FieldAssistantSection
 				selectedCount={selected.length}
+				{prosePresets}
 				onRecommend={recommend}
 				onRewrite={rewrite}
 			/>

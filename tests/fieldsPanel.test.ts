@@ -146,6 +146,22 @@ describe('FieldsPanel', () => {
 		expect(screen.getByText(/no tier-1 source/)).toBeTruthy();
 	});
 
+	// "Plain language" on an agency name asked the model for nonsense.
+	it('offers the prose presets only when the selection holds some prose', async () => {
+		const page = { ...fixture(), primaryAgency: 'Healthy Housing and Vector Control' };
+		pageStore.selectedFieldIds = ['primaryAgency'];
+		const { unmount } = render(FieldsPanel, { props: { pageData: page } });
+		expect(screen.queryByRole('button', { name: 'Plain language' })).toBeNull();
+		expect(screen.queryByRole('button', { name: 'Shorten' })).toBeNull();
+		expect(screen.getByLabelText('Rewrite instruction')).toBeTruthy();
+		unmount();
+
+		pageStore.selectedFieldIds = ['primaryAgency', 'summary'];
+		render(FieldsPanel, { props: { pageData: page } });
+		expect(screen.getByRole('button', { name: 'Plain language' })).toBeTruthy();
+		expect(screen.getByRole('button', { name: 'Shorten' })).toBeTruthy();
+	});
+
 	it('counts unsaved changes in the footer, not selected fields', async () => {
 		const page = storePage();
 		pageStore.selectedFieldIds = ['title', 'summary'];
