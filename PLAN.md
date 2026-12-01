@@ -95,10 +95,10 @@ No code. #347's spec named `toggle-group`, and standalone `Toggle`s were used be
 - H2: **Rail state loaded after mount** (`loadRailState` in `onMount`) changes the pane width without re-running the fit, leaving a frame laid out for the old width.
 - H3: **The capture came too early**: the screenshot was taken before the corpus page or fonts were ready, so the "blank" is a timing artifact, not a bug.
 
-- [ ] **Step 1: Reproduce** in a fresh browser context (empty localStorage) at 1440×900 with the dev server and with `bun run build && bun run preview`. Capture `paneBox`, the frame's computed width and transform, and the canvas's child count over the first 3s (`page.evaluate` polling). If it never reproduces in 10 tries in either, record H3 as supported, close the task with that evidence, and skip steps 2–3.
-- [ ] **Step 2: Write a failing e2e** in `tests/mockupResponsive.e2e.ts` for the confirmed path: fresh context, 1440×900, `goto`, then the page title heading inside the mockup is visible within 5s. Watch it FAIL.
-- [ ] **Step 3: Fix the confirmed cause**, for example re-running the fit when `paneBox` first becomes non-zero, then run step 2's test plus `tests/mockupResponsive.e2e.ts tests/karlOutline.e2e.ts`. Expect PASS.
-- [ ] **Step 4: Commit** `fix(workspace): render the mockup on a first visit`. If H3, commit only the ledger evidence, in the PR description.
+- [x] **Step 1: Reproduce** in a fresh browser context (empty localStorage) at 1440×900 with the dev server and with `bun run build && bun run preview`. Capture `paneBox`, the frame's computed width and transform, and the canvas's child count over the first 3s (`page.evaluate` polling). If it never reproduces in 10 tries in either, record H3 as supported, close the task with that evidence, and skip steps 2–3.
+- [x] **Step 2: Write a failing e2e** in `tests/mockupResponsive.e2e.ts` for the confirmed path: fresh context, 1440×900, `goto`, then the page title heading inside the mockup is visible within 5s. Watch it FAIL.
+- [x] **Step 3: Fix the confirmed cause**, for example re-running the fit when `paneBox` first becomes non-zero, then run step 2's test plus `tests/mockupResponsive.e2e.ts tests/karlOutline.e2e.ts`. Expect PASS.
+- [x] **Step 4: Commit** `fix(workspace): render the mockup on a first visit`. If H3, commit only the ledger evidence, in the PR description.
 
 ### Task 7: Verify and ship
 
