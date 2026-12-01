@@ -11,7 +11,8 @@
 		metaTone = 'default',
 		current = false,
 		density = 'compact',
-		badge
+		badge,
+		dot
 	}: {
 		/**
 		 * A `pages.path`, not a URL. The row builds its own link through
@@ -34,6 +35,11 @@
 		density?: 'compact' | 'comfortable';
 		/** Non-interactive content only. It renders INSIDE the link. */
 		badge?: Snippet;
+		/**
+		 * A background class (a `STATUS_LABELS[...].bar`) for a small dot that
+		 * leads the meta line. Decorative: the meta line's words name the status.
+		 */
+		dot?: string;
 	} = $props();
 
 	const comfortable = $derived(density === 'comfortable');
@@ -70,6 +76,12 @@
 			{#if metaTone === 'progress'}
 				<span
 					class="mr-1.5 inline-block size-2 rounded-full bg-sfds-action align-[1px] motion-safe:animate-pulse"
+					aria-hidden="true"
+				></span>
+			{:else if dot}
+				<span
+					data-status-dot
+					class="mr-1.5 inline-block size-2 rounded-full align-[1px] {dot}"
 					aria-hidden="true"
 				></span>
 			{/if}

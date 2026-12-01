@@ -424,6 +424,36 @@ test.describe('Blueprint', () => {
 		await expect(page.getByRole('button', { name: /^Queue/ })).toBeVisible();
 	});
 
+	test('Edit with AI leaves the view for Fix > Fields', async ({ page }) => {
+		await page.setViewportSize({ width: 1440, height: 900 });
+		await gotoSignedIn(page, '/review/report-rats-or-mice');
+		await openBlueprint(page);
+		await page.getByTestId('bp-edit-with-ai').click();
+		await expect(page.getByRole('heading', { name: 'Build in Karl', level: 2 })).toHaveCount(0);
+		await expect(page.locator('#fields-empty')).toBeFocused();
+	});
+
+	test('Analysis leaves the view for Fix > Checks, at the reading level', async ({ page }) => {
+		await page.setViewportSize({ width: 1440, height: 900 });
+		await gotoSignedIn(page, '/review/report-rats-or-mice');
+		await openBlueprint(page);
+		await page.getByTestId('bp-analysis').click();
+		await expect(page.getByRole('heading', { name: 'Build in Karl', level: 2 })).toHaveCount(0);
+		await expect(page.getByRole('heading', { name: 'Reading level', level: 2 })).toBeInViewport();
+		await noViolations(page);
+	});
+
+	test('Analysis opens the review sheet on a narrow window', async ({ page }) => {
+		await page.setViewportSize({ width: 390, height: 844 });
+		await gotoSignedIn(page, '/review/report-rats-or-mice');
+		await page
+			.getByRole('navigation', { name: 'Mode' })
+			.getByRole('button', { name: 'Build in Karl' })
+			.click();
+		await page.getByTestId('bp-analysis').click();
+		await expect(page.getByRole('heading', { name: 'Reading level', level: 2 })).toBeVisible();
+	});
+
 	test('Review returns to the mockup', async ({ page }) => {
 		await gotoSignedIn(page, '/review/property-owner-responsibilities-hhvc');
 		await openBlueprint(page);

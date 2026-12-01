@@ -41,10 +41,18 @@
 		open = event.newState === 'open';
 		if (!open) return;
 		const menu = event.currentTarget as HTMLElement;
-		const opener = document.getElementById('previewWidthButton')?.getBoundingClientRect();
-		if (!opener) return;
-		menu.style.top = `${opener.bottom + 6}px`;
-		menu.style.left = `${Math.max(8, Math.min(opener.left, window.innerWidth - 232))}px`;
+		// Where CSS anchor positioning works, the <style> below already put the
+		// menu under its button -- before hydration too, when this handler is
+		// not attached yet. Elsewhere (Firefox), place it by hand.
+		if (!CSS.supports('position-area: block-end')) {
+			const opener = document.getElementById('previewWidthButton')?.getBoundingClientRect();
+			if (opener) {
+				menu.style.inset = 'auto';
+				menu.style.margin = '0';
+				menu.style.top = `${opener.bottom + 6}px`;
+				menu.style.left = `${Math.max(8, Math.min(opener.left, window.innerWidth - 232))}px`;
+			}
+		}
 		menu.querySelector<HTMLElement>('[aria-checked="true"]')?.focus();
 	}
 
@@ -96,7 +104,7 @@
 	tabindex="-1"
 	ontoggle={place}
 	onkeydown={onMenuKeydown}
-	class="fixed inset-auto m-0 w-56 rounded-md border border-border bg-background p-1.5 text-sm text-sfds-black shadow-lg"
+	class="fixed w-56 rounded-md border border-border bg-background p-1.5 text-sm text-sfds-black shadow-lg"
 >
 	{#each OPTIONS as option (option.value)}
 		<button
@@ -114,3 +122,23 @@
 		</button>
 	{/each}
 </div>
+
+<style>
+	/* Anchored to its button where CSS anchor positioning is supported, so the
+	   menu opens in place even when clicked before the app has hydrated -- the
+	   popover opens natively then, with no script to place it. Gated, because
+	   without support `inset: auto` strands a popover at (0, 0). */
+	#previewWidthButton {
+		anchor-name: --preview-width;
+	}
+	@supports (position-area: block-end) {
+		#previewWidthMenu {
+			position-anchor: --preview-width;
+			position-area: block-end span-inline-end;
+			position-try-fallbacks: flip-inline;
+			inset: auto;
+			margin: 0;
+			margin-block-start: 6px;
+		}
+	}
+</style>

@@ -91,6 +91,48 @@ test.describe('review queue drag and drop', () => {
 		await expect(queue(page).getByRole('button', { name: 'Reset order' })).toHaveCount(0);
 	});
 
+	const opacity = (loc: import('@playwright/test').Locator) =>
+		loc.evaluate((el) => getComputedStyle(el).opacity);
+
+	test('shows a row’s grip on hover only', async ({ page }) => {
+		// Away from the queue first: the pointer must not start over a row.
+		await page.mouse.move(900, 450);
+		const row = section(page, 'Report a problem').locator('li').first();
+		const grip = row.locator('.queue-drag-handle');
+		await expect.poll(() => opacity(grip)).toBe('0');
+		await row.hover();
+		await expect.poll(() => opacity(grip)).toBe('1');
+	});
+
+	test('does not fade the grip under reduced motion', async ({ page }) => {
+		await page.emulateMedia({ reducedMotion: 'reduce' });
+		const grip = section(page, 'Report a problem').locator('.queue-drag-handle').first();
+		await expect
+			.poll(() => grip.evaluate((el) => getComputedStyle(el).transitionDuration))
+			.toBe('0s');
+	});
+
+	test.describe('on a device that can touch', () => {
+		// A touchscreen laptop: the mouse is still the primary pointer, so
+		// `hover: none` does not match, but there is no hover for a finger.
+		test.use({ hasTouch: true });
+
+		test('shows grips without a hover', async ({ page }) => {
+			await page.mouse.move(900, 450);
+			const grip = section(page, 'Report a problem').locator('.queue-drag-handle').first();
+			await expect.poll(() => opacity(grip)).toBe('1');
+		});
+	});
+
+	test('shows a grip that has keyboard focus', async ({ page }) => {
+		await page.mouse.move(900, 450);
+		const grip = section(page, 'Report a problem')
+			.getByRole('button', { name: /^Move / })
+			.first();
+		await grip.focus();
+		await expect.poll(() => opacity(grip)).toBe('1');
+	});
+
 	test('moves a row from the keyboard', async ({ page }) => {
 		// With a drag handle, the grip is what takes focus and Space.
 		const grip = section(page, 'Report a problem')

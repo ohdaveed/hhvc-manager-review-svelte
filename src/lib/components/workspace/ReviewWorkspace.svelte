@@ -2,7 +2,7 @@
 	import * as Tabs from '#lib/components/ui/tabs/index.js';
 	import * as ToggleGroup from '#lib/components/ui/toggle-group/index.js';
 	import { Button } from '#lib/components/ui/button/index.js';
-	import { ChevronsRight } from '@lucide/svelte';
+	import { PanelRightClose } from '@lucide/svelte';
 	import { tick, untrack } from 'svelte';
 	import DecisionFooter from './DecisionFooter.svelte';
 	import NotesPanel from './NotesPanel.svelte';
@@ -87,6 +87,20 @@
 		if (!untrack(() => pageStore.takeRethinkRequest())) return;
 		activeTab = 'fix';
 		tool = 'rethink';
+	});
+
+	// "Analysis" (Build in Karl's header): Fix > Checks, scrolled to the reading
+	// level, which is where the Analysis starts.
+	$effect(() => {
+		void pageStore.analysisRequest;
+		if (!untrack(() => pageStore.takeAnalysisRequest())) return;
+		activeTab = 'fix';
+		tool = 'checks';
+		void tick().then(() => {
+			document
+				.getElementById('analysis-reading-level')
+				?.scrollIntoView({ block: 'start', behavior: 'instant' });
+		});
 	});
 
 	// Selecting a section is a request to work on it, so the panel follows.
@@ -208,12 +222,12 @@
 				<Button
 					variant="outline"
 					size="icon"
-					class="size-7 flex-none max-lg:size-11"
+					class="size-10 flex-none max-lg:size-11"
 					title={collapseLabel}
 					aria-label={collapseLabel}
 					onclick={onCollapse}
 				>
-					<ChevronsRight class="size-3.5" />
+					<PanelRightClose class="size-4" />
 				</Button>
 			{/if}
 		</div>

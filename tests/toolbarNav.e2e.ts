@@ -13,12 +13,18 @@ import { gotoSignedIn } from './signedIn';
  */
 const FIRST = '/review/report-garbage-clutter-or-overgrown-plants';
 
-test('links back to the landing page from the queue', async ({ page }) => {
+test('keeps the way back to the landing page in the toolbar while the queue is open', async ({
+	page
+}) => {
 	await page.goto(FIRST);
-	// Collapsed when the workspace opens; the labelled link is in the open rail.
 	await page.getByRole('button', { name: /^Queue/ }).click();
-	const home = page.getByTestId('all-pages-link');
-	await expect(home).toHaveText('All pages');
+	await expect(
+		page.locator('#reviewQueueRail').getByRole('heading', { name: 'Pages' })
+	).toBeVisible();
+	// One place for it: the toolbar, whether or not the queue is open.
+	await expect(page.locator('#reviewQueueRail').getByTestId('all-pages-link')).toHaveCount(0);
+	const home = page.getByTestId('all-pages-link-toolbar');
+	await expect(home).toBeVisible();
 	await home.click();
 	await page.waitForURL((url) => url.pathname === '/');
 });
@@ -111,11 +117,100 @@ test('offers the site map, the export and sign out in the More menu', async ({ p
 	await expect(page.getByRole('heading', { name: 'Site map' })).toBeVisible();
 });
 
-test('keeps the More menu once the queue is open, and the rail has no footer', async ({ page }) => {
+test('keeps the More menu once the queue is open, and export stays out of the rail', async ({
+	page
+}) => {
 	await page.setViewportSize({ width: 1440, height: 900 });
 	await page.goto(FIRST);
 	await page.getByTestId('open-queue').click();
 	await expect(page.locator('.queue-rail')).toBeVisible();
 	await expect(page.getByTestId('toolbar-more')).toBeVisible();
 	await expect(page.locator('.queue-rail').getByTestId('export-review-data')).toHaveCount(0);
+});
+
+test('the rail toggles match the toolbar buttons at 40px', async ({ page }) => {
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await page.goto(FIRST);
+	await page.getByTestId('open-queue').click();
+	const box = await page
+		.locator('#reviewQueueRail')
+		.getByRole('button', { name: 'Collapse queue' })
+		.boundingBox();
+	expect(box?.width).toBe(40);
+	expect(box?.height).toBe(40);
+});
+
+test('keeps a visible way back to the landing page with the queue open on a narrow window', async ({
+	page
+}) => {
+	// The toolbar is narrowest here: a 1100px window less the open queue.
+	await page.setViewportSize({ width: 1100, height: 800 });
+	await page.goto(FIRST);
+	await page.getByTestId('open-queue').click();
+	await expect(
+		page.locator('#reviewQueueRail').getByRole('heading', { name: 'Pages' })
+	).toBeVisible();
+	await expect(page.getByTestId('all-pages-link-toolbar')).toBeVisible();
+});
+
+test('a pressed filter chip looks different from an unpressed one', async ({ page }) => {
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await page.goto(FIRST);
+	await page.getByTestId('open-queue').click();
+	const chip = page.locator('#reviewQueueRail').getByRole('button', { name: 'Proposed' });
+	// At rest: no hover and no focus, so only the pressed state can differ.
+	const look = async () => {
+		await page.mouse.move(900, 600);
+		await chip.evaluate((el) => (el as HTMLElement).blur());
+		return chip.evaluate((el) => {
+			const s = getComputedStyle(el);
+			return `${s.borderColor}|${s.color}|${s.fontWeight}`;
+		});
+	};
+	const off = await look();
+	await chip.click();
+	await expect(chip).toHaveAttribute('aria-pressed', 'true');
+	// Not the background alone: border, text colour or weight must change too.
+	expect(await look()).not.toBe(off);
+});
+
+test('opens the preview-width menu beside its button even before the page has hydrated', async ({
+	page
+}) => {
+	await page.setViewportSize({ width: 1440, height: 900 });
+	// Hold the app's scripts back, so the server-rendered button is clickable
+	// while Svelte has not attached anything to it yet.
+	await page.route('**/_app/immutable/**', async (route) => {
+		await new Promise((r) => setTimeout(r, 1500));
+		await route.continue();
+	});
+	await page.goto(FIRST, { waitUntil: 'commit' });
+	const button = page.locator('#previewWidthButton');
+	await button.click();
+	const menu = page.locator('#previewWidthMenu');
+	await expect(menu).toBeVisible();
+	const b = await button.boundingBox();
+	const m = await menu.boundingBox();
+	expect(Math.abs((m?.x ?? 0) - (b?.x ?? 0))).toBeLessThan(300);
+	expect(Math.abs((m?.y ?? 0) - ((b?.y ?? 0) + (b?.height ?? 0)))).toBeLessThan(40);
+});
+
+test('opens the More menu under its button even before the page has hydrated', async ({ page }) => {
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await page.route('**/_app/immutable/**', async (route) => {
+		await new Promise((r) => setTimeout(r, 1500));
+		await route.continue();
+	});
+	await page.goto(FIRST, { waitUntil: 'commit' });
+	const button = page.getByTestId('toolbar-more');
+	await button.click();
+	const menu = page.locator('#toolbarMore');
+	await expect(menu).toBeVisible();
+	const b = await button.boundingBox();
+	const m = await menu.boundingBox();
+	// Right-aligned to the button, just below it.
+	expect(Math.abs((m?.x ?? 0) + (m?.width ?? 0) - ((b?.x ?? 0) + (b?.width ?? 0)))).toBeLessThan(
+		40
+	);
+	expect(Math.abs((m?.y ?? 0) - ((b?.y ?? 0) + (b?.height ?? 0)))).toBeLessThan(40);
 });
