@@ -102,6 +102,10 @@ export default defineConfig({
 			version: {
 				name: buildCommit()
 			},
+			// Dev only: Alt+X toggles it, click an element to open its component in
+			// your editor. SvelteKit passes this through to vite-plugin-svelte.
+			// Alt+X is free: src/lib/review/shortcuts.ts ignores Alt-modified keys.
+			inspector: true,
 			// No `env.publicPrefix`: SvelteKit 3 reads variables by name from
 			// src/env.ts. No `experimental.instrumentation`: server instrumentation
 			// now loads whenever src/instrumentation.server.ts exists.
