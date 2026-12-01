@@ -228,7 +228,7 @@
 		<Button
 			variant="outline"
 			size="sm"
-			class="h-7 flex-none gap-1.5 border-sfds-action/50 px-2.5 text-xs font-semibold text-sfds-action max-lg:h-11 max-lg:px-3 @max-[62rem]/toolbar:px-1.5"
+			class="h-7 flex-none gap-1.5 border-sfds-action/50 px-2.5 text-xs font-semibold text-sfds-action max-lg:h-11 max-lg:min-w-11 max-lg:px-3 @max-[62rem]/toolbar:px-1.5"
 			title="Edit with AI: rewrite the copy you select on the page{key('E')}"
 			data-testid="edit-with-ai"
 			onclick={onEditWithAi}
@@ -257,7 +257,7 @@
 			<Button
 				variant={pageStore.presenting ? 'default' : 'outline'}
 				size="sm"
-				class="h-7 flex-none gap-1.5 px-2.5 text-xs font-semibold max-lg:h-11 max-lg:px-3 @max-[62rem]/toolbar:px-1.5"
+				class="h-7 flex-none gap-1.5 px-2.5 text-xs font-semibold max-lg:h-11 max-lg:min-w-11 max-lg:px-3 @max-[62rem]/toolbar:px-1.5"
 				aria-pressed={pageStore.presenting}
 				title={pageStore.presenting
 					? 'Stop presenting: make the copy editable again'

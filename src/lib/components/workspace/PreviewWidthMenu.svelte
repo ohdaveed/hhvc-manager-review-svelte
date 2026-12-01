@@ -83,7 +83,9 @@
 	title={tooltip}
 >
 	<current.icon class="size-3.5 flex-none text-sfds-black" aria-hidden="true" />
-	<span data-testid="preview-width">{readout}</span>
+	<!-- On a phone the readout would push the view controls onto a second row;
+	     the icon still says which band, and the label carries the rest. -->
+	<span class="max-sm:sr-only" data-testid="preview-width">{readout}</span>
 	<ChevronDown class="size-3 flex-none" aria-hidden="true" />
 </button>
 <div

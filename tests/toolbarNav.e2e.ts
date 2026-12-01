@@ -57,7 +57,8 @@ test('shows the decision in the toolbar only while the panel is collapsed', asyn
 	await expect(page.getByTestId('toolbar-status')).toHaveCount(0);
 	await page.getByRole('button', { name: 'Collapse review panel' }).click();
 	await expect(page.getByTestId('toolbar-status')).toHaveText('Undecided');
-	await expect(page.getByRole('img', { name: 'Decision: Undecided' })).toBeVisible();
+	// The collapsed rail no longer repeats it as a dot.
+	await expect(page.getByRole('img', { name: 'Decision: Undecided' })).toHaveCount(0);
 });
 
 test('carries the decision on the phone Review button', async ({ page }) => {
