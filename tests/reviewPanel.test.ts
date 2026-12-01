@@ -327,6 +327,34 @@ describe('ReviewPanel', () => {
 		expect(saveStatus).toHaveBeenCalledWith('row-1', 'approved');
 	});
 
+	// The Shift keys were documented nowhere at the decision; only `]` was.
+	it('shows each decision key on its cell while shortcuts are on, and only then', () => {
+		const was = pageStore.shortcutsOn;
+		try {
+			pageStore.shortcutsOn = true;
+			const { unmount } = render(ReviewPanel, { pageData: { id: PATH } });
+			const cells = [
+				['Approved', '⇧A', 'Shift+A'],
+				['Needs revision', '⇧R', 'Shift+R'],
+				['Blocked', '⇧B', 'Shift+B']
+			] as const;
+			for (const [name, hint, keys] of cells) {
+				const cell = screen.getByRole('radio', { name });
+				expect(cell.textContent).toContain(hint);
+				expect(cell.getAttribute('aria-keyshortcuts')).toBe(keys);
+			}
+			unmount();
+
+			pageStore.shortcutsOn = false;
+			render(ReviewPanel, { pageData: { id: PATH } });
+			const approved = screen.getByRole('radio', { name: 'Approved' });
+			expect(approved.textContent).not.toContain('⇧');
+			expect(approved.hasAttribute('aria-keyshortcuts')).toBe(false);
+		} finally {
+			pageStore.shortcutsOn = was;
+		}
+	});
+
 	// The footer used to say "save or discard before deciding" and leave the
 	// buttons live, so a decision could land over copy that was never saved.
 	it('locks the decision while the page has unsaved changes, and says why', () => {

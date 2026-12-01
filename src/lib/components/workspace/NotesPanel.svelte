@@ -1,7 +1,7 @@
 <script lang="ts">
 	import Check from '@lucide/svelte/icons/check';
 	import Minus from '@lucide/svelte/icons/minus';
-	import Sparkles from '@lucide/svelte/icons/sparkles';
+	import ListPlus from '@lucide/svelte/icons/list-plus';
 	import { Textarea } from '#lib/components/ui/textarea/index.js';
 	import { fieldCopy } from '#lib/review/fieldCopy.svelte.ts';
 	import { pageStore } from '#lib/stores/pageData.svelte.ts';
@@ -216,15 +216,15 @@
 			disabled={!liveRecord}
 			class="min-h-48 text-[0.9375rem] leading-normal disabled:opacity-100"
 		/>
-		<!-- The sparkle marks a shortcut, not a model: this writes from the list
-		     below and never leaves the browser. -->
+		<!-- Not the sparkle: that marks a model call everywhere else, and this
+		     writes from the list below without leaving the browser. -->
 		<button
 			type="button"
 			onclick={draftFromChanges}
 			disabled={!liveRecord}
 			class="inline-flex min-h-9 items-center gap-1.5 self-start rounded-full bg-sfds-blue-l1 px-3 text-[0.8125rem] font-semibold text-sfds-blue-dark hover:bg-sfds-blue-l2/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sfds-black disabled:text-sfds-slate-l3"
 		>
-			<Sparkles class="size-3.5" aria-hidden="true" />
+			<ListPlus class="size-3.5" aria-hidden="true" />
 			Draft from my changes
 		</button>
 	</div>
@@ -255,12 +255,12 @@
 						<button
 							type="button"
 							class="min-w-0 flex-1 text-left underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sfds-black"
-							title="Show on the page"
+							title="Show on page"
 							onclick={() => pageStore.highlightTarget('field', entry.fieldId)}
 						>
 							<span class="sr-only">{entry.saved ? 'Saved edit:' : 'Not saved yet:'}</span>
 							{entry.text}
-							<span class="sr-only">. Show on the page.</span>
+							<span class="sr-only">. Show on page.</span>
 							{#if !entry.saved}
 								<span class="block text-xs text-sfds-slate-l3" aria-hidden="true"
 									>Not saved yet</span

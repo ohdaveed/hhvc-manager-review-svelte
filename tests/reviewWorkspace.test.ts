@@ -77,15 +77,20 @@ describe('ReviewWorkspace', () => {
 		await waitFor(() => expect(selected(/^Fix/)).toBe(true));
 	});
 
-	it('lists Karl readiness in the Karl tab, and its Highlight reaches the mockup', async () => {
+	it('lists Karl readiness in the Karl tab, and its Show on page reaches the mockup', async () => {
 		const { pageStore } = await import('#lib/stores/pageData.svelte.ts');
 		pageStore.highlight = null;
 		const { rerender } = render(ReviewWorkspace, { props: { pageData: FIRST } });
 		await fireEvent.click(screen.getByRole('radio', { name: 'Approved' }));
 		await waitFor(() => expect(selected(/^Karl/)).toBe(true));
 		expect(screen.getByRole('heading', { name: 'Karl readiness' })).toBeTruthy();
-		await fireEvent.click(screen.getByRole('button', { name: 'Highlight Title / H1 on page' }));
+		await fireEvent.click(screen.getByRole('button', { name: 'Show on page: Title / H1' }));
 		expect(pageStore.highlight).toMatchObject({ kind: 'field', target: 'title' });
+
+		// A long label wraps instead of losing its end to an ellipsis.
+		for (const item of screen.getAllByRole('listitem')) {
+			expect(item.querySelector('.truncate')).toBeNull();
+		}
 		await rerender({ pageData: FIRST });
 	});
 });

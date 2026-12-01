@@ -1,5 +1,17 @@
+import type { Page } from '@playwright/test';
 import { expect, test } from './fixtures';
 import { gotoSignedIn } from './signedIn';
+
+/**
+ * Load a review page and wait for hydration: a click on the Karl tab or on
+ * "Start the Karl walkthrough" that lands on the server-rendered markup does
+ * nothing, which failed 1 run in 16. The mockup frame is measured only once
+ * the app has hydrated (see #359, the same race in toolbarNav).
+ */
+async function gotoReady(page: Page, path: string) {
+	await page.goto(path);
+	await page.locator('figure.mockup-frame[data-measured="true"]').waitFor({ state: 'visible' });
+}
 
 /**
  * `?view=walkthrough` opens a review page with the Karl walkthrough running,
@@ -19,13 +31,14 @@ test('the deep link opens the walkthrough, and Exit takes the parameter away', a
 	await expect(page).toHaveURL(new RegExp(`${PAGE}$`));
 
 	await page.reload();
+	await page.locator('figure.mockup-frame[data-measured="true"]').waitFor({ state: 'visible' });
 	await page.getByRole('tab', { name: 'Karl' }).click();
 	await expect(page.getByRole('button', { name: 'Start the Karl walkthrough' })).toBeVisible();
 	await expect(page.locator('.drawer')).toHaveCount(0);
 });
 
 test('opening the walkthrough puts it in the URL, and a reload keeps it', async ({ page }) => {
-	await page.goto(PAGE);
+	await gotoReady(page, PAGE);
 	await page.getByRole('tab', { name: 'Karl' }).click();
 	await page.getByRole('button', { name: 'Start the Karl walkthrough' }).click();
 	await expect(page.locator('.drawer')).toBeVisible();
@@ -36,7 +49,7 @@ test('opening the walkthrough puts it in the URL, and a reload keeps it', async 
 });
 
 test('any other view value is ignored', async ({ page }) => {
-	await page.goto(`${PAGE}?view=nonsense`);
+	await gotoReady(page, `${PAGE}?view=nonsense`);
 	await page.getByRole('tab', { name: 'Karl' }).click();
 	await expect(page.getByRole('button', { name: 'Start the Karl walkthrough' })).toBeVisible();
 	await expect(page.locator('.drawer')).toHaveCount(0);

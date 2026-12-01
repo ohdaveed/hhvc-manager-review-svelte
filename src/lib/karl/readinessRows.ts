@@ -38,7 +38,7 @@ type PageShape = CorpusPage & {
 	sections?: SectionShape[];
 };
 
-const BADGE_LABEL: Record<ReadinessBadge, string> = {
+export const READINESS_BADGE_LABEL: Record<ReadinessBadge, string> = {
 	// A field with copy that lands in a panel says what a placed section says:
 	// "Populated" was a fifth name for the same state (critique, 2026-12-01).
 	populated: PLACEMENT_LABELS.placed.readiness,
@@ -47,6 +47,22 @@ const BADGE_LABEL: Record<ReadinessBadge, string> = {
 	'needs-fix': PLACEMENT_LABELS['needs-fix'].readiness,
 	unconfirmed: PLACEMENT_LABELS.unconfirmed.readiness,
 	unmapped: PLACEMENT_LABELS.unplaced.readiness
+};
+
+/**
+ * Each badge's tint, beside its label so the two are read together: a badge
+ * that shares a label shares a style. `populated` and `mapped` both say "Goes
+ * into Karl" and were green and blue, a difference carried by colour alone
+ * (audit, 2026-12-01). Text on tint: green 5.4:1, amber 5.15:1, slate on grey
+ * and blue on its tint above 4.5:1.
+ */
+export const READINESS_BADGE_CLASS: Record<ReadinessBadge, string> = {
+	populated: 'bg-sfds-green-l1 text-sfds-green',
+	'ai-drafted': 'bg-sfds-blue-l1 text-sfds-action',
+	mapped: 'bg-sfds-green-l1 text-sfds-green',
+	'needs-fix': 'bg-sfds-amber-l1 text-sfds-amber',
+	unconfirmed: 'bg-muted text-sfds-slate-l3',
+	unmapped: 'bg-muted text-sfds-slate-l3'
 };
 
 function mapFieldBadge(
@@ -95,7 +111,7 @@ export function buildReadinessSummary(
 		id: 'title',
 		label: 'Title / H1',
 		badge: titleBadge,
-		badgeLabel: BADGE_LABEL[titleBadge],
+		badgeLabel: READINESS_BADGE_LABEL[titleBadge],
 		highlightKind: 'field',
 		highlightTarget: 'title',
 		karlPanel: titlePlacement?.rawName ?? null,
@@ -109,7 +125,7 @@ export function buildReadinessSummary(
 		id: 'summary',
 		label: 'Summary / Lead',
 		badge: summaryBadge,
-		badgeLabel: BADGE_LABEL[summaryBadge],
+		badgeLabel: READINESS_BADGE_LABEL[summaryBadge],
 		highlightKind: 'field',
 		highlightTarget: 'summary',
 		karlPanel: summaryPlacement?.rawName ?? null,
@@ -122,7 +138,7 @@ export function buildReadinessSummary(
 			id: 'whatToKnow',
 			label: 'What to know',
 			badge: wtkBadge,
-			badgeLabel: BADGE_LABEL[wtkBadge],
+			badgeLabel: READINESS_BADGE_LABEL[wtkBadge],
 			highlightKind: 'whatToKnow',
 			highlightTarget: 'whatToKnow',
 			karlPanel: placements.whatToKnow?.rawName ?? null,
@@ -146,7 +162,7 @@ export function buildReadinessSummary(
 			id: `section:${key}`,
 			label: sectionDisplayLabel(section.heading, index),
 			badge,
-			badgeLabel: BADGE_LABEL[badge],
+			badgeLabel: READINESS_BADGE_LABEL[badge],
 			highlightKind: 'section',
 			highlightTarget: key,
 			karlPanel: placement?.rawName ?? null,

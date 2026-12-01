@@ -19,7 +19,7 @@ const chosen = (page: Page) =>
 const expectDecision = async (page: Page, label: string) =>
 	label === 'Undecided'
 		? expect(chosen(page)).toHaveCount(0)
-		: expect(chosen(page)).toHaveText(label);
+		: expect(chosen(page)).toHaveAccessibleName(label);
 const shortcutsSwitch = (page: Page) => page.getByRole('checkbox', { name: /^Keyboard shortcuts/ });
 /** Put focus on the page itself, where a reviewer's keys land after a click. */
 const blur = (page: Page) =>
@@ -39,7 +39,7 @@ test('Shift+A, R, B and U record the decision, shown in the panel', async ({ pag
 		['Shift+B', 'Blocked']
 	] as const) {
 		await page.keyboard.press(key);
-		await expect(chosen(page)).toHaveText(label);
+		await expect(chosen(page)).toHaveAccessibleName(label);
 	}
 
 	// Undecided presses nothing: the control has three options, not four.

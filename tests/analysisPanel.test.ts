@@ -56,23 +56,23 @@ describe('AnalysisPanel', () => {
 		]);
 	});
 
-	it('renders Reading level with Highlight on page trigger', async () => {
+	it('renders Reading level with Show on page trigger', async () => {
 		render(AnalysisPanel, { pageData: shownPage() });
 		expect(screen.getByRole('heading', { name: 'Reading level' })).toBeTruthy();
 		expect(screen.getByText(/^Grade \d/)).toBeTruthy();
 
-		await fireEvent.click(screen.getByRole('button', { name: 'Highlight on page' }));
+		await fireEvent.click(screen.getByRole('button', { name: 'Show on page: reading level' }));
 		expect(pageStore.highlight).toMatchObject({ kind: 'readability', target: 'page' });
 	});
 
-	it('flags a vague button label under Descriptive link text, and inspects it', async () => {
+	it('flags a vague button label under Descriptive link text, and shows it on the page', async () => {
 		const shown = shownPage();
 		shown.sections[0].button = 'Learn more';
 		render(AnalysisPanel, { pageData: shown });
 		expect(screen.queryByRole('heading', { name: 'Link targets' })).toBeNull();
 		expect(screen.getByText('Descriptive link text')).toBeTruthy();
 
-		await fireEvent.click(screen.getByRole('button', { name: 'Inspect “Learn more”' }));
+		await fireEvent.click(screen.getByRole('button', { name: 'Show on page: “Learn more”' }));
 		expect(pageStore.highlight).toMatchObject({
 			kind: 'field',
 			target: 'sections.report-online.button'

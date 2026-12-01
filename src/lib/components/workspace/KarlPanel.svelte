@@ -4,7 +4,7 @@
 	import { pageStore } from '#lib/stores/pageData.svelte.ts';
 	import { fieldCopy } from '#lib/review/fieldCopy.svelte.ts';
 	import { outlineContext, pagePlacements } from '#lib/karl/outlineContext.ts';
-	import { buildReadinessSummary, type ReadinessBadge } from '#lib/karl/readinessRows.ts';
+	import { READINESS_BADGE_CLASS, buildReadinessSummary } from '#lib/karl/readinessRows.ts';
 
 	let {
 		pageId,
@@ -27,15 +27,6 @@
 				})
 			: null
 	);
-
-	const BADGE_CLASSES: Record<ReadinessBadge, string> = {
-		populated: 'bg-sfds-green-l1 text-sfds-green',
-		'ai-drafted': 'bg-sfds-blue-l1 text-sfds-action',
-		mapped: 'bg-sfds-blue-l1 text-sfds-slate-l3',
-		'needs-fix': 'bg-sfds-amber-l1 text-sfds-amber',
-		unconfirmed: 'bg-muted text-sfds-slate-l3',
-		unmapped: 'bg-muted text-sfds-slate-l3'
-	};
 
 	const approved = $derived(fieldCopy.liveRow(pageId)?.status === 'approved');
 
@@ -107,9 +98,11 @@
 					{#each readiness.rows as row (row.id)}
 						<li class="flex items-center justify-between gap-3 px-3.5 py-2.5">
 							<div class="min-w-0">
-								<p class="truncate text-[0.8125rem] font-medium text-sfds-black">{row.label}</p>
+								<!-- Two lines before a cut: an ellipsis lost the end of "While you
+								     wait: tips to help with the problem" in a 380px panel. -->
+								<p class="line-clamp-2 text-[0.8125rem] font-medium text-sfds-black">{row.label}</p>
 								<span
-									class="mt-1 inline-flex items-center rounded-full px-2 py-0.5 text-[0.6875rem] font-semibold {BADGE_CLASSES[
+									class="mt-1 inline-flex items-center rounded-full px-2 py-0.5 text-[0.6875rem] font-semibold {READINESS_BADGE_CLASS[
 										row.badge
 									]}"
 								>
@@ -120,10 +113,10 @@
 								variant="outline"
 								size="sm"
 								class="h-7 flex-none px-2.5 text-xs"
-								aria-label="Highlight {row.label} on page"
+								aria-label="Show on page: {row.label}"
 								onclick={() => pageStore.highlightTarget(row.highlightKind, row.highlightTarget)}
 							>
-								Highlight
+								Show on page
 							</Button>
 						</li>
 					{/each}
