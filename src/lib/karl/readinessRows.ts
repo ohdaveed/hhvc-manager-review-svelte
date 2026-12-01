@@ -39,7 +39,9 @@ type PageShape = CorpusPage & {
 };
 
 const BADGE_LABEL: Record<ReadinessBadge, string> = {
-	populated: 'Populated',
+	// A field with copy that lands in a panel says what a placed section says:
+	// "Populated" was a fifth name for the same state (critique, 2026-12-01).
+	populated: PLACEMENT_LABELS.placed.readiness,
 	'ai-drafted': 'AI-drafted',
 	mapped: PLACEMENT_LABELS.placed.readiness,
 	'needs-fix': PLACEMENT_LABELS['needs-fix'].readiness,

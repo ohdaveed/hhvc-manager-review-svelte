@@ -15,7 +15,7 @@ stacked on `feat/toolbar-tooltips` (PR #353).
 - [x] **distill** — Present hides the Undecided pill, Edit with AI, width menu and overlay
       toggle; landing leaves undecided rows blank and hides the Undecided chip while it
       equals All.
-- [ ] **clarify** — one Karl state vocabulary across the footer, Karl tab and Build;
+- [x] **clarify** — one Karl state vocabulary across the footer, Karl tab and Build;
       "N details need a fix" points at those items; landing page types go through
       `pageTypeLabel`; "Campaign page· 2 to fix" spacing.
 - [ ] **layout** — first keystroke no longer wraps the toolbar; landing skeleton matches
@@ -29,3 +29,8 @@ stacked on `feat/toolbar-tooltips` (PR #353).
 
 - Decision shortcuts move to Shift+A/R/B/U rather than being switched off, so the fast
   path survives but a stray bare key during a demo does nothing.
+- **Page types not changed.** The landing "Template" column keeps the Karl template name
+  (Transaction) while the workspace shows sf.gov's label (Service). `pageTypeLabel.ts`
+  records that as deliberate, so the critique's P2 was left for the owner to decide.
+- **"Won't carry over to Karl" stays grey.** `WalkthroughGaps.svelte` documents grey as
+  deliberate (nothing for the reviewer to fix there); not recoloured.

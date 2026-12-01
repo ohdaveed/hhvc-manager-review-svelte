@@ -21,7 +21,8 @@
 		pageData,
 		karlReadiness = null,
 		onDecided,
-		onWriteFeedback
+		onWriteFeedback,
+		onShowKarl
 	}: {
 		pageData?: { id?: string } | null;
 		/** The Karl outline's summary for this page. */
@@ -30,6 +31,11 @@
 		onDecided?: (status: Decision) => void;
 		/** Open the Notes tab: the page is being sent back with no feedback yet. */
 		onWriteFeedback?: () => void;
+		/**
+		 * Open the Karl tab, whose readiness list names each item the summary
+		 * counts. Absent while that tab is already open.
+		 */
+		onShowKarl?: () => void;
 	} = $props();
 
 	// What a decision is being made over. PRODUCT.md: a review succeeds when
@@ -335,7 +341,21 @@
 		     here is a status colour, because nothing here is a decision. -->
 		<ul id="decision-readiness" class="space-y-0.5 text-xs leading-[18px] text-sfds-slate-l3">
 			{#if karlReadiness}
-				<li><span class="font-semibold text-sfds-black">Karl:</span> {karlReadiness}</li>
+				<li>
+					<span class="font-semibold text-sfds-black">Karl:</span>
+					{karlReadiness}
+					{#if onShowKarl}
+						<!-- The summary only counts; the Karl tab's list names each item,
+						     so "2 details need a fix" leads to which two. -->
+						<button
+							type="button"
+							class="font-semibold text-sfds-action underline underline-offset-2 hover:text-sfds-blue-dark"
+							onclick={onShowKarl}
+						>
+							Show in the Karl tab
+						</button>
+					{/if}
+				</li>
 			{/if}
 			{#if pageStore.presenting}
 				<li>

@@ -4,7 +4,7 @@
 	import SiteHeader from '#lib/components/sfgov/SiteHeader.svelte';
 	import { setMockupReadonly } from '#lib/components/mockupReadonly.ts';
 	import { setOutlineContext } from '#lib/karl/outlineContext.ts';
-	import { outlineSummary, type PagePlacements } from '#lib/karl/placement.ts';
+	import { PLACEMENT_LABELS, outlineSummary, type PagePlacements } from '#lib/karl/placement.ts';
 	import {
 		clipboardHtmlOf,
 		isFormatted,
@@ -318,8 +318,16 @@
 			<div class="bp-col-head">
 				<p id="bp-karl-title" class="bp-col-title">How it’s built in Karl</p>
 				<p class="bp-col-meta">
-					{placements.type} page{#if fixCount}
-						· <strong class="bp-fix-count">{fixCount} to fix</strong>{/if}
+					<!-- `&nbsp;` holds the space before the dot: Svelte trims whitespace at
+					     the start of a block, which printed "Campaign page· 2 to fix".
+					     The count says what the Karl tab and chips say ("needs a fix"). -->
+					{placements.type} page{#if fixCount}&nbsp;·
+						<strong class="bp-fix-count"
+							>{fixCount}
+							{fixCount === 1
+								? PLACEMENT_LABELS['needs-fix'].counted[0]
+								: PLACEMENT_LABELS['needs-fix'].counted[1]}</strong
+						>{/if}
 				</p>
 			</div>
 
