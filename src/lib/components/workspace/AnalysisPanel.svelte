@@ -117,6 +117,7 @@
 						<button
 							type="button"
 							class="text-xs font-medium text-sfds-action underline underline-offset-2 hover:text-sfds-blue-dark"
+							aria-label="Show on page: reading level"
 							onclick={() => pageStore.highlightTarget('readability', 'page')}
 						>
 							Show on page

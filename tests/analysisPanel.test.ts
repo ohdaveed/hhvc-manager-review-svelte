@@ -61,7 +61,7 @@ describe('AnalysisPanel', () => {
 		expect(screen.getByRole('heading', { name: 'Reading level' })).toBeTruthy();
 		expect(screen.getByText(/^Grade \d/)).toBeTruthy();
 
-		await fireEvent.click(screen.getByRole('button', { name: 'Show on page' }));
+		await fireEvent.click(screen.getByRole('button', { name: 'Show on page: reading level' }));
 		expect(pageStore.highlight).toMatchObject({ kind: 'readability', target: 'page' });
 	});
 
