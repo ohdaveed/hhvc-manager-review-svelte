@@ -92,7 +92,10 @@ export const ratFreeBlocks = {
 					title: 'Integrated pest management for property owners and managers',
 					target: 'ownerGuidance'
 				},
-				{ title: 'Free IPM education workshop', target: 'ipmEducation' },
+				{
+					title: 'Free integrated pest management workshop for residents',
+					target: 'ipmEducation'
+				},
 				{ title: 'Healthy housing conditions', target: 'healthyHousingTopic' }
 			]
 		}

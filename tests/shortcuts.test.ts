@@ -6,7 +6,7 @@
  * accepts: anything typed into a field, and anything meant for the browser.
  */
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { DECISION_KEYS, isPlainKey } from '../src/lib/review/shortcuts';
+import { DECISION_KEYS, decisionFor, isPlainKey } from '../src/lib/review/shortcuts';
 import { pageStore } from '../src/lib/stores/pageData.svelte.js';
 
 const press = (target: Element, init: KeyboardEventInit = {}) => {
@@ -57,6 +57,28 @@ describe('isPlainKey', () => {
 		const handled = new KeyboardEvent('keydown', { key: 'a', cancelable: true });
 		handled.preventDefault();
 		expect(isPlainKey(handled)).toBe(false);
+	});
+});
+
+describe('decisionFor', () => {
+	afterEach(() => (document.body.innerHTML = ''));
+
+	it('needs Shift: a bare letter asks for no decision', () => {
+		expect(decisionFor(press(document.body))).toBeUndefined();
+		expect(decisionFor(press(document.body, { key: 'A', shiftKey: true }))).toBe('approved');
+		expect(decisionFor(press(document.body, { key: 'B', shiftKey: true }))).toBe('blocked');
+	});
+
+	it('asks for nothing where isPlainKey refuses, Shift or not', () => {
+		const input = mount('<input type="text" />');
+		expect(decisionFor(press(input, { key: 'A', shiftKey: true }))).toBeUndefined();
+		expect(
+			decisionFor(press(document.body, { key: 'A', shiftKey: true, ctrlKey: true }))
+		).toBeUndefined();
+	});
+
+	it('ignores a shifted key that is not a decision', () => {
+		expect(decisionFor(press(document.body, { key: 'E', shiftKey: true }))).toBeUndefined();
 	});
 });
 

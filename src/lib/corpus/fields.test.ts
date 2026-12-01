@@ -418,7 +418,7 @@ describe('extractFields/extractCopy coverage of the real corpus', () => {
 	const NON_COPY_STEP = ['karl'];
 
 	const COPY_ONLY_STEP_CALLOUT = ['title', 'text'];
-	const NON_COPY_STEP_CALLOUT = ['karl'];
+	const NON_COPY_STEP_CALLOUT = ['karl', 'unverified', 'unverifiedReason'];
 
 	// The `{ text, unverified, unverifiedReason }` wrapper an entry in
 	// `paragraphs`/`bullets`/`steps[].text`/`steps[].bullets` can take instead

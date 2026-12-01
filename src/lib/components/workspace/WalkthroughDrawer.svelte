@@ -306,7 +306,7 @@
 		height: 22px;
 		flex: none;
 		border-radius: 999px;
-		border: 1px solid #c2c2c2;
+		border: 1px solid var(--sfds-color-grey-l3);
 		font-size: 0.75rem;
 		font-weight: 700;
 		color: var(--color-sfds-slate-l3);

@@ -696,13 +696,13 @@ describe('Report', () => {
 		]);
 	});
 
-	it('keeps the callout, the absorbed Related list and the PLACEHOLDER cells as fixes', () => {
+	it('keeps the callout, the body resource links and the PLACEHOLDER cells as placed/fixes', () => {
 		expect(guide.fields.get('sections.how-to-use-this-guide.callout.text')?.reasons[0]).toMatch(
 			/^Karl has no callout on a Report page/
 		);
-		expect(annual.sections.get('related-pages')?.status).toBe('needs-fix');
+		expect(annual.sections.get('more-healthy-housing-resources')?.status).toBe('placed');
 		expect(outlineSummary(gap('inspectionsAnnual'))).toBe(
-			'6 sections: 5 go into Karl, 1 needs a fix. 18 details need a fix. 1 thing won’t carry over to Karl.'
+			'6 sections go into Karl. 18 details need a fix. 1 thing won’t carry over to Karl.'
 		);
 	});
 

@@ -323,5 +323,17 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
 				path: 'sections.2.bullets.0'
 			}
 		]
+	},
+	{
+		id: 'reinspection-half-hour-fees',
+		question:
+			'What are the FY 2026-27 additional half-hour reinspection fees for an Environmental Health Inspector and a Technician?',
+		note: 'The fee page callout quotes $128 (Inspector) and $115 (Technician) per additional half-hour alongside the confirmed $256/$234 hourly rates; confirm against the FY 2026-27 fee schedule (C7b).',
+		fields: [
+			{
+				slug: 'sf.gov/pay-your-annual-healthy-housing-fee-apartment-buildings',
+				path: 'sections.0.steps.1.callout'
+			}
+		]
 	}
 ];

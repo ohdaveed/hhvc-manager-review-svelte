@@ -124,17 +124,19 @@ async function syncChecks() {
 			linkTargets: verifyLinks(page)
 		};
 
-		const { error, count } = await supabase
+		const { data, error, count } = await supabase
 			.from('pages')
 			.update({ page_checks: checks })
 			.eq('review_id', reviewId)
 			.eq('path', id)
-			.select('id', { count: 'exact', head: true });
+			.select('id', { count: 'exact' });
+
+		const updated = count ?? data?.length ?? 0;
 
 		if (error) {
 			console.error(`Failed to update checks for ${id}:`, error.message);
 			failed++;
-		} else if (!count || count === 0) {
+		} else if (updated === 0) {
 			console.warn(`No row matched for path "${id}" — checks not saved.`);
 			failed++;
 		} else {

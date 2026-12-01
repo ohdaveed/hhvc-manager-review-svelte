@@ -61,35 +61,38 @@
 			id="queue-filter"
 			type="search"
 			bind:value={query}
-			placeholder="Filter pages"
+			placeholder="Filter by title or path"
 			autocomplete="off"
 			class="text-sfds-small max-lg:min-h-11"
 		/>
 	</div>
 	<!-- Chips, not checkboxes: two independent on/off filters on one row,
-	     each a toggle button announced with its pressed state. -->
-	<div class="flex flex-wrap items-center gap-2">
-		<Toggle
-			variant="outline"
-			size="sm"
-			bind:pressed={proposedOnly}
-			class="px-2 text-xs aria-pressed:border-sfds-action aria-pressed:bg-sfds-blue-l1 aria-pressed:font-semibold aria-pressed:text-sfds-action data-[state=on]:bg-sfds-blue-l1 max-lg:min-h-11"
-			>Proposed</Toggle
-		>
-		{#if loaded}
+	     each a toggle button announced with its pressed state. The group's name
+	     gives the short chip labels their context ("Show only", "Proposed"). -->
+	<div class="flex flex-wrap items-center justify-between gap-2">
+		<div role="group" aria-label="Show only" class="flex flex-wrap items-center gap-2">
 			<Toggle
 				variant="outline"
 				size="sm"
-				bind:pressed={karlTodoOnly}
+				bind:pressed={proposedOnly}
 				class="px-2 text-xs aria-pressed:border-sfds-action aria-pressed:bg-sfds-blue-l1 aria-pressed:font-semibold aria-pressed:text-sfds-action data-[state=on]:bg-sfds-blue-l1 max-lg:min-h-11"
-				title="Approved, and not yet marked built in Build in Karl on this device"
-				>Ready for Karl</Toggle
+				>Proposed</Toggle
 			>
-		{/if}
+			{#if loaded}
+				<Toggle
+					variant="outline"
+					size="sm"
+					bind:pressed={karlTodoOnly}
+					class="px-2 text-xs aria-pressed:border-sfds-action aria-pressed:bg-sfds-blue-l1 aria-pressed:font-semibold aria-pressed:text-sfds-action data-[state=on]:bg-sfds-blue-l1 max-lg:min-h-11"
+					title="Approved, and not yet marked built in Build in Karl on this device"
+					>Ready for Karl</Toggle
+				>
+			{/if}
+		</div>
 		{#if hasCustomOrder}
 			<button
 				type="button"
-				class="ml-auto inline-flex items-center gap-1 text-xs font-medium text-sfds-action underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sfds-black max-lg:min-h-11"
+				class="inline-flex items-center gap-1 text-xs font-medium text-sfds-action underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sfds-black max-lg:min-h-11"
 				onclick={onResetOrder}
 			>
 				<RotateCcw class="size-3" aria-hidden="true" />

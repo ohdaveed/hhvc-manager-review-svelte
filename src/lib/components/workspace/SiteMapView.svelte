@@ -228,7 +228,7 @@
 		font-weight: 700;
 		letter-spacing: 0.08em;
 		text-transform: uppercase;
-		color: #383939;
+		color: var(--sfds-color-grey-dark);
 	}
 
 	.card-count {

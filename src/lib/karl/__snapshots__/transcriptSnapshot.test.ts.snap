@@ -1710,7 +1710,7 @@ _topicTag is unmapped metadata — the stored values are Agency labels, not Topi
 _This block publishes the destination page’s title and a link, and nothing else. Choose the page and type no description._
 
 1. Choose page: "Report cockroaches or other insects" (\`insectsReport\` → /sf.gov/report-cockroaches-or-other-insects)
-2. Choose page: "Free IPM education workshop" (\`ipmEducation\` → /sf.gov/integrated-pest-management-education)
+2. Choose page: "Free integrated pest management workshop for residents" (\`ipmEducation\` → /sf.gov/integrated-pest-management-education)
 3. Choose page: "What to expect when your building is treated for pests" (\`pestTreatmentInfo\` → /sf.gov/what-to-expect-when-your-building-is-treated-for-pests)
 
 ### Promote → For search engines — \`promote\` [TYPE] — page not approved
@@ -2514,8 +2514,8 @@ Programs and workshops
 
 1. Choose page: "Mosquito Control Program" (\`mosquitoControl\` → /sf.gov/mosquito-control-program)
 2. Choose page: "Rat-free blocks" (\`ratFreeBlocks\` → /sf.gov/rat-free-blocks)
-3. Choose page: "Free mosquito education workshop" (\`mosquitoWorkshop\` → /sf.gov/mosquito-education-workshop)
-4. Choose page: "Free IPM education workshop" (\`ipmEducation\` → /sf.gov/integrated-pest-management-education)
+3. Choose page: "Free mosquito education workshop for youth" (\`mosquitoWorkshop\` → /sf.gov/mosquito-education-workshop)
+4. Choose page: "Free integrated pest management workshop for residents" (\`ipmEducation\` → /sf.gov/integrated-pest-management-education)
 
 ### Child topics (outer StreamField; internally "Page content") — \`content_fields\` [CHOOSE] — page not approved
 
@@ -2573,7 +2573,7 @@ For pest control companies. Report the units you treated for bed bugs each month
 
 **External link 5 — Title:**
 
-16 Steps to a Healthy Home
+15 Steps to a Healthy Home
 
 **External link 5 — URL:**
 
@@ -3190,11 +3190,17 @@ A rise in violations can mean conditions worsened, or that more people reported 
 
 ### Content — \`content\` [TYPE] — page not approved
 
-_Report has no page-card block — each of these becomes a hyperlink inside the Body rich text, and the card’s own description is dropped._
+_Every Body block on this page can go in one Body field: Heading 2 auto-generates the table of contents and Heading 3 appears under "See all sections". Do not use Heading 4, 5 or 6 — they never render._
 
 **Body — Heading 2:**
 
-Related pages
+More Healthy Housing resources
+
+**Text:**
+
+- [Health Code Article 11 in plain language](article11Guide)
+- [Find complaints and inspection records](findRecords)
+- [Learn what Healthy Housing and Vector Control can inspect](scopeInfo)
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
@@ -3353,7 +3359,7 @@ Look up which Healthy Housing and Vector Control inspector covers your San Franc
 `;
 
 exports[`transcript Markdown, every corpus page > ipmEducation 1`] = `
-"# Free IPM education workshop — Karl transcript
+"# Free integrated pest management workshop for residents — Karl transcript
 
 **Karl path:** New: Campaign → Content
 **Decision:** no review recorded
@@ -3367,7 +3373,7 @@ exports[`transcript Markdown, every corpus page > ipmEducation 1`] = `
 
 **Title:**
 
-Free IPM education workshop
+Free integrated pest management workshop for residents
 
 ### Primary agency — \`primary_agency\` [FLAG] — page not approved
 
@@ -3526,7 +3532,7 @@ See [Integrated pest management for property owners and managers](ownerGuidance)
 _This block publishes the destination page’s title and a link, and nothing else. Choose the page and type no description._
 
 1. Choose page: "Integrated pest management for property owners and managers" (\`ownerGuidance\` → /sf.gov/integrated-pest-management-for-property-owners-and-managers)
-2. Choose page: "Free mosquito education workshop" (\`mosquitoWorkshop\` → /sf.gov/mosquito-education-workshop)
+2. Choose page: "Free mosquito education workshop for youth" (\`mosquitoWorkshop\` → /sf.gov/mosquito-education-workshop)
 3. Choose page: "Report rats or mice" (\`rodentsReport\` → /sf.gov/report-rats-or-mice)
 
 ### Contact us — \`contact\` [TYPE] — page not approved
@@ -3555,7 +3561,7 @@ sf.gov/integrated-pest-management-education
 
 **Title tag (\`seo_title\`):**
 
-Free IPM education workshop | SF.gov
+Free IPM education workshop for residents | SF.gov
 
 **Meta description (\`search_description\`):**
 
@@ -3964,6 +3970,26 @@ The San Francisco Mosquito Control Program is part of Healthy Housing and Vector
 
 Mosquitoes can spread diseases such as West Nile virus. Reducing standing water around homes and buildings is the most effective way to prevent breeding.
 
+### Information section — \`information_section\` [TYPE] — page not approved
+
+**Title:**
+
+More mosquito resources
+
+**Text:**
+
+- [SFMosquito.org](https://www.sfmosquito.org/) — program news, trap data, and West Nile tips.
+- [California West Nile virus info](https://www.westnile.ca.gov/) — State guide on West Nile risk and control.
+- [Report a dead bird to the State](https://westnile.ca.gov/report) — dead birds help track West Nile. Report them to the State.
+- [UC IPM Pest Notes: Mosquitoes](https://ipm.ucanr.edu/home-and-landscape/mosquitoes/) — UC guide on cutting mosquitoes at home.
+
+**Links in this text — recreate each with the Link tool, do not paste them:**
+
+- "SFMosquito.org" → External link
+- "California West Nile virus info" → External link
+- "Report a dead bird to the State" → External link
+- "UC IPM Pest Notes: Mosquitoes" → External link
+
 ### Topics — \`topics\` [TYPE] — page not approved
 
 _topicTag is unmapped metadata — the stored values are Agency labels, not Topic chooser references. Do not paste one into this chooser._
@@ -3972,7 +3998,7 @@ _topicTag is unmapped metadata — the stored values are Agency labels, not Topi
 
 _This block publishes the destination page’s title and a link, and nothing else. Choose the page and type no description._
 
-1. Choose page: "Free mosquito education workshop" (\`mosquitoWorkshop\` → /sf.gov/mosquito-education-workshop)
+1. Choose page: "Free mosquito education workshop for youth" (\`mosquitoWorkshop\` → /sf.gov/mosquito-education-workshop)
 2. Choose page: "Report mosquitoes or standing water" (\`mosquitoReport\` → /sf.gov/report-mosquitoes-or-standing-water)
 
 ### Promote → For search engines — \`promote\` [TYPE] — page not approved
@@ -3990,12 +4016,6 @@ Mosquito Control Program | SF.gov
 **Meta description (\`search_description\`):**
 
 San Francisco mosquito control, catch-basin treatment, and how to report standing water or mosquito activity.
-
-## Unmapped — no documented Karl destination
-
-Nothing below has a field to be typed into.
-
-- \`sections.2.cards\` — This part of the section has no panel on Information pages.
 "
 `;
 
@@ -4147,7 +4167,7 @@ _This block publishes the destination page’s title and a link, and nothing els
 
 1. Choose page: "Mosquito Control Program" (\`mosquitoControl\` → /sf.gov/mosquito-control-program)
 2. Choose page: "What happens after you report a housing or pest problem" (\`afterReport\` → /sf.gov/what-happens-after-you-report-housing-pest-problem)
-3. Choose page: "Free mosquito education workshop" (\`mosquitoWorkshop\` → /sf.gov/mosquito-education-workshop)
+3. Choose page: "Free mosquito education workshop for youth" (\`mosquitoWorkshop\` → /sf.gov/mosquito-education-workshop)
 4. Choose page: "Learn what Healthy Housing and Vector Control can inspect" (\`scopeInfo\` → /sf.gov/learn-what-hhvc-can-inspect)
 
 ### Contact us — \`get_help\` [TYPE] — page not approved
@@ -4200,7 +4220,7 @@ Report biting mosquitoes or standing water where they breed in San Francisco, an
 `;
 
 exports[`transcript Markdown, every corpus page > mosquitoWorkshop 1`] = `
-"# Free mosquito education workshop — Karl transcript
+"# Free mosquito education workshop for youth — Karl transcript
 
 **Karl path:** New: Campaign → Content
 **Decision:** no review recorded
@@ -4214,7 +4234,7 @@ exports[`transcript Markdown, every corpus page > mosquitoWorkshop 1`] = `
 
 **Title:**
 
-Free mosquito education workshop
+Free mosquito education workshop for youth
 
 ### Primary agency — \`primary_agency\` [FLAG] — page not approved
 
@@ -4410,7 +4430,7 @@ sf.gov/mosquito-education-workshop
 
 **Title tag (\`seo_title\`):**
 
-Free mosquito education workshop | SF.gov
+Free mosquito education workshop for youth | SF.gov
 
 **Meta description (\`search_description\`):**
 
@@ -5805,7 +5825,7 @@ _A page chooser restricted to Agency pages. These entries name real SF.gov depar
 _This block publishes the destination page’s title and a link, and nothing else. Choose the page and type no description._
 
 1. Choose page: "Integrated pest management for property owners and managers" (\`ownerGuidance\` → /sf.gov/integrated-pest-management-for-property-owners-and-managers)
-2. Choose page: "Free IPM education workshop" (\`ipmEducation\` → /sf.gov/integrated-pest-management-education)
+2. Choose page: "Free integrated pest management workshop for residents" (\`ipmEducation\` → /sf.gov/integrated-pest-management-education)
 3. Choose page: "Healthy housing conditions" (\`healthyHousingTopic\` → /sf.gov/topics--healthy-housing-conditions)
 
 ### Promote → For search engines — \`promote\` [TYPE] — page not approved
@@ -6234,7 +6254,7 @@ _topicTag is unmapped metadata — the stored values are Agency labels, not Topi
 _This block publishes the destination page’s title and a link, and nothing else. Choose the page and type no description._
 
 1. Choose page: "Report rats or mice" (\`rodentsReport\` → /sf.gov/report-rats-or-mice)
-2. Choose page: "Free IPM education workshop" (\`ipmEducation\` → /sf.gov/integrated-pest-management-education)
+2. Choose page: "Free integrated pest management workshop for residents" (\`ipmEducation\` → /sf.gov/integrated-pest-management-education)
 3. Choose page: "Tenant rights when reporting housing conditions" (\`tenantRights\` → /sf.gov/tenant-rights-and-reporting-housing-conditions)
 4. Choose page: "Integrated pest management for property owners and managers" (\`ownerGuidance\` → /sf.gov/integrated-pest-management-for-property-owners-and-managers)
 

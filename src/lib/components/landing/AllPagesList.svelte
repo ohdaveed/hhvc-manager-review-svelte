@@ -204,12 +204,16 @@
 	 * the dead end the progress card's legend already avoids by the same rule.
 	 * The ACTIVE filter is kept even at zero, so a reviewer who filtered to
 	 * Approved and then un-approved its last page can still see, and leave,
-	 * the filter that is running. "Has notes" follows the same rule.
+	 * the filter that is running. "Has notes" follows the same rule. So does a
+	 * status EVERY page has: a chip that shows the same list as All -- Undecided
+	 * before the first decision -- filters nothing.
 	 */
 	function buildFilters(paths: string[], activeStatus: StatusFilter) {
 		const out: { value: StatusFilter; label: string }[] = [{ value: 'all', label: 'All' }];
 		for (const s of QUEUE_STATUS_ORDER) {
-			if (s === activeStatus || paths.some((p) => statusOf(p) === s)) {
+			const has = paths.some((p) => statusOf(p) === s);
+			const everyPage = has && paths.every((p) => statusOf(p) === s);
+			if (s === activeStatus || (has && !everyPage)) {
 				out.push({ value: s, label: STATUS_LABELS[s].label });
 			}
 		}

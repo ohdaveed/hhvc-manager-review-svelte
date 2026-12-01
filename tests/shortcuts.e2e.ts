@@ -32,19 +32,37 @@ test.beforeEach(async ({ page }) => {
 	await blur(page);
 });
 
-test('A, R, B and U record the decision, shown in the panel', async ({ page }) => {
+test('Shift+A, R, B and U record the decision, shown in the panel', async ({ page }) => {
 	for (const [key, label] of [
-		['a', 'Approved'],
-		['r', 'Needs revision'],
-		['b', 'Blocked']
+		['Shift+A', 'Approved'],
+		['Shift+R', 'Needs revision'],
+		['Shift+B', 'Blocked']
 	] as const) {
 		await page.keyboard.press(key);
 		await expect(chosen(page)).toHaveText(label);
 	}
 
 	// Undecided presses nothing: the control has three options, not four.
-	await page.keyboard.press('u');
+	await page.keyboard.press('Shift+U');
 	await expect(chosen(page)).toHaveCount(0);
+});
+
+// A bare letter used to decide: one stray key while showing a page recorded
+// "Blocked". Undo puts back what the decision replaced, not Undecided.
+test('a bare letter decides nothing, and Undo restores the previous decision', async ({ page }) => {
+	for (const k of ['a', 'r', 'b']) await page.keyboard.press(k);
+	await expectDecision(page, 'Undecided');
+
+	await page.keyboard.press('Shift+A');
+	await expectDecision(page, 'Approved');
+	await blur(page);
+	await page.keyboard.press('Shift+B');
+	await expectDecision(page, 'Blocked');
+
+	await page.getByTestId('decision-undo').click();
+	await expectDecision(page, 'Approved');
+	// An undo is not itself undoable: no ping-pong.
+	await expect(page.getByTestId('decision-undo')).toHaveCount(0);
 });
 
 test('typing, and keys meant for the browser, never record a decision', async ({ page }) => {
@@ -65,13 +83,13 @@ test('typing, and keys meant for the browser, never record a decision', async ({
 test('the keys work only while the decision is on screen', async ({ page }) => {
 	await page.getByRole('button', { name: 'Collapse review panel' }).click();
 	await blur(page);
-	await page.keyboard.press('a');
+	await page.keyboard.press('Shift+A');
 	// Collapsed, the toolbar carries the decision.
 	await expect(page.getByTestId('toolbar-status')).toHaveText('Undecided');
 
 	await page.getByRole('button', { name: 'Expand review panel' }).click();
 	await blur(page);
-	await page.keyboard.press('a');
+	await page.keyboard.press('Shift+A');
 	await expectDecision(page, 'Approved');
 });
 
@@ -83,7 +101,7 @@ test('the keys can be turned off, and stay off after a reload', async ({ page })
 	await keys.uncheck();
 	await page.keyboard.press('Escape');
 	await blur(page);
-	for (const k of ['a', ']', 'k', 'e']) await page.keyboard.press(k);
+	for (const k of ['Shift+A', ']', 'k', 'e']) await page.keyboard.press(k);
 	await expectDecision(page, 'Undecided');
 	await expect(page).toHaveURL(new RegExp(`${PAGE}$`));
 	await expect(page.getByTestId('mode-switch').locator('[aria-current="page"]')).toHaveText(

@@ -4,7 +4,7 @@
 	import SiteHeader from '#lib/components/sfgov/SiteHeader.svelte';
 	import { setMockupReadonly } from '#lib/components/mockupReadonly.ts';
 	import { setOutlineContext } from '#lib/karl/outlineContext.ts';
-	import { outlineSummary, type PagePlacements } from '#lib/karl/placement.ts';
+	import { PLACEMENT_LABELS, outlineSummary, type PagePlacements } from '#lib/karl/placement.ts';
 	import {
 		clipboardHtmlOf,
 		isFormatted,
@@ -318,8 +318,16 @@
 			<div class="bp-col-head">
 				<p id="bp-karl-title" class="bp-col-title">How it’s built in Karl</p>
 				<p class="bp-col-meta">
-					{placements.type} page{#if fixCount}
-						· <strong class="bp-fix-count">{fixCount} to fix</strong>{/if}
+					<!-- `&nbsp;` holds the space before the dot: Svelte trims whitespace at
+					     the start of a block, which printed "Campaign page· 2 to fix".
+					     The count says what the Karl tab and chips say ("needs a fix"). -->
+					{placements.type} page{#if fixCount}&nbsp;·
+						<strong class="bp-fix-count"
+							>{fixCount}
+							{fixCount === 1
+								? PLACEMENT_LABELS['needs-fix'].counted[0]
+								: PLACEMENT_LABELS['needs-fix'].counted[1]}</strong
+						>{/if}
 				</p>
 			</div>
 
@@ -332,9 +340,31 @@
 			<p class="bp-summary"><strong>On the mockup:</strong> {outlineSummary(placements)}</p>
 
 			{#if placements.url}
+				<!-- The page's own URL when the mockup names a plain one, so the builder
+				     copies it instead of working it out from "sf.gov/[slug]" (critique,
+				     2026-12-01). A slug with "--" flattens a nested path and is not a
+				     URL anyone types, so those pages keep only the pattern. -->
+				{@const own =
+					typeof page.slug === 'string' &&
+					/^sf\.gov\/[a-z0-9-]+$/.test(page.slug) &&
+					!page.slug.includes('--')
+						? page.slug
+						: null}
 				<p class="bp-url">
 					<strong>URL:</strong>
-					{placements.url.pattern}
+					{#if own}
+						<code class="bp-url-value">{own}</code>
+						<button
+							type="button"
+							class="bp-url-copy"
+							data-testid="copy-page-url"
+							onclick={() => copyValue('page-url', 'URL', own)}
+							>{copied === 'page-url' ? 'Copied' : 'Copy'}<span class="sr-only"> URL</span></button
+						>
+						<span class="bp-url-note">Karl’s pattern: {placements.url.pattern}</span>
+					{:else}
+						{placements.url.pattern}
+					{/if}
 					{#if placements.url.status === 'unconfirmed'}
 						<span class="bp-url-note">— Karl’s own pages disagree on this pattern.</span>
 					{/if}

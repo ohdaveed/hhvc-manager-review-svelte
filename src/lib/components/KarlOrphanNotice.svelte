@@ -56,8 +56,11 @@
 		gap: 8px;
 		margin: 0 0 8px;
 		padding: 8px 10px;
-		border-left: 3px solid #f2c94c;
-		border-radius: 0 4px 4px 0;
+		/* A tinted box with the needs-fix outline's own dashed edge, the Karl
+		   chip's treatment, in place of a one-sided yellow bar that matched no
+		   other needs-fix mark (critique, 2026-12-01). */
+		border: 1px dashed #8a5a00;
+		border-radius: 4px;
 		background: #fff7e6;
 	}
 

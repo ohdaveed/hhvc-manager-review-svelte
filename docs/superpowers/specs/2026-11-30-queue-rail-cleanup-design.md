@@ -71,6 +71,10 @@ orders pages.
 | "Reorder" mode toggle            | Cleanest rows, but an extra click and a mode to explain                | No                      |
 | Remove reordering                | Simplest, but drops a feature in use                                   | No                      |
 
+Filter chips: two standalone `Toggle`s rather than the `toggle-group` this
+spec first named — the two filters are independent on/off switches, and a
+group's single shared value does not model that (decided during build).
+
 Page-type label: match the page badge (user's choice) rather than keep the
 corpus type names.
 
