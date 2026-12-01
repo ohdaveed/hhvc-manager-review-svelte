@@ -72,13 +72,13 @@ export const inspectionsAnnual = {
 			]
 		},
 		{
-			heading: 'Related pages',
-			karl: 'FLAG — no Karl home yet: Report has no Related field, and the live form has none. Report is not linked automatically from anything, so a route in has to be placed by hand; one option is body links in a Report Content → Title and text block, which would make these cards authored. Card class stays undecided until that placement is chosen.',
+			heading: 'More Healthy Housing resources',
+			karl: 'Report Content → Title and text block: Title = this heading, Text = the bulleted list of internal links (Report has no Related panel in Karl; resolves D3 Row 14).',
 			kind: 'body',
-			cards: [
-				{ title: 'Health Code Article 11 in plain language', target: 'article11Guide' },
-				{ title: 'Find complaints and inspection records', target: 'findRecords' },
-				{ title: 'Learn what Healthy Housing and Vector Control can inspect', target: 'scopeInfo' }
+			bullets: [
+				'[Health Code Article 11 in plain language](article11Guide)',
+				'[Find complaints and inspection records](findRecords)',
+				'[Learn what Healthy Housing and Vector Control can inspect](scopeInfo)'
 			]
 		}
 	],

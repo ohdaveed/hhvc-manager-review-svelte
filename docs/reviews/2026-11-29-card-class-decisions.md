@@ -1,7 +1,12 @@
 # Card class for the 14 undecided card sections (D3), 2026-11-29
 
 **Approved and applied 2026-11-29**, all 12 as suggested. Findings C and D are
-fixed in the Karl notes, and A was done on 2026-11-30; B, E and F are still open. Changing a `cardClass`
+fixed in the Karl notes, and A was done on 2026-11-30. **Findings B, D (Row 14), E, and F
+resolved 2026-11-30:** both undecided card sections (Row 11 `mosquito-control-program` and
+Row 14 `report/healthy-housing-inspections-annual-summary`) were folded into authored body
+links in Title and text blocks (0 `undecided` card sections remain), the fee-schedule PDF
+link was unified to the newer Sept 2025 upload, and `"16 Steps to a Healthy Home"` was
+retitled `"15 Steps to a Healthy Home"` to match the linked document. Changing a `cardClass`
 moves no `content_hash`, so no `corpus:lock` was needed.
 
 Applying the classes turned up a transcript bug. For an `inherits` or

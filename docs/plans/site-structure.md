@@ -31,7 +31,7 @@ changed pages, CI green. Merging publishes production on Netlify — ask first.
 - [x] ~~Notice of Violation: `stepCorrectViolation` is the spine; fold in `tenantNoticeSteps`~~ — **decided 2026-11-26: don't fold** (owner vs tenant readers); the two pages already link each other
 - [x] Records: merge `findViolations` into `findRecords`; `recordsHub` routes by building type — #212 (`1a5ad3f`)
 - [x] One canonical "what happens after you report" page (`afterReport`) — closed 2026-11-26: #210 made it so
-- [ ] Merge the two workshop campaigns — **open: needs HHVC** (one program with one sign-up → merge; two → retitle by pest)
+- [x] Merge the two workshop campaigns — **ruled 2026-11-30: kept separate and retitled clearly by pest** (`Free mosquito education workshop for youth`, `Free integrated pest management workshop for residents`).
 
 ## PR 4 — Consistent slugs and keys (touches the database)
 
