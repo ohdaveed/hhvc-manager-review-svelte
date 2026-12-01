@@ -28,6 +28,10 @@ import { unsavedChange } from '../src/lib/review/unsavedChange.svelte';
 import { hashTextBrowser } from '../src/lib/corpus/hashBrowser';
 import { editsStore, pagesStore, type ReviewPage } from '#lib/stores/reviewState.ts';
 
+/** No save button of any kind: the bar is gone while there is nothing to save. */
+const noSaveButton = () =>
+	screen.queryByRole('button', { name: /^Save \d|No changes to save/ }) === null;
+
 /** Any edit anchor: sha256 hex of the field's base copy (ADR 0001). */
 const ANCHOR = expect.stringMatching(/^[0-9a-f]{64}$/);
 
@@ -151,10 +155,9 @@ describe('FieldsPanel', () => {
 		};
 		render(FieldsPanel, { props: { pageData: page } });
 
-		// Two fields selected, two suggestions, none decided.
-		expect(
-			screen.getByRole('button', { name: 'No changes to save' }).hasAttribute('disabled')
-		).toBe(true);
+		// Two fields selected, two suggestions, none decided: nothing to save, so
+		// no save bar. A disabled "No changes to save" bar took 57px for nothing.
+		expect(noSaveButton()).toBe(true);
 
 		await fireEvent.click(screen.getAllByRole('button', { name: 'Accept' })[0]);
 
@@ -312,10 +315,7 @@ describe('FieldsPanel', () => {
 		// reach a state there used to be no way out of: with nothing pending, the
 		// per-card buttons were gone and `decideAll` only ever touched pending.
 		await fireEvent.click(screen.getByRole('button', { name: 'Undo all' }));
-		expect(await screen.findByRole('button', { name: 'No changes to save' })).toHaveProperty(
-			'disabled',
-			true
-		);
+		await vi.waitFor(() => expect(noSaveButton()).toBe(true));
 		expect(Object.values(pageStore.suggestions).every((s) => s.status === 'pending')).toBe(true);
 		// Undo takes the rewrite back off the mockup, and nothing was recorded.
 		expect(page.title).toBe('About vector control');
@@ -325,10 +325,7 @@ describe('FieldsPanel', () => {
 		await fireEvent.click(screen.getAllByRole('button', { name: 'Accept' })[0]);
 		await screen.findByRole('button', { name: 'Save 1 change' });
 		await fireEvent.click(screen.getByRole('button', { name: 'Undo accepting this rewrite' }));
-		expect(await screen.findByRole('button', { name: 'No changes to save' })).toHaveProperty(
-			'disabled',
-			true
-		);
+		await vi.waitFor(() => expect(noSaveButton()).toBe(true));
 		expect(page.title).toBe('About vector control');
 	});
 
