@@ -3,6 +3,7 @@
 	import ArrowRight from '@lucide/svelte/icons/arrow-right';
 	import ChartColumn from '@lucide/svelte/icons/chart-column';
 	import Download from '@lucide/svelte/icons/download';
+	import Ellipsis from '@lucide/svelte/icons/ellipsis';
 	import Sparkles from '@lucide/svelte/icons/sparkles';
 	import { resolve } from '$app/paths';
 	import { reviewHrefFor } from '#lib/corpus/draftPath.ts';
@@ -51,8 +52,43 @@
 	// Below 1025px that panel is a sheet, opened here as the toolbar's
 	// "Edit with AI" opens it.
 	function openTool(request: () => void) {
+		closeMenu();
 		if (!window.matchMedia('(min-width: 1025px)').matches) pageStore.openSheet('panel');
 		request();
+	}
+
+	// At 640px and below the three actions are a popover under the More
+	// actions button: the mechanics of ToolbarMoreMenu, without its contents.
+	let menuOpen = $state(false);
+
+	function placeMenu(event: ToggleEvent) {
+		menuOpen = event.newState === 'open';
+		if (!menuOpen) return;
+		// Anchored by the <style> below where supported; placed by hand
+		// elsewhere (Firefox).
+		if (CSS.supports('position-area: block-end')) return;
+		const menu = event.currentTarget as HTMLElement;
+		const opener = document.getElementById('bpMoreButton')?.getBoundingClientRect();
+		if (!opener) return;
+		menu.style.inset = 'auto';
+		menu.style.margin = '0';
+		menu.style.top = `${opener.bottom + 6}px`;
+		menu.style.right = `${Math.max(8, window.innerWidth - opener.right)}px`;
+	}
+
+	// Close the menu before an action runs. Above 640px the actions are a
+	// plain row and the popover is never open, so this does nothing.
+	function closeMenu(): boolean {
+		const menu = document.getElementById('bpActions');
+		if (!menu?.matches(':popover-open')) return false;
+		menu.hidePopover();
+		return true;
+	}
+
+	function handleExport() {
+		const fromMenu = closeMenu();
+		onExport();
+		if (fromMenu) document.getElementById('bpMoreButton')?.focus();
 	}
 </script>
 
@@ -103,6 +139,18 @@
 		{:else}
 			<span class="bp-step" data-off aria-hidden="true"><ArrowRight class="size-4" /></span>
 		{/if}
+		<button
+			id="bpMoreButton"
+			type="button"
+			class="bp-step bp-more"
+			aria-label="More actions"
+			aria-haspopup="menu"
+			aria-expanded={menuOpen}
+			title="Edit with AI, Analysis and export"
+			popovertarget="bpActions"
+		>
+			<Ellipsis class="size-4" aria-hidden="true" />
+		</button>
 	</div>
 
 	<div class="bp-progress">
@@ -116,7 +164,8 @@
 			></span>
 		</span>
 	</div>
-	<div class="bp-tools">
+	<!-- Rendered once: a row above 640px, the More actions popover below. -->
+	<div id="bpActions" class="bp-actions" popover ontoggle={placeMenu}>
 		<button
 			type="button"
 			class="bp-tool"
@@ -141,11 +190,11 @@
 			Analysis
 			<ArrowRight class="size-4" aria-hidden="true" />
 		</button>
+		<button type="button" class="bp-tool" onclick={handleExport}>
+			<Download class="size-4" aria-hidden="true" />
+			Export review data
+		</button>
 	</div>
-	<button type="button" class="bp-tool" onclick={onExport}>
-		<Download class="size-4" aria-hidden="true" />
-		Export review data
-	</button>
 </header>
 
 {#if !approved}
@@ -197,9 +246,20 @@
 		color: var(--color-sfds-black);
 	}
 
-	a.bp-step:hover {
+	a.bp-step:hover,
+	.bp-more:hover {
 		border-color: var(--color-sfds-action);
 		color: var(--color-sfds-action);
+	}
+
+	.bp-more {
+		display: none;
+		cursor: pointer;
+	}
+
+	.bp-more:focus-visible {
+		outline: 2px solid var(--color-sfds-black);
+		outline-offset: 1px;
 	}
 
 	.bp-step[data-off] {
@@ -250,10 +310,21 @@
 		transition: width 0.2s;
 	}
 
-	.bp-tools {
+	/* Above 640px the popover is a plain row: undo the UA popover box. */
+	.bp-actions {
 		flex: none;
 		display: flex;
 		gap: 8px;
+		position: static;
+		inset: auto;
+		width: auto;
+		height: auto;
+		margin: 0;
+		padding: 0;
+		border: 0;
+		background: none;
+		color: inherit;
+		overflow: visible;
 	}
 
 	.bp-tool {
@@ -279,6 +350,49 @@
 	.bp-tool:focus-visible {
 		outline: 2px solid var(--color-sfds-black);
 		outline-offset: 1px;
+	}
+
+	#bpMoreButton {
+		anchor-name: --bp-more;
+	}
+
+	@media (max-width: 640px) {
+		.bp-more {
+			display: inline-flex;
+		}
+
+		.bp-actions {
+			position: fixed;
+			flex-direction: column;
+			min-width: 14rem;
+			padding: 6px;
+			border: 1px solid var(--border);
+			border-radius: 6px;
+			background: var(--background);
+			box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+		}
+
+		.bp-actions:not(:popover-open) {
+			display: none;
+		}
+
+		.bp-actions .bp-tool {
+			justify-content: flex-start;
+			border-color: transparent;
+		}
+
+		/* Anchored where supported, gated because without support
+		   `inset: auto` strands a popover at (0, 0). */
+		@supports (position-area: block-end) {
+			.bp-actions {
+				position-anchor: --bp-more;
+				position-area: block-end span-inline-start;
+				position-try-fallbacks: flip-inline;
+				inset: auto;
+				margin: 0;
+				margin-block-start: 6px;
+			}
+		}
 	}
 
 	.bp-approval {

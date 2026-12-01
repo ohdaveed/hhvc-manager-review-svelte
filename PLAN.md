@@ -46,14 +46,15 @@ Files: `src/lib/components/workspace/BlueprintHeader.svelte`, `tests/karlBluepri
 
 Files: `src/lib/components/workspace/BlueprintHeader.svelte`, `tests/karlBlueprint.e2e.ts`
 
-- [ ] **Step 1: Write failing e2e tests** at 375×812:
+- [x] **Step 1: Write failing e2e tests** at 375×812:
   - The `.bp-header` height is **≤ 170px** (221 now: losing the tools row saves about 52px).
   - A "More actions" button (44×44) opens a menu with all three actions. Choosing "Analysis, in review" from it leaves Build in Karl with "Reading level" visible. Choosing "Export review data" returns focus to the "More actions" button.
   - The existing test "Analysis opens the review sheet on a narrow window" (390px) is updated to open the menu first. Record that change in the commit body.
-- [ ] **Step 2: Run** the Task 1 step-2 command. Expect the new tests to FAIL.
-- [ ] **Step 3: Implement.** Render the three actions once, inside a `.bp-actions` wrapper. Above 640px it is an inline flex row, as now. At 640px and below (`@media (max-width: 640px)`), a "More actions" button (`Ellipsis`, `popovertarget`) sits at the end of `.bp-stepper`, and `.bp-actions` becomes its `popover`, anchored with `anchor-name` / `position-anchor` / `position-area: block-end span-inline-start`. Add the `placeMore`-style fallback behind `CSS.supports('position-area: block-end')`. Hide the trigger above 640px. Close the popover (`hidePopover()`) before each action runs. Do not render the actions twice, because duplicate `data-testid`s would make the existing locators ambiguous.
-- [ ] **Step 4: Run** the step-2 command plus `tests/accessibility.e2e.ts`. Expect PASS, with axe clean at 375.
-- [ ] **Step 5: Commit** `fix(blueprint): fold the header actions into one menu on a phone`
+- [x] **Step 2: Run** the Task 1 step-2 command. Expect the new tests to FAIL.
+- [x] **Step 3: Implement.** Render the three actions once, inside a `.bp-actions` wrapper. Above 640px it is an inline flex row, as now. At 640px and below (`@media (max-width: 640px)`), a "More actions" button (`Ellipsis`, `popovertarget`) sits at the end of `.bp-stepper`, and `.bp-actions` becomes its `popover`, anchored with `anchor-name` / `position-anchor` / `position-area: block-end span-inline-start`. Add the `placeMore`-style fallback behind `CSS.supports('position-area: block-end')`. Hide the trigger above 640px. Close the popover (`hidePopover()`) before each action runs. Do not render the actions twice, because duplicate `data-testid`s would make the existing locators ambiguous.
+- [x] **Step 4: Run** the step-2 command plus `tests/accessibility.e2e.ts`. Expect PASS, with axe clean at 375.
+- [x] **Step 5: Commit** `fix(blueprint): fold the header actions into one menu on a phone`
+  - _Measured:_ `.bp-header` is 164.5px at 375×812 (276.5px before this task: Task 2's full-size Export had wrapped onto a row of its own, so the starting point was higher than the 221 above).
 
 ### Task 4: Verify and ship
 

@@ -478,7 +478,54 @@ test.describe('Blueprint', () => {
 			.getByRole('navigation', { name: 'Mode' })
 			.getByRole('button', { name: 'Build in Karl' })
 			.click();
+		// At this width the header actions are in the More actions menu.
+		await page.getByRole('button', { name: 'More actions' }).click();
 		await page.getByTestId('bp-analysis').click();
+		await expect(page.getByRole('heading', { name: 'Reading level', level: 2 })).toBeVisible();
+	});
+
+	const openBlueprintOnPhone = async (page: Page) => {
+		await page.setViewportSize({ width: 375, height: 812 });
+		await gotoSignedIn(page, '/review/report-rats-or-mice');
+		await page
+			.getByRole('navigation', { name: 'Mode' })
+			.getByRole('button', { name: 'Build in Karl' })
+			.click();
+		await expect(page.getByRole('heading', { name: 'Build in Karl', level: 2 })).toBeVisible();
+	};
+
+	test('on a phone the header actions fold into one menu', async ({ page }) => {
+		await openBlueprintOnPhone(page);
+		const header = await page.locator('.bp-header').boundingBox();
+		console.log(`.bp-header height at 375x812: ${header?.height}px`);
+		expect(header?.height).toBeLessThanOrEqual(170);
+
+		const more = page.getByRole('button', { name: 'More actions' });
+		const box = await more.boundingBox();
+		expect(box?.width).toBeGreaterThanOrEqual(44);
+		expect(box?.height).toBeGreaterThanOrEqual(44);
+		await expect(page.getByRole('button', { name: 'Analysis, in review' })).toBeHidden();
+
+		await more.click();
+		await expect(page.getByRole('button', { name: 'Edit with AI, in review' })).toBeVisible();
+		await expect(page.getByRole('button', { name: 'Analysis, in review' })).toBeVisible();
+		const exp = page.getByRole('button', { name: 'Export review data' });
+		await expect(exp).toBeVisible();
+		await noViolations(page);
+		await shootViewport(page, 'karl-blueprint-more-actions-375');
+
+		await exp.click();
+		await expect(exp).toBeHidden();
+		await expect(more).toBeFocused();
+	});
+
+	test('on a phone, Analysis from the menu leaves the view at the reading level', async ({
+		page
+	}) => {
+		await openBlueprintOnPhone(page);
+		await page.getByRole('button', { name: 'More actions' }).click();
+		await page.getByRole('button', { name: 'Analysis, in review' }).click();
+		await expect(page.getByRole('heading', { name: 'Build in Karl', level: 2 })).toHaveCount(0);
 		await expect(page.getByRole('heading', { name: 'Reading level', level: 2 })).toBeVisible();
 	});
 
