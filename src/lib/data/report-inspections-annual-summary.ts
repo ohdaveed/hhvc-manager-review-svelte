@@ -73,7 +73,7 @@ export const inspectionsAnnual = {
 		},
 		{
 			heading: 'More Healthy Housing resources',
-			karl: 'Report Content → Title and text block: Title = this heading, Text = the bulleted list of internal links (Report has no Related panel in Karl; resolves D3 Row 14).',
+			karl: 'Report Content → Body block: use Heading 2 for this heading, followed by the bulleted list of internal links in rich text (Report has no Related panel in Karl; resolves D3 Row 14).',
 			kind: 'body',
 			bullets: [
 				'[Health Code Article 11 in plain language](article11Guide)',
