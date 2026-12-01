@@ -24,6 +24,7 @@ stacked on `feat/toolbar-tooltips` (PR #353).
       radii in Blueprint/Walkthrough CSS moved onto tokens; `.karl-orphan` side bar replaced
       with the documented `karl-needs-fix` treatment; 11px Analysis pill to 12px.
 - [ ] **verify** — ratchets, unit suite and build pass; PR open; CI green.
+      Local gates green and PR #356 open (stacked on #353); waiting on CI.
 
 ## Decisions and notes
 
