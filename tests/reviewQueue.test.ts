@@ -113,6 +113,10 @@ describe('ReviewQueue', () => {
 		expect(screen.queryByRole('region', { name: 'Review progress' })).toBeNull();
 		expect(screen.queryByText(/decided/)).toBeNull();
 		expect(screen.queryByText('Undecided')).toBeNull();
+		// Ready for Karl is about decisions, which signed out there are none of;
+		// the Proposed chip is about the corpus, so it stays.
+		expect(screen.queryByRole('button', { name: 'Ready for Karl' })).toBeNull();
+		expect(screen.getByRole('button', { name: 'Proposed' })).toBeTruthy();
 	});
 
 	it('filters the signed-out corpus list', async () => {
@@ -439,7 +443,7 @@ describe('ReviewQueue', () => {
 	// narrows every list the queue renders: reviewed rows, corpus pages with no
 	// row (proposed pages are the likeliest to lack one), and the signed-out list.
 	describe('Proposed pages only', () => {
-		const toggle = () => screen.getByRole('checkbox', { name: 'Proposed pages only' });
+		const toggle = () => screen.getByRole('button', { name: 'Proposed' });
 		const hrefs = () => screen.getAllByRole('link').map((a) => a.getAttribute('href'));
 
 		beforeEach(() => {
@@ -469,11 +473,12 @@ describe('ReviewQueue', () => {
 
 		it('is off by default, and on lists only proposed pages, reviewed or not', async () => {
 			render(ReviewQueue);
-			expect((toggle() as HTMLInputElement).checked).toBe(false);
+			expect(toggle().getAttribute('aria-pressed')).toBe('false');
 			expect(hrefs()).toContain('/review/topic-x--report');
 
 			await fireEvent.click(toggle());
 
+			expect(toggle().getAttribute('aria-pressed')).toBe('true');
 			expect(hrefs()).toEqual(['/review/topic-x--idea', '/review/topic-x--unrowed']);
 			// Progress still describes the whole review, not the filtered rows.
 			expect(screen.getByText(/of 4 decided/)).toBeTruthy();

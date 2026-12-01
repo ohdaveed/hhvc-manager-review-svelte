@@ -58,7 +58,7 @@
 			<Button
 				variant="outline"
 				size="icon"
-				class="size-10 flex-none max-lg:size-11"
+				class="size-8 flex-none max-lg:size-11"
 				title={isSheetOpen ? 'Close queue' : 'Collapse queue'}
 				aria-label={isSheetOpen ? 'Close queue' : 'Collapse queue'}
 				onclick={onCollapseOrClose}

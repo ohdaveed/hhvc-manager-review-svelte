@@ -47,7 +47,7 @@
 				<Button
 					variant="outline"
 					size="icon"
-					class="size-10"
+					class="size-8"
 					title="Expand review panel"
 					aria-label="Expand review panel"
 					onclick={onExpand}
