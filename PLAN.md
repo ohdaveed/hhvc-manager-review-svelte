@@ -4,7 +4,7 @@
 
 Branch `fix/rail-followups`, **stacked on `feat/queue-rail-cleanup` (PR #347)**. Every rail file here was changed by #347. Open this PR against `feat/queue-rail-cleanup` while #347 is open, and retarget it to `main` once #347 merges. A stacked PR merges through `PUT …/pulls/{n}/merge-async`, not `gh pr merge` (see CLAUDE.md → Branch protection). Replaces the queue-rail PLAN.md; that one is in #347's history.
 
-**Carried over, still open:** two production operations wait on prod approval: the D5 sync-checks re-run, and the Task 6 inherited-card edits count (see `git show 21eb055:PLAN.md`).
+**Carried over (closed 2026-12-01):** both production operations completed against `kiynekyzqxneepjipqhg.supabase.co` (review `22222222-2222-2222-2222-222222222222`): D5 `scripts/sync-checks.ts` re-run synced all 41 corpus pages cleanly (`withReadingLevel: 0`, `withLinkTargets: 41`), and the read-only Task 6 inherited-card edits count found `0` inherited-card edits out of `5` total `edits` rows (`4` distinct page/field pairs; original context in `git show 21eb055:PLAN.md`).
 
 **Goal:** Close the five minor findings from #347's final review, and investigate and fix the two workspace bugs seen while building it.
 
