@@ -177,7 +177,9 @@ test('no WCAG 2.1 AA violations on the signed-in landing page', async ({ page })
 
 	// One badge of every status the fixture records -- it carries all four on
 	// purpose -- so every badge colour pair is in the page axe measures.
-	for (const label of ['Undecided', 'Approved', 'Needs revision', 'Blocked']) {
+	// Undecided is not among them: its decision cell is blank by design
+	// (2026-12-01), so it has no colour pair in the list to measure.
+	for (const label of ['Approved', 'Needs revision', 'Blocked']) {
 		await expect(page.getByText(label, { exact: true }).first()).toBeVisible();
 	}
 

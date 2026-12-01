@@ -93,7 +93,7 @@
 							</span>
 							{#if analysis.target !== null}
 								<span
-									class="inline-flex items-center rounded-full px-2.5 py-0.5 text-[0.6875rem] font-semibold {analysis.targetStatus ===
+									class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold {analysis.targetStatus ===
 									'pass'
 										? 'bg-sfds-green-l1 text-sfds-green'
 										: 'bg-sfds-amber-l1 text-sfds-amber'}"
@@ -104,7 +104,7 @@
 								</span>
 							{:else}
 								<span
-									class="inline-flex items-center rounded-full bg-muted px-2.5 py-0.5 text-[0.6875rem] font-semibold text-sfds-slate-l3"
+									class="inline-flex items-center rounded-full bg-muted px-2.5 py-0.5 text-xs font-semibold text-sfds-slate-l3"
 								>
 									SF.gov guideline: Grade {SFGOV_READING_GUIDELINE}
 								</span>
@@ -156,7 +156,7 @@
 								<li class="px-4 py-3">
 									<div class="flex flex-wrap items-center gap-2">
 										<span
-											class="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[0.6875rem] font-semibold {finding.severity ===
+											class="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold {finding.severity ===
 											'error'
 												? 'bg-sfds-amber-l1 text-sfds-amber'
 												: 'bg-muted text-sfds-slate-l3'}"

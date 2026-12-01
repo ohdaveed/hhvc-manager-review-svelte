@@ -326,6 +326,23 @@ describe('ReviewPanel', () => {
 		await vi.advanceTimersByTimeAsync(0);
 		expect(saveStatus).toHaveBeenCalledWith('row-1', 'approved');
 	});
+
+	// The footer used to say "save or discard before deciding" and leave the
+	// buttons live, so a decision could land over copy that was never saved.
+	it('locks the decision while the page has unsaved changes, and says why', () => {
+		pageStore.unsavedChanges = {
+			[`${PATH}::title`]: { pageId: PATH, fieldId: 'title', original: 'About', value: 'About us' }
+		};
+		try {
+			render(ReviewPanel, { pageData: { id: PATH } });
+			for (const r of screen.getAllByRole('radio') as HTMLButtonElement[]) {
+				expect(r.disabled).toBe(true);
+			}
+			expect(screen.getByText(/save or discard your change first/)).toBeTruthy();
+		} finally {
+			pageStore.unsavedChanges = {};
+		}
+	});
 });
 
 describe('ReviewPanel after a decision', () => {

@@ -120,8 +120,8 @@
 		<span class="flex flex-col gap-0.5">
 			<span class="font-medium">Keyboard shortcuts</span>
 			<span id="shortcut-keys-help" class="text-xs text-sfds-slate-l3">
-				A approved · R needs revision · B blocked · U undecided · ] next undecided · \ queue · E
-				edit with AI · K build in Karl · O Karl overlay
+				Shift+A approved · Shift+R needs revision · Shift+B blocked · Shift+U undecided · ] next
+				undecided · \ queue · E edit with AI · K build in Karl · O Karl overlay
 			</span>
 		</span>
 	</label>

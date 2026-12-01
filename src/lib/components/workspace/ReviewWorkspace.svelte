@@ -306,5 +306,6 @@
 			}
 		}}
 		onWriteFeedback={writeFeedback}
+		onShowKarl={activeTab === 'karl' ? undefined : () => (activeTab = 'karl')}
 	/>
 </Tabs.Root>

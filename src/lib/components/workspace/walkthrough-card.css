@@ -7,7 +7,7 @@
 	height: 22px;
 	flex: none;
 	border-radius: 999px;
-	border: 1px solid #c2c2c2;
+	border: 1px solid var(--sfds-color-grey-l3);
 	font-size: 0.75rem;
 	font-weight: 700;
 	color: var(--color-sfds-slate-l3);
@@ -20,8 +20,8 @@
 }
 
 .walkthrough-card .numeral-blocking {
-	background: #c0392b;
-	border-color: #c0392b;
+	background: var(--color-sfds-red);
+	border-color: var(--color-sfds-red);
 	color: #ffffff;
 }
 
@@ -38,7 +38,7 @@
 }
 
 .step-card-blocking {
-	border-color: #c0392b;
+	border-color: var(--color-sfds-red);
 	background: #fff1f0;
 }
 
@@ -103,7 +103,7 @@
 
 .step-card .gap-blocking {
 	background: #fff1f0;
-	border-left: 4px solid #c0392b;
+	border-left: 4px solid var(--color-sfds-red);
 }
 
 .step-card .gap-advisory {
@@ -134,7 +134,7 @@
 }
 
 .choices {
-	border: 1px solid #c2c2c2;
+	border: 1px solid var(--sfds-color-grey-l3);
 	border-radius: 4px;
 	padding: 10px;
 	margin-bottom: 8px;
@@ -165,7 +165,7 @@
 	min-height: 26px;
 	padding: 4px 12px;
 	border-radius: 13px;
-	border: 1px solid #c2c2c2;
+	border: 1px solid var(--sfds-color-grey-l3);
 	font-size: 0.75rem;
 	line-height: 1.0625rem;
 }
@@ -178,7 +178,7 @@
 }
 
 .links {
-	border: 1px solid #c2c2c2;
+	border: 1px solid var(--sfds-color-grey-l3);
 	border-radius: 4px;
 	padding: 10px;
 	margin-bottom: 8px;
@@ -337,7 +337,7 @@
 	flex: none;
 	height: 34px;
 	padding: 0 12px;
-	border: 1px solid #c2c2c2;
+	border: 1px solid var(--sfds-color-grey-l3);
 	border-radius: 6px;
 	background: #ffffff;
 	font-size: 0.8125rem;
