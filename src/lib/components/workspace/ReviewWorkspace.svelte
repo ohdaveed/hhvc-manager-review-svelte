@@ -2,7 +2,7 @@
 	import * as Tabs from '#lib/components/ui/tabs/index.js';
 	import * as ToggleGroup from '#lib/components/ui/toggle-group/index.js';
 	import { Button } from '#lib/components/ui/button/index.js';
-	import { ChevronsRight } from '@lucide/svelte';
+	import { PanelRightClose } from '@lucide/svelte';
 	import { tick, untrack } from 'svelte';
 	import DecisionFooter from './DecisionFooter.svelte';
 	import NotesPanel from './NotesPanel.svelte';
@@ -208,12 +208,12 @@
 				<Button
 					variant="outline"
 					size="icon"
-					class="size-7 flex-none max-lg:size-11"
+					class="size-10 flex-none max-lg:size-11"
 					title={collapseLabel}
 					aria-label={collapseLabel}
 					onclick={onCollapse}
 				>
-					<ChevronsRight class="size-3.5" />
+					<PanelRightClose class="size-4" />
 				</Button>
 			{/if}
 		</div>
