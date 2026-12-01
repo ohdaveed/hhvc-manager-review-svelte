@@ -86,6 +86,11 @@ describe('ReviewWorkspace', () => {
 		expect(screen.getByRole('heading', { name: 'Karl readiness' })).toBeTruthy();
 		await fireEvent.click(screen.getByRole('button', { name: 'Show on page: Title / H1' }));
 		expect(pageStore.highlight).toMatchObject({ kind: 'field', target: 'title' });
+
+		// A long label wraps instead of losing its end to an ellipsis.
+		for (const item of screen.getAllByRole('listitem')) {
+			expect(item.querySelector('.truncate')).toBeNull();
+		}
 		await rerender({ pageData: FIRST });
 	});
 });
