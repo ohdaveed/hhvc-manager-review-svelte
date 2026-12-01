@@ -212,8 +212,7 @@ test.describe('Karl outline', () => {
 		await expect(
 			page.getByRole('button', { name: /^(Start|Resume) the Karl walkthrough$/ })
 		).toBeVisible();
-		await page.getByRole('tab', { name: /^Fix/ }).click();
-		await page.getByRole('radio', { name: /Fields/ }).click();
+		await page.getByRole('tab', { name: /^Edit/ }).click();
 		await expect(page.getByRole('switch', { name: 'Show Karl fields' })).toHaveCount(0);
 		await expect(page.locator('[data-karl-status]')).toHaveCount(0);
 	});

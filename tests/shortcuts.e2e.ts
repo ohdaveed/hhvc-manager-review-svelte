@@ -12,7 +12,7 @@ import { gotoSignedIn } from './signedIn';
 // Undecided in the stub, and first in its section, so there is a next page.
 const PAGE = '/review/report-garbage-clutter-or-overgrown-plants';
 
-// Scoped to the pinned decision: the Fix tab's tool switch is a radio group too.
+// Scoped to the pinned decision: the panel's tabs are not radios, but keep the scope.
 const chosen = (page: Page) =>
 	page.locator('#reviewPanel footer [role="radio"][aria-checked="true"]');
 /** The decision as the panel shows it: Undecided presses none of the three. */
@@ -137,14 +137,11 @@ test('O turns the Karl overlay on and off, as the toolbar toggle does', async ({
 	await expect(toggle).toHaveAttribute('aria-pressed', 'false');
 });
 
-test('E and Edit with AI open Fix > Fields, ready for a selection', async ({ page }) => {
+test('E and Edit with AI open the Edit tab, ready for a selection', async ({ page }) => {
 	await page.getByRole('tab', { name: 'Karl' }).click();
 	await blur(page);
 	await page.keyboard.press('e');
-	await expect(page.getByRole('radio', { name: /^Fields/ })).toHaveAttribute(
-		'aria-checked',
-		'true'
-	);
+	await expect(page.getByRole('tab', { name: /^Edit/ })).toHaveAttribute('data-state', 'active');
 	await expect(page.locator('#fields-empty')).toBeFocused();
 
 	// From a folded panel too: the panel that mounts answers the request.

@@ -9,7 +9,7 @@
  * | Shift+U | Undecided                            | `DecisionFooter`    |
  * | ]       | Next undecided page                  | `DecisionFooter`    |
  * | \       | Open or close the page queue         | review layout       |
- * | E       | Edit with AI (Fix > Fields)          | review layout       |
+ * | E       | Edit with AI (Edit tab)          | review layout       |
  * | K       | Build in Karl, and back to Review    | review layout       |
  * | O       | The Karl overlay on the mockup       | review layout       |
  *

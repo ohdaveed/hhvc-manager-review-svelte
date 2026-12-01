@@ -79,9 +79,9 @@ test('no WCAG 2.1 AA violations in the signed-in queue and decision panel', asyn
 test('no WCAG 2.1 AA violations in the page checks under the decision', async ({ page }) => {
 	await gotoSignedIn(page, PAGE);
 
-	// No click: the analysis findings sit in the Checks tool of the Fix tab,
+	// No click: the analysis findings sit on the Checks tab,
 	// which is what the panel opens on.
-	await expect(page.getByRole('tab', { name: /^Fix/ })).toHaveAttribute('data-state', 'active');
+	await expect(page.getByRole('tab', { name: /^Checks/ })).toHaveAttribute('data-state', 'active');
 
 	await expect(page.getByRole('tabpanel')).toContainText(/Reading Level/i);
 
@@ -94,14 +94,14 @@ test('no WCAG 2.1 AA violations in the Fields panel with a field selected', asyn
 	// Selecting copy in the mockup is what opens this panel; signed out the
 	// same click yields a panel that cannot offer to save anything.
 	await page.locator('[data-rewrite-field]').first().click();
-	await expect(page.getByRole('radio', { name: /Fields/ })).toHaveAttribute('data-state', 'on');
+	await expect(page.getByRole('tab', { name: /^Edit/ })).toHaveAttribute('data-state', 'active');
 
 	await noViolations(page);
 });
 
 test('no WCAG 2.1 AA violations in the Analysis panel', async ({ page }) => {
 	await gotoSignedIn(page, PAGE);
-	await page.getByRole('radio', { name: 'Checks' }).click();
+	await page.getByRole('tab', { name: /^Checks/ }).click();
 	await expect(page.getByRole('tabpanel')).toContainText(/Reading Level/i);
 	await expect(page.getByRole('tabpanel')).toContainText(/Plain language/i);
 

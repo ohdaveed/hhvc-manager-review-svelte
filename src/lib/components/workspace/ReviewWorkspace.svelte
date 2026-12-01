@@ -1,6 +1,5 @@
 <script lang="ts">
 	import * as Tabs from '#lib/components/ui/tabs/index.js';
-	import * as ToggleGroup from '#lib/components/ui/toggle-group/index.js';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import { PanelRightClose } from '@lucide/svelte';
 	import { tick, untrack } from 'svelte';
@@ -39,14 +38,10 @@
 	);
 	const title = $derived(typeof page?.title === 'string' ? page.title : '');
 
-	// Three tabs, in the order of the job: put the page right, say what is
-	// left, move it into Karl. The decision is not a tab -- it is pinned under
-	// them, on screen throughout.
-	let activeTab = $state<'fix' | 'notes' | 'karl'>('fix');
-
-	// Fix holds three tools. Checks is what is wrong; Fields is the
-	// way to change the copy, a field at a time.
-	let tool = $state<'checks' | 'fields'>('checks');
+	// One row of tabs, in the order of the job: see what is wrong (Checks), put
+	// the copy right (Edit), say what is left (Notes), move it into Karl. The
+	// decision is not a tab -- it is pinned under them, on screen throughout.
+	let activeTab = $state<'checks' | 'edit' | 'notes' | 'karl'>('checks');
 
 	// Selecting copy in the mockup is a request to work on it, so the panel
 	// follows. Deliberately one-way: a reviewer who then opens Checks stays
@@ -57,20 +52,18 @@
 		if (key !== lastSelection) {
 			lastSelection = key;
 			if (key !== '') {
-				activeTab = 'fix';
-				tool = 'fields';
+				activeTab = 'edit';
 			}
 		}
 	});
 
-	// "Edit with AI" (toolbar, `E`, palette): Fix > Fields, and the cursor where
+	// "Edit with AI" (toolbar, `E`, palette): Edit, and the cursor where
 	// the next thing to do is -- the rewrite instruction once copy is selected,
 	// otherwise the prompt that says how to select it.
 	$effect(() => {
 		void pageStore.aiEditRequest;
 		if (!untrack(() => pageStore.takeAiEditRequest())) return;
-		activeTab = 'fix';
-		tool = 'fields';
+		activeTab = 'edit';
 		void tick().then(() => {
 			const target =
 				pageStore.selectedFieldIds.length > 0
@@ -82,13 +75,12 @@
 		});
 	});
 
-	// "Analysis" (Build in Karl's header): Fix > Checks, scrolled to the reading
+	// "Analysis" (Build in Karl's header): Checks, scrolled to the reading
 	// level, which is where the Analysis starts.
 	$effect(() => {
 		void pageStore.analysisRequest;
 		if (!untrack(() => pageStore.takeAnalysisRequest())) return;
-		activeTab = 'fix';
-		tool = 'checks';
+		activeTab = 'checks';
 		void tick().then(() => {
 			document
 				.getElementById('analysis-reading-level')
@@ -106,11 +98,11 @@
 		const id = page?.id;
 		if (id === lastPageId) return;
 		lastPageId = id;
-		if (karlOpenedByApproval && activeTab === 'karl') activeTab = 'fix';
+		if (karlOpenedByApproval && activeTab === 'karl') activeTab = 'checks';
 		karlOpenedByApproval = false;
 	});
 
-	// The Fix badge: live problems on this page. Reading level above target,
+	// The Checks badge: live problems on this page. Reading level above target,
 	// plain-language findings at error severity, and Karl sections that need a
 	// fix or have no home -- the same functions the Analysis panel and the Karl
 	// outline use, not a second measurement. `null` with no page to read.
@@ -179,11 +171,19 @@
 				variant="line"
 				class="h-auto! min-w-0 flex-1 gap-0 border-0 bg-transparent px-2 pb-[5px]"
 			>
-				<Tabs.Trigger value="fix" class={TRIGGER}>
-					Fix
+				<Tabs.Trigger value="checks" class={TRIGGER}>
+					Checks
 					{#if openIssues}
 						<span class="{BADGE} {WARN}">
 							{openIssues}<span class="sr-only"> to fix</span>
+						</span>
+					{/if}
+				</Tabs.Trigger>
+				<Tabs.Trigger value="edit" class={TRIGGER}>
+					Edit
+					{#if pageStore.selectedFieldIds.length > 0}
+						<span class="{BADGE} {NEUTRAL}">
+							{pageStore.selectedFieldIds.length}<span class="sr-only"> selected</span>
 						</span>
 					{/if}
 				</Tabs.Trigger>
@@ -217,50 +217,15 @@
 	</header>
 
 	<!-- The tab panel is the scroller for Checks, so it is the focusable scroll
-	     region axe asks for. Fields scrolls itself and pin their
-	     own action bar, so for them the panel only lays out. -->
-	<Tabs.Content
-		value="fix"
-		class="min-h-0 flex-1 {tool === 'checks' ? 'overflow-y-auto' : 'flex flex-col overflow-hidden'}"
-	>
-		<div class="flex-none px-3 pt-3">
-			<ToggleGroup.Root
-				type="single"
-				variant="outline"
-				size="sm"
-				spacing={0}
-				class="grid w-full grid-cols-2 gap-1 rounded-xl bg-muted p-1"
-				aria-label="Fix tools"
-				value={tool}
-				onValueChange={(next: string) => {
-					// '' is the active item toggled off. There is always a tool.
-					if (next) tool = next as typeof tool;
-				}}
-			>
-				{#each [['checks', 'Checks'], ['fields', 'Fields']] as [value, label] (value)}
-					<ToggleGroup.Item
-						{value}
-						class="h-9 rounded-[9px]! border-0! bg-transparent text-sm font-medium text-slate-700 data-[state=on]:bg-white data-[state=on]:font-semibold data-[state=on]:text-sfds-black data-[state=on]:shadow-sm"
-					>
-						{label}
-						{#if value === 'fields' && pageStore.selectedFieldIds.length > 0}
-							<span
-								class="ml-1.5 inline-flex size-[1.0625rem] items-center justify-center rounded-full bg-sfds-action text-[0.625rem] font-bold text-white"
-							>
-								{pageStore.selectedFieldIds.length}
-							</span>
-						{/if}
-					</ToggleGroup.Item>
-				{/each}
-			</ToggleGroup.Root>
+	     region axe asks for. Edit scrolls itself and pins its own action bar, so
+	     for it the panel only lays out. -->
+	<Tabs.Content value="checks" class="min-h-0 flex-1 overflow-y-auto">
+		<AnalysisPanel {pageData} />
+	</Tabs.Content>
+	<Tabs.Content value="edit" class="flex min-h-0 flex-1 flex-col overflow-hidden">
+		<div class="min-h-0 flex-1 overflow-hidden bg-background">
+			<FieldsPanel {pageData} {livePageId} />
 		</div>
-		{#if tool === 'checks'}
-			<AnalysisPanel {pageData} />
-		{:else if tool === 'fields'}
-			<div class="mt-3 min-h-0 flex-1 overflow-hidden border-t border-sfds-grey-l2 bg-background">
-				<FieldsPanel {pageData} {livePageId} />
-			</div>
-		{/if}
 	</Tabs.Content>
 	<Tabs.Content value="notes" class="min-h-0 flex-1 overflow-y-auto">
 		<NotesPanel pageData={page} {openIssues} />
