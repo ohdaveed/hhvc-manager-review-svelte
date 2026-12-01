@@ -6,7 +6,16 @@ import { PLACEMENT_LABELS, type PagePlacements, type PlacementStatus } from './p
 export type ReadinessBadge =
 	'populated' | 'ai-drafted' | 'mapped' | 'needs-fix' | 'unconfirmed' | 'unmapped';
 
-type ReadinessRow = {
+/** One string inside a row that Karl has something to say about. */
+export type ReadinessDetail = {
+	fieldId: string;
+	label: string;
+	badge: ReadinessBadge;
+	badgeLabel: string;
+	reasons: string[];
+};
+
+export type ReadinessRow = {
 	id: string;
 	label: string;
 	badge: ReadinessBadge;
@@ -15,13 +24,15 @@ type ReadinessRow = {
 	highlightTarget: string;
 	karlPanel: string | null;
 	reasons: string[];
+	/** The details inside it with reasons of their own: the set `outlineSummary` counts. */
+	details: ReadinessDetail[];
 };
 
 export type ReadinessSummary = {
-	/** Sections (or top-level items when a page has no sections) that map into Karl. */
+	/** Rows that map into Karl, out of the rows listed: the same rows, so the count adds up. */
 	inKarlCount: number;
 	totalCount: number;
-	unit: 'sections' | 'items';
+	unit: 'items';
 	rows: ReadinessRow[];
 };
 
@@ -115,7 +126,8 @@ export function buildReadinessSummary(
 		highlightKind: 'field',
 		highlightTarget: 'title',
 		karlPanel: titlePlacement?.rawName ?? null,
-		reasons: titlePlacement?.reasons ?? []
+		reasons: titlePlacement?.reasons ?? [],
+		details: []
 	});
 
 	const summaryText = typeof page.summary === 'string' ? page.summary.trim() : '';
@@ -129,7 +141,8 @@ export function buildReadinessSummary(
 		highlightKind: 'field',
 		highlightTarget: 'summary',
 		karlPanel: summaryPlacement?.rawName ?? null,
-		reasons: summaryPlacement?.reasons ?? []
+		reasons: summaryPlacement?.reasons ?? [],
+		details: []
 	});
 
 	if (page.whatToKnow) {
@@ -142,12 +155,12 @@ export function buildReadinessSummary(
 			highlightKind: 'whatToKnow',
 			highlightTarget: 'whatToKnow',
 			karlPanel: placements.whatToKnow?.rawName ?? null,
-			reasons: placements.whatToKnow?.reasons ?? []
+			reasons: placements.whatToKnow?.reasons ?? [],
+			details: []
 		});
 	}
 
 	const sections = Array.isArray(page.sections) ? page.sections : [];
-	let placedSections = 0;
 
 	sections.forEach((section, index) => {
 		const key =
@@ -156,7 +169,6 @@ export function buildReadinessSummary(
 				: deriveFieldKey(section, index);
 		const placement = placements.sections.get(key);
 		const badge = mapSectionBadge(placement?.status);
-		if (badge !== 'unmapped') placedSections += 1;
 
 		rows.push({
 			id: `section:${key}`,
@@ -166,22 +178,53 @@ export function buildReadinessSummary(
 			highlightKind: 'section',
 			highlightTarget: key,
 			karlPanel: placement?.rawName ?? null,
-			reasons: placement?.reasons ?? []
+			reasons: placement?.reasons ?? [],
+			details: []
 		});
 	});
 
-	if (sections.length > 0) {
-		return {
-			inKarlCount: placedSections,
-			totalCount: sections.length,
-			unit: 'sections',
-			rows
-		};
+	// The details `outlineSummary` counts: a field with reasons of its own that
+	// is not unplaced. Each goes under the row it belongs to; one that belongs
+	// to none (a page-level field) gets a row of its own, so none goes uncounted.
+	const byId = new Map(rows.map((r) => [r.id, r]));
+	for (const [fieldId, f] of placements.fields) {
+		if (f.reasons.length === 0 || f.status === 'unplaced') continue;
+		if (fieldId === 'title' || fieldId === 'summary') continue; // their own rows say it
+		const sec = fieldId.match(/^sections\.([^.]+)\./)?.[1];
+		const home =
+			(sec && byId.get(`section:${sec}`)) ||
+			(fieldId.startsWith('whatToKnow') ? byId.get('whatToKnow') : undefined);
+		let target = home;
+		if (!target) {
+			target = byId.get('other');
+			if (!target) {
+				target = {
+					id: 'other',
+					label: 'Other details',
+					badge: 'mapped',
+					badgeLabel: READINESS_BADGE_LABEL.mapped,
+					highlightKind: 'field',
+					highlightTarget: fieldId,
+					karlPanel: null,
+					reasons: [],
+					details: []
+				};
+				byId.set('other', target);
+				rows.push(target);
+			}
+		}
+		const badge = f.status === 'needs-fix' ? 'needs-fix' : 'unconfirmed';
+		target.details.push({
+			fieldId,
+			label: f.label || fieldId,
+			badge,
+			badgeLabel: READINESS_BADGE_LABEL[badge],
+			reasons: f.reasons
+		});
 	}
 
-	const inKarlItems = rows.filter((row) => row.badge !== 'unmapped').length;
 	return {
-		inKarlCount: inKarlItems,
+		inKarlCount: rows.filter((row) => row.badge !== 'unmapped').length,
 		totalCount: rows.length,
 		unit: 'items',
 		rows

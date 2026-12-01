@@ -56,8 +56,9 @@ describe('buildReadinessSummary', () => {
 
 	it('lists Title, Summary, What to know, and each section with Karl statuses', () => {
 		const summary = buildReadinessSummary(sampleTransactionPage, placements);
-		expect(summary.unit).toBe('sections');
-		expect(summary.totalCount).toBe(2);
+		expect(summary.unit).toBe('items');
+		// The count is of the rows listed, so "N of M" adds up to what is on screen.
+		expect(summary.totalCount).toBe(summary.rows.length);
 		expect(summary.rows.map((r) => r.label)).toEqual([
 			'Title / H1',
 			'Summary / Lead',
@@ -70,6 +71,32 @@ describe('buildReadinessSummary', () => {
 		expect(summary.rows[2].badge).toBe('mapped');
 		expect(summary.rows[3].highlightKind).toBe('section');
 		expect(summary.rows[3].highlightTarget).toBe('what-to-do');
+	});
+
+	it('puts every counted detail under a row, none dropped', () => {
+		const withButton = {
+			...sampleTransactionPage,
+			sections: [
+				{
+					...sampleTransactionPage.sections[0],
+					steps: [
+						{
+							title: 'Report online',
+							text: ['Use the 311 form.'],
+							karl: 'Steps',
+							button: { label: 'Report a very long rodent problem now please', href: 'x' }
+						}
+					]
+				}
+			]
+		};
+		const p = placementsFor(withButton as never, null, pagesByKey);
+		const counted = [...p.fields.entries()].filter(
+			([id, f]) =>
+				f.reasons.length > 0 && f.status !== 'unplaced' && id !== 'title' && id !== 'summary'
+		).length;
+		const summary = buildReadinessSummary(withButton, p);
+		expect(summary.rows.flatMap((r) => r.details)).toHaveLength(counted);
 	});
 
 	it('marks Title and Summary as ai-drafted on draft pages', () => {

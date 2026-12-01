@@ -84,6 +84,8 @@ describe('ReviewWorkspace', () => {
 		await fireEvent.click(screen.getByRole('radio', { name: 'Approved' }));
 		await waitFor(() => expect(selected(/^Karl/)).toBe(true));
 		expect(screen.getByRole('heading', { name: 'Karl readiness' })).toBeTruthy();
+		// Rows that are fine fold into one line; open it to reach them.
+		await fireEvent.click(screen.getByRole('button', { name: /into Karl/ }));
 		await fireEvent.click(screen.getByRole('button', { name: 'Show on page: Title / H1' }));
 		expect(pageStore.highlight).toMatchObject({ kind: 'field', target: 'title' });
 
