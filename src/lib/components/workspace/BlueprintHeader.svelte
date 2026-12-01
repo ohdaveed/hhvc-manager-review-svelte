@@ -2,6 +2,7 @@
 	import ArrowLeft from '@lucide/svelte/icons/arrow-left';
 	import ArrowRight from '@lucide/svelte/icons/arrow-right';
 	import ChartColumn from '@lucide/svelte/icons/chart-column';
+	import Download from '@lucide/svelte/icons/download';
 	import Sparkles from '@lucide/svelte/icons/sparkles';
 	import { resolve } from '$app/paths';
 	import { reviewHrefFor } from '#lib/corpus/draftPath.ts';
@@ -141,7 +142,10 @@
 			<ArrowRight class="size-4" aria-hidden="true" />
 		</button>
 	</div>
-	<button type="button" class="bp-link bp-export" onclick={onExport}>Export</button>
+	<button type="button" class="bp-tool" onclick={onExport}>
+		<Download class="size-4" aria-hidden="true" />
+		Export review data
+	</button>
 </header>
 
 {#if !approved}
@@ -313,10 +317,5 @@
 		text-decoration: underline;
 		text-underline-offset: 2px;
 		cursor: pointer;
-	}
-
-	.bp-export {
-		font-size: 0.875rem;
-		font-weight: 600;
 	}
 </style>

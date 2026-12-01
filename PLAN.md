@@ -36,11 +36,11 @@ Files: `src/lib/components/workspace/BlueprintHeader.svelte`, `tests/karlBluepri
 
 Files: `src/lib/components/workspace/BlueprintHeader.svelte`, `tests/karlBlueprint.e2e.ts`
 
-- [ ] **Step 1: Write a failing e2e test**: `getByRole('button', { name: 'Export review data' })` is visible in the header, and its bounding box is at least 44×44.
-- [ ] **Step 2: Run** the Task 1 step-2 command. Expect it to FAIL (name "Export", width 41).
-- [ ] **Step 3: Implement.** Replace `bp-link bp-export` with the `.bp-tool` class and a leading `Download` icon (`@lucide/svelte/icons/download`, the icon `ToolbarMoreMenu` uses), labelled "Export review data". Delete the now-unused `.bp-export` rule. Leave `.bp-link` in place, because "Go to review" still uses it.
-- [ ] **Step 4: Run** the step-2 command. Expect PASS.
-- [ ] **Step 5: Commit** `fix(blueprint): name the export and size it as a button`
+- [x] **Step 1: Write a failing e2e test**: `getByRole('button', { name: 'Export review data' })` is visible in the header, and its bounding box is at least 44×44.
+- [x] **Step 2: Run** the Task 1 step-2 command. Expect it to FAIL (name "Export", width 41).
+- [x] **Step 3: Implement.** Replace `bp-link bp-export` with the `.bp-tool` class and a leading `Download` icon (`@lucide/svelte/icons/download`, the icon `ToolbarMoreMenu` uses), labelled "Export review data". Delete the now-unused `.bp-export` rule. Leave `.bp-link` in place, because "Go to review" still uses it.
+- [x] **Step 4: Run** the step-2 command. Expect PASS.
+- [x] **Step 5: Commit** `fix(blueprint): name the export and size it as a button`
 
 ### Task 3: At 640px and below, the three actions fold into one menu
 

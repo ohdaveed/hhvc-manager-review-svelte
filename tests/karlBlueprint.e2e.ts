@@ -460,6 +460,17 @@ test.describe('Blueprint', () => {
 		expect(await page.getByTestId('bp-edit-with-ai').evaluate(border)).toBe(step);
 	});
 
+	test('Export says what it exports and is a full-size button', async ({ page }) => {
+		await page.setViewportSize({ width: 1440, height: 900 });
+		await gotoSignedIn(page, '/review/report-rats-or-mice');
+		await openBlueprint(page);
+		const exp = page.locator('.bp-header').getByRole('button', { name: 'Export review data' });
+		await expect(exp).toBeVisible();
+		const box = await exp.boundingBox();
+		expect(box?.width).toBeGreaterThanOrEqual(44);
+		expect(box?.height).toBeGreaterThanOrEqual(44);
+	});
+
 	test('Analysis opens the review sheet on a narrow window', async ({ page }) => {
 		await page.setViewportSize({ width: 390, height: 844 });
 		await gotoSignedIn(page, '/review/report-rats-or-mice');
