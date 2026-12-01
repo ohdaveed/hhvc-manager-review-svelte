@@ -173,3 +173,44 @@ test('a pressed filter chip looks different from an unpressed one', async ({ pag
 	// Not the background alone: border, text colour or weight must change too.
 	expect(await look()).not.toBe(off);
 });
+
+test('opens the preview-width menu beside its button even before the page has hydrated', async ({
+	page
+}) => {
+	await page.setViewportSize({ width: 1440, height: 900 });
+	// Hold the app's scripts back, so the server-rendered button is clickable
+	// while Svelte has not attached anything to it yet.
+	await page.route('**/_app/immutable/**', async (route) => {
+		await new Promise((r) => setTimeout(r, 1500));
+		await route.continue();
+	});
+	await page.goto(FIRST, { waitUntil: 'commit' });
+	const button = page.locator('#previewWidthButton');
+	await button.click();
+	const menu = page.locator('#previewWidthMenu');
+	await expect(menu).toBeVisible();
+	const b = await button.boundingBox();
+	const m = await menu.boundingBox();
+	expect(Math.abs((m?.x ?? 0) - (b?.x ?? 0))).toBeLessThan(300);
+	expect(Math.abs((m?.y ?? 0) - ((b?.y ?? 0) + (b?.height ?? 0)))).toBeLessThan(40);
+});
+
+test('opens the More menu under its button even before the page has hydrated', async ({ page }) => {
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await page.route('**/_app/immutable/**', async (route) => {
+		await new Promise((r) => setTimeout(r, 1500));
+		await route.continue();
+	});
+	await page.goto(FIRST, { waitUntil: 'commit' });
+	const button = page.getByTestId('toolbar-more');
+	await button.click();
+	const menu = page.locator('#toolbarMore');
+	await expect(menu).toBeVisible();
+	const b = await button.boundingBox();
+	const m = await menu.boundingBox();
+	// Right-aligned to the button, just below it.
+	expect(Math.abs((m?.x ?? 0) + (m?.width ?? 0) - ((b?.x ?? 0) + (b?.width ?? 0)))).toBeLessThan(
+		40
+	);
+	expect(Math.abs((m?.y ?? 0) - ((b?.y ?? 0) + (b?.height ?? 0)))).toBeLessThan(40);
+});
