@@ -1,11 +1,6 @@
 import { error } from '@sveltejs/kit';
 import { isConfigured, ModelOutputError, ProviderHttpError } from '#lib/server/ai/gemini.ts';
-import {
-	generateContent,
-	generatePageSuggestions,
-	generateRewrite,
-	pageSuggestionsRequestSchema
-} from '#lib/server/ai/generate.ts';
+import { generateContent, generateRewrite } from '#lib/server/ai/generate.ts';
 import { ProviderTimeoutError, RefusalError } from '#lib/server/ai/vendor/errors.js';
 import { generateRequestSchema } from '#lib/server/ai/vendor/schemas.js';
 import { readJsonBody, requireUser } from '#lib/server/apiRequest.ts';
@@ -19,13 +14,11 @@ import { readJsonBody, requireUser } from '#lib/server/apiRequest.ts';
 const MAX_BODY_BYTES = 64 * 1024;
 
 /**
- * Only Rethink sends a whole page here, so only Rethink can pass the cap: a
- * field rewrite is bounded at 8,000 characters and a draft prompt at 16,000.
- * "Rethink section" sends the same whole page (the section is a focus hint),
- * so it is not offered as a way round this.
+ * A field rewrite is bounded at 8,000 characters and a draft prompt at 16,000,
+ * so a body over the cap is not a request this route answers.
  */
 const TOO_LARGE_MESSAGE =
-	'This page is too long for Rethink to read at once. Select a field in the mockup and use Fields to rewrite it individually.';
+	'This request is too long to send. Select a field in the mockup and use Fields to rewrite it individually.';
 
 /** No `GEMINI_API_KEY` in this deploy context: 501, and the reviewer can carry on by hand. */
 const NOT_CONFIGURED =
@@ -42,7 +35,7 @@ function describeIssue(issue: { path: PropertyKey[]; message: string }): string 
 
 /**
  * Maps a generation failure to the status the Railway backend used, because
- * the Rethink panel and FieldsPanel already key their copy on these:
+ * FieldsPanel already keys their copy on these:
  * refusal 422, timeout 504, cancel 499, provider HTTP error or unusable
  * model output 502.
  */
@@ -75,26 +68,6 @@ export async function POST({ request }) {
 	// Not `readJsonObject`: the request schemas below name what is wrong with a
 	// body of any shape.
 	const body = await readJsonBody(request, MAX_BODY_BYTES, TOO_LARGE_MESSAGE);
-
-	if ((body as { task?: unknown } | null)?.task === 'page-suggestions') {
-		const suggestionsParsed = pageSuggestionsRequestSchema.safeParse(body);
-		if (!suggestionsParsed.success) {
-			throw error(400, describeIssue(suggestionsParsed.error.issues[0]));
-		}
-		if (!isConfigured()) throw error(501, NOT_CONFIGURED);
-		const signal = request.signal;
-		try {
-			return Response.json(
-				await generatePageSuggestions({
-					page: suggestionsParsed.data.page,
-					sectionKey: suggestionsParsed.data.sectionKey,
-					signal
-				})
-			);
-		} catch (err) {
-			generationError(err, signal);
-		}
-	}
 
 	const parsed = generateRequestSchema.safeParse(body);
 	if (!parsed.success) throw error(400, describeIssue(parsed.error.issues[0]));

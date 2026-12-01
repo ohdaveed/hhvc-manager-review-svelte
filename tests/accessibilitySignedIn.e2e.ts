@@ -109,33 +109,6 @@ test('no WCAG 2.1 AA violations in the Analysis panel', async ({ page }) => {
 	await noViolations(page);
 });
 
-test('no WCAG 2.1 AA violations in the Rethink panel', async ({ page }) => {
-	await page.route('**/api/ai/generate', (route) =>
-		route.fulfill({
-			status: 200,
-			contentType: 'application/json',
-			body: JSON.stringify({
-				task: 'page-suggestions',
-				model: 'gemini-3.1-flash-lite',
-				disclosure: 'AI-assisted draft.',
-				result: {
-					plainLanguage: 'Shorten sentences in the opening summary.',
-					structure: 'Move steps above background details.',
-					codeAndScope: 'Map this section to an Information block in Karl.'
-				}
-			})
-		})
-	);
-	await gotoSignedIn(page, PAGE);
-	await page.getByRole('radio', { name: 'Rethink' }).click();
-	await page.getByRole('button', { name: 'Suggest changes for this page' }).click();
-	await expect(
-		page.getByRole('tabpanel').getByText('Plain language', { exact: true })
-	).toBeVisible();
-
-	await noViolations(page);
-});
-
 test('no WCAG 2.1 AA violations in the signed-in Karl walkthrough', async ({ page }) => {
 	await gotoSignedIn(page, PAGE);
 	await page.getByRole('tab', { name: 'Karl' }).click();

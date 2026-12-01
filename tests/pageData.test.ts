@@ -14,36 +14,6 @@ describe('Page Data Store', () => {
 	});
 });
 
-describe('section selection', () => {
-	beforeEach(() => {
-		pageStore.clearSelection();
-		pageStore.clearSectionSelection();
-		pageStore.enterPage(undefined);
-	});
-
-	it('is a different selection kind -- picking a section clears the field selection', () => {
-		pageStore.select('title');
-		pageStore.selectSection('what-we-do');
-		expect(pageStore.selectedSectionKey).toBe('what-we-do');
-		expect(pageStore.selectedFieldIds).toEqual([]);
-	});
-
-	it('and picking a field clears the section selection', () => {
-		pageStore.selectSection('what-we-do');
-		pageStore.select('title');
-		expect(pageStore.selectedSectionKey).toBeUndefined();
-	});
-
-	it('drops the selection when the page changes', () => {
-		pageStore.enterPage('page-a');
-		pageStore.selectSection('what-we-do');
-
-		pageStore.enterPage('page-b');
-
-		expect(pageStore.selectedSectionKey).toBeUndefined();
-	});
-});
-
 describe('fitFrame', () => {
 	it('scales a desktop layout down to a pane narrower than 1024px', () => {
 		const frame = fitFrame(683);
@@ -118,15 +88,6 @@ describe('rails', () => {
 		localStorage.setItem('hhvc:railCollapsed', JSON.stringify({ queue: false, panel: true }));
 		pageStore.loadRailState();
 		expect(pageStore.railCollapsed).toEqual({ queue: false, panel: true });
-	});
-
-	// "Rethink section" does its work in the panel. With the panel collapsed the
-	// click selected the section and showed nothing at all.
-	it('choosing a section to rethink opens the review panel', () => {
-		pageStore.railCollapsed = { queue: false, panel: true };
-		pageStore.selectSection('what-to-do');
-		expect(pageStore.railCollapsed).toEqual({ queue: true, panel: false });
-		pageStore.clearSectionSelection();
 	});
 
 	// Saved on a wide window: a layout this window cannot hold loads as the
@@ -296,7 +257,6 @@ describe('unsaved changes', () => {
 		['clearing the selection', () => pageStore.clearSelection()],
 		['replacing the selection', () => pageStore.select('summary')],
 		['shift-clicking the field off', () => pageStore.select('title', true)],
-		['selecting a section', () => pageStore.selectSection('any')],
 		['changing page', () => pageStore.enterPage(B().id)]
 	])('keeps unsaved typing on %s', (_label, act) => {
 		pageStore.setChange(A().id, 'title', 'Unsaved');

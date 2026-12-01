@@ -350,7 +350,7 @@ input[type='checkbox'] {
    generated content with EMPTY alt text (`/ ""`), so it adds no text to the
    DOM and nothing to the field's accessible name, which stays its copy. In
    the badge's place above the ring (the two never show at once), left-aligned:
-   a section's "Rethink section" button holds the top right. Pointer devices only -- a touch screen has no hover and taps
+   Pointer devices only -- a touch screen has no hover and taps
    straight in -- not on a selected field, which wears its badge, and never
    while presenting, where the page is the page. */
 @media (hover: hover) {
@@ -1257,7 +1257,7 @@ input[type='checkbox'] {
 
 /* Under Fit the frame is zoomed down (to 0.5 at most) so the page keeps its
    desktop layout. That zoom is the preview; it was also shrinking the tool's
-   own annotations, leaving Karl chips at ~6px and the Rethink button 12px
+   own annotations, leaving Karl chips at ~6px
    tall (below WCAG 2.5.8's 24px), measured 2026-11-26 at 1280px with both
    rails open. `zoom` compounds, so the inverse here renders them at true
    size. The mockup copy itself keeps the preview scale: it is the page. */
@@ -1268,7 +1268,7 @@ input[type='checkbox'] {
 	display: none;
 }
 
-.mock-page :is(.karl-chip, .karl-outline-summary, .rethink-section, [data-edit-expired]) {
+.mock-page :is(.karl-chip, .karl-outline-summary, [data-edit-expired]) {
 	zoom: calc(1 / var(--fit-scale, 1));
 }
 

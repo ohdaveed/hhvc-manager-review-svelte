@@ -269,7 +269,7 @@ The chrome also has a dense small step between and below those, used where a lis
 
 ## Layout
 
-The workspace is a two-part split: the review chrome (queue, fields, analysis and Rethink panels) beside a scrolling mockup frame that renders the SF.gov page at its own column width. The Karl outline summary is capped at 1076px. The mockup's scroll container is focusable on purpose (`tabindex="0"`), because axe's `scrollable-region-focusable` gates CI.
+The workspace is a two-part split: the review chrome (queue, fields and analysis panels) beside a scrolling mockup frame that renders the SF.gov page at its own column width. The Karl outline summary is capped at 1076px. The mockup's scroll container is focusable on purpose (`tabindex="0"`), because axe's `scrollable-region-focusable` gates CI.
 
 Spacing follows SFDS's 4px-based ladder (`--ds-space-1…8`: 4, 8, 12, 16, 20, 28, 40, 60), and Figma's ladder (0–28 in steps of 4) inside the mockup. SFDS's own Tailwind scale is deliberately kept out of the default namespaces: SFDS's `p-2` means 2px and its `md` breakpoint is 420px, so loading them there would silently rewrite every shadcn component.
 

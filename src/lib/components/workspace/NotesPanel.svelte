@@ -54,7 +54,7 @@
 	let lastSyncedNotes = $state('');
 
 	// Sync local notesValue when the live record identity changes, or when
-	// manager_notes updates externally (e.g. from Rethink) while no local edit
+	// manager_notes updates externally (e.g. from another tab) while no local edit
 	// debounce is pending.
 	$effect(() => {
 		const id = liveRecord?.id;
