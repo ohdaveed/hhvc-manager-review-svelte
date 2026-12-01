@@ -9,7 +9,7 @@ stacked on `feat/toolbar-tooltips` (PR #353).
       no decision keys while presenting; decision buttons disabled while the page has
       unsaved changes, with the reason as their description; a short Undo on the receipt
       restores the previous status. Unit tests cover each.
-- [ ] **bolder** — Approved / Needs revision / Blocked read as choices before one is picked
+- [x] **bolder** — Approved / Needs revision / Blocked read as choices before one is picked
       (status colour plus glyph); Skip for now demoted to a link-weight control; the receipt
       sits beside the chosen decision.
 - [ ] **distill** — Present hides the Undecided pill, Edit with AI, width menu and overlay

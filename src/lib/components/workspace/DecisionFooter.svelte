@@ -12,6 +12,7 @@
 	import { sessionStore } from '#lib/stores/session.svelte.ts';
 	import { STATUS_LABELS } from '#lib/review/statusLabels.ts';
 	import { Button } from '#lib/components/ui/button/index.js';
+	import { Ban, Check, PencilLine } from '@lucide/svelte';
 	import { addPageToReview, updatePageStatus, pagesStore } from '#lib/stores/reviewState.ts';
 
 	type Decision = 'needs-review' | 'approved' | 'blocked' | 'revise';
@@ -102,21 +103,30 @@
 	// landing page. `tone` stays here: it is this control's selected fill, not
 	// the badge colour (white on a solid fill, where a badge is a solid
 	// foreground on a tint).
-	const decisions: { value: Decision; label: string; tone: string }[] = (
+	// `rest` is the unselected cell's text: the status colour on white,
+	// measured 2026-12-01 at green 5.4:1, amber 5.7:1, red 6.4:1.
+	type DecisionOption = { value: Decision; tone: string; rest: string; glyph: typeof Check };
+	const decisions = (
 		[
 			{
 				value: 'approved',
-				tone: 'data-[state=on]:bg-sfds-green data-[state=on]:hover:bg-sfds-green'
+				tone: 'data-[state=on]:bg-sfds-green data-[state=on]:hover:bg-sfds-green',
+				rest: 'text-sfds-green',
+				glyph: Check
 			},
 			{
 				value: 'revise',
-				tone: 'data-[state=on]:bg-sfds-amber data-[state=on]:hover:bg-sfds-amber'
+				tone: 'data-[state=on]:bg-sfds-amber data-[state=on]:hover:bg-sfds-amber',
+				rest: 'text-sfds-amber',
+				glyph: PencilLine
 			},
 			{
 				value: 'blocked',
-				tone: 'data-[state=on]:bg-sfds-red data-[state=on]:hover:bg-sfds-red'
+				tone: 'data-[state=on]:bg-sfds-red data-[state=on]:hover:bg-sfds-red',
+				rest: 'text-sfds-red',
+				glyph: Ban
 			}
-		] satisfies { value: Decision; tone: string }[]
+		] satisfies DecisionOption[]
 	).map((d) => ({ ...d, label: STATUS_LABELS[d.value].label }));
 
 	/** What the control should show for the stored row: Undecided presses nothing. */
@@ -244,6 +254,7 @@
 		const sending = s === 'revise' || s === 'blocked';
 		return {
 			status: s,
+			decided: s === 'approved' || sending,
 			sendingBack: sending,
 			missingNote: sending && (record?.manager_notes ?? '').trim() === '',
 			nextLabel:
@@ -303,30 +314,6 @@
 		{#if decisionError}
 			<span class="text-destructive" role="alert">Not saved — try again</span>
 		{/if}
-		<!-- Always in the DOM so the live region exists before its text
-		     does; a region inserted with its content is not announced. -->
-		<span aria-live="polite">
-			{#if receipt && !decisionError && receipt.status === liveRecord?.status}
-				{#if receipt.status === 'needs-review'}
-					<span class="font-semibold text-sfds-black">Decision cleared</span> · {receipt.at}
-				{:else}
-					<span class="font-semibold text-sfds-black">{STATUS_LABELS[receipt.status].label}</span>
-					· recorded {receipt.at}
-				{/if}
-			{/if}
-		</span>
-		{#if receipt?.previous && !decisionError && receipt.status === liveRecord?.status && !locked}
-			<!-- Outside the live region: announcing "Undo" with every receipt
-			     would be noise. Restores what the decision replaced. -->
-			<button
-				type="button"
-				class="font-semibold text-sfds-action underline underline-offset-2 hover:text-sfds-blue-dark"
-				onclick={undoDecision}
-				data-testid="decision-undo"
-			>
-				Undo<span class="sr-only">, back to {STATUS_LABELS[receipt.previous].label}</span>
-			</button>
-		{/if}
 	</div>
 
 	{#if addable && sessionStore.signedIn && $pagesStore.length > 0}
@@ -372,9 +359,13 @@
 	{/if}
 
 	<!-- A segmented control: three equal cells on a grey track, the selected one
-	     filled in its status colour. The `!` utilities beat the toggle group's
-	     `data-[spacing=0]` border and radius rules, which outrank a plain class.
-	     Labels wrap inside their cell, so a 20px root still fits three. -->
+	     filled in its status colour. Unselected cells are WHITE, in their status
+	     colour with a glyph: grey-on-grey read as disabled and let "Skip for now"
+	     outweigh the decision (critique, 2026-12-01), and the glyph keeps a
+	     status from resting on colour alone before anything is chosen. The `!`
+	     utilities beat the toggle group's `data-[spacing=0]` border and radius
+	     rules, which outrank a plain class. Labels wrap inside their cell, so a
+	     20px root still fits three. -->
 	<ToggleGroup.Root
 		type="single"
 		variant="outline"
@@ -391,15 +382,45 @@
 		disabled={!liveRecord || locked}
 	>
 		{#each decisions as decision (decision.value)}
+			{@const Glyph = decision.glyph}
 			<ToggleGroup.Item
 				value={decision.value}
 				aria-label={decision.label}
-				class="h-auto min-h-11 min-w-0 rounded-[9px]! border-0! bg-transparent px-1! py-1 text-sm leading-tight font-semibold whitespace-normal text-slate-700 disabled:text-sfds-slate-l3 disabled:opacity-100 data-[state=on]:text-white data-[state=on]:shadow-sm data-[state=on]:hover:text-white {decision.tone}"
+				class="h-auto min-h-11 min-w-0 flex-col gap-0.5 rounded-[9px]! border-0! bg-white px-1! py-1.5 text-sm leading-tight font-semibold whitespace-normal shadow-xs hover:bg-muted disabled:opacity-100 data-[state=off]:disabled:bg-transparent data-[state=off]:disabled:text-sfds-slate-l3 data-[state=off]:disabled:shadow-none data-[state=on]:text-white data-[state=on]:shadow-sm data-[state=on]:hover:text-white data-[state=on]:disabled:opacity-75 {decision.rest} {decision.tone}"
 			>
+				<Glyph class="size-4 flex-none" aria-hidden="true" />
 				{decision.label}
 			</ToggleGroup.Item>
 		{/each}
 	</ToggleGroup.Root>
+
+	<!-- The receipt sits under the choice it confirms. Always in the DOM so the
+	     live region exists before its text does; a region inserted with its
+	     content is not announced. -->
+	<div class="-mt-1 flex min-h-4 flex-wrap items-baseline gap-x-2 text-xs text-sfds-slate-l3">
+		<span aria-live="polite">
+			{#if receipt && !decisionError && receipt.status === liveRecord?.status}
+				{#if receipt.status === 'needs-review'}
+					<span class="font-semibold text-sfds-black">Decision cleared</span> · {receipt.at}
+				{:else}
+					<span class="font-semibold text-sfds-black">{STATUS_LABELS[receipt.status].label}</span>
+					· recorded {receipt.at}
+				{/if}
+			{/if}
+		</span>
+		{#if receipt?.previous && !decisionError && receipt.status === liveRecord?.status && !locked}
+			<!-- Outside the live region: announcing "Undo" with every receipt
+			     would be noise. Restores what the decision replaced. -->
+			<button
+				type="button"
+				class="font-semibold text-sfds-action underline underline-offset-2 hover:text-sfds-blue-dark"
+				onclick={undoDecision}
+				data-testid="decision-undo"
+			>
+				Undo<span class="sr-only">, back to {STATUS_LABELS[receipt.previous].label}</span>
+			</button>
+		{/if}
+	</div>
 
 	{#if liveRecord && missingNote && onWriteFeedback}
 		<button
@@ -411,12 +432,16 @@
 		</button>
 	{:else if nextPath}
 		<!-- The visible words start the name, which adds where it goes
-		     (WCAG 2.5.3). -->
+		     (WCAG 2.5.3). Undecided, it is "Skip for now" at link weight: a
+		     full-width pill there was the strongest shape in the panel and
+		     outweighed the decision itself. -->
 		<a
 			href={resolve(reviewHrefFor(nextPath))}
 			aria-label="{nextLabel}: {nextTitle}"
 			title="Next undecided page: {nextTitle}"
-			class="{PRIMARY} {nextTone}"
+			class={footer.decided
+				? `${PRIMARY} ${nextTone}`
+				: 'flex min-h-11 items-center justify-end self-end px-1 text-sm font-semibold text-sfds-action underline underline-offset-2 hover:text-sfds-blue-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sfds-black'}
 		>
 			{nextLabel}
 			{#if pageStore.shortcutsOn}
