@@ -10,7 +10,7 @@
  * `createClient` at module scope.
  */
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { fireEvent, render, screen } from '@testing-library/svelte';
+import { fireEvent, render, screen, within } from '@testing-library/svelte';
 import ReviewQueue from '../src/lib/components/workspace/ReviewQueue.svelte';
 import { pageStore } from '../src/lib/stores/pageData.svelte.js';
 import { sessionStore } from '../src/lib/stores/session.svelte.js';
@@ -298,6 +298,21 @@ describe('ReviewQueue', () => {
 			expect(screen.getByRole('link', { name: /Report a problem/ }).getAttribute('href')).toBe(
 				'/review/topic-x--report'
 			);
+		});
+
+		it('puts "Add to review" on its page’s row, and counts the section like the others', () => {
+			pagesStore.set([row('topic-x--about', 'approved')]);
+			render(ReviewQueue);
+
+			const group = screen.getByTestId('queue-unreviewed');
+			const link = within(group).getByRole('link', { name: /Report a problem/ });
+			const add = within(group).getByRole('button', {
+				name: 'Add “Report a problem” to the review'
+			});
+			// One row: the button is the link's sibling, not on a line of its own.
+			expect(add.parentElement).toBe(link.closest('li'));
+			const heading = within(group).getByRole('heading', { level: 3 });
+			expect(heading.textContent?.replace(/\s+/g, ' ').trim()).toBe('Not in the review yet 1');
 		});
 
 		it('leaves rows for retired pages out of the count, and names them without a link', () => {

@@ -1,7 +1,8 @@
 <script lang="ts">
 	import { draggable, droppable, type DragDropState } from '@thisux/sveltednd';
 	import GripVertical from '@lucide/svelte/icons/grip-vertical';
-	import { Badge } from '#lib/components/ui/badge/index.js';
+	import DraftBadge from './DraftBadge.svelte';
+	import QueueSectionHeading from './QueueSectionHeading.svelte';
 	import PageRow from '#lib/components/review/PageRow.svelte';
 
 	type Row = { path: string; title: string; meta: string | undefined; dot?: string };
@@ -26,24 +27,16 @@
 </script>
 
 {#snippet draftBadge()}
-	<Badge variant="secondary" class="mt-0.5">AI draft</Badge>
+	<DraftBadge />
 {/snippet}
 
 {#each themed as section (section.id)}
 	<section aria-labelledby={`queue-group-${section.id}`}>
-		<h3 class="mb-2 flex items-center justify-between">
-			<span
-				id={`queue-group-${section.id}`}
-				class="text-[0.6875rem] font-bold tracking-[0.08em] text-sfds-slate-l3 uppercase"
-			>
-				{section.heading}
-			</span>
-			<span
-				class="inline-flex h-[1.125rem] min-w-[1.125rem] items-center justify-center rounded-full bg-sfds-grey-l2/70 px-1.5 text-[0.6875rem] font-bold text-sfds-black tabular-nums"
-			>
-				{section.rows.length}
-			</span>
-		</h3>
+		<QueueSectionHeading
+			id={`queue-group-${section.id}`}
+			heading={section.heading}
+			count={section.rows.length}
+		/>
 		<ul
 			class="min-h-6 space-y-0.5 rounded-[3px]"
 			use:droppable={{
