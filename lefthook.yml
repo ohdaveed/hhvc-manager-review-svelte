@@ -19,6 +19,16 @@
 # has a config, so the jobs below still fire with no install step here.
 no_auto_install: true
 
+# Every git operation fires a hook name, and the global dispatcher hands each
+# one to lefthook, even the ~15 with no jobs here. Leaving out `meta` (the
+# banner) and `empty_summary` keeps those silent; failures and job output still print.
+output:
+  - summary
+  - success
+  - failure
+  - execution_out
+  - skips
+
 pre-commit:
   parallel: true
   commands:
@@ -52,18 +62,13 @@ pre-commit:
       # --force-exclude: typos skips _typos.toml's extend-exclude for paths
       # passed explicitly, which is every path lefthook hands it.
       run: bash scripts/local-tool.sh typos --force-exclude {staged_files}
-    # Svelte-specific diagnostics (reactivity, a11y, security, SvelteKit
-    # patterns). Staged files only and errors only: a full scan takes ~3.5 min
-    # and the tree carries 315 warnings (0 errors) as of 2026-12-01, so gating
-    # on warnings would block every commit. Its lint rules cost ~20s even on
-    # one staged file (`--no-lint` is 0.7s but skips most of what it checks);
-    # parallel: true overlaps that with eslint. Pinned in devDependencies so every
-    # clone runs the reviewed version. Not `svelte-doctor install-hook`: it
-    # writes `.lefthook/` scripts and, with --force, overwrites hooks this repo
-    # wires by hand (see the note at the top).
-    svelte-doctor:
-      glob: '*.{js,ts,svelte}'
-      run: bunx svelte-doctor check --staged --fail-on error --no-dead-code
+    # svelte-doctor is deliberately NOT here; run `bun run doctor` on demand.
+    # Measured 2026-12-01: 22s for one staged file, 72s for two, against 7.7s
+    # for eslint, and `--no-lint` (0.7s) scans 0 files, so there is no cheap
+    # mode. The tree had 0 errors and 315 warnings, so an error-only gate
+    # spent that time blocking nothing. Don't use `svelte-doctor install-hook`
+    # either: it writes `.lefthook/` scripts and, with --force, overwrites the
+    # hooks this repo wires by hand (see the note at the top).
 
 # A pre-push entry here is NOT an option: it would overwrite the machine's
 # ggshield pre-push scan (see the note at the top).

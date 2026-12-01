@@ -12,6 +12,7 @@
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
 		"format": "prettier --write .",
 		"lint": "prettier --check . && eslint .",
+		"doctor": "svelte-doctor check --fail-on error --no-dead-code",
 		"lint:ratchet": "bun run scripts/eslint-ratchet.ts",
 		"check:ratchet": "bun run scripts/check-ratchet.ts",
 		"format:ratchet": "bun run scripts/prettier-ratchet.ts",
