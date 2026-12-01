@@ -18,6 +18,7 @@
 	import { STATUS_LABELS } from '#lib/review/statusLabels.ts';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import { Ban, Check, PencilLine } from '@lucide/svelte';
+	import { PLACEMENT_LABELS } from '#lib/karl/placement.ts';
 	import NoteSection from './NoteSection.svelte';
 	import { addPageToReview, updatePageStatus, pagesStore } from '#lib/stores/reviewState.ts';
 
@@ -58,6 +59,14 @@
 	const locked = $derived(unsavedHere > 0 || pageStore.presenting);
 	const expiredHere = $derived(
 		pageData?.id ? Object.keys(fieldCopy.staleEditsOn(pageData.id).expired).length : 0
+	);
+	// "3 sections go into Karl." says nothing to act on, so the line shows only
+	// when the summary names something that needs attention.
+	const karlProblem = $derived(
+		!!karlReadiness &&
+			(['needs-fix', 'unconfirmed', 'unplaced'] as const).some((s) =>
+				PLACEMENT_LABELS[s].counted.some((w) => karlReadiness.includes(w))
+			)
 	);
 	const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
@@ -312,22 +321,44 @@
      it is on screen whichever tab is open. -->
 <svelte:window onkeydown={onShortcut} />
 
+{#snippet nextLink(path: string)}
+	<a
+		href={resolve(reviewHrefFor(path))}
+		aria-label="{nextLabel}: {nextTitle}"
+		title="Next undecided page: {nextTitle}"
+		class={footer.decided
+			? `${PRIMARY} ${nextTone}`
+			: 'flex min-h-11 flex-none items-center justify-end px-1 text-sm font-semibold whitespace-nowrap text-sfds-action underline underline-offset-2 hover:text-sfds-blue-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sfds-black'}
+	>
+		{nextLabel}
+		{#if pageStore.shortcutsOn}
+			<!-- The key that does the same. Decorative: the link's name is the
+		     words beside it, and the keys are described at the decision. -->
+			<kbd
+				class="ml-2 flex-none rounded border border-current/40 px-1.5 font-mono text-xs font-semibold"
+				aria-hidden="true">]</kbd
+			>
+		{/if}
+	</a>
+{/snippet}
+
 <footer
 	class="flex flex-none flex-col gap-2.5 border-t border-sfds-grey-l2 bg-white p-3"
 	bind:this={root}
 >
+	<!-- Out of the flow (absolute), so it takes no row of the footer. -->
 	<h2 id="decision-label" class="sr-only">Decision</h2>
-
-	<div class="flex flex-wrap items-baseline justify-between gap-x-2 text-xs text-sfds-slate-l3">
-		{#if !liveRecord && sessionStore.knownSignedOut}
-			<span>
-				<a
-					href={resolve('/login')}
-					class="font-semibold text-sfds-action underline underline-offset-2">Sign in</a
-				> to record a decision
-			</span>
-		{:else if !liveRecord && pageData && sessionStore.signedIn && $pagesStore.length > 0}
-			<!-- Only once the review has loaded: an empty store while signed in
+	{#if (!liveRecord && (sessionStore.knownSignedOut || (pageData && sessionStore.signedIn && $pagesStore.length > 0))) || decisionError}
+		<div class="flex flex-wrap items-baseline justify-between gap-x-2 text-xs text-sfds-slate-l3">
+			{#if !liveRecord && sessionStore.knownSignedOut}
+				<span>
+					<a
+						href={resolve('/login')}
+						class="font-semibold text-sfds-action underline underline-offset-2">Sign in</a
+					> to record a decision
+				</span>
+			{:else if !liveRecord && pageData && sessionStore.signedIn && $pagesStore.length > 0}
+				<!-- Only once the review has loaded: an empty store while signed in
 			     is still loading, and saying "no record" then is a false alarm.
 
 			     `pageData` is required because `liveRecord` is looked up by
@@ -336,12 +367,13 @@
 			     that `draft:<uuid>` does exist -- and claiming otherwise would be
 			     false. With no page to name, say nothing: the draft banner above
 			     already explains the state. -->
-			<span>This page is not in the review yet.</span>
-		{/if}
-		{#if decisionError}
-			<span class="text-destructive" role="alert">Not saved — try again</span>
-		{/if}
-	</div>
+				<span>This page is not in the review yet.</span>
+			{/if}
+			{#if decisionError}
+				<span class="text-destructive" role="alert">Not saved — try again</span>
+			{/if}
+		</div>
+	{/if}
 
 	{#if addable && sessionStore.signedIn && $pagesStore.length > 0}
 		<!-- Same condition as the "No review record" line above, narrowed to
@@ -356,12 +388,12 @@
 		</div>
 	{/if}
 
-	{#if liveRecord && (karlReadiness || unsavedHere || expiredHere || pageStore.presenting)}
+	{#if liveRecord && (karlProblem || unsavedHere || expiredHere || pageStore.presenting)}
 		<!-- Read before the buttons, and tied to them by aria-describedby, so
 		     a screen reader hears it with the choice. Words only; nothing
 		     here is a status colour, because nothing here is a decision. -->
 		<ul id="decision-readiness" class="space-y-0.5 text-xs leading-[18px] text-sfds-slate-l3">
-			{#if karlReadiness}
+			{#if karlProblem}
 				<li>
 					<span class="font-semibold text-sfds-black">Karl:</span>
 					{karlReadiness}
@@ -415,7 +447,7 @@
 		class="grid w-full grid-cols-3 items-stretch gap-1 rounded-xl bg-muted p-1"
 		aria-labelledby="decision-label"
 		aria-describedby={liveRecord &&
-		(karlReadiness || unsavedHere || expiredHere || pageStore.presenting)
+		(karlProblem || unsavedHere || expiredHere || pageStore.presenting)
 			? 'decision-readiness'
 			: undefined}
 		bind:value={decision}
@@ -449,7 +481,11 @@
 	<!-- The receipt sits under the choice it confirms. Always in the DOM so the
 	     live region exists before its text does; a region inserted with its
 	     content is not announced. -->
-	<div class="-mt-1 flex flex-wrap items-baseline gap-x-2 text-xs text-sfds-slate-l3">
+	<div
+		class="flex flex-wrap items-baseline gap-x-2 text-xs text-sfds-slate-l3 {receipt
+			? '-mt-1'
+			: '-mt-2.5'}"
+	>
 		<span aria-live="polite">
 			{#if receipt && !decisionError && receipt.status === liveRecord?.status}
 				{#if receipt.status === 'needs-review'}
@@ -474,7 +510,13 @@
 		{/if}
 	</div>
 
-	<NoteSection bind:this={note} {pageData} />
+	<!-- Note and Skip share one 44px row, so the footer stays near its budget. -->
+	<div class="flex items-start justify-between gap-2">
+		<div class="min-w-0 flex-1"><NoteSection bind:this={note} {pageData} /></div>
+		{#if nextPath && !footer.decided && !(liveRecord && missingNote)}
+			{@render nextLink(nextPath)}
+		{/if}
+	</div>
 
 	{#if liveRecord && missingNote && onWriteFeedback}
 		<button
@@ -484,30 +526,13 @@
 		>
 			Write a note to send back
 		</button>
-	{:else if nextPath}
+	{:else if nextPath && footer.decided}
 		<!-- The visible words start the name, which adds where it goes
 		     (WCAG 2.5.3). Undecided, it is "Skip for now" at link weight: a
 		     full-width pill there was the strongest shape in the panel and
 		     outweighed the decision itself. -->
-		<a
-			href={resolve(reviewHrefFor(nextPath))}
-			aria-label="{nextLabel}: {nextTitle}"
-			title="Next undecided page: {nextTitle}"
-			class={footer.decided
-				? `${PRIMARY} ${nextTone}`
-				: 'flex min-h-11 items-center justify-end self-end px-1 text-sm font-semibold text-sfds-action underline underline-offset-2 hover:text-sfds-blue-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sfds-black'}
-		>
-			{nextLabel}
-			{#if pageStore.shortcutsOn}
-				<!-- The key that does the same. Decorative: the link's name is the
-				     words beside it, and the keys are described at the decision. -->
-				<kbd
-					class="ml-2 flex-none rounded border border-current/40 px-1.5 font-mono text-xs font-semibold"
-					aria-hidden="true">]</kbd
-				>
-			{/if}
-		</a>
-	{:else if liveRecord}
+		{@render nextLink(nextPath)}
+	{:else if liveRecord && !nextPath}
 		<p class="text-sm text-sfds-slate-l3">
 			{liveRecord.status === 'needs-review'
 				? 'This is the last page in the review without a decision.'
