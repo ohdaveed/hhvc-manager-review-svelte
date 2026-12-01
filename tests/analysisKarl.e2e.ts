@@ -1,5 +1,5 @@
 /**
- * The Analysis panel's Reading Level and Link Targets cards, in the real renderer.
+ * The Analysis panel's Reading Level and Plain language cards, in the real renderer.
  */
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from './fixtures';
@@ -7,7 +7,7 @@ import { gotoSignedIn } from './signedIn';
 
 const RULES = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
 
-test('the Analysis panel shows Reading Level, Link Targets filters, and passes axe', async ({
+test('the Analysis panel shows Reading Level and Plain language, and passes axe', async ({
 	page
 }) => {
 	await page.setViewportSize({ width: 1280, height: 900 });
@@ -17,10 +17,8 @@ test('the Analysis panel shows Reading Level, Link Targets filters, and passes a
 	const panel = page.getByRole('tabpanel');
 	await expect(panel.getByRole('heading', { name: 'Reading Level' })).toBeVisible();
 	await expect(panel.getByRole('button', { name: 'Highlight on page' })).toBeVisible();
-	await expect(panel.getByRole('heading', { name: 'Link Targets' })).toBeVisible();
-
-	await panel.getByRole('button', { name: /External/i }).click();
-	await panel.getByRole('button', { name: /All/i }).click();
+	await expect(panel.getByRole('heading', { name: 'Plain language' })).toBeVisible();
+	await expect(panel.getByRole('heading', { name: 'Link targets' })).toHaveCount(0);
 
 	const { violations } = await new AxeBuilder({ page }).withTags(RULES).analyze();
 	expect(

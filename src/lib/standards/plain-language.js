@@ -2,6 +2,8 @@
 // @ts-nocheck
 // Vendored from HHVC_manager_review_current_tool_package/js/standards/plain-language.js @ 4179136.
 // Converted CommonJS -> ESM mechanically; keep it diffable against the source.
+// Divergence: `GENERIC_LINK_LABELS` is added to the exported api so the Analysis
+// panel can apply rule 7.5 to button labels, which `collectTextUnits` does not read.
 // Lives outside $lib/server (where the rest of the AI vendor tree is) because the
 // Analysis panel runs it in the browser, and SvelteKit bars client imports from there.
 /* Deterministic plain-language and scannability scoring for HHVC page copy.
@@ -1305,6 +1307,7 @@ const plainLanguage = (function initPlainLanguage() {
 		splitSentences,
 		stripInline,
 		extractLinks,
+		GENERIC_LINK_LABELS,
 		countWords,
 		containsPhrase,
 		normalizePageType,
