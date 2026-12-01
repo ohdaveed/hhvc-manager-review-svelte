@@ -22,6 +22,7 @@
 	import FieldSuggestions from './FieldSuggestions.svelte';
 	import OtherUnsavedChanges from './OtherUnsavedChanges.svelte';
 	import SelectedFieldsList from './SelectedFieldsList.svelte';
+	import YourChanges from './YourChanges.svelte';
 
 	let { pageData, livePageId }: { pageData: unknown; livePageId?: string } = $props();
 	const uid = $props.id();
@@ -203,6 +204,7 @@
 					Then type your own wording, or ask the assistant to rewrite it in plain language or shorter.
 				</p>
 			</section>
+			<YourChanges pageData={{ id: pageId }} />
 		{:else}
 			<Separator />
 			<SelectedFieldsList

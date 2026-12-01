@@ -125,7 +125,7 @@ describe('ReviewPanel', () => {
 		expect(screen.queryByText('Saved')).toBeNull();
 	});
 
-	it('makes each change in the Notes log a way to its field on the page', async () => {
+	it('makes each change in Your changes a way to its field on the page', async () => {
 		const { editsStore } = await import('#lib/stores/reviewState.ts');
 		editsStore.set([
 			{
