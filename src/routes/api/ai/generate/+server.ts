@@ -33,8 +33,9 @@ const NOT_CONFIGURED =
 const TIMED_OUT = 'The assistant took too long to answer. Try again.';
 
 /** Names the first schema issue, so the reviewer sees which field, not "Invalid request". */
-function describeIssue(issue: { path: (string | number)[]; message: string }): string {
-	const field = issue.path.join('.') || 'request';
+function describeIssue(issue: { path: PropertyKey[]; message: string }): string {
+	// zod 4 types path segments as PropertyKey, and joining a symbol throws.
+	const field = issue.path.map(String).join('.') || 'request';
 	return `Invalid ${field}: ${issue.message}`;
 }
 
