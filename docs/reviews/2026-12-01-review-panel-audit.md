@@ -50,7 +50,7 @@ Each is one or two files, changes no data and needs no migration. Do them in any
 | Q3  | Hide the save bar when there is nothing to save | `FieldsPanel.svelte` (save bar, about lines 280-297)                                              | Render the bar only when `unsavedHere > 0 \|\| unsavedChange.savingAll`. Drop the `'No changes to save'` branch. This frees 57px with a field selected and fixes the 60px overflow at 1280×800.                                               |
 | Q4  | No prose presets on short fields                | `FieldAssistantSection.svelte` (`PRESETS`, line 9 onwards)                                        | Hide "Plain language" and "Shorten" on title-like fields: agency names, link labels, button text. Use the field's Karl kind, or a length threshold if the kind isn't available. Keep the free-text instruction.                               |
 | Q5  | One colour per Karl label                       | `KarlPanel.svelte` (`BADGE_CLASSES`)                                                              | `populated` and `mapped` both say "Goes into Karl" in different colours, so the difference rests on colour alone. Give them one style, or different words.                                                                                    |
-| Q6  | Stop the sparkle on a non-AI button             | `NotesPanel.svelte:227`                                                                           | Swap `Sparkles` for a neutral icon. Moot if S5 removes the button.                                                                                                                                                                            |
+| Q6  | Stop the sparkle on a non-AI button             | `NotesPanel.svelte:227`                                                                           | Swap `Sparkles` for a neutral icon. Moot if S4 removes the button.                                                                                                                                                                            |
 | Q7  | Fields count badge only on Fields               | `ReviewWorkspace.svelte:263-269`                                                                  | Moot once S3 removes the tool switch. Skip it if S3 is going ahead.                                                                                                                                                                           |
 
 ## Track 2: Structural changes
@@ -109,3 +109,102 @@ These were open questions. Each has a default; change any you disagree with.
 2. **Notes go in the footer and stay out of the Karl transcript.** Most notes explain why a page was sent back, and a page sent back is not built. Putting them into every field entry would clutter the transcript the builder copies from. Proposed: if an **approved** page has a note, Build in Karl shows it in its header as "Note on this page". Its data is already in `fieldCopy.liveRow`. This needs your call, because it adds a line to the transfer view.
 3. **Rethink is removed, not rebuilt.** Rebuilding it as accept/reject field suggestions would duplicate Fields' rewrite. If whole-page AI earns a place again, it can return as a proposal that feeds FieldSuggestions.
 4. **`page_checks` stays in the database and the export.** It is removed from the UI only. Dropping the column is a migration that runs against production on merge, which is too much for a UI clean-up.
+
+## Implementation prompt
+
+To hand this audit to a coding agent, paste the block below. It assumes the agent can read this file, and it defers to this file wherever the two differ.
+
+```text
+You are implementing the review panel audit in docs/reviews/2026-12-01-review-panel-audit.md
+in hhvc-manager-review-svelte (SvelteKit 3, Svelte 5 runes, TypeScript, bun, Supabase).
+Read that file, CLAUDE.md and PRODUCT.md first. Where this prompt and the audit disagree,
+the audit wins; where either disagrees with CLAUDE.md, CLAUDE.md wins. Stop and report
+rather than improvise when a step would break an invariant below.
+
+## Setup
+- Work on a feature branch off main. In a fresh worktree: `bun install`, then
+  `bun run env:local` (the local Supabase stack must be up; check with `bun run env:status`).
+- Write the plan to PLAN.md as a checklist (one box per Q/S item), commit it, and tick,
+  commit and push after each item.
+- Use bun, never npm. Do not run prettier or eslint across the tree; the PostToolUse hook
+  formats the files you write.
+
+## Files (real names; do not invent others)
+src/lib/components/workspace/: ReviewWorkspace.svelte (tabs, badge, routing effects),
+DecisionFooter.svelte, FieldsPanel.svelte (save bar), FieldAssistantSection.svelte
+(presets, "What to change / Ask"), SelectedFieldsList.svelte, FieldSuggestions.svelte,
+OtherUnsavedChanges.svelte, AnalysisPanel.svelte (reading level, plain language, link
+targets), PageChecks.svelte (synced page_checks), RethinkPanel.svelte, NotesPanel.svelte,
+KarlPanel.svelte, ModeSwitch.svelte, MockupCanvas.svelte, ReviewMainPane.svelte.
+Also: src/lib/components/Section.svelte ("Rethink section"), src/lib/stores/pageData.svelte.ts,
+src/lib/karl/readinessRows.ts, src/lib/karl/placement.ts, src/lib/server/ai/generate.ts.
+There is no ChecksPanel.svelte.
+
+## Invariants
+1. Decision footer (#358): equal cells with glyphs, lock with a stated reason while unsaved
+   or presenting, receipt + Undo, next-page link weighted by state, Shift-only decision keys.
+2. Fields edit model: Esc cancels, Accept is undoable until saved, stale selections are
+   reported, expired edits resolve in place. `#lib/review/unsavedChange` stays the only
+   writer of fields; `#lib/review/fieldCopy` stays the only join of pagesStore + editsStore.
+   Do not read the two stores together in a component.
+3. Selection sync is one-way: a NEW selection opens Edit; choosing Checks afterwards sticks.
+4. `outlineSummary()` in placement.ts does not change. The footer, the canvas strip and
+   Build in Karl all print it. The Karl tab is what changes to match it.
+5. No migrations. A merge to main applies migrations to production. `manager_notes` and
+   `page_checks` stay as columns and as keys in exportReview.ts.
+6. Moving Notes keeps NotesPanel's save behaviour: debounced write through
+   `updatePageNotes`, flush of a pending note on page change, the retry path and the
+   saved/failed status line.
+7. Removing Rethink keeps the `'content'` (drafted pages) and `'rewrite-field'` AI tasks;
+   only `'page-suggestions'` goes.
+8. Keep these handles: `#reviewPanel`, `#reviewWorkspace`, `aria-label="Rewrite instruction"`,
+   `#fields-empty`, `#analysis-reading-level`, `#notes` (re-home it on the footer textarea),
+   and existing data-testids.
+9. Status never rests on colour alone: every badge has a glyph and a visible word.
+   Controls keep a 44px minimum target. Focus moves are instant, never animated.
+
+## Order: Track 1, then Track 2, one PR per track
+Track 1 = Q1-Q6 in the audit. Notes on two of them:
+- Q3: the save bar's condition is `unsavedHere > 0 || unsavedChange.savingAll`.
+- Q4: the presets live in FieldAssistantSection.svelte, not FieldsPanel. Decide "short or
+  non-prose" from the field's Karl kind where the corpus has it; otherwise from length.
+Also in Track 1: let Karl readiness labels wrap to two lines instead of an ellipsis.
+
+Track 2 = S1-S8 in the audit, in that order. Notes:
+- S6: do not build a new placement model. `pagePlacements(outline, pageData)` already
+  returns `fields` and `sections` with `PlacementStatus` ('placed' | 'needs-fix' |
+  'unconfirmed' | 'unplaced'). Extend `buildReadinessSummary` to add a row for each
+  `placements.fields` entry with reasons, the same set `outlineSummary` counts. Problems
+  first and expanded, with their reasons and "Show on page"; placed rows collapse into
+  one disclosure. "Show in the Karl tab" switches tab, then focuses the first problem
+  row (tabindex="-1", instant scroll).
+- S2: the badge (now on the Checks tab) counts reading level above target, plain-language
+  findings at error severity, and Karl needs-fix + unplaced. Take them from the functions
+  AnalysisPanel and the placements already use; do not recompute differently. Keep
+  scripts/sync-checks.ts: retiring it is a separate decision.
+- S3: `activeTab: 'checks' | 'edit' | 'karl'`; delete `tool`. The Edit tab may show the
+  selection count; do not clear the selection on a tab switch.
+- S7: the walkthrough mode must go through `WalkthroughDeepLink` and keep `arm()` after
+  rail state is read in src/routes/review/+layout.svelte.
+- Delete or rewrite the tests for removed features (listed in the audit's "Before you
+  delete" table) in the same commit as the removal. Update CLAUDE.md's AI proxy section
+  when Rethink goes.
+
+## Gates, before every push
+- `bun run test:unit -- --run`
+- `bun run check:ratchet` (0 errors), `bun run lint:ratchet`, `bun run format:ratchet`
+- `bun run verify` (unit + production build)
+- Before each PR: `bun run test:e2e`, including a new e2e spec for the height budget.
+
+## Height budget e2e (add to tests/, run at 1280x800 and 1440x900 on report-rats-or-mice)
+- `#reviewWorkspace` header <= 56px (it holds the tabs; one row, 44px targets).
+- Decision footer <= 112px with no decision made and no note open.
+- Scrolling body >= 630px at 1280x800 on Checks, Edit (nothing selected, and one field
+  selected but unchanged) and Karl; no overflow in those states.
+- "Show in the Karl tab" lands focus on the first problem row.
+- axe scoped to `#reviewPanel` on every tab: 0 violations. No console errors.
+
+## Report back
+Per PR: the items done, the gate output, the measured heights, and anything skipped with
+the reason. Do not merge: merging to main deploys production.
+```
