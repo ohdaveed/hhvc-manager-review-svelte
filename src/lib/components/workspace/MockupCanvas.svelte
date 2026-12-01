@@ -84,7 +84,20 @@
 </div>
 
 <style>
+	/* Unpainted until the pane is measured, so the server-rendered frame never
+	   shows the reflowed layout and then jumps to the zoomed one. Measurement
+	   lands on the first frame after hydration (~0.4s on a production build),
+	   but hydration can be slow or never come, and the gate used to have no
+	   limit: the canvas stayed blank for as long as it took. The reveal caps
+	   that wait; a jump after 1.5s beats a blank mockup. */
 	.mockup-frame[data-measured='false'] {
 		visibility: hidden;
+		animation: mockup-reveal 0s 1.5s forwards;
+	}
+
+	@keyframes mockup-reveal {
+		to {
+			visibility: visible;
+		}
 	}
 </style>

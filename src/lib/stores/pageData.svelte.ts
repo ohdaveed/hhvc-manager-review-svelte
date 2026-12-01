@@ -1215,6 +1215,23 @@ class PageStore {
 		this.rethinkRequest++;
 	}
 
+	/** As `aiEditRequest`, for Fix > Checks, where the Analysis sits: Build in Karl's "Analysis". */
+	analysisRequest = $state(0);
+	#analysisHandled = 0;
+
+	takeAnalysisRequest(): boolean {
+		if (this.analysisRequest === this.#analysisHandled) return false;
+		this.#analysisHandled = this.analysisRequest;
+		return true;
+	}
+
+	requestAnalysis() {
+		if (this.mode === 'blueprint' || this.mode === 'sitemap') this.showReview();
+		if (this.presenting) this.togglePresent();
+		if (this.railCollapsed.panel) this.#openRail('panel');
+		this.analysisRequest++;
+	}
+
 	/** `Review | Build in Karl` and its `K` key: one switch between the two modes. */
 	toggleBlueprint() {
 		if (this.mode === 'blueprint') this.showReview();

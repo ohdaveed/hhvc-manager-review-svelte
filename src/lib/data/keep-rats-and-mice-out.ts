@@ -165,7 +165,7 @@ export const rodentsPrevention = {
 					target: 'rodentsReport'
 				},
 				{
-					title: 'Free IPM education workshop',
+					title: 'Free integrated pest management workshop for residents',
 					target: 'ipmEducation'
 				},
 				{

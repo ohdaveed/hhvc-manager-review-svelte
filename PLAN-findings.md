@@ -71,9 +71,11 @@ would also churn copy the reviewer UI will not flag.
       `information-tenant-rights-*`, `pay-your-annual-healthy-housing-fee-*`.
       (A third, on `report-garbage-filth-vegetation`, is already fixed.)
 
-## Phase B — PARTLY DONE, rest needs an editorial call
+## Phase B — CLOSED (2026-11-30: structured fields count as first use)
 
-**Done (8 edits):** the cases where the expansion opens body prose and a
+**Ruled 2026-11-30:** `primaryAgency`, `title`, `summary`, `contact.other`, and card `title` count as first use, and external publication names (`UC IPM`, `NEHA`, `STEM`) are exempt. The ~31 remaining structured-field/external-name pairs close with no further prose edits.
+
+**Previously done (8 edits):** the cases where the expansion opens body prose and a
 parenthetical genuinely belongs -- `HHVC` on `health-code-article-11` and
 `mosquito-education-workshop`; `SFDPH` and `DPH` on
 `article-11-compliance-for-property-owners`; `SRO` spelled out as "single room
@@ -213,7 +215,7 @@ the **legacy** `index.html` reviewer UI, not this one.
 
 Zero `summary` fields exceed 110. Leave all seven alone.
 
-## Phase F — BLOCKED: PLACEHOLDER rows (no code fix exists)
+## Phase F — BLOCKED: PLACEHOLDER rows (tracked in [2026-11-30-hhvc-fact-requests.md](docs/reviews/2026-11-30-hhvc-fact-requests.md))
 
 5 rows flagged `ALL CAPS / unexpanded: PLACEHOLDER`. These are deliberate refusals
 to invent facts, on pages marked `PROPOSED PAGE — not in the current 29`. The

@@ -117,3 +117,52 @@ test.describe('the mockup scales with the space it has', () => {
 		expect(await overflows(page)).toBe(false);
 	});
 });
+
+/**
+ * The server renders the frame `visibility: hidden` until the client has
+ * measured the pane, so it never paints the reflowed layout and then jumps to
+ * the zoomed one. That gate used to have no limit: the canvas stayed blank for
+ * as long as hydration took, and for good when it never came. Measured on a
+ * production build at 1440x900 with the entry chunk held 3.5s: blank for
+ * 3.7s. With scripts off: blank indefinitely, because the `<noscript>`
+ * override lost to the scoped rule's specificity when the gate moved into
+ * `MockupCanvas`. A cold dev server's first visit hit the same thing.
+ */
+test.describe('the mockup shows on a first visit', () => {
+	const mockupTitle = (page: Page) => page.locator('.mockup-frame #mockPage h1').first();
+
+	test('shows while hydration is still pending', async ({ page }) => {
+		await page.setViewportSize({ width: 1440, height: 900 });
+		let release = () => {};
+		const held = new Promise<void>((resolve) => (release = resolve));
+		// Hold the entry chunk until the assertion is done, so a pass cannot come
+		// from hydration finishing early.
+		await page.route('**/_app/immutable/entry/**', async (route) => {
+			await held;
+			await route.continue().catch(() => {});
+		});
+		try {
+			await page.goto(PAGE, { waitUntil: 'commit' });
+			// Before the stylesheet arrives the frame paints unstyled, which would
+			// pass on its own; wait until the gate is in force.
+			await expect
+				.poll(() => page.locator('.mockup-frame').evaluate((el) => getComputedStyle(el).visibility))
+				.toBe('hidden');
+			await expect(mockupTitle(page)).toBeVisible({ timeout: 5000 });
+			// Still unhydrated: the pass came from the server-rendered markup.
+			await expect(page.locator('.mockup-frame')).toHaveAttribute('data-measured', 'false');
+		} finally {
+			release();
+		}
+	});
+
+	test.describe('with scripts off', () => {
+		test.use({ javaScriptEnabled: false });
+
+		test('shows without JavaScript', async ({ page }) => {
+			await page.setViewportSize({ width: 1440, height: 900 });
+			await page.goto(PAGE);
+			await expect(mockupTitle(page)).toBeVisible({ timeout: 5000 });
+		});
+	});
+});

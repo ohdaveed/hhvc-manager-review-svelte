@@ -36,9 +36,14 @@
 	function placeMore(event: ToggleEvent) {
 		open = event.newState === 'open';
 		if (!open) return;
+		// Anchored by the <style> below where supported (so a click before
+		// hydration opens it in place too); placed by hand elsewhere (Firefox).
+		if (CSS.supports('position-area: block-end')) return;
 		const menu = event.currentTarget as HTMLElement;
 		const opener = document.getElementById('toolbarMoreButton')?.getBoundingClientRect();
 		if (!opener) return;
+		menu.style.inset = 'auto';
+		menu.style.margin = '0';
 		menu.style.top = `${opener.bottom + 6}px`;
 		menu.style.right = `${Math.max(8, window.innerWidth - opener.right)}px`;
 	}
@@ -66,7 +71,7 @@
 	id="toolbarMore"
 	popover
 	ontoggle={placeMore}
-	class="fixed inset-auto m-0 w-72 rounded-md border border-border bg-background p-1.5 text-sm text-sfds-black shadow-lg"
+	class="fixed w-72 rounded-md border border-border bg-background p-1.5 text-sm text-sfds-black shadow-lg"
 >
 	<button
 		type="button"
@@ -140,3 +145,22 @@
 		</button>
 	{/if}
 </div>
+
+<style>
+	/* See PreviewWidthMenu: anchored where supported, gated because without
+	   support `inset: auto` strands a popover at (0, 0). Right-aligned to the
+	   button, flipping if it would leave the viewport. */
+	#toolbarMoreButton {
+		anchor-name: --toolbar-more;
+	}
+	@supports (position-area: block-end) {
+		#toolbarMore {
+			position-anchor: --toolbar-more;
+			position-area: block-end span-inline-start;
+			position-try-fallbacks: flip-inline;
+			inset: auto;
+			margin: 0;
+			margin-block-start: 6px;
+		}
+	}
+</style>

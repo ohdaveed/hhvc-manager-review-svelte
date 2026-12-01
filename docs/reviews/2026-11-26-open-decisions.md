@@ -18,8 +18,13 @@ program.
 ("Additional half-hours cost $128 and $115"); the search that closed it missed the figure because it sits
 in a separate sentence. It needs checking against the FY 2026-27 fee schedule.
 
-**Not approved: SS-4, SS-D1, SS-D2.** They stay open; site-structure PR 4 does not start until SS-4
-has a ruling.
+**2026-11-30 follow-up rulings (all open items settled):**
+
+- **SS-3b:** **Keep both pages separate and retitle each clearly by pest** (`Free mosquito education workshop for youth` and `Free integrated pest management workshop for residents`).
+- **C7b:** **Flagged `unverified: true`** on the `$128` / `$115` half-hour reinspection callout in `pay-healthy-housing-fee.ts` and tracked in `OPEN_QUESTIONS` + `docs/reviews/2026-11-30-hhvc-fact-requests.md`.
+- **SS-4 (Site Structure PR 4):** **Approved flat `sf.gov/[slug]`** for every non-Agency/About type, plus renaming `pestsTopic` and running the `pages.path` migration.
+- **SS-D1:** **Re-count production edits/comments before each merge/rename PR**; while 0, rename/delete outright.
+- **SS-D2:** **Draft and approve content changes per PR**.
 
 ## Already settled by later work — confirm and close
 

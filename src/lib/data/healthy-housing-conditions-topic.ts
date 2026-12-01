@@ -129,8 +129,11 @@ export const healthyHousingTopic = {
 			cards: [
 				{ title: 'Mosquito Control Program', target: 'mosquitoControl' },
 				{ title: 'Rat-free blocks', target: 'ratFreeBlocks' },
-				{ title: 'Free mosquito education workshop', target: 'mosquitoWorkshop' },
-				{ title: 'Free IPM education workshop', target: 'ipmEducation' }
+				{ title: 'Free mosquito education workshop for youth', target: 'mosquitoWorkshop' },
+				{
+					title: 'Free integrated pest management workshop for residents',
+					target: 'ipmEducation'
+				}
 			]
 		},
 		{
@@ -180,7 +183,7 @@ export const healthyHousingTopic = {
 					text: 'For pest control companies. Report the units you treated for bed bugs each month.'
 				},
 				{
-					title: '16 Steps to a Healthy Home',
+					title: '15 Steps to a Healthy Home',
 					url: 'https://api.sf.gov/documents/52246/16_Steps_to_a_Healthy_Home.html',
 					text: 'Simple steps to keep pests and mold out of your home.'
 				},

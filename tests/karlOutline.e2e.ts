@@ -70,11 +70,12 @@ const PILOTS = [
 		sections: { placed: 7 }
 	},
 	{
-		// Rollout step 4: Report. The Related list lands in Content (no Related
-		// panel); 18 PLACEHOLDER table cells.
+		// Rollout step 4: Report. "More Healthy Housing resources" folded into
+		// authored body bullets (2026-11-30), so all 6 sections place; 18
+		// PLACEHOLDER table cells remain.
 		slug: 'report-healthy-housing-inspections-annual-summary',
-		summary: '6 sections: 5 go into Karl, 1 needs a fix. 18 details need a fix.',
-		sections: { placed: 5, 'needs-fix': 1 }
+		summary: '6 sections go into Karl. 18 details need a fix.',
+		sections: { placed: 6 }
 	},
 	{
 		// Rollout step 5: Agency. Four Subsection intro paragraphs have no field

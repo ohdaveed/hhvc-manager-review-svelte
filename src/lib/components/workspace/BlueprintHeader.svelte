@@ -1,6 +1,8 @@
 <script lang="ts">
 	import ArrowLeft from '@lucide/svelte/icons/arrow-left';
 	import ArrowRight from '@lucide/svelte/icons/arrow-right';
+	import ChartColumn from '@lucide/svelte/icons/chart-column';
+	import Sparkles from '@lucide/svelte/icons/sparkles';
 	import { resolve } from '$app/paths';
 	import { reviewHrefFor } from '#lib/corpus/draftPath.ts';
 	import { queueSteps } from '#lib/review/queueSteps.svelte.ts';
@@ -42,6 +44,14 @@
 
 	function handlePageChange(e: Event & { currentTarget: HTMLSelectElement }) {
 		onGo(e.currentTarget.value);
+	}
+
+	// Both tools live in the review panel, so each leaves Build in Karl for it.
+	// Below 1025px that panel is a sheet, opened here as the toolbar's
+	// "Edit with AI" opens it.
+	function openTool(request: () => void) {
+		if (!window.matchMedia('(min-width: 1025px)').matches) pageStore.openSheet('panel');
+		request();
 	}
 </script>
 
@@ -104,6 +114,28 @@
 				style:width={`${filledCount ? (enteredCount / filledCount) * 100 : 0}%`}
 			></span>
 		</span>
+	</div>
+	<div class="bp-tools">
+		<button
+			type="button"
+			class="bp-tool"
+			title="Edit with AI: back to review, to rewrite the copy you select on the page"
+			data-testid="bp-edit-with-ai"
+			onclick={() => openTool(() => pageStore.requestAiEdit())}
+		>
+			<Sparkles class="size-4" aria-hidden="true" />
+			Edit with AI
+		</button>
+		<button
+			type="button"
+			class="bp-tool"
+			title="Analysis: back to review, to this page's reading level, plain language and links"
+			data-testid="bp-analysis"
+			onclick={() => openTool(() => pageStore.requestAnalysis())}
+		>
+			<ChartColumn class="size-4" aria-hidden="true" />
+			Analysis
+		</button>
 	</div>
 	<button type="button" class="bp-link bp-export" onclick={onExport}>Export</button>
 </header>
@@ -208,6 +240,37 @@
 		height: 100%;
 		background: #1f7a4d;
 		transition: width 0.2s;
+	}
+
+	.bp-tools {
+		flex: none;
+		display: flex;
+		gap: 8px;
+	}
+
+	.bp-tool {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		min-height: 44px;
+		padding: 0 14px;
+		border: 1px solid color-mix(in srgb, var(--color-sfds-action) 50%, transparent);
+		border-radius: 6px;
+		background: var(--background);
+		color: var(--color-sfds-action);
+		font-size: 0.875rem;
+		font-weight: 600;
+		cursor: pointer;
+	}
+
+	.bp-tool:hover {
+		border-color: var(--color-sfds-action);
+		background: var(--color-sfds-blue-l1);
+	}
+
+	.bp-tool:focus-visible {
+		outline: 2px solid var(--color-sfds-black);
+		outline-offset: 1px;
 	}
 
 	.bp-approval {

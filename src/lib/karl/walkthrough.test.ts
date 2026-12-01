@@ -184,17 +184,15 @@ describe('buildWalkthrough', () => {
 		});
 
 		it('reports unmapped content as its own register, not as a flag', () => {
-			// One corpus section is unmapped: mosquitoControl's external-link cards,
-			// whose karl note flags them as having no clean mapping. Until
-			// 2026-11-26 the card classifier read that note's "no accompanying
-			// Title and text block" as naming one, which hid them here. The rest
-			// of the register is exercised through the gap fixtures.
+			// The last unmapped corpus section (mosquitoControl's external-link cards)
+			// was folded into body links on 2026-11-30, so the corpus now has 0
+			// unmapped sections. The register itself is exercised through gapPages.
 			const corpusUnmapped = allPages.flatMap((page) =>
 				buildWalkthrough(page, pagesByKey)
 					.gaps.filter((g) => g.kind === 'unmapped')
 					.map((g) => `${page.slug} ${g.path}`)
 			);
-			expect(corpusUnmapped).toEqual(['sf.gov/mosquito-control-program sections.2.cards']);
+			expect(corpusUnmapped).toEqual([]);
 			const gaps = Object.values(gapPages).flatMap(
 				(page) => buildWalkthrough(page as never, pagesByKeyWithGaps).gaps
 			);
