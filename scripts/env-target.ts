@@ -327,7 +327,35 @@ function readLocalStack(): EnvValues {
 }
 
 /**
+ * The output of `doppler secrets get <keys> --json`: each key maps to an
+ * object whose `computed` field is the value. A key with no readable value
+ * (restricted visibility reads as `null`) is left out, so the caller names it
+ * as missing. Null when the output is not that shape at all.
+ */
+export function parseDopplerGet(raw: string): Record<string, string> | null {
+	let parsed: unknown;
+	try {
+		parsed = JSON.parse(raw);
+	} catch {
+		return null;
+	}
+	if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return null;
+
+	const values: Record<string, string> = {};
+	for (const [key, entry] of Object.entries(parsed)) {
+		const computed = (entry as { computed?: unknown } | null)?.computed;
+		if (typeof computed === 'string' && computed !== '') values[key] = computed;
+	}
+	return values;
+}
+
+/**
  * Hosted secrets, read from Doppler at switch time.
+ *
+ * Asks for the target keys by name (`secrets get`) rather than downloading the
+ * whole config: `secrets download` fails outright when ANY secret in the
+ * config is restricted, and `hhvc-svelte/prd` holds one unrelated to these
+ * four, so a download always fell back to `.env.hosted`.
  *
  * Returns null -- rather than throwing -- when Doppler cannot answer for any
  * reason: not installed, not logged in, no network, project or config renamed.
@@ -341,10 +369,9 @@ function readDopplerSecrets(): Record<string, string> | null {
 			'doppler',
 			[
 				'secrets',
-				'download',
-				'--no-file',
-				'--format',
-				'json',
+				'get',
+				...TARGET_KEYS,
+				'--json',
 				'--project',
 				DOPPLER_PROJECT,
 				'--config',
@@ -358,12 +385,7 @@ function readDopplerSecrets(): Record<string, string> | null {
 		return null;
 	}
 
-	try {
-		const parsed = JSON.parse(raw);
-		return parsed && typeof parsed === 'object' ? (parsed as Record<string, string>) : null;
-	} catch {
-		return null;
-	}
+	return parseDopplerGet(raw);
 }
 
 /**
@@ -421,7 +443,7 @@ function readHostedProfile(): EnvValues {
  * of quiet lie this script exists to remove, so say so loudly when one is up.
  */
 function warnIfDevServerRunning(): void {
-	let listening = false;
+	let listening: boolean;
 	try {
 		const out = execFileSync('ss', ['-ltn'], {
 			encoding: 'utf8',

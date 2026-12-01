@@ -5,7 +5,13 @@
  * a real file, neither of which belongs in a unit test.
  */
 import { describe, it, expect } from 'vitest';
-import { parseEnv, applyEnv, describeTarget, credentialsAgree } from '../scripts/env-target';
+import {
+	parseEnv,
+	applyEnv,
+	describeTarget,
+	credentialsAgree,
+	parseDopplerGet
+} from '../scripts/env-target';
 
 /** A JWT-shaped string carrying the given payload. */
 const jwt = (payload: Record<string, unknown>) =>
@@ -330,5 +336,35 @@ describe('credentialsAgree', () => {
 			expect(reason).not.toContain(HOSTED);
 			expect(reason).not.toContain(hostedKey(PROJECT));
 		}
+	});
+});
+
+describe('parseDopplerGet', () => {
+	// `doppler secrets get K... --json` answers only for the keys it was asked
+	// for, so a restricted secret elsewhere in the config cannot fail the read
+	// the way it fails `secrets download`.
+	it('takes each key’s computed value', () => {
+		const raw = JSON.stringify({
+			SVELTE_PUBLIC_SUPABASE_URL: { computed: 'https://x.supabase.co', note: '' },
+			SUPABASE_DB_URL: { computed: 'postgres://db', computedVisibility: 'masked' }
+		});
+		expect(parseDopplerGet(raw)).toEqual({
+			SVELTE_PUBLIC_SUPABASE_URL: 'https://x.supabase.co',
+			SUPABASE_DB_URL: 'postgres://db'
+		});
+	});
+
+	it('drops a key whose value is unreadable, so the caller reports it missing', () => {
+		const raw = JSON.stringify({
+			SUPABASE_SERVICE_ROLE_KEY: { computed: null, computedVisibility: 'restricted' },
+			SUPABASE_DB_URL: { computed: '' }
+		});
+		expect(parseDopplerGet(raw)).toEqual({});
+	});
+
+	it('answers null for output that is not the expected shape', () => {
+		expect(parseDopplerGet('not json')).toBeNull();
+		expect(parseDopplerGet('[]')).toBeNull();
+		expect(parseDopplerGet('null')).toBeNull();
 	});
 });
