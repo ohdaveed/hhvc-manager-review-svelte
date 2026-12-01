@@ -46,7 +46,6 @@
 		onTogglePresent,
 		onShowSitemap,
 		onSignOut,
-		onHideOutline,
 		canBuild,
 		signOutError,
 		onEditWithAi,
@@ -83,7 +82,6 @@
 		onTogglePresent: () => void;
 		onShowSitemap: () => void;
 		onSignOut: () => void;
-		onHideOutline: () => void;
 		canBuild: boolean;
 		signOutError: string;
 		onEditWithAi: (event: MouseEvent) => void;
@@ -103,6 +101,11 @@
 			<strong class="font-semibold">Viewing signed out.</strong> You can read every page, but
 			editing is disabled because edits cannot be saved without an account.
 			<a href={resolve('/login')} class="font-semibold underline underline-offset-2">Sign in</a> to edit.
+		</div>
+	{/if}
+	{#if signOutError}
+		<div class="border-b border-sfds-red/40 bg-red-50 px-4 py-2 text-sm text-sfds-red" role="alert">
+			{signOutError}
 		</div>
 	{/if}
 
@@ -137,7 +140,6 @@
 				{scale}
 				{panelCollapsed}
 				{canBuild}
-				{signOutError}
 				{onEditWithAi}
 				{onOpenPalette}
 				{onOpenSheet}
@@ -152,7 +154,6 @@
 		<MockupCanvas
 			{children}
 			{outlinePlacements}
-			{panelCollapsed}
 			walkthrough={pageStore.mode === 'walkthrough' ? walkthrough : null}
 			pageId={pageData?.id}
 			presenting={pageStore.presenting}
@@ -162,7 +163,6 @@
 			{frameWidthPx}
 			{presetWidth}
 			{fit}
-			{onHideOutline}
 		/>
 	{/if}
 </main>

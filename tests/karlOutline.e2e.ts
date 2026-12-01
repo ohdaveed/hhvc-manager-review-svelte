@@ -177,21 +177,21 @@ test.describe('Karl outline', () => {
 		await expect(page.locator('.karl-outline-summary')).toBeVisible();
 	});
 
-	test('with the review panel collapsed, the canvas offers its own way to hide it', async ({
+	test('with the review panel collapsed, the toolbar still toggles the overlay off', async ({
 		page
 	}) => {
 		await page.setViewportSize({ width: 1280, height: 900 });
 		await page.goto('/review/report-rats-or-mice');
 		await page.waitForLoadState('networkidle');
-		const pill = page.locator('.karl-outline-pill');
 		await switchOnByKeyboard(page);
-		// The switch is on screen beside the canvas, so the pill would only repeat it.
-		await expect(pill).toBeHidden();
+		await expect(page.locator('.karl-outline-summary')).toBeVisible();
 		await page.getByRole('button', { name: 'Collapse review panel' }).click();
-		await expect(pill).toBeVisible();
-		await pill.getByRole('button', { name: 'Hide' }).click();
+		const toggle = page.getByTestId('overlay-toggle');
+		await expect(toggle).toBeVisible();
+		await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+		await toggle.click();
 		await expect(page.locator('.karl-outline-summary')).toHaveCount(0);
-		await expect(pill).toHaveCount(0);
+		await expect(toggle).toHaveAttribute('aria-pressed', 'false');
 	});
 
 	test('works signed out, from the base copy', async ({ page }) => {

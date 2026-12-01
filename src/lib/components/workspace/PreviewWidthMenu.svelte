@@ -13,6 +13,7 @@
 	import Monitor from '@lucide/svelte/icons/monitor';
 	import Smartphone from '@lucide/svelte/icons/smartphone';
 	import Tablet from '@lucide/svelte/icons/tablet';
+	import { buttonVariants } from '#lib/components/ui/button/index.js';
 	import { pageStore, previewBand, type PreviewWidth } from '#lib/stores/pageData.svelte.ts';
 
 	let { frameWidth, scale }: { frameWidth: number; scale: number } = $props();
@@ -28,6 +29,11 @@
 	const band = $derived(frameWidth > 0 ? previewBand(frameWidth) : '');
 	const readout = $derived(
 		band ? `${band}${scale < 1 ? ` · ${Math.round(scale * 100)}%` : ''}` : ''
+	);
+	const tooltip = $derived(
+		frameWidth > 0
+			? `Rendered at ${frameWidth}px: the SF.gov ${band.toLowerCase()} layout`
+			: 'Preview width'
 	);
 	let open = $state(false);
 
@@ -45,6 +51,7 @@
 	function choose(value: PreviewWidth) {
 		pageStore.setPreviewWidth(value);
 		document.getElementById('previewWidthMenu')?.hidePopover();
+		document.getElementById('previewWidthButton')?.focus();
 	}
 
 	// Arrow keys move between the four, as in any menu.
@@ -65,15 +72,20 @@
 <button
 	id="previewWidthButton"
 	type="button"
-	class="inline-flex h-7 flex-none items-center gap-1.5 rounded-md border border-input bg-background px-2 text-[0.6875rem] font-semibold text-sfds-slate-l3 tabular-nums hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-sfds-black max-lg:h-11 max-lg:px-3"
+	class="{buttonVariants({
+		variant: 'outline',
+		size: 'sm'
+	})} h-7 flex-none gap-1.5 px-2 text-xs font-semibold text-sfds-slate-l3 tabular-nums max-lg:h-11 max-lg:px-3"
 	popovertarget="previewWidthMenu"
 	aria-haspopup="menu"
 	aria-expanded={open}
 	aria-label="Preview width: {current.label}{readout ? `, drawn as ${readout}` : ''}"
-	title="Rendered at {frameWidth}px: the SF.gov {band.toLowerCase()} layout"
+	title={tooltip}
 >
 	<current.icon class="size-3.5 flex-none text-sfds-black" aria-hidden="true" />
-	<span data-testid="preview-width">{readout}</span>
+	<!-- On a phone the readout would push the view controls onto a second row;
+	     the icon still says which band, and the label carries the rest. -->
+	<span class="max-sm:sr-only" data-testid="preview-width">{readout}</span>
 	<ChevronDown class="size-3 flex-none" aria-hidden="true" />
 </button>
 <div
@@ -91,7 +103,7 @@
 			type="button"
 			role="menuitemradio"
 			aria-checked={pageStore.previewWidth === option.value}
-			class="flex min-h-9 w-full items-center gap-2 rounded px-2.5 text-left font-medium hover:bg-muted focus-visible:outline-2 focus-visible:outline-sfds-black"
+			class="flex min-h-9 w-full items-center gap-2 rounded px-2.5 text-left font-medium hover:bg-muted focus-visible:outline-2 focus-visible:outline-sfds-black max-lg:min-h-11"
 			onclick={() => choose(option.value)}
 		>
 			<option.icon class="size-3.5 flex-none" aria-hidden="true" />

@@ -95,14 +95,10 @@
 	</div>
 
 	<div class="bp-progress">
-		<span class="bp-progress-text"
-			>{enteredCount} of {filledCount} panels with copy entered in Karl</span
-		>
-		<span
-			class="bp-meter"
-			role="img"
-			aria-label={`${enteredCount} of ${filledCount} panels with copy entered in Karl`}
-		>
+		<span class="bp-progress-text">
+			{enteredCount} of {filledCount} panels with copy entered in Karl
+		</span>
+		<span class="bp-meter" aria-hidden="true">
 			<span
 				class="bp-meter-fill"
 				style:width={`${filledCount ? (enteredCount / filledCount) * 100 : 0}%`}
@@ -155,19 +151,19 @@
 		justify-content: center;
 		width: 44px;
 		height: 44px;
-		border: 1px solid #c5cbd3;
+		border: 1px solid var(--border);
 		border-radius: 6px;
-		background: #ffffff;
-		color: #1c2b39;
+		background: var(--background);
+		color: var(--color-sfds-black);
 	}
 
 	a.bp-step:hover {
-		border-color: #1b519e;
-		color: #1b519e;
+		border-color: var(--color-sfds-action);
+		color: var(--color-sfds-action);
 	}
 
 	.bp-step[data-off] {
-		border-color: #e3e7ec;
+		border-color: var(--sfds-color-grey-l2);
 		color: #aab2bd;
 	}
 
@@ -176,10 +172,10 @@
 		min-width: 0;
 		min-height: 44px;
 		padding: 0 12px;
-		border: 1px solid #c5cbd3;
+		border: 1px solid var(--border);
 		border-radius: 6px;
-		background: #ffffff;
-		color: #1c2b39;
+		background: var(--background);
+		color: var(--color-sfds-black);
 		font-size: 0.875rem;
 		font-weight: 600;
 		text-overflow: ellipsis;
@@ -194,7 +190,7 @@
 
 	.bp-progress-text {
 		font-size: 0.8125rem;
-		color: #3d4551;
+		color: var(--color-sfds-slate-l3);
 		white-space: nowrap;
 	}
 
@@ -203,7 +199,7 @@
 		width: 120px;
 		height: 8px;
 		border-radius: 4px;
-		background: #e3e7ec;
+		background: var(--sfds-color-grey-l2);
 		overflow: hidden;
 	}
 
@@ -241,11 +237,11 @@
 		display: inline-flex;
 		align-items: center;
 		gap: 4px;
-		min-height: 32px;
+		min-height: 44px;
 		padding: 0;
 		border: 0;
 		background: none;
-		color: #1b519e;
+		color: var(--color-sfds-action);
 		font-weight: 600;
 		text-decoration: underline;
 		text-underline-offset: 2px;
@@ -253,8 +249,7 @@
 	}
 
 	.bp-export {
-		min-height: 44px;
 		font-size: 0.875rem;
-		font-weight: 500;
+		font-weight: 600;
 	}
 </style>
