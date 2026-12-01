@@ -33,13 +33,13 @@ Branch `fix/rail-followups`, **stacked on `feat/queue-rail-cleanup` (PR #347)**.
 
 **Files:** Modify `src/lib/components/workspace/QueueSectionList.svelte` (the `.queue-drag-handle` classes). Test: `tests/queueDragDrop.e2e.ts`.
 
-- [ ] **Step 1: Write failing e2e tests** in the existing `describe`:
+- [x] **Step 1: Write failing e2e tests** in the existing `describe`:
   - "shows grips on a device that can touch": a nested `test.describe` with `test.use({ hasTouch: true })` (1440×900, mouse still the primary pointer) → the first grip's computed `opacity` is `'1'` with no hover.
   - "does not fade the grip under reduced motion": `page.emulateMedia({ reducedMotion: 'reduce' })` → the grip's computed `transitionDuration` is `'0s'`.
-- [ ] **Step 2: Run** `bun run test:e2e -- tests/queueDragDrop.e2e.ts --workers=2`. Expect both new tests to FAIL: opacity `0`, and a non-zero duration.
-- [ ] **Step 3: Implement.** Replace `[@media(hover:none)]:opacity-100` with `[@media(any-pointer:coarse)]:opacity-100 [@media(hover:none)]:opacity-100`, and `transition-opacity` with `motion-safe:transition-opacity`.
-- [ ] **Step 4: Run** the step-2 command. Expect all to pass.
-- [ ] **Step 5: Commit** `fix(queue): show grips on any touch-capable device, no fade under reduced motion`
+- [x] **Step 2: Run** `bun run test:e2e -- tests/queueDragDrop.e2e.ts --workers=2`. Expect both new tests to FAIL: opacity `0`, and a non-zero duration.
+- [x] **Step 3: Implement.** Replace `[@media(hover:none)]:opacity-100` with `[@media(any-pointer:coarse)]:opacity-100 [@media(hover:none)]:opacity-100`, and `transition-opacity` with `motion-safe:transition-opacity`.
+- [x] **Step 4: Run** the step-2 command. Expect all to pass.
+- [x] **Step 5: Commit** `fix(queue): show grips on any touch-capable device, no fade under reduced motion`
 
 ### Task 2: Filter chips keep their context; the search box says what it matches
 
@@ -47,30 +47,30 @@ Branch `fix/rail-followups`, **stacked on `feat/queue-rail-cleanup` (PR #347)**.
 
 **Interfaces:** the chip row becomes `<div role="group" aria-label="Show only" …>`. Chip names stay **"Proposed"** and **"Ready for Karl"**, so no other test changes. The search placeholder becomes **"Filter by title or path"**.
 
-- [ ] **Step 1: Write failing tests.**
+- [x] **Step 1: Write failing tests.**
   - "groups the filter chips under a name": `within(screen.getByRole('group', { name: 'Show only' }))` finds buttons "Proposed" and "Ready for Karl".
   - "says the filter matches titles and paths": `screen.getByRole('searchbox', { name: 'Filter pages' }).getAttribute('placeholder')` is `'Filter by title or path'`.
-- [ ] **Step 2: Run** `bun run test:unit -- --run tests/reviewQueue.test.ts`. Expect the 2 new tests to FAIL.
-- [ ] **Step 3: Implement** the group wrapper and the placeholder. "Reset order" stays outside the group, since it isn't a filter: move it to a sibling `div` on the same row (`flex items-center justify-between`).
-- [ ] **Step 4: Run** the step-2 command. Expect PASS. At 1440×900 in the browser, the chips and Reset order still fit on one row.
-- [ ] **Step 5: Commit** `fix(queue): name the filter chips' group and restore the search hint`
+- [x] **Step 2: Run** `bun run test:unit -- --run tests/reviewQueue.test.ts`. Expect the 2 new tests to FAIL.
+- [x] **Step 3: Implement** the group wrapper and the placeholder. "Reset order" stays outside the group, since it isn't a filter: move it to a sibling `div` on the same row (`flex items-center justify-between`).
+- [x] **Step 4: Run** the step-2 command. Expect PASS. At 1440×900 in the browser, the chips and Reset order still fit on one row.
+- [x] **Step 5: Commit** `fix(queue): name the filter chips' group and restore the search hint`
 
 ### Task 3: Guard the "Propose a page" footer
 
 **Files:** Create `tests/reviewQueueRail.test.ts` (client project). Reuse `tests/reviewQueue.test.ts`'s `vi.mock('#lib/supabase.ts')` and `vi.mock('$app/state')` setup, and its `sessionStore` handling.
 
-- [ ] **Step 1: Write tests** that render `ReviewQueueRail` with `{ queueCollapsed: false, isSheetOpen: false, isInert: false, queueLoad: 'ready', onRetry: vi.fn(), onCollapseOrClose: vi.fn() }`:
+- [x] **Step 1: Write tests** that render `ReviewQueueRail` with `{ queueCollapsed: false, isSheetOpen: false, isInert: false, queueLoad: 'ready', onRetry: vi.fn(), onCollapseOrClose: vi.fn() }`:
   - "puts Propose a page in a footer below the queue": `propose-page-link` exists, and `nav[aria-label="Pages in this review"].compareDocumentPosition(link) & Node.DOCUMENT_POSITION_FOLLOWING` is non-zero.
   - "does not offer Propose a page when signed out": with `sessionStore.signedIn = false`, so `knownSignedOut` is true, `queryByTestId('propose-page-link')` is null.
   - "docked, the header names the rail and has no All pages link": heading "Pages" level 2 exists; `queryByTestId('all-pages-link')` is null. With `isSheetOpen: true`: `all-pages-link` exists, and there is no "Pages" heading.
-- [ ] **Step 2: Run** `bun run test:unit -- --run tests/reviewQueueRail.test.ts`. These guard behaviour that already exists, so they should PASS. Prove each can fail: invert each guard in `ReviewQueueRail.svelte` (`!sessionStore.knownSignedOut` → `sessionStore.knownSignedOut`, `{#if isSheetOpen}` → `{#if !isSheetOpen}`), watch the matching test fail, then revert. Record both in the ledger.
-- [ ] **Step 3: Commit** `test(queue): guard the rail header and the Propose footer`
+- [x] **Step 2: Run** `bun run test:unit -- --run tests/reviewQueueRail.test.ts`. These guard behaviour that already exists, so they should PASS. Prove each can fail: invert each guard in `ReviewQueueRail.svelte` (`!sessionStore.knownSignedOut` → `sessionStore.knownSignedOut`, `{#if isSheetOpen}` → `{#if !isSheetOpen}`), watch the matching test fail, then revert. Record both in the ledger.
+- [x] **Step 3: Commit** `test(queue): guard the rail header and the Propose footer`
 
 ### Task 4: (folded) Toggle vs toggle-group
 
 No code. #347's spec named `toggle-group`, and standalone `Toggle`s were used because the two filters are independent. Add one line under Approaches in `docs/superpowers/specs/2026-11-30-queue-rail-cleanup-design.md` recording that, and commit it with Task 2.
 
-- [ ] **Step 1:** Spec line added and committed with Task 2.
+- [x] **Step 1:** Spec line added and committed with Task 2.
 
 ### Task 5: The preview-width menu opens away from its button
 
@@ -81,10 +81,10 @@ No code. #347's spec named `toggle-group`, and standalone `Toggle`s were used be
 - H2: **`toggle` fires after the first paint**, so the menu paints once at its unpositioned spot. That would be a flash, not a stuck menu.
 - H3: **a resize or rail change between opens** moved the button without moving an already-placed menu.
 
-- [ ] **Step 1: Reproduce.** e2e in `tests/toolbarNav.e2e.ts`: delay the app's JS for 1s with `page.route('**/_app/immutable/**', …)`, `goto` with `waitUntil: 'commit'`, click `#previewWidthButton` as soon as it's visible, and assert the menu's `boundingBox().x` is within 300px of the button's. Expect FAIL if H1 holds. If it passes, test H2 by sampling the menu box with a `requestAnimationFrame` hook on `toggle`, and H3 by resizing between opens. Record which hypothesis the evidence supports, and why the others were rejected, in the ledger.
-- [ ] **Step 2: Fix the confirmed cause, in both menus.** If H1: position with CSS anchor positioning (`anchor-name` on the button, `position-anchor` and `position-area` on the menu), which needs no JS and works before hydration. Load `modern-web-guidance` for current support first. If support is too thin, keep `place()` as a fallback behind `@supports not (anchor-name: --a)`. If H2: use `beforetoggle`. If H3: re-place on `resize` while open.
-- [ ] **Step 3: Run** the step-1 test plus `tests/toolbarNav.e2e.ts tests/shortcuts.e2e.ts`. Expect PASS.
-- [ ] **Step 4: Commit** `fix(toolbar): open the width and More menus beside their buttons on the first click`
+- [x] **Step 1: Reproduce.** e2e in `tests/toolbarNav.e2e.ts`: delay the app's JS for 1s with `page.route('**/_app/immutable/**', …)`, `goto` with `waitUntil: 'commit'`, click `#previewWidthButton` as soon as it's visible, and assert the menu's `boundingBox().x` is within 300px of the button's. Expect FAIL if H1 holds. If it passes, test H2 by sampling the menu box with a `requestAnimationFrame` hook on `toggle`, and H3 by resizing between opens. Record which hypothesis the evidence supports, and why the others were rejected, in the ledger.
+- [x] **Step 2: Fix the confirmed cause, in both menus.** If H1: position with CSS anchor positioning (`anchor-name` on the button, `position-anchor` and `position-area` on the menu), which needs no JS and works before hydration. Load `modern-web-guidance` for current support first. If support is too thin, keep `place()` as a fallback behind `@supports not (anchor-name: --a)`. If H2: use `beforetoggle`. If H3: re-place on `resize` while open.
+- [x] **Step 3: Run** the step-1 test plus `tests/toolbarNav.e2e.ts tests/shortcuts.e2e.ts`. Expect PASS.
+- [x] **Step 4: Commit** `fix(toolbar): open the width and More menus beside their buttons on the first click`
 
 ### Task 6: The mockup area sometimes loads blank
 
