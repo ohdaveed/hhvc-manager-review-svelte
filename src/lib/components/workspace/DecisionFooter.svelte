@@ -3,7 +3,7 @@
 	import * as ToggleGroup from '#lib/components/ui/toggle-group/index.js';
 	import { resolve } from '$app/paths';
 	import { goto } from '$app/navigation';
-	import { DECISION_KEYS, NEXT_UNDECIDED_KEY, isPlainKey } from '#lib/review/shortcuts.ts';
+	import { NEXT_UNDECIDED_KEY, decisionFor, isPlainKey } from '#lib/review/shortcuts.ts';
 	import { reviewHrefFor } from '#lib/corpus/draftPath.ts';
 	import { draftsStore } from '#lib/stores/draftPages.ts';
 	import { pageTitleFor } from '#lib/corpus/pageTitle.ts';
@@ -34,8 +34,15 @@
 	// What a decision is being made over. PRODUCT.md: a review succeeds when
 	// the Karl builder never has to go back to the manager, so Approve should
 	// not be pressed blind to the page's Karl outline or to edits still in
-	// flight. Shown, not enforced -- the decision stays the reviewer's.
+	// flight. The Karl outline is shown, not enforced; unsaved edits now lock
+	// the control (below), because a decision over copy that is not saved is a
+	// decision about a page that does not exist yet.
 	const unsavedHere = $derived(pageData?.id ? pageStore.unsavedChangesOn(pageData.id).length : 0);
+	// Deciding is off while the page has unsaved changes and while presenting:
+	// the footer said "save or discard before deciding" and left the buttons
+	// live, and a key pressed while showing the manager a page could record a
+	// decision mid-demo (critique, 2026-12-01).
+	const locked = $derived(unsavedHere > 0 || pageStore.presenting);
 	const expiredHere = $derived(
 		pageData?.id ? Object.keys(fieldCopy.staleEditsOn(pageData.id).expired).length : 0
 	);
@@ -139,7 +146,10 @@
 	// one action whose output is which pages may publish. Cleared on page
 	// change, and shown only while it still matches the stored status, so a
 	// realtime change from elsewhere cannot leave a stale receipt behind.
-	let receipt = $state<{ status: Decision; at: string } | null>(null);
+	// `previous` is what Undo restores: clearing a decision used to drop it to
+	// Undecided, and a wrong press had no way back to what was there before.
+	// An undo's own receipt carries none, so Undo never ping-pongs.
+	let receipt = $state<{ status: Decision; at: string; previous?: Decision } | null>(null);
 
 	let lastRecordId = $state<string | undefined>(undefined);
 	$effect(() => {
@@ -151,11 +161,12 @@
 		}
 	});
 
-	const handleDecision = async (status: string) => {
-		// No row to write to (signed out, or no review record). The controls are
-		// disabled then, but never let the bound value show an unsaved choice.
-		if (!liveRecord) {
-			decision = '';
+	const handleDecision = async (status: string, { undo = false } = {}) => {
+		// No row to write to (signed out, or no review record), or deciding is
+		// locked. The controls are disabled then, but never let the bound value
+		// show a choice that was not written.
+		if (!liveRecord || (locked && !undo)) {
+			decision = stored();
 			return;
 		}
 		// Pressing the selected item again emits ''. That clears the decision:
@@ -166,6 +177,7 @@
 		decisionError = false;
 		receipt = null;
 		const recordId = liveRecord.id;
+		const previous = liveRecord.status as Decision;
 		const saved = await updatePageStatus(recordId, next);
 		// The optimistic update already moved the queue row; on failure the
 		// store rolls back, the `$effect` above pulls `decision` with it, and
@@ -176,18 +188,27 @@
 		} else if (lastRecordId === recordId) {
 			receipt = {
 				status: next,
-				at: new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
+				at: new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }),
+				previous: undo ? undefined : previous
 			};
 			onDecided?.(next);
 		}
 	};
+
+	/** Put back the status the last decision replaced. */
+	function undoDecision() {
+		if (!receipt?.previous) return;
+		const previous = receipt.previous;
+		decision = previous === 'needs-review' ? '' : previous;
+		handleDecision(previous, { undo: true });
+	}
 
 	// ---- keyboard shortcuts (see `#lib/review/shortcuts.ts`) ------------------
 
 	let root = $state<HTMLElement>();
 
 	/**
-	 * A, R, B and U record a decision; ] opens the next undecided page.
+	 * Shift+A, R, B and U record a decision; ] opens the next undecided page.
 	 *
 	 * Handled HERE, not in the layout, and only while this footer is laid out
 	 * (`offsetParent`): it is unmounted when the panel's rail is collapsed, and
@@ -197,18 +218,18 @@
 	function onShortcut(event: KeyboardEvent) {
 		if (!pageStore.shortcutsOn || !isPlainKey(event)) return;
 		if (!root || root.offsetParent === null) return;
-		const key = event.key.toLowerCase();
 
-		if (key === NEXT_UNDECIDED_KEY && nextPath) {
+		if (event.key === NEXT_UNDECIDED_KEY && nextPath) {
 			event.preventDefault();
 			goto(resolve(reviewHrefFor(nextPath)));
 			return;
 		}
 
-		const status = DECISION_KEYS[key];
-		// No row to decide (signed out, or the page is not in the review): the
-		// buttons are disabled, and a key must not do what they cannot.
-		if (!status || !liveRecord) return;
+		const status = decisionFor(event);
+		// No row to decide (signed out, or the page is not in the review), or
+		// deciding is locked: the buttons are disabled, and a key must not do
+		// what they cannot.
+		if (!status || !liveRecord || locked) return;
 		event.preventDefault();
 		// Undecided presses nothing: the control has three options, not four.
 		decision = status === 'needs-review' ? '' : status;
@@ -294,6 +315,18 @@
 				{/if}
 			{/if}
 		</span>
+		{#if receipt?.previous && !decisionError && receipt.status === liveRecord?.status && !locked}
+			<!-- Outside the live region: announcing "Undo" with every receipt
+			     would be noise. Restores what the decision replaced. -->
+			<button
+				type="button"
+				class="font-semibold text-sfds-action underline underline-offset-2 hover:text-sfds-blue-dark"
+				onclick={undoDecision}
+				data-testid="decision-undo"
+			>
+				Undo<span class="sr-only">, back to {STATUS_LABELS[receipt.previous].label}</span>
+			</button>
+		{/if}
 	</div>
 
 	{#if addable && sessionStore.signedIn && $pagesStore.length > 0}
@@ -309,7 +342,7 @@
 		</div>
 	{/if}
 
-	{#if liveRecord && (karlReadiness || unsavedHere || expiredHere)}
+	{#if liveRecord && (karlReadiness || unsavedHere || expiredHere || pageStore.presenting)}
 		<!-- Read before the buttons, and tied to them by aria-describedby, so
 		     a screen reader hears it with the choice. Words only; nothing
 		     here is a status colour, because nothing here is a decision. -->
@@ -317,8 +350,16 @@
 			{#if karlReadiness}
 				<li><span class="font-semibold text-sfds-black">Karl:</span> {karlReadiness}</li>
 			{/if}
+			{#if pageStore.presenting}
+				<li>
+					<span class="font-semibold text-sfds-black">Decision locked</span> while presenting.
+				</li>
+			{/if}
 			{#if unsavedHere}
-				<li>Save or discard your {unsavedHere === 1 ? 'change' : 'changes'} before deciding.</li>
+				<li>
+					<span class="font-semibold text-sfds-black">Decision locked:</span> save or discard your
+					{unsavedHere === 1 ? 'change' : 'changes'} first.
+				</li>
 			{/if}
 			{#if expiredHere}
 				<li>
@@ -341,12 +382,13 @@
 		spacing={0}
 		class="grid w-full grid-cols-3 items-stretch gap-1 rounded-xl bg-muted p-1"
 		aria-labelledby="decision-label"
-		aria-describedby={liveRecord && (karlReadiness || unsavedHere || expiredHere)
+		aria-describedby={liveRecord &&
+		(karlReadiness || unsavedHere || expiredHere || pageStore.presenting)
 			? 'decision-readiness'
 			: undefined}
 		bind:value={decision}
-		onValueChange={handleDecision}
-		disabled={!liveRecord}
+		onValueChange={(v) => handleDecision(v)}
+		disabled={!liveRecord || locked}
 	>
 		{#each decisions as decision (decision.value)}
 			<ToggleGroup.Item
