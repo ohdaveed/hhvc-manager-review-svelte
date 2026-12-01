@@ -10,7 +10,7 @@
  * `createClient` at module scope.
  */
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { fireEvent, render, screen } from '@testing-library/svelte';
+import { fireEvent, render, screen, within } from '@testing-library/svelte';
 import ReviewQueue from '../src/lib/components/workspace/ReviewQueue.svelte';
 import { pageStore } from '../src/lib/stores/pageData.svelte.js';
 import { sessionStore } from '../src/lib/stores/session.svelte.js';
@@ -113,11 +113,15 @@ describe('ReviewQueue', () => {
 		expect(report.getAttribute('href')).toBe('/review/topic-x--report');
 		expect(report.getAttribute('aria-current')).toBe('page');
 		expect(about.getAttribute('aria-current')).toBeNull();
-		expect(screen.getByText('Transaction')).toBeTruthy();
+		expect(screen.getByText('Service')).toBeTruthy();
 
 		expect(screen.queryByRole('region', { name: 'Review progress' })).toBeNull();
 		expect(screen.queryByText(/decided/)).toBeNull();
 		expect(screen.queryByText('Undecided')).toBeNull();
+		// Ready for Karl is about decisions, which signed out there are none of;
+		// the Proposed chip is about the corpus, so it stays.
+		expect(screen.queryByRole('button', { name: 'Ready for Karl' })).toBeNull();
+		expect(screen.getByRole('button', { name: 'Proposed' })).toBeTruthy();
 	});
 
 	it('filters the signed-out corpus list', async () => {
@@ -167,7 +171,21 @@ describe('ReviewQueue', () => {
 		render(ReviewQueue);
 
 		expect(screen.getByText('About vector control')).toBeTruthy();
-		expect(screen.getByText('Undecided · About us')).toBeTruthy();
+		expect(screen.getByText('About us')).toBeTruthy();
+		// Undecided is the default, so the row does not say it.
+		expect(screen.queryByText(/Undecided/)).toBeNull();
+	});
+
+	it('names a decided page’s status with a word and a dot', () => {
+		pagesStore.set([row('topic-x--about', 'approved'), row('topic-x--report', 'needs-review')]);
+		const { container } = render(ReviewQueue);
+
+		expect(screen.getByText('Approved · About us')).toBeTruthy();
+		// One dot, on the decided row, in the status colour; never the only signal.
+		const dots = container.querySelectorAll('[data-status-dot]');
+		expect(dots).toHaveLength(1);
+		expect(dots[0].classList.contains('bg-sfds-green')).toBe(true);
+		expect(dots[0].getAttribute('aria-hidden')).toBe('true');
 	});
 
 	it('shows how many fields on a page have been edited', () => {
@@ -179,7 +197,7 @@ describe('ReviewQueue', () => {
 		]);
 		render(ReviewQueue);
 
-		expect(screen.getByText('Undecided · About us · 2 edited fields')).toBeTruthy();
+		expect(screen.getByText('About us · 2 edited fields')).toBeTruthy();
 	});
 
 	it('counts a field once however many times it was saved, and not a save still in flight', () => {
@@ -217,7 +235,7 @@ describe('ReviewQueue', () => {
 		]);
 		render(ReviewQueue);
 
-		expect(screen.getByText('Undecided · About us · 1 edited field')).toBeTruthy();
+		expect(screen.getByText('About us · 1 edited field')).toBeTruthy();
 	});
 
 	it('marks the page being reviewed as the current one', () => {
@@ -251,7 +269,7 @@ describe('ReviewQueue', () => {
 		expect(screen.getByText('Other pages').parentElement?.textContent).toContain('2');
 		// Empty themes are not drawn.
 		expect(screen.queryByText('About HHVC')).toBeNull();
-		expect(screen.getByText('Blocked · Transaction')).toBeTruthy();
+		expect(screen.getByText('Blocked · Service')).toBeTruthy();
 	});
 
 	it('says in words when a page has decision notes, with no colour-only marker', () => {
@@ -261,11 +279,11 @@ describe('ReviewQueue', () => {
 		]);
 		const { container } = render(ReviewQueue);
 
-		expect(screen.getByText('Undecided · About us · has a note')).toBeTruthy();
+		expect(screen.getByText('About us · has a note')).toBeTruthy();
 		// Whitespace-only notes are not notes.
-		expect(screen.getByText('Undecided · Transaction')).toBeTruthy();
-		// The per-row status dot only repeated the group's colour; it is gone.
-		expect(container.querySelector('li .rounded-full')).toBeNull();
+		expect(screen.getByText('Service')).toBeTruthy();
+		// An undecided row carries no status dot.
+		expect(container.querySelector('[data-status-dot]')).toBeNull();
 	});
 
 	/**
@@ -285,6 +303,21 @@ describe('ReviewQueue', () => {
 			expect(screen.getByRole('link', { name: /Report a problem/ }).getAttribute('href')).toBe(
 				'/review/topic-x--report'
 			);
+		});
+
+		it('puts "Add to review" on its page’s row, and counts the section like the others', () => {
+			pagesStore.set([row('topic-x--about', 'approved')]);
+			render(ReviewQueue);
+
+			const group = screen.getByTestId('queue-unreviewed');
+			const link = within(group).getByRole('link', { name: /Report a problem/ });
+			const add = within(group).getByRole('button', {
+				name: 'Add “Report a problem” to the review'
+			});
+			// One row: the button is the link's sibling, not on a line of its own.
+			expect(add.parentElement).toBe(link.closest('li'));
+			const heading = within(group).getByRole('heading', { level: 3 });
+			expect(heading.textContent?.replace(/\s+/g, ' ').trim()).toBe('Not in the review yet 1');
 		});
 
 		it('leaves rows for retired pages out of the count, and names them without a link', () => {
@@ -327,7 +360,8 @@ describe('ReviewQueue', () => {
 				});
 				// Now a row like any other: counted, and listed under a decision group.
 				expect(screen.getByText('1 of 2 decided')).toBeTruthy();
-				expect(screen.getByText(/Undecided/)).toBeTruthy();
+				expect(screen.getByRole('link', { name: /Report a problem/ })).toBeTruthy();
+				expect(screen.queryByText(/Undecided/)).toBeNull();
 			} finally {
 				auth.session = null;
 				vi.unstubAllGlobals();
@@ -429,7 +463,7 @@ describe('ReviewQueue', () => {
 	// narrows every list the queue renders: reviewed rows, corpus pages with no
 	// row (proposed pages are the likeliest to lack one), and the signed-out list.
 	describe('Proposed pages only', () => {
-		const toggle = () => screen.getByRole('checkbox', { name: 'Proposed pages only' });
+		const toggle = () => screen.getByRole('button', { name: 'Proposed' });
 		const hrefs = () => screen.getAllByRole('link').map((a) => a.getAttribute('href'));
 
 		beforeEach(() => {
@@ -459,11 +493,12 @@ describe('ReviewQueue', () => {
 
 		it('is off by default, and on lists only proposed pages, reviewed or not', async () => {
 			render(ReviewQueue);
-			expect((toggle() as HTMLInputElement).checked).toBe(false);
+			expect(toggle().getAttribute('aria-pressed')).toBe('false');
 			expect(hrefs()).toContain('/review/topic-x--report');
 
 			await fireEvent.click(toggle());
 
+			expect(toggle().getAttribute('aria-pressed')).toBe('true');
 			expect(hrefs()).toEqual(['/review/topic-x--idea', '/review/topic-x--unrowed']);
 			// Progress still describes the whole review, not the filtered rows.
 			expect(screen.getByText(/of 4 decided/)).toBeTruthy();
@@ -472,7 +507,7 @@ describe('ReviewQueue', () => {
 		it('says "Proposed" in the meta line, as a word', () => {
 			render(ReviewQueue);
 			const idea = screen.getByRole('link', { name: /An idea/ });
-			expect(idea.textContent).toContain('Step by step · Proposed');
+			expect(idea.textContent).toContain('Step-by-step · Proposed');
 			const unrowed = screen.getByRole('link', { name: /No row yet/ });
 			expect(unrowed.textContent).toContain('Campaign · Proposed');
 			const report = screen.getByRole('link', { name: /Report a problem/ });
