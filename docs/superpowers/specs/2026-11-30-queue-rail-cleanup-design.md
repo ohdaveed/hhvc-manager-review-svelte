@@ -34,7 +34,9 @@ orders pages.
 7. **Page-type labels match the page badge.** The `typeLabels` map in
    `Page.svelte` (Information → Info Page, Transaction → Service,
    Step by step → Step-by-step) moves to one shared helper, used by the page
-   badge, the queue rows and the landing page's `AllPagesList`.
+   badge and the queue rows. _Amended during build:_ the landing page's
+   `AllPagesList` keeps the corpus names, because its column is headed
+   "Template" and names the Karl template, not the sf.gov type pill.
 
 ## Consistency work (no visible design change)
 

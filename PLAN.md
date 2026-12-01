@@ -177,4 +177,4 @@ it('names a decided page’s status with a word and a dot', () => {
 - [x] **Step 1:** `bun run verify && bun run check:ratchet && bun run lint:ratchet && bun run format:ratchet`: all PASS, at baseline.
 - [x] **Step 2:** `bun run test:e2e`: all pass, including `tests/accessibility*.e2e.ts` (axe).
 - [x] **Step 3:** Playwright screenshots, queue open, at 1440×900 and 1920×1080. Check against the spec: "Pages" header, grips hidden until hover, chips on one row, no "Undecided" on rows, "Info Page" labels, footer link, distinct panel icons, clean console. Restart the dev server before the screenshots (layout edits break HMR).
-- [ ] **Step 4:** Tick this file, commit, push, open the PR.
+- [x] **Step 4:** Tick this file, commit, push, open the PR.

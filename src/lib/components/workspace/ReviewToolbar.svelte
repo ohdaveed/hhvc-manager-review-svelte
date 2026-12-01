@@ -117,10 +117,16 @@
 			Queue{@render queueCount()}
 		</Button>
 		<!-- The one way back to `/` on a wide screen, open queue or not: the rail's
-		     header no longer carries it, so it does not move when the queue opens. -->
+		     header no longer carries it, so it does not move when the queue opens.
+		     A narrow toolbar hides it to stay on one row -- but only while the queue
+		     is closed. Open, the Queue button is gone and frees the room, and hiding
+		     this too would leave no visible way back at all. -->
 		<a
 			href={resolve('/')}
-			class="{ICON_OUTLINE_BTN} wide-only size-7 flex-none text-sfds-action @max-[50rem]/toolbar:hidden!"
+			class="{ICON_OUTLINE_BTN} wide-only size-7 flex-none text-sfds-action {pageStore.railCollapsed
+				.queue
+				? '@max-[50rem]/toolbar:hidden!'
+				: ''}"
 			title="All pages"
 			aria-label="All pages"
 			data-testid="all-pages-link-toolbar"

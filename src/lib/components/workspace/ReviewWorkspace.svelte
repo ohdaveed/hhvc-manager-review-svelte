@@ -208,7 +208,7 @@
 				<Button
 					variant="outline"
 					size="icon"
-					class="size-8 flex-none max-lg:size-11"
+					class="size-10 flex-none max-lg:size-11"
 					title={collapseLabel}
 					aria-label={collapseLabel}
 					onclick={onCollapse}

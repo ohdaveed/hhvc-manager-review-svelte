@@ -73,14 +73,15 @@
 			variant="outline"
 			size="sm"
 			bind:pressed={proposedOnly}
-			class="px-2 text-xs max-lg:min-h-11">Proposed</Toggle
+			class="px-2 text-xs aria-pressed:border-sfds-action aria-pressed:bg-sfds-blue-l1 aria-pressed:font-semibold aria-pressed:text-sfds-action data-[state=on]:bg-sfds-blue-l1 max-lg:min-h-11"
+			>Proposed</Toggle
 		>
 		{#if loaded}
 			<Toggle
 				variant="outline"
 				size="sm"
 				bind:pressed={karlTodoOnly}
-				class="px-2 text-xs max-lg:min-h-11"
+				class="px-2 text-xs aria-pressed:border-sfds-action aria-pressed:bg-sfds-blue-l1 aria-pressed:font-semibold aria-pressed:text-sfds-action data-[state=on]:bg-sfds-blue-l1 max-lg:min-h-11"
 				title="Approved, and not yet marked built in Build in Karl on this device"
 				>Ready for Karl</Toggle
 			>

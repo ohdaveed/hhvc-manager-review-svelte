@@ -1,7 +1,8 @@
 /**
- * The words a page's type is shown as, everywhere: the mockup's type pill, the
- * review queue's rows and the landing page's list. One map, so a reviewer
- * reads the same term in all three.
+ * The words a page's type is shown as: the mockup's type pill and the review
+ * queue's rows, so a reviewer reads the same term in both. The landing page's
+ * "Template" column deliberately keeps the corpus type name -- it names the
+ * Karl template, a different thing from sf.gov's type pill.
  *
  * The label live sf.gov prints in the type pill, measured 2026-11-22. Agency
  * pages print an empty pill and Campaign, Report, Resource Collection and
