@@ -89,6 +89,20 @@
 		tool = 'rethink';
 	});
 
+	// "Analysis" (Build in Karl's header): Fix > Checks, scrolled to the reading
+	// level, which is where the Analysis starts.
+	$effect(() => {
+		void pageStore.analysisRequest;
+		if (!untrack(() => pageStore.takeAnalysisRequest())) return;
+		activeTab = 'fix';
+		tool = 'checks';
+		void tick().then(() => {
+			document
+				.getElementById('analysis-reading-level')
+				?.scrollIntoView({ block: 'start', behavior: 'instant' });
+		});
+	});
+
 	// Selecting a section is a request to work on it, so the panel follows.
 	// One-way, like the field effect above.
 	let lastSection = $state<string | undefined>(undefined);
