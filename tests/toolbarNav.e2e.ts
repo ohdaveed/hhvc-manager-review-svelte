@@ -117,7 +117,9 @@ test('offers the site map, the export and sign out in the More menu', async ({ p
 	await expect(page.getByRole('heading', { name: 'Site map' })).toBeVisible();
 });
 
-test('keeps the More menu once the queue is open, and the rail has no footer', async ({ page }) => {
+test('keeps the More menu once the queue is open, and export stays out of the rail', async ({
+	page
+}) => {
 	await page.setViewportSize({ width: 1440, height: 900 });
 	await page.goto(FIRST);
 	await page.getByTestId('open-queue').click();
