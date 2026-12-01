@@ -245,7 +245,7 @@ export const pageSuggestionsRequestSchema = z.object({
 	provider: z.enum(['gemini']).optional(),
 	sectionKey: z.string().max(200).optional(),
 	page: z
-		.record(z.unknown())
+		.record(z.string(), z.unknown())
 		.refine(
 			(page) => {
 				try {
