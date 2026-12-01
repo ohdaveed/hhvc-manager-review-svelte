@@ -428,8 +428,10 @@
 <svelte:head>
 	<noscript>
 		<style>
+			/* !important: the gate is a scoped rule in MockupCanvas, which
+			   outranks any unscoped selector here. */
 			figure.mockup-frame[data-measured='false'] {
-				visibility: visible;
+				visibility: visible !important;
 			}
 		</style>
 	</noscript>
