@@ -235,7 +235,7 @@ Known collision: PR #289 (`ux-ui-improvements`) and `wt-karl-sidebar-ux` touch t
 components. Whichever lands second resolves the conflicts.
 
 Status (2026-11-29): D1-D7 are merged here. A comment and dead-code sweep runs in `../wt-deepening-sweep`; then D8. Open owner questions from D3: which callout rule is right for Campaign pages; one wording per
-placement status. Follow-up sweep: stale Rethink comments in `schemas.js`, `ai/generate.ts`,
+placement status. (Settled 2026-11-30: Campaign callouts are already unified on `COMPONENT_SUPPORT.callout = 'no'` across `placement.ts`, `KarlOrphanNotice.svelte` and `CalloutBlock.svelte` after dead checks removal; `PLACEMENT_LABELS` unified chip and readiness wording in F079/F080.) Follow-up sweep: stale Rethink comments in `schemas.js`, `ai/generate.ts`,
 `gemini.ts`, `pageCopy.ts`, `app.css`, and `src/lib/rethink/prompt.ts` (test-only constant).
 
 Wave 1 (parallel):
@@ -487,8 +487,7 @@ task 3's draft-state blocker is fixed (`20261127100100_grant_service_role_privil
       - F073: only "Check" became "Open".
       - F061 / F078: the bracketed names remain in the off-limits `components/blocks/**`.
       - F062: the "close this panel" wording shows below 1024 px only.
-      - **Still open:** the 413 message has no next step. Sending less in section mode is a product
-        call. The landing and queue load-failed states were never shot.
+      - **Resolved 2026-11-30:** the `413` message now points reviewers to Fields to rewrite a single field, and the landing and queue non-retry load-failed states were re-shot into `~/hhvc-copy-review/load-failed-2026-11-30/`.
 
       Original wording of this step: One branch / PR per surface, in this order: errors (fewest
       tests touched), drafts, landing, walkthrough, review workspace (most tests touched).
