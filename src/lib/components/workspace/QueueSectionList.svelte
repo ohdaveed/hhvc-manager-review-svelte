@@ -65,7 +65,7 @@
 			{/if}
 			{#each section.rows as row (row.path)}
 				<li
-					class="flex items-center gap-0.5 rounded-[3px]"
+					class="group flex items-center gap-0.5 rounded-[3px]"
 					use:draggable={{
 						container: `row:${section.id}:${row.path}`,
 						containerGroup: DRAG_GROUP,
@@ -85,7 +85,7 @@
 				>
 					{#if !filtering}
 						<span
-							class="queue-drag-handle flex size-6 flex-none cursor-grab items-center justify-center rounded-[3px] text-sfds-slate-l3 hover:bg-sfds-grey-l2/60 hover:text-sfds-black focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-sfds-black active:cursor-grabbing max-lg:size-9"
+							class="queue-drag-handle flex size-6 flex-none cursor-grab items-center justify-center rounded-[3px] text-sfds-slate-l3 opacity-0 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100 hover:bg-sfds-grey-l2/60 hover:text-sfds-black focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-sfds-black active:cursor-grabbing max-lg:size-9 [@media(hover:none)]:opacity-100"
 							role="button"
 							aria-label={`Move “${row.title}”`}
 							aria-describedby="queue-reorder-help"
