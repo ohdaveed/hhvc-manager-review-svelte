@@ -102,7 +102,7 @@ No code. #347's spec named `toggle-group`, and standalone `Toggle`s were used be
 
 ### Task 7: Verify and ship
 
-- [ ] **Step 1:** `bun run verify && bun run check:ratchet && bun run lint:ratchet && bun run format:ratchet`: all PASS at baseline.
-- [ ] **Step 2:** `bun run test:e2e -- --workers=4`. Re-run any failures alone before calling them flakes.
-- [ ] **Step 3:** Playwright screenshots at 1440×900: the rail (chips group, placeholder), the width menu on first open, and the mockup on a fresh context. Console clean.
-- [ ] **Step 4:** Tick this file, push, open the PR against `feat/queue-rail-cleanup`, watch CI, and ask before merging.
+- [x] **Step 1:** `bun run verify && bun run check:ratchet && bun run lint:ratchet && bun run format:ratchet`: all PASS at baseline.
+- [x] **Step 2:** `bun run test:e2e -- --workers=4`. Re-run any failures alone before calling them flakes.
+- [x] **Step 3:** Playwright screenshots at 1440×900: the rail (chips group, placeholder), the width menu on first open, and the mockup on a fresh context. Console clean. (2026-11-30: mockup, width menu and the Build in Karl header captured, console clean; the queue rail was collapsed, so the chips group is covered by `tests/reviewQueue.test.ts`, not a screenshot.)
+- [x] **Step 4:** Tick this file, push, open the PR against `main` (#347 had already merged `feat/queue-rail-cleanup`), watch CI, and ask before merging.
