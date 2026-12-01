@@ -199,16 +199,6 @@
 					]
 				: []),
 			{
-				id: 'rethink',
-				label: 'Rethink this page',
-				hint: 'AI suggestions for plain language, structure and Karl scope',
-				group: 'Commands',
-				run: () => {
-					pageStore.requestRethink();
-					if (narrowWindow()) pageStore.openSheet('panel');
-				}
-			},
-			{
 				id: 'queue',
 				label: pageStore.railCollapsed.queue ? 'Open the page queue' : 'Close the page queue',
 				key: keys ? QUEUE_KEY : undefined,

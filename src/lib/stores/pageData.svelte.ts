@@ -39,22 +39,6 @@ type HighlightTarget = {
 	nonce: number;
 };
 
-export type SuggestionCategory = 'plainLanguage' | 'structure' | 'codeAndScope';
-
-type PageSuggestionsState =
-	| { status: 'idle' }
-	| { status: 'loading' }
-	| { status: 'error'; message: string }
-	| {
-			status: 'ready';
-			plainLanguage: string;
-			structure: string;
-			codeAndScope: string;
-			disclosure: string;
-			model: string;
-			sent: Record<SuggestionCategory, boolean>;
-	  };
-
 const RAIL_KEY = 'hhvc:railCollapsed';
 const SHORTCUTS_KEY = 'hhvc:shortcuts';
 
@@ -75,7 +59,7 @@ const DEFAULT_RAILS = { queue: true, panel: false } as const;
 /**
  * The window width from which the queue and the review panel may both be open.
  *
- * Exclusive everywhere, opening the queue to move on hid Fields, Rethink and
+ * Exclusive everywhere, opening the queue to move on hid Fields and
  * Karl until it was closed again. Allowed everywhere, it brings back what made
  * the rails exclusive: 280px + 380px of rails leave a 1440px window a ~716px
  * pane, so Fit drew the page at 70%, and 1280px leaves ~560px (55%). At 1600px
@@ -218,21 +202,9 @@ class PageStore {
 	 */
 	selectedFieldIds = $state<string[]>([]);
 
-	/**
-	 * The section a Rethink is about.
-	 *
-	 * A selection KIND distinct from `selectedFieldIds`, not another entry in
-	 * it: the badge numbering on the mockup belongs to the field selection and
-	 * cannot mean two things at once. Choosing one clears the other.
-	 */
-	selectedSectionKey = $state<string | undefined>(undefined);
-
 	/** Ephemeral highlight target inside `#mockPage` triggered from sidebar panels. */
 	highlight = $state<HighlightTarget | null>(null);
 	#highlightNonce = 0;
-
-	/** Cached page-level AI suggestions for the Rethink tab, keyed by `pageId`. */
-	pageSuggestions = $state<Record<string, PageSuggestionsState>>({});
 
 	/** Pending/decided rewrites, keyed by field id. */
 	suggestions = $state<Record<string, Suggestion>>({});
@@ -420,8 +392,6 @@ class PageStore {
 	 * to point at.
 	 */
 	select(fieldId: string, additive = false) {
-		// Two selection kinds cannot both be live; see `selectedSectionKey`.
-		this.selectedSectionKey = undefined;
 		if (!additive) {
 			this.selectedFieldIds = [fieldId];
 			this.dropNoOpChanges([fieldId]);
@@ -446,25 +416,6 @@ class PageStore {
 		this.rewriteInstruction = '';
 	}
 
-	selectSection(sectionKey: string) {
-		this.selectedFieldIds = [];
-		this.dropNoOpChanges([]);
-		this.suggestions = this.pruneSuggestions([]);
-
-		this.selectedSectionKey = sectionKey;
-
-		// "Rethink section" does all of its work in the review panel. With the
-		// panel collapsed -- which opening the queue now does -- the click
-		// selected the section and showed nothing: measured 2026-11-27, the panel
-		// stayed a 52px strip. The panel opens, as a field's suggestion would
-		// have no other place to appear either.
-		if (this.railCollapsed.panel) this.#openRail('panel');
-	}
-
-	clearSectionSelection() {
-		this.selectedSectionKey = undefined;
-	}
-
 	// ---- page identity ---------------------------------------------------
 
 	/**
@@ -485,7 +436,6 @@ class PageStore {
 		this.rewriteInstruction = '';
 		this.agentRec = { state: 'idle', text: '' };
 		this.suggestions = this.pruneSuggestions([]);
-		this.selectedSectionKey = undefined;
 		this.highlight = null;
 	}
 
@@ -495,27 +445,6 @@ class PageStore {
 
 	clearHighlight() {
 		this.highlight = null;
-	}
-
-	getPageSuggestions(pageId: string | undefined): PageSuggestionsState {
-		if (!pageId) return { status: 'idle' };
-		return this.pageSuggestions[pageId] ?? { status: 'idle' };
-	}
-
-	setPageSuggestions(pageId: string, next: PageSuggestionsState) {
-		this.pageSuggestions = { ...this.pageSuggestions, [pageId]: next };
-	}
-
-	markSuggestionSent(pageId: string, category: SuggestionCategory) {
-		const current = this.pageSuggestions[pageId];
-		if (!current || current.status !== 'ready') return;
-		this.pageSuggestions = {
-			...this.pageSuggestions,
-			[pageId]: {
-				...current,
-				sent: { ...current.sent, [category]: true }
-			}
-		};
 	}
 
 	/** The suggestions belonging to `pageId`, which are the only ones it may show. */
@@ -806,13 +735,6 @@ class PageStore {
 			// The switch still works for this session.
 		}
 	}
-
-	/**
-	 * Whether the review panel's Rethink tab is the one on screen. Set by the
-	 * panel; read by the mockup, which shows each section's "Rethink section"
-	 * button at rest while it is (they are hover-only otherwise).
-	 */
-	rethinkTabOpen = $state(false);
 
 	// ---- narrow-viewport sheets ------------------------------------------
 
@@ -1183,7 +1105,6 @@ class PageStore {
 	 * AFTER it, which would otherwise take it as already seen.
 	 */
 	#aiEditHandled = 0;
-	#rethinkHandled = 0;
 
 	/** True once per request: the panel calls it from an effect. */
 	takeAiEditRequest(): boolean {
@@ -1192,27 +1113,11 @@ class PageStore {
 		return true;
 	}
 
-	takeRethinkRequest(): boolean {
-		if (this.rethinkRequest === this.#rethinkHandled) return false;
-		this.#rethinkHandled = this.rethinkRequest;
-		return true;
-	}
-
 	requestAiEdit() {
 		if (this.mode === 'blueprint' || this.mode === 'sitemap') this.showReview();
 		if (this.presenting) this.togglePresent();
 		if (this.railCollapsed.panel) this.#openRail('panel');
 		this.aiEditRequest++;
-	}
-
-	/** As `aiEditRequest`, for Fix > Rethink: the palette's "Rethink this page". */
-	rethinkRequest = $state(0);
-
-	requestRethink() {
-		if (this.mode === 'blueprint' || this.mode === 'sitemap') this.showReview();
-		if (this.presenting) this.togglePresent();
-		if (this.railCollapsed.panel) this.#openRail('panel');
-		this.rethinkRequest++;
 	}
 
 	/** As `aiEditRequest`, for Fix > Checks, where the Analysis sits: Build in Karl's "Analysis". */

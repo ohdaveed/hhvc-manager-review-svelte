@@ -390,7 +390,7 @@ const generateRequestSchema = z.discriminatedUnion('task', [
 	z.object({
 		task: z.literal('content'),
 		provider: z.enum(['gemini']).optional(),
-		// DIVERGES FROM UPSTREAM (8000): raised for section Rethink, whose prompt
+		// DIVERGES FROM UPSTREAM (8000): raised for the old section Rethink, whose prompt
 		// carried an index of every page (6,637 chars at 39 pages, measured
 		// 2026-11-22). That caller is gone; the one left sends a drafted page's
 		// description, capped at 2,000 (MAX_DESCRIPTION_CHARS). Kept as is; no

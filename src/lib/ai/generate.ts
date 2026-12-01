@@ -3,8 +3,8 @@ import { supabase } from '#lib/supabase.ts';
 /**
  * Thrown when the proxy (or the backend it forwards to) answers with a
  * non-OK status. Carries the HTTP status so a caller can tell a usage cap from
- * a refusal from a caller-side problem (nothing branches on it today; the
- * Rethink provider fallback that did is gone), and carries the backend's own
+ * a refusal from a caller-side problem (nothing branches on it today),
+ * and carries the backend's own
  * message when the response body has
  * one: the bare `new Error('API Error')` this replaces discarded both, and
  * "API Error" is the literal string a reviewer saw during live verification
@@ -49,8 +49,8 @@ export async function requestGeneration(payload: Record<string, unknown>, signal
 			Authorization: `Bearer ${session.access_token}`
 		},
 		body: JSON.stringify(payload),
-		// Optional, so callers that pass none are unaffected. `RethinkPanel.svelte`
-		// passes one: it offers Cancel and aborts a superseded request.
+		// Optional, so callers that pass none are unaffected. Callers
+		// may pass one to abort a superseded request.
 		signal
 	});
 

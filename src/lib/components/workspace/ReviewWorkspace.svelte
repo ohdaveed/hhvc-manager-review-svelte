@@ -9,7 +9,6 @@
 	import KarlPanel from './KarlPanel.svelte';
 	import PageChecks from './PageChecks.svelte';
 	import FieldsPanel from './FieldsPanel.svelte';
-	import RethinkPanel from './RethinkPanel.svelte';
 	import AnalysisPanel from './AnalysisPanel.svelte';
 	import { pageStore } from '#lib/stores/pageData.svelte.ts';
 	import { fieldCopy } from '#lib/review/fieldCopy.svelte.ts';
@@ -44,9 +43,9 @@
 	// them, on screen throughout.
 	let activeTab = $state<'fix' | 'notes' | 'karl'>('fix');
 
-	// Fix holds three tools. Checks is what is wrong; Fields and Rethink are the
-	// two ways to change the copy (a field at a time, or a whole section).
-	let tool = $state<'checks' | 'fields' | 'rethink'>('checks');
+	// Fix holds three tools. Checks is what is wrong; Fields is the
+	// way to change the copy, a field at a time.
+	let tool = $state<'checks' | 'fields'>('checks');
 
 	// Selecting copy in the mockup is a request to work on it, so the panel
 	// follows. Deliberately one-way: a reviewer who then opens Checks stays
@@ -82,13 +81,6 @@
 		});
 	});
 
-	$effect(() => {
-		void pageStore.rethinkRequest;
-		if (!untrack(() => pageStore.takeRethinkRequest())) return;
-		activeTab = 'fix';
-		tool = 'rethink';
-	});
-
 	// "Analysis" (Build in Karl's header): Fix > Checks, scrolled to the reading
 	// level, which is where the Analysis starts.
 	$effect(() => {
@@ -103,20 +95,6 @@
 		});
 	});
 
-	// Selecting a section is a request to work on it, so the panel follows.
-	// One-way, like the field effect above.
-	let lastSection = $state<string | undefined>(undefined);
-	$effect(() => {
-		const key = pageStore.selectedSectionKey;
-		if (key !== lastSection) {
-			lastSection = key;
-			if (key) {
-				activeTab = 'fix';
-				tool = 'rethink';
-			}
-		}
-	});
-
 	// An approval opens the Karl tab (`onDecided`, below). The layout keeps this
 	// panel mounted from page to page, so without this the NEXT page opened on
 	// Karl too, and every page after it. Only that jump is undone: a tab the
@@ -129,13 +107,6 @@
 		lastPageId = id;
 		if (karlOpenedByApproval && activeTab === 'karl') activeTab = 'fix';
 		karlOpenedByApproval = false;
-	});
-
-	// The mockup shows its "Rethink section" buttons at rest while Rethink is
-	// the tool open; otherwise they wait for the pointer.
-	$effect(() => {
-		pageStore.rethinkTabOpen = activeTab === 'fix' && tool === 'rethink';
-		return () => (pageStore.rethinkTabOpen = false);
 	});
 
 	// The Fix badge: the synced page checks that have not passed. It counted
@@ -234,7 +205,7 @@
 	</header>
 
 	<!-- The tab panel is the scroller for Checks, so it is the focusable scroll
-	     region axe asks for. Fields and Rethink scroll themselves and pin their
+	     region axe asks for. Fields scrolls itself and pin their
 	     own action bar, so for them the panel only lays out. -->
 	<Tabs.Content
 		value="fix"
@@ -246,7 +217,7 @@
 				variant="outline"
 				size="sm"
 				spacing={0}
-				class="grid w-full grid-cols-3 gap-1 rounded-xl bg-muted p-1"
+				class="grid w-full grid-cols-2 gap-1 rounded-xl bg-muted p-1"
 				aria-label="Fix tools"
 				value={tool}
 				onValueChange={(next: string) => {
@@ -254,7 +225,7 @@
 					if (next) tool = next as typeof tool;
 				}}
 			>
-				{#each [['checks', 'Checks'], ['fields', 'Fields'], ['rethink', 'Rethink']] as [value, label] (value)}
+				{#each [['checks', 'Checks'], ['fields', 'Fields']] as [value, label] (value)}
 					<ToggleGroup.Item
 						{value}
 						class="h-9 rounded-[9px]! border-0! bg-transparent text-sm font-medium text-slate-700 data-[state=on]:bg-white data-[state=on]:font-semibold data-[state=on]:text-sfds-black data-[state=on]:shadow-sm"
@@ -281,10 +252,6 @@
 		{:else if tool === 'fields'}
 			<div class="mt-3 min-h-0 flex-1 overflow-hidden border-t border-sfds-grey-l2 bg-background">
 				<FieldsPanel {pageData} {livePageId} />
-			</div>
-		{:else}
-			<div class="mt-3 min-h-0 flex-1 overflow-hidden border-t border-sfds-grey-l2 bg-background">
-				<RethinkPanel {pageData} active={activeTab === 'fix' && tool === 'rethink'} />
 			</div>
 		{/if}
 	</Tabs.Content>
