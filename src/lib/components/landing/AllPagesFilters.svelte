@@ -105,7 +105,9 @@
 		</select>
 	</div>
 
-	{#if hasReview}
+	<!-- With only "All" to offer (every page shares one status, before the first
+	     decision) and no notes, the row filters nothing: it is left out. -->
+	{#if hasReview && (filters.length > 1 || notesCount > 0 || withNotes)}
 		<div class="flex flex-wrap items-center gap-2">
 			<ToggleGroup.Root
 				type="single"

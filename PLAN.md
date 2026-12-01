@@ -18,7 +18,7 @@ stacked on `feat/toolbar-tooltips` (PR #353).
 - [x] **clarify** — one Karl state vocabulary across the footer, Karl tab and Build;
       "N details need a fix" points at those items; landing page types go through
       `pageTypeLabel`; "Campaign page· 2 to fix" spacing.
-- [ ] **layout** — first keystroke no longer wraps the toolbar; landing skeleton matches
+- [x] **layout** — first keystroke no longer wraps the toolbar; landing skeleton matches
       the loaded card height.
 - [ ] **polish** — Build in Karl shows the resolved URL with Copy; off-system colours and
       radii in Blueprint/Walkthrough CSS moved onto tokens; `.karl-orphan` side bar replaced
@@ -34,3 +34,9 @@ stacked on `feat/toolbar-tooltips` (PR #353).
   records that as deliberate, so the critique's P2 was left for the owner to decide.
 - **"Won't carry over to Karl" stays grey.** `WalkthroughGaps.svelte` documents grey as
   deliberate (nothing for the reviewer to fix there); not recoloured.
+- **Landing skeleton not resized.** It already matches the card once any decision exists,
+  the normal mid-review state; shrinking it to the zero-decided card would move the jump
+  to every later session. The first-run jump is accepted.
+- **Unsaved count moved, not reserved.** A reserved pill slot would wrap the toolbar all
+  the time; the count is a badge on Edit with AI plus an always-present status region.
+  Measured: toolbar 48px at rest and 48px after typing (was a second row).

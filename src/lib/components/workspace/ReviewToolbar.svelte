@@ -249,16 +249,20 @@
 	</div>
 
 	<div class="flex flex-wrap items-center gap-x-2 gap-y-1.5 text-sm">
-		{#if unsavedCount > 0 && !pageStore.presenting}
-			<span
-				class="inline-flex items-center rounded-full border border-sfds-action/40 bg-sfds-blue-l1 px-2.5 py-[3px] text-xs font-semibold text-sfds-blue-dark"
-				role="status"
-			>
-				{unsavedCount} unsaved {unsavedCount === 1 ? 'change' : 'changes'}
-			</span>
-		{/if}
+		<!-- The unsaved count used to be a pill of its own here, and the first
+		     keystroke of an edit wrapped the toolbar to a second row and dropped
+		     the mockup ~33px (critique, 2026-12-01). It is now a count on Edit with
+		     AI, where the editing is, and the words go to a status region that is
+		     always in the DOM so screen readers still hear the change. -->
+		<span class="sr-only" role="status">
+			{#if unsavedCount > 0}{unsavedCount} unsaved {unsavedCount === 1 ? 'change' : 'changes'}{/if}
+		</span>
 		{#if !pageStore.presenting}
-			<Tip text="Edit with AI: rewrite the copy you select on the page{key('E')}">
+			<Tip
+				text="Edit with AI: rewrite the copy you select on the page{key('E')}{unsavedCount > 0
+					? ` · ${unsavedCount} unsaved`
+					: ''}"
+			>
 				{#snippet children(props)}
 					<Button
 						variant="outline"
@@ -269,6 +273,13 @@
 					>
 						<Sparkles class="size-3.5" aria-hidden="true" />
 						<span class="@max-[62rem]/toolbar:sr-only">Edit with AI</span>
+						{#if unsavedCount > 0}
+							<span
+								class="min-w-4 rounded-full bg-sfds-action px-1 text-center text-xs leading-4 font-semibold text-white tabular-nums"
+								aria-hidden="true"
+								data-testid="unsaved-count">{unsavedCount}</span
+							>
+						{/if}
 					</Button>
 				{/snippet}
 			</Tip>

@@ -417,7 +417,7 @@
 	<!-- The receipt sits under the choice it confirms. Always in the DOM so the
 	     live region exists before its text does; a region inserted with its
 	     content is not announced. -->
-	<div class="-mt-1 flex min-h-4 flex-wrap items-baseline gap-x-2 text-xs text-sfds-slate-l3">
+	<div class="-mt-1 flex flex-wrap items-baseline gap-x-2 text-xs text-sfds-slate-l3">
 		<span aria-live="polite">
 			{#if receipt && !decisionError && receipt.status === liveRecord?.status}
 				{#if receipt.status === 'needs-review'}
