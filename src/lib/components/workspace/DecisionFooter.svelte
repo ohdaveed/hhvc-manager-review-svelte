@@ -386,7 +386,7 @@
 				<li>
 					<span class="font-semibold text-sfds-black"
 						>{plural(expiredHere, 'saved edit has', 'saved edits have')} expired</span
-					>: the page copy changed under them. Resolve on the Fix tab, under Fields.
+					>: the page copy changed under them. Resolve on the Edit tab.
 				</li>
 			{/if}
 		</ul>

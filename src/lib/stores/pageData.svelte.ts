@@ -1092,7 +1092,7 @@ class PageStore {
 	}
 
 	/**
-	 * Asks the review panel to open on Fix > Fields: "Edit with AI" in the
+	 * Asks the review panel to open on the Edit tab: "Edit with AI" in the
 	 * toolbar, its `E` key and the command palette. A counter, not a flag, so the
 	 * same request twice in a row is still two requests; `ReviewWorkspace`
 	 * watches it. Opens the panel rail here, beside the page; below 1024px the
@@ -1120,7 +1120,7 @@ class PageStore {
 		this.aiEditRequest++;
 	}
 
-	/** As `aiEditRequest`, for Fix > Checks, where the Analysis sits: Build in Karl's "Analysis". */
+	/** As `aiEditRequest`, for the Checks tab, where the Analysis sits: Build in Karl's "Analysis". */
 	analysisRequest = $state(0);
 	#analysisHandled = 0;
 

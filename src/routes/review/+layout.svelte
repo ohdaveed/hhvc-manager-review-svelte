@@ -131,7 +131,7 @@
 	const narrowWindow = () => !window.matchMedia('(min-width: 1025px)').matches;
 
 	/**
-	 * "Edit with AI": the panel on Fix > Fields. Beside the page the store opens
+	 * "Edit with AI": the panel on the Edit tab. Beside the page the store opens
 	 * the rail; below 1024px the panel is a sheet, which needs the focus handling
 	 * `openSheet` does, so it is opened here and the store only switches the tab.
 	 */

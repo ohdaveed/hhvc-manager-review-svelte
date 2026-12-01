@@ -12,7 +12,7 @@
 		openIssues = null
 	}: {
 		pageData?: { id?: string } | null;
-		/** Checks still open on the Fix tab, for the drafted note. `null`: not known. */
+		/** Checks still open on the Checks tab, for the drafted note. `null`: not known. */
 		openIssues?: number | null;
 	} = $props();
 
@@ -272,7 +272,7 @@
 			</ul>
 		{:else}
 			<p class="px-3.5 pb-3.5 text-sm text-sfds-slate-l3">
-				Changes you make on the Fix tab show up here.
+				Changes you make on the Edit tab show up here.
 			</p>
 		{/if}
 	</section>

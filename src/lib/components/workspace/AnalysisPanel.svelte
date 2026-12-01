@@ -6,7 +6,7 @@
 	import Info from '@lucide/svelte/icons/info';
 	import { pageStore } from '#lib/stores/pageData.svelte.ts';
 
-	// Rendered inside the Fix tab, which scrolls it; the decision pinned under
+	// Rendered inside the Checks tab, which scrolls it; the decision pinned under
 	// the tabs offers the next undecided page, so this panel does neither.
 	let { pageData }: { pageData?: unknown } = $props();
 

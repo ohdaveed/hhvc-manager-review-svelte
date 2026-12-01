@@ -68,13 +68,13 @@ describe('ReviewWorkspace', () => {
 		expect(screen.getByRole('heading', { name: 'About vector control' })).toBeTruthy();
 	});
 
-	it('opens Karl on an approval, and Fix again on the next page', async () => {
+	it('opens Karl on an approval, and Checks again on the next page', async () => {
 		const { rerender } = render(ReviewWorkspace, { props: { pageData: FIRST } });
 		await fireEvent.click(screen.getByRole('radio', { name: 'Approved' }));
 		await waitFor(() => expect(selected(/^Karl/)).toBe(true));
 
 		await rerender({ pageData: SECOND });
-		await waitFor(() => expect(selected(/^Fix/)).toBe(true));
+		await waitFor(() => expect(selected(/^Checks/)).toBe(true));
 	});
 
 	it('lists Karl readiness in the Karl tab, and its Show on page reaches the mockup', async () => {

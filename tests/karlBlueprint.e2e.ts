@@ -227,8 +227,7 @@ test.describe('Blueprint', () => {
 		await expect(page.getByRole('group', { name: 'Karl views' })).toHaveCount(0);
 
 		// Fields is for editing copy: it has no second set of Karl controls.
-		await page.getByRole('tab', { name: /^Fix/ }).click();
-		await page.getByRole('radio', { name: /Fields/ }).click();
+		await page.getByRole('tab', { name: /^Edit/ }).click();
 		await expect(page.getByRole('switch', { name: 'Show Karl fields' })).toHaveCount(0);
 		await expect(page.getByRole('heading', { name: 'Karl Readiness' })).toHaveCount(0);
 	});
@@ -421,7 +420,7 @@ test.describe('Blueprint', () => {
 		await expect(page.getByRole('button', { name: /^Queue/ })).toBeVisible();
 	});
 
-	test('Edit with AI leaves the view for Fix > Fields', async ({ page }) => {
+	test('Edit with AI leaves the view for Edit', async ({ page }) => {
 		await page.setViewportSize({ width: 1440, height: 900 });
 		await gotoSignedIn(page, '/review/report-rats-or-mice');
 		await openBlueprint(page);
@@ -430,7 +429,7 @@ test.describe('Blueprint', () => {
 		await expect(page.locator('#fields-empty')).toBeFocused();
 	});
 
-	test('Analysis leaves the view for Fix > Checks, at the reading level', async ({ page }) => {
+	test('Analysis leaves the view for Checks, at the reading level', async ({ page }) => {
 		await page.setViewportSize({ width: 1440, height: 900 });
 		await gotoSignedIn(page, '/review/report-rats-or-mice');
 		await openBlueprint(page);
