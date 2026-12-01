@@ -104,7 +104,7 @@ test('no WCAG 2.1 AA violations in the Analysis panel', async ({ page }) => {
 	await gotoSignedIn(page, PAGE);
 	await page.getByRole('radio', { name: 'Checks' }).click();
 	await expect(page.getByRole('tabpanel')).toContainText(/Reading Level/i);
-	await expect(page.getByRole('tabpanel')).toContainText(/Link Targets/i);
+	await expect(page.getByRole('tabpanel')).toContainText(/Plain language/i);
 
 	await noViolations(page);
 });

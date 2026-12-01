@@ -34,7 +34,7 @@ type Page = {
 };
 
 type HighlightTarget = {
-	kind: 'field' | 'section' | 'whatToKnow' | 'readability' | 'link';
+	kind: 'field' | 'section' | 'whatToKnow' | 'readability';
 	target: string;
 	nonce: number;
 };

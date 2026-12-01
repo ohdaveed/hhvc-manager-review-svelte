@@ -7,13 +7,17 @@
  * reviewer: failing checks, errors first, each offender joined to the field it
  * sits in so the panel can point at it.
  *
+ * Rule 7.5 (`descriptive-links`) is widened here to button labels. The vendored
+ * check reads only markdown links and card titles, so a button edited to
+ * "Learn more" would otherwise pass.
+ *
  * `reading-target-match` is left out. It judges a page's declared target
  * against a per-type table and would put a second reading-level verdict beside
  * the Reading level card, which already compares the measured grade with that
  * same declared target.
  */
 
-import { analyzePlainLanguage } from '#lib/standards/plain-language.js';
+import plainLanguage, { analyzePlainLanguage } from '#lib/standards/plain-language.js';
 import { deriveFieldKey } from '#lib/corpus/fieldKey.ts';
 import { extractCopy, type CorpusPage } from '#lib/corpus/fields.ts';
 import { withoutInheritedCopy } from '#lib/karl/inheritedCards.ts';
@@ -93,11 +97,48 @@ export function fieldIdForUnitPath(
 	return null;
 }
 
+const GENERIC_LINK_LABELS: readonly string[] = plainLanguage.GENERIC_LINK_LABELS;
+
+function isVagueLabel(label: unknown): label is string {
+	if (typeof label !== 'string') return false;
+	const text = label.trim();
+	return GENERIC_LINK_LABELS.includes(text.toLowerCase()) || /^https?:\/\//i.test(text);
+}
+
+/** Section and step buttons whose label says nothing about where they go. */
+function vagueButtonOffenders(page: CorpusPage): VendorCheck['offenders'] {
+	const hits: VendorCheck['offenders'] = [];
+	const note = 'Button text must describe its destination';
+	(Array.isArray(page.sections) ? page.sections : []).forEach((section, s) => {
+		if (!section || typeof section !== 'object') return;
+		if (isVagueLabel(section.button)) {
+			hits.push({ path: `sections[${s}].button`, text: section.button, note });
+		}
+		const steps: unknown[] = Array.isArray(section.steps) ? section.steps : [];
+		steps.forEach((step, i) => {
+			const button = (step as { button?: unknown } | null)?.button;
+			if (isVagueLabel(button)) {
+				hits.push({ path: `sections[${s}].steps[${i}].button`, text: button, note });
+			}
+		});
+	});
+	return hits;
+}
+
 /** The page's failing plain-language checks, errors first, then in rule order. */
 export function plainLanguageFindings(page: CorpusPage): PlainLanguageResult {
 	// Inherited cards are judged on the page they link to, not this one.
 	const { checks, metrics } = analyzePlainLanguage(withoutInheritedCopy(page)) as VendorResult;
 	const copy = extractCopy(page);
+	const buttonHits = vagueButtonOffenders(page);
+	if (buttonHits.length > 0) {
+		const links = checks.find((check) => check.id === 'descriptive-links');
+		if (links) {
+			links.offenders = [...links.offenders, ...buttonHits];
+			links.pass = false;
+			links.detail = `${links.offenders.length} link(s) are generic or omit a file format`;
+		}
+	}
 	const shown = checks.filter((check) => !EXCLUDED.has(check.id));
 	const failing = shown
 		.filter((check) => !check.pass)
