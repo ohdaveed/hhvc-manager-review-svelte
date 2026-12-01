@@ -1,5 +1,5 @@
 export const tenantRights = {
-	slug: 'sf.gov/information/tenant-rights-and-reporting-housing-conditions',
+	slug: 'sf.gov/tenant-rights-and-reporting-housing-conditions',
 	type: 'Information',
 	title: 'Tenant rights when reporting housing conditions',
 	summary:

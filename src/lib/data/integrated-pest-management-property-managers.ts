@@ -1,5 +1,5 @@
 export const ownerGuidance = {
-	slug: 'sf.gov/information/integrated-pest-management-for-property-owners-and-managers',
+	slug: 'sf.gov/integrated-pest-management-for-property-owners-and-managers',
 	type: 'Information',
 	title: 'Integrated pest management for property owners and managers',
 	summary: 'Use prevention, monitoring, and resident outreach tools for your building.',

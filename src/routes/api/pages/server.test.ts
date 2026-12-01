@@ -225,7 +225,7 @@ describe('POST /api/pages', () => {
 
 describe('PUT /api/pages', () => {
 	// A real corpus id: the bed bugs page this route was added for.
-	const CORPUS_PATH = 'information-bed-bugs-prevent-find-and-prepare-for-treatment';
+	const CORPUS_PATH = 'bed-bugs-prevent-find-and-prepare-for-treatment';
 
 	it('rejects an unauthenticated caller before building a service-role client', async () => {
 		getUser.mockResolvedValue({ data: { user: null }, error: { message: 'bad' } });

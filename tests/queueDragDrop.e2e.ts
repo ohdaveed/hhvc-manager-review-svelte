@@ -14,7 +14,7 @@ import { gotoSignedIn } from './signedIn';
 
 const AXE_RULES = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
 const GARBAGE = 'report-garbage-clutter-or-overgrown-plants';
-const PEST_STEPS = 'step-by-step-report-a-pest-problem';
+const PEST_STEPS = 'report-a-pest-problem';
 const RECORDS = 'find-complaints-and-inspection-records';
 
 test.describe('review queue drag and drop', () => {

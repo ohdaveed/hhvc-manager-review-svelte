@@ -45,7 +45,7 @@ export const mosquitoWorkshop = {
 				'Science fairs and youth STEM events'
 			],
 			paragraphs: [
-				'Workshops are for elementary and middle school students. [Healthy Housing and Vector Control](pestsTopic) can help you choose the right station setup for your group size and space.'
+				'Workshops are for elementary and middle school students. [Healthy Housing and Vector Control](hhvcAgency) can help you choose the right station setup for your group size and space.'
 			]
 		},
 		{

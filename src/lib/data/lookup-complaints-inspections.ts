@@ -55,7 +55,7 @@ export const findRecords = {
 						'The search tool opens on the Department of Public Health external records site. You will leave SF.gov.'
 					],
 					bullets: [
-						'To report a new problem instead, start from [Healthy Housing and Vector Control](pestsTopic).'
+						'To report a new problem instead, start from [Healthy Housing and Vector Control](hhvcAgency).'
 					],
 					button: 'Open lookup tool',
 					buttonUrl: 'https://xnet.sfdph.org:8443/ords/eeop/f?p=119:1'

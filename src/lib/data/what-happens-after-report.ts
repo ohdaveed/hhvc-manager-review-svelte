@@ -1,5 +1,5 @@
 export const afterReport = {
-	slug: 'sf.gov/information/what-happens-after-you-report-housing-pest-problem',
+	slug: 'sf.gov/what-happens-after-you-report-housing-pest-problem',
 	type: 'Information',
 	title: 'What happens after you report a housing or pest problem',
 	summary: 'Learn how a 311 report is reviewed and when an inspector may contact you.',

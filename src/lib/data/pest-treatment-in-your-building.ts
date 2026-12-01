@@ -1,5 +1,5 @@
 export const pestTreatmentInfo = {
-	slug: 'sf.gov/information/what-to-expect-when-your-building-is-treated-for-pests',
+	slug: 'sf.gov/what-to-expect-when-your-building-is-treated-for-pests',
 	type: 'Information',
 	title: 'What to expect when your building is treated for pests',
 	summary:

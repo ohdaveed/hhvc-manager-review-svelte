@@ -280,7 +280,7 @@ describe('the real corpus', () => {
 
 		expect(findOrphans(cardsOnly).map((e) => e.id)).toEqual([
 			'departments--healthy-housing-and-vector-control--about',
-			'location-environmental-health-office'
+			'environmental-health-office'
 		]);
 	});
 });

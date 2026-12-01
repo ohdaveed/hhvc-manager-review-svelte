@@ -1,5 +1,5 @@
 export const stepPestReport = {
-	slug: 'sf.gov/step-by-step/report-a-pest-problem',
+	slug: 'sf.gov/report-a-pest-problem',
 	type: 'Step by step',
 	title: 'Report a pest problem, start to finish',
 	summary: 'Follow a 311 report from filing through inspection, notice, and re-inspection.',

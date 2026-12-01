@@ -1,5 +1,5 @@
 export const inspectionsAnnual = {
-	slug: 'sf.gov/report/healthy-housing-inspections-annual-summary',
+	slug: 'sf.gov/healthy-housing-inspections-annual-summary',
 	type: 'Report',
 	title: 'Healthy Housing inspections: annual summary',
 	reading: 'Grade 8',

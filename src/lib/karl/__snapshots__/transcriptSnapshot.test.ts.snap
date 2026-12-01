@@ -67,9 +67,9 @@ Healthy Housing and Vector Control is part of the Environmental Health branch of
 
 _This block publishes the destination page’s title and its summary. Choose the page and type no description — anything typed here cannot appear._
 
-1. Choose page: "Learn what Healthy Housing and Vector Control can inspect" (\`scopeInfo\` → /sf.gov/information/learn-what-hhvc-can-inspect)
-2. Choose page: "Health Code Article 11 in plain language" (\`article11Guide\` → /sf.gov/report/health-code-article-11-plain-language)
-3. Choose page: "Integrated pest management for property owners and managers" (\`ownerGuidance\` → /sf.gov/information/integrated-pest-management-for-property-owners-and-managers)
+1. Choose page: "Learn what Healthy Housing and Vector Control can inspect" (\`scopeInfo\` → /sf.gov/learn-what-hhvc-can-inspect)
+2. Choose page: "Health Code Article 11 in plain language" (\`article11Guide\` → /sf.gov/health-code-article-11-plain-language)
+3. Choose page: "Integrated pest management for property owners and managers" (\`ownerGuidance\` → /sf.gov/integrated-pest-management-for-property-owners-and-managers)
 4. Choose page: "Mosquito Control Program" (\`mosquitoControl\` → /sf.gov/mosquito-control-program)
 
 ### Promote → For search engines — \`promote\` [TYPE] — page not approved
@@ -95,7 +95,7 @@ exports[`transcript Markdown, every corpus page > afterReport 1`] = `
 
 **Karl path:** New: Information → Content
 **Decision:** no review recorded
-**Page key:** \`afterReport\` · **Slug:** \`sf.gov/information/what-happens-after-you-report-housing-pest-problem\` · **Type:** Information
+**Page key:** \`afterReport\` · **Slug:** \`sf.gov/what-happens-after-you-report-housing-pest-problem\` · **Type:** Information
 
 **NOT APPROVED — do not publish from this transcript.** Approval in this tool is per page, not per field, so nothing below is signed off.
 
@@ -244,8 +244,8 @@ _topicTag is unmapped metadata — the stored values are Agency labels, not Topi
 
 _This block publishes the destination page’s title and a link, and nothing else. Choose the page and type no description._
 
-1. Choose page: "Learn what Healthy Housing and Vector Control can inspect" (\`scopeInfo\` → /sf.gov/information/learn-what-hhvc-can-inspect)
-2. Choose page: "Tenant rights when reporting housing conditions" (\`tenantRights\` → /sf.gov/information/tenant-rights-and-reporting-housing-conditions)
+1. Choose page: "Learn what Healthy Housing and Vector Control can inspect" (\`scopeInfo\` → /sf.gov/learn-what-hhvc-can-inspect)
+2. Choose page: "Tenant rights when reporting housing conditions" (\`tenantRights\` → /sf.gov/tenant-rights-and-reporting-housing-conditions)
 
 ### Promote → For search engines — \`promote\` [TYPE] — page not approved
 
@@ -253,7 +253,7 @@ _The slug is required and lives on the Promote tab, so a page cannot be saved fr
 
 **Slug (\`slug\`):**
 
-sf.gov/information/what-happens-after-you-report-housing-pest-problem
+sf.gov/what-happens-after-you-report-housing-pest-problem
 
 **Title tag (\`seo_title\`):**
 
@@ -427,10 +427,10 @@ The eggs take 2 to 4 weeks to become harmful and can live in soil for years. Onc
 
 _This block publishes the destination page’s title and a link, and nothing else. Choose the page and type no description._
 
-1. Choose page: "What happens after you report a housing or pest problem" (\`afterReport\` → /sf.gov/information/what-happens-after-you-report-housing-pest-problem)
+1. Choose page: "What happens after you report a housing or pest problem" (\`afterReport\` → /sf.gov/what-happens-after-you-report-housing-pest-problem)
 2. Choose page: "Report pigeon droppings, nesting, or feeding" (\`pigeonReport\` → /sf.gov/report-pigeon-droppings-nesting-or-feeding)
 3. Choose page: "Report rats or mice" (\`rodentsReport\` → /sf.gov/report-rats-or-mice)
-4. Choose page: "Tenant rights when reporting housing conditions" (\`tenantRights\` → /sf.gov/information/tenant-rights-and-reporting-housing-conditions)
+4. Choose page: "Tenant rights when reporting housing conditions" (\`tenantRights\` → /sf.gov/tenant-rights-and-reporting-housing-conditions)
 
 ### Contact us — \`get_help\` [TYPE] — page not approved
 
@@ -586,7 +586,7 @@ A notice can cite several conditions. Questioning one does not put the others on
 _This block publishes the destination page’s title and a link, and nothing else. Choose the page and type no description._
 
 1. Choose page: "Pay a Healthy Housing citation" (\`payCitation\` → /sf.gov/pay-healthy-housing-citation)
-2. Choose page: "Tenant rights when reporting housing conditions" (\`tenantRights\` → /sf.gov/information/tenant-rights-and-reporting-housing-conditions)
+2. Choose page: "Tenant rights when reporting housing conditions" (\`tenantRights\` → /sf.gov/tenant-rights-and-reporting-housing-conditions)
 
 ### Contact us — \`get_help\` [TYPE] — page not approved
 
@@ -645,7 +645,7 @@ exports[`transcript Markdown, every corpus page > article11Compliance 1`] = `
 
 **Karl path:** New: Information → Content
 **Decision:** no review recorded
-**Page key:** \`article11Compliance\` · **Slug:** \`sf.gov/information--article-11-compliance-for-property-owners\` · **Type:** Information
+**Page key:** \`article11Compliance\` · **Slug:** \`sf.gov/article-11-compliance-for-property-owners\` · **Type:** Information
 
 **NOT APPROVED — do not publish from this transcript.** Approval in this tool is per page, not per field, so nothing below is signed off.
 
@@ -819,8 +819,8 @@ _topicTag is unmapped metadata — the stored values are Agency labels, not Topi
 
 _This block publishes the destination page’s title and a link, and nothing else. Choose the page and type no description._
 
-1. Choose page: "Integrated pest management for property owners and managers" (\`ownerGuidance\` → /sf.gov/information/integrated-pest-management-for-property-owners-and-managers)
-2. Choose page: "Learn what Healthy Housing and Vector Control can inspect" (\`scopeInfo\` → /sf.gov/information/learn-what-hhvc-can-inspect)
+1. Choose page: "Integrated pest management for property owners and managers" (\`ownerGuidance\` → /sf.gov/integrated-pest-management-for-property-owners-and-managers)
+2. Choose page: "Learn what Healthy Housing and Vector Control can inspect" (\`scopeInfo\` → /sf.gov/learn-what-hhvc-can-inspect)
 3. Choose page: "Pay your annual Healthy Housing fee for apartment buildings" (\`payFee\` → /sf.gov/pay-your-annual-healthy-housing-fee-apartment-buildings)
 
 ### Promote → For search engines — \`promote\` [TYPE] — page not approved
@@ -829,7 +829,7 @@ _The slug is required and lives on the Promote tab, so a page cannot be saved fr
 
 **Slug (\`slug\`):**
 
-sf.gov/information--article-11-compliance-for-property-owners
+sf.gov/article-11-compliance-for-property-owners
 
 **Title tag (\`seo_title\`):**
 
@@ -846,7 +846,7 @@ exports[`transcript Markdown, every corpus page > article11Guide 1`] = `
 
 **Karl path:** New: Report → Content
 **Decision:** no review recorded
-**Page key:** \`article11Guide\` · **Slug:** \`sf.gov/report/health-code-article-11-plain-language\` · **Type:** Report
+**Page key:** \`article11Guide\` · **Slug:** \`sf.gov/health-code-article-11-plain-language\` · **Type:** Report
 
 **NOT APPROVED — do not publish from this transcript.** Approval in this tool is per page, not per field, so nothing below is signed off.
 
@@ -1094,7 +1094,7 @@ _The slug is required and lives on the Promote tab, so a page cannot be saved fr
 
 **Slug (\`slug\`):**
 
-sf.gov/report/health-code-article-11-plain-language
+sf.gov/health-code-article-11-plain-language
 
 **Title tag (\`seo_title\`):**
 
@@ -1245,11 +1245,11 @@ It may take us a few weekdays to get back to you.
 
 _This block publishes the destination page’s title and a link, and nothing else. Choose the page and type no description._
 
-1. Choose page: "What happens after you report a housing or pest problem" (\`afterReport\` → /sf.gov/information/what-happens-after-you-report-housing-pest-problem)
-2. Choose page: "Tenant rights when reporting housing conditions" (\`tenantRights\` → /sf.gov/information/tenant-rights-and-reporting-housing-conditions)
+1. Choose page: "What happens after you report a housing or pest problem" (\`afterReport\` → /sf.gov/what-happens-after-you-report-housing-pest-problem)
+2. Choose page: "Tenant rights when reporting housing conditions" (\`tenantRights\` → /sf.gov/tenant-rights-and-reporting-housing-conditions)
 3. Choose page: "Report cockroaches or other insects" (\`insectsReport\` → /sf.gov/report-cockroaches-or-other-insects)
-4. Choose page: "Learn what Healthy Housing and Vector Control can inspect" (\`scopeInfo\` → /sf.gov/information/learn-what-hhvc-can-inspect)
-5. Choose page: "Bed bugs: prevent them, find them, and get ready for treatment" (\`bedBugsInfo\` → /sf.gov/information/bed-bugs-prevent-find-and-prepare-for-treatment)
+4. Choose page: "Learn what Healthy Housing and Vector Control can inspect" (\`scopeInfo\` → /sf.gov/learn-what-hhvc-can-inspect)
+5. Choose page: "Bed bugs: prevent them, find them, and get ready for treatment" (\`bedBugsInfo\` → /sf.gov/bed-bugs-prevent-find-and-prepare-for-treatment)
 
 ### Contact us — \`get_help\` [TYPE] — page not approved
 
@@ -1305,7 +1305,7 @@ exports[`transcript Markdown, every corpus page > bedBugsInfo 1`] = `
 
 **Karl path:** New: Information → Content
 **Decision:** no review recorded
-**Page key:** \`bedBugsInfo\` · **Slug:** \`sf.gov/information/bed-bugs-prevent-find-and-prepare-for-treatment\` · **Type:** Information
+**Page key:** \`bedBugsInfo\` · **Slug:** \`sf.gov/bed-bugs-prevent-find-and-prepare-for-treatment\` · **Type:** Information
 
 **NOT APPROVED — do not publish from this transcript.** Approval in this tool is per page, not per field, so nothing below is signed off.
 
@@ -1518,8 +1518,8 @@ _topicTag is unmapped metadata — the stored values are Agency labels, not Topi
 _This block publishes the destination page’s title and a link, and nothing else. Choose the page and type no description._
 
 1. Choose page: "Report bed bugs" (\`bedBugReport\` → /sf.gov/report-bed-bugs)
-2. Choose page: "What to expect when your building is treated for pests" (\`pestTreatmentInfo\` → /sf.gov/information/what-to-expect-when-your-building-is-treated-for-pests)
-3. Choose page: "Tenant rights when reporting housing conditions" (\`tenantRights\` → /sf.gov/information/tenant-rights-and-reporting-housing-conditions)
+2. Choose page: "What to expect when your building is treated for pests" (\`pestTreatmentInfo\` → /sf.gov/what-to-expect-when-your-building-is-treated-for-pests)
+3. Choose page: "Tenant rights when reporting housing conditions" (\`tenantRights\` → /sf.gov/tenant-rights-and-reporting-housing-conditions)
 
 ### Promote → For search engines — \`promote\` [TYPE] — page not approved
 
@@ -1527,7 +1527,7 @@ _The slug is required and lives on the Promote tab, so a page cannot be saved fr
 
 **Slug (\`slug\`):**
 
-sf.gov/information/bed-bugs-prevent-find-and-prepare-for-treatment
+sf.gov/bed-bugs-prevent-find-and-prepare-for-treatment
 
 **Title tag (\`seo_title\`):**
 
@@ -1544,7 +1544,7 @@ exports[`transcript Markdown, every corpus page > cockroachesPrevention 1`] = `
 
 **Karl path:** New: Information → Content
 **Decision:** no review recorded
-**Page key:** \`cockroachesPrevention\` · **Slug:** \`sf.gov/information/get-rid-of-cockroaches-without-heavy-pesticides\` · **Type:** Information
+**Page key:** \`cockroachesPrevention\` · **Slug:** \`sf.gov/get-rid-of-cockroaches-without-heavy-pesticides\` · **Type:** Information
 
 **NOT APPROVED — do not publish from this transcript.** Approval in this tool is per page, not per field, so nothing below is signed off.
 
@@ -1711,7 +1711,7 @@ _This block publishes the destination page’s title and a link, and nothing els
 
 1. Choose page: "Report cockroaches or other insects" (\`insectsReport\` → /sf.gov/report-cockroaches-or-other-insects)
 2. Choose page: "Free IPM education workshop" (\`ipmEducation\` → /sf.gov/integrated-pest-management-education)
-3. Choose page: "What to expect when your building is treated for pests" (\`pestTreatmentInfo\` → /sf.gov/information/what-to-expect-when-your-building-is-treated-for-pests)
+3. Choose page: "What to expect when your building is treated for pests" (\`pestTreatmentInfo\` → /sf.gov/what-to-expect-when-your-building-is-treated-for-pests)
 
 ### Promote → For search engines — \`promote\` [TYPE] — page not approved
 
@@ -1719,7 +1719,7 @@ _The slug is required and lives on the Promote tab, so a page cannot be saved fr
 
 **Slug (\`slug\`):**
 
-sf.gov/information/get-rid-of-cockroaches-without-heavy-pesticides
+sf.gov/get-rid-of-cockroaches-without-heavy-pesticides
 
 **Title tag (\`seo_title\`):**
 
@@ -1736,7 +1736,7 @@ exports[`transcript Markdown, every corpus page > ehOffice 1`] = `
 
 **Karl path:** New: Location → Content
 **Decision:** no review recorded
-**Page key:** \`ehOffice\` · **Slug:** \`sf.gov/location/environmental-health-office\` · **Type:** Location
+**Page key:** \`ehOffice\` · **Slug:** \`sf.gov/environmental-health-office\` · **Type:** Location
 
 **NOT APPROVED — do not publish from this transcript.** Approval in this tool is per page, not per field, so nothing below is signed off.
 
@@ -1813,7 +1813,7 @@ _Inferred mapping — the field map documents this panel only for supporting sec
 _This block publishes the destination page’s title and a link, and nothing else. Choose the page and type no description._
 
 1. Choose page: "About Healthy Housing and Vector Control" (\`aboutHhvcTeam\` → /sf.gov/departments--healthy-housing-and-vector-control--about)
-2. Choose page: "Learn what Healthy Housing and Vector Control can inspect" (\`scopeInfo\` → /sf.gov/information/learn-what-hhvc-can-inspect)
+2. Choose page: "Learn what Healthy Housing and Vector Control can inspect" (\`scopeInfo\` → /sf.gov/learn-what-hhvc-can-inspect)
 
 ### Intro — \`intro\` [TYPE] — page not approved
 
@@ -1884,7 +1884,7 @@ _The slug is required and lives on the Promote tab, so a page cannot be saved fr
 
 **Slug (\`slug\`):**
 
-sf.gov/location/environmental-health-office
+sf.gov/environmental-health-office
 
 **Title tag (\`seo_title\`):**
 
@@ -1997,7 +1997,7 @@ _This block publishes the destination page’s title and a link, and nothing els
 
 1. Choose page: "Find complaints and inspection records" (\`findRecords\` → /sf.gov/find-complaints-and-inspection-records)
 2. Choose page: "Healthy housing conditions" (\`healthyHousingTopic\` → /sf.gov/topics--healthy-housing-conditions)
-3. Choose page: "Tenant rights when reporting housing conditions" (\`tenantRights\` → /sf.gov/information/tenant-rights-and-reporting-housing-conditions)
+3. Choose page: "Tenant rights when reporting housing conditions" (\`tenantRights\` → /sf.gov/tenant-rights-and-reporting-housing-conditions)
 4. Choose page: "Report cockroaches or other insects" (\`insectsReport\` → /sf.gov/report-cockroaches-or-other-insects)
 
 ### Partner agencies — \`partner_agencies\` [CHOOSE] — page not approved
@@ -2101,7 +2101,7 @@ Open the lookup tool
 
 The search tool opens on the Department of Public Health external records site. You will leave SF.gov.
 
-- To report a new problem instead, start from [Healthy Housing and Vector Control](pestsTopic).
+- To report a new problem instead, start from [Healthy Housing and Vector Control](hhvcAgency).
 
 **Section 1 — Section specifics → Button link → Link text:**
 
@@ -2141,7 +2141,7 @@ The tool shows about five years of investigated complaint and inspection activit
 _This block publishes the destination page’s title and a link, and nothing else. Choose the page and type no description._
 
 1. Choose page: "Report rats or mice" (\`rodentsReport\` → /sf.gov/report-rats-or-mice)
-2. Choose page: "What happens after you report a housing or pest problem" (\`afterReport\` → /sf.gov/information/what-happens-after-you-report-housing-pest-problem)
+2. Choose page: "What happens after you report a housing or pest problem" (\`afterReport\` → /sf.gov/what-happens-after-you-report-housing-pest-problem)
 
 ### Related — \`related\` [CHOOSE] — page not approved
 
@@ -2320,10 +2320,10 @@ It may take us a few weekdays to get back to you.
 
 _This block publishes the destination page’s title and a link, and nothing else. Choose the page and type no description._
 
-1. Choose page: "What happens after you report a housing or pest problem" (\`afterReport\` → /sf.gov/information/what-happens-after-you-report-housing-pest-problem)
-2. Choose page: "Tenant rights when reporting housing conditions" (\`tenantRights\` → /sf.gov/information/tenant-rights-and-reporting-housing-conditions)
+1. Choose page: "What happens after you report a housing or pest problem" (\`afterReport\` → /sf.gov/what-happens-after-you-report-housing-pest-problem)
+2. Choose page: "Tenant rights when reporting housing conditions" (\`tenantRights\` → /sf.gov/tenant-rights-and-reporting-housing-conditions)
 3. Choose page: "Report rats or mice" (\`rodentsReport\` → /sf.gov/report-rats-or-mice)
-4. Choose page: "Learn what Healthy Housing and Vector Control can inspect" (\`scopeInfo\` → /sf.gov/information/learn-what-hhvc-can-inspect)
+4. Choose page: "Learn what Healthy Housing and Vector Control can inspect" (\`scopeInfo\` → /sf.gov/learn-what-hhvc-can-inspect)
 
 ### Contact us — \`get_help\` [TYPE] — page not approved
 
@@ -2458,8 +2458,8 @@ _This block publishes the destination page’s title and its summary. Choose the
 
 If you got a notice
 
-1. Choose page: "Correct a violation and close your case" (\`stepCorrectViolation\` → /sf.gov/step-by-step/correct-a-violation-and-close-your-case)
-2. Choose page: "What tenants need to do after a Notice of Violation" (\`tenantNoticeSteps\` → /sf.gov/information/tenant-steps-after-notice-of-violation)
+1. Choose page: "Correct a violation and close your case" (\`stepCorrectViolation\` → /sf.gov/correct-a-violation-and-close-your-case)
+2. Choose page: "What tenants need to do after a Notice of Violation" (\`tenantNoticeSteps\` → /sf.gov/tenant-steps-after-notice-of-violation)
 3. Choose page: "Question a Notice of Violation" (\`appealNotice\` → /sf.gov/question-notice-of-violation)
 4. Choose page: "Pay a Healthy Housing citation" (\`payCitation\` → /sf.gov/pay-healthy-housing-citation)
 
@@ -2473,8 +2473,8 @@ For property owners
 
 1. Choose page: "Pay your annual Healthy Housing fee for apartment buildings" (\`payFee\` → /sf.gov/pay-your-annual-healthy-housing-fee-apartment-buildings)
 2. Choose page: "Property owner responsibilities" (\`ownerHub\` → /sf.gov/property-owner-responsibilities-hhvc)
-3. Choose page: "Article 11 compliance for property owners" (\`article11Compliance\` → /sf.gov/information--article-11-compliance-for-property-owners)
-4. Choose page: "Integrated pest management for property owners and managers" (\`ownerGuidance\` → /sf.gov/information/integrated-pest-management-for-property-owners-and-managers)
+3. Choose page: "Article 11 compliance for property owners" (\`article11Compliance\` → /sf.gov/article-11-compliance-for-property-owners)
+4. Choose page: "Integrated pest management for property owners and managers" (\`ownerGuidance\` → /sf.gov/integrated-pest-management-for-property-owners-and-managers)
 
 ### Child topics (outer StreamField; internally "Page content") — \`content_fields\` [CHOOSE] — page not approved
 
@@ -2488,7 +2488,7 @@ Look up records
 2. Choose page: "Find residential hotel and shelter records" (\`findHotelRecords\` → /sf.gov/find-residential-hotel-and-shelter-records)
 3. Choose page: "Find your Healthy Housing inspector by neighborhood" (\`inspectorLookup\` → /sf.gov/find-healthy-housing-inspector-by-neighborhood)
 4. Choose page: "Make a public records request" (\`publicRecords\` → /sf.gov/make-public-records-request-environmental-health)
-5. Choose page: "Healthy Housing inspections: annual summary" (\`inspectionsAnnual\` → /sf.gov/report/healthy-housing-inspections-annual-summary)
+5. Choose page: "Healthy Housing inspections: annual summary" (\`inspectionsAnnual\` → /sf.gov/healthy-housing-inspections-annual-summary)
 
 ### Child topics (outer StreamField; internally "Page content") — \`content_fields\` [CHOOSE] — page not approved
 
@@ -2498,11 +2498,11 @@ _This block publishes the destination page’s title and its summary. Choose the
 
 Learn more
 
-1. Choose page: "Learn what Healthy Housing and Vector Control can inspect" (\`scopeInfo\` → /sf.gov/information/learn-what-hhvc-can-inspect)
-2. Choose page: "Report a pest problem, start to finish" (\`stepPestReport\` → /sf.gov/step-by-step/report-a-pest-problem)
-3. Choose page: "What happens after you report a housing or pest problem" (\`afterReport\` → /sf.gov/information/what-happens-after-you-report-housing-pest-problem)
-4. Choose page: "Tenant rights when reporting housing conditions" (\`tenantRights\` → /sf.gov/information/tenant-rights-and-reporting-housing-conditions)
-5. Choose page: "Health Code Article 11 in plain language" (\`article11Guide\` → /sf.gov/report/health-code-article-11-plain-language)
+1. Choose page: "Learn what Healthy Housing and Vector Control can inspect" (\`scopeInfo\` → /sf.gov/learn-what-hhvc-can-inspect)
+2. Choose page: "Report a pest problem, start to finish" (\`stepPestReport\` → /sf.gov/report-a-pest-problem)
+3. Choose page: "What happens after you report a housing or pest problem" (\`afterReport\` → /sf.gov/what-happens-after-you-report-housing-pest-problem)
+4. Choose page: "Tenant rights when reporting housing conditions" (\`tenantRights\` → /sf.gov/tenant-rights-and-reporting-housing-conditions)
+5. Choose page: "Health Code Article 11 in plain language" (\`article11Guide\` → /sf.gov/health-code-article-11-plain-language)
 
 ### Child topics (outer StreamField; internally "Page content") — \`content_fields\` [CHOOSE] — page not approved
 
@@ -2525,11 +2525,11 @@ _This block publishes the destination page’s title and its summary. Choose the
 
 Prevent pests and mold at home
 
-1. Choose page: "Bed bugs: prevent them, find them, and get ready for treatment" (\`bedBugsInfo\` → /sf.gov/information/bed-bugs-prevent-find-and-prepare-for-treatment)
-2. Choose page: "Keep rats and mice out of your home" (\`rodentsPrevention\` → /sf.gov/information/keep-rats-and-mice-out-of-your-home)
-3. Choose page: "Get rid of cockroaches without heavy pesticides" (\`cockroachesPrevention\` → /sf.gov/information/get-rid-of-cockroaches-without-heavy-pesticides)
-4. Choose page: "Reduce moisture and mold in your home" (\`reduceMoisture\` → /sf.gov/information/reduce-moisture-and-mold-in-your-home)
-5. Choose page: "What to expect when your building is treated for pests" (\`pestTreatmentInfo\` → /sf.gov/information/what-to-expect-when-your-building-is-treated-for-pests)
+1. Choose page: "Bed bugs: prevent them, find them, and get ready for treatment" (\`bedBugsInfo\` → /sf.gov/bed-bugs-prevent-find-and-prepare-for-treatment)
+2. Choose page: "Keep rats and mice out of your home" (\`rodentsPrevention\` → /sf.gov/keep-rats-and-mice-out-of-your-home)
+3. Choose page: "Get rid of cockroaches without heavy pesticides" (\`cockroachesPrevention\` → /sf.gov/get-rid-of-cockroaches-without-heavy-pesticides)
+4. Choose page: "Reduce moisture and mold in your home" (\`reduceMoisture\` → /sf.gov/reduce-moisture-and-mold-in-your-home)
+5. Choose page: "What to expect when your building is treated for pests" (\`pestTreatmentInfo\` → /sf.gov/what-to-expect-when-your-building-is-treated-for-pests)
 
 ### Child topics (outer StreamField; internally "Page content") — \`content_fields\` [CHOOSE] — page not approved
 
@@ -2623,7 +2623,7 @@ Environmental Health fees for permits, licenses, and inspections. Covers fiscal 
 
 Guides and forms
 
-1. Choose page: "Guides in other languages" (\`languageGuides\` → /sf.gov/resource/guides-in-other-languages)
+1. Choose page: "Guides in other languages" (\`languageGuides\` → /sf.gov/guides-in-other-languages)
 
 ### Partner agencies — \`partner_agencies\` [CHOOSE] — page not approved
 
@@ -2647,6 +2647,230 @@ Healthy housing conditions | SF.gov
 **Meta description (\`search_description\`):**
 
 Report housing health problems in San Francisco, look up records, and find guides for preventing pests and mold.
+"
+`;
+
+exports[`transcript Markdown, every corpus page > hhvcAgency 1`] = `
+"# Healthy Housing and Vector Control — Karl transcript
+
+**Karl path:** New: Agency → Content
+**Decision:** no review recorded
+**Page key:** \`hhvcAgency\` · **Slug:** \`sf.gov/departments--healthy-housing-and-vector-control\` · **Type:** Agency
+
+**NOT APPROVED — do not publish from this transcript.** Approval in this tool is per page, not per field, so nothing below is signed off.
+
+> Every keystroke below is yours to make. This file is an export, not an approval, and nothing here has been written to Karl.
+
+### Title — \`title\` [TYPE] — page not approved
+
+**Title:**
+
+Healthy Housing and Vector Control
+
+### Description — \`description\` [TYPE] — page not approved
+
+**Description:**
+
+Report a housing health issue, get help with pests, or find the right next step for your building.
+
+### Section title 1 — \`services_title\` [TYPE] — page not approved
+
+_Required, and the Help Center is wrong that it defaults to blank — the form pre-fills "Services" and refuses an empty value._
+
+**Section title 1:**
+
+Services
+
+### Subsection — \`services\` [TYPE] — page not approved
+
+_This block publishes the destination page’s title and its summary. Choose the page and type no description — anything typed here cannot appear._
+
+**Subsection — Title:**
+
+Get help with pests, mold, or trash
+
+**External link 1 — Title:**
+
+Get help with pests, mold, or trash through 311
+
+**External link 1 — URL:**
+
+https://www.sf.gov/topics--311-online-services
+
+**External link 1 — Description:**
+
+Start a City service request when you are not sure which Healthy Housing and Vector Control report fits.
+
+1. Choose page: "Report rats or mice" (\`rodentsReport\` → /sf.gov/report-rats-or-mice)
+2. Choose page: "Report animal waste on a property" (\`animalWasteReport\` → /sf.gov/report-animal-waste-on-property)
+3. Choose page: "Report bed bugs" (\`bedBugReport\` → /sf.gov/report-bed-bugs)
+4. Choose page: "Report cockroaches or other insects" (\`insectsReport\` → /sf.gov/report-cockroaches-or-other-insects)
+5. Choose page: "Report mosquitoes or standing water" (\`mosquitoReport\` → /sf.gov/report-mosquitoes-or-standing-water)
+6. Choose page: "Report pigeon droppings, nesting, or feeding" (\`pigeonReport\` → /sf.gov/report-pigeon-droppings-nesting-or-feeding)
+7. Choose page: "Report a sewage leak or backup" (\`sewageReport\` → /sf.gov/report-sewage-leak-or-backup)
+8. Choose page: "Report mold" (\`moldReport\` → /sf.gov/report-mold)
+9. Choose page: "Report garbage, clutter, or overgrown plants" (\`garbageReport\` → /sf.gov/report-garbage-clutter-or-overgrown-plants)
+10. Choose page: "Healthy housing conditions" (\`healthyHousingTopic\` → /sf.gov/topics--healthy-housing-conditions)
+11. Choose page: "Learn what Healthy Housing and Vector Control can inspect" (\`scopeInfo\` → /sf.gov/learn-what-hhvc-can-inspect)
+12. Choose page: "Guides in other languages" (\`languageGuides\` → /sf.gov/guides-in-other-languages)
+
+### Section title 2 — \`resources_title\` [TYPE] — page not approved
+
+_Required, same as Section title 1. An editor may rename it but not empty it._
+
+**Section title 2:**
+
+Resources
+
+### Subsection — \`resources\` [CHOOSE] — page not approved
+
+_This block publishes the destination page’s title and its summary. Choose the page and type no description — anything typed here cannot appear._
+
+**Subsection — Title:**
+
+If you rent
+
+1. Choose page: "Tenant rights when reporting housing conditions" (\`tenantRights\` → /sf.gov/tenant-rights-and-reporting-housing-conditions)
+2. Choose page: "What happens after you report a housing or pest problem" (\`afterReport\` → /sf.gov/what-happens-after-you-report-housing-pest-problem)
+3. Choose page: "Correct a violation and close your case" (\`stepCorrectViolation\` → /sf.gov/correct-a-violation-and-close-your-case)
+
+### Subsection — \`resources\` [CHOOSE] — page not approved
+
+_This block publishes the destination page’s title and its summary. Choose the page and type no description — anything typed here cannot appear._
+
+**Subsection — Title:**
+
+If you own or manage a building
+
+1. Choose page: "Property owner responsibilities" (\`ownerHub\` → /sf.gov/property-owner-responsibilities-hhvc)
+2. Choose page: "Integrated pest management for property owners and managers" (\`ownerGuidance\` → /sf.gov/integrated-pest-management-for-property-owners-and-managers)
+3. Choose page: "Pay your annual Healthy Housing fee for apartment buildings" (\`payFee\` → /sf.gov/pay-your-annual-healthy-housing-fee-apartment-buildings)
+
+### Subsection — \`resources\` [CHOOSE] — page not approved
+
+_This block publishes the destination page’s title and its summary. Choose the page and type no description — anything typed here cannot appear._
+
+**Subsection — Title:**
+
+Look up records and rules
+
+**External link 3 — Title:**
+
+Health Code Article 1: Animals
+
+**External link 3 — URL:**
+
+https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_health/0-0-0-12
+
+**External link 3 — Description:**
+
+Read the City rules about keeping and feeding animals.
+
+**External link 4 — Title:**
+
+Health Code Article 2: Communicable diseases
+
+**External link 4 — URL:**
+
+https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_health/0-0-0-59718
+
+**External link 4 — Description:**
+
+Read the City rules on communicable-disease prevention and rodent control.
+
+1. Choose page: "Find complaints and inspection records" (\`findRecords\` → /sf.gov/find-complaints-and-inspection-records)
+2. Choose page: "Health Code Article 11 in plain language" (\`article11Guide\` → /sf.gov/health-code-article-11-plain-language)
+3. Choose page: "Make a public records request" (\`publicRecords\` → /sf.gov/make-public-records-request-environmental-health)
+
+### Subsection — \`resources\` [TYPE] — page not approved
+
+_This block publishes the destination page’s title and its summary. Choose the page and type no description — anything typed here cannot appear._
+
+**Subsection — Title:**
+
+Other City housing services
+
+**External link 1 — Title:**
+
+Healthy housing conditions
+
+**External link 1 — URL:**
+
+https://www.sf.gov/topics--healthy-housing-conditions
+
+**External link 1 — Description:**
+
+Find City services for lead safety and other healthy housing concerns outside HHVC.
+
+**External link 2 — Title:**
+
+Report a health nuisance or hazard
+
+**External link 2 — URL:**
+
+https://www.sf.gov/report-health-nuisance-or-hazards
+
+**External link 2 — Description:**
+
+Use the Citywide 311 service for lead, water, food, pesticide, or business hygiene concerns.
+
+**External link 3 — Title:**
+
+Report a residential building concern
+
+**External link 3 — URL:**
+
+https://www.sf.gov/report-residential-building-concern
+
+**External link 3 — Description:**
+
+Report problems with a building or living conditions in a residential building or single room occupancy (SRO) hotel.
+
+### About — \`about_description\` [TYPE] — page not approved
+
+**Title:**
+
+About Healthy Housing and Vector Control
+
+**Text:**
+
+Healthy Housing and Vector Control is part of Environmental Health at the San Francisco Department of Public Health. We address pests, vectors, garbage, filth, animal waste, overgrown vegetation, and mold from humidity or condensation. Health Code Article 11 sets the rules for this work.
+
+Lead safety, water service, noise, asbestos, and structural construction concerns may be handled by another City program.
+
+- [About Healthy Housing and Vector Control](aboutHhvcTeam)
+
+**Links in this text — recreate each with the Link tool, do not paste them:**
+
+- "About Healthy Housing and Vector Control" → Internal link → “About Healthy Housing and Vector Control”
+
+### Public records — \`public_records\` [FLAG] — page not approved
+
+_Required panel with no mockup source: the asterisk marks a required StreamField that renders no input until a block is added._
+
+### Redirect this page to — \`agency_redirect\` [TYPE] — page not approved
+
+_Disabled by design — a ConditionalReadOnlyFieldPanel. Never type into it._
+
+### Topics — \`topics\` [TYPE] — page not approved
+
+_topicTag is unmapped metadata — the stored values are Agency labels, not Topic chooser references._
+
+### Promote → For search engines — \`promote\` [TYPE] — page not approved
+
+_The slug is required and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
+
+**Slug (\`slug\`):**
+
+sf.gov/departments--healthy-housing-and-vector-control
+
+**Title tag (\`seo_title\`):**
+
+Healthy Housing and Vector Control | SF.gov
+
+**Meta description (\`search_description\`):**
+
+Report pest, vector, and housing health problems, get tenant help, and find owner resources from Healthy Housing and Vector Control.
 "
 `;
 
@@ -2802,10 +3026,10 @@ It may take us a few weekdays to get back to you.
 
 _This block publishes the destination page’s title and a link, and nothing else. Choose the page and type no description._
 
-1. Choose page: "What happens after you report a housing or pest problem" (\`afterReport\` → /sf.gov/information/what-happens-after-you-report-housing-pest-problem)
-2. Choose page: "Tenant rights when reporting housing conditions" (\`tenantRights\` → /sf.gov/information/tenant-rights-and-reporting-housing-conditions)
-3. Choose page: "Learn what Healthy Housing and Vector Control can inspect" (\`scopeInfo\` → /sf.gov/information/learn-what-hhvc-can-inspect)
-4. Choose page: "Get rid of cockroaches without heavy pesticides" (\`cockroachesPrevention\` → /sf.gov/information/get-rid-of-cockroaches-without-heavy-pesticides)
+1. Choose page: "What happens after you report a housing or pest problem" (\`afterReport\` → /sf.gov/what-happens-after-you-report-housing-pest-problem)
+2. Choose page: "Tenant rights when reporting housing conditions" (\`tenantRights\` → /sf.gov/tenant-rights-and-reporting-housing-conditions)
+3. Choose page: "Learn what Healthy Housing and Vector Control can inspect" (\`scopeInfo\` → /sf.gov/learn-what-hhvc-can-inspect)
+4. Choose page: "Get rid of cockroaches without heavy pesticides" (\`cockroachesPrevention\` → /sf.gov/get-rid-of-cockroaches-without-heavy-pesticides)
 
 ### Contact us — \`get_help\` [TYPE] — page not approved
 
@@ -2861,7 +3085,7 @@ exports[`transcript Markdown, every corpus page > inspectionsAnnual 1`] = `
 
 **Karl path:** New: Report → Content
 **Decision:** no review recorded
-**Page key:** \`inspectionsAnnual\` · **Slug:** \`sf.gov/report/healthy-housing-inspections-annual-summary\` · **Type:** Report
+**Page key:** \`inspectionsAnnual\` · **Slug:** \`sf.gov/healthy-housing-inspections-annual-summary\` · **Type:** Report
 
 **NOT APPROVED — do not publish from this transcript.** Approval in this tool is per page, not per field, so nothing below is signed off.
 
@@ -2990,7 +3214,7 @@ _The slug is required and lives on the Promote tab, so a page cannot be saved fr
 
 **Slug (\`slug\`):**
 
-sf.gov/report/healthy-housing-inspections-annual-summary
+sf.gov/healthy-housing-inspections-annual-summary
 
 **Title tag (\`seo_title\`):**
 
@@ -3063,7 +3287,7 @@ Open the lookup tool
 
 Select your neighborhood to see the assigned inspector and their contact information.
 
-- [Healthy Housing and Vector Control](pestsTopic)
+- [Healthy Housing and Vector Control](hhvcAgency)
 
 **Section 1 — Section specifics → Button link → Link text:**
 
@@ -3247,7 +3471,7 @@ Who can request a session
 
 **Text:**
 
-Sessions are for adult residents and community members. [Healthy Housing and Vector Control](pestsTopic) can help you choose the right format for your group size and space.
+Sessions are for adult residents and community members. [Healthy Housing and Vector Control](hhvcAgency) can help you choose the right format for your group size and space.
 
 - Tenant associations and resident councils
 - Community centers, senior centers, and nonprofits
@@ -3301,7 +3525,7 @@ See [Integrated pest management for property owners and managers](ownerGuidance)
 
 _This block publishes the destination page’s title and a link, and nothing else. Choose the page and type no description._
 
-1. Choose page: "Integrated pest management for property owners and managers" (\`ownerGuidance\` → /sf.gov/information/integrated-pest-management-for-property-owners-and-managers)
+1. Choose page: "Integrated pest management for property owners and managers" (\`ownerGuidance\` → /sf.gov/integrated-pest-management-for-property-owners-and-managers)
 2. Choose page: "Free mosquito education workshop" (\`mosquitoWorkshop\` → /sf.gov/mosquito-education-workshop)
 3. Choose page: "Report rats or mice" (\`rodentsReport\` → /sf.gov/report-rats-or-mice)
 
@@ -3344,7 +3568,7 @@ exports[`transcript Markdown, every corpus page > languageGuides 1`] = `
 
 **Karl path:** New: Resource Collection → Content
 **Decision:** no review recorded
-**Page key:** \`languageGuides\` · **Slug:** \`sf.gov/resource/guides-in-other-languages\` · **Type:** Resource Collection
+**Page key:** \`languageGuides\` · **Slug:** \`sf.gov/guides-in-other-languages\` · **Type:** Resource Collection
 
 **NOT APPROVED — do not publish from this transcript.** Approval in this tool is per page, not per field, so nothing below is signed off.
 
@@ -3447,8 +3671,8 @@ _This block publishes the destination page’s title and a link, and nothing els
 Related pages
 
 1. Choose page: "Healthy housing conditions" (\`healthyHousingTopic\` → /sf.gov/topics--healthy-housing-conditions)
-2. Choose page: "Learn what Healthy Housing and Vector Control can inspect" (\`scopeInfo\` → /sf.gov/information/learn-what-hhvc-can-inspect)
-3. Choose page: "Report a pest problem, start to finish" (\`stepPestReport\` → /sf.gov/step-by-step/report-a-pest-problem)
+2. Choose page: "Learn what Healthy Housing and Vector Control can inspect" (\`scopeInfo\` → /sf.gov/learn-what-hhvc-can-inspect)
+3. Choose page: "Report a pest problem, start to finish" (\`stepPestReport\` → /sf.gov/report-a-pest-problem)
 
 ### Topics — \`topics\` [TYPE] — page not approved
 
@@ -3467,7 +3691,7 @@ _The slug is required and lives on the Promote tab, so a page cannot be saved fr
 
 **Slug (\`slug\`):**
 
-sf.gov/resource/guides-in-other-languages
+sf.gov/guides-in-other-languages
 
 **Title tag (\`seo_title\`):**
 
@@ -3637,10 +3861,10 @@ It may take us a few weekdays to get back to you.
 
 _This block publishes the destination page’s title and a link, and nothing else. Choose the page and type no description._
 
-1. Choose page: "What happens after you report a housing or pest problem" (\`afterReport\` → /sf.gov/information/what-happens-after-you-report-housing-pest-problem)
-2. Choose page: "Tenant rights when reporting housing conditions" (\`tenantRights\` → /sf.gov/information/tenant-rights-and-reporting-housing-conditions)
-3. Choose page: "Learn what Healthy Housing and Vector Control can inspect" (\`scopeInfo\` → /sf.gov/information/learn-what-hhvc-can-inspect)
-4. Choose page: "Reduce moisture and mold in your home" (\`reduceMoisture\` → /sf.gov/information/reduce-moisture-and-mold-in-your-home)
+1. Choose page: "What happens after you report a housing or pest problem" (\`afterReport\` → /sf.gov/what-happens-after-you-report-housing-pest-problem)
+2. Choose page: "Tenant rights when reporting housing conditions" (\`tenantRights\` → /sf.gov/tenant-rights-and-reporting-housing-conditions)
+3. Choose page: "Learn what Healthy Housing and Vector Control can inspect" (\`scopeInfo\` → /sf.gov/learn-what-hhvc-can-inspect)
+4. Choose page: "Reduce moisture and mold in your home" (\`reduceMoisture\` → /sf.gov/reduce-moisture-and-mold-in-your-home)
 
 ### Contact us — \`get_help\` [TYPE] — page not approved
 
@@ -3922,9 +4146,9 @@ It may take us a few weekdays to get back to you.
 _This block publishes the destination page’s title and a link, and nothing else. Choose the page and type no description._
 
 1. Choose page: "Mosquito Control Program" (\`mosquitoControl\` → /sf.gov/mosquito-control-program)
-2. Choose page: "What happens after you report a housing or pest problem" (\`afterReport\` → /sf.gov/information/what-happens-after-you-report-housing-pest-problem)
+2. Choose page: "What happens after you report a housing or pest problem" (\`afterReport\` → /sf.gov/what-happens-after-you-report-housing-pest-problem)
 3. Choose page: "Free mosquito education workshop" (\`mosquitoWorkshop\` → /sf.gov/mosquito-education-workshop)
-4. Choose page: "Learn what Healthy Housing and Vector Control can inspect" (\`scopeInfo\` → /sf.gov/information/learn-what-hhvc-can-inspect)
+4. Choose page: "Learn what Healthy Housing and Vector Control can inspect" (\`scopeInfo\` → /sf.gov/learn-what-hhvc-can-inspect)
 
 ### Contact us — \`get_help\` [TYPE] — page not approved
 
@@ -4106,7 +4330,7 @@ Who can request a workshop
 
 **Text:**
 
-Workshops are for elementary and middle school students. [Healthy Housing and Vector Control](pestsTopic) can help you choose the right station setup for your group size and space.
+Workshops are for elementary and middle school students. [Healthy Housing and Vector Control](hhvcAgency) can help you choose the right station setup for your group size and space.
 
 - Public and private schools
 - Summer camps and after-school programs
@@ -4199,7 +4423,7 @@ exports[`transcript Markdown, every corpus page > ownerGuidance 1`] = `
 
 **Karl path:** New: Information → Content
 **Decision:** no review recorded
-**Page key:** \`ownerGuidance\` · **Slug:** \`sf.gov/information/integrated-pest-management-for-property-owners-and-managers\` · **Type:** Information
+**Page key:** \`ownerGuidance\` · **Slug:** \`sf.gov/integrated-pest-management-for-property-owners-and-managers\` · **Type:** Information
 
 **NOT APPROVED — do not publish from this transcript.** Approval in this tool is per page, not per field, so nothing below is signed off.
 
@@ -4452,7 +4676,7 @@ _topicTag is unmapped metadata — the stored values are Agency labels, not Topi
 _This block publishes the destination page’s title and a link, and nothing else. Choose the page and type no description._
 
 1. Choose page: "Report rats or mice" (\`rodentsReport\` → /sf.gov/report-rats-or-mice)
-2. Choose page: "Learn what Healthy Housing and Vector Control can inspect" (\`scopeInfo\` → /sf.gov/information/learn-what-hhvc-can-inspect)
+2. Choose page: "Learn what Healthy Housing and Vector Control can inspect" (\`scopeInfo\` → /sf.gov/learn-what-hhvc-can-inspect)
 
 ### Promote → For search engines — \`promote\` [TYPE] — page not approved
 
@@ -4460,7 +4684,7 @@ _The slug is required and lives on the Promote tab, so a page cannot be saved fr
 
 **Slug (\`slug\`):**
 
-sf.gov/information/integrated-pest-management-for-property-owners-and-managers
+sf.gov/integrated-pest-management-for-property-owners-and-managers
 
 **Title tag (\`seo_title\`):**
 
@@ -4521,10 +4745,10 @@ _This block publishes the destination page’s title and a link, and nothing els
 
 Owner obligations
 
-1. Choose page: "Article 11 compliance for property owners" (\`article11Compliance\` → /sf.gov/information--article-11-compliance-for-property-owners)
+1. Choose page: "Article 11 compliance for property owners" (\`article11Compliance\` → /sf.gov/article-11-compliance-for-property-owners)
 2. Choose page: "Pay your annual Healthy Housing fee for apartment buildings" (\`payFee\` → /sf.gov/pay-your-annual-healthy-housing-fee-apartment-buildings)
-3. Choose page: "Correct a violation and close your case" (\`stepCorrectViolation\` → /sf.gov/step-by-step/correct-a-violation-and-close-your-case)
-4. Choose page: "Integrated pest management for property owners and managers" (\`ownerGuidance\` → /sf.gov/information/integrated-pest-management-for-property-owners-and-managers)
+3. Choose page: "Correct a violation and close your case" (\`stepCorrectViolation\` → /sf.gov/correct-a-violation-and-close-your-case)
+4. Choose page: "Integrated pest management for property owners and managers" (\`ownerGuidance\` → /sf.gov/integrated-pest-management-for-property-owners-and-managers)
 5. Choose page: "Find complaints and inspection records" (\`findRecords\` → /sf.gov/find-complaints-and-inspection-records)
 
 ### Body — \`body\` [TYPE] — page not approved
@@ -4545,8 +4769,8 @@ _This block publishes the destination page’s title and a link, and nothing els
 
 Related pages
 
-1. Choose page: "Healthy Housing and Vector Control" (\`pestsTopic\` → /sf.gov/departments--healthy-housing-and-vector-control)
-2. Choose page: "What happens after you report a housing or pest problem" (\`afterReport\` → /sf.gov/information/what-happens-after-you-report-housing-pest-problem)
+1. Choose page: "Healthy Housing and Vector Control" (\`hhvcAgency\` → /sf.gov/departments--healthy-housing-and-vector-control)
+2. Choose page: "What happens after you report a housing or pest problem" (\`afterReport\` → /sf.gov/what-happens-after-you-report-housing-pest-problem)
 
 ### Topics — \`topics\` [TYPE] — page not approved
 
@@ -4689,7 +4913,7 @@ _This block publishes the destination page’s title and a link, and nothing els
 
 1. Choose page: "Pay your annual Healthy Housing fee for apartment buildings" (\`payFee\` → /sf.gov/pay-your-annual-healthy-housing-fee-apartment-buildings)
 2. Choose page: "Question a Notice of Violation" (\`appealNotice\` → /sf.gov/question-notice-of-violation)
-3. Choose page: "Article 11 compliance for property owners" (\`article11Compliance\` → /sf.gov/information--article-11-compliance-for-property-owners)
+3. Choose page: "Article 11 compliance for property owners" (\`article11Compliance\` → /sf.gov/article-11-compliance-for-property-owners)
 
 ### Partner agencies — \`partner_agencies\` [CHOOSE] — page not approved
 
@@ -4914,7 +5138,7 @@ exports[`transcript Markdown, every corpus page > pestTreatmentInfo 1`] = `
 
 **Karl path:** New: Information → Content
 **Decision:** no review recorded
-**Page key:** \`pestTreatmentInfo\` · **Slug:** \`sf.gov/information/what-to-expect-when-your-building-is-treated-for-pests\` · **Type:** Information
+**Page key:** \`pestTreatmentInfo\` · **Slug:** \`sf.gov/what-to-expect-when-your-building-is-treated-for-pests\` · **Type:** Information
 
 **NOT APPROVED — do not publish from this transcript.** Approval in this tool is per page, not per field, so nothing below is signed off.
 
@@ -5077,10 +5301,10 @@ _topicTag is unmapped metadata — the stored values are Agency labels, not Topi
 
 _This block publishes the destination page’s title and a link, and nothing else. Choose the page and type no description._
 
-1. Choose page: "Bed bugs: prevent them, find them, and get ready for treatment" (\`bedBugsInfo\` → /sf.gov/information/bed-bugs-prevent-find-and-prepare-for-treatment)
-2. Choose page: "Get rid of cockroaches without heavy pesticides" (\`cockroachesPrevention\` → /sf.gov/information/get-rid-of-cockroaches-without-heavy-pesticides)
-3. Choose page: "Keep rats and mice out of your home" (\`rodentsPrevention\` → /sf.gov/information/keep-rats-and-mice-out-of-your-home)
-4. Choose page: "Integrated pest management for property owners and managers" (\`ownerGuidance\` → /sf.gov/information/integrated-pest-management-for-property-owners-and-managers)
+1. Choose page: "Bed bugs: prevent them, find them, and get ready for treatment" (\`bedBugsInfo\` → /sf.gov/bed-bugs-prevent-find-and-prepare-for-treatment)
+2. Choose page: "Get rid of cockroaches without heavy pesticides" (\`cockroachesPrevention\` → /sf.gov/get-rid-of-cockroaches-without-heavy-pesticides)
+3. Choose page: "Keep rats and mice out of your home" (\`rodentsPrevention\` → /sf.gov/keep-rats-and-mice-out-of-your-home)
+4. Choose page: "Integrated pest management for property owners and managers" (\`ownerGuidance\` → /sf.gov/integrated-pest-management-for-property-owners-and-managers)
 
 ### Promote → For search engines — \`promote\` [TYPE] — page not approved
 
@@ -5088,7 +5312,7 @@ _The slug is required and lives on the Promote tab, so a page cannot be saved fr
 
 **Slug (\`slug\`):**
 
-sf.gov/information/what-to-expect-when-your-building-is-treated-for-pests
+sf.gov/what-to-expect-when-your-building-is-treated-for-pests
 
 **Title tag (\`seo_title\`):**
 
@@ -5097,230 +5321,6 @@ When your building is treated for pests | SF.gov
 **Meta description (\`search_description\`):**
 
 What San Francisco tenants and owners each need to do before, during, and after a pest control treatment.
-"
-`;
-
-exports[`transcript Markdown, every corpus page > pestsTopic 1`] = `
-"# Healthy Housing and Vector Control — Karl transcript
-
-**Karl path:** New: Agency → Content
-**Decision:** no review recorded
-**Page key:** \`pestsTopic\` · **Slug:** \`sf.gov/departments--healthy-housing-and-vector-control\` · **Type:** Agency
-
-**NOT APPROVED — do not publish from this transcript.** Approval in this tool is per page, not per field, so nothing below is signed off.
-
-> Every keystroke below is yours to make. This file is an export, not an approval, and nothing here has been written to Karl.
-
-### Title — \`title\` [TYPE] — page not approved
-
-**Title:**
-
-Healthy Housing and Vector Control
-
-### Description — \`description\` [TYPE] — page not approved
-
-**Description:**
-
-Report a housing health issue, get help with pests, or find the right next step for your building.
-
-### Section title 1 — \`services_title\` [TYPE] — page not approved
-
-_Required, and the Help Center is wrong that it defaults to blank — the form pre-fills "Services" and refuses an empty value._
-
-**Section title 1:**
-
-Services
-
-### Subsection — \`services\` [TYPE] — page not approved
-
-_This block publishes the destination page’s title and its summary. Choose the page and type no description — anything typed here cannot appear._
-
-**Subsection — Title:**
-
-Get help with pests, mold, or trash
-
-**External link 1 — Title:**
-
-Get help with pests, mold, or trash through 311
-
-**External link 1 — URL:**
-
-https://www.sf.gov/topics--311-online-services
-
-**External link 1 — Description:**
-
-Start a City service request when you are not sure which Healthy Housing and Vector Control report fits.
-
-1. Choose page: "Report rats or mice" (\`rodentsReport\` → /sf.gov/report-rats-or-mice)
-2. Choose page: "Report animal waste on a property" (\`animalWasteReport\` → /sf.gov/report-animal-waste-on-property)
-3. Choose page: "Report bed bugs" (\`bedBugReport\` → /sf.gov/report-bed-bugs)
-4. Choose page: "Report cockroaches or other insects" (\`insectsReport\` → /sf.gov/report-cockroaches-or-other-insects)
-5. Choose page: "Report mosquitoes or standing water" (\`mosquitoReport\` → /sf.gov/report-mosquitoes-or-standing-water)
-6. Choose page: "Report pigeon droppings, nesting, or feeding" (\`pigeonReport\` → /sf.gov/report-pigeon-droppings-nesting-or-feeding)
-7. Choose page: "Report a sewage leak or backup" (\`sewageReport\` → /sf.gov/report-sewage-leak-or-backup)
-8. Choose page: "Report mold" (\`moldReport\` → /sf.gov/report-mold)
-9. Choose page: "Report garbage, clutter, or overgrown plants" (\`garbageReport\` → /sf.gov/report-garbage-clutter-or-overgrown-plants)
-10. Choose page: "Healthy housing conditions" (\`healthyHousingTopic\` → /sf.gov/topics--healthy-housing-conditions)
-11. Choose page: "Learn what Healthy Housing and Vector Control can inspect" (\`scopeInfo\` → /sf.gov/information/learn-what-hhvc-can-inspect)
-12. Choose page: "Guides in other languages" (\`languageGuides\` → /sf.gov/resource/guides-in-other-languages)
-
-### Section title 2 — \`resources_title\` [TYPE] — page not approved
-
-_Required, same as Section title 1. An editor may rename it but not empty it._
-
-**Section title 2:**
-
-Resources
-
-### Subsection — \`resources\` [CHOOSE] — page not approved
-
-_This block publishes the destination page’s title and its summary. Choose the page and type no description — anything typed here cannot appear._
-
-**Subsection — Title:**
-
-If you rent
-
-1. Choose page: "Tenant rights when reporting housing conditions" (\`tenantRights\` → /sf.gov/information/tenant-rights-and-reporting-housing-conditions)
-2. Choose page: "What happens after you report a housing or pest problem" (\`afterReport\` → /sf.gov/information/what-happens-after-you-report-housing-pest-problem)
-3. Choose page: "Correct a violation and close your case" (\`stepCorrectViolation\` → /sf.gov/step-by-step/correct-a-violation-and-close-your-case)
-
-### Subsection — \`resources\` [CHOOSE] — page not approved
-
-_This block publishes the destination page’s title and its summary. Choose the page and type no description — anything typed here cannot appear._
-
-**Subsection — Title:**
-
-If you own or manage a building
-
-1. Choose page: "Property owner responsibilities" (\`ownerHub\` → /sf.gov/property-owner-responsibilities-hhvc)
-2. Choose page: "Integrated pest management for property owners and managers" (\`ownerGuidance\` → /sf.gov/information/integrated-pest-management-for-property-owners-and-managers)
-3. Choose page: "Pay your annual Healthy Housing fee for apartment buildings" (\`payFee\` → /sf.gov/pay-your-annual-healthy-housing-fee-apartment-buildings)
-
-### Subsection — \`resources\` [CHOOSE] — page not approved
-
-_This block publishes the destination page’s title and its summary. Choose the page and type no description — anything typed here cannot appear._
-
-**Subsection — Title:**
-
-Look up records and rules
-
-**External link 3 — Title:**
-
-Health Code Article 1: Animals
-
-**External link 3 — URL:**
-
-https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_health/0-0-0-12
-
-**External link 3 — Description:**
-
-Read the City rules about keeping and feeding animals.
-
-**External link 4 — Title:**
-
-Health Code Article 2: Communicable diseases
-
-**External link 4 — URL:**
-
-https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_health/0-0-0-59718
-
-**External link 4 — Description:**
-
-Read the City rules on communicable-disease prevention and rodent control.
-
-1. Choose page: "Find complaints and inspection records" (\`findRecords\` → /sf.gov/find-complaints-and-inspection-records)
-2. Choose page: "Health Code Article 11 in plain language" (\`article11Guide\` → /sf.gov/report/health-code-article-11-plain-language)
-3. Choose page: "Make a public records request" (\`publicRecords\` → /sf.gov/make-public-records-request-environmental-health)
-
-### Subsection — \`resources\` [TYPE] — page not approved
-
-_This block publishes the destination page’s title and its summary. Choose the page and type no description — anything typed here cannot appear._
-
-**Subsection — Title:**
-
-Other City housing services
-
-**External link 1 — Title:**
-
-Healthy housing conditions
-
-**External link 1 — URL:**
-
-https://www.sf.gov/topics--healthy-housing-conditions
-
-**External link 1 — Description:**
-
-Find City services for lead safety and other healthy housing concerns outside HHVC.
-
-**External link 2 — Title:**
-
-Report a health nuisance or hazard
-
-**External link 2 — URL:**
-
-https://www.sf.gov/report-health-nuisance-or-hazards
-
-**External link 2 — Description:**
-
-Use the Citywide 311 service for lead, water, food, pesticide, or business hygiene concerns.
-
-**External link 3 — Title:**
-
-Report a residential building concern
-
-**External link 3 — URL:**
-
-https://www.sf.gov/report-residential-building-concern
-
-**External link 3 — Description:**
-
-Report problems with a building or living conditions in a residential building or single room occupancy (SRO) hotel.
-
-### About — \`about_description\` [TYPE] — page not approved
-
-**Title:**
-
-About Healthy Housing and Vector Control
-
-**Text:**
-
-Healthy Housing and Vector Control is part of Environmental Health at the San Francisco Department of Public Health. We address pests, vectors, garbage, filth, animal waste, overgrown vegetation, and mold from humidity or condensation. Health Code Article 11 sets the rules for this work.
-
-Lead safety, water service, noise, asbestos, and structural construction concerns may be handled by another City program.
-
-- [About Healthy Housing and Vector Control](aboutHhvcTeam)
-
-**Links in this text — recreate each with the Link tool, do not paste them:**
-
-- "About Healthy Housing and Vector Control" → Internal link → “About Healthy Housing and Vector Control”
-
-### Public records — \`public_records\` [FLAG] — page not approved
-
-_Required panel with no mockup source: the asterisk marks a required StreamField that renders no input until a block is added._
-
-### Redirect this page to — \`agency_redirect\` [TYPE] — page not approved
-
-_Disabled by design — a ConditionalReadOnlyFieldPanel. Never type into it._
-
-### Topics — \`topics\` [TYPE] — page not approved
-
-_topicTag is unmapped metadata — the stored values are Agency labels, not Topic chooser references._
-
-### Promote → For search engines — \`promote\` [TYPE] — page not approved
-
-_The slug is required and lives on the Promote tab, so a page cannot be saved from the Content tab alone._
-
-**Slug (\`slug\`):**
-
-sf.gov/departments--healthy-housing-and-vector-control
-
-**Title tag (\`seo_title\`):**
-
-Healthy Housing and Vector Control | SF.gov
-
-**Meta description (\`search_description\`):**
-
-Report pest, vector, and housing health problems, get tenant help, and find owner resources from Healthy Housing and Vector Control.
 "
 `;
 
@@ -5463,10 +5463,10 @@ It may take us a few weekdays to get back to you.
 
 _This block publishes the destination page’s title and a link, and nothing else. Choose the page and type no description._
 
-1. Choose page: "What happens after you report a housing or pest problem" (\`afterReport\` → /sf.gov/information/what-happens-after-you-report-housing-pest-problem)
+1. Choose page: "What happens after you report a housing or pest problem" (\`afterReport\` → /sf.gov/what-happens-after-you-report-housing-pest-problem)
 2. Choose page: "Report animal waste on a property" (\`animalWasteReport\` → /sf.gov/report-animal-waste-on-property)
-3. Choose page: "Tenant rights when reporting housing conditions" (\`tenantRights\` → /sf.gov/information/tenant-rights-and-reporting-housing-conditions)
-4. Choose page: "Learn what Healthy Housing and Vector Control can inspect" (\`scopeInfo\` → /sf.gov/information/learn-what-hhvc-can-inspect)
+3. Choose page: "Tenant rights when reporting housing conditions" (\`tenantRights\` → /sf.gov/tenant-rights-and-reporting-housing-conditions)
+4. Choose page: "Learn what Healthy Housing and Vector Control can inspect" (\`scopeInfo\` → /sf.gov/learn-what-hhvc-can-inspect)
 
 ### Contact us — \`get_help\` [TYPE] — page not approved
 
@@ -5804,7 +5804,7 @@ _A page chooser restricted to Agency pages. These entries name real SF.gov depar
 
 _This block publishes the destination page’s title and a link, and nothing else. Choose the page and type no description._
 
-1. Choose page: "Integrated pest management for property owners and managers" (\`ownerGuidance\` → /sf.gov/information/integrated-pest-management-for-property-owners-and-managers)
+1. Choose page: "Integrated pest management for property owners and managers" (\`ownerGuidance\` → /sf.gov/integrated-pest-management-for-property-owners-and-managers)
 2. Choose page: "Free IPM education workshop" (\`ipmEducation\` → /sf.gov/integrated-pest-management-education)
 3. Choose page: "Healthy housing conditions" (\`healthyHousingTopic\` → /sf.gov/topics--healthy-housing-conditions)
 
@@ -5831,7 +5831,7 @@ exports[`transcript Markdown, every corpus page > reduceMoisture 1`] = `
 
 **Karl path:** New: Information → Content
 **Decision:** no review recorded
-**Page key:** \`reduceMoisture\` · **Slug:** \`sf.gov/information/reduce-moisture-and-mold-in-your-home\` · **Type:** Information
+**Page key:** \`reduceMoisture\` · **Slug:** \`sf.gov/reduce-moisture-and-mold-in-your-home\` · **Type:** Information
 
 **NOT APPROVED — do not publish from this transcript.** Approval in this tool is per page, not per field, so nothing below is signed off.
 
@@ -6011,7 +6011,7 @@ _topicTag is unmapped metadata — the stored values are Agency labels, not Topi
 _This block publishes the destination page’s title and a link, and nothing else. Choose the page and type no description._
 
 1. Choose page: "Report mold" (\`moldReport\` → /sf.gov/report-mold)
-2. Choose page: "Tenant rights when reporting housing conditions" (\`tenantRights\` → /sf.gov/information/tenant-rights-and-reporting-housing-conditions)
+2. Choose page: "Tenant rights when reporting housing conditions" (\`tenantRights\` → /sf.gov/tenant-rights-and-reporting-housing-conditions)
 
 ### Promote → For search engines — \`promote\` [TYPE] — page not approved
 
@@ -6019,7 +6019,7 @@ _The slug is required and lives on the Promote tab, so a page cannot be saved fr
 
 **Slug (\`slug\`):**
 
-sf.gov/information/reduce-moisture-and-mold-in-your-home
+sf.gov/reduce-moisture-and-mold-in-your-home
 
 **Title tag (\`seo_title\`):**
 
@@ -6036,7 +6036,7 @@ exports[`transcript Markdown, every corpus page > rodentsPrevention 1`] = `
 
 **Karl path:** New: Information → Content
 **Decision:** no review recorded
-**Page key:** \`rodentsPrevention\` · **Slug:** \`sf.gov/information/keep-rats-and-mice-out-of-your-home\` · **Type:** Information
+**Page key:** \`rodentsPrevention\` · **Slug:** \`sf.gov/keep-rats-and-mice-out-of-your-home\` · **Type:** Information
 
 **NOT APPROVED — do not publish from this transcript.** Approval in this tool is per page, not per field, so nothing below is signed off.
 
@@ -6235,8 +6235,8 @@ _This block publishes the destination page’s title and a link, and nothing els
 
 1. Choose page: "Report rats or mice" (\`rodentsReport\` → /sf.gov/report-rats-or-mice)
 2. Choose page: "Free IPM education workshop" (\`ipmEducation\` → /sf.gov/integrated-pest-management-education)
-3. Choose page: "Tenant rights when reporting housing conditions" (\`tenantRights\` → /sf.gov/information/tenant-rights-and-reporting-housing-conditions)
-4. Choose page: "Integrated pest management for property owners and managers" (\`ownerGuidance\` → /sf.gov/information/integrated-pest-management-for-property-owners-and-managers)
+3. Choose page: "Tenant rights when reporting housing conditions" (\`tenantRights\` → /sf.gov/tenant-rights-and-reporting-housing-conditions)
+4. Choose page: "Integrated pest management for property owners and managers" (\`ownerGuidance\` → /sf.gov/integrated-pest-management-for-property-owners-and-managers)
 
 ### Promote → For search engines — \`promote\` [TYPE] — page not approved
 
@@ -6244,7 +6244,7 @@ _The slug is required and lives on the Promote tab, so a page cannot be saved fr
 
 **Slug (\`slug\`):**
 
-sf.gov/information/keep-rats-and-mice-out-of-your-home
+sf.gov/keep-rats-and-mice-out-of-your-home
 
 **Title tag (\`seo_title\`):**
 
@@ -6395,12 +6395,12 @@ It may take us a few weekdays to get back to you.
 
 _This block publishes the destination page’s title and a link, and nothing else. Choose the page and type no description._
 
-1. Choose page: "What happens after you report a housing or pest problem" (\`afterReport\` → /sf.gov/information/what-happens-after-you-report-housing-pest-problem)
-2. Choose page: "Tenant rights when reporting housing conditions" (\`tenantRights\` → /sf.gov/information/tenant-rights-and-reporting-housing-conditions)
+1. Choose page: "What happens after you report a housing or pest problem" (\`afterReport\` → /sf.gov/what-happens-after-you-report-housing-pest-problem)
+2. Choose page: "Tenant rights when reporting housing conditions" (\`tenantRights\` → /sf.gov/tenant-rights-and-reporting-housing-conditions)
 3. Choose page: "Report garbage, clutter, or overgrown plants" (\`garbageReport\` → /sf.gov/report-garbage-clutter-or-overgrown-plants)
-4. Choose page: "Learn what Healthy Housing and Vector Control can inspect" (\`scopeInfo\` → /sf.gov/information/learn-what-hhvc-can-inspect)
+4. Choose page: "Learn what Healthy Housing and Vector Control can inspect" (\`scopeInfo\` → /sf.gov/learn-what-hhvc-can-inspect)
 5. Choose page: "Rat-free blocks" (\`ratFreeBlocks\` → /sf.gov/rat-free-blocks)
-6. Choose page: "Keep rats and mice out of your home" (\`rodentsPrevention\` → /sf.gov/information/keep-rats-and-mice-out-of-your-home)
+6. Choose page: "Keep rats and mice out of your home" (\`rodentsPrevention\` → /sf.gov/keep-rats-and-mice-out-of-your-home)
 
 ### Contact us — \`get_help\` [TYPE] — page not approved
 
@@ -6456,7 +6456,7 @@ exports[`transcript Markdown, every corpus page > scopeInfo 1`] = `
 
 **Karl path:** New: Information → Content
 **Decision:** no review recorded
-**Page key:** \`scopeInfo\` · **Slug:** \`sf.gov/information/learn-what-hhvc-can-inspect\` · **Type:** Information
+**Page key:** \`scopeInfo\` · **Slug:** \`sf.gov/learn-what-hhvc-can-inspect\` · **Type:** Information
 
 **NOT APPROVED — do not publish from this transcript.** Approval in this tool is per page, not per field, so nothing below is signed off.
 
@@ -6582,7 +6582,7 @@ Other places to report or learn more
 
 - **Dead birds:** [Report a dead bird to the State West Nile virus program](https://westnile.ca.gov/report)
 - **Health Code Article 11:** [Read Article 11 in plain language](article11Guide)
-- **Every report in one place:** [Healthy Housing and Vector Control](pestsTopic)
+- **Every report in one place:** [Healthy Housing and Vector Control](hhvcAgency)
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
@@ -6634,8 +6634,8 @@ _topicTag is unmapped metadata — the stored values are Agency labels, not Topi
 
 _This block publishes the destination page’s title and a link, and nothing else. Choose the page and type no description._
 
-1. Choose page: "What happens after you report a housing or pest problem" (\`afterReport\` → /sf.gov/information/what-happens-after-you-report-housing-pest-problem)
-2. Choose page: "Tenant rights when reporting housing conditions" (\`tenantRights\` → /sf.gov/information/tenant-rights-and-reporting-housing-conditions)
+1. Choose page: "What happens after you report a housing or pest problem" (\`afterReport\` → /sf.gov/what-happens-after-you-report-housing-pest-problem)
+2. Choose page: "Tenant rights when reporting housing conditions" (\`tenantRights\` → /sf.gov/tenant-rights-and-reporting-housing-conditions)
 
 ### Promote → For search engines — \`promote\` [TYPE] — page not approved
 
@@ -6643,7 +6643,7 @@ _The slug is required and lives on the Promote tab, so a page cannot be saved fr
 
 **Slug (\`slug\`):**
 
-sf.gov/information/learn-what-hhvc-can-inspect
+sf.gov/learn-what-hhvc-can-inspect
 
 **Title tag (\`seo_title\`):**
 
@@ -6792,9 +6792,9 @@ While you wait: tips to stay safe
 
 _This block publishes the destination page’s title and a link, and nothing else. Choose the page and type no description._
 
-1. Choose page: "What happens after you report a housing or pest problem" (\`afterReport\` → /sf.gov/information/what-happens-after-you-report-housing-pest-problem)
-2. Choose page: "Tenant rights when reporting housing conditions" (\`tenantRights\` → /sf.gov/information/tenant-rights-and-reporting-housing-conditions)
-3. Choose page: "Learn what Healthy Housing and Vector Control can inspect" (\`scopeInfo\` → /sf.gov/information/learn-what-hhvc-can-inspect)
+1. Choose page: "What happens after you report a housing or pest problem" (\`afterReport\` → /sf.gov/what-happens-after-you-report-housing-pest-problem)
+2. Choose page: "Tenant rights when reporting housing conditions" (\`tenantRights\` → /sf.gov/tenant-rights-and-reporting-housing-conditions)
+3. Choose page: "Learn what Healthy Housing and Vector Control can inspect" (\`scopeInfo\` → /sf.gov/learn-what-hhvc-can-inspect)
 
 ### Contact us — \`get_help\` [TYPE] — page not approved
 
@@ -6850,7 +6850,7 @@ exports[`transcript Markdown, every corpus page > stepCorrectViolation 1`] = `
 
 **Karl path:** New: Step by step → Content
 **Decision:** no review recorded
-**Page key:** \`stepCorrectViolation\` · **Slug:** \`sf.gov/step-by-step/correct-a-violation-and-close-your-case\` · **Type:** Step by step
+**Page key:** \`stepCorrectViolation\` · **Slug:** \`sf.gov/correct-a-violation-and-close-your-case\` · **Type:** Step by step
 
 **NOT APPROVED — do not publish from this transcript.** Approval in this tool is per page, not per field, so nothing below is signed off.
 
@@ -7019,7 +7019,7 @@ _The slug is required and lives on the Promote tab, so a page cannot be saved fr
 
 **Slug (\`slug\`):**
 
-sf.gov/step-by-step/correct-a-violation-and-close-your-case
+sf.gov/correct-a-violation-and-close-your-case
 
 **Title tag (\`seo_title\`):**
 
@@ -7036,7 +7036,7 @@ exports[`transcript Markdown, every corpus page > stepPestReport 1`] = `
 
 **Karl path:** New: Step by step → Content
 **Decision:** no review recorded
-**Page key:** \`stepPestReport\` · **Slug:** \`sf.gov/step-by-step/report-a-pest-problem\` · **Type:** Step by step
+**Page key:** \`stepPestReport\` · **Slug:** \`sf.gov/report-a-pest-problem\` · **Type:** Step by step
 
 **NOT APPROVED — do not publish from this transcript.** Approval in this tool is per page, not per field, so nothing below is signed off.
 
@@ -7203,7 +7203,7 @@ _The slug is required and lives on the Promote tab, so a page cannot be saved fr
 
 **Slug (\`slug\`):**
 
-sf.gov/step-by-step/report-a-pest-problem
+sf.gov/report-a-pest-problem
 
 **Title tag (\`seo_title\`):**
 
@@ -7220,7 +7220,7 @@ exports[`transcript Markdown, every corpus page > tenantNoticeSteps 1`] = `
 
 **Karl path:** New: Information → Content
 **Decision:** no review recorded
-**Page key:** \`tenantNoticeSteps\` · **Slug:** \`sf.gov/information/tenant-steps-after-notice-of-violation\` · **Type:** Information
+**Page key:** \`tenantNoticeSteps\` · **Slug:** \`sf.gov/tenant-steps-after-notice-of-violation\` · **Type:** Information
 
 **NOT APPROVED — do not publish from this transcript.** Approval in this tool is per page, not per field, so nothing below is signed off.
 
@@ -7312,8 +7312,8 @@ _topicTag is unmapped metadata — the stored values are Agency labels, not Topi
 
 _This block publishes the destination page’s title and a link, and nothing else. Choose the page and type no description._
 
-1. Choose page: "Tenant rights when reporting housing conditions" (\`tenantRights\` → /sf.gov/information/tenant-rights-and-reporting-housing-conditions)
-2. Choose page: "What happens after you report a housing or pest problem" (\`afterReport\` → /sf.gov/information/what-happens-after-you-report-housing-pest-problem)
+1. Choose page: "Tenant rights when reporting housing conditions" (\`tenantRights\` → /sf.gov/tenant-rights-and-reporting-housing-conditions)
+2. Choose page: "What happens after you report a housing or pest problem" (\`afterReport\` → /sf.gov/what-happens-after-you-report-housing-pest-problem)
 
 ### Promote → For search engines — \`promote\` [TYPE] — page not approved
 
@@ -7321,7 +7321,7 @@ _The slug is required and lives on the Promote tab, so a page cannot be saved fr
 
 **Slug (\`slug\`):**
 
-sf.gov/information/tenant-steps-after-notice-of-violation
+sf.gov/tenant-steps-after-notice-of-violation
 
 **Title tag (\`seo_title\`):**
 
@@ -7338,7 +7338,7 @@ exports[`transcript Markdown, every corpus page > tenantRights 1`] = `
 
 **Karl path:** New: Information → Content
 **Decision:** no review recorded
-**Page key:** \`tenantRights\` · **Slug:** \`sf.gov/information/tenant-rights-and-reporting-housing-conditions\` · **Type:** Information
+**Page key:** \`tenantRights\` · **Slug:** \`sf.gov/tenant-rights-and-reporting-housing-conditions\` · **Type:** Information
 
 **NOT APPROVED — do not publish from this transcript.** Approval in this tool is per page, not per field, so nothing below is signed off.
 
@@ -7468,8 +7468,8 @@ _topicTag is unmapped metadata — the stored values are Agency labels, not Topi
 
 _This block publishes the destination page’s title and a link, and nothing else. Choose the page and type no description._
 
-1. Choose page: "What happens after you report a housing or pest problem" (\`afterReport\` → /sf.gov/information/what-happens-after-you-report-housing-pest-problem)
-2. Choose page: "Learn what Healthy Housing and Vector Control can inspect" (\`scopeInfo\` → /sf.gov/information/learn-what-hhvc-can-inspect)
+1. Choose page: "What happens after you report a housing or pest problem" (\`afterReport\` → /sf.gov/what-happens-after-you-report-housing-pest-problem)
+2. Choose page: "Learn what Healthy Housing and Vector Control can inspect" (\`scopeInfo\` → /sf.gov/learn-what-hhvc-can-inspect)
 
 ### Promote → For search engines — \`promote\` [TYPE] — page not approved
 
@@ -7477,7 +7477,7 @@ _The slug is required and lives on the Promote tab, so a page cannot be saved fr
 
 **Slug (\`slug\`):**
 
-sf.gov/information/tenant-rights-and-reporting-housing-conditions
+sf.gov/tenant-rights-and-reporting-housing-conditions
 
 **Title tag (\`seo_title\`):**
 

@@ -74,7 +74,7 @@ export const ownerHub = {
 			cards: [
 				{
 					title: 'Healthy Housing and Vector Control',
-					target: 'pestsTopic',
+					target: 'hhvcAgency',
 					karl: 'SF.gov page link block within the "Related pages" Resource section (Body → Resources). No custom title/text field, so this card\'s `text` description has no home in Karl.'
 				},
 				{

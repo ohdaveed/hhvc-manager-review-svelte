@@ -6,8 +6,8 @@
  * `#lib/corpus/pageId` -- the `pages.path` / `pageStore.pages[].id` form that
  * `/review/[slug]` matches. They are NOT module filenames:
  * `src/lib/data/hhvc-inspection-scope.ts` has the slug
- * `sf.gov/information/learn-what-hhvc-can-inspect` and so appears here as
- * `information-learn-what-hhvc-can-inspect`.
+ * `sf.gov/learn-what-hhvc-can-inspect` and so appears here as
+ * `learn-what-hhvc-can-inspect`.
  *
  * The mapping is hand-authored because nothing in the corpus can derive it. A
  * page's `type` is the Karl CMS template (Information, Step-by-step, Report,
@@ -35,21 +35,21 @@ export const PAGE_GROUPS = [
 			'report-sewage-leak-or-backup',
 			'report-mold',
 			'report-garbage-clutter-or-overgrown-plants',
-			'step-by-step-report-a-pest-problem',
-			'information-what-happens-after-you-report-housing-pest-problem',
-			'information-tenant-rights-and-reporting-housing-conditions'
+			'report-a-pest-problem',
+			'what-happens-after-you-report-housing-pest-problem',
+			'tenant-rights-and-reporting-housing-conditions'
 		]
 	},
 	{
 		id: 'inspections',
 		heading: 'Inspections and violations',
 		pages: [
-			'information-learn-what-hhvc-can-inspect',
+			'learn-what-hhvc-can-inspect',
 			'find-healthy-housing-inspector-by-neighborhood',
-			'step-by-step-correct-a-violation-and-close-your-case',
+			'correct-a-violation-and-close-your-case',
 			'question-notice-of-violation',
-			'information-tenant-steps-after-notice-of-violation',
-			'report-health-code-article-11-plain-language'
+			'tenant-steps-after-notice-of-violation',
+			'health-code-article-11-plain-language'
 		]
 	},
 	{
@@ -61,7 +61,7 @@ export const PAGE_GROUPS = [
 			'make-public-records-request-environmental-health',
 			'pay-healthy-housing-citation',
 			'pay-your-annual-healthy-housing-fee-apartment-buildings',
-			'report-healthy-housing-inspections-annual-summary'
+			'healthy-housing-inspections-annual-summary'
 		]
 	},
 	{
@@ -72,11 +72,11 @@ export const PAGE_GROUPS = [
 			'integrated-pest-management-education',
 			'mosquito-control-program',
 			'mosquito-education-workshop',
-			'information-bed-bugs-prevent-find-and-prepare-for-treatment',
-			'information-keep-rats-and-mice-out-of-your-home',
-			'information-get-rid-of-cockroaches-without-heavy-pesticides',
-			'information-reduce-moisture-and-mold-in-your-home',
-			'information-what-to-expect-when-your-building-is-treated-for-pests'
+			'bed-bugs-prevent-find-and-prepare-for-treatment',
+			'keep-rats-and-mice-out-of-your-home',
+			'get-rid-of-cockroaches-without-heavy-pesticides',
+			'reduce-moisture-and-mold-in-your-home',
+			'what-to-expect-when-your-building-is-treated-for-pests'
 		]
 	},
 	{
@@ -84,8 +84,8 @@ export const PAGE_GROUPS = [
 		heading: 'Property owners and managers',
 		pages: [
 			'property-owner-responsibilities-hhvc',
-			'information--article-11-compliance-for-property-owners',
-			'information-integrated-pest-management-for-property-owners-and-managers'
+			'article-11-compliance-for-property-owners',
+			'integrated-pest-management-for-property-owners-and-managers'
 		]
 	},
 	{
@@ -95,8 +95,8 @@ export const PAGE_GROUPS = [
 			'departments--healthy-housing-and-vector-control',
 			'departments--healthy-housing-and-vector-control--about',
 			'topics--healthy-housing-conditions',
-			'location-environmental-health-office',
-			'resource-guides-in-other-languages'
+			'environmental-health-office',
+			'guides-in-other-languages'
 		]
 	}
 ] as const satisfies readonly { id: string; heading: string; pages: readonly string[] }[];

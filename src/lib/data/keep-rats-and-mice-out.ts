@@ -1,5 +1,5 @@
 export const rodentsPrevention = {
-	slug: 'sf.gov/information/keep-rats-and-mice-out-of-your-home',
+	slug: 'sf.gov/keep-rats-and-mice-out-of-your-home',
 	type: 'Information',
 	title: 'Keep rats and mice out of your home',
 	summary:

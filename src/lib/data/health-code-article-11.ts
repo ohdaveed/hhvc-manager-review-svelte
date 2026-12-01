@@ -1,5 +1,5 @@
 export const article11Guide = {
-	slug: 'sf.gov/report/health-code-article-11-plain-language',
+	slug: 'sf.gov/health-code-article-11-plain-language',
 	type: 'Report',
 	title: 'Health Code Article 11 in plain language',
 	reading: 'Grade 7',

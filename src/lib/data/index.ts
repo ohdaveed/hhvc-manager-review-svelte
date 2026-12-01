@@ -5,7 +5,7 @@ import { afterReport } from './what-happens-after-report';
 import { ownerHub } from './property-owner-responsibilities';
 import { publicRecords } from './public-records-request';
 import { findHotelRecords } from './lookup-residential-hotel-records';
-import { pestsTopic } from './agency-service-grouping';
+import { hhvcAgency } from './agency-service-grouping';
 import { rodentsReport } from './report-rats-or-mice';
 import { mosquitoReport } from './report-mosquitoes-standing-water';
 import { moldReport } from './report-mold';
@@ -73,7 +73,7 @@ export const pagesByKey = {
 	ownerHub,
 	publicRecords,
 	findHotelRecords,
-	pestsTopic,
+	hhvcAgency,
 	rodentsReport,
 	mosquitoReport,
 	moldReport,

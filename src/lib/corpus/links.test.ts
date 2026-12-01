@@ -8,8 +8,8 @@ import { markdownLinksIn } from './markdown';
 describe('routableId', () => {
 	it('strips the sf.gov prefix and flattens slashes for the [slug] router', () => {
 		expect(routableId({ slug: 'sf.gov/topic-x--about' })).toBe('topic-x--about');
-		expect(routableId({ slug: 'sf.gov/information/learn-what-hhvc-can-inspect' })).toBe(
-			'information-learn-what-hhvc-can-inspect'
+		expect(routableId({ slug: 'sf.gov/learn-what-hhvc-can-inspect' })).toBe(
+			'learn-what-hhvc-can-inspect'
 		);
 	});
 

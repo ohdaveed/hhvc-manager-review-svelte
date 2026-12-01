@@ -81,18 +81,18 @@ export const VERIFIED_FACTS: VerifiedFact[] = [
 	}
 ];
 
-const HAPPENS = 'sf.gov/information/what-happens-after-you-report-housing-pest-problem';
+const HAPPENS = 'sf.gov/what-happens-after-you-report-housing-pest-problem';
 // C1 (decided Nov 24, 2026): the two get-ready pages folded into step-by-step
 // steps and tenant steps became an Information page, so their unverified lines
 // are tracked where they now live.
-const FIRST = 'sf.gov/step-by-step/report-a-pest-problem';
-const FOLLOWUP = 'sf.gov/step-by-step/correct-a-violation-and-close-your-case';
-const TENANT = 'sf.gov/information/tenant-steps-after-notice-of-violation';
+const FIRST = 'sf.gov/report-a-pest-problem';
+const FOLLOWUP = 'sf.gov/correct-a-violation-and-close-your-case';
+const TENANT = 'sf.gov/tenant-steps-after-notice-of-violation';
 const MOSQUITO_WS = 'sf.gov/mosquito-education-workshop';
 const IPM_ED = 'sf.gov/integrated-pest-management-education';
 // The missed-deadline paragraphs moved from HAPPENS to the owner page on
 // 2026-11-26: they are what an owner must act on, not what a reporter waits for.
-const OWNER_COMPLIANCE = 'sf.gov/information--article-11-compliance-for-property-owners';
+const OWNER_COMPLIANCE = 'sf.gov/article-11-compliance-for-property-owners';
 
 export const OPEN_QUESTIONS: OpenQuestion[] = [
 	// --- Reporting and routing
@@ -128,7 +128,7 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
 		note: '"San Francisco Housing Code (2025)" has no tier-1 source. If there is no citation, the copy should say it "may be routed to DBI".',
 		fields: [
 			{ slug: HAPPENS, path: 'sections.2.bullets.2' },
-			{ slug: 'sf.gov/information/learn-what-hhvc-can-inspect', path: 'sections.7.bullets.0' }
+			{ slug: 'sf.gov/learn-what-hhvc-can-inspect', path: 'sections.7.bullets.0' }
 		]
 	},
 	{
@@ -279,7 +279,7 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
 		note: "The bed bug education page says 2 working days, from Director's Rules Owner 2.4-2.6. Distinct from bed-bug-treatment-deadline, which is about starting treatment. Confirm against the v4 Director's Rules draft.",
 		fields: [
 			{
-				slug: 'sf.gov/information/bed-bugs-prevent-find-and-prepare-for-treatment',
+				slug: 'sf.gov/bed-bugs-prevent-find-and-prepare-for-treatment',
 				path: 'sections.6.bullets.0'
 			}
 		]
@@ -291,7 +291,7 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
 		note: 'The bed bug education page says owners must arrange accommodations such as help preparing the room or a different treatment method, citing Director\'s Rules Owner 3.5 ("to the extent required by applicable ... law"). Confirm scope with HHVC and the City Attorney.',
 		fields: [
 			{
-				slug: 'sf.gov/information/bed-bugs-prevent-find-and-prepare-for-treatment',
+				slug: 'sf.gov/bed-bugs-prevent-find-and-prepare-for-treatment',
 				path: 'sections.8.bullets.2'
 			}
 		]
@@ -303,7 +303,7 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
 		note: 'The moisture and mold page says 10 square feet of walls or ceilings, from internal SFDPH program guidance rather than a cited Health Code section.',
 		fields: [
 			{
-				slug: 'sf.gov/information/reduce-moisture-and-mold-in-your-home',
+				slug: 'sf.gov/reduce-moisture-and-mold-in-your-home',
 				path: 'sections.7.bullets.0'
 			}
 		]
@@ -315,11 +315,11 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
 		note: "The rodent and pest-treatment education pages say 72 hours, from the Owner/Operator Guidelines for Vector Control (Director's Rules excerpt, items 2-3). Confirm against the v4 Director's Rules draft.",
 		fields: [
 			{
-				slug: 'sf.gov/information/keep-rats-and-mice-out-of-your-home',
+				slug: 'sf.gov/keep-rats-and-mice-out-of-your-home',
 				path: 'sections.6.bullets.3'
 			},
 			{
-				slug: 'sf.gov/information/what-to-expect-when-your-building-is-treated-for-pests',
+				slug: 'sf.gov/what-to-expect-when-your-building-is-treated-for-pests',
 				path: 'sections.2.bullets.0'
 			}
 		]

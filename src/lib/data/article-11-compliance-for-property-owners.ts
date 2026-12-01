@@ -1,5 +1,5 @@
 export const article11Compliance = {
-	slug: 'sf.gov/information--article-11-compliance-for-property-owners',
+	slug: 'sf.gov/article-11-compliance-for-property-owners',
 	type: 'Information',
 	title: 'Article 11 compliance for property owners',
 	summary:
