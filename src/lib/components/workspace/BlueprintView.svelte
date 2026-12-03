@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { tick } from 'svelte';
 	import Page from '#lib/components/Page.svelte';
 	import SiteFooter from '#lib/components/sfgov/SiteFooter.svelte';
 	import SiteHeader from '#lib/components/sfgov/SiteHeader.svelte';
@@ -139,10 +140,10 @@
 	 * Scroll a pane, never its ancestors: `scrollIntoView` would also scroll
 	 * the workspace's fixed-height grid (see the layout's `showOnPage`).
 	 */
-	function reveal(pane: HTMLElement | undefined, el: Element | null | undefined) {
+	function reveal(pane: HTMLElement | undefined, el: Element | null | undefined, toTop = false) {
 		if (!pane || !el || !scrolls(pane)) return;
 		const top = el.getBoundingClientRect().top - pane.getBoundingClientRect().top;
-		if (top < 0 || top > pane.clientHeight - 64) pane.scrollTop += top - 32;
+		if (toTop || top < 0 || top > pane.clientHeight - 64) pane.scrollTop += top - 32;
 	}
 
 	const fieldEls = (ids: readonly string[]) =>
@@ -249,8 +250,16 @@
 		}
 	}
 
-	function handlePick(rawName: string) {
+	/**
+	 * A pick from the panel list brings the panel's copy to the top of the
+	 * mockup every time -- including a second pick of the same panel after the
+	 * reviewer scrolled away, which changes nothing the effect above tracks.
+	 * A click on the copy itself does not scroll: it is already under the pointer.
+	 */
+	async function handlePick(rawName: string) {
 		picked = rawName;
+		await tick();
+		reveal(mockPane, active ? fieldEls(active.fieldIds)[0] : null, true);
 	}
 
 	function handleToggleEntered(rawName: string, checked: boolean) {

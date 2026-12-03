@@ -324,6 +324,36 @@ test.describe('Blueprint', () => {
 		await shootViewport(page, 'karl-blueprint-split-1440');
 	});
 
+	test('picking a panel scrolls its section to the top of the mockup, every time', async ({
+		page
+	}) => {
+		await page.setViewportSize({ width: 1440, height: 900 });
+		await gotoSignedIn(page, '/review/report-rats-or-mice');
+		await openBlueprint(page);
+		const pane = page.locator('.bp-col-mock');
+		const field = pane.locator('[data-rewrite-field="whatToKnow.thingsToKnow.0.label"]');
+		const pick = page
+			.locator('[data-karl-panel="things_to_know"]')
+			.getByRole('button', { name: 'Things to Know', exact: true });
+		// How far the field sits below the pane's top edge, in CSS pixels.
+		const offset = () =>
+			field.evaluate((el) => {
+				const box = el.closest('.bp-col-mock')!.getBoundingClientRect();
+				return el.getBoundingClientRect().top - box.top;
+			});
+
+		await pick.click();
+		await expect(field).toHaveAttribute('data-bp-active');
+		await expect.poll(offset).toBeLessThan(120);
+
+		// Picked again after scrolling away: the panel is unchanged, the mockup still comes back.
+		await pane.evaluate((el) => (el.scrollTop = el.scrollHeight));
+		await expect.poll(offset).toBeLessThan(0);
+		await pick.click();
+		await expect.poll(offset).toBeLessThan(120);
+		await expect.poll(offset).toBeGreaterThanOrEqual(0);
+	});
+
 	test('copy, check off every panel, then mark the page built; it survives a reload', async ({
 		page,
 		context
