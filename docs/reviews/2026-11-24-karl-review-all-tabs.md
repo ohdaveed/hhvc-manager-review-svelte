@@ -211,7 +211,7 @@ Nov 23, 2026 · @David Arrizon
 
 The copy is solid, but about a third of the 16 Transaction pages aren't really transactions, and several use sections or links Karl's Transaction editor doesn't offer. The app's Analysis panel passes all of these problems.
 
-Scope: the 16 pages the [HHVC mockup review app](https://sfhealthyhousing.netlify.app) labels "Service" (Karl's Transaction type). Pages were classified by the app's label; 4 of the 23 non-transaction pages were spot-checked.
+Scope: the 16 pages the [HHVC mockup review app](https://redline-desk.netlify.app) labels "Service" (Karl's Transaction type). Pages were classified by the app's label; 4 of the 23 non-transaction pages were spot-checked.
 
 ## What Karl requires
 
@@ -322,7 +322,7 @@ These checks would have caught most of the above:
 - [Description](https://sfdigitalservices.gitbook.io/karl-sf.gov-editor-help-center/using-karl-the-cms/components/description)
 - [Title](https://sfdigitalservices.gitbook.io/karl-sf.gov-editor-help-center/using-karl-the-cms/components/title)
 - [URLs](https://sfdigitalservices.gitbook.io/karl-sf.gov-editor-help-center/using-karl-the-cms/components/urls)
-- [HHVC mockup review](https://sfhealthyhousing.netlify.app)
+- [HHVC mockup review](https://redline-desk.netlify.app)
 
 ---
 
@@ -384,7 +384,7 @@ All titles are under 65 characters. The Article 11 compliance description is 169
 - [Resources](https://sfdigitalservices.gitbook.io/karl-sf.gov-editor-help-center/using-karl-the-cms/components/resources)
 - [Choosing a content type](https://sfdigitalservices.gitbook.io/karl-sf.gov-editor-help-center/using-karl-the-cms/content-types/choosing-a-content-type)
 - [Build a sample Information page](https://sfdigitalservices.gitbook.io/karl-sf.gov-editor-help-center/sf.gov-and-karl-foundations/get-your-sf.gov-login/what-to-do/build-a-sample-information-page)
-- [HHVC mockup review](https://sfhealthyhousing.netlify.app)
+- [HHVC mockup review](https://redline-desk.netlify.app)
 
 ---
 
@@ -453,7 +453,7 @@ All titles are under 65 characters and all descriptions are 110 or fewer. _Guide
 - [Custom section on a Resource Collection page](https://sfdigitalservices.gitbook.io/karl-sf.gov-editor-help-center/using-karl-the-cms/content-types/building-a-page-by-content-type/resource-collection/custom-section-on-a-resource-collection-page)
 - [Resources](https://sfdigitalservices.gitbook.io/karl-sf.gov-editor-help-center/using-karl-the-cms/components/resources)
 - [Related](https://sfdigitalservices.gitbook.io/karl-sf.gov-editor-help-center/using-karl-the-cms/components/related)
-- [HHVC mockup review](https://sfhealthyhousing.netlify.app)
+- [HHVC mockup review](https://redline-desk.netlify.app)
 
 ---
 
@@ -508,7 +508,7 @@ The "Number of steps" check works. **Missing checks:**
 - [Intro on a Step by step page](https://sfdigitalservices.gitbook.io/karl-sf.gov-editor-help-center/using-karl-the-cms/content-types/building-a-page-by-content-type/step-by-step/intro-on-a-step-by-step-page)
 - [Title and description on a Step by step page](https://sfdigitalservices.gitbook.io/karl-sf.gov-editor-help-center/using-karl-the-cms/content-types/building-a-page-by-content-type/step-by-step/title-and-description-on-a-step-by-step-page)
 - [Information](https://sfdigitalservices.gitbook.io/karl-sf.gov-editor-help-center/using-karl-the-cms/content-types/building-a-page-by-content-type/information)
-- [HHVC mockup review](https://sfhealthyhousing.netlify.app)
+- [HHVC mockup review](https://redline-desk.netlify.app)
 
 ---
 
@@ -564,7 +564,7 @@ Tag every Transaction to the Topic so new services appear automatically, and ret
 - [Topics component](https://sfdigitalservices.gitbook.io/karl-sf.gov-editor-help-center/using-karl-the-cms/components/topics)
 - [How a Step by step page works](https://sfdigitalservices.gitbook.io/karl-sf.gov-editor-help-center/using-karl-the-cms/content-types/building-a-page-by-content-type/step-by-step/how-a-step-by-step-page-works)
 - [Related](https://sfdigitalservices.gitbook.io/karl-sf.gov-editor-help-center/using-karl-the-cms/components/related)
-- [HHVC mockup review](https://sfhealthyhousing.netlify.app)
+- [HHVC mockup review](https://redline-desk.netlify.app)
 
 ---
 
@@ -610,7 +610,7 @@ As Transactions, the workshops' existing parts map onto Karl fields directly. El
 - [Spotlight](https://sfdigitalservices.gitbook.io/karl-sf.gov-editor-help-center/using-karl-the-cms/components/spotlight)
 - [Callout](https://sfdigitalservices.gitbook.io/karl-sf.gov-editor-help-center/using-karl-the-cms/components/callout)
 - [Choosing a content type](https://sfdigitalservices.gitbook.io/karl-sf.gov-editor-help-center/using-karl-the-cms/content-types/choosing-a-content-type)
-- [HHVC mockup review](https://sfhealthyhousing.netlify.app)
+- [HHVC mockup review](https://redline-desk.netlify.app)
 
 ---
 
@@ -654,7 +654,7 @@ _Article 11 in plain language_ covers the same owner duties and the Section 609 
 - [Report](https://sfdigitalservices.gitbook.io/karl-sf.gov-editor-help-center/using-karl-the-cms/content-types/building-a-page-by-content-type/report)
 - [How a Report page works](https://sfdigitalservices.gitbook.io/karl-sf.gov-editor-help-center/using-karl-the-cms/content-types/building-a-page-by-content-type/report/how-a-report-page-works)
 - [Callout](https://sfdigitalservices.gitbook.io/karl-sf.gov-editor-help-center/using-karl-the-cms/components/callout)
-- [HHVC mockup review](https://sfhealthyhousing.netlify.app)
+- [HHVC mockup review](https://redline-desk.netlify.app)
 
 ---
 
@@ -711,7 +711,7 @@ Scope: the Agency page _Healthy Housing and Vector Control_ and its About page.
 - [About on an Agency page](https://sfdigitalservices.gitbook.io/karl-sf.gov-editor-help-center/using-karl-the-cms/content-types/building-a-page-by-content-type/agency/about-on-an-agency-page)
 - [About](https://sfdigitalservices.gitbook.io/karl-sf.gov-editor-help-center/using-karl-the-cms/content-types/building-a-page-by-content-type/about)
 - [Services are top priority](https://sfdigitalservices.gitbook.io/karl-sf.gov-editor-help-center/sf.gov-and-karl-foundations/sf.gov-concepts-and-structure/concepts/services-first/services-are-top-priority)
-- [HHVC mockup review](https://sfhealthyhousing.netlify.app)
+- [HHVC mockup review](https://redline-desk.netlify.app)
 
 ---
 
@@ -755,4 +755,4 @@ All 4 checks pass on a page with 4 placeholders. **Missing checks:** PLACEHOLDER
 - [How a Location page works](https://sfdigitalservices.gitbook.io/karl-sf.gov-editor-help-center/using-karl-the-cms/content-types/building-a-page-by-content-type/location/how-a-location-page-works)
 - [Address](https://sfdigitalservices.gitbook.io/karl-sf.gov-editor-help-center/using-karl-the-cms/components/address)
 - [Services on a Location page](https://sfdigitalservices.gitbook.io/karl-sf.gov-editor-help-center/using-karl-the-cms/content-types/building-a-page-by-content-type/location/services-on-a-location-page)
-- [HHVC mockup review](https://sfhealthyhousing.netlify.app)
+- [HHVC mockup review](https://redline-desk.netlify.app)

@@ -8,7 +8,7 @@ Nov 23, 2026 · @David Arrizon
 
 The copy is solid, but about a third of the 16 Transaction pages aren't really transactions, and several use sections or links Karl's Transaction editor doesn't offer. The app's Analysis panel passes all of these problems.
 
-Scope: the 16 pages the [HHVC mockup review app](https://sfhealthyhousing.netlify.app) labels "Service" (Karl's Transaction type). Pages were classified by the app's label; 4 of the 23 non-transaction pages were spot-checked.
+Scope: the 16 pages the [HHVC mockup review app](https://redline-desk.netlify.app) labels "Service" (Karl's Transaction type). Pages were classified by the app's label; 4 of the 23 non-transaction pages were spot-checked.
 
 ## What Karl requires
 
@@ -120,4 +120,4 @@ These checks would have caught most of the above:
 - [Description](https://sfdigitalservices.gitbook.io/karl-sf.gov-editor-help-center/using-karl-the-cms/components/description)
 - [Title](https://sfdigitalservices.gitbook.io/karl-sf.gov-editor-help-center/using-karl-the-cms/components/title)
 - [URLs](https://sfdigitalservices.gitbook.io/karl-sf.gov-editor-help-center/using-karl-the-cms/components/urls)
-- [HHVC mockup review](https://sfhealthyhousing.netlify.app)
+- [HHVC mockup review](https://redline-desk.netlify.app)
