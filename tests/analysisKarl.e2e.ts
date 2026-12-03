@@ -12,11 +12,11 @@ test('the Analysis panel shows Reading Level and Plain language, and passes axe'
 }) => {
 	await page.setViewportSize({ width: 1280, height: 900 });
 	await gotoSignedIn(page, '/review/report-rats-or-mice');
-	await page.getByRole('radio', { name: 'Checks' }).click();
+	await page.getByRole('tab', { name: /^Checks/ }).click();
 
 	const panel = page.getByRole('tabpanel');
 	await expect(panel.getByRole('heading', { name: 'Reading Level' })).toBeVisible();
-	await expect(panel.getByRole('button', { name: 'Highlight on page' })).toBeVisible();
+	await expect(panel.getByRole('button', { name: 'Show on page: reading level' })).toBeVisible();
 	await expect(panel.getByRole('heading', { name: 'Plain language' })).toBeVisible();
 	await expect(panel.getByRole('heading', { name: 'Link targets' })).toHaveCount(0);
 

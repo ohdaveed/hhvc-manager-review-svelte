@@ -109,8 +109,8 @@
 				<ol class="mt-3 list-decimal space-y-2 pl-5 text-sm text-slate-800">
 					<li>Open a page, ideally an approved one.</li>
 					<li>
-						Select <strong class="font-semibold">Start the Karl walkthrough</strong> on the review panel’s
-						Karl tab.
+						Select <strong class="font-semibold">Walkthrough</strong> in the toolbar, beside Review and
+						Build in Karl.
 					</li>
 					<li>
 						Use <strong class="font-semibold">Open Karl add-page form</strong> to start the page in Karl,

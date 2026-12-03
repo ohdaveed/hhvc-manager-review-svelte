@@ -1,19 +1,16 @@
 <script lang="ts">
 	import * as Tabs from '#lib/components/ui/tabs/index.js';
-	import * as ToggleGroup from '#lib/components/ui/toggle-group/index.js';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import { PanelRightClose } from '@lucide/svelte';
 	import { tick, untrack } from 'svelte';
 	import DecisionFooter from './DecisionFooter.svelte';
-	import NotesPanel from './NotesPanel.svelte';
 	import KarlPanel from './KarlPanel.svelte';
-	import PageChecks from './PageChecks.svelte';
 	import FieldsPanel from './FieldsPanel.svelte';
-	import RethinkPanel from './RethinkPanel.svelte';
 	import AnalysisPanel from './AnalysisPanel.svelte';
 	import { pageStore } from '#lib/stores/pageData.svelte.ts';
-	import { fieldCopy } from '#lib/review/fieldCopy.svelte.ts';
-	import type { PageCheck } from '#lib/stores/reviewState.ts';
+	import { analyzeReadability } from '#lib/analysis/index.ts';
+	import { plainLanguageFindings } from '#lib/analysis/plainLanguage.ts';
+	import { outlineContext, pagePlacements } from '#lib/karl/outlineContext.ts';
 
 	let {
 		pageData,
@@ -39,14 +36,10 @@
 	);
 	const title = $derived(typeof page?.title === 'string' ? page.title : '');
 
-	// Three tabs, in the order of the job: put the page right, say what is
-	// left, move it into Karl. The decision is not a tab -- it is pinned under
-	// them, on screen throughout.
-	let activeTab = $state<'fix' | 'notes' | 'karl'>('fix');
-
-	// Fix holds three tools. Checks is what is wrong; Fields and Rethink are the
-	// two ways to change the copy (a field at a time, or a whole section).
-	let tool = $state<'checks' | 'fields' | 'rethink'>('checks');
+	// One row of tabs, in the order of the job: see what is wrong (Checks), put
+	// the copy right (Edit), move it into Karl. The
+	// decision is not a tab -- it is pinned under them, on screen throughout.
+	let activeTab = $state<'checks' | 'edit' | 'karl'>('checks');
 
 	// Selecting copy in the mockup is a request to work on it, so the panel
 	// follows. Deliberately one-way: a reviewer who then opens Checks stays
@@ -57,20 +50,18 @@
 		if (key !== lastSelection) {
 			lastSelection = key;
 			if (key !== '') {
-				activeTab = 'fix';
-				tool = 'fields';
+				activeTab = 'edit';
 			}
 		}
 	});
 
-	// "Edit with AI" (toolbar, `E`, palette): Fix > Fields, and the cursor where
+	// "Edit with AI" (toolbar, `E`, palette): Edit, and the cursor where
 	// the next thing to do is -- the rewrite instruction once copy is selected,
 	// otherwise the prompt that says how to select it.
 	$effect(() => {
 		void pageStore.aiEditRequest;
 		if (!untrack(() => pageStore.takeAiEditRequest())) return;
-		activeTab = 'fix';
-		tool = 'fields';
+		activeTab = 'edit';
 		void tick().then(() => {
 			const target =
 				pageStore.selectedFieldIds.length > 0
@@ -82,39 +73,17 @@
 		});
 	});
 
-	$effect(() => {
-		void pageStore.rethinkRequest;
-		if (!untrack(() => pageStore.takeRethinkRequest())) return;
-		activeTab = 'fix';
-		tool = 'rethink';
-	});
-
-	// "Analysis" (Build in Karl's header): Fix > Checks, scrolled to the reading
+	// "Analysis" (Build in Karl's header): Checks, scrolled to the reading
 	// level, which is where the Analysis starts.
 	$effect(() => {
 		void pageStore.analysisRequest;
 		if (!untrack(() => pageStore.takeAnalysisRequest())) return;
-		activeTab = 'fix';
-		tool = 'checks';
+		activeTab = 'checks';
 		void tick().then(() => {
 			document
 				.getElementById('analysis-reading-level')
 				?.scrollIntoView({ block: 'start', behavior: 'instant' });
 		});
-	});
-
-	// Selecting a section is a request to work on it, so the panel follows.
-	// One-way, like the field effect above.
-	let lastSection = $state<string | undefined>(undefined);
-	$effect(() => {
-		const key = pageStore.selectedSectionKey;
-		if (key !== lastSection) {
-			lastSection = key;
-			if (key) {
-				activeTab = 'fix';
-				tool = 'rethink';
-			}
-		}
 	});
 
 	// An approval opens the Karl tab (`onDecided`, below). The layout keeps this
@@ -127,42 +96,31 @@
 		const id = page?.id;
 		if (id === lastPageId) return;
 		lastPageId = id;
-		if (karlOpenedByApproval && activeTab === 'karl') activeTab = 'fix';
+		if (karlOpenedByApproval && activeTab === 'karl') activeTab = 'checks';
 		karlOpenedByApproval = false;
 	});
 
-	// The mockup shows its "Rethink section" buttons at rest while Rethink is
-	// the tool open; otherwise they wait for the pointer.
-	$effect(() => {
-		pageStore.rethinkTabOpen = activeTab === 'fix' && tool === 'rethink';
-		return () => (pageStore.rethinkTabOpen = false);
-	});
-
-	// The Fix badge: the synced page checks that have not passed. It counted
-	// the Checks tool's own findings until that tool became the Analysis
-	// panel, which measures rather than records a pass or fail. `null`
-	// with no row to read, so nothing is claimed about a page not in the review.
-	// The Notes badge: a tick once there is feedback, a warning while a page is
-	// being sent back without any.
-	function summarizeLiveRecord(record: ReturnType<typeof fieldCopy.liveRow>) {
-		if (!record) return { openIssues: null, hasNotes: false, missingNote: false };
-		let issues = 0;
-		for (const check of Object.values(record.page_checks ?? {})) {
-			if ((check as PageCheck).status !== 'pass') issues++;
+	// The Checks badge: live problems on this page. Reading level above target,
+	// plain-language findings at error severity, and Karl sections that need a
+	// fix or have no home -- the same functions the Analysis panel and the Karl
+	// outline use, not a second measurement. `null` with no page to read.
+	const outline = outlineContext();
+	const openIssues = $derived.by(() => {
+		if (!page || typeof pageData !== 'object' || !pageData) return null;
+		let n = 0;
+		if (analyzeReadability(pageData as never).targetStatus === 'issue') n++;
+		const plain = plainLanguageFindings(pageData as never);
+		if (plain.measured) n += plain.failing.filter((f) => f.severity === 'error').length;
+		const placements = pagePlacements(outline, pageData as never);
+		if (placements) {
+			for (const sec of placements.sections.values()) {
+				if (sec.status === 'needs-fix' || sec.status === 'unplaced') n++;
+			}
 		}
-		const notesPresent = (record.manager_notes ?? '').trim() !== '';
-		const noteMissing =
-			!notesPresent && (record.status === 'revise' || record.status === 'blocked');
-		return { openIssues: issues, hasNotes: notesPresent, missingNote: noteMissing };
-	}
-
-	const recordSummary = $derived(summarizeLiveRecord(fieldCopy.liveRow(page?.id)));
-
-	async function writeFeedback() {
-		activeTab = 'notes';
-		await tick();
-		document.getElementById('notes')?.focus();
-	}
+		return n;
+	});
+	let footer = $state<{ focusNote: () => Promise<void> }>();
+	const writeFeedback = () => footer?.focusNote();
 
 	const BADGE =
 		'inline-flex min-w-5 items-center justify-center rounded-full px-1.5 py-px text-xs font-semibold';
@@ -196,23 +154,19 @@
 				variant="line"
 				class="h-auto! min-w-0 flex-1 gap-0 border-0 bg-transparent px-2 pb-[5px]"
 			>
-				<Tabs.Trigger value="fix" class={TRIGGER}>
-					Fix
-					{#if recordSummary.openIssues}
+				<Tabs.Trigger value="checks" class={TRIGGER}>
+					Checks
+					{#if openIssues}
 						<span class="{BADGE} {WARN}">
-							{recordSummary.openIssues}<span class="sr-only"> to fix</span>
+							{openIssues}<span class="sr-only"> to fix</span>
 						</span>
 					{/if}
 				</Tabs.Trigger>
-				<Tabs.Trigger value="notes" class={TRIGGER}>
-					Notes
-					{#if recordSummary.hasNotes}
+				<Tabs.Trigger value="edit" class={TRIGGER}>
+					Edit
+					{#if pageStore.selectedFieldIds.length > 0}
 						<span class="{BADGE} {NEUTRAL}">
-							<span aria-hidden="true">✓</span><span class="sr-only">written</span>
-						</span>
-					{:else if recordSummary.missingNote}
-						<span class="{BADGE} {WARN}">
-							<span aria-hidden="true">!</span><span class="sr-only">needed</span>
+							{pageStore.selectedFieldIds.length}<span class="sr-only"> selected</span>
 						</span>
 					{/if}
 				</Tabs.Trigger>
@@ -234,68 +188,22 @@
 	</header>
 
 	<!-- The tab panel is the scroller for Checks, so it is the focusable scroll
-	     region axe asks for. Fields and Rethink scroll themselves and pin their
-	     own action bar, so for them the panel only lays out. -->
-	<Tabs.Content
-		value="fix"
-		class="min-h-0 flex-1 {tool === 'checks' ? 'overflow-y-auto' : 'flex flex-col overflow-hidden'}"
-	>
-		<div class="flex-none px-3 pt-3">
-			<ToggleGroup.Root
-				type="single"
-				variant="outline"
-				size="sm"
-				spacing={0}
-				class="grid w-full grid-cols-3 gap-1 rounded-xl bg-muted p-1"
-				aria-label="Fix tools"
-				value={tool}
-				onValueChange={(next: string) => {
-					// '' is the active item toggled off. There is always a tool.
-					if (next) tool = next as typeof tool;
-				}}
-			>
-				{#each [['checks', 'Checks'], ['fields', 'Fields'], ['rethink', 'Rethink']] as [value, label] (value)}
-					<ToggleGroup.Item
-						{value}
-						class="h-9 rounded-[9px]! border-0! bg-transparent text-sm font-medium text-slate-700 data-[state=on]:bg-white data-[state=on]:font-semibold data-[state=on]:text-sfds-black data-[state=on]:shadow-sm"
-					>
-						{label}
-						{#if value === 'fields' && pageStore.selectedFieldIds.length > 0}
-							<span
-								class="ml-1.5 inline-flex size-[1.0625rem] items-center justify-center rounded-full bg-sfds-action text-[0.625rem] font-bold text-white"
-							>
-								{pageStore.selectedFieldIds.length}
-							</span>
-						{/if}
-					</ToggleGroup.Item>
-				{/each}
-			</ToggleGroup.Root>
-		</div>
-		{#if tool === 'checks'}
-			<!-- Reading level and plain language, measured here, then the
-			     `page_checks` rows synced into Supabase. Two sources with two
-			     owners -- a synced check is someone's recorded judgement, the rest
-			     is this session's measurement -- in one place to read. -->
-			<PageChecks pageId={page?.id} />
-			<AnalysisPanel {pageData} />
-		{:else if tool === 'fields'}
-			<div class="mt-3 min-h-0 flex-1 overflow-hidden border-t border-sfds-grey-l2 bg-background">
-				<FieldsPanel {pageData} {livePageId} />
-			</div>
-		{:else}
-			<div class="mt-3 min-h-0 flex-1 overflow-hidden border-t border-sfds-grey-l2 bg-background">
-				<RethinkPanel {pageData} active={activeTab === 'fix' && tool === 'rethink'} />
-			</div>
-		{/if}
+	     region axe asks for. Edit scrolls itself and pins its own action bar, so
+	     for it the panel only lays out. -->
+	<Tabs.Content value="checks" class="min-h-0 flex-1 overflow-y-auto">
+		<AnalysisPanel {pageData} />
 	</Tabs.Content>
-	<Tabs.Content value="notes" class="min-h-0 flex-1 overflow-y-auto">
-		<NotesPanel pageData={page} openIssues={recordSummary.openIssues} />
+	<Tabs.Content value="edit" class="flex min-h-0 flex-1 flex-col overflow-hidden">
+		<div class="min-h-0 flex-1 overflow-hidden bg-background">
+			<FieldsPanel {pageData} {livePageId} />
+		</div>
 	</Tabs.Content>
 	<Tabs.Content value="karl" class="min-h-0 flex-1 overflow-y-auto">
-		<KarlPanel pageId={page?.id} {pageData} views={karlViews} />
+		<KarlPanel {pageData} views={karlViews} />
 	</Tabs.Content>
 
 	<DecisionFooter
+		bind:this={footer}
 		pageData={page}
 		{karlReadiness}
 		onDecided={(status) => {
@@ -306,6 +214,14 @@
 			}
 		}}
 		onWriteFeedback={writeFeedback}
-		onShowKarl={activeTab === 'karl' ? undefined : () => (activeTab = 'karl')}
+		onShowKarl={activeTab === 'karl'
+			? undefined
+			: async () => {
+					activeTab = 'karl';
+					await tick();
+					const first = document.querySelector<HTMLElement>('#karl-problems button');
+					first?.scrollIntoView({ block: 'center', behavior: 'instant' });
+					first?.focus();
+				}}
 	/>
 </Tabs.Root>

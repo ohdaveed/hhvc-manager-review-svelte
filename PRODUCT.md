@@ -29,12 +29,12 @@ The mockups render as real SF.gov pages, and each section is checked against the
 - Sign-in is a Supabase magic link. `/` resumes the reviewer's place, shows progress, and offers to propose a page.
 - The corpus pages live as static modules in `src/lib/data/`, one per page (42 on 2026-11-26; `corpus.lock` records the current count). Pages drafted by AI live in the database, under a banner that says where they came from.
 - The data model allows several reviewers on one review, and decisions belong to the page, not to whoever made them. In practice there is one author; that is a property of the schema, not a goal to design for. Edits are append-only, and the latest edit to a field wins.
-- AI rewrites (suggestions) and section Rethinks (proposals made of ops) come from Gemini through a server proxy. Nothing is recorded until a reviewer saves.
+- AI rewrites (suggestions) come from Gemini through a server proxy. Nothing is recorded until a reviewer saves.
 - Terminology is fixed by `CONTEXT.md`: unsaved change, suggestion, edit, accepted, expired, draft page, placement, Karl panel. UI copy follows it.
 
 ## Capabilities and Constraints
 
-- Edits work inline on the rendered mockup, with field-level AI rewrites, section-level Rethink, notes anchored to fields, page decisions, and the Karl outline view on top of the page.
+- Edits work inline on the rendered mockup, with field-level AI rewrites, notes anchored to fields, page decisions, and the Karl outline view on top of the page.
 - What is decided is the transcript, not the corpus: accepted edits are an overlay and are never folded back into the corpus automatically.
 - Karl's rules limit what can be published. A restructure Karl can't express is not publishable, whatever its merits as copy.
 - AI calls must finish inside Netlify's 60-second function limit (55-second budget). A slow draft comes back marked invalid rather than timing out.

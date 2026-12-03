@@ -90,7 +90,6 @@ describe('Present', () => {
 	it('renders no edit targets', () => {
 		const { container } = renderPage();
 		expect(container.querySelectorAll('button.edit-target')).toHaveLength(0);
-		expect(container.querySelectorAll('.rethink-section')).toHaveLength(0);
 	});
 
 	it('makes inline links real: internal to its review, external to a new tab', () => {

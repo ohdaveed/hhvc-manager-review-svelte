@@ -6,7 +6,16 @@ import { PLACEMENT_LABELS, type PagePlacements, type PlacementStatus } from './p
 export type ReadinessBadge =
 	'populated' | 'ai-drafted' | 'mapped' | 'needs-fix' | 'unconfirmed' | 'unmapped';
 
-type ReadinessRow = {
+/** One string inside a row that Karl has something to say about. */
+export type ReadinessDetail = {
+	fieldId: string;
+	label: string;
+	badge: ReadinessBadge;
+	badgeLabel: string;
+	reasons: string[];
+};
+
+export type ReadinessRow = {
 	id: string;
 	label: string;
 	badge: ReadinessBadge;
@@ -15,13 +24,15 @@ type ReadinessRow = {
 	highlightTarget: string;
 	karlPanel: string | null;
 	reasons: string[];
+	/** The details inside it with reasons of their own: the set `outlineSummary` counts. */
+	details: ReadinessDetail[];
 };
 
 export type ReadinessSummary = {
-	/** Sections (or top-level items when a page has no sections) that map into Karl. */
+	/** Rows that map into Karl, out of the rows listed: the same rows, so the count adds up. */
 	inKarlCount: number;
 	totalCount: number;
-	unit: 'sections' | 'items';
+	unit: 'items';
 	rows: ReadinessRow[];
 };
 
@@ -38,7 +49,7 @@ type PageShape = CorpusPage & {
 	sections?: SectionShape[];
 };
 
-const BADGE_LABEL: Record<ReadinessBadge, string> = {
+export const READINESS_BADGE_LABEL: Record<ReadinessBadge, string> = {
 	// A field with copy that lands in a panel says what a placed section says:
 	// "Populated" was a fifth name for the same state (critique, 2026-12-01).
 	populated: PLACEMENT_LABELS.placed.readiness,
@@ -47,6 +58,22 @@ const BADGE_LABEL: Record<ReadinessBadge, string> = {
 	'needs-fix': PLACEMENT_LABELS['needs-fix'].readiness,
 	unconfirmed: PLACEMENT_LABELS.unconfirmed.readiness,
 	unmapped: PLACEMENT_LABELS.unplaced.readiness
+};
+
+/**
+ * Each badge's tint, beside its label so the two are read together: a badge
+ * that shares a label shares a style. `populated` and `mapped` both say "Goes
+ * into Karl" and were green and blue, a difference carried by colour alone
+ * (audit, 2026-12-01). Text on tint: green 5.4:1, amber 5.15:1, slate on grey
+ * and blue on its tint above 4.5:1.
+ */
+export const READINESS_BADGE_CLASS: Record<ReadinessBadge, string> = {
+	populated: 'bg-sfds-green-l1 text-sfds-green',
+	'ai-drafted': 'bg-sfds-blue-l1 text-sfds-action',
+	mapped: 'bg-sfds-green-l1 text-sfds-green',
+	'needs-fix': 'bg-sfds-amber-l1 text-sfds-amber',
+	unconfirmed: 'bg-muted text-sfds-slate-l3',
+	unmapped: 'bg-muted text-sfds-slate-l3'
 };
 
 function mapFieldBadge(
@@ -95,11 +122,12 @@ export function buildReadinessSummary(
 		id: 'title',
 		label: 'Title / H1',
 		badge: titleBadge,
-		badgeLabel: BADGE_LABEL[titleBadge],
+		badgeLabel: READINESS_BADGE_LABEL[titleBadge],
 		highlightKind: 'field',
 		highlightTarget: 'title',
 		karlPanel: titlePlacement?.rawName ?? null,
-		reasons: titlePlacement?.reasons ?? []
+		reasons: titlePlacement?.reasons ?? [],
+		details: []
 	});
 
 	const summaryText = typeof page.summary === 'string' ? page.summary.trim() : '';
@@ -109,11 +137,12 @@ export function buildReadinessSummary(
 		id: 'summary',
 		label: 'Summary / Lead',
 		badge: summaryBadge,
-		badgeLabel: BADGE_LABEL[summaryBadge],
+		badgeLabel: READINESS_BADGE_LABEL[summaryBadge],
 		highlightKind: 'field',
 		highlightTarget: 'summary',
 		karlPanel: summaryPlacement?.rawName ?? null,
-		reasons: summaryPlacement?.reasons ?? []
+		reasons: summaryPlacement?.reasons ?? [],
+		details: []
 	});
 
 	if (page.whatToKnow) {
@@ -122,16 +151,16 @@ export function buildReadinessSummary(
 			id: 'whatToKnow',
 			label: 'What to know',
 			badge: wtkBadge,
-			badgeLabel: BADGE_LABEL[wtkBadge],
+			badgeLabel: READINESS_BADGE_LABEL[wtkBadge],
 			highlightKind: 'whatToKnow',
 			highlightTarget: 'whatToKnow',
 			karlPanel: placements.whatToKnow?.rawName ?? null,
-			reasons: placements.whatToKnow?.reasons ?? []
+			reasons: placements.whatToKnow?.reasons ?? [],
+			details: []
 		});
 	}
 
 	const sections = Array.isArray(page.sections) ? page.sections : [];
-	let placedSections = 0;
 
 	sections.forEach((section, index) => {
 		const key =
@@ -140,32 +169,62 @@ export function buildReadinessSummary(
 				: deriveFieldKey(section, index);
 		const placement = placements.sections.get(key);
 		const badge = mapSectionBadge(placement?.status);
-		if (badge !== 'unmapped') placedSections += 1;
 
 		rows.push({
 			id: `section:${key}`,
 			label: sectionDisplayLabel(section.heading, index),
 			badge,
-			badgeLabel: BADGE_LABEL[badge],
+			badgeLabel: READINESS_BADGE_LABEL[badge],
 			highlightKind: 'section',
 			highlightTarget: key,
 			karlPanel: placement?.rawName ?? null,
-			reasons: placement?.reasons ?? []
+			reasons: placement?.reasons ?? [],
+			details: []
 		});
 	});
 
-	if (sections.length > 0) {
-		return {
-			inKarlCount: placedSections,
-			totalCount: sections.length,
-			unit: 'sections',
-			rows
-		};
+	// The details `outlineSummary` counts: a field with reasons of its own that
+	// is not unplaced. Each goes under the row it belongs to; one that belongs
+	// to none (a page-level field) gets a row of its own, so none goes uncounted.
+	const byId = new Map(rows.map((r) => [r.id, r]));
+	for (const [fieldId, f] of placements.fields) {
+		if (f.reasons.length === 0 || f.status === 'unplaced') continue;
+		if (fieldId === 'title' || fieldId === 'summary') continue; // their own rows say it
+		const sec = fieldId.match(/^sections\.([^.]+)\./)?.[1];
+		const home =
+			(sec && byId.get(`section:${sec}`)) ||
+			(fieldId.startsWith('whatToKnow') ? byId.get('whatToKnow') : undefined);
+		let target = home;
+		if (!target) {
+			target = byId.get('other');
+			if (!target) {
+				target = {
+					id: 'other',
+					label: 'Other details',
+					badge: 'mapped',
+					badgeLabel: READINESS_BADGE_LABEL.mapped,
+					highlightKind: 'field',
+					highlightTarget: fieldId,
+					karlPanel: null,
+					reasons: [],
+					details: []
+				};
+				byId.set('other', target);
+				rows.push(target);
+			}
+		}
+		const badge = f.status === 'needs-fix' ? 'needs-fix' : 'unconfirmed';
+		target.details.push({
+			fieldId,
+			label: f.label || fieldId,
+			badge,
+			badgeLabel: READINESS_BADGE_LABEL[badge],
+			reasons: f.reasons
+		});
 	}
 
-	const inKarlItems = rows.filter((row) => row.badge !== 'unmapped').length;
 	return {
-		inKarlCount: inKarlItems,
+		inKarlCount: rows.filter((row) => row.badge !== 'unmapped').length,
 		totalCount: rows.length,
 		unit: 'items',
 		rows

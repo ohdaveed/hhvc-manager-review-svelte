@@ -3,7 +3,12 @@
 	import * as ToggleGroup from '#lib/components/ui/toggle-group/index.js';
 	import { resolve } from '$app/paths';
 	import { goto } from '$app/navigation';
-	import { NEXT_UNDECIDED_KEY, decisionFor, isPlainKey } from '#lib/review/shortcuts.ts';
+	import {
+		DECISION_KEYS,
+		NEXT_UNDECIDED_KEY,
+		decisionFor,
+		isPlainKey
+	} from '#lib/review/shortcuts.ts';
 	import { reviewHrefFor } from '#lib/corpus/draftPath.ts';
 	import { draftsStore } from '#lib/stores/draftPages.ts';
 	import { pageTitleFor } from '#lib/corpus/pageTitle.ts';
@@ -13,6 +18,8 @@
 	import { STATUS_LABELS } from '#lib/review/statusLabels.ts';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import { Ban, Check, PencilLine } from '@lucide/svelte';
+	import { PLACEMENT_LABELS } from '#lib/karl/placement.ts';
+	import NoteSection from './NoteSection.svelte';
 	import { addPageToReview, updatePageStatus, pagesStore } from '#lib/stores/reviewState.ts';
 
 	type Decision = 'needs-review' | 'approved' | 'blocked' | 'revise';
@@ -29,7 +36,7 @@
 		karlReadiness?: string | null;
 		/** A decision was saved. The workspace opens the Karl tab on an approval. */
 		onDecided?: (status: Decision) => void;
-		/** Open the Notes tab: the page is being sent back with no feedback yet. */
+		/** The page is being sent back with no feedback yet: the Note section opens. */
 		onWriteFeedback?: () => void;
 		/**
 		 * Open the Karl tab, whose readiness list names each item the summary
@@ -52,6 +59,14 @@
 	const locked = $derived(unsavedHere > 0 || pageStore.presenting);
 	const expiredHere = $derived(
 		pageData?.id ? Object.keys(fieldCopy.staleEditsOn(pageData.id).expired).length : 0
+	);
+	// "3 sections go into Karl." says nothing to act on, so the line shows only
+	// when the summary names something that needs attention.
+	const karlProblem = $derived(
+		!!karlReadiness &&
+			(['needs-fix', 'unconfirmed', 'unplaced'] as const).some((s) =>
+				PLACEMENT_LABELS[s].counted.some((w) => karlReadiness.includes(w))
+			)
 	);
 	const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
@@ -111,6 +126,15 @@
 	// foreground on a tint).
 	// `rest` is the unselected cell's text: the status colour on white,
 	// measured 2026-12-01 at green 5.4:1, amber 5.7:1, red 6.4:1.
+	/**
+	 * The letter that records a status with Shift, read from `DECISION_KEYS` so
+	 * the hint on a cell cannot drift from the key that actually works.
+	 */
+	function keyFor(status: Decision): string {
+		const letter = Object.keys(DECISION_KEYS).find((k) => DECISION_KEYS[k] === status);
+		return letter ? letter.toUpperCase() : '';
+	}
+
 	type DecisionOption = { value: Decision; tone: string; rest: string; glyph: typeof Check };
 	const decisions = (
 		[
@@ -133,7 +157,7 @@
 				glyph: Ban
 			}
 		] satisfies DecisionOption[]
-	).map((d) => ({ ...d, label: STATUS_LABELS[d.value].label }));
+	).map((d) => ({ ...d, label: STATUS_LABELS[d.value].label, key: keyFor(d.value) }));
 
 	/** What the control should show for the stored row: Undecided presses nothing. */
 	const stored = () =>
@@ -222,6 +246,12 @@
 	// ---- keyboard shortcuts (see `#lib/review/shortcuts.ts`) ------------------
 
 	let root = $state<HTMLElement>();
+	let note = $state<{ focusNote: () => Promise<void> }>();
+
+	/** Open the Note section and put the cursor in it. */
+	export function focusNote() {
+		return note?.focusNote() ?? Promise.resolve();
+	}
 
 	/**
 	 * Shift+A, R, B and U record a decision; ] opens the next undecided page.
@@ -291,22 +321,44 @@
      it is on screen whichever tab is open. -->
 <svelte:window onkeydown={onShortcut} />
 
+{#snippet nextLink(path: string)}
+	<a
+		href={resolve(reviewHrefFor(path))}
+		aria-label="{nextLabel}: {nextTitle}"
+		title="Next undecided page: {nextTitle}"
+		class={footer.decided
+			? `${PRIMARY} ${nextTone}`
+			: 'flex min-h-11 flex-none items-center justify-end px-1 text-sm font-semibold whitespace-nowrap text-sfds-action underline underline-offset-2 hover:text-sfds-blue-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sfds-black'}
+	>
+		{nextLabel}
+		{#if pageStore.shortcutsOn}
+			<!-- The key that does the same. Decorative: the link's name is the
+		     words beside it, and the keys are described at the decision. -->
+			<kbd
+				class="ml-2 flex-none rounded border border-current/40 px-1.5 font-mono text-xs font-semibold"
+				aria-hidden="true">]</kbd
+			>
+		{/if}
+	</a>
+{/snippet}
+
 <footer
 	class="flex flex-none flex-col gap-2.5 border-t border-sfds-grey-l2 bg-white p-3"
 	bind:this={root}
 >
+	<!-- Out of the flow (absolute), so it takes no row of the footer. -->
 	<h2 id="decision-label" class="sr-only">Decision</h2>
-
-	<div class="flex flex-wrap items-baseline justify-between gap-x-2 text-xs text-sfds-slate-l3">
-		{#if !liveRecord && sessionStore.knownSignedOut}
-			<span>
-				<a
-					href={resolve('/login')}
-					class="font-semibold text-sfds-action underline underline-offset-2">Sign in</a
-				> to record a decision
-			</span>
-		{:else if !liveRecord && pageData && sessionStore.signedIn && $pagesStore.length > 0}
-			<!-- Only once the review has loaded: an empty store while signed in
+	{#if (!liveRecord && (sessionStore.knownSignedOut || (pageData && sessionStore.signedIn && $pagesStore.length > 0))) || decisionError}
+		<div class="flex flex-wrap items-baseline justify-between gap-x-2 text-xs text-sfds-slate-l3">
+			{#if !liveRecord && sessionStore.knownSignedOut}
+				<span>
+					<a
+						href={resolve('/login')}
+						class="font-semibold text-sfds-action underline underline-offset-2">Sign in</a
+					> to record a decision
+				</span>
+			{:else if !liveRecord && pageData && sessionStore.signedIn && $pagesStore.length > 0}
+				<!-- Only once the review has loaded: an empty store while signed in
 			     is still loading, and saying "no record" then is a false alarm.
 
 			     `pageData` is required because `liveRecord` is looked up by
@@ -315,12 +367,13 @@
 			     that `draft:<uuid>` does exist -- and claiming otherwise would be
 			     false. With no page to name, say nothing: the draft banner above
 			     already explains the state. -->
-			<span>This page is not in the review yet.</span>
-		{/if}
-		{#if decisionError}
-			<span class="text-destructive" role="alert">Not saved — try again</span>
-		{/if}
-	</div>
+				<span>This page is not in the review yet.</span>
+			{/if}
+			{#if decisionError}
+				<span class="text-destructive" role="alert">Not saved — try again</span>
+			{/if}
+		</div>
+	{/if}
 
 	{#if addable && sessionStore.signedIn && $pagesStore.length > 0}
 		<!-- Same condition as the "No review record" line above, narrowed to
@@ -335,12 +388,12 @@
 		</div>
 	{/if}
 
-	{#if liveRecord && (karlReadiness || unsavedHere || expiredHere || pageStore.presenting)}
+	{#if liveRecord && (karlProblem || unsavedHere || expiredHere || pageStore.presenting)}
 		<!-- Read before the buttons, and tied to them by aria-describedby, so
 		     a screen reader hears it with the choice. Words only; nothing
 		     here is a status colour, because nothing here is a decision. -->
 		<ul id="decision-readiness" class="space-y-0.5 text-xs leading-[18px] text-sfds-slate-l3">
-			{#if karlReadiness}
+			{#if karlProblem}
 				<li>
 					<span class="font-semibold text-sfds-black">Karl:</span>
 					{karlReadiness}
@@ -372,7 +425,7 @@
 				<li>
 					<span class="font-semibold text-sfds-black"
 						>{plural(expiredHere, 'saved edit has', 'saved edits have')} expired</span
-					>: the page copy changed under them. Resolve on the Fix tab, under Fields.
+					>: the page copy changed under them. Resolve on the Edit tab.
 				</li>
 			{/if}
 		</ul>
@@ -394,7 +447,7 @@
 		class="grid w-full grid-cols-3 items-stretch gap-1 rounded-xl bg-muted p-1"
 		aria-labelledby="decision-label"
 		aria-describedby={liveRecord &&
-		(karlReadiness || unsavedHere || expiredHere || pageStore.presenting)
+		(karlProblem || unsavedHere || expiredHere || pageStore.presenting)
 			? 'decision-readiness'
 			: undefined}
 		bind:value={decision}
@@ -406,10 +459,21 @@
 			<ToggleGroup.Item
 				value={decision.value}
 				aria-label={decision.label}
-				class="h-auto min-h-11 min-w-0 flex-col gap-0.5 rounded-[9px]! border-0! bg-white px-1! py-1.5 text-sm leading-tight font-semibold whitespace-normal shadow-xs hover:bg-muted disabled:opacity-100 data-[state=off]:disabled:bg-transparent data-[state=off]:disabled:text-sfds-slate-l3 data-[state=off]:disabled:shadow-none data-[state=on]:text-white data-[state=on]:shadow-sm data-[state=on]:hover:text-white data-[state=on]:disabled:opacity-75 {decision.rest} {decision.tone}"
+				aria-keyshortcuts={pageStore.shortcutsOn && decision.key
+					? `Shift+${decision.key}`
+					: undefined}
+				class="relative h-auto min-h-11 min-w-0 flex-col gap-0.5 rounded-[9px]! border-0! bg-white px-1! py-1.5 text-sm leading-tight font-semibold whitespace-normal shadow-xs hover:bg-muted disabled:opacity-100 data-[state=off]:disabled:bg-transparent data-[state=off]:disabled:text-sfds-slate-l3 data-[state=off]:disabled:shadow-none data-[state=on]:text-white data-[state=on]:shadow-sm data-[state=on]:hover:text-white data-[state=on]:disabled:opacity-75 {decision.rest} {decision.tone}"
 			>
 				<Glyph class="size-4 flex-none" aria-hidden="true" />
 				{decision.label}
+				{#if pageStore.shortcutsOn && decision.key}
+					<!-- In the corner, so the cell keeps its height. Decorative: the
+					     key is in aria-keyshortcuts for a screen reader. -->
+					<kbd
+						class="absolute top-1 right-1.5 font-mono text-[0.6875rem] leading-none font-semibold"
+						aria-hidden="true">⇧{decision.key}</kbd
+					>
+				{/if}
 			</ToggleGroup.Item>
 		{/each}
 	</ToggleGroup.Root>
@@ -417,7 +481,11 @@
 	<!-- The receipt sits under the choice it confirms. Always in the DOM so the
 	     live region exists before its text does; a region inserted with its
 	     content is not announced. -->
-	<div class="-mt-1 flex flex-wrap items-baseline gap-x-2 text-xs text-sfds-slate-l3">
+	<div
+		class="flex flex-wrap items-baseline gap-x-2 text-xs text-sfds-slate-l3 {receipt
+			? '-mt-1'
+			: '-mt-2.5'}"
+	>
 		<span aria-live="polite">
 			{#if receipt && !decisionError && receipt.status === liveRecord?.status}
 				{#if receipt.status === 'needs-review'}
@@ -442,6 +510,14 @@
 		{/if}
 	</div>
 
+	<!-- Note and Skip share one 44px row, so the footer stays near its budget. -->
+	<div class="flex items-start justify-between gap-2">
+		<div class="min-w-0 flex-1"><NoteSection bind:this={note} {pageData} /></div>
+		{#if nextPath && !footer.decided && !(liveRecord && missingNote)}
+			{@render nextLink(nextPath)}
+		{/if}
+	</div>
+
 	{#if liveRecord && missingNote && onWriteFeedback}
 		<button
 			type="button"
@@ -450,30 +526,13 @@
 		>
 			Write a note to send back
 		</button>
-	{:else if nextPath}
+	{:else if nextPath && footer.decided}
 		<!-- The visible words start the name, which adds where it goes
 		     (WCAG 2.5.3). Undecided, it is "Skip for now" at link weight: a
 		     full-width pill there was the strongest shape in the panel and
 		     outweighed the decision itself. -->
-		<a
-			href={resolve(reviewHrefFor(nextPath))}
-			aria-label="{nextLabel}: {nextTitle}"
-			title="Next undecided page: {nextTitle}"
-			class={footer.decided
-				? `${PRIMARY} ${nextTone}`
-				: 'flex min-h-11 items-center justify-end self-end px-1 text-sm font-semibold text-sfds-action underline underline-offset-2 hover:text-sfds-blue-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sfds-black'}
-		>
-			{nextLabel}
-			{#if pageStore.shortcutsOn}
-				<!-- The key that does the same. Decorative: the link's name is the
-				     words beside it, and the keys are described at the decision. -->
-				<kbd
-					class="ml-2 flex-none rounded border border-current/40 px-1.5 font-mono text-xs font-semibold"
-					aria-hidden="true">]</kbd
-				>
-			{/if}
-		</a>
-	{:else if liveRecord}
+		{@render nextLink(nextPath)}
+	{:else if liveRecord && !nextPath}
 		<p class="text-sm text-sfds-slate-l3">
 			{liveRecord.status === 'needs-review'
 				? 'This is the last page in the review without a decision.'

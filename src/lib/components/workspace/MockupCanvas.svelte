@@ -12,7 +12,6 @@
 		walkthrough,
 		pageId,
 		presenting,
-		rethinkTabOpen,
 		frameWidth = $bindable(0),
 		paneBox = $bindable<DOMRectReadOnly | undefined>(undefined),
 		frameWidthPx,
@@ -24,7 +23,6 @@
 		walkthrough: Walkthrough | null;
 		pageId: string | undefined;
 		presenting: boolean;
-		rethinkTabOpen: boolean;
 		frameWidth?: number;
 		paneBox?: DOMRectReadOnly | undefined;
 		frameWidthPx: number | null | undefined;
@@ -62,7 +60,6 @@
 				class="mock-page"
 				class:karl-outline-on={outlinePlacements}
 				data-presenting={presenting ? '' : undefined}
-				data-rethink={rethinkTabOpen ? '' : undefined}
 			>
 				{#if outlinePlacements}
 					<p class="karl-outline-summary" role="status">

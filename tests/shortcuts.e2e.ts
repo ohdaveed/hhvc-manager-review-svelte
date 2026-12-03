@@ -12,14 +12,14 @@ import { gotoSignedIn } from './signedIn';
 // Undecided in the stub, and first in its section, so there is a next page.
 const PAGE = '/review/report-garbage-clutter-or-overgrown-plants';
 
-// Scoped to the pinned decision: the Fix tab's tool switch is a radio group too.
+// Scoped to the pinned decision: the panel's tabs are not radios, but keep the scope.
 const chosen = (page: Page) =>
 	page.locator('#reviewPanel footer [role="radio"][aria-checked="true"]');
 /** The decision as the panel shows it: Undecided presses none of the three. */
 const expectDecision = async (page: Page, label: string) =>
 	label === 'Undecided'
 		? expect(chosen(page)).toHaveCount(0)
-		: expect(chosen(page)).toHaveText(label);
+		: expect(chosen(page)).toHaveAccessibleName(label);
 const shortcutsSwitch = (page: Page) => page.getByRole('checkbox', { name: /^Keyboard shortcuts/ });
 /** Put focus on the page itself, where a reviewer's keys land after a click. */
 const blur = (page: Page) =>
@@ -39,7 +39,7 @@ test('Shift+A, R, B and U record the decision, shown in the panel', async ({ pag
 		['Shift+B', 'Blocked']
 	] as const) {
 		await page.keyboard.press(key);
-		await expect(chosen(page)).toHaveText(label);
+		await expect(chosen(page)).toHaveAccessibleName(label);
 	}
 
 	// Undecided presses nothing: the control has three options, not four.
@@ -66,7 +66,7 @@ test('a bare letter decides nothing, and Undo restores the previous decision', a
 });
 
 test('typing, and keys meant for the browser, never record a decision', async ({ page }) => {
-	await page.getByRole('tab', { name: /^Notes/ }).click();
+	await page.getByText('Note', { exact: true }).click();
 	const notes = page.getByRole('textbox', { name: 'Notes' });
 	await notes.click();
 	await page.keyboard.type('a bar');
@@ -137,14 +137,11 @@ test('O turns the Karl overlay on and off, as the toolbar toggle does', async ({
 	await expect(toggle).toHaveAttribute('aria-pressed', 'false');
 });
 
-test('E and Edit with AI open Fix > Fields, ready for a selection', async ({ page }) => {
+test('E and Edit with AI open the Edit tab, ready for a selection', async ({ page }) => {
 	await page.getByRole('tab', { name: 'Karl' }).click();
 	await blur(page);
 	await page.keyboard.press('e');
-	await expect(page.getByRole('radio', { name: /^Fields/ })).toHaveAttribute(
-		'aria-checked',
-		'true'
-	);
+	await expect(page.getByRole('tab', { name: /^Edit/ })).toHaveAttribute('data-state', 'active');
 	await expect(page.locator('#fields-empty')).toBeFocused();
 
 	// From a folded panel too: the panel that mounts answers the request.

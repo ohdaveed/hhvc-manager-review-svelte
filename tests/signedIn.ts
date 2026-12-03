@@ -84,8 +84,8 @@ const PAGE_ROWS = [
 	path: row.path,
 	status: row.status,
 	manager_notes: row.status === 'revise' ? 'Tighten the opening paragraph.' : null,
-	// Only on the first row: the Checks tab renders `page_checks` entries, and
-	// one row carrying them is enough to put that list in a scanned page.
+	// Only on the first row. No panel renders `page_checks` any more; the column
+	// and the export key stay, so the fixture keeps a row that carries them.
 	page_checks:
 		i === 0
 			? {

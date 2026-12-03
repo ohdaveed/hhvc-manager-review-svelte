@@ -13,6 +13,7 @@
 	import { Separator } from '#lib/components/ui/separator/index.js';
 	import Sparkles from '@lucide/svelte/icons/sparkles';
 	import { resolveFields } from '#lib/corpus/fieldResolver.ts';
+	import { isLabelField } from '#lib/corpus/fieldKind.ts';
 	import { pageStore } from '#lib/stores/pageData.svelte.ts';
 	import { unsavedChange } from '#lib/review/unsavedChange.svelte.ts';
 	import { sessionStore } from '#lib/stores/session.svelte.ts';
@@ -21,6 +22,7 @@
 	import FieldSuggestions from './FieldSuggestions.svelte';
 	import OtherUnsavedChanges from './OtherUnsavedChanges.svelte';
 	import SelectedFieldsList from './SelectedFieldsList.svelte';
+	import YourChanges from './YourChanges.svelte';
 
 	let { pageData, livePageId }: { pageData: unknown; livePageId?: string } = $props();
 	const uid = $props.id();
@@ -61,6 +63,9 @@
 	}
 
 	const selected = $derived(resolveFields(pageData as never, pageStore.selectedFieldIds));
+	// The prose presets need some running copy to work on; names, links and
+	// labels alone get only the instruction box.
+	const prosePresets = $derived(selected.some(({ fieldId }) => !isLabelField(fieldId)));
 	const selectionParts = $derived(partitionSelection(selected, pageStore.selectedFieldIds));
 
 	// Ids that no longer resolve: the corpus changed shape, or the reviewer
@@ -199,6 +204,7 @@
 					Then type your own wording, or ask the assistant to rewrite it in plain language or shorter.
 				</p>
 			</section>
+			<YourChanges pageData={{ id: pageId }} />
 		{:else}
 			<Separator />
 			<SelectedFieldsList
@@ -245,6 +251,7 @@
 
 			<FieldAssistantSection
 				selectedCount={selected.length}
+				{prosePresets}
 				onRecommend={recommend}
 				onRewrite={rewrite}
 			/>
@@ -259,12 +266,13 @@
 	     accepted -- not selected fields: they look alike and are routinely
 	     different numbers. Changes on other pages are named at the top of the
 	     panel, not counted here: this button cannot save them. -->
-	<!-- Only when there is something in play: a selection, an unsaved change on
-	     this page, a save running or its error. With none, the panel's own
-	     empty state already says what to do, and a permanent disabled "No
-	     changes to save" bar was the loudest thing on it. Changes on OTHER pages
-	     are named at the top of the panel; this button cannot save them. -->
-	{#if selected.length > 0 || unsavedHere > 0 || unsavedChange.savingAll || unsavedChange.saveAllError}
+	<!-- Only when there is something to save: an unsaved change on this page, a
+	     save running or its error. A selection alone is not enough: the bar
+	     then read a disabled "No changes to save" and took 57px from a panel
+	     that ran out of height at 1280x800 (audit, 2026-12-01). Changes on
+	     OTHER pages are named at the top of the panel; this button cannot save
+	     them. -->
+	{#if unsavedHere > 0 || unsavedChange.savingAll || unsavedChange.saveAllError}
 		<div class="flex-none border-t px-5 py-3">
 			{#if unsavedChange.saveAllError}
 				<p class="mb-2 text-xs leading-[1.0625rem] text-sfds-amber" role="status">
@@ -279,21 +287,19 @@
 					> to save changes
 				</p>
 			{/if}
-			<!-- Disabled keeps its label legible: the default 50% opacity left
-		     white-on-blue text well under 4.5:1. -->
-			<Button
-				class="w-full disabled:bg-muted disabled:text-sfds-slate-l3 disabled:opacity-100"
-				disabled={unsavedHere === 0 || unsavedChange.savingAll || sessionStore.knownSignedOut}
-				onclick={saveAll}
-			>
-				<!-- "Save 0 changes" named an action that cannot happen; at zero the
-			     disabled button says why it is disabled instead. -->
-				{unsavedChange.savingAll
-					? 'Saving…'
-					: unsavedHere === 0
-						? 'No changes to save'
+			{#if unsavedHere > 0 || unsavedChange.savingAll}
+				<!-- Disabled keeps its label legible: the default 50% opacity left
+			     white-on-blue text well under 4.5:1. -->
+				<Button
+					class="w-full disabled:bg-muted disabled:text-sfds-slate-l3 disabled:opacity-100"
+					disabled={unsavedChange.savingAll || sessionStore.knownSignedOut}
+					onclick={saveAll}
+				>
+					{unsavedChange.savingAll
+						? 'Saving…'
 						: `Save ${unsavedHere} ${unsavedHere === 1 ? 'change' : 'changes'}`}
-			</Button>
+				</Button>
+			{/if}
 		</div>
 	{/if}
 </div>

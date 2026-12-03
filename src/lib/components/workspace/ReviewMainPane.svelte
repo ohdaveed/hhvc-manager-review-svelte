@@ -157,7 +157,6 @@
 			walkthrough={pageStore.mode === 'walkthrough' ? walkthrough : null}
 			pageId={pageData?.id}
 			presenting={pageStore.presenting}
-			rethinkTabOpen={pageStore.rethinkTabOpen}
 			bind:frameWidth
 			bind:paneBox
 			{frameWidthPx}

@@ -1,10 +1,7 @@
 <script lang="ts">
-	// The review panel's three stateful parts, mounted together as the workspace
-	// mounts them, without the tabs: Notes and the page checks sit in tab panels
-	// that render one at a time, and these tests are about the parts.
+	// The decision footer, which holds the Note section, mounted without the tabs.
+	import YourChanges from '../src/lib/components/workspace/YourChanges.svelte';
 	import DecisionFooter from '../src/lib/components/workspace/DecisionFooter.svelte';
-	import NotesPanel from '../src/lib/components/workspace/NotesPanel.svelte';
-	import PageChecks from '../src/lib/components/workspace/PageChecks.svelte';
 
 	let {
 		pageData,
@@ -19,6 +16,5 @@
 	} = $props();
 </script>
 
-<NotesPanel {pageData} />
-<PageChecks pageId={pageData?.id} />
+<YourChanges {pageData} />
 <DecisionFooter {pageData} {karlReadiness} {onDecided} {onWriteFeedback} />

@@ -10,13 +10,11 @@
 	import TableBlock from './blocks/TableBlock.svelte';
 	import KarlChip from './KarlChip.svelte';
 	import { outlineContext } from '#lib/karl/outlineContext.ts';
-	import { isMockupReadonly } from './mockupReadonly';
 	import { RELATED_HEADING } from '#lib/karl/placement.ts';
 	import { entryText, entryUnverified, sectionDisplayLabel } from '#lib/corpus/fieldResolver.ts';
 	import { pageStore } from '#lib/stores/pageData.svelte.ts';
 	import { inheritedClassOf } from '#lib/karl/inheritedCards.ts';
 	import { isDraftPath } from '#lib/corpus/draftPath.ts';
-	import { sessionStore } from '#lib/stores/session.svelte.ts';
 
 	let { section, index } = $props();
 
@@ -52,26 +50,17 @@
 	// "Section [2]" had to be counted out by eye.
 	const label = $derived(sectionDisplayLabel(section.heading, index));
 
-	// Undefined while the session check is in flight: treat as editable, so the
-	// control does not flicker out and back for a signed-in reviewer. Same rule
-	// `EditTarget` follows.
-	// Never inside a read-only mockup (the Blueprint's), signed in or not, nor
-	// while presenting (see `EditTarget`).
-	const readonly = isMockupReadonly();
-	const editable = $derived(!sessionStore.knownSignedOut && !readonly && !pageStore.presenting);
 	// Present draws `supporting` as SF.gov does: a real accordion, closed until
 	// clicked. Everywhere else it stays open -- see the note in app.css.
 	const accordion = $derived(
 		pageStore.presenting && section.component === 'supporting' && !!section.heading
 	);
-	const sectionSelected = $derived(pageStore.selectedSectionKey === key);
 
 	// The Karl outline: where this section lands, read out before its heading so
 	// it is part of the reading order without renaming the heading.
 	const outline = outlineContext();
 	const karl = $derived(outline?.placements?.sections.get(key));
-	// Outline off: still name a section Karl has no settled home for, beside its
-	// Rethink control. Only the two gap statuses -- a pill on every placed
+	// Outline off: still name a section Karl has no settled home for, Only the two gap statuses -- a pill on every placed
 	// section would be noise, and the outline already shows those in full.
 	const gap = $derived.by(() => {
 		if (karl) return undefined;
@@ -91,28 +80,10 @@
 	{#if karl}
 		<KarlChip as="p" status={karl.status} label={karl.label} reasons={karl.reasons} />
 	{/if}
-	{#if editable || gap}
+	{#if gap}
 		<div class="page-section-chrome">
-			{#if gap}
-				<!-- Status only: the reason is the outline's job, and here it squeezed
-				     the Rethink button onto two lines. -->
-				<KarlChip status={gap.status} />
-			{/if}
-			{#if editable}
-				<button
-					type="button"
-					class="rethink-section"
-					data-rethink-section={key}
-					aria-label={`Rethink ${section.heading || label}`}
-					aria-pressed={sectionSelected}
-					onclick={(event) => {
-						event.stopPropagation();
-						pageStore.selectSection(key);
-					}}
-				>
-					Rethink section
-				</button>
-			{/if}
+			<!-- Status only: the reason is the outline's job. -->
+			<KarlChip status={gap.status} />
 		</div>
 	{/if}
 
@@ -275,39 +246,5 @@
 		justify-content: flex-end;
 		align-items: center;
 		gap: 8px;
-	}
-
-	.rethink-section {
-		font-size: 12px;
-		line-height: 1;
-		/* WCAG 2.5.8's 24px floor; 12px type + padding + border was 22. */
-		min-height: 24px;
-		padding: 4px 8px;
-		border: 1px solid currentColor;
-		border-radius: 3px;
-		background: transparent;
-		cursor: pointer;
-		white-space: nowrap;
-	}
-
-	/* The button sits inside the SF.gov rendering, so it stays out of sight until
-	   the reviewer points at its section or tabs to it -- one button per section
-	   on screen at rest made the mockup read as a form. `opacity`, not
-	   `visibility`: it stays focusable, and focusing it is what reveals it. Kept
-	   visible while its section is selected, on touch screens, which have no
-	   hover to reveal it with, and on every section while the panel's Rethink
-	   tab is open (`data-rethink`): that tab asks the reviewer to choose one,
-	   and a button they cannot see is not a choice. */
-	@media (hover: hover) {
-		.rethink-section:not([aria-pressed='true']) {
-			opacity: 0;
-			transition: opacity 0.15s;
-		}
-
-		.page-section:hover .rethink-section,
-		.page-section:focus-within .rethink-section,
-		:global(#mockPage[data-rethink]) .rethink-section {
-			opacity: 1;
-		}
 	}
 </style>

@@ -131,7 +131,7 @@
 	const narrowWindow = () => !window.matchMedia('(min-width: 1025px)').matches;
 
 	/**
-	 * "Edit with AI": the panel on Fix > Fields. Beside the page the store opens
+	 * "Edit with AI": the panel on the Edit tab. Beside the page the store opens
 	 * the rail; below 1024px the panel is a sheet, which needs the focus handling
 	 * `openSheet` does, so it is opened here and the store only switches the tab.
 	 */
@@ -198,16 +198,6 @@
 						}
 					]
 				: []),
-			{
-				id: 'rethink',
-				label: 'Rethink this page',
-				hint: 'AI suggestions for plain language, structure and Karl scope',
-				group: 'Commands',
-				run: () => {
-					pageStore.requestRethink();
-					if (narrowWindow()) pageStore.openSheet('panel');
-				}
-			},
 			{
 				id: 'queue',
 				label: pageStore.railCollapsed.queue ? 'Open the page queue' : 'Close the page queue',

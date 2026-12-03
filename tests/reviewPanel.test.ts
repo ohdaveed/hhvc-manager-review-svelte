@@ -125,7 +125,7 @@ describe('ReviewPanel', () => {
 		expect(screen.queryByText('Saved')).toBeNull();
 	});
 
-	it('makes each change in the Notes log a way to its field on the page', async () => {
+	it('makes each change in Your changes a way to its field on the page', async () => {
 		const { editsStore } = await import('#lib/stores/reviewState.ts');
 		editsStore.set([
 			{
@@ -143,37 +143,6 @@ describe('ReviewPanel', () => {
 		await fireEvent.click(screen.getByRole('button', { name: /A shorter summary\./ }));
 		expect(pageStore.highlight).toMatchObject({ kind: 'field', target: 'summary' });
 		editsStore.set([]);
-	});
-
-	it('renders no Page checks section when the page has no checks', () => {
-		render(ReviewPanel, { pageData: { id: PATH } });
-		expect(screen.queryByRole('heading', { name: 'Page checks' })).toBeNull();
-		expect(screen.queryByText('No checks available for this page.')).toBeNull();
-	});
-
-	it('renders the Page checks section when there are checks', () => {
-		setRow({ hasTitle: { status: 'pass', message: 'Title present' } });
-		render(ReviewPanel, { pageData: { id: PATH } });
-		expect(screen.getByRole('heading', { name: 'Page checks' })).toBeTruthy();
-		expect(screen.getByText('Title present')).toBeTruthy();
-	});
-
-	// D5: the Analysis panel owns reading level, so a `readingLevel` an older
-	// sync recorded is not shown as a second verdict.
-	it('does not show a retired readingLevel check', () => {
-		setRow({ readingLevel: { status: 'check', message: 'Grade 9.2, above the target.' } });
-		const { unmount } = render(ReviewPanel, { pageData: { id: PATH } });
-		expect(screen.queryByRole('heading', { name: 'Page checks' })).toBeNull();
-		unmount();
-
-		setRow({
-			readingLevel: { status: 'check', message: 'Grade 9.2, above the target.' },
-			linkTargets: { status: 'pass', message: 'All links resolve.' }
-		});
-		render(ReviewPanel, { pageData: { id: PATH } });
-		expect(screen.getByText('All links resolve.')).toBeTruthy();
-		expect(screen.queryByText('Grade 9.2, above the target.')).toBeNull();
-		expect(screen.queryByText('Reading level')).toBeNull();
 	});
 
 	describe('with no live record', () => {
@@ -325,6 +294,34 @@ describe('ReviewPanel', () => {
 		await fireEvent.click(screen.getByRole('radio', { name: 'Approved' }));
 		await vi.advanceTimersByTimeAsync(0);
 		expect(saveStatus).toHaveBeenCalledWith('row-1', 'approved');
+	});
+
+	// The Shift keys were documented nowhere at the decision; only `]` was.
+	it('shows each decision key on its cell while shortcuts are on, and only then', () => {
+		const was = pageStore.shortcutsOn;
+		try {
+			pageStore.shortcutsOn = true;
+			const { unmount } = render(ReviewPanel, { pageData: { id: PATH } });
+			const cells = [
+				['Approved', '⇧A', 'Shift+A'],
+				['Needs revision', '⇧R', 'Shift+R'],
+				['Blocked', '⇧B', 'Shift+B']
+			] as const;
+			for (const [name, hint, keys] of cells) {
+				const cell = screen.getByRole('radio', { name });
+				expect(cell.textContent).toContain(hint);
+				expect(cell.getAttribute('aria-keyshortcuts')).toBe(keys);
+			}
+			unmount();
+
+			pageStore.shortcutsOn = false;
+			render(ReviewPanel, { pageData: { id: PATH } });
+			const approved = screen.getByRole('radio', { name: 'Approved' });
+			expect(approved.textContent).not.toContain('⇧');
+			expect(approved.hasAttribute('aria-keyshortcuts')).toBe(false);
+		} finally {
+			pageStore.shortcutsOn = was;
+		}
 	});
 
 	// The footer used to say "save or discard before deciding" and leave the

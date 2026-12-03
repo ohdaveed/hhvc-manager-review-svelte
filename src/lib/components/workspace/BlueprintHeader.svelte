@@ -110,6 +110,7 @@
 		current="blueprint"
 		onReview={onExit}
 		onBuild={() => {}}
+		onWalkthrough={() => pageStore.enterWalkthrough()}
 		showKey={pageStore.shortcutsOn}
 	/>
 
@@ -237,7 +238,7 @@
 	}
 
 	.bp-stepper {
-		flex: 1 1 380px;
+		flex: 1 1 200px;
 		min-width: 0;
 		display: flex;
 		align-items: center;

@@ -47,7 +47,7 @@ came from.
 _Avoid_: draft (unqualified), proposed page
 
 **Section** — one titled part of a page. The unit a reviewer reads as a whole
-and the unit a Rethink operates on.
+and the unit the Karl outline places.
 
 **Block** — a single piece of copy inside a section: the heading, one paragraph,
 one bullet, a callout. The smallest thing a reviewer accepts or rejects.
@@ -117,24 +117,6 @@ against.
 **Transcript** — the readable record of a page's review, written for whoever
 rebuilds the page in the CMS. The deliverable this tool exists to produce. Expired and
 orphaned edits appear in it, flagged, rather than being left out.
-
-## Rethink
-
-**Rethink** — a request for the assistant to reconsider a whole section: its
-structure, what it says, what it omits, and whether its shape suits its purpose.
-Distinct from a rewrite, which changes wording within a block and leaves the
-section's shape alone.
-
-**Proposal** — what a Rethink returns: one rethought section, with the reasoning
-behind it.
-
-**Op** — one difference between the current section and the proposal, attached
-to a block: keep, rewrite, add, drop, or move. Each is accepted or rejected on
-its own.
-
-**Structural op** — an add, drop or move. Named apart from a rewrite because it
-changes which blocks exist and in what order, and so cannot be expressed as a
-change to any single existing field.
 
 ## The CMS
 

@@ -19,10 +19,13 @@
 
 	let {
 		selectedCount,
+		prosePresets = true,
 		onRecommend,
 		onRewrite
 	}: {
 		selectedCount: number;
+		/** Off when every selected field is a name, link or label (`isLabelField`). */
+		prosePresets?: boolean;
 		onRecommend: () => void;
 		onRewrite: (instruction: string) => void;
 	} = $props();
@@ -68,26 +71,30 @@
 
 <!-- Batch rewrite -->
 <section class="mx-5 mt-4" aria-label="Rewrite">
-	<div class="flex flex-wrap gap-2">
-		{#each PRESETS as preset (preset.label)}
-			<Button
-				variant="outline"
-				size="sm"
-				class="h-8 text-xs"
-				disabled={unsavedChange.rewriting}
-				onclick={() => onRewrite(preset.instruction)}
-			>
-				{preset.label}
-			</Button>
-		{/each}
-	</div>
+	{#if prosePresets}
+		<div class="mb-2 flex flex-wrap gap-2">
+			{#each PRESETS as preset (preset.label)}
+				<Button
+					variant="outline"
+					size="sm"
+					class="h-8 text-xs"
+					disabled={unsavedChange.rewriting}
+					onclick={() => onRewrite(preset.instruction)}
+				>
+					{preset.label}
+				</Button>
+			{/each}
+		</div>
+	{/if}
 
 	<Textarea
 		bind:value={pageStore.rewriteInstruction}
 		rows={2}
-		class="mt-2 text-[0.8125rem]"
+		class="text-[0.8125rem]"
 		aria-label="Rewrite instruction"
-		placeholder="Or describe the change in your own words…"
+		placeholder={prosePresets
+			? 'Or describe the change in your own words…'
+			: 'Describe the change in your own words…'}
 	/>
 	{#if unsavedChange.instructionError}
 		<p class="mt-1.5 text-xs leading-[1.0625rem] text-sfds-red" role="alert">
