@@ -57,12 +57,11 @@ test('fits a 375px phone window: no overflow, every control on screen', async ({
 	}
 });
 
-// Below 1600px the rails are exclusive. The two states the toolbar has to fit
-// there are the way the workspace opens (review panel open, and the bar
-// carrying the Queue button and the way back to the landing page) and its
-// mirror (queue open, panel collapsed). 1100px is the laptop width where the
-// bar has no slack, which is why its labels drop to icons under a 62rem bar.
-// At 1600px the queue opens beside the panel, the narrowest bar of all.
+// Below 1280px the rails are exclusive: the workspace opens with the review
+// panel open (Queue button and All pages in the bar) and toggling Queue swaps
+// them. From 1280px up both rails open expanded by default and toggle
+// independently; 1280px with both rails open is the narrowest bar (620px),
+// where the preview-width readout drops to sr-only so everything fits on one row.
 for (const width of [1100, 1280, 1440, 1600]) {
 	test(`keeps every toolbar control on one row at ${width}px, either rail open`, async ({
 		page
@@ -79,18 +78,41 @@ for (const width of [1100, 1280, 1440, 1600]) {
 			expect(lowestTop).toBeLessThan(highestBottom);
 		};
 
-		// As it opens: the panel, and the Queue button in the bar.
-		await expect(page.locator('.panel-rail')).toBeVisible();
-		await expect(page.locator('.queue-rail')).toBeHidden();
-		await expect(bar.getByRole('button', { name: /^Queue/ })).toBeVisible();
-		await expect(bar.getByRole('button', { name: 'Build in Karl' })).toBeVisible();
-		await expect(bar.getByRole('button', { name: 'Edit with AI' })).toBeVisible();
-		await oneRow();
+		if (width < 1280) {
+			// Opens with the panel open and the Queue button in the bar.
+			await expect(page.locator('.panel-rail #reviewWorkspace')).toBeVisible();
+			await expect(page.locator('.queue-rail')).toBeHidden();
+			await expect(bar.getByRole('button', { name: /^Queue/ })).toBeVisible();
+			await expect(bar.getByRole('button', { name: 'Build in Karl' })).toBeVisible();
+			await expect(bar.getByRole('button', { name: 'Edit with AI' })).toBeVisible();
+			await oneRow();
 
-		await bar.getByRole('button', { name: /^Queue/ }).click();
-		await expect(page.locator('.queue-rail')).toBeVisible();
-		if (width >= 1600) await expect(page.locator('.panel-rail #reviewWorkspace')).toBeVisible();
-		else await expect(page.locator('.panel-rail #reviewWorkspace')).toHaveCount(0);
-		await oneRow();
+			await bar.getByRole('button', { name: /^Queue/ }).click();
+			await expect(page.locator('.queue-rail')).toBeVisible();
+			await expect(page.locator('.panel-rail #reviewWorkspace')).toHaveCount(0);
+			await oneRow();
+		} else {
+			// Opens with both rails expanded side by side.
+			await expect(page.locator('.panel-rail #reviewWorkspace')).toBeVisible();
+			await expect(page.locator('.queue-rail')).toBeVisible();
+			await expect(bar.getByRole('button', { name: /^Queue/ })).toHaveCount(0);
+			await expect(bar.getByRole('button', { name: 'Build in Karl' })).toBeVisible();
+			await expect(bar.getByRole('button', { name: 'Edit with AI' })).toBeVisible();
+			await oneRow();
+
+			await page
+				.locator('#reviewQueueRail')
+				.getByRole('button', { name: 'Collapse queue' })
+				.click();
+			await expect(page.locator('.queue-rail')).toBeHidden();
+			await expect(bar.getByRole('button', { name: /^Queue/ })).toBeVisible();
+			await expect(page.locator('.panel-rail #reviewWorkspace')).toBeVisible();
+			await oneRow();
+
+			await bar.getByRole('button', { name: /^Queue/ }).click();
+			await expect(page.locator('.queue-rail')).toBeVisible();
+			await expect(page.locator('.panel-rail #reviewWorkspace')).toBeVisible();
+			await oneRow();
+		}
 	});
 }

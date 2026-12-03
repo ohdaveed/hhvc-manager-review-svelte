@@ -91,9 +91,12 @@
 	title={tooltip}
 >
 	<current.icon class="size-3.5 flex-none text-sfds-black" aria-hidden="true" />
-	<!-- On a phone the readout would push the view controls onto a second row;
-	     the icon still says which band, and the label carries the rest. -->
-	<span class="max-sm:sr-only" data-testid="preview-width">{readout}</span>
+	<!-- On a phone or a narrow toolbar (e.g. 1280px with both rails open, <42rem)
+	     the readout would push the view controls onto a second row; the icon still
+	     says which band, and the button's aria-label/title carry the rest. -->
+	<span class="max-sm:sr-only @max-[42rem]/toolbar:sr-only" data-testid="preview-width">
+		{readout}
+	</span>
 	<ChevronDown class="size-3 flex-none" aria-hidden="true" />
 </button>
 <div

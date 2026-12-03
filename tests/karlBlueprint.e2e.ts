@@ -443,10 +443,13 @@ test.describe('Blueprint', () => {
 		await expect(page.getByRole('button', { name: /^Queue/ })).toHaveCount(0);
 		await expect(page.locator('#reviewQueueRail')).toBeHidden();
 		await reviewTab(page).click();
-		// As the helper left them, which is as the workspace opens: the review
-		// panel open, the queue collapsed.
+		// As the helper left them, which is as the workspace opens at 1440px:
+		// both rails expanded.
 		await expect(page.getByRole('button', { name: 'Collapse review panel' })).toBeVisible();
-		await expect(page.getByRole('button', { name: /^Queue/ })).toBeVisible();
+		await expect(page.locator('#reviewQueueRail')).toBeVisible();
+		await expect(
+			page.locator('#reviewQueueRail').getByRole('button', { name: 'Collapse queue' })
+		).toBeVisible();
 	});
 
 	test('Edit with AI leaves the view for Edit', async ({ page }) => {
