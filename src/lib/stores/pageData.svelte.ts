@@ -43,29 +43,27 @@ const RAIL_KEY = 'hhvc:railCollapsed';
 const SHORTCUTS_KEY = 'hhvc:shortcuts';
 
 /**
- * How the workspace opens: the page queue collapsed, the review panel open.
+ * How the workspace opens at `>= BOTH_RAILS_MIN_WIDTH` (1280px+): both the
+ * page queue and the review panel expanded, toggling independently.
  *
- * The page and the decision about it are the work; the queue is how you get to
- * the next page, and the panel's "Next undecided page" does that without it.
- * With both rails open a 1440px window left the mockup a 716px frame, drawn at
- * 70% (16px copy read at 11.2px); with the queue collapsed the frame is 944px.
- *
- * Below `BOTH_RAILS_MIN_WIDTH` the rails are EXCLUSIVE: opening one closes the
- * other (`toggleRail`), so the mockup never loses both columns at once. Both
- * may be collapsed.
+ * At `1025–1279px` (below `BOTH_RAILS_MIN_WIDTH`) the rails are EXCLUSIVE:
+ * opening one closes the other (`toggleRail`), so the mockup never loses both
+ * columns at once, and it opens with the queue collapsed (`NARROW_DEFAULT_RAILS`)
+ * so the page and decision panel stay visible. Below 1025px both rails are
+ * overlay sheets.
  */
-const DEFAULT_RAILS = { queue: true, panel: false } as const;
+const DEFAULT_RAILS = { queue: false, panel: false } as const;
+const NARROW_DEFAULT_RAILS = { queue: true, panel: false } as const;
 
 /**
- * The window width from which the queue and the review panel may both be open.
+ * The window width from which the queue and the review panel both open
+ * expanded by default and may stay open together.
  *
- * Exclusive everywhere, opening the queue to move on hid Fields and
- * Karl until it was closed again. Allowed everywhere, it brings back what made
- * the rails exclusive: 280px + 380px of rails leave a 1440px window a ~716px
- * pane, so Fit drew the page at 70%, and 1280px leaves ~560px (55%). At 1600px
- * the pane is ~876px and the page draws at ~85%, which reads.
+ * Below this width (`1025–1279px`), 280px + 380px of rails would leave a
+ * narrow mockup pane, so rails remain mutually exclusive there and only one
+ * opens at a time. At `>= 1280px`, both open side by side.
  */
-export const BOTH_RAILS_MIN_WIDTH = 1600;
+export const BOTH_RAILS_MIN_WIDTH = 1280;
 
 /** Whether this window is wide enough for both rails. False without a window. */
 function roomForBothRails(): boolean {
@@ -74,6 +72,10 @@ function roomForBothRails(): boolean {
 		typeof window.matchMedia === 'function' &&
 		window.matchMedia(`(min-width: ${BOTH_RAILS_MIN_WIDTH}px)`).matches
 	);
+}
+
+function defaultRails(): { queue: boolean; panel: boolean } {
+	return roomForBothRails() ? { ...DEFAULT_RAILS } : { ...NARROW_DEFAULT_RAILS };
 }
 const PREVIEW_WIDTH_KEY = 'hhvc:previewWidth';
 const KARL_OUTLINE_KEY = 'hhvc:karlOutline';
@@ -649,20 +651,21 @@ class PageStore {
 			// records the reviewer's own choice, which wins from then on. Below
 			// 1024px the rails are sheets and this is moot.
 			if (!raw) {
-				this.railCollapsed = { ...DEFAULT_RAILS };
+				this.railCollapsed = defaultRails();
 				return;
 			}
 			const parsed = JSON.parse(raw);
 			const queue = parsed?.queue === true;
 			const panel = parsed?.panel === true;
 			// "Both open" is a layout only a wide window can hold. Saved on one
-			// and loaded on a narrower one, it loads as the default rather than
-			// squeezing the page.
+			// and loaded on a narrower one, it loads as the narrow default rather
+			// than squeezing the page.
 			this.railCollapsed =
-				!queue && !panel && !roomForBothRails() ? { ...DEFAULT_RAILS } : { queue, panel };
+				!queue && !panel && !roomForBothRails() ? { ...NARROW_DEFAULT_RAILS } : { queue, panel };
 		} catch {
 			// Private mode, disabled storage, or a value someone hand-edited.
 			// Chrome preferences are not worth failing a page load over.
+			this.railCollapsed = defaultRails();
 		}
 	}
 
@@ -696,7 +699,7 @@ class PageStore {
 	 */
 	fitRailsToWindow() {
 		if (!this.railCollapsed.queue && !this.railCollapsed.panel && !roomForBothRails()) {
-			this.railCollapsed = { queue: true, panel: false };
+			this.railCollapsed = { ...NARROW_DEFAULT_RAILS };
 		}
 	}
 

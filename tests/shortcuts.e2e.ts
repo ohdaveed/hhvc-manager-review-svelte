@@ -179,14 +179,21 @@ test('] opens the next undecided page', async ({ page }) => {
 test('the Queue button says how far the review is, and \\ opens and closes the queue', async ({
 	page
 }) => {
+	// At 1440px the queue opens expanded; its toolbar button steps aside until collapsed.
 	const queue = page.getByRole('button', { name: /^Queue/ });
+	await expect(page.locator('nav[aria-label="Pages in this review"]')).toBeVisible();
+	await expect(queue).toHaveCount(0);
+
+	await blur(page);
+	await page.keyboard.press('\\');
+	await expect(page.locator('#reviewQueueRail')).toBeHidden();
 	// The stub's four decided rows, over every page a reviewer can open.
+	await expect(queue).toBeVisible();
 	await expect(queue).toHaveAccessibleName(/^Queue 4 of \d+ decided$/);
 	await expect(queue).toContainText(/4\/\d+/);
 
 	await queue.click();
 	await expect(page.locator('nav[aria-label="Pages in this review"]')).toBeVisible();
-	// Open, the rail has its own collapse control; the toolbar button steps aside.
 	await expect(queue).toHaveCount(0);
 
 	await blur(page);

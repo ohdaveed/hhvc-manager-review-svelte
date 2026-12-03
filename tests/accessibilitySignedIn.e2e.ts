@@ -55,22 +55,16 @@ const noViolations = async (page: Page) => {
 test('no WCAG 2.1 AA violations in the signed-in queue and decision panel', async ({ page }) => {
 	await gotoSignedIn(page, PAGE);
 
-	// The queue's four status groups and the decision controls, which only
-	// exist for a signed-in reviewer.
+	// At the default 1280px viewport both the queue and the decision panel open
+	// together, so both signed-in surfaces are proven rendered and scanned together.
 	await expect(page.getByRole('heading', { name: 'Decision' })).toBeAttached();
 	// Radios, not buttons: the decision is a single choice, and `ReviewPanel`
 	// models it as a radiogroup. Asserting the wrong role here failed loudly,
 	// which is the point of asserting the surface rendered at all.
 	await expect(page.getByRole('radio', { name: 'Approve' })).toBeEnabled();
-	await noViolations(page);
-
-	// The two rails are exclusive, so the queue is scanned on its own: opening
-	// it closes the panel just scanned.
-	await page.getByRole('button', { name: /^Queue/ }).click();
 	// The stub's four decided rows. Not a percentage: the denominator is every
 	// corpus page now, not the six rows, so it moves whenever the corpus does.
-	// Scoped to the queue's progress block: the toolbar's Queue button says the
-	// same count to a screen reader.
+	// Scoped to the queue's progress block.
 	await expect(page.getByLabel('Review progress').getByText(/^4 of \d+ decided$/)).toBeVisible();
 
 	await noViolations(page);

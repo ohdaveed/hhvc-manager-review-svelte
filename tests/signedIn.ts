@@ -243,9 +243,9 @@ export type SignedInOptions = {
 	 */
 	decidedFirst?: boolean;
 	/**
-	 * Which rail the page is left with open. The workspace opens on the review
-	 * panel with the queue collapsed, and the two are exclusive, so a test that
-	 * works in the queue asks for it here and gets the panel collapsed.
+	 * Which rail the page is left with open. At `>= 1280px` both rails open by
+	 * default (`'panel'` collapses the queue); at `1025–1279px` the two are
+	 * exclusive and open on the review panel (`'queue'` keeps the queue open).
 	 */
 	rail?: 'panel' | 'queue';
 };
@@ -365,13 +365,13 @@ export async function gotoSignedIn(
 		).toBeVisible();
 		return;
 	}
-	// The queue is collapsed when the workspace opens, and a collapsed rail
-	// renders no rows, so the guard opens it to count them with the toolbar's
-	// Queue button: the rail above 1024px, where that closes the review panel,
-	// and the sheet up to it. Its name starts "Queue" and, signed in, goes on
-	// to say how many pages are decided.
-	const narrow = (page.viewportSize()?.width ?? 1280) <= 1024;
-	await page.getByRole('button', { name: /^Queue/ }).click();
+	// Below 1280px the queue is collapsed when the workspace opens, and a
+	// collapsed rail renders no rows, so the guard opens it to count them with
+	// the toolbar's Queue button. At >= 1280px both rails open by default.
+	const width = page.viewportSize()?.width ?? 1280;
+	const narrow = width <= 1024;
+	const roomForBoth = width >= 1280;
+	if (!roomForBoth) await page.getByRole('button', { name: /^Queue/ }).click();
 
 	// Rows only: the stub holds six review rows over a 40-odd page corpus, so
 	// the queue also lists the rest under "Not in the review yet", which is
@@ -385,17 +385,18 @@ export async function gotoSignedIn(
 
 	// Leave the page as the test asked for it: by default as the app opens.
 	// Scoped to the rail: the sheet's backdrop is a second "Close queue" button.
-	// From 1600px the queue opens beside the panel rather than instead of it,
-	// so the way back to how the app opens is to fold the queue again.
-	const roomForBoth = (page.viewportSize()?.width ?? 1280) >= 1600;
+	// At >= 1280px both rails stay open by default unless `rail: 'panel'` was
+	// explicitly requested.
 	if (narrow)
 		await page.locator('#reviewQueueRail').getByRole('button', { name: 'Close queue' }).click();
-	else if (options.rail === 'queue') {
-		if (roomForBoth)
-			await page.getByRole('button', { name: 'Collapse review panel', exact: true }).click();
-	} else if (roomForBoth)
-		await page.locator('#reviewQueueRail').getByRole('button', { name: 'Collapse queue' }).click();
-	else await page.getByRole('button', { name: 'Expand review panel', exact: true }).click();
+	else if (roomForBoth) {
+		if (options.rail === 'panel')
+			await page
+				.locator('#reviewQueueRail')
+				.getByRole('button', { name: 'Collapse queue' })
+				.click();
+	} else if (options.rail !== 'queue')
+		await page.getByRole('button', { name: 'Expand review panel', exact: true }).click();
 }
 
 export { DRAFT_IDS, DRAFT_PAGE_ROWS, PAGE_ROWS, REVIEW_ID };

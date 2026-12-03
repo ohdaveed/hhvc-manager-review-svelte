@@ -23,7 +23,6 @@ test('keeps the way back to the landing page in the toolbar while the queue is o
 	page
 }) => {
 	await gotoReady(page, FIRST);
-	await page.getByRole('button', { name: /^Queue/ }).click();
 	await expect(
 		page.locator('#reviewQueueRail').getByRole('heading', { name: 'Pages' })
 	).toBeVisible();
@@ -128,7 +127,6 @@ test('keeps the More menu once the queue is open, and export stays out of the ra
 }) => {
 	await page.setViewportSize({ width: 1440, height: 900 });
 	await gotoReady(page, FIRST);
-	await page.getByTestId('open-queue').click();
 	await expect(page.locator('.queue-rail')).toBeVisible();
 	await expect(page.getByTestId('toolbar-more')).toBeVisible();
 	await expect(page.locator('.queue-rail').getByTestId('export-review-data')).toHaveCount(0);
@@ -137,7 +135,6 @@ test('keeps the More menu once the queue is open, and export stays out of the ra
 test('the rail toggles match the toolbar buttons at 40px', async ({ page }) => {
 	await page.setViewportSize({ width: 1440, height: 900 });
 	await gotoReady(page, FIRST);
-	await page.getByTestId('open-queue').click();
 	const box = await page
 		.locator('#reviewQueueRail')
 		.getByRole('button', { name: 'Collapse queue' })
@@ -162,7 +159,6 @@ test('keeps a visible way back to the landing page with the queue open on a narr
 test('a pressed filter chip looks different from an unpressed one', async ({ page }) => {
 	await page.setViewportSize({ width: 1440, height: 900 });
 	await gotoReady(page, FIRST);
-	await page.getByTestId('open-queue').click();
 	const chip = page.locator('#reviewQueueRail').getByRole('button', { name: 'Proposed' });
 	// At rest: no hover and no focus, so only the pressed state can differ.
 	const look = async () => {

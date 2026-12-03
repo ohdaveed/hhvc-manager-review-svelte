@@ -33,9 +33,8 @@ test.describe('signed in', () => {
 		await next.click();
 
 		await expect(page).toHaveURL(/\/review\/report-garbage-clutter-or-overgrown-plants$/);
-		// The workspace opens on the decision, with the queue one click away.
+		// At 1280px the workspace opens with both the decision panel and the queue visible.
 		await expect(page.getByRole('heading', { name: 'Decision' })).toBeVisible();
-		await page.getByRole('button', { name: /^Queue/ }).click();
 		await expect(page.locator('nav[aria-label="Pages in this review"] a').first()).toBeVisible();
 	});
 

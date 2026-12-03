@@ -1,5 +1,10 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import { fitFrame, isChanged, pageStore } from '../src/lib/stores/pageData.svelte.js';
+import {
+	BOTH_RAILS_MIN_WIDTH,
+	fitFrame,
+	isChanged,
+	pageStore
+} from '../src/lib/stores/pageData.svelte.js';
 
 describe('Page Data Store', () => {
 	it('should initialize with all ported pages', () => {
@@ -50,9 +55,9 @@ describe('rails', () => {
 	});
 	afterEach(() => localStorage.clear());
 
-	// The page and its decision are the work, so the workspace opens on them:
-	// the queue collapsed, the review panel open, at every desktop width.
-	it('opens with the queue collapsed and the review panel open', () => {
+	// Below BOTH_RAILS_MIN_WIDTH (1280px), the page and its decision are the work,
+	// so the workspace opens with the queue collapsed and the review panel open.
+	it('opens with the queue collapsed and the review panel open on a narrow window', () => {
 		pageStore.railCollapsed = { queue: false, panel: true };
 		pageStore.loadRailState();
 		expect(pageStore.railCollapsed).toEqual({ queue: true, panel: false });
@@ -104,11 +109,28 @@ describe('rails on a window wide enough for both', () => {
 	beforeEach(() => {
 		localStorage.clear();
 		if (pageStore.presenting) pageStore.togglePresent();
-		vi.stubGlobal('matchMedia', (q: string) => ({ matches: q.includes('min-width: 1600px') }));
+		vi.stubGlobal('matchMedia', (q: string) => ({
+			matches: q.includes(`min-width: ${BOTH_RAILS_MIN_WIDTH}px`)
+		}));
 	});
 	afterEach(() => {
 		vi.unstubAllGlobals();
 		localStorage.clear();
+	});
+
+	it('opens with both rails expanded by default, without persisting', () => {
+		expect(BOTH_RAILS_MIN_WIDTH).toBe(1280);
+		pageStore.railCollapsed = { queue: true, panel: true };
+		pageStore.loadRailState();
+		expect(pageStore.railCollapsed).toEqual({ queue: false, panel: false });
+		expect(localStorage.getItem('hhvc:railCollapsed')).toBeNull();
+	});
+
+	it('keeps a saved collapsed choice over the wide default', () => {
+		localStorage.setItem('hhvc:railCollapsed', JSON.stringify({ queue: true, panel: false }));
+		pageStore.railCollapsed = { queue: false, panel: false };
+		pageStore.loadRailState();
+		expect(pageStore.railCollapsed).toEqual({ queue: true, panel: false });
 	});
 
 	// The queue is how a reviewer moves on; on a wide window that no longer

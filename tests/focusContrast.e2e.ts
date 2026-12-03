@@ -64,8 +64,8 @@ import { gotoSignedIn } from './signedIn';
 /** SC 1.4.11 threshold for a focus indicator. */
 const MIN_RATIO = 3;
 
-/** How many Tab presses to walk. Enough to reach the panel controls. */
-const TAB_DEPTH = 25;
+/** How many Tab presses to walk. Enough to cross the open queue, toolbar, and reach edit targets. */
+const TAB_DEPTH = 45;
 
 type Measurement = {
 	tag: string;
