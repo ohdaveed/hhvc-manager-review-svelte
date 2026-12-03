@@ -77,10 +77,12 @@
 		<div class="ds-feedback flex flex-wrap items-center justify-between gap-6">
 			<span class="ds-feedback-label text-xl leading-7 font-bold">Was this page helpful?</span>
 			<div class="flex gap-3">
-				<button type="button" class="ds-feedback-btn" onclick={() => onFeedback?.(true)}>Yes</button
-				>
-				<button type="button" class="ds-feedback-btn" onclick={() => onFeedback?.(false)}>No</button
-				>
+				<button type="button" class="ds-feedback-btn" onclick={() => onFeedback?.(true)}>
+					Yes
+				</button>
+				<button type="button" class="ds-feedback-btn" onclick={() => onFeedback?.(false)}>
+					No
+				</button>
 			</div>
 		</div>
 	{/if}

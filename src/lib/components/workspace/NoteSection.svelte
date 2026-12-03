@@ -148,13 +148,15 @@
 			{#if missing}
 				<span
 					class="inline-flex min-w-5 items-center justify-center rounded-full bg-sfds-amber-l1 px-1.5 py-px text-xs font-semibold text-sfds-amber"
-					><span aria-hidden="true">!</span><span class="sr-only">needed to send back</span></span
 				>
+					<span aria-hidden="true">!</span><span class="sr-only">needed to send back</span>
+				</span>
 			{:else if hasNote}
 				<span
 					class="inline-flex min-w-5 items-center justify-center rounded-full bg-sfds-grey-l2 px-1.5 py-px text-xs font-semibold text-sfds-black"
-					><span aria-hidden="true">✓</span><span class="sr-only">written</span></span
 				>
+					<span aria-hidden="true">✓</span><span class="sr-only">written</span>
+				</span>
 			{/if}
 		</span>
 		<span aria-live="polite" class="text-[0.8125rem] font-normal text-sfds-slate-l3">

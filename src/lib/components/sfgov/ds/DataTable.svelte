@@ -110,9 +110,9 @@
 			<tbody>
 				{#each rows as row, i (i)}
 					<tr>
-						<th scope="row" class="ds-th ds-th-row" style:width="{rowHeaderWidth}px"
-							>{row.header}</th
-						>
+						<th scope="row" class="ds-th ds-th-row" style:width="{rowHeaderWidth}px">
+							{row.header}
+						</th>
 						{#each row.cells as cell, j (j)}
 							<td class="ds-td">
 								{@render cellContent(cell)}

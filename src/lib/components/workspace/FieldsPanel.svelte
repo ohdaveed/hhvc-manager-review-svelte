@@ -196,11 +196,11 @@
 					Choose the copy to edit
 				</h3>
 				<p class="mt-1.5 text-xs leading-5 text-sfds-black">
-					<span class="lg:hidden"
-						>Close this panel, then tap a heading, paragraph or bullet on the page.</span
-					><span class="hidden lg:inline"
-						>Click a heading, paragraph or bullet on the page. Shift-click to add more.</span
-					>
+					<span class="lg:hidden">
+						Close this panel, then tap a heading, paragraph or bullet on the page.
+					</span><span class="hidden lg:inline">
+						Click a heading, paragraph or bullet on the page. Shift-click to add more.
+					</span>
 					Then type your own wording, or ask the assistant to rewrite it in plain language or shorter.
 				</p>
 			</section>
@@ -283,8 +283,10 @@
 				<p class="mb-2 text-xs leading-[1.0625rem] text-sfds-slate-l3">
 					<a
 						href={resolve('/login')}
-						class="font-semibold text-sfds-action underline underline-offset-2">Sign in</a
-					> to save changes
+						class="font-semibold text-sfds-action underline underline-offset-2"
+					>
+						Sign in
+					</a> to save changes
 				</p>
 			{/if}
 			{#if unsavedHere > 0 || unsavedChange.savingAll}

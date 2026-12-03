@@ -348,11 +348,11 @@
 									{theme.heading}
 								</span>
 								{#if hasReview && progress.of > 0}
-									<span class="text-[0.8125rem] leading-[1.125rem] text-slate-700 tabular-nums"
-										><span>{progress.decided} of {progress.of}</span><span class="sr-only">
-											decided</span
-										></span
-									>
+									<span class="text-[0.8125rem] leading-[1.125rem] text-slate-700 tabular-nums">
+										<span>{progress.decided} of {progress.of}</span><span class="sr-only">
+											decided
+										</span>
+									</span>
 								{/if}
 							</button>
 						</li>

@@ -118,9 +118,9 @@
 							></span>
 							{label}
 							<!-- Adjacent, so no whitespace node puts a space before the colon. -->
-							<span class="tabular-nums">{entry.count}</span><span class="sr-only"
-								>: show these pages</span
-							>
+							<span class="tabular-nums">{entry.count}</span><span class="sr-only">
+								: show these pages
+							</span>
 						</button>
 					</li>
 				{/each}

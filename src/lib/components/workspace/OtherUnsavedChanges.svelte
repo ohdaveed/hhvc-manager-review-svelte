@@ -55,16 +55,20 @@
 						size="sm"
 						class="h-7 px-2 text-xs"
 						aria-label="Edit {name} again"
-						onclick={() => pageStore.select(change.fieldId, true)}>Edit</Button
+						onclick={() => pageStore.select(change.fieldId, true)}
 					>
+						Edit
+					</Button>
 					<Button
 						variant="ghost"
 						size="sm"
 						class="h-7 px-2 text-xs"
 						aria-label="Discard the change to {name}"
 						disabled={isSavingChange(change.fieldId)}
-						onclick={() => onCancel(change.fieldId)}>Discard</Button
+						onclick={() => onCancel(change.fieldId)}
 					>
+						Discard
+					</Button>
 					<Button
 						size="sm"
 						class="h-7 px-2 text-xs"

@@ -336,8 +336,10 @@
 		     words beside it, and the keys are described at the decision. -->
 			<kbd
 				class="ml-2 flex-none rounded border border-current/40 px-1.5 font-mono text-xs font-semibold"
-				aria-hidden="true">]</kbd
+				aria-hidden="true"
 			>
+				]
+			</kbd>
 		{/if}
 	</a>
 {/snippet}
@@ -354,8 +356,10 @@
 				<span>
 					<a
 						href={resolve('/login')}
-						class="font-semibold text-sfds-action underline underline-offset-2">Sign in</a
-					> to record a decision
+						class="font-semibold text-sfds-action underline underline-offset-2"
+					>
+						Sign in
+					</a> to record a decision
 				</span>
 			{:else if !liveRecord && pageData && sessionStore.signedIn && $pagesStore.length > 0}
 				<!-- Only once the review has loaded: an empty store while signed in
@@ -423,9 +427,9 @@
 			{/if}
 			{#if expiredHere}
 				<li>
-					<span class="font-semibold text-sfds-black"
-						>{plural(expiredHere, 'saved edit has', 'saved edits have')} expired</span
-					>: the page copy changed under them. Resolve on the Edit tab.
+					<span class="font-semibold text-sfds-black">
+						{plural(expiredHere, 'saved edit has', 'saved edits have')} expired
+					</span>: the page copy changed under them. Resolve on the Edit tab.
 				</li>
 			{/if}
 		</ul>
@@ -471,8 +475,10 @@
 					     key is in aria-keyshortcuts for a screen reader. -->
 					<kbd
 						class="absolute top-1 right-1.5 font-mono text-[0.6875rem] leading-none font-semibold"
-						aria-hidden="true">⇧{decision.key}</kbd
+						aria-hidden="true"
 					>
+						⇧{decision.key}
+					</kbd>
 				{/if}
 			</ToggleGroup.Item>
 		{/each}

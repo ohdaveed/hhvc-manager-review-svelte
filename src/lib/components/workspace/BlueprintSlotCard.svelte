@@ -53,9 +53,9 @@
 		{#if slot.filled}
 			<h3 class="bp-slot-title">
 				{#if slot.fieldIds.length}
-					<button type="button" class="bp-pick" aria-pressed={active} onclick={handlePick}
-						>{slot.label}</button
-					>
+					<button type="button" class="bp-pick" aria-pressed={active} onclick={handlePick}>
+						{slot.label}
+					</button>
 				{:else}
 					{slot.label}
 				{/if}

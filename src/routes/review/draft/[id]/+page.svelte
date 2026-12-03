@@ -33,8 +33,9 @@
 	     loaded yet", and calling it missing would flash over a real draft. -->
 	<p class="p-6 text-sm text-sfds-black">
 		This draft doesn’t exist or was deleted.
-		<a href={resolve('/')} class="font-semibold text-sfds-action underline">Go back to All pages</a
-		>.
+		<a href={resolve('/')} class="font-semibold text-sfds-action underline">
+			Go back to All pages
+		</a>.
 	</p>
 {:else}
 	<p class="p-6 text-sm text-sfds-slate-l3">Loading draft…</p>

@@ -43,8 +43,10 @@
 		href={destination.href}
 		target="_blank"
 		rel="noopener noreferrer"
-		data-mockup-link="external">{@render children()}</a
+		data-mockup-link="external"
 	>
+		{@render children()}
+	</a>
 {:else if internalHref}
 	<a class={className} href={internalHref} data-mockup-link="internal">{@render children()}</a>
 {:else}

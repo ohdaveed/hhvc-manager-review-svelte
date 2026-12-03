@@ -164,8 +164,10 @@
 				{#if item.key}
 					<kbd
 						class="flex-none rounded border border-border px-1.5 font-mono text-xs text-sfds-slate-l3"
-						aria-hidden="true">{item.key}</kbd
+						aria-hidden="true"
 					>
+						{item.key}
+					</kbd>
 				{/if}
 			</li>
 		{:else}

@@ -277,8 +277,10 @@
 							<span
 								class="min-w-4 rounded-full bg-sfds-action px-1 text-center text-xs leading-4 font-semibold text-white tabular-nums"
 								aria-hidden="true"
-								data-testid="unsaved-count">{unsavedCount}</span
+								data-testid="unsaved-count"
 							>
+								{unsavedCount}
+							</span>
 						{/if}
 					</Button>
 				{/snippet}

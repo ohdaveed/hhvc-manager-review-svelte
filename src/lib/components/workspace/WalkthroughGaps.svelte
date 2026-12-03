@@ -60,8 +60,9 @@
 {/snippet}
 
 {#snippet reasonText(reason: string)}
-	{#each reason.split('`') as part, i (i)}{#if i % 2 === 1}<code>{part}</code
-			>{:else}{part}{/if}{/each}
+	{#each reason.split('`') as part, i (i)}{#if i % 2 === 1}<code>
+				{part}
+			</code>{:else}{part}{/if}{/each}
 {/snippet}
 
 <!-- Two registers, kept apart because they ask for different things. A

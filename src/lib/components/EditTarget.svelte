@@ -145,9 +145,9 @@
 		     "Summary, Description, Button text" and never the wording. `hidden`
 		     still works as a description target, and unlike visually-hidden
 		     text it cannot join a heading's name when the host is an h1-h6. -->
-		<span id={descId} hidden
-			>{name}{selected ? `, field ${badge}` : ''}{expired ? ', saved wording expired' : ''}</span
-		>
+		<span id={descId} hidden>
+			{name}{selected ? `, field ${badge}` : ''}{expired ? ', saved wording expired' : ''}
+		</span>
 		{#if chip}
 			<!-- Inside the host, never beside it: the host may be an `li`, `dt` or
 			     `dd`, where a sibling would be invalid markup. Hidden, because the
@@ -159,8 +159,10 @@
 			<span
 				class="mt-1 inline-block rounded-[3px] border border-sfds-amber bg-sfds-amber-l1 px-1.5 py-px align-middle font-sans text-[0.6875rem] leading-4 font-bold tracking-[0.06em] text-sfds-black uppercase"
 				aria-hidden="true"
-				data-edit-expired>Expired</span
+				data-edit-expired
 			>
+				Expired
+			</span>
 		{/if}
 	</svelte:element>
 {:else}

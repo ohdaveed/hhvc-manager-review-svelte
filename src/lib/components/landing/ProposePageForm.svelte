@@ -273,8 +273,9 @@
 					<a
 						href={resolve(reviewHrefFor(confirmed.path))}
 						class="font-semibold text-site-action underline underline-offset-[3px] hover:text-site-action-dark"
-						>Open the draft</a
 					>
+						Open the draft
+					</a>
 				</p>
 			{/if}
 		</div>
@@ -285,8 +286,9 @@
 		<a
 			href={resolve('/login')}
 			class="font-semibold text-site-action underline underline-offset-[3px] hover:text-site-action-dark"
-			>Sign in to propose a page</a
-		>.
+		>
+			Sign in to propose a page
+		</a>.
 	</p>
 {:else}
 	<p class="text-slate-700">Preparing the form…</p>

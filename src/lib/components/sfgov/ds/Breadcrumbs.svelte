@@ -96,8 +96,10 @@
 							class="ds-crumb-more"
 							aria-expanded={expanded}
 							aria-label="Show {hiddenCount} hidden levels"
-							onclick={() => (expanded = true)}>…</button
+							onclick={() => (expanded = true)}
 						>
+							…
+						</button>
 						<svg
 							width="14"
 							height="14"

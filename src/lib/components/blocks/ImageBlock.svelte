@@ -22,9 +22,9 @@
 		<!-- The source is always an external page (Commons, Flickr), which resolve()
 		     does not apply to -- the same exemption MarkdownText makes for external links. -->
 		<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
-		<a href={image.credit.sourceUrl} rel="noopener noreferrer" target="_blank"
-			>{image.credit.license}</a
-		>
+		<a href={image.credit.sourceUrl} rel="noopener noreferrer" target="_blank">
+			{image.credit.license}
+		</a>
 	</figcaption>
 </figure>
 

@@ -230,8 +230,9 @@
 						-->
 						<code
 							class="mt-3 block overflow-x-auto rounded border border-border bg-muted p-3 text-sm break-all"
-							>{inviteLink}</code
 						>
+							{inviteLink}
+						</code>
 						<div class="mt-3 flex items-center gap-3">
 							<SiteButton variant="secondary" onclick={copyInviteLink}>
 								{inviteCopied ? 'Copied' : 'Copy link'}
