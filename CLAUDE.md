@@ -240,7 +240,7 @@ The ratchet passes `--tsconfig`, which bounds svelte-check to `tsconfig.json`'s 
 
 ## Deployment
 
-Netlify, site `sfhealthyhousing` (production `https://sfhealthyhousing.netlify.app`), **Git-connected and deploying automatically**. Merging to `main` publishes production, and every PR gets a deploy preview at `deploy-preview-<n>--sfhealthyhousing.netlify.app` — both build on Netlify, so builds do consume Netlify minutes. Netlify's build settings are overridden by `netlify.toml` in this repo, which is where the command and publish directory actually come from. Env vars are set on the Netlify site; `GEMINI_API_KEY` belongs there as a secret.
+Netlify, site `redline-desk` (production `https://redline-desk.netlify.app`), **Git-connected and deploying automatically**. Merging to `main` publishes production, and every PR gets a deploy preview at `deploy-preview-<n>--redline-desk.netlify.app` — both build on Netlify, so builds do consume Netlify minutes. Netlify's build settings are overridden by `netlify.toml` in this repo, which is where the command and publish directory actually come from. Env vars are set on the Netlify site; `GEMINI_API_KEY` belongs there as a secret.
 
 `netlify deploy --build --prod` still works and builds locally, but it is a manual override, not the normal path: the deploy it uploads carries no `commit_ref`, so it supersedes the commit-linked release and the published deploy can no longer be traced to a SHA. Reach for it only when Netlify's own build is unavailable.
 
@@ -262,7 +262,7 @@ enough.
 
 Supabase auth URLs must include any new origin, or magic links redirect to a dead URL. The hosted allow-list covers production, `localhost:5173`, and Netlify preview hostnames; `supabase/config.toml` covers the local stack.
 
-**Renaming the Netlify site is a new origin.** The site was renamed from `hhvc-manager-review` to `sfhealthyhousing` on 2026-11-22, in the Netlify dashboard. Netlify does not redirect a renamed site, so `hhvc-manager-review.netlify.app` returns 404 from that moment. Production's `site_url` and both projects' `uri_allow_list` still named the old host, so a magic link would have fallen back to a dead URL. Two consequences if it is ever renamed again:
+**Renaming the Netlify site is a new origin.** The site was renamed from `hhvc-manager-review` to `sfhealthyhousing` on 2026-11-22, in the Netlify dashboard, and again to `redline-desk` on 2026-12-02, so the address no longer names the program (done through the Netlify API, with `site_url` and the allow-list switched in the same sitting: the new host added first, the old host and its preview wildcard removed after the rename). Netlify does not redirect a renamed site, so `hhvc-manager-review.netlify.app` and `sfhealthyhousing.netlify.app` both return 404. After the first rename, production's `site_url` and both projects' `uri_allow_list` still named the old host, so a magic link would have fallen back to a dead URL. Two consequences if it is ever renamed again:
 
 - **Update `site_url` and `uri_allow_list` on both Supabase projects** (Dashboard → Authentication → URL Configuration, or `PATCH /v1/projects/<ref>/config/auth`), plus `SITE_URL` in `scripts/verify.sh`. `verify:live` is the one that notices: it probes the old host and gets a 404.
 - **Remove the old host from the allow-lists. Do not just add the new one.** A released `*.netlify.app` name can be claimed by anyone, and magic-link redirects carry the session in the URL fragment, so a stale entry would hand sign-in tokens to whoever registers it.
@@ -289,7 +289,7 @@ netlify build --context deploy-preview
 grep -rhoE 'https://[a-z0-9]+\.supabase\.co' build/   # expect kiynekyz…
 ```
 
-**Magic links from a preview need production's allow-list to cover preview hosts** (`https://*--sfhealthyhousing.netlify.app/**`), since previews now sign in against production's `auth.users`.
+**Magic links from a preview need production's allow-list to cover preview hosts** (`https://*--redline-desk.netlify.app/**`), since previews now sign in against production's `auth.users`.
 
 **`GEMINI_API_KEY` is shared across every context**, so a preview's AI rewrites spend the production key.
 

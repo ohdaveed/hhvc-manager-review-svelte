@@ -58,7 +58,7 @@ gh pr create
 Monitor:
 
 - **Required status checks** (`test & build`, `e2e`) per repo ruleset
-- **Netlify deploy preview** (https://deploy-preview-<n>--sfhealthyhousing.netlify.app)
+- **Netlify deploy preview** (https://deploy-preview-<n>--redline-desk.netlify.app)
 - **Review bot findings** (CodeRabbit, Qodo) that post automatically
 
 Do not proceed until CI is green. If merge is blocked, see Troubleshooting below.
@@ -145,10 +145,10 @@ Verify secret updates by calling the service that uses it (e.g., hit `/api/ai/ge
 Verify **at the live artifact**, not the build logs:
 
 ```sh
-curl -I https://sfhealthyhousing.netlify.app/
+curl -I https://redline-desk.netlify.app/
 # HTTP 200 expected
 
-curl -I https://sfhealthyhousing.netlify.app/api/ai/generate
+curl -I https://redline-desk.netlify.app/api/ai/generate
 # HTTP 401 expected (unauthenticated proxy call)
 ```
 
@@ -227,7 +227,7 @@ Previews read production, so a PR that adds a table, column or view has a previe
 CI passing does not guarantee the deployed version works. Always verify beyond the logs:
 
 ```bash
-curl -I https://deploy-preview-<n>--sfhealthyhousing.netlify.app/
+curl -I https://deploy-preview-<n>--redline-desk.netlify.app/
 # HTTP 200 expected
 
 git show origin/<branch>:src/file.ts | grep "expected_string"
