@@ -84,8 +84,9 @@
 			<a
 				href={action.href ?? '#'}
 				class="ds-spot-action inline-flex items-center justify-center gap-1 self-start"
-				>{action.label}</a
 			>
+				{action.label}
+			</a>
 		{/if}
 	</div>
 </div>

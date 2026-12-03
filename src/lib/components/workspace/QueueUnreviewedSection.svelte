@@ -74,9 +74,9 @@
 					{adding[id] ? 'Adding…' : 'Add'}
 				</Button>
 				{#if addFailed[id]}
-					<span role="alert" class="basis-full pl-2.5 text-xs text-sfds-red"
-						>Couldn’t add it. Try again.</span
-					>
+					<span role="alert" class="basis-full pl-2.5 text-xs text-sfds-red">
+						Couldn’t add it. Try again.
+					</span>
 				{/if}
 			</li>
 		{/each}

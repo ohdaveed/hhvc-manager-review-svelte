@@ -77,8 +77,10 @@
 					variant="ghost"
 					size="sm"
 					class="h-7 px-2 text-xs"
-					onclick={() => unsavedChange.reject(fieldId)}>Reject</Button
+					onclick={() => unsavedChange.reject(fieldId)}
 				>
+					Reject
+				</Button>
 				<Button
 					size="sm"
 					class="h-7 px-2 text-xs"
@@ -86,8 +88,10 @@
 					title={pageStore.hasUnsavedChange(pageId, fieldId)
 						? 'Save or cancel your unsaved change to this field first'
 						: undefined}
-					onclick={() => unsavedChange.accept(fieldId)}>Accept</Button
+					onclick={() => unsavedChange.accept(fieldId)}
 				>
+					Accept
+				</Button>
 			</div>
 		{:else if suggestion.status !== 'error'}
 			<!-- Accepting is undoable until Save records it, and `original`
@@ -102,8 +106,10 @@
 					aria-label="Undo {suggestion.status === 'accepted'
 						? 'accepting'
 						: 'rejecting'} this rewrite"
-					onclick={() => unsavedChange.undo(fieldId)}>Undo</Button
+					onclick={() => unsavedChange.undo(fieldId)}
 				>
+					Undo
+				</Button>
 			</div>
 		{/if}
 	</li>
@@ -124,20 +130,22 @@
 			     leaving it one-way is the same trap as a one-way Accept, just
 			     easier to trigger by accident. -->
 			{#if cardCounts.decided > 0}
-				<Button variant="ghost" size="sm" class="h-7 px-2 text-xs" onclick={undoAll}
-					>Undo all</Button
-				>
+				<Button variant="ghost" size="sm" class="h-7 px-2 text-xs" onclick={undoAll}>
+					Undo all
+				</Button>
 			{/if}
 			{#if cardCounts.pending > 0}
-				<Button variant="ghost" size="sm" class="h-7 px-2 text-xs" onclick={rejectAll}
-					>Reject all</Button
-				>
+				<Button variant="ghost" size="sm" class="h-7 px-2 text-xs" onclick={rejectAll}>
+					Reject all
+				</Button>
 				<Button
 					variant="ghost"
 					size="sm"
 					class="h-7 px-2 text-xs text-sfds-action"
-					onclick={acceptAll}>Accept all</Button
+					onclick={acceptAll}
 				>
+					Accept all
+				</Button>
 			{/if}
 		</span>
 	</div>

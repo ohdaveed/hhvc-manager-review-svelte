@@ -59,9 +59,9 @@
 				<!-- Present: the title is the link live draws (`MockupLink`), and the
 				     provenance note goes -- it is review chrome, not page copy. -->
 				<h3 class="cards-block-title">
-					{#if pageStore.presenting}<MockupLink target={card.url ?? card.target}
-							>{linked ? linked.title : card.title}</MockupLink
-						>{:else}{linked ? linked.title : card.title}{/if}
+					{#if pageStore.presenting}<MockupLink target={card.url ?? card.target}>
+							{linked ? linked.title : card.title}
+						</MockupLink>{:else}{linked ? linked.title : card.title}{/if}
 				</h3>
 				{#if linked && inheritedOf(card) === 'inherits' && linked.summary}
 					<p class="cards-block-desc">{linked.summary}</p>
@@ -75,9 +75,9 @@
 					class="cards-block-title"
 					data-rewrite-field={`sections.${sectionKey}.cards.${i}.title`}
 				>
-					<MockupLink target={card.url ?? card.target}
-						><MarkdownText value={card.title} interactive={false} /></MockupLink
-					>
+					<MockupLink target={card.url ?? card.target}>
+						<MarkdownText value={card.title} interactive={false} />
+					</MockupLink>
 				</h3>
 			{:else if card.title}
 				<EditTarget

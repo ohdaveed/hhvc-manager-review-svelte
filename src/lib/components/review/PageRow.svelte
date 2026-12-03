@@ -130,9 +130,9 @@
 		<span class="grid min-w-0 flex-1 grid-cols-[minmax(0,1fr)_auto_auto] gap-x-3">
 			<span class="col-start-1 row-start-1 block min-w-0">{@render titleLine()}</span>
 			{#if badge}
-				<span data-slot="page-row-badge" class="col-start-2 row-span-2 row-start-1 self-center"
-					>{@render badge()}</span
-				>
+				<span data-slot="page-row-badge" class="col-start-2 row-span-2 row-start-1 self-center">
+					{@render badge()}
+				</span>
 			{/if}
 			<span class="col-start-1 row-start-2 block min-w-0">{@render metaLine()}</span>
 			<ChevronRight

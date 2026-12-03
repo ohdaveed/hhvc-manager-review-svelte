@@ -96,9 +96,9 @@
 						<!-- Present: the title is the link live draws (`MockupLink`), and
 						     the provenance note goes -- it is review chrome, not page copy. -->
 						<div class="link-grid-title">
-							{#if pageStore.presenting}<MockupLink target={item.url ?? item.target}
-									>{linked ? linked.title : item.title}</MockupLink
-								>{:else}{linked ? linked.title : item.title}{/if}
+							{#if pageStore.presenting}<MockupLink target={item.url ?? item.target}>
+									{linked ? linked.title : item.title}
+								</MockupLink>{:else}{linked ? linked.title : item.title}{/if}
 						</div>
 						{#if linked && inheritedOf(item) === 'inherits' && linked.summary}
 							<div class="link-grid-note">{linked.summary}</div>
@@ -109,9 +109,9 @@
 					{:else if item.title && pageStore.presenting}
 						<!-- Present: the title is the link live draws (`MockupLink`). -->
 						<div class="link-grid-title" data-rewrite-field={`${fieldPrefix}.${i}.title`}>
-							<MockupLink target={item.url ?? item.target}
-								><MarkdownText value={item.title} interactive={false} /></MockupLink
-							>
+							<MockupLink target={item.url ?? item.target}>
+								<MarkdownText value={item.title} interactive={false} />
+							</MockupLink>
 						</div>
 					{:else if item.title}
 						<EditTarget

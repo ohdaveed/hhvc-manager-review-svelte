@@ -100,8 +100,10 @@
 									<span
 										class="ml-1 rounded-full px-1.5 py-px text-[0.6875rem] font-semibold {READINESS_BADGE_CLASS[
 											d.badge
-										]}">{d.badgeLabel}</span
+										]}"
 									>
+										{d.badgeLabel}
+									</span>
 									{#each d.reasons as reason (reason)}
 										<span class="block text-sfds-slate-l3">{reason}</span>
 									{/each}
@@ -132,9 +134,9 @@
 					>
 						{fine.length}
 						{fine.length === 1 ? 'item goes' : 'items go'} into Karl
-						<span class="text-xs text-sfds-action underline underline-offset-2"
-							>{showFine ? 'Hide' : 'Show'}</span
-						>
+						<span class="text-xs text-sfds-action underline underline-offset-2">
+							{showFine ? 'Hide' : 'Show'}
+						</span>
 					</button>
 					{#if showFine}
 						<ul

@@ -50,8 +50,10 @@
 				class="ds-badge inline-flex items-center"
 				style:background={badge.bg ?? '#FDE4D7'}
 				style:border-color={badge.bg ?? '#FDE4D7'}
-				style:color={badge.fg ?? '#942A00'}>{badge.label}</span
+				style:color={badge.fg ?? '#942A00'}
 			>
+				{badge.label}
+			</span>
 		{/if}
 	</div>
 

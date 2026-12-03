@@ -131,17 +131,17 @@
 	     in Karl -- the panel to add from the block menu (when the
 	     heading replaced it as the name) and the raw field name. -->
 	<div class="step-card-head">
-		<span class="numeral numeral-active" class:numeral-blocking={step.severity === 'blocking'}
-			>{step.n}</span
-		>
+		<span class="numeral numeral-active" class:numeral-blocking={step.severity === 'blocking'}>
+			{step.n}
+		</span>
 		<span class="step-card-titles">
-			<span class="step-card-name" id={`step-name-${stepIndex}`}
-				>{step.heading ?? step.uiLabel}</span
-			>
-			<span class="step-card-panel"
-				>{#if step.heading}{step.uiLabel} ·
-				{/if}<code>{step.rawName}</code></span
-			>
+			<span class="step-card-name" id={`step-name-${stepIndex}`}>
+				{step.heading ?? step.uiLabel}
+			</span>
+			<span class="step-card-panel">
+				{#if step.heading}{step.uiLabel} ·
+				{/if}<code>{step.rawName}</code>
+			</span>
 		</span>
 	</div>
 

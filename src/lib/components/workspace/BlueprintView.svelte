@@ -322,12 +322,12 @@
 					     the start of a block, which printed "Campaign page· 2 to fix".
 					     The count says what the Karl tab and chips say ("needs a fix"). -->
 					{placements.type} page{#if fixCount}&nbsp;·
-						<strong class="bp-fix-count"
-							>{fixCount}
+						<strong class="bp-fix-count">
+							{fixCount}
 							{fixCount === 1
 								? PLACEMENT_LABELS['needs-fix'].counted[0]
-								: PLACEMENT_LABELS['needs-fix'].counted[1]}</strong
-						>{/if}
+								: PLACEMENT_LABELS['needs-fix'].counted[1]}
+						</strong>{/if}
 				</p>
 			</div>
 
@@ -359,8 +359,9 @@
 							class="bp-url-copy"
 							data-testid="copy-page-url"
 							onclick={() => copyValue('page-url', 'URL', own)}
-							>{copied === 'page-url' ? 'Copied' : 'Copy'}<span class="sr-only"> URL</span></button
 						>
+							{copied === 'page-url' ? 'Copied' : 'Copy'}<span class="sr-only"> URL</span>
+						</button>
 						<span class="bp-url-note">Karl’s pattern: {placements.url.pattern}</span>
 					{:else}
 						{placements.url.pattern}

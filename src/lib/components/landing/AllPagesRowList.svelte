@@ -64,10 +64,9 @@
 					     tab: the visible template, decision and note are `aria-hidden`,
 					     so each is said once. Inside the title's span, so no whitespace
 					     node splits ", Approved" from the title. -->
-					<span class="block"
-						>{title}<span class="sr-only">{srDetails(s, type, noted)}{m.meta ? ',' : ''}</span
-						></span
-					>
+					<span class="block">
+						{title}<span class="sr-only">{srDetails(s, type, noted)}{m.meta ? ',' : ''}</span>
+					</span>
 					{#if m.meta || noted}
 						<span
 							data-slot="page-row-meta"
@@ -87,8 +86,9 @@
 								<span
 									aria-hidden="true"
 									class="ml-1 inline-flex items-center gap-1 whitespace-nowrap"
-									><MessageSquare class="size-3.5" />Note</span
 								>
+									<MessageSquare class="size-3.5" />Note
+								</span>
 							{/if}
 						</span>
 					{/if}
@@ -107,8 +107,10 @@
 						s &&
 						s !== 'needs-review'
 							? "after:ml-3 after:content-['·'] @3xl:after:content-none"
-							: ''}">{type}</span
+							: ''}"
 					>
+						{type}
+					</span>
 				{:else}
 					<span aria-hidden="true" class="hidden @3xl:block"></span>
 				{/if}
@@ -123,8 +125,10 @@
 							<span
 								aria-hidden="true"
 								data-slot="page-row-badge"
-								class="{pill} font-medium {STATUS_LABELS[s].badge}">{STATUS_LABELS[s].label}</span
+								class="{pill} font-medium {STATUS_LABELS[s].badge}"
 							>
+								{STATUS_LABELS[s].label}
+							</span>
 							{#if s === 'approved'}
 								<a
 									href="{resolve(reviewHrefFor(path))}{WALKTHROUGH_QUERY}"

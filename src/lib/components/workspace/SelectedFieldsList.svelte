@@ -105,13 +105,17 @@
 							variant="ghost"
 							size="sm"
 							class="h-7 px-2 text-xs"
-							onclick={() => unsavedChange.keepBaseCopy(pageId, fieldId)}>Use the base copy</Button
+							onclick={() => unsavedChange.keepBaseCopy(pageId, fieldId)}
 						>
+							Use the base copy
+						</Button>
 						<Button
 							size="sm"
 							class="h-7 px-2 text-xs"
-							onclick={() => unsavedChange.reconfirm(pageId, fieldId)}>Re-confirm wording</Button
+							onclick={() => unsavedChange.reconfirm(pageId, fieldId)}
 						>
+							Re-confirm wording
+						</Button>
 					</div>
 				</div>
 			{/if}
@@ -126,8 +130,10 @@
 						class="h-7 px-2 text-xs"
 						aria-label="Cancel the change to {field.name}"
 						disabled={isSavingChange(fieldId)}
-						onclick={() => onCancel(fieldId)}>Cancel</Button
+						onclick={() => onCancel(fieldId)}
 					>
+						Cancel
+					</Button>
 					<Button
 						size="sm"
 						class="h-7 px-2 text-xs"

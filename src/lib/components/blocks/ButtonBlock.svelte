@@ -28,9 +28,9 @@
 	<div class="button-block" data-variant={variant}>
 		{#if pageStore.presenting}
 			<!-- Present: the button goes where its `url` says (`MockupLink`). -->
-			<MockupLink target={url} class="button-block-cta"
-				><MarkdownText value={text} interactive={false} /></MockupLink
-			>
+			<MockupLink target={url} class="button-block-cta">
+				<MarkdownText value={text} interactive={false} />
+			</MockupLink>
 		{:else}
 			<EditTarget as="span" class="button-block-cta" {fieldId} name={`${name}`} value={text} />
 		{/if}

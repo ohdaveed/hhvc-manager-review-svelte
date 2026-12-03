@@ -289,9 +289,9 @@
 	{#if !loaded}
 		{#if sessionStore.knownSignedOut}
 			<p class="pt-4 text-sm text-sfds-slate-l3">
-				<a href={resolve('/login')} class="font-semibold text-sfds-action hover:underline"
-					>Sign in</a
-				> to load the review queue.
+				<a href={resolve('/login')} class="font-semibold text-sfds-action hover:underline">
+					Sign in
+				</a> to load the review queue.
 			</p>
 		{:else if loadState === 'failed'}
 			<!-- Announced: it replaces a loading line the reviewer was waiting on.

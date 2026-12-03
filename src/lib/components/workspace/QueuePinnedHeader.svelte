@@ -50,9 +50,9 @@
 			<div class="min-w-0 flex-1">
 				<StatusBar size="sm" {counts} {total} />
 			</div>
-			<span class="flex-none text-sfds-small font-semibold text-sfds-slate-l3 tabular-nums"
-				>{pct}%</span
-			>
+			<span class="flex-none text-sfds-small font-semibold text-sfds-slate-l3 tabular-nums">
+				{pct}%
+			</span>
 		</section>
 	{/if}
 	<div>
@@ -76,8 +76,9 @@
 				size="sm"
 				bind:pressed={proposedOnly}
 				class="px-2 text-xs aria-pressed:border-sfds-action aria-pressed:bg-sfds-blue-l1 aria-pressed:font-semibold aria-pressed:text-sfds-action data-[state=on]:bg-sfds-blue-l1 max-lg:min-h-11"
-				>Proposed</Toggle
 			>
+				Proposed
+			</Toggle>
 			{#if loaded}
 				<Toggle
 					variant="outline"
@@ -85,8 +86,9 @@
 					bind:pressed={karlTodoOnly}
 					class="px-2 text-xs aria-pressed:border-sfds-action aria-pressed:bg-sfds-blue-l1 aria-pressed:font-semibold aria-pressed:text-sfds-action data-[state=on]:bg-sfds-blue-l1 max-lg:min-h-11"
 					title="Approved, and not yet marked built in Build in Karl on this device"
-					>Ready for Karl</Toggle
 				>
+					Ready for Karl
+				</Toggle>
 			{/if}
 		</div>
 		{#if hasCustomOrder}
