@@ -214,6 +214,14 @@
 			}
 		}}
 		onWriteFeedback={writeFeedback}
-		onShowKarl={activeTab === 'karl' ? undefined : () => (activeTab = 'karl')}
+		onShowKarl={activeTab === 'karl'
+			? undefined
+			: async () => {
+					activeTab = 'karl';
+					await tick();
+					const first = document.querySelector<HTMLElement>('#karl-problems button');
+					first?.scrollIntoView({ block: 'center', behavior: 'instant' });
+					first?.focus();
+				}}
 	/>
 </Tabs.Root>
