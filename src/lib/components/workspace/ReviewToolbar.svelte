@@ -171,15 +171,15 @@
 				Review{#if status}<span class="sr-only">({statusLabel})</span>
 					{@render statusDot(status)}{/if}
 			</Button>
-			{#if canBuild}
-				<ModeSwitch
-					current="review"
-					size="sm"
-					showKey={pageStore.shortcutsOn}
-					onReview={() => {}}
-					onBuild={() => pageStore.showBlueprint()}
-				/>
-			{/if}
+			<ModeSwitch
+				current="review"
+				size="sm"
+				{canBuild}
+				showKey={pageStore.shortcutsOn}
+				onReview={() => {}}
+				onBuild={() => pageStore.showBlueprint()}
+				onWalkthrough={() => pageStore.enterWalkthrough()}
+			/>
 		{/if}
 		<div class="flex flex-none items-center gap-1">
 			{#if prevPath}

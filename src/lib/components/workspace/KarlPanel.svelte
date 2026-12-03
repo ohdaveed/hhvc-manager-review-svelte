@@ -1,17 +1,13 @@
 <script lang="ts">
-	import ClipboardList from '@lucide/svelte/icons/clipboard-list';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import { pageStore } from '#lib/stores/pageData.svelte.ts';
-	import { fieldCopy } from '#lib/review/fieldCopy.svelte.ts';
 	import { outlineContext, pagePlacements } from '#lib/karl/outlineContext.ts';
 	import { READINESS_BADGE_CLASS, buildReadinessSummary } from '#lib/karl/readinessRows.ts';
 
 	let {
-		pageId,
 		pageData,
 		views = true
 	}: {
-		pageId?: string;
 		/** The page as shown, for the readiness list. */
 		pageData?: unknown;
 		/** False on drafts, which have no Karl outline: readiness says so. */
@@ -38,53 +34,12 @@
 	const problems = $derived(readiness?.rows.filter(isProblem) ?? []);
 	const fine = $derived(readiness?.rows.filter((r) => !isProblem(r)) ?? []);
 	let showFine = $state(false);
-
-	const approved = $derived(fieldCopy.liveRow(pageId)?.status === 'approved');
-
-	// Steps already ticked off in the walkthrough, on this device. A count, not
-	// "N of M": the total needs the walkthrough built, and the panel is not the
-	// place to walk the page against the whole Karl inventory just to say it.
-	const copiedHere = $derived(pageId ? (pageStore.copiedSteps[pageId]?.length ?? 0) : 0);
 </script>
 
 <div class="flex flex-col gap-4 p-3">
-	<!-- Mockup, Build in Karl and the overlay were three cards here, a second
-	     copy of controls the toolbar now carries on every tab (with K and O),
-	     so they are not repeated. What stays is what only this tab has. -->
-	<!-- The way into the walkthrough, and its only entry besides the landing
-	     list's Karl walkthrough link. It says what it is for, because a button name alone
-	     did not tell anyone the transfer step existed. -->
-	<section
-		class="space-y-3 rounded-xl bg-white p-3.5 shadow-[0_0_0_1px_var(--color-sfds-grey-l2)]"
-		aria-labelledby="karl-handoff"
-	>
-		<div class="flex items-baseline justify-between gap-2">
-			<h3 id="karl-handoff" class="text-sm font-bold">Karl walkthrough</h3>
-			{#if approved}
-				<span class="text-xs font-semibold text-sfds-green">Ready to move</span>
-			{/if}
-		</div>
-		<p class="text-sm text-sfds-black">
-			The Karl walkthrough takes you through this page one Karl field at a time, with the copy ready
-			to paste and anything that won’t carry over flagged.
-		</p>
-		<Button
-			variant={approved ? 'default' : 'outline'}
-			class="h-10 w-full gap-1.5"
-			onclick={() => pageStore.enterWalkthrough()}
-		>
-			<ClipboardList class="size-4" aria-hidden="true" />
-			{copiedHere > 0 ? 'Resume' : 'Start'} the Karl walkthrough
-		</Button>
-		{#if copiedHere > 0}
-			<p class="text-xs text-sfds-slate-l3">
-				{copiedHere}
-				{copiedHere === 1 ? 'step' : 'steps'} copied so far on this device.
-			</p>
-		{/if}
-	</section>
-
-	<!-- Last: reference for the two actions above, and as long as the page. -->
+	<!-- Mockup, Build in Karl, the walkthrough and the overlay were cards here, a
+	     second copy of controls the toolbar carries on every tab, so they are not
+	     repeated. What stays is what only this tab has: the readiness list. -->
 	{#if readiness}
 		<section
 			class="overflow-hidden rounded-xl bg-white shadow-[0_0_0_1px_var(--color-sfds-grey-l2)]"

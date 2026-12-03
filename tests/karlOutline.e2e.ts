@@ -208,10 +208,7 @@ test.describe('Karl outline', () => {
 		const bar = page.locator('nav.review-toolbar');
 		await expect(bar.getByRole('button', { name: 'Build in Karl' })).toHaveCount(0);
 		await expect(bar.getByRole('button', { name: 'Karl overlay' })).toHaveCount(0);
-		await page.getByRole('tab', { name: 'Karl' }).click();
-		await expect(
-			page.getByRole('button', { name: /^(Start|Resume) the Karl walkthrough$/ })
-		).toBeVisible();
+		await expect(bar.getByRole('button', { name: 'Walkthrough' })).toBeVisible();
 		await page.getByRole('tab', { name: /^Edit/ }).click();
 		await expect(page.getByRole('switch', { name: 'Show Karl fields' })).toHaveCount(0);
 		await expect(page.locator('[data-karl-status]')).toHaveCount(0);
