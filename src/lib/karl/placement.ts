@@ -21,6 +21,7 @@
 import { PROMOTE_PANEL, panelByRawName } from '#lib/legacy-core/karl-blocks.js';
 import { deriveFieldKey, sectionKeyOf } from '#lib/corpus/fieldKey.ts';
 import { extractCopy, type CorpusPage } from '#lib/corpus/fields.ts';
+import { flagSeverityOf, karlFormUrl, karlNavPath, type GapSeverity } from './handoff';
 import type { ReviewRecord } from './reviewRecord';
 import { transcriptFor, type Corpus } from './transcript';
 import { formLabel, schemaFor, type FieldRule } from './schema';
@@ -125,6 +126,25 @@ type UnplacedItem = {
 	fieldIds: string[];
 };
 
+/** One option in a Karl page/snippet chooser. */
+export type PanelChoice = {
+	label: string;
+	pageKey: string;
+	slug: string;
+};
+
+/** A panel-level gap flagged by the transcript (blocking vs advisory). */
+export type PanelFlag = {
+	severity: GapSeverity;
+	notes: string[];
+};
+
+/** A page-level gap flagged by the transcript ("Resolve before saving"). */
+export type PageFlag = {
+	path: string;
+	reason: string;
+};
+
 /** One Karl panel, as the Blueprint draws it. */
 type PanelFill = {
 	rawName: string;
@@ -134,6 +154,12 @@ type PanelFill = {
 	filled: boolean;
 	/** The values the transcript resolved into this panel, in the form's terms. */
 	values: { label: string; value: string }[];
+	/** Options when Karl asks the builder to choose a page/snippet rather than type. */
+	choices: PanelChoice[];
+	/** Present when the transcript flagged this panel as needing attention before saving. */
+	flag: PanelFlag | null;
+	/** Prose notes from the transcript explaining why copy maps here ("Why this mapping"). */
+	mappingNotes: string[];
 	/** The rendered field ids it holds, for jumping to them. */
 	fieldIds: string[];
 	status: PlacementStatus;
@@ -177,11 +203,14 @@ function judgeStepCount(count: number, rules: readonly FieldRule[]): StepCount |
 
 export type PagePlacements = {
 	type: string;
+	formUrl: string;
+	navPath: string;
 	fields: Map<string, Placement>;
 	sections: Map<string, SectionPlacement>;
 	/** The What to know box, which holds two panels and is chipped as one block. */
 	whatToKnow: SectionPlacement | null;
 	unplaced: UnplacedItem[];
+	flags: PageFlag[];
 	/** `null` when the page has no steps in a panel Karl limits them on. */
 	stepCount: StepCount | null;
 	panels: PanelFill[];
@@ -194,10 +223,12 @@ export type PagePlacements = {
 type Entry = {
 	rawName: string;
 	uiLabel: string;
+	outcome?: string;
 	inferred?: boolean;
 	sectionIndex?: number;
 	fields: { label: string; value: string }[];
-	choices: { label: string }[];
+	choices: { label?: unknown; pageKey?: unknown; slug?: unknown }[];
+	notes?: unknown[];
 };
 type Section = { heading?: unknown; fieldKey?: unknown };
 type Page = CorpusPage & { type?: unknown; sections?: Section[] };
@@ -810,10 +841,51 @@ export function placementsFor(
 		if (panel.subPanelOf || seenPanels.has(panel.rawName)) continue;
 		seenPanels.add(panel.rawName);
 		const entries = transcript.entries.filter((e) => e.rawName === panel.rawName);
-		const values = entries.flatMap((e) => [
-			...e.fields,
-			...e.choices.map((c) => ({ label: 'Choose page', value: c.label }))
-		]);
+		const values = entries.flatMap((e) =>
+			Array.isArray(e.fields)
+				? e.fields.filter(
+						(f) =>
+							typeof f?.label === 'string' && typeof f?.value === 'string' && f.value.trim() !== ''
+					)
+				: []
+		);
+		const choices: PanelChoice[] = entries.flatMap((e) =>
+			Array.isArray(e.choices)
+				? e.choices.flatMap((c) => {
+						const label = String(c?.label ?? '').trim();
+						if (!label) return [];
+						return [
+							{
+								label,
+								pageKey: String(c?.pageKey ?? ''),
+								slug: String(c?.slug ?? '')
+							}
+						];
+					})
+				: []
+		);
+		const flaggedEntries = entries.filter((e) => e.outcome === 'FLAG');
+		const flag: PanelFlag | null = flaggedEntries.length
+			? {
+					severity: flagSeverityOf(type, panel.rawName),
+					notes: [
+						...new Set(
+							flaggedEntries.flatMap((e) =>
+								Array.isArray(e.notes) ? e.notes.map(String).filter((n) => n.trim() !== '') : []
+							)
+						)
+					]
+				}
+			: null;
+		const mappingNotes = [
+			...new Set(
+				entries
+					.filter((e) => e.outcome !== 'FLAG')
+					.flatMap((e) =>
+						Array.isArray(e.notes) ? e.notes.map(String).filter((n) => n.trim() !== '') : []
+					)
+			)
+		];
 		const fieldIds = [...fields.values()]
 			.filter((f) => f.rawName === panel.rawName)
 			.map((f) => f.fieldId);
@@ -825,8 +897,11 @@ export function placementsFor(
 				panel.label,
 			required: panel.required,
 			inert: panel.inert,
-			filled: values.length > 0,
+			filled: values.length > 0 || choices.length > 0,
 			values,
+			choices,
+			flag,
+			mappingNotes,
 			fieldIds,
 			status: worstOf(fieldIds.map((id) => fields.get(id)!.status)),
 			// A repeatable panel holds several sections; the slot's status is the
@@ -861,12 +936,22 @@ export function placementsFor(
 			}
 		: null;
 
+	const flags: PageFlag[] = Array.isArray(transcript.flags)
+		? transcript.flags.map((f) => ({
+				path: String(f?.path ?? ''),
+				reason: String(f?.reason ?? '')
+			}))
+		: [];
+
 	return {
 		type,
+		formUrl: karlFormUrl(type),
+		navPath: karlNavPath(type),
 		fields,
 		sections: sectionPlacements,
 		whatToKnow,
 		unplaced: unplacedItems,
+		flags,
 		// At most one panel per content type limits its items without scoping the
 		// limit to a block or a step, so there is one judgement to find;
 		// `schema.test.ts` fails if a second such panel is ever declared.

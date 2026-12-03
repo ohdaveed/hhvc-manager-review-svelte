@@ -1,5 +1,5 @@
 /**
- * `ReviewLoad` and `WalkthroughDeepLink` -- the two per-mount pieces the
+ * `ReviewLoad` and `BuildDeepLink` -- the two per-mount pieces the
  * review layout (and, for the load, the landing page) make in their script.
  * The rules have their own tests beside them in `src/lib/review/`; these pin
  * the wiring: `loadReview` is what gets called, once, and the state the pages
@@ -11,7 +11,7 @@ const loadReview = vi.fn<() => Promise<() => void>>();
 vi.mock('#lib/stores/reviewState.ts', () => ({ loadReview: () => loadReview() }));
 
 const { ReviewLoad } = await import('#lib/review/reviewLoad.svelte.ts');
-const { WalkthroughDeepLink } = await import('#lib/review/walkthroughDeepLink.svelte.ts');
+const { BuildDeepLink } = await import('#lib/review/buildDeepLink.svelte.ts');
 
 const settle = () => new Promise((r) => setTimeout(r, 0));
 
@@ -85,9 +85,9 @@ describe('ReviewLoad', () => {
 	});
 });
 
-describe('WalkthroughDeepLink', () => {
+describe('BuildDeepLink', () => {
 	it('opens once, after the layout has armed it and the page exists', () => {
-		const link = new WalkthroughDeepLink();
+		const link = new BuildDeepLink();
 		link.navigated(true);
 		expect(link.takeOpen(true)).toBe(false);
 		link.arm();
@@ -97,7 +97,7 @@ describe('WalkthroughDeepLink', () => {
 	});
 
 	it('lets the URL be corrected only after the first navigation', () => {
-		const link = new WalkthroughDeepLink();
+		const link = new BuildDeepLink();
 		expect(link.urlIsStale(true, false)).toBe(false);
 		link.navigated(false);
 		expect(link.urlIsStale(true, false)).toBe(true);

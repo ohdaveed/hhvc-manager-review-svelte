@@ -897,3 +897,36 @@ describe('component checks the placements took over', () => {
 		expect(p.sections.get('s')?.status).toBe('needs-fix');
 	});
 });
+
+describe('Blueprint handoff enrichment', () => {
+	it('keeps chooser options in panel.choices rather than flattening into text values', () => {
+		const p = of('rodentsReport');
+		const agency = p.panels.find((x) => x.rawName === 'primary_agency')!;
+		expect(agency.filled).toBe(true);
+		expect(agency.values).toEqual([]);
+		expect(agency.choices.length).toBeGreaterThan(0);
+		expect(agency.choices[0].label).not.toBe('');
+		expect(agency.choices[0].label).not.toBe('[object Object]');
+	});
+
+	it('marks blocking vs advisory panel flags without marking empty panels filled', () => {
+		const p = of('afterReport');
+		const agency = p.panels.find((x) => x.rawName === 'primary_agency')!;
+		expect(agency.filled).toBe(false);
+		expect(agency.flag?.severity).toBe('blocking');
+
+		const fee = of('payFee');
+		const cost = fee.panels.find((x) => x.rawName === 'cost')!;
+		expect(cost.filled).toBe(true);
+		expect(cost.flag?.severity).toBe('advisory');
+	});
+
+	it('carries formUrl, navPath, and page flags on PagePlacements', () => {
+		const p = of('aboutHhvcTeam');
+		expect(p.formUrl).toContain('/admin/pages/add/sf/aboutpage/2/');
+		expect(p.navPath).not.toBe('');
+
+		const g = gap('afterReport');
+		expect(Array.isArray(g.flags)).toBe(true);
+	});
+});

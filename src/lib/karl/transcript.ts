@@ -44,6 +44,7 @@ export type Transcript = {
 	entries: TranscriptEntry[];
 	/** Positional path -> raw Karl panel name, for each piece of copy placed. */
 	claims: Record<string, string>;
+	flags?: { path: string; reason: string }[];
 	unmapped: { path: string; shape: string; reason: string }[];
 	[key: string]: unknown;
 };

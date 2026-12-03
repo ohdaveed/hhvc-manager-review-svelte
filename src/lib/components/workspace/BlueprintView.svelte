@@ -1,10 +1,15 @@
 <script lang="ts">
 	import { tick } from 'svelte';
+	import Check from '@lucide/svelte/icons/check';
+	import Copy from '@lucide/svelte/icons/copy';
+	import Download from '@lucide/svelte/icons/download';
+	import ExternalLink from '@lucide/svelte/icons/external-link';
 	import Page from '#lib/components/Page.svelte';
 	import SiteFooter from '#lib/components/sfgov/SiteFooter.svelte';
 	import SiteHeader from '#lib/components/sfgov/SiteHeader.svelte';
 	import { setMockupReadonly } from '#lib/components/mockupReadonly.ts';
 	import { setOutlineContext } from '#lib/karl/outlineContext.ts';
+	import type { BlueprintHandoff } from '#lib/karl/handoff.ts';
 	import { PLACEMENT_LABELS, outlineSummary, type PagePlacements } from '#lib/karl/placement.ts';
 	import {
 		clipboardHtmlOf,
@@ -14,6 +19,7 @@
 	} from '#lib/karl/richValue.ts';
 	import type { ReviewStatus } from '#lib/review/statusLabels.ts';
 	import { fitFrame, pageStore } from '#lib/stores/pageData.svelte.ts';
+	import BlueprintGaps from './BlueprintGaps.svelte';
 	import BlueprintHeader from './BlueprintHeader.svelte';
 	import BlueprintSlotCard from './BlueprintSlotCard.svelte';
 	import BlueprintUnplacedTray from './BlueprintUnplacedTray.svelte';
@@ -60,21 +66,26 @@
 	 */
 	let {
 		placements,
+		handoff = { stale: [], markdown: '' },
 		page,
 		pageId,
 		status,
+		unsavedCount = 0,
 		onGo,
 		onExport,
 		onExit,
 		onShow
 	}: {
 		placements: PagePlacements;
-		/** The page as shown in the review: the copy the mockup renders. */
+		handoff?: BlueprintHandoff;
+		/** The page as recorded: saved copy, with unsaved edits left out. */
 		page: { title?: unknown } & Record<string, unknown>;
 		/** The routable id, which progress is stored under. */
 		pageId: string;
 		/** The review decision; `undefined` when the page is not in the review. */
 		status: ReviewStatus | undefined;
+		/** Number of unsaved edits in Review not reflected in this view. */
+		unsavedCount?: number;
 		/** Open another page, staying in this view. Takes a `pages.path`. */
 		onGo: (path: string) => void;
 		onExport: () => void;
@@ -262,8 +273,50 @@
 		reveal(mockPane, active ? fieldEls(active.fieldIds)[0] : null, true);
 	}
 
-	function handleToggleEntered(rawName: string, checked: boolean) {
+	async function handleToggleEntered(rawName: string, checked: boolean) {
 		pageStore.setPanelEntered(pageId, rawName, checked);
+		if (!checked) return;
+		const currentIdx = slots.findIndex((s) => s.rawName === rawName);
+		if (currentIdx < 0) return;
+		const ordered = [...slots.slice(currentIdx + 1), ...slots.slice(0, currentIdx)];
+		const nextSlot = ordered.find((s) => s.filled && !pageStore.isPanelEntered(pageId, s.rawName));
+		if (!nextSlot) return;
+		picked = nextSlot.rawName;
+		await tick();
+		reveal(
+			listPane,
+			listPane?.querySelector(`[data-karl-panel="${CSS.escape(nextSlot.rawName)}"]`)
+		);
+	}
+
+	async function copyMarkdown() {
+		try {
+			await navigator.clipboard.writeText(handoff.markdown);
+			copied = 'markdown';
+			failed = null;
+			announcement = 'Copied Karl markdown transcript.';
+			clearTimeout(copyTimer);
+			copyTimer = setTimeout(() => {
+				if (copied === 'markdown') copied = null;
+			}, 1600);
+		} catch {
+			copied = null;
+			failed = 'markdown';
+			announcement = 'Couldn’t reach the clipboard. Use Download .md instead.';
+		}
+	}
+
+	function downloadMarkdown() {
+		const name = `${(title || 'page')
+			.toLowerCase()
+			.replace(/[^a-z0-9]+/g, '-')
+			.replace(/^-|-$/g, '')}-karl-transcript.md`;
+		const url = URL.createObjectURL(new Blob([handoff.markdown], { type: 'text/markdown' }));
+		const a = document.createElement('a');
+		a.href = url;
+		a.download = name;
+		a.click();
+		setTimeout(() => URL.revokeObjectURL(url), 0);
 	}
 
 	function markPageBuilt() {
@@ -284,6 +337,7 @@
 		{status}
 		{fixCount}
 		{approved}
+		{unsavedCount}
 		{onGo}
 		{onExport}
 		{onExit}
@@ -340,6 +394,38 @@
 				</p>
 			</div>
 
+			<div class="bp-handoff">
+				{#if placements.navPath}
+					<p class="bp-nav-path">{placements.navPath}</p>
+				{/if}
+				<div class="bp-handoff-actions">
+					<!-- api.sf.gov is the real Karl admin, not a route in this app. -->
+					<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
+					<a class="bp-handoff-link" href={placements.formUrl} target="_blank" rel="noreferrer">
+						Open Karl add-page form
+						<ExternalLink class="size-3.5" aria-hidden="true" />
+					</a>
+					<button type="button" class="bp-handoff-btn" onclick={copyMarkdown}>
+						{#if copied === 'markdown'}
+							<Check class="size-3.5" aria-hidden="true" />
+							Copied
+						{:else}
+							<Copy class="size-3.5" aria-hidden="true" />
+							Copy markdown
+						{/if}
+					</button>
+					<button type="button" class="bp-handoff-btn" onclick={downloadMarkdown}>
+						<Download class="size-3.5" aria-hidden="true" />
+						Download .md
+					</button>
+				</div>
+				{#if failed === 'markdown'}
+					<p class="bp-handoff-error" role="alert">
+						Couldn’t reach the clipboard. Use Download .md instead.
+					</p>
+				{/if}
+			</div>
+
 			<p class="bp-howto">
 				Copy each value, then paste it into the matching Karl field. Copy carries bold, lists and
 				links to other websites; to paste the words alone, use Ctrl+Shift+V. Links to SF.gov pages
@@ -387,6 +473,8 @@
 
 			<p class="bp-live" role="status" aria-live="polite">{announcement}</p>
 
+			<BlueprintGaps stale={handoff.stale} {page} {onShow} />
+
 			<ol class="bp-slots" aria-label="Karl form panels, in order">
 				{#each slots as slot (slot.rawName)}
 					<BlueprintSlotCard
@@ -402,6 +490,8 @@
 					/>
 				{/each}
 			</ol>
+
+			<BlueprintGaps flags={placements.flags} {page} {onShow} />
 
 			<BlueprintUnplacedTray unplaced={placements.unplaced} {onShow} />
 		</section>

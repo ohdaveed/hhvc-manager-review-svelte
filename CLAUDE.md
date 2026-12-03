@@ -116,7 +116,7 @@ Page content lives as plain TypeScript modules in `src/lib/data/`, one per mocku
 
 These are separate and easy to confuse:
 
-- **`#lib/stores/pageData.svelte.ts`** — Svelte 5 runes class (`pageStore`). Holds the mockup pages as shown (base copy, with saved edits hydrated in and unsaved changes typed on top), each page's base copy, the selection and the unsaved changes. None of that review data is persisted from here; what it does keep in `localStorage` is per-device chrome and progress: collapsed rails, shortcuts on/off, preview width, the Karl outline switch, copied walkthrough steps and blueprint progress.
+- **`#lib/stores/pageData.svelte.ts`** — Svelte 5 runes class (`pageStore`). Holds the mockup pages as shown (base copy, with saved edits hydrated in and unsaved changes typed on top), each page's base copy, the selection and the unsaved changes. None of that review data is persisted from here; what it does keep in `localStorage` is per-device chrome and progress: collapsed rails, shortcuts on/off, preview width, the Karl outline switch, and Build in Karl progress.
 - **`#lib/stores/reviewState.ts`** — Svelte 4 `writable` stores (`pagesStore`, `editsStore`) backed by Supabase, with realtime channels and optimistic-update-then-rollback. This is the persistent side.
 
 **The join between them lives in `#lib/review/fieldCopy`**, and nowhere else. "What does this field show and why" and "what does the saved review say this page reads" need both systems, and each component used to assemble the answer itself from `$pagesStore` and `$editsStore`. Ask `fieldCopy` (`#lib/review/fieldCopy.svelte.ts`, the reactive face) by page id and field id instead: `liveRow`, `recordedPage` (the copy as recorded), `statusOf` (unedited, current, expired, orphaned or in flight), `staleEditsOn`, `savedEditsOn`, `reviewRecord` (what the transcript takes) and `syncStatus`. The rules are the pure functions in `#lib/review/fieldCopy.ts`, built on the primitives in `#lib/corpus/overlay.ts`: one key (`pageFieldKey`), one live-row lookup (`liveRowFor`) and one newest-edit-per-field fold (`latestEdits`). Do not pass the two stores into a helper from a component, and do not write a second key or fold.
@@ -125,20 +125,20 @@ These are separate and easy to confuse:
 
 **`#lib/review/` is the map of who owns what**, each a pure core (`x.ts`, tested on its own) and a thin runes face (`x.svelte.ts`) that components call with ids:
 
-| Module                | Owns                                                                                                                                                                     |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `review`              | The review squared with the corpus: `rows`, `unreviewed`, `total`, `decided`, `counts`, `order`, `resume`, `nextUndecided`.                                              |
-| `fieldCopy`           | Reading a field: the copy as recorded, edit statuses, the review record, `syncStatus`.                                                                                   |
-| `unsavedChange`       | Writing a field: type, accept, reject, undo, cancel, save, ask the assistant.                                                                                            |
-| `queueSteps`          | Previous / next: the queue's order HELD while its membership is unchanged, `around(id)` for the toolbar, `blueprintPages` and `aroundInBlueprint(id)` for Build in Karl. |
-| `reviewLoad`          | Loading the review for one mounted page and letting go of it: `ReviewLoad`, one per mount, `state` of `loading`, `ready`, `failed` or `retrying`.                        |
-| `walkthroughDeepLink` | The `?view=walkthrough` handshake as a state machine: `WalkthroughDeepLink`, one per mounted review layout.                                                              |
+| Module          | Owns                                                                                                                                                                     |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `review`        | The review squared with the corpus: `rows`, `unreviewed`, `total`, `decided`, `counts`, `order`, `resume`, `nextUndecided`.                                              |
+| `fieldCopy`     | Reading a field: the copy as recorded, edit statuses, the review record, `syncStatus`.                                                                                   |
+| `unsavedChange` | Writing a field: type, accept, reject, undo, cancel, save, ask the assistant.                                                                                            |
+| `queueSteps`    | Previous / next: the queue's order HELD while its membership is unchanged, `around(id)` for the toolbar, `blueprintPages` and `aroundInBlueprint(id)` for Build in Karl. |
+| `reviewLoad`    | Loading the review for one mounted page and letting go of it: `ReviewLoad`, one per mount, `state` of `loading`, `ready`, `failed` or `retrying`.                        |
+| `buildDeepLink` | The `?view=build` (plus `?view=walkthrough` alias) handshake as a state machine: `BuildDeepLink`, one per mounted review layout.                                         |
 
 Three things about the last three that are easy to undo by accident:
 
 - **`queueSteps.order` is the same array until a page joins or leaves the queue**; `review.order` is a fresh one on every store emission. Derive from the held one, or a note typed in the decision panel rebuilds whatever you derived. The hold is also what keeps a decision from moving Previous / Next, should grouping ever depend on status again (`src/lib/review/queueSteps.test.ts` pins both).
 - **A review loads once per mount.** `loadReview` replaces `editsStore` wholesale, so a second load while a save is in flight can drop the row that save is about to confirm. `ReviewLoad.retry` runs only from `failed` and is not re-entrant; do not add a reload of a review that is `ready`. The guard is per mount, not per session: `pagesStore` and `editsStore` are module singletons and every mount still calls `loadReview`, so navigating between the review layout and the landing page while a save is in flight can still drop the confirmed row until the realtime echo or a reload restores it. `src/routes/review/+layout.svelte` and `src/routes/+page.svelte` each make their own `ReviewLoad`, and differ on purpose: the layout loads on mount whether or not anyone is signed in and shows a retry as loading, while the landing page loads only once signed in and keeps its failed card up during a retry.
-- **The deep link does not open the walkthrough until `arm()`**, which the layout calls at the end of the `onMount` that reads rail state from `localStorage` — `enterWalkthrough` captures that state to restore on exit. It replaced a rule about the order of two registrations in the layout's script.
+- **The deep link does not open Build in Karl until `arm()`**, which the layout calls at the end of the `onMount` that reads rail state from `localStorage` — `showBlueprint` captures that state to restore on exit. It replaced a rule about the order of two registrations in the layout's script.
 
 What is left in `src/routes/review/+layout.svelte` is what needs the component: the three effects that keep `pageStore` in step with the review (`$effect.pre` for `enterPage`, `fieldCopy.syncStatus()`, `pageStore.hydrate`) — their order and their tracked reads are load-bearing, so leave them where they are — the Karl placements it puts in the outline context, the router calls for the deep link, and DOM work (highlight and scroll, sheets and focus, keyboard, media queries, the preview frame).
 
@@ -200,7 +200,7 @@ Authorship is recorded and enforced: `edits.user_id` and `comments.user_id` are 
 
 ### Legacy port
 
-`src/lib/legacy-core/` holds ported vanilla-JS modules still in use (`karl-transcript.js` drives the Karl walkthrough via `#lib/karl/walkthrough`, `karl-blocks.js` the Karl field mapping, `card-inheritance.js` the card classifier). The old entry point `src/legacy_main.js` is **gone** — it was imported by nothing and its unresolved `./review/*.js` imports were 52 of the 76 `bun run check` errors. The CSS half of that port is gone too: the legacy component stylesheets, `src/routes/layout.css` and the `@sfgov/design-system` dependency were deleted. What remains in `src/css/` is `sfds.css` and `theme.css`, the live SFDS token layer `src/app.css` imports.
+`src/lib/legacy-core/` holds ported vanilla-JS modules still in use (`karl-transcript.js` drives Build in Karl and the Markdown transcript via `#lib/karl/placement` and `#lib/karl/handoff`, `karl-blocks.js` the Karl field mapping, `card-inheritance.js` the card classifier). The old entry point `src/legacy_main.js` is **gone** — it was imported by nothing and its unresolved `./review/*.js` imports were 52 of the 76 `bun run check` errors. The CSS half of that port is gone too: the legacy component stylesheets, `src/routes/layout.css` and the `@sfgov/design-system` dependency were deleted. What remains in `src/css/` is `sfds.css` and `theme.css`, the live SFDS token layer `src/app.css` imports.
 
 ## Configuration gotchas
 

@@ -1,14 +1,12 @@
 /**
- * The walkthrough and the Help tab's transcript are written from the copy as
+ * Build in Karl and its Markdown transcript are written from the copy as
  * recorded (`CONTEXT.md`): the base with the saved edits, and none of the
- * reviewer's unsaved typing. The layout used to hand them the page on screen
- * -- the copy as SHOWN -- so typing that was never saved leaked into the
- * editor's rebuild instructions for every field but the title and summary,
- * which came from the record instead.
+ * reviewer's unsaved typing.
  */
 import { describe, it, expect, afterEach, vi } from 'vitest';
 import { extractCopy } from '../src/lib/corpus/fields';
-import { buildWalkthrough } from '../src/lib/karl/walkthrough';
+import { buildTranscriptMarkdown, handoffFor } from '../src/lib/karl/handoff';
+import { placementsFor } from '../src/lib/karl/placement';
 import { pagesByKey } from '../src/lib/data';
 import type { Edit, ReviewPage } from '#lib/stores/reviewState.ts';
 
@@ -101,14 +99,26 @@ describe('the recorded page and its review record', () => {
 	});
 });
 
-describe('the walkthrough of the recorded page', () => {
+describe('Build in Karl on the recorded page', () => {
 	afterEach(() => pageStore.cancelChange(page.id, paragraph));
 
 	it('transcribes the saved edit, not the unsaved typing', () => {
 		pageStore.setChange(page.id, paragraph, 'Typed but never saved.');
 		const recorded = recordedWith([saved('e1', 'The saved wording.')])!;
-		const { markdown } = buildWalkthrough(recorded, pagesByKey as never, null);
+		const markdown = buildTranscriptMarkdown(recorded, pagesByKey as never, null);
+		const placements = placementsFor(recorded as never, null, pagesByKey);
+		const handoff = handoffFor(recorded, pagesByKey as never, null);
 		expect(markdown).toContain('The saved wording.');
 		expect(markdown).not.toContain('Typed but never saved.');
+		expect(handoff.markdown).toContain('The saved wording.');
+		expect(handoff.markdown).not.toContain('Typed but never saved.');
+		expect(
+			placements.panels.some((p) => p.values.some((v) => v.value.includes('The saved wording.')))
+		).toBe(true);
+		expect(
+			placements.panels.some((p) =>
+				p.values.some((v) => v.value.includes('Typed but never saved.'))
+			)
+		).toBe(false);
 	});
 });

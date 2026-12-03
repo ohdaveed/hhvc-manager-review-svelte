@@ -1,6 +1,6 @@
 <script lang="ts">
 	/**
-	 * `Review | Build in Karl | Walkthrough`: the modes of one page, as one control drawn
+	 * `Review | Build in Karl`: the modes of one page, as one control drawn
 	 * the same way in both, so the way back sits where the way in was.
 	 *
 	 * Buttons, not links: they change the view, not the address. The current mode
@@ -9,14 +9,12 @@
 	 * the only way in used to be the third card of the panel's Karl tab.
 	 */
 	import LayoutTemplate from '@lucide/svelte/icons/layout-template';
-	import ClipboardList from '@lucide/svelte/icons/clipboard-list';
 	import PanelTop from '@lucide/svelte/icons/panel-top';
 
 	let {
 		current,
 		onReview,
 		onBuild,
-		onWalkthrough,
 		canBuild = true,
 		size = 'md',
 		showKey = false
@@ -24,8 +22,6 @@
 		current: 'review' | 'blueprint';
 		onReview: () => void;
 		onBuild: () => void;
-		/** Opens the Karl walkthrough; omit to leave the mode out. */
-		onWalkthrough?: () => void;
 		/** Build in Karl needs a Karl outline; AI drafts have none. */
 		canBuild?: boolean;
 		/** `sm` sits in the 48px review toolbar; `md` in the Build in Karl header. */
@@ -41,14 +37,9 @@
 	);
 	const ALL_MODES = [
 		{ id: 'review', label: 'Review', icon: PanelTop },
-		{ id: 'blueprint', label: 'Build in Karl', icon: LayoutTemplate },
-		{ id: 'walkthrough', label: 'Walkthrough', icon: ClipboardList }
+		{ id: 'blueprint', label: 'Build in Karl', icon: LayoutTemplate }
 	] as const;
-	const MODES = $derived(
-		ALL_MODES.filter(
-			(m) => m.id === 'review' || (m.id === 'blueprint' ? canBuild : Boolean(onWalkthrough))
-		)
-	);
+	const MODES = $derived(ALL_MODES.filter((m) => m.id === 'review' || canBuild));
 	const hint = $derived(showKey ? ' (K)' : '');
 </script>
 
@@ -70,16 +61,10 @@
 			<button
 				type="button"
 				class="flex items-center rounded-md font-medium text-[#3d4550] hover:bg-[#e1e6eb] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-sfds-black {ITEM}"
-				title="{mode.id === 'blueprint'
-					? 'Build in Karl: this page as Karl blocks, beside the mockup'
-					: mode.id === 'walkthrough'
-						? 'Karl walkthrough: this page one Karl field at a time, with the copy ready'
-						: 'Back to reviewing this page'}{mode.id === 'blueprint' ? hint : ''}"
-				onclick={mode.id === 'blueprint'
-					? onBuild
-					: mode.id === 'walkthrough'
-						? onWalkthrough
-						: onReview}
+				title={mode.id === 'blueprint'
+					? `Build in Karl: this page as Karl blocks, beside the mockup${hint}`
+					: 'Back to reviewing this page'}
+				onclick={mode.id === 'blueprint' ? onBuild : onReview}
 			>
 				<mode.icon class="size-3.5 flex-none" aria-hidden="true" />
 				<span class="mode-label">{mode.label}</span>

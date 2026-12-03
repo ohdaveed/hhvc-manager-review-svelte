@@ -22,7 +22,9 @@ import { pagesByKey, allPages } from '../src/lib/data/index.js';
 import { routableId } from '../src/lib/corpus/pageId.js';
 import { extractCopy } from '../src/lib/corpus/fields.js';
 import { markdownLinksIn } from '../src/lib/corpus/markdown.js';
-import { buildWalkthrough } from '../src/lib/karl/walkthrough.js';
+import { buildTranscriptMarkdown } from '../src/lib/karl/handoff.js';
+import { placementsFor } from '../src/lib/karl/placement.js';
+import { linksOf, parseRichValue } from '../src/lib/karl/richValue.js';
 
 // `buildTranscript` carries JSDoc types, so its parameters are not `any`:
 // `pages` is the target map it resolves link and card destinations against.
@@ -71,38 +73,38 @@ describe('the map buildTranscript is given', () => {
 /**
  * The same defect, one layer up.
  *
- * `buildWalkthrough` consumes `buildTranscript`, so it inherits the keying
- * requirement -- and the live caller was passing `pageStore.pages`, an array,
- * which is exactly the shape the cases above prove resolves nothing. The
- * drawer dropped links entirely at the time, so nothing failed visibly; now
- * that it renders them, this is the test that keeps the map right.
+ * `placementsFor` consumes `buildTranscript`, so it inherits the keying
+ * requirement -- and a caller passing an array or a map keyed by routable id
+ * resolves no link or chooser targets.
  */
-describe('the map buildWalkthrough is given', () => {
-	it('resolves the links it now renders, when keyed by pagesByKey', () => {
+describe('the map placementsFor is given', () => {
+	it('resolves the links it renders, when keyed by pagesByKey', () => {
 		const links = (allPages as Record<string, unknown>[]).flatMap((page) =>
-			buildWalkthrough(page, pagesByKey as Record<string, object>).steps.flatMap((s) => s.links)
+			placementsFor(page as never, null, pagesByKey as Record<string, object>).panels.flatMap((p) =>
+				p.values.flatMap((v) => linksOf(parseRichValue(v.value)))
+			)
 		);
 		expect(links.length).toBeGreaterThan(0);
-		expect(links.every((l) => !l.representation.includes('Unknown destination'))).toBe(true);
+		expect(links.every((l) => l.to.kind !== 'unresolved')).toBe(true);
 	});
 
-	it('resolves none of them when keyed by routable id — the shape that was passed', () => {
+	it('resolves none of them when keyed by routable id — the wrong shape', () => {
 		const byRoutableId: Record<string, object> = {};
 		for (const p of allPages as Record<string, unknown>[])
 			byRoutableId[routableId(p as never)] = p as object;
 
-		const links = (allPages as Record<string, unknown>[]).flatMap((page) =>
-			buildWalkthrough(page, byRoutableId).steps.flatMap((s) => s.links)
-		);
-		expect(links.some((l) => l.representation.includes('Unknown destination'))).toBe(true);
+		const markdown = buildTranscriptMarkdown(pageWithInternalLinks, byRoutableId);
+		expect(markdown).toContain('Unknown destination');
+		expect(markdown).not.toContain('Internal link');
 	});
 
 	it('resolves every chooser label to a title rather than a bare page key', () => {
 		for (const page of allPages as Record<string, unknown>[]) {
-			for (const choice of buildWalkthrough(
-				page,
+			for (const choice of placementsFor(
+				page as never,
+				null,
 				pagesByKey as Record<string, object>
-			).steps.flatMap((s) => s.choices)) {
+			).panels.flatMap((p) => p.choices)) {
 				// A label still equal to its key means the target did not resolve,
 				// which is how 130 of them read when handed the corpus array.
 				if (choice.pageKey) {

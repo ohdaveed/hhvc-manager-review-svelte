@@ -3,7 +3,7 @@
 	import MessageSquare from '@lucide/svelte/icons/message-square';
 	import { resolve } from '$app/paths';
 	import { reviewHrefFor } from '#lib/corpus/draftPath.ts';
-	import { WALKTHROUGH_QUERY } from '#lib/karl/walkthroughLink.ts';
+	import { BUILD_QUERY } from '#lib/karl/buildLink.ts';
 	import { STATUS_LABELS, type ReviewStatus } from '#lib/review/statusLabels.ts';
 
 	let {
@@ -118,7 +118,7 @@
 					{#if s && s !== 'needs-review'}
 						<!-- An approved page carries its way into Karl beside its pill: the
 						     decision is what makes it ready to move, so the two read as one
-						     cell. `?view=walkthrough` is the deep link the review layout
+						     cell. `?view=build` is the deep link the review layout
 						     reads. The link's name starts with its visible word (WCAG 2.5.3)
 						     and says which page. -->
 						<span class="inline-flex items-center gap-2 justify-self-start">
@@ -131,8 +131,8 @@
 							</span>
 							{#if s === 'approved'}
 								<a
-									href="{resolve(reviewHrefFor(path))}{WALKTHROUGH_QUERY}"
-									aria-label="Karl walkthrough: {title}"
+									href="{resolve(reviewHrefFor(path))}{BUILD_QUERY}"
+									aria-label="Karl build: {title}"
 									class="relative z-10 inline-flex min-h-8 items-center gap-1 rounded-[4px] px-1 text-[0.8125rem] font-medium text-sfds-action underline-offset-2 hover:text-sfds-blue-dark hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sfds-black"
 								>
 									Karl<ArrowRight class="size-3.5" aria-hidden="true" />

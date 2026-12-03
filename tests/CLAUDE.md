@@ -27,7 +27,7 @@ Two consequences when writing a spec:
 
 ## Signed-in e2e, and the axe blind spot it closed
 
-`tests/signedIn.ts` puts the app in its signed-in state by stubbing the HTTP boundary — PostgREST responses via `page.route`, the session via a `Storage.prototype.getItem` shim, realtime via `page.routeWebSocket`. `tests/accessibilitySignedIn.e2e.ts` then runs axe over the queue, the decision panel, Checks, Fields and the walkthrough.
+`tests/signedIn.ts` puts the app in its signed-in state by stubbing the HTTP boundary — PostgREST responses via `page.route`, the session via a `Storage.prototype.getItem` shim, realtime via `page.routeWebSocket`. `tests/accessibilitySignedIn.e2e.ts` then runs axe over the queue, the decision panel, Checks, Fields and Build in Karl.
 
 **This is not a nicety.** Until it existed, axe had never seen a signed-in surface: the queue, decisions, checks and fields panel all need review data, and e2e runs signed out, so they were never in a scanned page. `--color-sfds-slate-l2` sat at 4.07:1 on the selected queue row's `#edf4f7` tint — below AA — while `no WCAG 2.1 AA violations` reported green. Pointing axe at a signed-in panel for the first time also failed a shadcn `destructive` badge at 3.98:1.
 

@@ -58,6 +58,88 @@
 	color: #545b64;
 }
 
+.bp-handoff {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin: 0 0 12px;
+	padding: 10px 12px;
+	border: 1px solid #c6cdd4;
+	border-radius: 8px;
+	background: #ffffff;
+}
+
+.bp-nav-path {
+	margin: 0;
+	font-size: 0.75rem;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: #3d4551;
+}
+
+.bp-handoff-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.bp-handoff-link,
+.bp-handoff-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	min-height: 36px;
+	padding: 0 12px;
+	border-radius: 6px;
+	font-size: 0.8125rem;
+	font-weight: 600;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.bp-handoff-link {
+	border: 1px solid var(--color-sfds-action);
+	background: var(--color-sfds-action);
+	color: #ffffff;
+}
+
+.bp-handoff-link:hover {
+	background: var(--color-sfds-blue-dark);
+	border-color: var(--color-sfds-blue-dark);
+}
+
+.bp-handoff-btn {
+	border: 1px solid #c6cdd4;
+	background: #ffffff;
+	color: #1c2b39;
+}
+
+.bp-handoff-btn:hover {
+	border-color: var(--color-sfds-action);
+	color: var(--color-sfds-action);
+}
+
+.bp-handoff-link:focus-visible,
+.bp-handoff-btn:focus-visible {
+	outline: 2px solid var(--color-sfds-black);
+	outline-offset: 2px;
+}
+
+.bp-handoff-error {
+	margin: 0;
+	font-size: 0.75rem;
+	color: #8c1d18;
+}
+
+@media (max-width: 1024px) {
+	.bp-handoff-link,
+	.bp-handoff-btn {
+		min-height: 44px;
+	}
+}
+
 .bp-fix-count {
 	color: #8a3a06;
 }

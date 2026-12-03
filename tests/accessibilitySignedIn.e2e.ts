@@ -102,14 +102,14 @@ test('no WCAG 2.1 AA violations in the Analysis panel', async ({ page }) => {
 	await noViolations(page);
 });
 
-test('no WCAG 2.1 AA violations in the signed-in Karl walkthrough', async ({ page }) => {
+test('no WCAG 2.1 AA violations in the signed-in Build in Karl', async ({ page }) => {
 	await gotoSignedIn(page, PAGE);
-	await page.getByRole('button', { name: 'Walkthrough' }).click();
-	await page.waitForSelector('.drawer');
+	await page.getByRole('button', { name: 'Build in Karl' }).click();
+	await page.waitForSelector('.blueprint');
 
-	// Signed in the steps carry the reviewer's edits, so this is not the same
-	// render the signed-out walkthrough test covers.
-	await expect(page.locator('.drawer')).toBeVisible();
+	// Signed in the panels carry the reviewer's edits, so this is not the same
+	// render the signed-out test covers.
+	await expect(page.locator('.blueprint')).toBeVisible();
 
 	await noViolations(page);
 });

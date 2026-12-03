@@ -1,13 +1,12 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import { resolve } from '$app/paths';
-	import WalkthroughHeader from '#lib/components/workspace/WalkthroughHeader.svelte';
 	import SiteMapView from '#lib/components/workspace/SiteMapView.svelte';
 	import BlueprintView from '#lib/components/workspace/BlueprintView.svelte';
 	import ReviewToolbar from '#lib/components/workspace/ReviewToolbar.svelte';
 	import MockupCanvas from '#lib/components/workspace/MockupCanvas.svelte';
+	import type { BlueprintHandoff } from '#lib/karl/handoff.ts';
 	import type { PagePlacements } from '#lib/karl/placement.ts';
-	import type { Walkthrough } from '#lib/karl/walkthrough.ts';
 	import type { ReviewStatus } from '#lib/review/statusLabels.ts';
 	import { pageStore } from '#lib/stores/pageData.svelte.ts';
 	import { sessionStore } from '#lib/stores/session.svelte.ts';
@@ -32,15 +31,14 @@
 		presetWidth,
 		fit,
 		panelCollapsed,
-		walkthrough,
-		copiedHere,
 		outlinePlacements,
+		blueprintPage,
 		blueprintPlacements,
+		blueprintHandoff,
 		onGo,
 		onExport,
 		onShowReview,
 		onShowField,
-		onExitWalkthrough,
 		onOpenSheet,
 		onToggleQueueRail,
 		onTogglePresent,
@@ -68,15 +66,14 @@
 		presetWidth: number | null | undefined;
 		fit: { width: number; scale: number } | null;
 		panelCollapsed: boolean;
-		walkthrough: Walkthrough | null;
-		copiedHere: number;
 		outlinePlacements: PagePlacements | null;
+		blueprintPage: PageEntry | null;
 		blueprintPlacements: PagePlacements | null;
+		blueprintHandoff: BlueprintHandoff | null;
 		onGo: (path: string) => void;
 		onExport: () => void;
 		onShowReview: () => void;
 		onShowField: (fieldId: string) => void;
-		onExitWalkthrough: () => void;
 		onOpenSheet: (which: 'queue' | 'panel', event: MouseEvent) => void;
 		onToggleQueueRail: () => void;
 		onTogglePresent: () => void;
@@ -111,51 +108,47 @@
 
 	{#if pageStore.mode === 'sitemap'}
 		<SiteMapView onExit={onShowReview} />
-	{:else if pageStore.mode === 'blueprint' && blueprintPlacements && pageData}
+	{:else if pageStore.mode === 'blueprint' && blueprintPlacements && blueprintPage}
 		<BlueprintView
 			placements={blueprintPlacements}
-			page={pageData}
-			pageId={pageData.id}
+			handoff={blueprintHandoff ?? { stale: [], markdown: '' }}
+			page={blueprintPage}
+			pageId={blueprintPage.id}
 			{status}
+			{unsavedCount}
 			{onGo}
 			{onExport}
 			onExit={onShowReview}
 			onShow={onShowField}
 		/>
 	{:else}
-		{#if pageStore.mode === 'walkthrough' && walkthrough}
-			<WalkthroughHeader {walkthrough} copied={copiedHere} onExit={onExitWalkthrough} />
-		{:else}
-			<ReviewToolbar
-				{currentPath}
-				pageTitle={pageData?.title}
-				pageSlug={pageData?.slug}
-				{prevPath}
-				{nextPath}
-				{titleOf}
-				{status}
-				{statusLabel}
-				{unsavedCount}
-				{frameWidth}
-				{scale}
-				{panelCollapsed}
-				{canBuild}
-				{onEditWithAi}
-				{onOpenPalette}
-				{onOpenSheet}
-				{onToggleQueueRail}
-				{onTogglePresent}
-				{onShowSitemap}
-				{onExport}
-				{onSignOut}
-			/>
-		{/if}
+		<ReviewToolbar
+			{currentPath}
+			pageTitle={pageData?.title}
+			pageSlug={pageData?.slug}
+			{prevPath}
+			{nextPath}
+			{titleOf}
+			{status}
+			{statusLabel}
+			{unsavedCount}
+			{frameWidth}
+			{scale}
+			{panelCollapsed}
+			{canBuild}
+			{onEditWithAi}
+			{onOpenPalette}
+			{onOpenSheet}
+			{onToggleQueueRail}
+			{onTogglePresent}
+			{onShowSitemap}
+			{onExport}
+			{onSignOut}
+		/>
 
 		<MockupCanvas
 			{children}
 			{outlinePlacements}
-			walkthrough={pageStore.mode === 'walkthrough' ? walkthrough : null}
-			pageId={pageData?.id}
 			presenting={pageStore.presenting}
 			bind:frameWidth
 			bind:paneBox

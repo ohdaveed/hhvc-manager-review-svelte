@@ -72,7 +72,7 @@
 			class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-[4px] px-4 py-2.5 marker:content-none hover:bg-sfds-blue-l1/60 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-sfds-black"
 		>
 			<h2 id="review-guide" class="font-heading font-medium text-slate-900">
-				Review guide and Karl walkthrough
+				Review guide and Build in Karl
 			</h2>
 			<ChevronDown
 				class="size-4 shrink-0 text-sfds-slate-l3 transition-transform group-open:rotate-180"
@@ -97,33 +97,30 @@
 					class="size-4 shrink-0 -rotate-90 text-sfds-slate-l3 transition-transform group-open/karl:rotate-0"
 					aria-hidden="true"
 				/>
-				<h3 class="font-semibold text-slate-900">Karl walkthrough</h3>
+				<h3 class="font-semibold text-slate-900">Build in Karl</h3>
 				<span class="text-sm text-slate-700">for approved pages</span>
 			</summary>
 			<div class="px-4 pb-5">
 				<p class="text-sm text-slate-800">
-					The Karl walkthrough rebuilds a page in Karl, SF.gov’s content system, one field at a
-					time, so nothing is retyped and nothing is missed. Approved pages have a
-					<strong class="font-semibold">Karl walkthrough</strong> link in the list below.
+					Build in Karl shows the approved page beside its Karl form, panel by panel, so nothing is
+					retyped and nothing is missed. Approved pages have a
+					<strong class="font-semibold">Karl</strong> link in the list below.
 				</p>
 				<ol class="mt-3 list-decimal space-y-2 pl-5 text-sm text-slate-800">
 					<li>Open a page, ideally an approved one.</li>
 					<li>
-						Select <strong class="font-semibold">Walkthrough</strong> in the toolbar, beside Review and
-						Build in Karl.
+						Select <strong class="font-semibold">Build in Karl</strong> in the toolbar beside Review.
 					</li>
 					<li>
 						Use <strong class="font-semibold">Open Karl add-page form</strong> to start the page in Karl,
-						then follow the steps: each names the Karl field, and the mockup scrolls to the section it
-						comes from.
+						then copy each panel’s values in form order.
 					</li>
 					<li>
-						Choose <strong class="font-semibold">Copy &amp; next</strong> and paste into Karl. A
-						step with several fields has a <strong class="font-semibold">Copy</strong> button for each.
-						Your progress is kept on this device.
+						Check off <strong class="font-semibold">Entered in Karl</strong> on each panel as you go to
+						advance to the next one. Your progress is kept on this device.
 					</li>
 					<li>
-						Fix anything flagged <strong class="font-semibold">Resolve before saving</strong> or
+						Resolve anything flagged <strong class="font-semibold">Resolve before saving</strong> or
 						<strong class="font-semibold">Won’t carry over to Karl</strong> before you publish.
 					</li>
 				</ol>

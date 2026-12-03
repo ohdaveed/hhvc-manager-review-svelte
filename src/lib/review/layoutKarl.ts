@@ -1,26 +1,13 @@
 import { tick } from 'svelte';
 import { isDraftPath } from '#lib/corpus/draftPath.ts';
 import { pagesByKey } from '#lib/data/index.ts';
+import { handoffFor } from '#lib/karl/handoff.ts';
 import { outlineSummary, placementsFor } from '#lib/karl/placement.ts';
-import { buildWalkthrough } from '#lib/karl/walkthrough.ts';
 import { fieldCopy } from '#lib/review/fieldCopy.svelte.ts';
 import { pageStore } from '#lib/stores/pageData.svelte.ts';
 
 type PageEntry = (typeof pageStore.pages)[number];
 type HighlightTarget = NonNullable<typeof pageStore.highlight>;
-
-export function computeWalkthroughState(mode: typeof pageStore.mode, page: PageEntry | undefined) {
-	if (mode !== 'walkthrough' || !page) {
-		return { walkthrough: null, copiedHere: 0 };
-	}
-	const record = fieldCopy.reviewRecord(page.id);
-	const wt = buildWalkthrough(fieldCopy.recordedPage(page.id) ?? page, pagesByKey, record);
-	let copied = 0;
-	for (const s of wt.steps) {
-		if (pageStore.isCopied(page.id, s.id)) copied++;
-	}
-	return { walkthrough: wt, copiedHere: copied };
-}
 
 export function computeKarlPlacements(
 	page: PageEntry | undefined,
@@ -34,14 +21,27 @@ export function computeKarlPlacements(
 		? placementsFor(page as unknown as Parameters<typeof placementsFor>[0], record, pagesByKey)
 		: null;
 	const here = isDraft ? null : ofPage;
-	const blueprint = mode === 'blueprint' ? here : null;
+	const blueprintPage =
+		mode === 'blueprint' && !isDraft && page
+			? ((fieldCopy.recordedPage(page.id) ?? page) as PageEntry)
+			: null;
+	const blueprint = blueprintPage
+		? placementsFor(
+				blueprintPage as unknown as Parameters<typeof placementsFor>[0],
+				record,
+				pagesByKey
+			)
+		: null;
+	const blueprintHandoff = blueprintPage ? handoffFor(blueprintPage, pagesByKey, record) : null;
 	return {
 		onDraft: isDraft,
 		placementsOfPage: ofPage,
 		placementsHere: here,
 		outlinePlacements: karlOutline ? here : null,
+		blueprintPage,
 		blueprintPlacements: blueprint,
-		building: Boolean(blueprint && page),
+		blueprintHandoff,
+		building: Boolean(blueprint && blueprintPage),
 		karlReadiness: here ? outlineSummary(here) : null
 	};
 }
