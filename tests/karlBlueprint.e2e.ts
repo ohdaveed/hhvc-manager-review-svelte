@@ -219,9 +219,8 @@ test.describe('Blueprint', () => {
 
 		await page.getByRole('tab', { name: 'Karl' }).click();
 		const karl = page.getByRole('tabpanel', { name: 'Karl' });
-		await expect(
-			karl.getByRole('button', { name: /^(Start|Resume) the Karl walkthrough$/ })
-		).toBeVisible();
+		await expect(bar.getByRole('button', { name: 'Walkthrough' })).toBeVisible();
+		await expect(karl.getByRole('button', { name: /walkthrough/i })).toHaveCount(0);
 		await expect(karl.getByRole('heading', { name: 'Karl Readiness' })).toBeVisible();
 		await expect(karl.getByRole('button', { name: 'Build in Karl' })).toHaveCount(0);
 		await expect(page.getByRole('group', { name: 'Karl views' })).toHaveCount(0);

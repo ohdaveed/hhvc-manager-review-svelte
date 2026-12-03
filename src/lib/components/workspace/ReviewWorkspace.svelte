@@ -199,7 +199,7 @@
 		</div>
 	</Tabs.Content>
 	<Tabs.Content value="karl" class="min-h-0 flex-1 overflow-y-auto">
-		<KarlPanel pageId={page?.id} {pageData} views={karlViews} />
+		<KarlPanel {pageData} views={karlViews} />
 	</Tabs.Content>
 
 	<DecisionFooter
