@@ -67,20 +67,18 @@ for (const path of PAGES) {
 }
 
 /**
- * The walkthrough and the site map are VIEWS of the review route, not routes,
+ * Build in Karl and the site map are VIEWS of the review route, not routes,
  * so the PAGES sweep above cannot reach them -- both need a click. Without
- * these two the axe gate cannot see the drawer's step list, its gap callouts,
- * or the site map's 29 cards and 143 links, which between them are most of
- * what those two features render.
+ * these two the axe gate cannot see Build in Karl's form panels and gap
+ * callouts, or the site map's 29 cards and 143 links.
  */
 for (const view of [
-	// The walkthrough's entry in the workspace is the Walkthrough mode in the toolbar.
 	{
-		name: 'Karl walkthrough',
+		name: 'Build in Karl',
 		via: null,
 		tab: null,
-		open: 'Walkthrough',
-		ready: '.drawer'
+		open: 'Build in Karl',
+		ready: '.blueprint'
 	},
 	// The site map is in the toolbar's More menu.
 	{ name: 'site map', via: 'More', tab: null, open: 'Site map', ready: '.sitemap' }

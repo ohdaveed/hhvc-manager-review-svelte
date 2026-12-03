@@ -206,7 +206,7 @@ test.describe('Blueprint', () => {
 	// The Karl views were a strip under the tabs, then three cards in the Karl
 	// tab -- which the queue rail hid, since the rails are exclusive. They are on
 	// the toolbar now, on every tab: the mode switch and the overlay toggle. The
-	// Karl tab keeps what only it has, the walkthrough and Karl Readiness.
+	// Karl tab keeps what only it has, Karl Readiness.
 	test('the Karl views are on the toolbar, and the Karl tab does not repeat them', async ({
 		page
 	}) => {
@@ -219,8 +219,7 @@ test.describe('Blueprint', () => {
 
 		await page.getByRole('tab', { name: 'Karl' }).click();
 		const karl = page.getByRole('tabpanel', { name: 'Karl' });
-		await expect(bar.getByRole('button', { name: 'Walkthrough' })).toBeVisible();
-		await expect(karl.getByRole('button', { name: /walkthrough/i })).toHaveCount(0);
+		await expect(bar.getByRole('button', { name: 'Walkthrough' })).toHaveCount(0);
 		await expect(karl.getByRole('heading', { name: 'Karl Readiness' })).toBeVisible();
 		await expect(karl.getByRole('button', { name: 'Build in Karl' })).toHaveCount(0);
 		await expect(page.getByRole('group', { name: 'Karl views' })).toHaveCount(0);
@@ -254,7 +253,7 @@ test.describe('Blueprint', () => {
 
 		// The picker jumps anywhere in the queue.
 		await picker.selectOption('report-rats-or-mice');
-		await expect(page).toHaveURL(/\/review\/report-rats-or-mice$/);
+		await expect(page).toHaveURL(/\/review\/report-rats-or-mice\?view=build$/);
 		await expect(page.getByRole('heading', { name: 'Build in Karl', level: 2 })).toBeVisible();
 
 		// Review is the other half of the mode switch, and brings the rails back.
@@ -409,12 +408,9 @@ test.describe('Blueprint', () => {
 		await expect(page.getByText('Built in Karl. Marked on this device.')).toBeVisible();
 		await shootViewport(page, 'karl-blueprint-built-1440');
 
-		// Wait for the app to hydrate, as `gotoSignedIn` does after its `goto`:
-		// a reload re-renders the toolbar on the server, and a click that lands
-		// before hydration has nothing to run. Measured under six workers, 3 of 12
-		// runs clicked too early and never left Review.
+		// Wait for the reload to hydrate: `?view=build` keeps Build in Karl open.
 		await page.reload({ waitUntil: 'networkidle' });
-		await openBlueprint(page);
+		await expect(page.getByRole('heading', { name: 'Build in Karl', level: 2 })).toBeVisible();
 		await expect(page.getByText('Built in Karl. Marked on this device.')).toBeVisible();
 		// Unchecking a panel unmarks the page.
 		await boxes.first().uncheck();
@@ -584,5 +580,74 @@ test.describe('Blueprint', () => {
 		await openBlueprint(page);
 		await reviewTab(page).click();
 		await expect(page.getByRole('region', { name: 'Mockup preview' })).toBeVisible();
+	});
+
+	test('handoff bar: Open Karl add-page form, Copy markdown, Download .md, and chooser UX', async ({
+		page,
+		context
+	}) => {
+		await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+		await page.setViewportSize({ width: 1440, height: 900 });
+		await gotoSignedIn(page, '/review/report-rats-or-mice');
+		await openBlueprint(page);
+
+		const addLink = page.getByRole('link', { name: /Open Karl add-page form/ });
+		await expect(addLink).toHaveAttribute(
+			'href',
+			'https://api.sf.gov/admin/pages/add/sf/transaction/2/'
+		);
+
+		const copyMd = page.getByRole('button', { name: 'Copy markdown' });
+		await copyMd.click();
+		await expect(page.getByRole('button', { name: 'Copied' })).toBeVisible();
+		const clip = await page.evaluate(() => navigator.clipboard.readText());
+		expect(clip).toContain('Karl transcript');
+
+		const [download] = await Promise.all([
+			page.waitForEvent('download'),
+			page.getByRole('button', { name: 'Download .md' }).click()
+		]);
+		expect(download.suggestedFilename()).toBe('report-rats-or-mice-karl-transcript.md');
+
+		// Primary agency is rendered as a chooser rather than a plain Copy box.
+		const agency = page.locator('[data-karl-panel="primary_agency"]');
+		await expect(agency.locator('.bp-choices')).toBeVisible();
+		await expect(agency.getByRole('button', { name: /^Copy / })).toHaveCount(0);
+	});
+
+	test('checking Entered in Karl advances selection to the next unentered panel', async ({
+		page
+	}) => {
+		await page.setViewportSize({ width: 1440, height: 900 });
+		await gotoSignedIn(page, '/review/report-rats-or-mice');
+		await openBlueprint(page);
+
+		const title = page.locator('[data-karl-panel="title"]');
+		await title.getByRole('checkbox', { name: 'Entered in Karl' }).check();
+		await expect(page.locator('[data-karl-panel="description"]')).toHaveAttribute(
+			'data-active',
+			''
+		);
+	});
+
+	test('unsaved edits in Review show a warning and are left out of Build in Karl', async ({
+		page
+	}) => {
+		await page.setViewportSize({ width: 1440, height: 900 });
+		await gotoSignedIn(page, '/review/report-rats-or-mice');
+
+		const titleField = page.locator('#mockPage [data-rewrite-field="title"]');
+		await titleField.click();
+		const input = page.getByRole('list', { name: 'Selected fields' }).getByRole('textbox').first();
+		await input.fill('Unsaved draft title');
+
+		await openBlueprint(page);
+		await expect(
+			page.getByRole('note').filter({ hasText: 'Unsaved changes in Review' })
+		).toContainText('1 unsaved change in Review isn’t included here');
+		await expect(page.locator('[data-karl-panel="title"]')).not.toContainText(
+			'Unsaved draft title'
+		);
+		await expect(page.locator('#mockPage')).not.toContainText('Unsaved draft title');
 	});
 });

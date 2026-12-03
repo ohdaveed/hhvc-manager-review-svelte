@@ -21,6 +21,7 @@
 		status,
 		fixCount,
 		approved,
+		unsavedCount = 0,
 		onGo,
 		onExport,
 		onExit
@@ -32,6 +33,7 @@
 		status: ReviewStatus | undefined;
 		fixCount: number;
 		approved: boolean;
+		unsavedCount?: number;
 		onGo: (path: string) => void;
 		onExport: () => void;
 		onExit: () => void;
@@ -110,7 +112,6 @@
 		current="blueprint"
 		onReview={onExit}
 		onBuild={() => {}}
-		onWalkthrough={() => pageStore.enterWalkthrough()}
 		showKey={pageStore.shortcutsOn}
 	/>
 
@@ -218,6 +219,22 @@
 				: 'This page has no review decision yet'}{fixCount
 				? ` and ${fixCount} Karl ${fixCount === 1 ? 'panel needs' : 'panels need'} a fix`
 				: ''}. Don’t publish it in Karl until it’s approved.
+		</span>
+		<button type="button" class="bp-link" onclick={onExit}>
+			Go to review <ArrowRight class="inline size-3.5" aria-hidden="true" />
+		</button>
+	</div>
+{/if}
+
+{#if unsavedCount > 0}
+	<div class="bp-approval bp-unsaved" role="note">
+		<strong class="bp-approval-title">Unsaved changes in Review</strong>
+		<span class="bp-approval-text">
+			{unsavedCount} unsaved {unsavedCount === 1 ? 'change' : 'changes'} in Review {unsavedCount ===
+			1
+				? 'isn’t'
+				: 'aren’t'} included here. Save or discard {unsavedCount === 1 ? 'it' : 'them'} before building
+			in Karl.
 		</span>
 		<button type="button" class="bp-link" onclick={onExit}>
 			Go to review <ArrowRight class="inline size-3.5" aria-hidden="true" />

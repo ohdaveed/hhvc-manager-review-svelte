@@ -178,7 +178,6 @@
 				showKey={pageStore.shortcutsOn}
 				onReview={() => {}}
 				onBuild={() => pageStore.showBlueprint()}
-				onWalkthrough={() => pageStore.enterWalkthrough()}
 			/>
 		{/if}
 		<div class="flex flex-none items-center gap-1">

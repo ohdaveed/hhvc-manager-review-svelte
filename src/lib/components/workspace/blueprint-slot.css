@@ -31,6 +31,12 @@
 	color: #545b64;
 }
 
+.bp-raw-name {
+	font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+	font-size: 0.6875rem;
+	color: #3d4551;
+}
+
 .bp-n {
 	flex: none;
 	width: 22px;
@@ -312,4 +318,103 @@
 	font-size: 0.75rem;
 	font-weight: 600;
 	cursor: pointer;
+}
+
+.bp-choices {
+	margin: 10px 0 0 32px;
+	padding: 8px 10px;
+	border: 1px solid #c6cdd4;
+	border-radius: 6px;
+	background: #f8fafc;
+}
+
+.bp-choices-label {
+	margin: 0 0 6px;
+	font-size: 0.75rem;
+	font-weight: 600;
+	color: #3d4551;
+}
+
+.bp-choices-list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.bp-choice {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 6px;
+	padding: 4px 8px;
+	border: 1px solid #c6cdd4;
+	border-radius: 4px;
+	background: #ffffff;
+	font-size: 0.8125rem;
+	color: #1c2b39;
+}
+
+.bp-choice-label {
+	font-weight: 600;
+}
+
+.bp-choice-key {
+	font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+	font-size: 0.75rem;
+	color: #3d4551;
+}
+
+.bp-flag {
+	margin: 8px 0 0 32px;
+	padding: 8px 10px;
+	border-radius: 4px;
+	font-size: 0.8125rem;
+}
+
+.bp-flag-blocking {
+	border-left: 4px solid #b3261e;
+	background: #fdecea;
+	color: #7a1712;
+}
+
+.bp-flag-advisory {
+	border-left: 4px solid #b45309;
+	background: #fff7e6;
+	color: #5c3d00;
+}
+
+.bp-flag-title {
+	margin: 0 0 2px;
+	font-weight: 700;
+}
+
+.bp-flag-body {
+	margin: 4px 0 0;
+	line-height: 1.25rem;
+}
+
+.bp-why {
+	margin: 8px 0 0 32px;
+	font-size: 0.8125rem;
+	color: #3d4551;
+}
+
+.bp-why summary {
+	cursor: pointer;
+	font-weight: 600;
+	color: #1c2b39;
+}
+
+.bp-why summary:focus-visible {
+	outline: 2px solid var(--color-sfds-black);
+	outline-offset: 2px;
+	border-radius: 2px;
+}
+
+.bp-why-body {
+	margin: 6px 0 0;
+	line-height: 1.25rem;
 }

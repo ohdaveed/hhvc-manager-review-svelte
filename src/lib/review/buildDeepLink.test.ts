@@ -1,5 +1,5 @@
 /**
- * The walkthrough's deep link, as a state machine: the URL opens the view
+ * Build in Karl's deep link, as a state machine: the URL opens the view
  * once, only when the page exists and the layout has armed it, and the URL is
  * corrected only after the router is ready.
  */
@@ -12,9 +12,8 @@ import {
 	shouldOpen,
 	urlIsStale,
 	type DeepLinkState
-} from './walkthroughDeepLink';
+} from './buildDeepLink';
 
-/** Drives the machine the way the layout's effect does, counting the opens. */
 function driver() {
 	let state = initialDeepLink();
 	let opens = 0;
@@ -41,14 +40,12 @@ describe('URL -> view', () => {
 		const link = driver();
 		link.arm();
 		link.navigate(true);
-		// A draft route renders before its draft has loaded.
 		link.settle(false);
 		link.settle(false);
 		expect(link.opens).toBe(0);
 
 		link.settle(true);
 		expect(link.opens).toBe(1);
-		// The effect re-runs on every later change; the request is spent.
 		link.settle(true);
 		link.settle(true);
 		expect(link.opens).toBe(1);
@@ -85,7 +82,6 @@ describe('URL -> view', () => {
 	});
 
 	it('does not open before the layout has armed it, whichever comes first', () => {
-		// The navigation arrives before the rail state is read ...
 		const early = driver();
 		early.navigate(true);
 		early.settle(true);
@@ -94,7 +90,6 @@ describe('URL -> view', () => {
 		early.settle(true);
 		expect(early.opens).toBe(1);
 
-		// ... and after it. Either order ends in one open, after arming.
 		const late = driver();
 		late.arm();
 		late.settle(true);

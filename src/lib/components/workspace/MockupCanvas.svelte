@@ -2,15 +2,11 @@
 	import type { Snippet } from 'svelte';
 	import SiteHeader from '#lib/components/sfgov/SiteHeader.svelte';
 	import SiteFooter from '#lib/components/sfgov/SiteFooter.svelte';
-	import WalkthroughDrawer from '#lib/components/workspace/WalkthroughDrawer.svelte';
 	import { outlineSummary, type PagePlacements } from '#lib/karl/placement.ts';
-	import type { Walkthrough } from '#lib/karl/walkthrough.ts';
 
 	let {
 		children,
 		outlinePlacements,
-		walkthrough,
-		pageId,
 		presenting,
 		frameWidth = $bindable(0),
 		paneBox = $bindable<DOMRectReadOnly | undefined>(undefined),
@@ -20,8 +16,6 @@
 	}: {
 		children: Snippet;
 		outlinePlacements: PagePlacements | null;
-		walkthrough: Walkthrough | null;
-		pageId: string | undefined;
 		presenting: boolean;
 		frameWidth?: number;
 		paneBox?: DOMRectReadOnly | undefined;
@@ -32,9 +26,6 @@
 </script>
 
 <div class="canvas-row relative flex min-h-0 flex-1 overflow-hidden">
-	{#if walkthrough && pageId}
-		<WalkthroughDrawer {walkthrough} {pageId} />
-	{/if}
 	<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 	<div
 		class="flex flex-1 overflow-x-auto overflow-y-auto px-3 pt-4 pb-30 sm:px-8 sm:pt-7"

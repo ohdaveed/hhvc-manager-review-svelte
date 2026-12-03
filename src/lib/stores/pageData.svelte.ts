@@ -137,7 +137,6 @@ export function fitFrame(paneWidth: number): { width: number; scale: number } | 
 	const phone = PREVIEW_WIDTHS.phone;
 	return paneWidth < phone ? { width: phone, scale: paneWidth / phone } : null;
 }
-const COPIED_KEY = 'hhvc:walkthroughCopied';
 const BLUEPRINT_KEY = 'hhvc:blueprintProgress';
 const QUEUE_ORDER_KEY = 'hhvc:queueOrder';
 
@@ -834,78 +833,25 @@ class PageStore {
 		}
 	}
 
-	// ---- walkthrough and site map ----------------------------------------
+	// ---- mode and site map -----------------------------------------------
 
 	/**
-	 * Which of the centre column's three views is showing.
+	 * Which of the centre column's views is showing.
 	 *
-	 * Ephemeral on purpose. Entering the walkthrough auto-collapses both rails,
-	 * and leaving restores them -- that is a view mode, not a preference, so it
-	 * should not survive a reload and strand someone in a drawer.
+	 * Ephemeral on purpose: entering Build in Karl collapses both rails and
+	 * leaving restores them -- that is a view mode, not a preference, so it
+	 * should not survive a reload unprompted.
 	 */
-	mode = $state<'review' | 'walkthrough' | 'sitemap' | 'blueprint'>('review');
-
-	/** Index into the current page's step list. Per page, per session. */
-	stepIndex = $state(0);
-
-	/**
-	 * Copied step ids, keyed by page id.
-	 *
-	 * Per user and per device, in `localStorage`, which is a DECISION rather than
-	 * a default: `pages` is shared across reviewers over realtime, so storing
-	 * this there would make one person's progress everyone's, and two people
-	 * rebuilding the same page in Karl is plausible. Keeping it local also means
-	 * no migration, and on this repo a migration reaches production the moment
-	 * the PR merges.
-	 */
-	copiedSteps = $state<Record<string, string[]>>({});
-
-	/** Rail state captured on entering the walkthrough, restored on exit. */
-	#railsBeforeWalkthrough: { queue: boolean; panel: boolean } | null = null;
-
-	/** Same reason as `loadRailState`: called from the layout, never on import. */
-	loadCopiedSteps() {
-		try {
-			const raw = localStorage.getItem(COPIED_KEY);
-			if (!raw) return;
-			const parsed = JSON.parse(raw);
-			if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
-				const out: Record<string, string[]> = {};
-				for (const [pageId, ids] of Object.entries(parsed)) {
-					if (Array.isArray(ids)) out[pageId] = ids.filter((id) => typeof id === 'string');
-				}
-				this.copiedSteps = out;
-			}
-		} catch {
-			// Private mode, disabled storage, or a hand-edited value. Progress is a
-			// convenience; losing it must not cost the page load.
-		}
-	}
-
-	isCopied(pageId: string, stepId: string): boolean {
-		return (this.copiedSteps[pageId] ?? []).includes(stepId);
-	}
-
-	markCopied(pageId: string, stepId: string) {
-		if (this.isCopied(pageId, stepId)) return;
-		this.copiedSteps = {
-			...this.copiedSteps,
-			[pageId]: [...(this.copiedSteps[pageId] ?? []), stepId]
-		};
-		try {
-			localStorage.setItem(COPIED_KEY, JSON.stringify(this.copiedSteps));
-		} catch {
-			// As above.
-		}
-	}
+	mode = $state<'review' | 'sitemap' | 'blueprint'>('review');
 
 	// ---- blueprint progress -------------------------------------------------
 
 	/**
 	 * Which Karl panels have been entered in Karl, and which pages are built,
-	 * keyed by page id. Local for the same reasons as `copiedSteps`: it is one
-	 * person's progress through Karl, not a property of the page, and keeping it
-	 * out of Supabase keeps a migration out of production.
+	 * keyed by page id. Local per user and per device, in `localStorage`:
+	 * `pages` is shared across reviewers over realtime, so storing this there
+	 * would make one person's progress everyone's, and keeping it out of
+	 * Supabase avoids a migration.
 	 */
 	blueprintProgress = $state<Record<string, BlueprintProgress>>({});
 
@@ -929,7 +875,7 @@ class PageStore {
 			}
 			this.blueprintProgress = out;
 		} catch {
-			// As `loadCopiedSteps`: progress is a convenience, not worth a failed load.
+			// Progress is a convenience; losing it must not cost the page load.
 		}
 	}
 
@@ -938,9 +884,9 @@ class PageStore {
 	/**
 	 * The reviewer's own page order, from dragging rows in the review queue, or
 	 * `null` for the default (`groupPaths`). Local for the same reasons as
-	 * `copiedSteps`. Every reader of the queue order takes it -- the sidebar,
-	 * previous/next, the next undecided page and the resume point -- so the
-	 * order on screen is the order "next" follows.
+	 * `blueprintProgress`. Every reader of the queue order takes it -- the
+	 * sidebar, previous/next, the next undecided page and the resume point --
+	 * so the order on screen is the order "next" follows.
 	 */
 	queueSectionOrder = $state<QueueSectionOrder | null>(null);
 
@@ -957,7 +903,7 @@ class PageStore {
 			}
 			this.queueSectionOrder = out;
 		} catch {
-			// As `loadCopiedSteps`: an order is a convenience, not worth a failed load.
+			// An order is a convenience, not worth a failed load.
 		}
 	}
 
@@ -1021,8 +967,8 @@ class PageStore {
 	 * point (`MarkdownText`, `MockupLink`) and `supporting` sections collapse
 	 * into real accordions (`Section`).
 	 *
-	 * Not persisted, like the walkthrough: it is a moment, not a preference, and
-	 * a reload should land back in the review.
+	 * Not persisted: it is a moment, not a preference, and a reload should land
+	 * back in the review.
 	 */
 	presenting = $state(false);
 	#railsBeforePresent: { queue: boolean; panel: boolean } | null = null;
@@ -1042,30 +988,6 @@ class PageStore {
 	#endPresenting() {
 		this.presenting = false;
 		this.#railsBeforePresent = null;
-	}
-
-	enterWalkthrough() {
-		// Present and the walkthrough both collapse the rails and both restore
-		// them on the way out; the walkthrough is the one asked for last, so it
-		// takes over, and restores the rails as Present found them.
-		if (this.presenting && this.#railsBeforePresent) this.railCollapsed = this.#railsBeforePresent;
-		this.#endPresenting();
-		// Both entries now live in the review panel, which below 1024px is a
-		// modal sheet over the canvas: leaving it open would cover the view just
-		// asked for.
-		this.mobileSheet = 'none';
-		this.#railsBeforeWalkthrough = { ...this.railCollapsed };
-		this.railCollapsed = { queue: true, panel: true };
-		this.stepIndex = 0;
-		this.mode = 'walkthrough';
-	}
-
-	exitWalkthrough() {
-		if (this.#railsBeforeWalkthrough) {
-			this.railCollapsed = this.#railsBeforeWalkthrough;
-			this.#railsBeforeWalkthrough = null;
-		}
-		this.mode = 'review';
 	}
 
 	showSitemap() {

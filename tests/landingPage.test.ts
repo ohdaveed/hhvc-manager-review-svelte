@@ -109,7 +109,7 @@ describe('landing page', () => {
 		expect(warnSpy).toHaveBeenCalledOnce();
 		expect(errorSpy).not.toHaveBeenCalled();
 		// Everything else on the page is unaffected.
-		expect(screen.getByRole('heading', { name: 'Review guide and Karl walkthrough' })).toBeTruthy();
+		expect(screen.getByRole('heading', { name: 'Review guide and Build in Karl' })).toBeTruthy();
 		expect(screen.getByRole('region', { name: 'All pages' })).toBeTruthy();
 	});
 
@@ -315,11 +315,11 @@ describe('landing page', () => {
 		expect(link.textContent?.replace(/\s+/g, ' ').trim()).toBe(
 			'About vector control, Approved, About us'
 		);
-		// The Karl column: straight into the walkthrough, through reviewHrefFor.
-		const karl = list.getByRole('link', { name: 'Karl walkthrough: About vector control' });
-		expect(karl.getAttribute('href')).toBe('/review/topic-x--about?view=walkthrough');
+		// The Karl column: straight into Build in Karl, through reviewHrefFor.
+		const karl = list.getByRole('link', { name: 'Karl build: About vector control' });
+		expect(karl.getAttribute('href')).toBe('/review/topic-x--about?view=build');
 		// Only approved pages are ready to move.
-		expect(list.queryByRole('link', { name: 'Karl walkthrough: Report a problem' })).toBeNull();
+		expect(list.queryByRole('link', { name: 'Karl build: Report a problem' })).toBeNull();
 	});
 
 	it('filters by template, and says which when nothing matches', async () => {
@@ -353,7 +353,7 @@ describe('landing page', () => {
 		expect(list.queryByRole('link', { name: /^Report a problem/ })).toBeNull();
 	});
 
-	it('marks a note or a Karl walkthrough only on a row that has one', async () => {
+	it('marks a note or a Karl build link only on a row that has one', async () => {
 		session.signedIn = true;
 		pagesStore.set([row('topic-x--about', 'needs-review'), row('topic-x--report', 'needs-review')]);
 		render(Page);
@@ -365,7 +365,7 @@ describe('landing page', () => {
 		expect(list.getByText('Decision')).toBeTruthy();
 		expect(list.queryByText('Karl')).toBeNull();
 		expect(list.queryByText('Note')).toBeNull();
-		expect(list.queryByRole('link', { name: /^Karl walkthrough/ })).toBeNull();
+		expect(list.queryByRole('link', { name: /^Karl build/ })).toBeNull();
 
 		pagesStore.set([
 			{ ...row('topic-x--about', 'approved'), manager_notes: 'Check the hours' },
@@ -373,12 +373,12 @@ describe('landing page', () => {
 		]);
 		expect(await list.findByText('Note')).toBeTruthy();
 		// The Karl link sits beside the Approved pill, in the Decision cell.
-		const karl = list.getByRole('link', { name: 'Karl walkthrough: About vector control' });
+		const karl = list.getByRole('link', { name: 'Karl build: About vector control' });
 		expect(karl.textContent?.trim()).toBe('Karl');
 		expect(karl.parentElement?.querySelector('[data-slot="page-row-badge"]')?.textContent).toBe(
 			'Approved'
 		);
-		expect(list.queryByRole('link', { name: 'Karl walkthrough: Report a problem' })).toBeNull();
+		expect(list.queryByRole('link', { name: 'Karl build: Report a problem' })).toBeNull();
 	});
 
 	it('sorts by title as one list, without the theme headings', async () => {
@@ -443,9 +443,7 @@ describe('landing page', () => {
 		try {
 			render(Page);
 			expect(screen.queryByRole('button', { name: 'Propose a page' })).toBeNull();
-			expect(
-				screen.queryByRole('heading', { name: 'Review guide and Karl walkthrough' })
-			).toBeNull();
+			expect(screen.queryByRole('heading', { name: 'Review guide and Build in Karl' })).toBeNull();
 		} finally {
 			Object.assign(session, { knownSignedOut: undefined });
 		}
@@ -461,7 +459,7 @@ describe('landing page', () => {
 	it('opens the review guide for a newcomer, and not for a returning reviewer', async () => {
 		session.signedIn = true;
 		const guideIsOpen = () =>
-			screen.getByRole('heading', { name: 'Review guide and Karl walkthrough' }).closest('details')
+			screen.getByRole('heading', { name: 'Review guide and Build in Karl' }).closest('details')
 				?.open;
 		pagesStore.set([row('topic-x--about', 'needs-review'), row('topic-x--report', 'needs-review')]);
 		const { unmount } = render(Page);

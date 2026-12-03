@@ -67,16 +67,55 @@
 			</h3>
 			<span class="bp-empty" aria-hidden="true">— Empty</span>
 		{/if}
-		<p class="bp-kind">{slot.required ? 'Required' : 'Optional'}</p>
+		<p class="bp-kind">
+			{slot.required ? 'Required' : 'Optional'} ·
+			<code class="bp-raw-name">{slot.rawName}</code>
+		</p>
 	</div>
 
 	{#if slot.filled}
 		{#each slot.reasons as reason, i (i)}
 			<p class="bp-reason">{reason}</p>
 		{/each}
-		<BlueprintValueList {slot} {copied} {failed} {onCopy} />
+		{#if slot.choices.length > 0}
+			<div class="bp-choices">
+				<p class="bp-choices-label">Choose in Karl (search the chooser rather than typing)</p>
+				<ul class="bp-choices-list">
+					{#each slot.choices as choice, i (i)}
+						<li class="bp-choice">
+							<span class="bp-choice-label">{choice.label}</span>
+							{#if choice.pageKey && choice.pageKey !== choice.label}
+								<code class="bp-choice-key">{choice.pageKey}</code>
+							{/if}
+						</li>
+					{/each}
+				</ul>
+			</div>
+		{/if}
+		{#if slot.values.length > 0}
+			<BlueprintValueList {slot} {copied} {failed} {onCopy} />
+		{/if}
 	{:else if slot.required}
 		<p class="bp-required">Required: Karl won’t save the page without this.</p>
+	{/if}
+
+	{#if slot.flag && (slot.flag.severity === 'advisory' || slot.filled || !slot.required || slot.flag.notes.length > 0)}
+		<div
+			class="bp-flag"
+			class:bp-flag-blocking={slot.flag.severity === 'blocking'}
+			class:bp-flag-advisory={slot.flag.severity === 'advisory'}
+		>
+			{#if slot.flag.severity === 'blocking'}
+				{#if slot.filled || !slot.required}
+					<p class="bp-flag-title">Karl requires this and the mockup cannot supply it</p>
+				{/if}
+			{:else}
+				<p class="bp-flag-title">Needs a decision, but does not block saving</p>
+			{/if}
+			{#each slot.flag.notes as note, i (i)}
+				<p class="bp-flag-body">{note}</p>
+			{/each}
+		</div>
 	{/if}
 
 	{#each slot.notes as note, i (i)}
@@ -91,6 +130,15 @@
 			{caveat}
 		</p>
 	{/each}
+
+	{#if slot.mappingNotes.length > 0}
+		<details class="bp-why">
+			<summary>Why this mapping</summary>
+			{#each slot.mappingNotes as note, i (i)}
+				<p class="bp-why-body">{note}</p>
+			{/each}
+		</details>
+	{/if}
 
 	{#if slot.filled}
 		<div class="bp-slot-foot">

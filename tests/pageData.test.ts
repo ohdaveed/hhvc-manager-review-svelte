@@ -142,7 +142,7 @@ describe('present', () => {
 	beforeEach(() => {
 		localStorage.clear();
 		if (pageStore.presenting) pageStore.togglePresent();
-		if (pageStore.mode === 'walkthrough') pageStore.exitWalkthrough();
+		if (pageStore.mode === 'blueprint') pageStore.showReview();
 		pageStore.railCollapsed = { queue: false, panel: true };
 	});
 
@@ -170,13 +170,13 @@ describe('present', () => {
 		expect(pageStore.railCollapsed).toEqual({ queue: false, panel: true });
 	});
 
-	it('hands over to the walkthrough, which restores the pre-Present rails on exit', () => {
+	it('hands over to Build in Karl, which restores the pre-Present rails on exit', () => {
 		pageStore.togglePresent();
-		pageStore.enterWalkthrough();
+		pageStore.showBlueprint();
 		expect(pageStore.presenting).toBe(false);
 		expect(pageStore.railCollapsed).toEqual({ queue: true, panel: true });
 
-		pageStore.exitWalkthrough();
+		pageStore.showReview();
 		expect(pageStore.railCollapsed).toEqual({ queue: false, panel: true });
 	});
 });

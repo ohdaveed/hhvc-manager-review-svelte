@@ -24,18 +24,17 @@
 	} from '#lib/components/workspace/CommandPalette.svelte';
 	import { review } from '#lib/review/review.svelte.ts';
 	import { groupPaths } from '#lib/landing/groups.ts';
-	import { wantsWalkthrough, withWalkthrough } from '#lib/karl/walkthroughLink.ts';
+	import { isCanonicalBuildUrl, wantsBuild, withBuild } from '#lib/karl/buildLink.ts';
 	import { fieldCopy } from '#lib/review/fieldCopy.svelte.ts';
 	import { setOutlineContext } from '#lib/karl/outlineContext.ts';
 	import {
 		applySidebarHighlight,
 		computeKarlPlacements,
-		computeWalkthroughState,
 		showFieldOnPage
 	} from '#lib/review/layoutKarl.ts';
 	import { queueSteps } from '#lib/review/queueSteps.svelte.ts';
 	import { ReviewLoad } from '#lib/review/reviewLoad.svelte.ts';
-	import { WalkthroughDeepLink } from '#lib/review/walkthroughDeepLink.svelte.ts';
+	import { BuildDeepLink } from '#lib/review/buildDeepLink.svelte.ts';
 	import { QUEUE_KEY, isPlainKey } from '#lib/review/shortcuts.ts';
 	import { triggerReviewExportDownload } from '#lib/data/exportReview.ts';
 	import './review-shell.css';
@@ -44,7 +43,6 @@
 
 	const currentPath = $derived(routePathFor(page.params));
 	const pageData = $derived(pageStore.pages.find((p) => p.id === currentPath));
-	const walkthroughState = $derived(computeWalkthroughState(pageStore.mode, pageData));
 	const karlState = $derived(
 		computeKarlPlacements(pageData, currentPath, pageStore.mode, pageStore.karlOutline)
 	);
@@ -188,13 +186,6 @@
 								if (pageStore.mode !== 'review') pageStore.showReview();
 								pageStore.setKarlOutline(!pageStore.karlOutline);
 							}
-						},
-						{
-							id: 'walkthrough',
-							label: 'Start the Karl walkthrough',
-							hint: 'Copy this page into Karl one field at a time',
-							group: 'Commands' as const,
-							run: () => pageStore.enterWalkthrough()
 						}
 					]
 				: []),
@@ -263,7 +254,7 @@
 		// with a modifier, and off with the shortcuts switch.
 		if (pageStore.shortcutsOn && isPlainKey(event) && !paletteOpen) {
 			const k = event.key.toLowerCase();
-			if (k === 'k' && !karlState.onDraft && pageData && pageStore.mode !== 'walkthrough') {
+			if (k === 'k' && !karlState.onDraft && pageData) {
 				event.preventDefault();
 				pageStore.toggleBlueprint();
 				return;
@@ -273,7 +264,7 @@
 				pageStore.setKarlOutline(!pageStore.karlOutline);
 				return;
 			}
-			if (k === 'e' && pageStore.mode !== 'walkthrough') {
+			if (k === 'e') {
 				event.preventDefault();
 				void editWithAi();
 				return;
@@ -328,10 +319,6 @@
 		pageStore.showReview();
 	}
 
-	function exitWalkthrough() {
-		pageStore.exitWalkthrough();
-	}
-
 	function goToPage(path: string) {
 		void goto(resolve(reviewHrefFor(path)));
 	}
@@ -362,7 +349,6 @@
 			pageStore.loadShortcuts();
 			pageStore.loadPreviewWidth();
 			pageStore.loadKarlOutline();
-			pageStore.loadCopiedSteps();
 			pageStore.loadBlueprintProgress();
 			pageStore.loadQueueSectionOrder();
 			deepLink.arm();
@@ -373,28 +359,30 @@
 	const reviewLoad = new ReviewLoad('Review workspace: could not load the review:');
 	const queueLoad = $derived(reviewLoad.state === 'retrying' ? 'loading' : reviewLoad.state);
 
-	const deepLink = new WalkthroughDeepLink();
+	const deepLink = new BuildDeepLink();
 	// SvelteKit 3 runs navigation hooks for shallow routing too, so the URL
 	// sync below would arrive here as a navigation and feed the deep link its own
 	// echo. Only real navigations are news to it.
 	afterNavigate(({ to, shallow, type }) => {
 		if (shallow && type === 'goto') return;
-		deepLink.navigated(Boolean(to && wantsWalkthrough(to.url)));
+		deepLink.navigated(Boolean(to && wantsBuild(to.url)));
 	});
 	$effect(() => {
 		if (!deepLink.takeOpen(Boolean(pageData))) return;
-		if (pageStore.mode !== 'walkthrough') pageStore.enterWalkthrough();
+		if (!karlState.onDraft && pageStore.mode !== 'blueprint') pageStore.showBlueprint();
 	});
 
 	$effect(() => {
-		const on = pageStore.mode === 'walkthrough';
+		const on = pageStore.mode === 'blueprint' && !karlState.onDraft;
 		void currentPath;
 		const here = new URL(location.href);
-		if (!deepLink.urlIsStale(on, wantsWalkthrough(here))) return;
+		const stale = deepLink.urlIsStale(on, wantsBuild(here));
+		const needsCanonical = on && deepLink.urlIsStale(true, isCanonicalBuildUrl(here));
+		if (!stale && !needsCanonical) return;
 		// Shallow: rewrites the address and history entry, loads nothing.
 		// `replaceState` did this until SvelteKit 3 deprecated it for `goto`.
 		// eslint-disable-next-line svelte/no-navigation-without-resolve
-		void goto(withWalkthrough(here, on), { shallow: true, replace: true, state: page.state });
+		void goto(withBuild(here, on), { shallow: true, replace: true, state: page.state });
 	});
 
 	$effect(() => {
@@ -478,15 +466,14 @@
 		{presetWidth}
 		{fit}
 		{panelCollapsed}
-		walkthrough={walkthroughState.walkthrough}
-		copiedHere={walkthroughState.copiedHere}
 		outlinePlacements={karlState.outlinePlacements}
+		blueprintPage={karlState.blueprintPage}
 		blueprintPlacements={karlState.blueprintPlacements}
+		blueprintHandoff={karlState.blueprintHandoff}
 		onGo={goToPage}
 		onExport={exportReviewData}
 		onShowReview={showReview}
 		onShowField={showFieldOnPage}
-		onExitWalkthrough={exitWalkthrough}
 		onOpenSheet={openSheet}
 		onToggleQueueRail={toggleQueueRail}
 		onTogglePresent={togglePresent}

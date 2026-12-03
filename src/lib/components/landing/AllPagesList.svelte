@@ -293,7 +293,7 @@
 	//
 	// There is no Notes column: a note is a glyph beside the page's path, so a
 	// review with no notes is not a column of dashes. There is no Karl column
-	// either: an approved page's way into the walkthrough sits beside its pill
+	// either: an approved page's way into Build in Karl sits beside its pill
 	// in the Decision cell, so a review with few approvals is not a column of
 	// blanks.
 	const columns = $derived(
