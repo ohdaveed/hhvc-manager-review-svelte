@@ -43,4 +43,20 @@ describe('ProgressSummary end state', () => {
 		expect(screen.queryByRole('list', { name: 'Show pages by decision' })).toBeNull();
 		expect(screen.queryByRole('button', { name: /^Undecided/ })).toBeNull();
 	});
+
+	it('splits what is left into undecided and not in the review, so the parts add up', () => {
+		render(ProgressSummary, {
+			...base,
+			counts: { 'needs-review': 24 },
+			decided: 0,
+			total: 41,
+			unreviewed: 17,
+			nextHref: 'review/report-mold'
+		});
+		expect(screen.getByText('0 of 41 decided')).toBeTruthy();
+		const line = screen.getByText(/24 undecided/);
+		expect(line.textContent?.replace(/\s+/g, ' ').trim()).toBe(
+			'24 undecided · 17 not in the review yet'
+		);
+	});
 });

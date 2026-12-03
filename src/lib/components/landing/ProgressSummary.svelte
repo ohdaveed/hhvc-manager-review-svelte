@@ -60,6 +60,13 @@
 	const blocked = $derived(counts.blocked ?? 0);
 
 	/**
+	 * Pages with a review row and no decision: the number the list's Undecided
+	 * chip shows. `total` also counts pages with no row, so the card names both
+	 * parts: "24 undecided · 17 not in the review yet" are the 41 minus the decided.
+	 */
+	const undecided = $derived(counts['needs-review'] ?? 0);
+
+	/**
 	 * Nothing decided yet: the card is the count and nothing else. The bar would
 	 * be empty, the percentage 0%, and the key a single "Undecided" entry that
 	 * repeats the list's own filter chip -- three lines saying "not started"
@@ -81,7 +88,9 @@
 			{#if started || unreviewed > 0}
 				<p class="text-sm text-slate-700">
 					{#if started}<span class="tabular-nums">{pct}%</span>{/if}
-					{#if started && unreviewed > 0}·{/if}
+					{#if started && undecided > 0}·{/if}
+					{#if undecided > 0}{undecided} undecided{/if}
+					{#if (started || undecided > 0) && unreviewed > 0}·{/if}
 					{#if unreviewed > 0}{unreviewed} not in the review yet{/if}
 				</p>
 			{/if}
