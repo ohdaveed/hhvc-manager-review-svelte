@@ -154,7 +154,7 @@
 	}
 
 	.ds-btn:disabled {
-		cursor: default;
+		cursor: not-allowed;
 	}
 	.ds-btn[data-variant='primary']:disabled,
 	.ds-btn[data-variant='secondary']:disabled {

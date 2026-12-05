@@ -77,7 +77,7 @@
 						>
 							{#if m.tone === 'progress'}
 								<span
-									class="mr-1.5 inline-block size-2 rounded-full bg-sfds-action align-[1px] motion-safe:animate-pulse"
+									class="mr-1.5 inline-block size-2 rounded-full bg-sfds-action align-[1px]"
 									aria-hidden="true"
 								></span>
 							{/if}

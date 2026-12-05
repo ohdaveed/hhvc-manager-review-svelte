@@ -385,11 +385,11 @@
      worse than none, which is exactly the state the old unconditional claim
      here left this comment in. */
 	--status-approved-bg: var(--sfds-color-green-l1);
-	--status-approved-border: var(--sfds-color-green-l2);
+	--status-approved-border: var(--sfds-color-green-l3);
 	--status-approved-fg: var(--sfds-color-green-l4);
 
 	--status-edits-bg: var(--sfds-color-yellow-l1);
-	--status-edits-border: var(--sfds-color-yellow-l3);
+	--status-edits-border: #a84b00;
 	/* JUDGEMENT, not a lookup: the brief's table said warning-text -> yellow-l4,
      following the same "-l4 is the dark, text-safe step" pattern that holds
      for green/purple/red (each family's l4 is a genuinely dark colour). SFDS
@@ -406,7 +406,7 @@
 	/* Revise = the author's move. Purple, so it reads as "action needed
      here" without the alarm of the danger red used for Blocked. */
 	--status-revise-bg: var(--sfds-color-purple-l1);
-	--status-revise-border: var(--sfds-color-purple-l2);
+	--status-revise-border: var(--sfds-color-purple-l3);
 	--status-revise-fg: var(--sfds-color-purple-l4);
 
 	/* Blocked = waiting on someone outside the review. Danger red. */
@@ -415,7 +415,7 @@
 	--status-blocked-fg: var(--sfds-color-red-l4);
 
 	--status-pending-bg: var(--sfds-color-grey-l1);
-	--status-pending-border: var(--sfds-color-grey-l3);
+	--status-pending-border: var(--sfds-color-slate-l2);
 	/* JUDGEMENT, not a lookup: the legacy value here (#383939) is a neutral
      grey, and SFDS's slate family is blue-tinted rather than neutral — using
      a slate would introduce a hue "Needs review" never had. grey-dark is the

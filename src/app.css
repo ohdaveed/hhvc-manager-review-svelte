@@ -57,8 +57,8 @@
 	--muted-foreground: #3f3f46;
 	--accent: oklch(0.97 0 0);
 	--accent-foreground: oklch(0.205 0 0);
-	--destructive: oklch(0.577 0.245 27.325);
-	--border: oklch(0.67 0 0);
+	--destructive: #b7202e;
+	--border: oklch(0.64 0 0);
 	--input: oklch(0.54 0 0);
 	/* Focus ring, retargeted for WCAG 2.1 AA SC 1.4.11 (3:1 non-text contrast).
 	   shadcn's default `oklch(0.708 0 0)` is a mid neutral grey, and every
@@ -154,6 +154,25 @@ body {
 	}
 	html {
 		@apply font-sans;
+	}
+	a[href],
+	button:not(:disabled),
+	summary,
+	select:not(:disabled),
+	label[for],
+	label:has(> input[type='checkbox']:not(:disabled), > input[type='radio']:not(:disabled)),
+	input[type='checkbox']:not(:disabled),
+	input[type='radio']:not(:disabled),
+	[role='button']:not([aria-disabled='true']),
+	[role='tab']:not([aria-disabled='true']),
+	[role='switch']:not([aria-disabled='true']) {
+		cursor: pointer;
+	}
+	:is(button, select, input, textarea, [role='button'], [role='tab'], [role='switch']):is(
+		:disabled,
+		[aria-disabled='true']
+	) {
+		cursor: not-allowed;
 	}
 }
 
@@ -1620,4 +1639,40 @@ input[type='checkbox'] {
    without touching the generated component. */
 [data-slot='button'].bg-primary:not([aria-disabled='true']):not(:disabled):hover {
 	background-color: color-mix(in oklab, var(--primary) 82%, black);
+}
+
+/* Keep disabled shadcn <Button> controls readable with cursor: not-allowed and
+   no hover or active twitching without editing the vendored component file. */
+[data-slot='button']:disabled {
+	pointer-events: auto;
+	cursor: not-allowed;
+}
+[data-slot='button']:disabled:active {
+	transform: none;
+}
+[data-slot='button']:disabled:hover {
+	text-decoration: none;
+}
+[data-slot='button'][class*='border-border']:disabled:hover {
+	background-color: var(--background);
+	color: inherit;
+}
+[data-slot='button']:not([class*='border-border'])[class*='hover:bg-muted']:disabled:hover {
+	background-color: transparent;
+	color: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	::view-transition-old(*),
+	::view-transition-new(*) {
+		animation: none !important;
+	}
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
 }

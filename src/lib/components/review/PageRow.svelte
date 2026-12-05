@@ -75,7 +75,7 @@
 			     neutral grey now (app.css), so the switch has nothing left to fix. -->
 			{#if metaTone === 'progress'}
 				<span
-					class="mr-1.5 inline-block size-2 rounded-full bg-sfds-action align-[1px] motion-safe:animate-pulse"
+					class="mr-1.5 inline-block size-2 rounded-full bg-sfds-action align-[1px]"
 					aria-hidden="true"
 				></span>
 			{:else if dot}
