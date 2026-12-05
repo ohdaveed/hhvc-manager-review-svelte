@@ -3,32 +3,7 @@
 	import { outlineContext } from '#lib/karl/outlineContext.ts';
 	import EditTarget from './EditTarget.svelte';
 
-	/**
-	 * The grey "What to know" box: Cost, then Things to know, as one unit.
-	 * Things to know is not a section in its own right -- it lives inside this
-	 * box beside Cost.
-	 *
-	 * Drawn to the live sf.gov box, measured 2026-11-22 on
-	 * `get-help-vermin-your-building`: #EFF0F0 fill, 8px radius, 28px padding
-	 * and gap, an info glyph beside an h2 reading just "What to know" (Karl's
-	 * grouping is "What to know before you start"; the site prints the short
-	 * form), and each entry's label as its own Slab h3. The site prints no
-	 * "Things to know" heading, so neither does this.
-	 *
-	 * Field ids come straight from `extractCopy` (`#lib/corpus/fields.ts`):
-	 * `whatToKnow.cost`, `whatToKnow.thingsToKnow.{i}.label`/`.text` for the
-	 * `{ label, text }` form, and the bare `whatToKnow.thingsToKnow.{i}` for a
-	 * plain-string entry. No `unverified` wrapper appears anywhere in
-	 * `whatToKnow` across the corpus, unlike `sections.*.paragraphs`/`bullets`,
-	 * so entries are read directly rather than through the
-	 * paragraph/bullet-style text-or-wrapper unwrapper.
-	 *
-	 * All 16 pages that carry `whatToKnow` are `type: 'Transaction'`, the only
-	 * type with a Karl field backing this box; `whatToKnowOwner.test.ts` keeps it
-	 * that way (U23). A non-Transaction page carrying it would render the amber
-	 * orphan notice from the same design source (`orphanShown` at prototype line
-	 * ~2015: shown whenever `type !== 'Transaction'`).
-	 */
+	/* Grey "What to know" box (Cost + Things to know): valid only on Transaction pages; other types show the orphan notice. */
 	let {
 		whatToKnow,
 		type
@@ -59,7 +34,7 @@
 			<div class="what-to-know-orphan">
 				<span class="what-to-know-orphan-icon" aria-hidden="true">!</span>
 				<span class="what-to-know-orphan-text">
-					No Karl field on an Information page. Cost and Things to know are Transaction fields —
+					No Karl field on an Information page. Cost and Things to know are Transaction fields, so
 					this copy stays in the mockup and cannot be rebuilt.
 				</span>
 			</div>

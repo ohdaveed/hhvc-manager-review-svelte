@@ -7,18 +7,7 @@
 	import SpecimenChrome from './SpecimenChrome.svelte';
 	import './specimen.css';
 
-	/**
-	 * Specimen route for the SF.gov design-system components.
-	 *
-	 * Public on purpose. playwright.config.ts runs `npm run build && npm run
-	 * preview`, so a dev-only guard would make this route invisible to
-	 * tests/sfgov-components.e2e.ts — the axe gate that is the whole reason it
-	 * exists. It is unlinked from any nav and excluded from the sitemap.
-	 *
-	 * The live axe result at the top is the same ruleset the e2e gate runs. It
-	 * is a convenience for whoever is editing a component, not the gate itself:
-	 * CI is what blocks a merge.
-	 */
+	/* Public on purpose so playwright preview can run the tests/sfgov-components.e2e.ts axe gate; unlinked from nav. */
 
 	type AxeState =
 		| { status: 'idle' | 'running' }
@@ -27,17 +16,7 @@
 
 	let axeState = $state<AxeState>({ status: 'idle' });
 
-	/**
-	 * The `done` variant's violations, or null in every other state.
-	 *
-	 * Narrowing a `$state` union inside the markup does not survive an
-	 * `{:else if}` chain that narrows by ELIMINATION -- svelte-check reported
-	 * `Property 'violations' does not exist` four times on the tail of this
-	 * chain, while the `{:else if ... === 'unavailable'}` branch above it was
-	 * fine because it tests the discriminant positively. Doing the
-	 * discrimination here keeps it in TypeScript, which narrows properly, and
-	 * leaves the markup checking a plain value.
-	 */
+	/* Narrowing in TypeScript rather than `{:else if}` elimination so svelte-check resolves `violations`. */
 	const axeViolations = $derived(axeState.status === 'done' ? axeState.violations : null);
 
 	const crumbs = [
@@ -83,7 +62,7 @@
 </script>
 
 <svelte:head>
-	<title>SF.gov components — specimen</title>
+	<title>SF.gov components: specimen</title>
 	<meta name="robots" content="noindex" />
 </svelte:head>
 
@@ -91,7 +70,7 @@
 	<h1 class="specimen-h1">SF.gov design-system components</h1>
 	<p class="specimen-lede">
 		Every component in <code>src/lib/components/sfgov/ds/</code>, in every state the frames specify.
-		Interactive states are real here — hover and focus the controls rather than reading a screenshot
+		Interactive states are real here: hover and focus the controls rather than reading a screenshot
 		of them.
 	</p>
 
@@ -112,14 +91,14 @@
 			<ul class="axe-list">
 				{#each axeViolations as violation (violation.id)}
 					<li>
-						<code>{violation.id}</code> ({violation.impact}) ×{violation.nodes} — {violation.help}
+						<code>{violation.id}</code> ({violation.impact}) ×{violation.nodes}: {violation.help}
 					</li>
 				{/each}
 			</ul>
 		{/if}
 	</section>
 
-	<!-- ACTIONS ------------------------------------------------------------ -->
+	<!-- Actions -->
 	<section aria-labelledby="buttons-h" class="spec">
 		<h2 id="buttons-h" class="specimen-h2">SiteButton</h2>
 		<p class="spec-note">
@@ -131,13 +110,13 @@
 			<SiteButton variant="primary">Report a problem</SiteButton>
 			<SiteButton variant="secondary">Save draft</SiteButton>
 			<SiteButton variant="tertiary">Cancel</SiteButton>
-			<SiteButton variant="ghost">Learn more</SiteButton>
+			<SiteButton variant="ghost">View eligibility rules</SiteButton>
 		</div>
 		<div class="row">
 			<SiteButton variant="primary" disabled>Report a problem</SiteButton>
 			<SiteButton variant="secondary" disabled>Save draft</SiteButton>
 			<SiteButton variant="tertiary" disabled>Cancel</SiteButton>
-			<SiteButton variant="ghost" disabled>Learn more</SiteButton>
+			<SiteButton variant="ghost" disabled>View eligibility rules</SiteButton>
 		</div>
 		<div class="row">
 			<SiteButton variant="primary" demoState="hover">Forced hover</SiteButton>
@@ -154,7 +133,7 @@
 				<Icon src="/sfgov/icons/search.svg" decorative size={20} />
 			</SiteButton>
 			<span class="spec-caption">
-				<code>iconOnly</code> requires <code>label</code> — the type will not compile without it.
+				<code>iconOnly</code> requires <code>label</code>; the type will not compile without it.
 			</span>
 		</div>
 	</section>
@@ -162,7 +141,7 @@
 	<section aria-labelledby="crumbs-h" class="spec">
 		<h2 id="crumbs-h" class="specimen-h2">Breadcrumbs</h2>
 		<p class="spec-note">
-			Six levels, so the middle collapses to a <code>…</code> — a real button that expands the trail.
+			Six levels, so the middle collapses to a <code>…</code> (a real button that expands the trail).
 			The current page is never a link and is never truncated.
 		</p>
 		<Breadcrumbs items={crumbs} />
@@ -170,13 +149,13 @@
 		<Breadcrumbs items={crumbs} compact />
 	</section>
 
-	<!-- FORMS -------------------------------------------------------------- -->
+	<!-- Forms -->
 	<SpecimenForms />
 
-	<!-- CONTENT ------------------------------------------------------------ -->
+	<!-- Content -->
 	<SpecimenContent />
 
-	<!-- CHROME ------------------------------------------------------------- -->
+	<!-- Chrome -->
 	<SpecimenChrome />
 </main>
 

@@ -77,7 +77,7 @@
 						>
 							{#if m.tone === 'progress'}
 								<span
-									class="mr-1.5 inline-block size-2 rounded-full bg-sfds-action align-[1px] motion-safe:animate-pulse"
+									class="mr-1.5 inline-block size-2 rounded-full bg-sfds-action align-[1px]"
 									aria-hidden="true"
 								></span>
 							{/if}
@@ -133,7 +133,7 @@
 								<a
 									href="{resolve(reviewHrefFor(path))}{BUILD_QUERY}"
 									aria-label="Karl build: {title}"
-									class="relative z-10 inline-flex min-h-8 items-center gap-1 rounded-[4px] px-1 text-[0.8125rem] font-medium text-sfds-action underline-offset-2 hover:text-sfds-blue-dark hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sfds-black"
+									class="relative z-10 inline-flex min-h-11 items-center gap-1 rounded-[4px] px-2 text-[0.8125rem] font-medium text-sfds-action underline-offset-2 hover:text-sfds-blue-dark hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sfds-black"
 								>
 									Karl<ArrowRight class="size-3.5" aria-hidden="true" />
 								</a>

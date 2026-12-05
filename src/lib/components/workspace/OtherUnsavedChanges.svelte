@@ -53,7 +53,7 @@
 					<Button
 						variant="ghost"
 						size="sm"
-						class="h-7 px-2 text-xs"
+						class="h-7 px-2 text-xs max-lg:min-h-11 max-lg:px-3"
 						aria-label="Edit {name} again"
 						onclick={() => pageStore.select(change.fieldId, true)}
 					>
@@ -62,7 +62,7 @@
 					<Button
 						variant="ghost"
 						size="sm"
-						class="h-7 px-2 text-xs"
+						class="h-7 px-2 text-xs max-lg:min-h-11 max-lg:px-3"
 						aria-label="Discard the change to {name}"
 						disabled={isSavingChange(change.fieldId)}
 						onclick={() => onCancel(change.fieldId)}
@@ -71,7 +71,7 @@
 					</Button>
 					<Button
 						size="sm"
-						class="h-7 px-2 text-xs"
+						class="h-7 px-2 text-xs max-lg:min-h-11 max-lg:px-3"
 						aria-label="Save the change to {name}"
 						disabled={isSavingChange(change.fieldId)}
 						onclick={() => onSave(change.fieldId)}

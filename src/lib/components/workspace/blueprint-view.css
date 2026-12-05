@@ -251,6 +251,14 @@
 	outline-offset: 2px;
 }
 
+@media (max-width: 1024px) {
+	.bp-url-copy {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+	}
+}
+
 .bp-slots {
 	margin: 0;
 	padding: 0;

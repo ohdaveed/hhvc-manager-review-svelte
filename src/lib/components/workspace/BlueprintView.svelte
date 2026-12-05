@@ -30,39 +30,8 @@
 	// the words on screen reaches it; the panel name follows.
 
 	/**
-	 * The Blueprint: the page as the public sees it, beside the same page as
-	 * its content type's Karl form, panel by panel in the form's own order.
-	 *
-	 * The right column is a build list for whoever enters the page in Karl:
-	 * every value a panel takes, each with its own Copy button, and an
-	 * "Entered in Karl" check per panel. Picking a panel outlines its copy in
-	 * the mockup on the left, and clicking copy in the mockup picks its panel,
-	 * so the two columns always say which words go where. Numbers tie them:
-	 * a panel's number is drawn on its first piece of copy in the mockup.
-	 *
-	 * Three things a rendered mockup cannot show, which is why this view exists:
-	 * - an EMPTY panel (dashed: "Contact us (empty)"), including a required one
-	 *   Karl will not save without;
-	 * - the ORDER Karl will present the copy in, which can differ from the
-	 *   mockup's;
-	 * - everything that WON'T CARRY OVER, collected in one tray.
-	 *
-	 * The view takes the whole window, as the design it follows does
-	 * (SplitKarl, 2026-11-27): neither rail is drawn. The queue is the page
-	 * stepper in the top bar, which moves between pages without leaving the
-	 * view, and the review is the other half of the mode switch beside it.
-	 *
-	 * Where this departs from that design, on purpose: the mockup column is the
-	 * real SF.gov rendering at two thirds of the width (by request), statuses
-	 * are the app's own `KarlChip` words rather than "Mapped"/"Fix", and
-	 * "Show on page" and the won't-carry-over tray stay, because they do work
-	 * the design's sample data had no case for.
-	 *
-	 * The mockup here is read-only (`setMockupReadonly`): edits belong to the
-	 * review view, whose unsaved-change count this view never shows. And it
-	 * carries no Karl outline -- the right column says all of that, once.
-	 * Progress (panels entered, page built) is per device, in `localStorage`,
-	 * for the reasons `pageStore.copiedSteps` gives.
+	 * Side-by-side read-only SF.gov mockup and Karl build checklist (takes the whole window without side rails).
+	 * Statuses match `KarlChip` words, and entered/built progress stays per-device in `localStorage`.
 	 */
 	let {
 		placements,
@@ -130,7 +99,7 @@
 	const fixCount = $derived(slotStats.fixCount);
 	const approved = $derived(status === 'approved');
 
-	// ---- which panel is picked ---------------------------------------------
+	// Panel selection state
 
 	let picked = $state<string | null>(null);
 	// A pick from another page, or none yet, falls back to the first panel
@@ -212,7 +181,7 @@
 	// pane's content box.
 	const fit = $derived(fitFrame(mockPaneWidth));
 
-	// ---- copying -------------------------------------------------------------
+	// Copying helpers
 
 	let copied = $state<string | null>(null);
 	let failed = $state<string | null>(null);
@@ -220,17 +189,7 @@
 	let copyTimer: ReturnType<typeof setTimeout> | undefined;
 	$effect(() => () => clearTimeout(copyTimer));
 
-	/**
-	 * Copy one value as the text it stands for, never as the markdown it is
-	 * stored in (`richValue`).
-	 *
-	 * A formatted value goes on the clipboard twice: bare HTML, so a rich text
-	 * field can take its paragraphs, lists, bold and outside links in one paste,
-	 * and the words alone, which is what a plain field takes and what
-	 * Ctrl+Shift+V pastes anywhere. A plain value is written as text only, so a
-	 * title never arrives wrapped in a paragraph. `ClipboardItem` is missing in
-	 * some browsers; the words alone still copy there.
-	 */
+	/** Copy plain text for plain fields, or both text/html and text/plain for rich fields (when ClipboardItem exists). */
 	async function copyValue(key: string, what: string, value: string) {
 		const blocks = parseRichValue(value);
 		const text = plainTextOf(blocks);
@@ -261,12 +220,7 @@
 		}
 	}
 
-	/**
-	 * A pick from the panel list brings the panel's copy to the top of the
-	 * mockup every time -- including a second pick of the same panel after the
-	 * reviewer scrolled away, which changes nothing the effect above tracks.
-	 * A click on the copy itself does not scroll: it is already under the pointer.
-	 */
+	/** Always scrolls the mockup to the top on panel pick (even on re-pick); clicking mockup copy does not scroll. */
 	async function handlePick(rawName: string) {
 		picked = rawName;
 		await tick();
@@ -345,11 +299,7 @@
 
 	<div class="bp-split">
 		<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-		<!-- `tabindex="0"` for the same conflict the review canvas documents:
-		     from 1024px this column scrolls on its own and, read-only, holds
-		     nothing focusable, so without a tab stop axe's
-		     `scrollable-region-focusable` (serious) fails and a keyboard user
-		     cannot scroll it -- measured on three pilot pages. axe gates CI. -->
+		<!-- tabindex="0" keeps the read-only scroll column keyboard-scrollable and passes axe scrollable-region-focusable. -->
 		<section
 			class="bp-col bp-col-mock"
 			aria-labelledby="bp-mock-title"
@@ -462,7 +412,7 @@
 						{placements.url.pattern}
 					{/if}
 					{#if placements.url.status === 'unconfirmed'}
-						<span class="bp-url-note">— Karl’s own pages disagree on this pattern.</span>
+						<span class="bp-url-note">(Karl’s own pages disagree on this pattern.)</span>
 					{/if}
 				</p>
 			{/if}

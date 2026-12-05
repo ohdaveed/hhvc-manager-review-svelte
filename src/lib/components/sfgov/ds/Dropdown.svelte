@@ -197,7 +197,7 @@
 		background-color: var(--color-site-disabled-bg, #e9eaea);
 		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M3 7L10 14L17 7' stroke='%23AAABAB' stroke-width='2'/%3E%3C/svg%3E");
 		color: var(--color-site-disabled-fg, #aaabab);
-		cursor: default;
+		cursor: not-allowed;
 	}
 
 	.is-disabled .ds-label,

@@ -42,27 +42,11 @@ type HighlightTarget = {
 const RAIL_KEY = 'hhvc:railCollapsed';
 const SHORTCUTS_KEY = 'hhvc:shortcuts';
 
-/**
- * How the workspace opens at `>= BOTH_RAILS_MIN_WIDTH` (1280px+): both the
- * page queue and the review panel expanded, toggling independently.
- *
- * At `1025–1279px` (below `BOTH_RAILS_MIN_WIDTH`) the rails are EXCLUSIVE:
- * opening one closes the other (`toggleRail`), so the mockup never loses both
- * columns at once, and it opens with the queue collapsed (`NARROW_DEFAULT_RAILS`)
- * so the page and decision panel stay visible. Below 1025px both rails are
- * overlay sheets.
- */
+/** Default rail states: both open at >=1280px; mutually exclusive at 1025-1279px (queue collapsed initially). */
 const DEFAULT_RAILS = { queue: false, panel: false } as const;
 const NARROW_DEFAULT_RAILS = { queue: true, panel: false } as const;
 
-/**
- * The window width from which the queue and the review panel both open
- * expanded by default and may stay open together.
- *
- * Below this width (`1025–1279px`), 280px + 380px of rails would leave a
- * narrow mockup pane, so rails remain mutually exclusive there and only one
- * opens at a time. At `>= 1280px`, both open side by side.
- */
+/** Viewport width (>=1280px) where queue and panel rails fit open side-by-side. */
 export const BOTH_RAILS_MIN_WIDTH = 1280;
 
 /** Whether this window is wide enough for both rails. False without a window. */
@@ -80,15 +64,7 @@ function defaultRails(): { queue: boolean; panel: boolean } {
 const PREVIEW_WIDTH_KEY = 'hhvc:previewWidth';
 const KARL_OUTLINE_KEY = 'hhvc:karlOutline';
 
-/**
- * The widths the mockup can be previewed at, in CSS pixels.
- *
- * `null` is "fit the pane", the behaviour that existed before. The other
- * three are chosen to land one clear step inside each of sf.gov's reflow
- * bands (desktop above 900, tablet 560-900, phone below 560) rather than on
- * a boundary, so the label a preset carries stays true if a threshold moves
- * slightly.
- */
+/** Preview width presets in px (`null` fits the pane); chosen inside each SF.gov reflow band (>900, 561-900, <=560). */
 export const PREVIEW_WIDTHS = {
 	fit: null,
 	desktop: 1024,
@@ -98,12 +74,7 @@ export const PREVIEW_WIDTHS = {
 
 export type PreviewWidth = keyof typeof PREVIEW_WIDTHS;
 
-/**
- * The sf.gov layout band a given frame width falls in. Shown beside the
- * measured width so the reviewer can see WHICH rendering is on screen, which
- * is the thing that was missing: the number alone does not say that 716px is
- * the tablet layout.
- */
+/** SF.gov layout band for `width` so reviewers know which breakpoint rendering is shown. */
 export function previewBand(width: number): 'Desktop' | 'Tablet' | 'Phone' {
 	if (width > 900) return 'Desktop';
 	if (width > 560) return 'Tablet';
@@ -116,21 +87,8 @@ const FIT_LAYOUT_WIDTH = PREVIEW_WIDTHS.desktop;
 const FIT_MIN_SCALE = 0.5;
 
 /**
- * The frame "Fit" lays out for a pane `paneWidth` px wide: the width the page
- * is laid out at, and how far it is zoomed to fit. `null` means no fixed frame
- * -- the frame takes the pane's width.
- *
- * The frame is a size container, so letting it shrink to the pane reflows
- * sf.gov into its tablet layout. On a 1440px display with both rails open the
- * pane is ~683px, and reviewers were approving the tablet rendering without
- * knowing it. Instead, Fit keeps the layout at 1024px and zooms it down.
- *
- * Below `FIT_MIN_SCALE` that zoom is unreadable, so the phone layout is shown
- * instead. A pane narrower than a real phone (278px on a 375px window) lays
- * out at `PREVIEW_WIDTHS.phone` and zooms down too: reflowing at 278px showed a
- * page no phone renders, and clipped the sf.gov header's language picker.
- * Between 390px and half-desktop the pane is itself a phone width, so it
- * reflows. Unmeasured (0) and desktop-wide panes need no frame.
+ * Computes frame width and zoom scale for Fit mode so panes >= half-desktop render the 1024px layout zoomed
+ * rather than reflowing into tablet; narrower panes lock to 390px phone width below 390px.
  */
 export function fitFrame(paneWidth: number): { width: number; scale: number } | null {
 	if (paneWidth <= 0 || paneWidth >= FIT_LAYOUT_WIDTH) return null;
@@ -146,34 +104,14 @@ const QUEUE_ORDER_KEY = 'hhvc:queueOrder';
 type BlueprintProgress = { entered: string[]; built: boolean };
 
 /**
- * Gives a section a stable key for `edits.field_id`.
- *
- * Derived from the heading rather than the array index, so inserting or
- * reordering a section no longer renumbers the ones after it and orphans every
- * edit saved against their old positions. All 136 sections across the corpus
- * have a heading and none repeats within a page, so this is unique in practice;
- * the index fallback covers a section added later without one.
- *
- * Computed ONCE here, from the pristine module data, and never recomputed --
- * the heading is itself an edit target, so deriving the key live would mean a
- * reviewer editing a heading silently orphaned that section's other edits.
- *
- * Known limit: paragraph and bullet positions within a section are still
- * indexes, so inserting a paragraph mid-section shifts the ones after it. That
- * is a much smaller blast radius than the whole page and needs no change to the
- * 30 data modules.
+ * Assigns a stable section `fieldKey` once from pristine module headings so reordering sections never orphans edits.
+ * Known limit: paragraph/bullet keys within a section remain positional indices.
  */
 function withFieldKey(section: Record<string, unknown>, index: number) {
 	return { ...section, fieldKey: deriveFieldKey(section, index) };
 }
 
-/**
- * The one mapping from a corpus-shaped page object to a store page.
- *
- * Shared by the constructor and `mergeDraftPages`. A second, parallel mapping
- * is the defect `withFieldKey` warns about: field keys must be computed once,
- * from the pristine data, by one rule, or saved edits orphan.
- */
+/** Single mapping from a corpus-shaped page to a store page (shared by constructor and `mergeDraftPages`). */
 export function toStorePage(page: object): Page {
 	const p = page as { sections?: Record<string, unknown>[] };
 	return {
@@ -190,17 +128,7 @@ export function toStorePage(page: object): Page {
 class PageStore {
 	pages = $state<Page[]>([]);
 
-	/**
-	 * The selected edit targets, in the order they were picked.
-	 *
-	 * Replaces the old single `activeField`. The index of an id here plus one is
-	 * the number on its badge on the mockup and on its suggestion card, which is
-	 * what ties the two together for the reviewer — so this is ordered, not a Set.
-	 *
-	 * Ids only. Values and setters come from `#lib/corpus/fieldResolver.ts` on
-	 * demand, because a captured value goes stale the moment an edit lands and a
-	 * captured setter can close over a detached object after a re-render.
-	 */
+	/** Ordered selected field IDs (1-based index sets badge numbers; values resolve live via fieldResolver). */
 	selectedFieldIds = $state<string[]>([]);
 
 	/** Ephemeral highlight target inside `#mockPage` triggered from sidebar panels. */
@@ -210,21 +138,10 @@ class PageStore {
 	/** Pending/decided rewrites, keyed by field id. */
 	suggestions = $state<Record<string, Suggestion>>({});
 
-	/**
-	 * Unsaved changes, keyed by `pageFieldKey(pageId, fieldId)`. See `UnsavedChange`.
-	 *
-	 * Keyed by page as well as field because field ids are page-relative
-	 * (`title` names a field on every page), and an unsaved change outlives navigation.
-	 */
+	/** Unsaved changes keyed by `pageFieldKey(pageId, fieldId)` because field IDs repeat across pages. */
 	unsavedChanges = $state<Record<string, UnsavedChange>>({});
 
-	/**
-	 * The routable id of the page on screen, as `enterPage` last set it.
-	 *
-	 * The review layout stays mounted across slug navigation, so nothing was
-	 * observing the page change and the selection simply carried over: clicking
-	 * a title on one page left the badge sitting on the next page's title.
-	 */
+	/** Active route page ID set by `enterPage`; layout persists across slug changes so navigation clears selection. */
 	activePageId = $state<string | undefined>(undefined);
 
 	/** The free-text batch instruction, applied to every selected field. */
@@ -235,22 +152,10 @@ class PageStore {
 	/** Per-user, per-device chrome. Not review data, so it never leaves the browser. */
 	railCollapsed = $state<{ queue: boolean; panel: boolean }>({ ...DEFAULT_RAILS });
 
-	/**
-	 * Each page's BASE COPY, by field id, captured before anything is written
-	 * into the page: the corpus text for a corpus page, the drafted text for a
-	 * draft page. The page objects themselves cannot answer "what did the base
-	 * say" once hydration has written saved edits into them, and an edit's
-	 * `base_hash` and its expiry are both about the base, not the screen.
-	 * Plain, not `$state`: it changes only when a page is (re)built.
-	 */
+	/** Pristine base copy per page (captured before edit hydration; plain object, non-reactive). */
 	private baseCopy: Record<string, CopyMap> = {};
 
-	/**
-	 * Puts confirmed saved edits on the mockup's page objects -- one hydration
-	 * pass, as `hydrateMockup` describes it. A field the reviewer is typing into
-	 * is left alone, and a save made elsewhere during the typing is flagged on
-	 * the unsaved change. Returns how many fields changed.
-	 */
+	/** Hydrates saved edits onto mockup pages while preserving active unsaved edits and flagging concurrent saves. */
 	hydrate(args: {
 		livePages: readonly { id: string; path: string }[];
 		edits: readonly EditLike[];
@@ -260,11 +165,7 @@ class PageStore {
 		return hydrateMockup({ ...args, pages: [...this.pages], changes: this });
 	}
 
-	/**
-	 * An unsaved change carrying the text the field already shows, marked so
-	 * that Save records it. How `unsavedChange.reconfirm` resolves an expired
-	 * edit; components go through that.
-	 */
+	/** Marks an unchanged field value as a reconfirmed unsaved change so Save can resolve an expired edit. */
 	reconfirmChange(pageId: string, fieldId: string): boolean {
 		const field = this.resolveOn(pageId, fieldId);
 		if (!field || !this.setChange(pageId, fieldId, field.value)) return false;
@@ -281,11 +182,7 @@ class PageStore {
 		return this.baseCopy[pageId]?.[fieldId];
 	}
 
-	/**
-	 * Each page as built, before hydration or typing writes into it -- the page
-	 * object `baseCopy` is the field map of. What the copy as recorded is laid
-	 * on. Plain, not `$state`, for the same reason as `baseCopy`.
-	 */
+	/** Pristine page snapshots paired with `baseCopy` before hydration or typing mutates them. */
 	private basePages: Record<string, Page> = {};
 
 	/** Records `page` as its id's base. Every place a page is (re)built calls this. */
@@ -300,11 +197,7 @@ class PageStore {
 		this.basePages[page.id] = structuredClone($state.snapshot(page)) as Page;
 	}
 
-	/**
-	 * One page as built: its base copy as a whole page object, or undefined for
-	 * a page this store never built. What the copy as recorded is laid on --
-	 * see `fieldCopy.recordedPage` in `#lib/review/fieldCopy.svelte.ts`.
-	 */
+	/** Base page snapshot prior to hydration, used by `fieldCopy.recordedPage`. */
 	basePageOf(pageId: string): Page | undefined {
 		return this.basePages[pageId];
 	}
@@ -315,14 +208,7 @@ class PageStore {
 		this.pages = pages;
 	}
 
-	/**
-	 * Merges ready AI drafts into the page list.
-	 *
-	 * A draft's store id is its `pages.path` (`draft:<uuid>`), not the routable
-	 * id `toStorePage` derives from the page's slug (or title if it has none), so it matches the queue row.
-	 * Re-merging replaces in place. Drafts still drafting or failed have no
-	 * content to show and are skipped.
-	 */
+	/** Merges ready AI drafts into `pages` keyed by `draft:<uuid>` and re-applies any unsaved edits. */
 	mergeDraftPages(drafts: DraftPage[]): void {
 		for (const draft of drafts) {
 			if (draft.state !== 'ready' || !draft.content) continue;
@@ -342,14 +228,7 @@ class PageStore {
 		}
 	}
 
-	/**
-	 * Puts `pageId`'s unsaved changes back onto its page object after that
-	 * object was replaced. An unsaved change lives on the mockup by having been
-	 * written through the field's setter; a re-merged draft page is a fresh
-	 * object from the database, so without this the change was still counted,
-	 * listed and saveable while the mockup showed the drafted text instead.
-	 * Saved edits need nothing here: the layout re-hydrates on a page swap.
-	 */
+	/** Re-applies typed unsaved edits onto freshly re-merged draft page objects (saved edits hydrate on page swap). */
 	private reapplyUnsavedChanges(pageId: string) {
 		for (const change of Object.values(this.unsavedChanges)) {
 			if (change.pageId !== pageId) continue;
@@ -362,10 +241,7 @@ class PageStore {
 		this.pages.push(page);
 	}
 
-	// ---- selection -------------------------------------------------------
-	// Single selection is `selectedFieldIds.length === 1`, deliberately, rather
-	// than a second code path beside a multi-select one. Two paths here is how
-	// the badge number and the suggestion card drift apart.
+	// Selection (single selection stays selectedFieldIds.length === 1 so badge numbers never drift)
 
 	isSelected(fieldId: string): boolean {
 		return this.selectedFieldIds.includes(fieldId);
@@ -382,16 +258,7 @@ class PageStore {
 		return this.selectedFieldIds.indexOf(fieldId) + 1;
 	}
 
-	/**
-	 * Plain click replaces the selection; shift-click adds, or removes if the
-	 * field was already in it. A plain click never deselects -- clearing is
-	 * `clearSelection`, which the panel header exposes, so that clicking again on
-	 * the field a reviewer is already working on does not throw the tab away.
-	 *
-	 * Replacing drops the *undecided* suggestions with it: they are keyed by
-	 * field id and a pending card for a field no longer on screen has no badge
-	 * to point at.
-	 */
+	/** Plain click replaces selection and drops pending suggestions; shift-click toggles additively without losing edits. */
 	select(fieldId: string, additive = false) {
 		if (!additive) {
 			this.selectedFieldIds = [fieldId];
@@ -417,18 +284,9 @@ class PageStore {
 		this.rewriteInstruction = '';
 	}
 
-	// ---- page identity ---------------------------------------------------
+	// Page identity
 
-	/**
-	 * Called when the route's page changes. Idempotent, so a re-render that
-	 * names the same page does not throw a live selection away.
-	 *
-	 * Everything scoped to a selection goes with it -- the ids, the instruction,
-	 * the assistant's reading of copy that is no longer on screen. Accepted
-	 * suggestions stay, by the same rule `pruneSuggestions` already follows:
-	 * they are unsaved work, not selection chrome, and they now carry the page
-	 * they belong to so they can only be saved back to it.
-	 */
+	/** Resets selection-scoped state on page change (idempotent on re-render; accepted suggestions persist across pages). */
 	enterPage(pageId: string | undefined) {
 		if (pageId === this.activePageId) return;
 		this.activePageId = pageId;
@@ -481,11 +339,7 @@ class PageStore {
 		this.suggestions = rest;
 	}
 
-	// ---- unsaved changes ---------------------------------------------------
-	// The mockup shows an unsaved change as it is typed. Typing is work, so an unsaved change is
-	// never thrown away by a selection change or navigation: only Cancel puts
-	// the original copy back, and only Save or Cancel ends an unsaved change. An unsaved change that
-	// changes nothing is dropped as soon as the selection moves off it.
+	// Unsaved changes (persisted across selection/navigation until Save or Cancel; no-ops drop on blur)
 
 	/** The field as it is on the page now, resolved fresh -- never captured. */
 	private resolveOn(pageId: string, fieldId: string) {
@@ -562,12 +416,7 @@ class PageStore {
 			.length;
 	}
 
-	/**
-	 * Puts the original copy back on the mockup and drops the unsaved change. A
-	 * suggestion it came from goes back to waiting, not rejected: Cancel undoes
-	 * the last step, and rejecting is its own act. Components cancel through
-	 * `unsavedChange.cancel`, which refuses while the change is being saved.
-	 */
+	/** Restores original copy, drops the unsaved change, and resets any accepted suggestion back to pending. */
 	cancelChange(pageId: string, fieldId: string) {
 		const change = this.getChange(pageId, fieldId);
 		if (!change) return;
@@ -618,15 +467,7 @@ class PageStore {
 		this.unsavedChanges = next;
 	}
 
-	/**
-	 * Keeps the suggestions for `keep`, plus every `accepted` one anywhere.
-	 *
-	 * An accepted suggestion is an unsaved change, not a piece of selection
-	 * chrome: it is what the toolbar pill counts and what `Save N changes`
-	 * commits. Dropping it on the next click would retract work the reviewer
-	 * had already approved, silently and with no undo. Pending, rejected and
-	 * errored cards carry no such commitment, so they go.
-	 */
+	/** Retains `keep` field suggestions plus all `accepted` suggestions (those back pending unsaved work). */
 	private pruneSuggestions(keep: string[]): Record<string, Suggestion> {
 		const next: Record<string, Suggestion> = {};
 		for (const [id, s] of Object.entries(this.suggestions)) {
@@ -635,14 +476,9 @@ class PageStore {
 		return next;
 	}
 
-	// ---- rail collapse ---------------------------------------------------
+	// Rail collapse
 
-	/**
-	 * Reads the persisted rail state. Called from the layout's `onMount` rather
-	 * than the constructor: this module is imported during SSR, where
-	 * `localStorage` does not exist, and a store that throws on import takes the
-	 * whole route with it.
-	 */
+	/** Reads persisted rail state from `localStorage` on mount (safe for SSR; falls back to narrow defaults if both open). */
 	loadRailState() {
 		try {
 			const raw = localStorage.getItem(RAIL_KEY);
@@ -690,12 +526,7 @@ class PageStore {
 		this.#saveRails({ [which]: false, [other]: true } as { queue: boolean; panel: boolean });
 	}
 
-	/**
-	 * The window narrowed below `BOTH_RAILS_MIN_WIDTH` with both rails open:
-	 * keep the panel, where the work is, and fold the queue. Not saved, so
-	 * widening the window again does not need the reviewer to reopen it --
-	 * the saved choice still says both.
-	 */
+	/** Folds queue rail when window narrows below `BOTH_RAILS_MIN_WIDTH` without overwriting the saved preference. */
 	fitRailsToWindow() {
 		if (!this.railCollapsed.queue && !this.railCollapsed.panel && !roomForBothRails()) {
 			this.railCollapsed = { ...NARROW_DEFAULT_RAILS };
@@ -711,7 +542,7 @@ class PageStore {
 		}
 	}
 
-	// ---- keyboard shortcuts ------------------------------------------------
+	// Keyboard shortcuts
 
 	/**
 	 * Whether the workspace's single-key shortcuts are on (`#lib/review/shortcuts.ts`).
@@ -738,26 +569,7 @@ class PageStore {
 		}
 	}
 
-	// ---- narrow-viewport sheets ------------------------------------------
-
-	/**
-	 * Which rail is open as an overlay sheet, below the 1024px breakpoint.
-	 *
-	 * Below that width both rails are taken out of the grid -- a 280px queue
-	 * and a 380px panel cannot be afforded, and leaving their tracks in place
-	 * squeezed the mockup frame to 2px at a 390px viewport. That part was
-	 * right. What was wrong was the claim that came with it, that the rails'
-	 * own toggles meant the controls were not lost: those toggles are
-	 * rendered INSIDE the rails, so `display: none` took them too.
-	 *
-	 * MEASURED at 390px before this: 19 controls disappeared -- every queue
-	 * row, all the panel tabs, the whole decision control, Export, Site map,
-	 * and both rail toggles -- with nothing on screen to bring any of them
-	 * back. The tool was silently read-only on a tablet or a phone.
-	 *
-	 * Session state, not persisted: an overlay that was still open on the
-	 * next visit would be in the way, not helpful.
-	 */
+	// Narrow-viewport sheets (<1024px overlay state, never persisted across reloads)
 	mobileSheet = $state<'none' | 'queue' | 'panel'>('none');
 
 	openSheet(which: 'queue' | 'panel') {
@@ -768,25 +580,7 @@ class PageStore {
 		this.mobileSheet = 'none';
 	}
 
-	// ---- preview width ---------------------------------------------------
-
-	/**
-	 * Which width the mockup is rendered at.
-	 *
-	 * `fit` is the old and still default behaviour: the frame takes the pane.
-	 * The problem with having only that is that the pane is never the width
-	 * the page is being approved for. MEASURED, with both rails open: a
-	 * 1280px viewport gives a 556px frame, 1440px gives 716px, 1600px gives
-	 * 876px. sf.gov's own reflow thresholds -- the ones the body and footer
-	 * already query -- are 900px and 560px, so a reviewer on a 1440 display
-	 * was approving the TABLET rendering and one on a 1280 the PHONE
-	 * rendering, with nothing on screen saying so. The desktop rendering
-	 * first appears above a ~1650px viewport.
-	 *
-	 * The three presets sit one clear step inside each band rather than on
-	 * its edge, so a small change to either does not silently reclassify a
-	 * preset.
-	 */
+	// Preview width presets (fit or explicit viewport widths so reviewers do not approve the wrong breakpoint)
 	previewWidth = $state<PreviewWidth>('fit');
 
 	setPreviewWidth(width: PreviewWidth) {
@@ -808,14 +602,7 @@ class PageStore {
 		}
 	}
 
-	/**
-	 * Whether the Karl outline is drawn over the mockup.
-	 *
-	 * Off on a first visit, so the default view needs no Karl knowledge. Once a
-	 * reviewer turns it on it stays on across pages and visits (decision 17):
-	 * someone checking Karl fit works down the queue, and re-enabling it on
-	 * every page is friction. Persisted like `previewWidth`, for the same reason.
-	 */
+	/** Persisted Karl overlay toggle (`localStorage`, off on first visit so default review needs no Karl context). */
 	karlOutline = $state(false);
 
 	setKarlOutline(on: boolean) {
@@ -836,26 +623,12 @@ class PageStore {
 		}
 	}
 
-	// ---- mode and site map -----------------------------------------------
+	// Mode and site map
 
-	/**
-	 * Which of the centre column's views is showing.
-	 *
-	 * Ephemeral on purpose: entering Build in Karl collapses both rails and
-	 * leaving restores them -- that is a view mode, not a preference, so it
-	 * should not survive a reload unprompted.
-	 */
+	/** Ephemeral center-pane view mode (not persisted across reloads). */
 	mode = $state<'review' | 'sitemap' | 'blueprint'>('review');
 
-	// ---- blueprint progress -------------------------------------------------
-
-	/**
-	 * Which Karl panels have been entered in Karl, and which pages are built,
-	 * keyed by page id. Local per user and per device, in `localStorage`:
-	 * `pages` is shared across reviewers over realtime, so storing this there
-	 * would make one person's progress everyone's, and keeping it out of
-	 * Supabase avoids a migration.
-	 */
+	// Blueprint progress (stored per-device in localStorage rather than shared Supabase `pages`)
 	blueprintProgress = $state<Record<string, BlueprintProgress>>({});
 
 	/** Same reason as `loadRailState`: called from the layout, never on import. */
@@ -882,15 +655,7 @@ class PageStore {
 		}
 	}
 
-	// ---- queue order ---------------------------------------------------------
-
-	/**
-	 * The reviewer's own page order, from dragging rows in the review queue, or
-	 * `null` for the default (`groupPaths`). Local for the same reasons as
-	 * `blueprintProgress`. Every reader of the queue order takes it -- the
-	 * sidebar, previous/next, the next undecided page and the resume point --
-	 * so the order on screen is the order "next" follows.
-	 */
+	// Queue order (persisted per-device in localStorage; shared by sidebar, prev/next, and resume)
 	queueSectionOrder = $state<QueueSectionOrder | null>(null);
 
 	/** Same reason as `loadRailState`: called from the layout, never on import. */
@@ -956,23 +721,7 @@ class PageStore {
 		this.#saveBlueprintProgress(pageId, { ...current, built });
 	}
 
-	// ---- present ----------------------------------------------------------
-
-	/**
-	 * Present: the mockup as it would look on SF.gov, for showing someone.
-	 *
-	 * Both rails collapse so Fit has the whole window: MEASURED at 1440px with
-	 * both rails open, the frame was 716px, so Fit drew the 1024px desktop
-	 * layout at 70% -- 16px body copy read at ~11px. With both collapsed the
-	 * pane is wider than 1024px and the page renders at 100%. The layout also
-	 * hides the review controls inside the mockup (`data-presenting`), and the
-	 * copy stops being editable so it behaves as live does: links go where they
-	 * point (`MarkdownText`, `MockupLink`) and `supporting` sections collapse
-	 * into real accordions (`Section`).
-	 *
-	 * Not persisted: it is a moment, not a preference, and a reload should land
-	 * back in the review.
-	 */
+	// Present mode (collapses both rails and disables edit targets for full-width SF.gov preview)
 	presenting = $state(false);
 	#railsBeforePresent: { queue: boolean; panel: boolean } | null = null;
 
@@ -1000,13 +749,7 @@ class PageStore {
 	/** Rail state captured on entering the Blueprint, restored on leaving it. */
 	#railsBeforeBlueprint: { queue: boolean; panel: boolean } | null = null;
 
-	/**
-	 * The page redrawn as its Karl form, beside the mockup ("Build in Karl").
-	 * A view, like the site map: not persisted. The layout draws neither rail
-	 * while it is open (`data-build`); they are also collapsed here, so a page
-	 * with no Karl view, which falls back to the review with the mode still
-	 * set, keeps the canvas wide rather than springing both rails open.
-	 */
+	/** Switches to Build in Karl (ephemeral; collapses both rails even if a page has no Karl view). */
 	showBlueprint() {
 		if (this.presenting && this.#railsBeforePresent) this.railCollapsed = this.#railsBeforePresent;
 		this.#endPresenting();
@@ -1016,13 +759,7 @@ class PageStore {
 		this.mode = 'blueprint';
 	}
 
-	/**
-	 * Asks the review panel to open on the Edit tab: "Edit with AI" in the
-	 * toolbar, its `E` key and the command palette. A counter, not a flag, so the
-	 * same request twice in a row is still two requests; `ReviewWorkspace`
-	 * watches it. Opens the panel rail here, beside the page; below 1024px the
-	 * layout opens the panel's sheet itself, since that needs focus handling.
-	 */
+	/** Monotonic counter triggering the Edit tab in `ReviewWorkspace` (opens panel rail on desktop). */
 	aiEditRequest = $state(0);
 	/**
 	 * The last request the panel acted on. Here, not in the panel: a request

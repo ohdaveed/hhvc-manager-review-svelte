@@ -166,7 +166,7 @@
 	<div class="flex flex-col gap-1.5 px-3 pb-3">
 		<div class="flex items-baseline justify-between gap-2">
 			<!-- svelte-doctor-ignore-next-line label-without-control -- paired with <Textarea id="notes"> below -->
-			<label for="notes" class="sr-only">Notes</label>
+			<label for="notes" class="text-xs font-semibold text-sfds-slate-l3">Notes</label>
 			{#if missing}
 				<span class="text-[0.8125rem] font-semibold text-sfds-red">Required to send back</span>
 			{/if}
@@ -175,10 +175,10 @@
 				     named an action the UI did not offer. -->
 				<button
 					type="button"
-					class="text-[0.8125rem] font-semibold text-destructive underline underline-offset-2"
+					class="text-[0.8125rem] font-semibold text-destructive underline underline-offset-2 max-lg:inline-flex max-lg:min-h-11 max-lg:items-center"
 					onclick={retryNotes}
 				>
-					Not saved — retry
+					Not saved. Retry
 				</button>
 			{/if}
 		</div>

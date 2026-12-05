@@ -20,6 +20,8 @@ describe('/review error page', () => {
 	it('shows a 404 with the message the route passed to error()', () => {
 		renderAt(404, 'This page isn’t in the review.');
 		expect(screen.getByText('Page not found')).toBeTruthy();
+		const h1 = screen.getByRole('heading', { level: 1, name: 'Page not found' });
+		expect(h1.className).toContain('text-base!');
 		expect(screen.getByText('This page isn’t in the review.')).toBeTruthy();
 		expect(document.title).toBe('Page not found · HHVC mockup review');
 	});

@@ -144,7 +144,7 @@
 	}
 	.ds-row.is-disabled {
 		color: var(--color-site-disabled-fg, #aaabab);
-		cursor: default;
+		cursor: not-allowed;
 	}
 
 	/* The input IS the box. `appearance: none` strips the UA control and leaves

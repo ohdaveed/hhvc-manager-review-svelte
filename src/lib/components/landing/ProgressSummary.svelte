@@ -38,19 +38,7 @@
 
 	const pct = $derived(total === 0 ? 0 : Math.round((decided / total) * 100));
 
-	/**
-	 * The bar's colour key, and a way into the list.
-	 *
-	 * Each entry is a button that filters All pages to its status, so the card
-	 * and the list share one vocabulary and a reviewer finds the filter by using
-	 * it. Ordered as the bar is drawn -- the decided segments left to right, then
-	 * the grey remainder -- so the key reads in the order the eye meets the
-	 * colours. Zeroes are dropped: a key to a slice that is not on the bar keys
-	 * nothing, and a filter that shows no rows is a dead end.
-	 *
-	 * The visible text ("Approved 2") starts the accessible name ("Approved 2:
-	 * show these pages"), as WCAG 2.5.3 requires of a name that extends a label.
-	 */
+	/** Non-zero status legend filters ordered left-to-right; text starts with label+count for WCAG 2.5.3. */
 	const legend = $derived(
 		(['approved', 'revise', 'blocked', 'needs-review'] as const)
 			.map((status) => ({ status, count: counts[status] ?? 0 }))
@@ -66,12 +54,7 @@
 	 */
 	const undecided = $derived(counts['needs-review'] ?? 0);
 
-	/**
-	 * Nothing decided yet: the card is the count and nothing else. The bar would
-	 * be empty, the percentage 0%, and the key a single "Undecided" entry that
-	 * repeats the list's own filter chip -- three lines saying "not started"
-	 * above the list a new reviewer came to open.
-	 */
+	/** Hides empty 0% bar and redundant "Undecided" legend before the first decision. */
 	const started = $derived(decided > 0);
 </script>
 
@@ -108,7 +91,7 @@
 						<button
 							type="button"
 							onclick={() => onShow(entry.status)}
-							class="inline-flex min-h-8 items-center gap-1.5 rounded-[4px] text-sm text-slate-800 underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sfds-black"
+							class="inline-flex min-h-11 items-center gap-1.5 rounded-[4px] text-sm text-slate-800 underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sfds-black max-lg:px-1"
 						>
 							<span
 								class="size-2.5 shrink-0 rounded-[2px] {entry.status === 'needs-review'

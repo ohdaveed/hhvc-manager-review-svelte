@@ -1,22 +1,6 @@
 /**
- * Placements: which Karl panel each rendered field lands in, and its status.
- *
- * Nothing here decides where copy goes. `buildTranscript` already walks a page
- * against the live-form inventory; this module joins its answer to the field
- * ids the mockup renders, and judges the copy against `schema.ts`'s rules. See
- * `CONTEXT.md` for the vocabulary: placement, unplaced, and the four statuses.
- *
- * **The join.** The transcript keys sections by POSITION (`sections.0.steps`)
- * and claims containers; the mockup keys them by SECTION KEY
- * (`sections.what-to-do.steps.0.text.0`) and renders leaves. So an index is
- * converted with `deriveFieldKey` -- the one definition of a section key -- and
- * each field id takes its longest matching prefix.
- *
- * **The copy judged is the page's own**: the review workspace hands in the
- * copy as shown, saved edits and unsaved changes already on it.
- *
- * Nothing is stored. Placements are recomputed from the page and its record,
- * so `edits.field_id`, the record fold and the export are untouched.
+ * Joins `buildTranscript` panel claims (position-indexed) with mockup field IDs (`deriveFieldKey`)
+ * and judges current page copy against `schema.ts` without storing anything.
  */
 import { PROMOTE_PANEL, panelByRawName } from '#lib/legacy-core/karl-blocks.js';
 import { deriveFieldKey, sectionKeyOf } from '#lib/corpus/fieldKey.ts';
@@ -32,20 +16,7 @@ export type PlacementStatus = 'placed' | 'needs-fix' | 'unconfirmed' | 'unplaced
 /** Worst first: what a chip shows when several statuses apply. */
 const PRECEDENCE: readonly PlacementStatus[] = ['unplaced', 'needs-fix', 'unconfirmed', 'placed'];
 
-/**
- * What each status is called, on every surface that names one.
- *
- * One table, so a status cannot be renamed on one surface and not another:
- *
- * - `chip`: the chip over a field or section on the mockup (`KarlChip`).
- * - `counted`: one and many of them, in the outline's summary line.
- * - `readiness`: a section's badge in the Karl tab's Karl readiness list.
- * - `spoken`: the Build in Karl view's "Show on page" accessible name.
- *
- * The chip and the readiness badge say the same words for every status, as
- * settled by the 2026-11-29 copy review (F079, F080). `spoken` stays short
- * because it follows the subject in an accessible name.
- */
+/** Shared status labels across mockup chips, summary counts, readiness badges, and Blueprint spoken names. */
 export const PLACEMENT_LABELS: Record<
 	PlacementStatus,
 	{ chip: string; counted: readonly [one: string, many: string]; readiness: string; spoken: string }
@@ -171,13 +142,7 @@ type PanelFill = {
 	notes: string[];
 };
 
-/**
- * A page's steps against Karl's limit on them: the one judgement, which the
- * section's reasons and the Analysis tab's "Number of steps" both read.
- *
- * Karl limits steps per page ("You can add up to 15 steps"), so `count` is
- * every step in every section the limited panel takes, not one section's.
- */
+/** Step count vs Karl's page-wide step limit (15 steps across all limited panels, not per section). */
 type StepCount = {
 	count: number;
 	/** The most Karl accepts. */
@@ -254,12 +219,7 @@ const LOCATION_LABELS: Record<string, string> = {
 	about_location: 'About'
 };
 
-/**
- * Topic's content stream holds several kinds of block, and the stream and one
- * of its block choices are both called "Child topics" on Karl's form (the field
- * map's "Naming trap"). So a Topic section is labelled by stream AND block:
- * `Child topics · Spotlight block`, never the stream alone.
- */
+/** Topic's content stream and one block share "Child topics", so sections show `stream · block`. */
 /** Page-level fields, named as a reader sees them rather than by field id. */
 const PAGE_FIELD_NAMES: Record<string, string> = {
 	primaryAgency: 'Primary agency',
@@ -288,13 +248,7 @@ const TOPIC_BLOCKS: Record<string, string> = {
 	content: 'Content block'
 };
 
-/**
- * The part of a field id after its section key, as Karl's form names it.
- *
- * Steps are named by type: on Step by step they are Step blocks (Title, Step
- * description, Transaction link); everywhere else they are Transaction's
- * what_to_do Sections. Same split as the transcript's `emitSteps`.
- */
+/** Field label after the section key (Step by step uses Step blocks; other types use Transaction sections). */
 function subLabel(rest: string, type = ''): string {
 	const stepByStep = type === 'Step by step';
 	// Report's Content stream offers two blocks: Body (rich text, whose H2s
@@ -350,15 +304,10 @@ const SECTION_COMPONENTS: Record<string, KarlComponent> = {
 /** Page-level fields that are a block of their own on the rendered page. */
 const PAGE_BLOCKS = new Set(['title', 'summary', 'primaryAgency']);
 
-/**
- * A transcript reason as a chip can show it: the first sentence, with the
- * register id and the markdown stripped. The transcript writes for a Karl
- * editor; a chip is read by a manager who is not one. The whole reason stays
- * available in the Blueprint's tray.
- */
+/** First sentence of a transcript reason without register IDs or markdown, for manager chips. */
 export function plainReason(reason: string): string {
 	const text = reason
-		.replace(/^U\d+\s*[—-]\s*/, '')
+		.replace(/^U\d+\s*[\u2014-]\s*/, '')
 		.replace(/\*\*|`|__/g, '')
 		.trim();
 	const first = text.match(/^.*?[.!?](?=\s|$)/)?.[0] ?? text;
@@ -366,24 +315,7 @@ export function plainReason(reason: string): string {
 }
 
 /**
- * The placements for one page.
- *
- * The wording judged is `page`'s own, exactly as given. The review workspace
- * hands in the copy as shown (`CONTEXT.md`) -- saved edits and, on top of
- * them, the reviewer's unsaved changes -- and the outline sits over that text,
- * so its badges describe the wording under them. To judge a pristine corpus
- * page with its saved edits, apply them to the page before calling.
- *
- * In the review workspace this is called once per page, by the review layout,
- * and every Karl reader takes that value: the outline and the Blueprint as
- * props, the Fields and Analysis tabs through `pagePlacements` in
- * `./outlineContext`. A reader that computes its own is a second answer to
- * "where does this land", free to drift from the first.
- *
- * @param record the page's review record, handed on to the transcript. No
- *   placement or status depends on it today (`placementRecord.test.ts`).
- * @param pages the corpus KEYED BY PAGE KEY (`pagesByKey`), which the
- *   transcript needs to resolve link targets -- not the `allPages` array.
+ * Computes Karl placements once per page for current copy (`pages` must be `pagesByKey` for link resolution).
  */
 export function placementsFor(
 	page: Page,
@@ -794,7 +726,7 @@ export function placementsFor(
 		);
 		const subject =
 			PAGE_FIELD_NAMES[u.id] ??
-			(heading ? `“${heading}”${/\.button(Url)?$/.test(u.id) ? ' — its button' : ''}` : u.id);
+			(heading ? `“${heading}”${/\.button(Url)?$/.test(u.id) ? ': its button' : ''}` : u.id);
 		return { subject, reason: u.reason.replace(/\*\*|`|__/g, ''), fieldIds };
 	});
 	// A button and its URL are two transcript findings about one thing a reader
@@ -968,11 +900,7 @@ export function placementsFor(
 	};
 }
 
-/**
- * The outline's one-line summary, in findings a manager can count: sections,
- * plus the things that won't carry over -- never leaf strings, which would
- * report "61 placed" for a page of five sections.
- */
+/** One-line outline summary counting sections and unplaced items (never leaf string counts). */
 export function outlineSummary(placements: PagePlacements): string {
 	const sections = [...placements.sections.values()].filter((s) => s.status !== 'unplaced');
 	const count = (status: PlacementStatus) => sections.filter((s) => s.status === status).length;

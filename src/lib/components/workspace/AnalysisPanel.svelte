@@ -67,7 +67,7 @@
 					<div class="border-t border-border px-4 py-2.5">
 						<button
 							type="button"
-							class="text-xs font-medium text-sfds-action underline underline-offset-2 hover:text-sfds-blue-dark"
+							class="text-xs font-medium text-sfds-action underline underline-offset-2 hover:text-sfds-blue-dark max-lg:inline-flex max-lg:min-h-11 max-lg:items-center"
 							aria-label="Show on page: reading level"
 							onclick={() => pageStore.highlightTarget('readability', 'page')}
 						>
@@ -140,7 +140,7 @@
 														<Button
 															variant="outline"
 															size="sm"
-															class="h-7 flex-none px-2.5 text-xs"
+															class="h-7 flex-none px-2.5 text-xs max-lg:min-h-11 max-lg:px-3"
 															aria-label="Show on page: “{offender.text}”"
 															onclick={() => pageStore.highlightTarget('field', fieldId)}
 														>

@@ -65,7 +65,7 @@
 			<h3 class="bp-slot-title">
 				{slot.label} <span class="sr-only">(empty)</span>
 			</h3>
-			<span class="bp-empty" aria-hidden="true">— Empty</span>
+			<span class="bp-empty" aria-hidden="true">Empty</span>
 		{/if}
 		<p class="bp-kind">
 			{slot.required ? 'Required' : 'Optional'} ·
