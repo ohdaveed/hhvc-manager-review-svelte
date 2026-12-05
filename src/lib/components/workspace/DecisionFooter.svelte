@@ -243,7 +243,7 @@
 		handleDecision(previous, { undo: true });
 	}
 
-	// ---- keyboard shortcuts (see `#lib/review/shortcuts.ts`) ------------------
+	// Keyboard shortcuts (see `#lib/review/shortcuts.ts`)
 
 	let root = $state<HTMLElement>();
 	let note = $state<{ focusNote: () => Promise<void> }>();
@@ -254,12 +254,8 @@
 	}
 
 	/**
-	 * Shift+A, R, B and U record a decision; ] opens the next undecided page.
-	 *
-	 * Handled HERE, not in the layout, and only while this footer is laid out
-	 * (`offsetParent`): it is unmounted when the panel's rail is collapsed, and
-	 * hidden below 1024px until its sheet opens. So a key can only make a
-	 * decision where the control and its receipt are on screen to show it.
+	 * Shift+A/R/B/U decide and `]` opens the next undecided page, gated on `offsetParent !== null`
+	 * so keys only fire while the footer and its receipt are visible on screen.
 	 */
 	function onShortcut(event: KeyboardEvent) {
 		if (!pageStore.shortcutsOn || !isPlainKey(event)) return;

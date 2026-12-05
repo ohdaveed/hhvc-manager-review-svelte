@@ -362,10 +362,7 @@ class PageStore {
 		this.pages.push(page);
 	}
 
-	// ---- selection -------------------------------------------------------
-	// Single selection is `selectedFieldIds.length === 1`, deliberately, rather
-	// than a second code path beside a multi-select one. Two paths here is how
-	// the badge number and the suggestion card drift apart.
+	// Selection (single selection stays selectedFieldIds.length === 1 so badge numbers never drift)
 
 	isSelected(fieldId: string): boolean {
 		return this.selectedFieldIds.includes(fieldId);
@@ -382,16 +379,7 @@ class PageStore {
 		return this.selectedFieldIds.indexOf(fieldId) + 1;
 	}
 
-	/**
-	 * Plain click replaces the selection; shift-click adds, or removes if the
-	 * field was already in it. A plain click never deselects -- clearing is
-	 * `clearSelection`, which the panel header exposes, so that clicking again on
-	 * the field a reviewer is already working on does not throw the tab away.
-	 *
-	 * Replacing drops the *undecided* suggestions with it: they are keyed by
-	 * field id and a pending card for a field no longer on screen has no badge
-	 * to point at.
-	 */
+	/** Plain click replaces selection and drops pending suggestions; shift-click toggles additively without losing edits. */
 	select(fieldId: string, additive = false) {
 		if (!additive) {
 			this.selectedFieldIds = [fieldId];
@@ -417,18 +405,9 @@ class PageStore {
 		this.rewriteInstruction = '';
 	}
 
-	// ---- page identity ---------------------------------------------------
+	// Page identity
 
-	/**
-	 * Called when the route's page changes. Idempotent, so a re-render that
-	 * names the same page does not throw a live selection away.
-	 *
-	 * Everything scoped to a selection goes with it -- the ids, the instruction,
-	 * the assistant's reading of copy that is no longer on screen. Accepted
-	 * suggestions stay, by the same rule `pruneSuggestions` already follows:
-	 * they are unsaved work, not selection chrome, and they now carry the page
-	 * they belong to so they can only be saved back to it.
-	 */
+	/** Resets selection-scoped state on page change (idempotent on re-render; accepted suggestions persist across pages). */
 	enterPage(pageId: string | undefined) {
 		if (pageId === this.activePageId) return;
 		this.activePageId = pageId;
@@ -481,11 +460,7 @@ class PageStore {
 		this.suggestions = rest;
 	}
 
-	// ---- unsaved changes ---------------------------------------------------
-	// The mockup shows an unsaved change as it is typed. Typing is work, so an unsaved change is
-	// never thrown away by a selection change or navigation: only Cancel puts
-	// the original copy back, and only Save or Cancel ends an unsaved change. An unsaved change that
-	// changes nothing is dropped as soon as the selection moves off it.
+	// Unsaved changes (persisted across selection/navigation until Save or Cancel; no-ops drop on blur)
 
 	/** The field as it is on the page now, resolved fresh -- never captured. */
 	private resolveOn(pageId: string, fieldId: string) {
@@ -618,15 +593,7 @@ class PageStore {
 		this.unsavedChanges = next;
 	}
 
-	/**
-	 * Keeps the suggestions for `keep`, plus every `accepted` one anywhere.
-	 *
-	 * An accepted suggestion is an unsaved change, not a piece of selection
-	 * chrome: it is what the toolbar pill counts and what `Save N changes`
-	 * commits. Dropping it on the next click would retract work the reviewer
-	 * had already approved, silently and with no undo. Pending, rejected and
-	 * errored cards carry no such commitment, so they go.
-	 */
+	/** Retains `keep` field suggestions plus all `accepted` suggestions (those back pending unsaved work). */
 	private pruneSuggestions(keep: string[]): Record<string, Suggestion> {
 		const next: Record<string, Suggestion> = {};
 		for (const [id, s] of Object.entries(this.suggestions)) {
@@ -635,14 +602,9 @@ class PageStore {
 		return next;
 	}
 
-	// ---- rail collapse ---------------------------------------------------
+	// Rail collapse
 
-	/**
-	 * Reads the persisted rail state. Called from the layout's `onMount` rather
-	 * than the constructor: this module is imported during SSR, where
-	 * `localStorage` does not exist, and a store that throws on import takes the
-	 * whole route with it.
-	 */
+	/** Reads persisted rail state from `localStorage` on mount (safe for SSR; falls back to narrow defaults if both open). */
 	loadRailState() {
 		try {
 			const raw = localStorage.getItem(RAIL_KEY);
@@ -711,7 +673,7 @@ class PageStore {
 		}
 	}
 
-	// ---- keyboard shortcuts ------------------------------------------------
+	// Keyboard shortcuts
 
 	/**
 	 * Whether the workspace's single-key shortcuts are on (`#lib/review/shortcuts.ts`).
@@ -738,26 +700,7 @@ class PageStore {
 		}
 	}
 
-	// ---- narrow-viewport sheets ------------------------------------------
-
-	/**
-	 * Which rail is open as an overlay sheet, below the 1024px breakpoint.
-	 *
-	 * Below that width both rails are taken out of the grid -- a 280px queue
-	 * and a 380px panel cannot be afforded, and leaving their tracks in place
-	 * squeezed the mockup frame to 2px at a 390px viewport. That part was
-	 * right. What was wrong was the claim that came with it, that the rails'
-	 * own toggles meant the controls were not lost: those toggles are
-	 * rendered INSIDE the rails, so `display: none` took them too.
-	 *
-	 * MEASURED at 390px before this: 19 controls disappeared -- every queue
-	 * row, all the panel tabs, the whole decision control, Export, Site map,
-	 * and both rail toggles -- with nothing on screen to bring any of them
-	 * back. The tool was silently read-only on a tablet or a phone.
-	 *
-	 * Session state, not persisted: an overlay that was still open on the
-	 * next visit would be in the way, not helpful.
-	 */
+	// Narrow-viewport sheets (<1024px overlay state, never persisted across reloads)
 	mobileSheet = $state<'none' | 'queue' | 'panel'>('none');
 
 	openSheet(which: 'queue' | 'panel') {
@@ -768,25 +711,7 @@ class PageStore {
 		this.mobileSheet = 'none';
 	}
 
-	// ---- preview width ---------------------------------------------------
-
-	/**
-	 * Which width the mockup is rendered at.
-	 *
-	 * `fit` is the old and still default behaviour: the frame takes the pane.
-	 * The problem with having only that is that the pane is never the width
-	 * the page is being approved for. MEASURED, with both rails open: a
-	 * 1280px viewport gives a 556px frame, 1440px gives 716px, 1600px gives
-	 * 876px. sf.gov's own reflow thresholds -- the ones the body and footer
-	 * already query -- are 900px and 560px, so a reviewer on a 1440 display
-	 * was approving the TABLET rendering and one on a 1280 the PHONE
-	 * rendering, with nothing on screen saying so. The desktop rendering
-	 * first appears above a ~1650px viewport.
-	 *
-	 * The three presets sit one clear step inside each band rather than on
-	 * its edge, so a small change to either does not silently reclassify a
-	 * preset.
-	 */
+	// Preview width presets (fit or explicit viewport widths so reviewers do not approve the wrong breakpoint)
 	previewWidth = $state<PreviewWidth>('fit');
 
 	setPreviewWidth(width: PreviewWidth) {
@@ -836,7 +761,7 @@ class PageStore {
 		}
 	}
 
-	// ---- mode and site map -----------------------------------------------
+	// Mode and site map
 
 	/**
 	 * Which of the centre column's views is showing.
@@ -847,15 +772,7 @@ class PageStore {
 	 */
 	mode = $state<'review' | 'sitemap' | 'blueprint'>('review');
 
-	// ---- blueprint progress -------------------------------------------------
-
-	/**
-	 * Which Karl panels have been entered in Karl, and which pages are built,
-	 * keyed by page id. Local per user and per device, in `localStorage`:
-	 * `pages` is shared across reviewers over realtime, so storing this there
-	 * would make one person's progress everyone's, and keeping it out of
-	 * Supabase avoids a migration.
-	 */
+	// Blueprint progress (stored per-device in localStorage rather than shared Supabase `pages`)
 	blueprintProgress = $state<Record<string, BlueprintProgress>>({});
 
 	/** Same reason as `loadRailState`: called from the layout, never on import. */
@@ -882,15 +799,7 @@ class PageStore {
 		}
 	}
 
-	// ---- queue order ---------------------------------------------------------
-
-	/**
-	 * The reviewer's own page order, from dragging rows in the review queue, or
-	 * `null` for the default (`groupPaths`). Local for the same reasons as
-	 * `blueprintProgress`. Every reader of the queue order takes it -- the
-	 * sidebar, previous/next, the next undecided page and the resume point --
-	 * so the order on screen is the order "next" follows.
-	 */
+	// Queue order (persisted per-device in localStorage; shared by sidebar, prev/next, and resume)
 	queueSectionOrder = $state<QueueSectionOrder | null>(null);
 
 	/** Same reason as `loadRailState`: called from the layout, never on import. */
@@ -956,23 +865,7 @@ class PageStore {
 		this.#saveBlueprintProgress(pageId, { ...current, built });
 	}
 
-	// ---- present ----------------------------------------------------------
-
-	/**
-	 * Present: the mockup as it would look on SF.gov, for showing someone.
-	 *
-	 * Both rails collapse so Fit has the whole window: MEASURED at 1440px with
-	 * both rails open, the frame was 716px, so Fit drew the 1024px desktop
-	 * layout at 70% -- 16px body copy read at ~11px. With both collapsed the
-	 * pane is wider than 1024px and the page renders at 100%. The layout also
-	 * hides the review controls inside the mockup (`data-presenting`), and the
-	 * copy stops being editable so it behaves as live does: links go where they
-	 * point (`MarkdownText`, `MockupLink`) and `supporting` sections collapse
-	 * into real accordions (`Section`).
-	 *
-	 * Not persisted: it is a moment, not a preference, and a reload should land
-	 * back in the review.
-	 */
+	// Present mode (collapses both rails and disables edit targets for full-width SF.gov preview)
 	presenting = $state(false);
 	#railsBeforePresent: { queue: boolean; panel: boolean } | null = null;
 

@@ -1,22 +1,6 @@
 /**
- * Placements: which Karl panel each rendered field lands in, and its status.
- *
- * Nothing here decides where copy goes. `buildTranscript` already walks a page
- * against the live-form inventory; this module joins its answer to the field
- * ids the mockup renders, and judges the copy against `schema.ts`'s rules. See
- * `CONTEXT.md` for the vocabulary: placement, unplaced, and the four statuses.
- *
- * **The join.** The transcript keys sections by POSITION (`sections.0.steps`)
- * and claims containers; the mockup keys them by SECTION KEY
- * (`sections.what-to-do.steps.0.text.0`) and renders leaves. So an index is
- * converted with `deriveFieldKey` -- the one definition of a section key -- and
- * each field id takes its longest matching prefix.
- *
- * **The copy judged is the page's own**: the review workspace hands in the
- * copy as shown, saved edits and unsaved changes already on it.
- *
- * Nothing is stored. Placements are recomputed from the page and its record,
- * so `edits.field_id`, the record fold and the export are untouched.
+ * Joins `buildTranscript` panel claims (position-indexed) with mockup field IDs (`deriveFieldKey`)
+ * and judges current page copy against `schema.ts` without storing anything.
  */
 import { PROMOTE_PANEL, panelByRawName } from '#lib/legacy-core/karl-blocks.js';
 import { deriveFieldKey, sectionKeyOf } from '#lib/corpus/fieldKey.ts';
@@ -32,20 +16,7 @@ export type PlacementStatus = 'placed' | 'needs-fix' | 'unconfirmed' | 'unplaced
 /** Worst first: what a chip shows when several statuses apply. */
 const PRECEDENCE: readonly PlacementStatus[] = ['unplaced', 'needs-fix', 'unconfirmed', 'placed'];
 
-/**
- * What each status is called, on every surface that names one.
- *
- * One table, so a status cannot be renamed on one surface and not another:
- *
- * - `chip`: the chip over a field or section on the mockup (`KarlChip`).
- * - `counted`: one and many of them, in the outline's summary line.
- * - `readiness`: a section's badge in the Karl tab's Karl readiness list.
- * - `spoken`: the Build in Karl view's "Show on page" accessible name.
- *
- * The chip and the readiness badge say the same words for every status, as
- * settled by the 2026-11-29 copy review (F079, F080). `spoken` stays short
- * because it follows the subject in an accessible name.
- */
+/** Shared status labels across mockup chips, summary counts, readiness badges, and Blueprint spoken names. */
 export const PLACEMENT_LABELS: Record<
 	PlacementStatus,
 	{ chip: string; counted: readonly [one: string, many: string]; readiness: string; spoken: string }
@@ -366,24 +337,7 @@ export function plainReason(reason: string): string {
 }
 
 /**
- * The placements for one page.
- *
- * The wording judged is `page`'s own, exactly as given. The review workspace
- * hands in the copy as shown (`CONTEXT.md`) -- saved edits and, on top of
- * them, the reviewer's unsaved changes -- and the outline sits over that text,
- * so its badges describe the wording under them. To judge a pristine corpus
- * page with its saved edits, apply them to the page before calling.
- *
- * In the review workspace this is called once per page, by the review layout,
- * and every Karl reader takes that value: the outline and the Blueprint as
- * props, the Fields and Analysis tabs through `pagePlacements` in
- * `./outlineContext`. A reader that computes its own is a second answer to
- * "where does this land", free to drift from the first.
- *
- * @param record the page's review record, handed on to the transcript. No
- *   placement or status depends on it today (`placementRecord.test.ts`).
- * @param pages the corpus KEYED BY PAGE KEY (`pagesByKey`), which the
- *   transcript needs to resolve link targets -- not the `allPages` array.
+ * Computes Karl placements once per page for current copy (`pages` must be `pagesByKey` for link resolution).
  */
 export function placementsFor(
 	page: Page,

@@ -54,19 +54,7 @@
 		document.getElementById('all-pages')?.focus();
 	}
 
-	// `/` sits outside the review layout, which is what normally loads the
-	// review, so progress needs it loaded here. Only once signed in: every review
-	// table is `TO authenticated`, so a signed-out load finds nothing and logs
-	// `No review found`, which is a console error for a state that is not one.
-	//
-	// `loadReview` REJECTS on a query error and RESOLVES when no review is
-	// visible, so the two land in different cards: `failed` (Try again) and
-	// `ready` with nothing to count (no review yet). Before it rejected, both
-	// resolved and the page said "Loading your progress…" forever.
-	//
-	// The lifecycle is `ReviewLoad`, shared with the review layout. A retry
-	// keeps the failed card up, its button reading "Trying…", rather than going
-	// back to the loading card.
+	// Load review progress once signed in (`TO authenticated` RLS rejects signed-out queries); ReviewLoad keeps failed state on retry.
 	const reviewLoad = new ReviewLoad('Landing page: could not load review progress:');
 	const ready = $derived(reviewLoad.state === 'ready');
 	const retrying = $derived(reviewLoad.state === 'retrying');
@@ -101,13 +89,7 @@
 				: undefined
 	);
 
-	/**
-	 * Propose a page is a side panel the header button opens, not a form always
-	 * on the page: it is an occasional action, and the list is the page's main
-	 * thing. Opening moves focus to the panel's heading so a keyboard or
-	 * screen-reader user lands in it; closing returns focus to the button.
-	 * Closing does not cancel a draft -- the row is in the list by then.
-	 */
+	/** Open the Propose side panel for occasional new-page requests and move focus into it; closing keeps existing drafts. */
 	let proposeOpen = $state(false);
 	let proposeButton: HTMLElement | null = $state(null);
 

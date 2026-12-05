@@ -5,22 +5,7 @@
 	import { isDraftPath, reviewHrefFor } from '#lib/corpus/draftPath.ts';
 	import { pageStore } from '#lib/stores/pageData.svelte.ts';
 
-	/**
-	 * The corpus's pages and what they link to. Drafts are left out: a draft is
-	 * unpublished and nothing links to it, so counting it would inflate the page
-	 * and type totals and add cards with no links in or out.
-	 *
-	 * Linked from the queue footer in every design frame and never built, so
-	 * that link went nowhere. The reason it is worth having is NOT that it draws
-	 * a graph: Karl decides what a card publishes, and for most panels the
-	 * referring page gets no say. Measured across the corpus's 143 card links,
-	 * six publish the words written on the card and 137 do not -- so a reviewer
-	 * can approve card copy that will never appear anywhere.
-	 *
-	 * Each row therefore leads with the DESTINATION's title, which is what
-	 * actually renders, and says underneath what happens to the words the
-	 * referring page wrote.
-	 */
+	/* Corpus pages and Karl link inheritance; drafts omitted since nothing links to unpublished pages. */
 	let { onExit }: { onExit: () => void } = $props();
 
 	const corpusPages = $derived(pageStore.pages.filter((p) => !isDraftPath(p.id)));

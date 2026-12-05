@@ -1,14 +1,6 @@
 <script lang="ts">
 	import { tick } from 'svelte';
-	/**
-	 * The Fields tab: what the reviewer does with a selection.
-	 *
-	 * This is where `ActionBar` went. The bar could only ever hold one field,
-	 * because it was handed a captured `{name, content, update}`; the panel holds
-	 * a list of ids and resolves each one against the live corpus when it renders
-	 * or writes. A selection that no longer names a live field resolves to
-	 * `null` and is reported as stale rather than written to.
-	 */
+	/* Resolves selected field IDs against live corpus rather than captured values; missing IDs report as stale. */
 	import { Button } from '#lib/components/ui/button/index.js';
 	import { Separator } from '#lib/components/ui/separator/index.js';
 	import PencilLine from '@lucide/svelte/icons/pencil-line';
@@ -116,13 +108,7 @@
 	});
 	let suggestionsEl = $state<HTMLElement | null>(null);
 
-	/**
-	 * After a rewrite, bring its result into view and put focus on it: the
-	 * Suggestions block renders below the fold, so a finished rewrite (or its
-	 * error) otherwise looked like nothing had happened. Scrolls the panel's
-	 * own scroller by offset, not `scrollIntoView`, which can scroll the whole
-	 * app shell (see WalkthroughDrawer's note 3).
-	 */
+	/** Scrolls the panel's own scroller to the suggestions block without scrolling the app shell. */
 	async function revealSuggestions() {
 		await tick();
 		const el = suggestionsEl;

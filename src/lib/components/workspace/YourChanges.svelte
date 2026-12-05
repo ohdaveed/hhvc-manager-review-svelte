@@ -8,11 +8,7 @@
 
 	let liveRecord = $derived(fieldCopy.liveRow(pageData?.id));
 
-	// ---- Your changes ------------------------------------------------------
-	//
-	// What the reviewer did to the copy on this page: the newest saved edit per
-	// field, and anything typed and not saved yet. Named by the new wording,
-	// which is what the reviewer will recognise; a field id would mean nothing.
+	// Unsaved and newest saved edits per field, keyed by the new excerpt text reviewers recognize.
 	const excerpt = (text: string) => {
 		const flat = text.replace(/\s+/g, ' ').trim();
 		return flat.length > 70 ? `${flat.slice(0, 69).trimEnd()}…` : flat;

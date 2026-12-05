@@ -37,32 +37,12 @@
 
 	const titleFor = (path: string) => pageTitleFor(path, pageStore.pages, $draftsStore);
 
-	/**
-	 * A path's review row, or `undefined` when the review has none.
-	 *
-	 * "No row" is NOT the same as `needs-review`, and `filterPages` depends on
-	 * the difference: a corpus page with no row has no decision to be undecided
-	 * about, and defaulting it to `needs-review` would list it as awaiting a
-	 * decision that cannot be recorded. Signed out there are no rows at all,
-	 * which is why the status column and the filters are hidden rather than
-	 * showing 39 Undecided.
-	 */
+	/** Review row for `path`, or `undefined` when unreviewed (kept distinct from `needs-review`). */
 	const rowOf = (path: string) => fieldCopy.liveRow(path);
 	const statusOf = (path: string) => rowOf(path)?.status;
 	const hasNotes = (path: string) => (rowOf(path)?.manager_notes ?? '').trim() !== '';
 
-	/**
-	 * Drafts are listed under their own heading, not sorted into a theme: a
-	 * drafted page is described in free text at request time and has none.
-	 *
-	 * EVERY draft, whatever its state, by its `draft:` path. A ready draft is
-	 * merged into `pageStore` under that same path, and this used to exclude
-	 * drafts found there -- on the assumption a ready draft was "already in a
-	 * themed group". It was not: `PAGE_GROUPS` can never name a `draft:<uuid>`,
-	 * so a finished draft drifted into "Other pages" the moment it was ready.
-	 * Both sources are read, deduplicated, so a ready draft whose row has not
-	 * reached `draftsStore` is still listed here.
-	 */
+	/** Deduplicated index of corpus pages and drafts (drafts live under their own heading rather than themed groups). */
 	function buildListIndex(
 		pages: typeof pageStore.pages,
 		drafts: typeof $draftsStore,
@@ -99,15 +79,7 @@
 	const allPaths = $derived(listIndex.allPaths);
 	const templates = $derived(listIndex.templates);
 
-	// Review data is `TO authenticated`, so signed out there is no status to show
-	// and nothing to filter by. The corpus still renders -- that is the point of
-	// being readable without an account.
-	//
-	// Keyed on the store having rows rather than on `sessionStore`, because the
-	// rows are what the columns and the filters actually need: during the initial
-	// check, and after a load that failed, a reviewer IS signed in and there is
-	// still nothing to show. So the controls appear when they can work, which
-	// also means they appear once rather than flashing in and out.
+	// Key on loaded rows rather than sessionStore so review columns only render once RLS rows exist.
 	const hasReview = $derived($pagesStore.length > 0);
 
 	/** The page's Karl template -- its `type` -- or '' for a draft not yet built. */
@@ -167,20 +139,7 @@
 		query.trim() !== '' || status !== 'all' || template !== '' || withNotes
 	);
 
-	/**
-	 * A chip's count is how many rows clicking it shows -- nothing else.
-	 *
-	 * It is therefore computed over the listed paths with `statusOf`, NOT over
-	 * `$pagesStore`. Those two differ whenever the review has no row for a listed
-	 * page, and the first version of this counted `All` one way (listed pages)
-	 * and each status the other (review rows), so the chips read `All 43` beside
-	 * `6 · 2 · 1 · 1` and did not add up. A reviewer reads a row of counts as
-	 * parts of a whole and will try to sum them.
-	 *
-	 * They still need not sum to `All`, and that is honest: the difference is
-	 * exactly the pages with no review row, which belong to no status. The query
-	 * is deliberately ignored, so a chip reads the same whatever is typed.
-	 */
+	/** Counts visible listed paths by `statusOf` (not `$pagesStore`) so unreviewed pages never skew chip totals. */
 	const countFor = (s: StatusFilter) => {
 		if (s === 'all') return allPaths.length;
 		let count = 0;
@@ -199,15 +158,7 @@
 	}
 	const notesCount = $derived(countNotes(allPaths));
 
-	/**
-	 * A status with no pages gets no chip: clicking it would show an empty list,
-	 * the dead end the progress card's legend already avoids by the same rule.
-	 * The ACTIVE filter is kept even at zero, so a reviewer who filtered to
-	 * Approved and then un-approved its last page can still see, and leave,
-	 * the filter that is running. "Has notes" follows the same rule. So does a
-	 * status EVERY page has: a chip that shows the same list as All -- Undecided
-	 * before the first decision -- filters nothing.
-	 */
+	/** Builds status filter chips, omitting zero-count or all-matching chips unless currently active. */
 	function buildFilters(paths: string[], activeStatus: StatusFilter) {
 		const out: { value: StatusFilter; label: string }[] = [{ value: 'all', label: 'All' }];
 		for (const s of QUEUE_STATUS_ORDER) {
@@ -265,18 +216,7 @@
 		searchInput?.focus();
 	}
 
-	/**
-	 * Which headings are collapsed. Absent means open: SECTIONS DEFAULT TO OPEN.
-	 * A closed `<details>` has its contents removed from the accessibility tree
-	 * -- not merely hidden visually -- so rows inside a collapsed section are
-	 * unreachable by a screen reader and invisible to `getByRole`. Scannable rows
-	 * that start hidden are not scannable, and collapsing is the affordance for
-	 * tidying 39 of them away, not the resting state.
-	 *
-	 * While a filter runs every matching heading is shown open: a search hit
-	 * inside a heading collapsed earlier would otherwise be counted in "3 of 41
-	 * pages" and be nowhere on screen.
-	 */
+	/** Sections default to open so rows stay in the accessibility tree; active filters force matches open. */
 	let collapsed = $state<Record<string, boolean>>({});
 	const hasAnyOpen = () => visibleState.visible.some((s) => filtering || !collapsed[s.id]);
 
@@ -285,17 +225,7 @@
 		collapsed = Object.fromEntries(sections.map((s) => [s.id, close]));
 	}
 
-	// One grid for the column header and every row, so the columns line up.
-	// Signed out there is no Decision column to show. Keyed on the
-	// LIST's width (`@container`, `@3xl:`), not the viewport's: with the Propose
-	// panel open beside it the list is ~680px on a 1280px screen, and four fixed
-	// columns left the title about 100px.
-	//
-	// There is no Notes column: a note is a glyph beside the page's path, so a
-	// review with no notes is not a column of dashes. There is no Karl column
-	// either: an approved page's way into Build in Karl sits beside its pill
-	// in the Decision cell, so a review with few approvals is not a column of
-	// blanks.
+	// Shared column grid keyed to container `@3xl:` width rather than viewport width (since Propose panel narrows the list).
 	const columns = $derived(
 		hasReview ? '@3xl:grid-cols-[minmax(0,1fr)_9rem_11rem]' : '@3xl:grid-cols-[minmax(0,1fr)_9rem]'
 	);

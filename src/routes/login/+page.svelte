@@ -9,23 +9,7 @@
 	import SiteHeader from '#lib/components/sfgov/SiteHeader.svelte';
 	import TextField from '#lib/components/sfgov/ds/TextField.svelte';
 
-	/**
-	 * Magic-link sign-in. The app had no way to sign in at all: every RLS policy
-	 * is `TO authenticated`, `ensureDevSession()` compiles out of a production
-	 * build, and there was no route to replace it -- so the queue, decisions,
-	 * notes and checks were unreachable on the deployed site, for everyone.
-	 *
-	 * No callback route is needed. supabase-js defaults to `flowType: 'implicit'`
-	 * with `detectSessionInUrl: true` (verified in the installed auth-js
-	 * constants, not assumed), so the link returns `#access_token=...` and the
-	 * client exchanges it on whatever page loads next. `emailRedirectTo` points
-	 * back here rather than at `/review`, which has no `+page.svelte` and would
-	 * 404 the reviewer at the moment sign-in succeeded.
-	 *
-	 * Reading stays anonymous on purpose -- see the banner in
-	 * `review/+layout.svelte`. This page is the way to get an account onto the
-	 * session, not a gate in front of the mockups.
-	 */
+	/* Implicit-flow magic-link sign-in; redirects back here because `/review` has no index page. */
 	let email = $state('');
 	let sending = $state(false);
 	let sent = $state(false);
@@ -52,13 +36,7 @@
 			email: email.trim(),
 			options: {
 				emailRedirectTo: `${window.location.origin}/login`,
-				// `signInWithOtp` SIGNS UP by default -- auth-js sends
-				// `create_user: options?.shouldCreateUser ?? true`. Left at the
-				// default, this page would let any address on the internet mint
-				// itself an `authenticated` session, and the RLS table hands that
-				// role SELECT on every table plus UPDATE on ANY row of `pages` --
-				// so a stranger could rewrite the review status and manager notes
-				// of all 29 pages. Reviewers are invited; sign-in is not sign-up.
+				// Invite-only: block self-signup so uninvited addresses cannot mint an authenticated RLS session.
 				shouldCreateUser: false
 			}
 		});
@@ -92,16 +70,7 @@
 		inviteEmail = '';
 	}
 
-	/**
-	 * Inviting creates the `auth.users` row a magic link requires. Public signup
-	 * is off on both hosted projects, so this is the only way a new reviewer
-	 * gets an account without dashboard access.
-	 *
-	 * Any signed-in reviewer may create one, and the route logs who asked and for
-	 * whom (never the link) -- so the
-	 * help text says plainly what an invitation grants rather than leaving it to
-	 * be discovered.
-	 */
+	/* Invited reviewer link state (server logs inviter and invitee email, never the token). */
 	let inviteEmail = $state('');
 	let inviting = $state(false);
 	let invitedTo = $state('');

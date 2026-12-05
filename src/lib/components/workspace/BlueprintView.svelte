@@ -130,7 +130,7 @@
 	const fixCount = $derived(slotStats.fixCount);
 	const approved = $derived(status === 'approved');
 
-	// ---- which panel is picked ---------------------------------------------
+	// Panel selection state
 
 	let picked = $state<string | null>(null);
 	// A pick from another page, or none yet, falls back to the first panel
@@ -212,7 +212,7 @@
 	// pane's content box.
 	const fit = $derived(fitFrame(mockPaneWidth));
 
-	// ---- copying -------------------------------------------------------------
+	// Copying helpers
 
 	let copied = $state<string | null>(null);
 	let failed = $state<string | null>(null);
@@ -220,17 +220,7 @@
 	let copyTimer: ReturnType<typeof setTimeout> | undefined;
 	$effect(() => () => clearTimeout(copyTimer));
 
-	/**
-	 * Copy one value as the text it stands for, never as the markdown it is
-	 * stored in (`richValue`).
-	 *
-	 * A formatted value goes on the clipboard twice: bare HTML, so a rich text
-	 * field can take its paragraphs, lists, bold and outside links in one paste,
-	 * and the words alone, which is what a plain field takes and what
-	 * Ctrl+Shift+V pastes anywhere. A plain value is written as text only, so a
-	 * title never arrives wrapped in a paragraph. `ClipboardItem` is missing in
-	 * some browsers; the words alone still copy there.
-	 */
+	/** Copy plain text for plain fields, or both text/html and text/plain for rich fields (when ClipboardItem exists). */
 	async function copyValue(key: string, what: string, value: string) {
 		const blocks = parseRichValue(value);
 		const text = plainTextOf(blocks);

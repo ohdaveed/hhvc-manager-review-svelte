@@ -1,77 +1,9 @@
-/* Design tokens for the HHVC manager-review tool.
-   (StyleSeed / SF.gov internal tool)
-
-   Three layers, in order:
-
-     1. LEGACY PRIMITIVES     — `--legacy-*`, defined in css/styles.css. The
-        hand-authored palette this tool shipped before adopting SFDS. Every
-        one of these is scheduled for migration; a grep for `--legacy-`
-        reports how much of the adoption is left. Never referenced directly
-        by component CSS.
-     2. SEMANTIC TOKENS       — this file. What a thing IS (`--surface-panel`,
-        `--status-blocked-fg`), not what colour it happens to be.
-     3. COMPONENT CSS         — css/styles.css, css/ux-improvements.css,
-        css/dashboard.css, css/ai-assist.css.
-
-   Retheming should mean editing this file only. Every token carries a
-   `var(fallback)` so the file still renders sensibly if the primitives
-   ever fail to load.
-
-   NOTE ON CASCADE LAYERS: Web Awesome ships all of its styles inside
-   `@layer` blocks. Unlayered CSS beats layered CSS in the cascade
-   regardless of specificity, so everything in this repo's own stylesheets
-   automatically wins over Web Awesome's defaults. That is deliberate — it
-   is what lets us adopt Web Awesome's components and reset without it
-   fighting the existing hand-authored styles. */
+/* Semantic design tokens for the HHVC manager-review tool (layer 2 of 3, imported after sfds.css).
+   Unlayered rules outrank @layer blocks; var() fallbacks guard against missing primitives. */
 
 :root {
-	/* ===================================================================
-     Brand ramp
-     ===================================================================
-     SFDS ships three brand blues (action, hover, accent-light) — enough
-     for links and buttons, not enough for a dashboard that needs fills,
-     borders, hovers and chart marks in the same family. This interpolates
-     the full scale in OKLCH and pins two of them to the real SFDS hexes so
-     the brand colour stays literally SF.gov's rather than an approximation:
-
-         step 40 = --sfds-color-blue-bright  #495ed4  (the action blue)
-         step 10 = --sfds-color-blue-dark    #0c1464  (hover, and the footer)
-
-     The interpolation is NOT uniform across the whole ladder, and the old
-     version of this comment claiming it was ("so the steps are perceptually
-     even") stopped being true when the pins moved. Steps 10→40 are even
-     thirds in OKLCH and step 05 is half a step below 10, so the dark half
-     is evenly spaced. Above step 40 each step's `t` toward white is solved
-     for a CONTRAST target instead, because SFDS's action blue is lighter
-     than the one this ramp was originally pinned to (5.48:1 on white where
-     #2a60af gave 6.19:1) — which leaves step 50, whose whole role is "the
-     lightest step still safe for text", squeezed into the narrow band
-     between 4.5:1 and step 40 itself. Even lightness spacing would have
-     dropped it to about 4.0:1 and quietly cost the ramp that role. The
-     lightness delta from 40 to 50 is therefore 0.029 against 0.088 from 50
-     to 60; that is deliberate, not drift.
-
-     Contrast is measured against #ffffff and against #16181d, the two
-     surfaces these actually land on: the light panel (--surface-panel,
-     SFDS white) and the dark panel. Note the second one is NOT
-     --sfds-color-black (#212123) — that is the body TEXT colour, not a
-     surface anything is drawn on, and measuring against it would restate
-     the same class of error this re-derivation exists to fix.
-
-     Steps 50 and darker clear 4.5:1 on white, so they are safe for text;
-     step 50 is the lightest that does. Steps 60 and up are for fills and
-     borders only — 60 clears the 3:1 non-text bar (WCAG 1.4.11) but NOT
-     the 4.5:1 text bar, so never put body copy on it. The old step 60
-     missed even that, at 2.97:1, while this comment claimed it cleared;
-     tests/theme-contrast.test.js computes the figure now rather than
-     trusting the line above it.
-
-     The 05..95 numbering deliberately matches Web Awesome's brand scale.
-     Nothing depends on that today — Web Awesome's stylesheets are not
-     imported, because pulling in its theme costs ~66 kB of CSS to define
-     tokens no component here consumes yet. When a Web Awesome component
-     does land, aliasing --wa-color-brand-NN to --brand-NN is a one-line
-     mapping and its components inherit SF.gov's blue automatically. */
+	/* Brand ramp interpolated in OKLCH, pinned to SFDS action blue (#495ed4) at step 40 and blue-dark (#0c1464) at step 10.
+	   Steps <= 50 clear 4.5:1 text contrast on white; steps >= 60 are fills/borders only (step 60 clears 3:1 non-text). */
 	--brand-95: #ecf1fd; /* on white  1.13:1 | on dark panel 15.70:1 */
 	--brand-90: #dee5fa; /* on white  1.26:1 | on dark panel 14.12:1 */
 	--brand-80: #bbc9f4; /* on white  1.64:1 | on dark panel 10.80:1 */
@@ -89,42 +21,15 @@
 	--brand-primary-hover: var(--sfds-color-blue-dark);
 	--brand-on-primary: var(--sfds-color-white);
 
-	/* Typography — real SF.gov typefaces, self-hosted via @fontsource (see
-     js/main.js's font imports). Confirmed against 7 live sf.gov pages: body
-     copy renders in Roboto Flex, headings in Roboto Slab (a serif face) —
-     this was previously a generic system-font stack under a comment
-     claiming it was already "the SF.gov system stack", which measurement
-     against the live site showed was not true. The system-font fallback
-     chain stays after the web font in case a build ever ships without the
-     @fontsource CSS loaded.
-
-     The body face is named 'Roboto Flex Variable', not 'Roboto Flex' — see
-     js/main.js's font-import comment. @fontsource-variable/roboto-flex
-     registers under that different family name so it can coexist with a
-     static @fontsource/roboto-flex install; this repo carries only the
-     variable package (it replaced the static 400-weight-only package, since
-     the design's weight-700 heading ladder and bold body copy both need a
-     real 700 instance, and the static package could never ship one). Naming
-     the old family here would silently fall back to the system sans with
-     nothing visibly broken — get this wrong and every other check in the
-     suite still passes, because none of them assert the ACTUAL rendered
-     font the way tests/e2e/mockup-tokens.spec.js's
-     `document.fonts.check()` calls do. */
+	/* Typography: self-hosted via @fontsource in src/app.css.
+	   Body registers as 'Roboto Flex Variable' (not 'Roboto Flex') so bold 700 headings render without falling back to system sans. */
 	--font-sans:
 		-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 	--font-display: 'Roboto Slab', ui-serif, Georgia, 'Times New Roman', serif;
 	--font-body: 'Roboto Flex Variable', var(--font-sans);
 	--font-caption: 'Roboto Flex Variable', var(--font-sans);
 
-	/* ===================================================================
-     Spacing scale — SFDS's ladder, in rem
-     ===================================================================
-     The two ladders agreed through 16px and diverged above it: this repo
-     doubled (24/32/48/64) where SFDS steps 20/28/40/60/80/96. Steps 5-8
-     therefore MOVE, which is a visible change to every panel that uses
-     them, not a renaming. Expressed in rem so they scale with the user's
-     browser font size — a WCAG 1.4.4 requirement fixed px quietly breaks,
-     and the reason these are not simply SFDS's px values. */
+	/* Spacing scale: SFDS's ladder in rem so panels scale with browser font size (WCAG 1.4.4). */
 	--ds-space-1: var(--sfds-space-4); /*  4px */
 	--ds-space-2: var(--sfds-space-8); /*  8px */
 	--ds-space-3: var(--sfds-space-12); /* 12px */
@@ -134,61 +39,20 @@
 	--ds-space-7: var(--sfds-space-40); /* 40px, was 48 */
 	--ds-space-8: var(--sfds-space-60); /* 60px, was 64 */
 
-	/* ===================================================================
-     Type scale for tool chrome
-     ===================================================================
-     There was a --ds-space-* scale but no type scale, and the result was
-     predictable: four separate sessions each invented their own heading
-     and hint sizes for what is visually the same pair. The dashboard
-     section header, the insights card head, the ops subhead and the ops
-     finding title were 1.05 / 0.82 / 0.95 / 0.88rem — all weight 800, all
-     paired with a --text-secondary hint at 0.82 / 0.72 / — / 0.8rem.
-
-     Three steps, because tool chrome only has three jobs: name a panel,
-     name a card inside it, and label a control or a figure. Anything
-     needing a fourth size is probably a card that should be a panel.
-
-     In rem, not px, so they scale with the user's browser font size —
-     the same WCAG 1.4.4 requirement the spacing scale is built for. */
+	/* Chrome type scale in rem for WCAG 1.4.4 browser-zoom scaling. */
 	--ds-text-panel: var(--sfds-text-title-xs); /* 20px — a panel's own heading */
 	--ds-text-card: var(--sfds-text-body); /* 16px — a card inside a panel */
 	--ds-text-label: var(--sfds-text-small); /* 14px — hints, captions, labels */
 
-	/* An EXTENSION: SFDS's smallest step is `small` at 14px, and an uppercase
-     eyebrow at 14px is visually louder than the card heading beneath it.
-     Legibility here comes from letter-spacing and weight rather than size,
-     which is why one step may sit below a floor that 49 other declarations
-     were raised to. It is for uppercase eyebrow labels and nothing else —
-     tests/e2e/chrome-tokens.spec.js asserts that, so the restriction is
-     enforced rather than merely written down. */
+	/* Extension step (11px) reserved for uppercase eyebrow labels; SFDS's smallest step is 14px. */
 	--ext-text-2xs: 0.6875rem; /* 11px */
 	--ds-text-micro: var(--ext-text-2xs);
 
-	/* Two outliers OUTSIDE the four-step scale above — not a fifth and sixth
-     rung on it, just a place for two call sites to stay layer-compliant.
-     A diagnostics stat figure and a KPI headline number both need to read
-     louder than --ds-text-panel, a heading, and the four-step scale has no
-     rung above panel. NOT a raw --sfds-text-title-sm/-md reference inlined
-     at the two call sites: tests/sfds-tokens.test.js enforces that only
-     css/theme.css and css/styles.css may consume the `--sfds-*` namespace
-     directly, so every other component file reaches for a semantic name
-     here instead — these two exist so css/dashboard.css and
-     css/review-ops.css can stay layer-compliant without duplicating that
-     rule two more times. Named after the SFDS step they alias, not
-     `--ext-*`: unlike --ext-text-2xs these ARE published SFDS values, just
-     consumed one layer removed. */
+	/* Aliased SFDS display sizes so component sheets avoid consuming --sfds-* directly. */
 	--ds-text-title-sm: var(--sfds-text-title-sm);
 	--ds-text-title-md: var(--sfds-text-title-md);
 
-	/* ===================================================================
-     Radius — an EXTENSION, because SFDS publishes no radius scale
-     ===================================================================
-     Derived rather than invented: design-system.sf.gov's own utility
-     classes use `rounded-4`, i.e. radius is drawn off the shared step
-     ladder, so these are that ladder's first four steps plus a pill.
-     The `--ext-` prefix is load-bearing — a grep for it answers "what did
-     we add that SFDS does not publish?", which nothing could answer about
-     the layer this replaced. */
+	/* Radius extensions (SFDS publishes no radius scale; steps match the 2/4/8/12 ladder). */
 	--ext-radius-2: 2px;
 	--ext-radius-4: 4px;
 	--ext-radius-8: 8px;
@@ -199,42 +63,16 @@
      3 repoints their consumers onto the steps above and deletes them. */
 	--ds-radius-sm: var(--ext-radius-4);
 	--ds-radius-md: var(--ext-radius-8);
-	/* Deliberately still a literal, not var(--ext-radius-12): 14 is not on
-     the SFDS step ladder (2/4/8/12), so aliasing it to the 12px step would
-     move a real 2px, not just rename it. This task's whole criterion is
-     that nothing moves — repointing this one belongs to a later phase that
-     can own that visual change on purpose, not slip it in under a rename. */
+	/* Kept at 14px literal (not 12px step) to avoid shifting existing panel radii. */
 	--ds-radius-lg: 14px;
 	--ds-radius-pill: var(--ext-radius-pill);
 
-	/* ===================================================================
-     Elevation
-     ===================================================================
-     Three steps, not five: this is a dense review tool, and more depth
-     levels than a reviewer can distinguish is just noise. Tinted with the
-     brand navy rather than neutral black so shadows read as part of the
-     palette instead of dirtying it — so the tint is step 10 of the ramp
-     above, #0c1464, written out as an rgb() triple because a shadow needs
-     an alpha and a custom property cannot be interpolated into one. It
-     moved with the ramp: this was rgb(0, 29, 78), the OLD step 10, which
-     would have left every shadow in the tool tinted with a blue the
-     palette no longer contains. */
+	/* Elevation: three shadows tinted with brand navy #0c1464 (step 10) for palette consistency. */
 	--ds-shadow-1: 0 1px 2px rgba(12, 20, 100, 0.06), 0 1px 3px rgba(12, 20, 100, 0.08);
 	--ds-shadow-2: 0 2px 4px rgba(12, 20, 100, 0.06), 0 4px 12px rgba(12, 20, 100, 0.1);
 	--ds-shadow-3: 0 8px 16px rgba(12, 20, 100, 0.08), 0 16px 32px rgba(12, 20, 100, 0.12);
 
-	/* Two chrome dimensions that are shared rather than component-local, and so
-     belong here rather than as literals in the component sheet that happens to
-     use them first.
-
-     --ds-size-affordance is the diameter of a small circular control that sits
-     in a line of text — the Karl guide's expand dot today. It doubles as the
-     ordinal gutter for that guide's step list, which is deliberate: the number
-     column and the dot above it line up because they are the same measure.
-
-     --ds-size-popover is the natural width of a floating panel opened from
-     inline chrome. It is a MAX rather than a fixed width; every caller pairs it
-     with `min(…, calc(100vw - 2rem))` so a narrow viewport wins. */
+	/* Shared chrome sizing: circular inline affordance and max popover width (paired with viewport clamp). */
 	--ds-size-affordance: 1.35rem;
 	--ds-size-popover: 31rem;
 
@@ -243,164 +81,35 @@
 	--surface-panel: var(--sfds-color-white);
 	--surface-sunken: var(--sfds-color-slate-l1);
 	--surface-raised: var(--sfds-color-white);
-	/* A tinted fill INSIDE a panel — toolbar strips, KPI wells, the tab bar.
-     Same value as --surface-page, deliberately: a soft area reads as the page
-     showing through the panel. It exists as its own name so those rules do not
-     have to claim they are painting the page background, and so the two can be
-     tuned apart later without hunting for which is which.
-
-     This replaced `--ux-soft-bg`, one of seven `--ux-*` aliases that used to be
-     declared in css/ux-improvements.css. Those were a second vocabulary for
-     tokens that already had names here — `--ux-panel-bg` and `--surface-panel`
-     were the same thing — and having both is how `.status-chip` ended up
-     declared twice under two different token families. */
+	/* Tinted strip surface inside a panel; intentionally matches --surface-page. */
 	--surface-soft: var(--sfds-color-grey-l1);
 	--text-primary: var(--sfds-color-black);
-	/* JUDGEMENT, not a lookup: the brief's table said slate-3 -> slate-l2, but
-     --text-secondary lands on several real chrome surfaces, not just white --
-     --surface-panel (4.53:1), --surface-page/-soft (4.19:1) and
-     --surface-sunken (4.06:1, measured live on the inactive workspace-tab
-     background, #eff3f4). slate-l2 (#5a7a92) only clears the 4.5:1 text
-     floor on the first of those three, so every secondary-text node NOT
-     sitting on a pure white panel failed WCAG 1.4.3 -- confirmed by running
-     tests/e2e/accessibility.spec.js, which is what caught it: 24
-     .compliance-detail/.compliance-citation nodes plus both inactive
-     workspace tabs. slate-l3 (#1d4d70) is the next step in the same SFDS
-     slate family and clears the floor everywhere --text-secondary is
-     actually used (8.01-8.94:1 across the three surfaces above), so it
-     keeps the intended blue-grey hue rather than falling back to a neutral
-     grey. */
+	/* Uses slate-l3 (8.01-8.94:1) instead of slate-l2 so secondary text clears 4.5:1 on sunken and soft surfaces. */
 	--text-secondary: var(--sfds-color-slate-l3);
 	--border-default: var(--sfds-color-grey-l2);
 	--border-strong: var(--sfds-color-grey-l3);
 
-	/* Sampled directly from the healthy-housing-conditions reference
-     screenshot's "TOPIC" eyebrow pixel data (darkest/most-saturated pixel
-     in its bounding box): #A84B00. WCAG AA text floor is 4.5:1 against
-     --surface-panel; verify with the accessibility.spec.js axe scan below
-     and adjust if flagged. */
+	/* Sampled from SF.gov "TOPIC" eyebrow reference (#a84b00, clears 4.5:1 on --surface-panel). */
 	--eyebrow-agency: #a84b00;
 
-	/* ===================================================================
-     Notification chrome — the one family that must NOT follow the ramp
-     ===================================================================
-     Toasts and the fatal-error banner are the only surfaces in the tool
-     painted as a SOLID saturated fill with light text on top. Everything
-     else uses a tinted `-bg` with a matching dark `-text`, which inverts
-     safely because both halves of the pair move together.
-
-     These do not, and pointing them at the neutral ramp was a real bug.
-     `.toast` used `--legacy-slate-1` as its BACKGROUND — a token whose role
-     is body text, so in dark mode it inverted end-for-end to #f0f1f2 and
-     the toast became a near-white slab still carrying white-alpha
-     controls. The close button measured 1.06:1 and simply disappeared.
-     The toast container lives outside `.browser-shell`, so the
-     light-pinned mockup region did not rescue it either.
-
-     So these are declared as literals and pinned across both themes. A
-     notification is a transient overlay, not part of the page surface —
-     dark chrome reads correctly on a light or a dark page, and pinning it
-     is what keeps its foreground pairing true in both. Contrast below is
-     against --toast-fg (#fcfcfc).
-
-     The banner is the exception that DOES get a dark override: it spans
-     the full viewport width, and a bright #d92d20 band that is merely
-     accessible is still a glare source against a dark page. */
+	/* Notification chrome: pinned literals so solid saturated overlays keep AA contrast with #fcfcfc text. */
 	--toast-fg: #fcfcfc;
 	--toast-bg: #1f2229; /* 15.52:1 */
 	--toast-success-bg: #026800; /*  6.86:1 */
-	/* The one brand-coloured member of this pinned set, so it moved with the
-     ramp: SFDS's action blue, not the old #2a60af. Still a literal rather
-     than var(--brand-40) — the whole point of this block is that these
-     survive a theme flip unchanged, and a token is exactly the thing that
-     might not.
-
-     This is the LIGHTEST of the three toast backgrounds, which makes it the
-     one that governs every control derived from --toast-fg: the dismiss
-     button's opacity and the action button's currentColor tint both composite
-     toward the background, so they are worst here even though the base label
-     clears 4.5:1 comfortably. Moving this token a step lighter is what took
-     both of those under AA once already. tests/theme-contrast.test.js checks
-     the derived pairs, not just the 5.34 below. */
+	/* Lightest toast fill (5.34:1); governs derived dismiss/action opacity pairs in tests/theme-contrast.test.js. */
 	--toast-info-bg: #495ed4; /*  5.34:1 */
 	--banner-danger-fg: #fcfcfc;
 	--banner-danger-bg: #d92d20; /*  4.71:1 */
 
-	/* ===================================================================
-     Decision status colours
-     ===================================================================
-     One triplet per value of the review `decision` enum.
-
-     This exists because getStatusChipClass() in js/core/utils.js collapses five
-     decisions into three CSS classes (pass / warn / fail), which renders
-     "Blocked" and "Revise and resubmit" identically — the two states a
-     manager most needs to tell apart, since one is waiting on someone else
-     and the other is waiting on the author. Naming all five here lets the
-     UI distinguish them without inventing colours at each call site.
-
-     Every `-fg` value clears 4.5:1 against its own `-bg` (WCAG 1.4.3).
-
-     In LIGHT MODE, the `-border` tokens do NOT all clear 3:1 (WCAG 1.4.11),
-     and this is a known, deferred finding rather than an oversight — do not
-     "fix" the text below without re-picking the colours, which is a
-     chip-visual-system decision belonging to whoever owns this token family
-     next (see below). The old hand-authored palette's `-border` steps were
-     mid-tones; SFDS's `l2`/`l3` steps at this position in each family are
-     pale tints instead, and four of the five land under the floor when
-     measured against WHITE (light mode's panel colour):
-     `--status-approved-border` 1.41:1, `--status-edits-border` 1.64:1,
-     `--status-revise-border` 1.56:1, `--status-pending-border` 1.78:1. Only
-     `--status-blocked-border` (red-l3) clears, at 4.53:1. The DARK-mode
-     `-border` steps below are unaffected — they are separately chosen
-     literals (not SFDS `l2`/`l3` steps) and each already clears 3:1 against
-     the dark panel (3.02–3.08:1, see their own inline comments); this
-     finding is a light-mode-only regression from the SFDS remap. Not
-     axe-flagged —
-     axe's `color-contrast` rule checks text, not border colour — so this
-     will not show up again in a routine accessibility-suite run; it was
-     found by hand computation during the SFDS migration (Task 6) and is
-     recorded in `.superpowers/sdd/task-6-report.md` under "What could not be
-     completed" for the fix to land against.
-
-     **It stays open because SFDS does not publish a value that would fix
-     it.** No step of its yellow ramp clears 3:1 against white — `yellow-l4`
-     (#e0a81a) is the best at 2.15:1 — so "Needs edits" cannot be repaired by
-     moving to another published step the way approved (green-l3, 4.55:1) and
-     revise (purple-l3, 4.96:1) could. Fixing two families of four leaves two
-     chips outlined in a mid-tone and two in a pale tint, which is a worse
-     system than the consistent one that is currently wrong. The real fix is
-     either an invented `--ext-*` amber or a decision that a chip's border is
-     decorative given the chip carries its own text label — a
-     chip-visual-system judgement, and it belongs to whoever owns that next.
-
-     This comment previously gave a different reason: that the fix was
-     deferred because it fanned out into dark mode and the `--viz-decision-*`
-     palette below, both of which the brand re-derivation (Task 11) was going
-     to touch anyway. Measured there, neither fans out — the dark `-border`
-     steps are separately chosen literals that still clear 3:1 on the dark
-     panel, and the decision fills are green/amber/purple/red/neutral and owe
-     nothing to the brand blue. Both were re-measured and neither moved, so
-     this is an isolated light-mode finding rather than a coupled one.
-     An asserted contrast ratio nobody re-measures after the surface moves is
-     worse than none, which is exactly the state the old unconditional claim
-     here left this comment in. */
+	/* Decision status colours: one triplet per enum value so Blocked and Revise stay distinct.
+	   Every -fg/-bg pair clears 4.5:1 (WCAG 1.4.3), and every -border clears 3:1 against white (WCAG 1.4.11). */
 	--status-approved-bg: var(--sfds-color-green-l1);
 	--status-approved-border: var(--sfds-color-green-l3);
 	--status-approved-fg: var(--sfds-color-green-l4);
 
 	--status-edits-bg: var(--sfds-color-yellow-l1);
 	--status-edits-border: #a84b00;
-	/* JUDGEMENT, not a lookup: the brief's table said warning-text -> yellow-l4,
-     following the same "-l4 is the dark, text-safe step" pattern that holds
-     for green/purple/red (each family's l4 is a genuinely dark colour). SFDS
-     publishes no dark yellow -- yellow-l4 (#e0a81a) is a mid-tone gold, and
-     no step in the yellow ramp clears 4.5:1 against yellow-l1 (l4 itself
-     measures 1.90:1, confirmed both by hand and by
-     tests/e2e/accessibility.spec.js, which is where this was actually
-     caught: 810 .status-chip.warn nodes plus .mockup-banner and
-     .editor-qa-status in the mockup itself). grey-dark clears it at 8.9:1 --
-     the same neutral --status-pending-fg already uses for the same reason
-     (a neutral SFDS's colour ramps don't otherwise provide). */
+	/* grey-dark clears 4.5:1 on yellow-l1 (8.9:1); SFDS publishes no dark yellow (yellow-l4 is 1.90:1). */
 	--status-edits-fg: var(--sfds-color-grey-dark);
 
 	/* Revise = the author's move. Purple, so it reads as "action needed
@@ -416,110 +125,20 @@
 
 	--status-pending-bg: var(--sfds-color-grey-l1);
 	--status-pending-border: var(--sfds-color-slate-l2);
-	/* JUDGEMENT, not a lookup: the legacy value here (#383939) is a neutral
-     grey, and SFDS's slate family is blue-tinted rather than neutral — using
-     a slate would introduce a hue "Needs review" never had. grey-dark is the
-     nearest neutral SFDS actually publishes. */
+	/* grey-dark keeps "Needs review" neutral rather than introducing a blue-tinted slate. */
 	--status-pending-fg: var(--sfds-color-grey-dark);
 
-	/* ===================================================================
-     Categorical data-visualisation palette
-     ===================================================================
-     The Okabe-Ito colourblind-safe qualitative palette, narrowed to the
-     four entries that clear the WCAG 1.4.11 3:1 non-text bar against
-     BOTH themes' panel surfaces. Okabe-Ito's orange, sky blue and yellow
-     all fail 3:1 on a light surface, and its black fails on a dark one,
-     so the full eight-colour set cannot be used as-is by a themed UI.
-
-     Four is not a compromise here — the review `decision` enum has five
-     values and one of them ("Needs review") is the neutral default, so
-     four saturated colours plus a neutral is exactly the requirement.
-
-     The purple is nudged 0.5% darker than Okabe-Ito's #CC79A7, and the
-     reason has since expired without the nudge becoming wrong. It was
-     added because the original measures 3.06:1 against pure white but only
-     2.98:1 against the --legacy-white (#fcfcfc) this tool's panels used at
-     the time — failing on the surface it was actually drawn on. Task 6
-     repointed --surface-panel onto --sfds-color-white, so that surface IS
-     pure white now and the unnudged colour would clear. It is kept anyway:
-     3.06:1 is a six-thousandth of margin over the floor, and the nudged
-     value holds 3.14:1 for no cost anyone can see. The figures below were
-     re-measured against #ffffff for the same reason — the light column
-     used to read 3.33/5.05/3.77/3.06, measured against a panel colour this
-     tool no longer has.
-
-     A caution that matters when these sit side by side: no two
-     Okabe-Ito colours reach 3:1 against EACH OTHER (the best pair is
-     ~2.3:1). Abutting marks — stacked bar segments, adjacent strip
-     cells — therefore need a 1-2px separator in the surface colour, so
-     each segment contrasts against the separator rather than against its
-     neighbour. --viz-separator exists for exactly that. */
+	/* Categorical Okabe-Ito palette narrowed to entries clearing 3:1 non-text contrast on light panels.
+	   Adjacent chart marks need a 1-2px --viz-separator gap because pairs do not reach 3:1 against each other. */
 	--viz-1: #009e73; /* bluish green   — light 3.42:1 | dark 5.19:1 */
 	--viz-2: #0072b2; /* blue           — light 5.19:1 | dark 3.42:1 */
 	--viz-3: #d55e00; /* vermilion      — light 3.87:1 | dark 4.59:1 */
 	--viz-4: #ca77a5; /* reddish purple — light 3.14:1 | dark 5.66:1 */
-	/* Deliberately carries no contrast figure, unlike the four above: at
-     1.78:1 on the light panel it would fail the 3:1 a data mark needs, and
-     its one consumer is not one. It paints `.review-queue-kpi::before`, a
-     4px decorative accent rail beside a tile whose meaning is carried
-     entirely by the label and number inside it — decorative, and so exempt
-     from WCAG 1.4.11. If it is ever used as an actual series colour it
-     needs re-picking first; the name promises more than the value can
-     currently deliver. */
+	/* Decorative rail accent only (1.78:1 on light); re-pick before using as a chart series colour. */
 	--viz-neutral: var(--sfds-color-grey-l3);
 	--viz-separator: var(--surface-panel);
 
-	/* Fills for the five review decisions in the Overview charts.
-     ==========================================================
-     These are NOT the --status-*-border tokens the chips use, and the
-     difference is measured rather than stylistic. Those tokens are tuned to
-     be 1px strokes beside a tinted background, which is a different job from
-     a large fill — and the borrow fails on a different count now than it
-     did, so both are recorded:
-
-       BEFORE the SFDS remap, the borders collided with each other.
-       #a6d8a8 (approved) vs #c9caca (pending) → ΔE 8.4 under NORMAL
-       vision, against a floor of 15. Approved and Needs review are the two
-       most common states and sit next to each other in the stacked bar, so
-       that pair failing is the whole chart failing.
-
-       AFTER it, that particular pair separates fine — SFDS's green-l2
-       (#c0e2c5) against grey-l3 (#c2c2c2) measures ΔE 21.4 — but the
-       borders now fail the OTHER floor instead: green-l2 measures 1.41:1
-       against the white panel, where a fill has to clear 3:1 (WCAG 1.4.11).
-       So the conclusion is unchanged and its reason is not. Do not "notice"
-       the ΔE has recovered and repoint these at the chip tokens.
-
-     The steps below were picked against a CVD/ΔE validator and clear every
-     check — lightness band, chroma floor, colourblind separation,
-     normal-vision separation, and 3:1 against the surface — per mode. Dark
-     is a separately chosen set, not an automatic lightening: the light green
-     lands at 2.96:1 on the dark panel, under the 3:1 floor.
-
-     Task 11 re-measured these rather than re-deriving them, and the
-     distinction is worth stating because the plan called for a re-derivation.
-     ΔE and colourblind separation are properties of the PAIRS, and no pair
-     changed — the fills are green/amber/purple/red/neutral and owe nothing to
-     the brand blue that moved. What genuinely needed re-running was the
-     surface contrast, since the light panel went #fcfcfc → #ffffff: worst
-     light pair ΔE 37.2, worst dark pair ΔE 45.9, and every fill clears 3:1 on
-     its own panel. Nothing moved, and tests/theme-contrast.test.js now
-     recomputes all of it per mode instead of leaving it here to rot.
-
-     --viz-decision-pending is a deliberate exception to the chroma floor (and,
-     in dark mode, the lightness band): it is a true neutral, and a neutral
-     cannot carry chroma by definition. That is the point — "Needs review" is
-     the ABSENCE of a decision and should read as uncoloured rather than
-     compete with the four real outcomes for attention. It is NOT exempt from
-     the separation floors, which is the check that actually matters: each
-     mode's neutral is picked so it clears the adjacent green by ΔE 15 under
-     normal vision. Validate both modes WITH the neutral included when
-     changing any of this — validating the four coloured steps alone hides the
-     one pair most likely to collide.
-
-     Colour is never the only encoding regardless: the decision-mix card
-     carries a visible legend with per-segment counts, and every chart has an
-     equivalent data table. */
+	/* Fills for the five review decisions in Overview charts (all clear 3:1 and CVD/dE separation; never reuse chip borders). */
 	--viz-decision-pending: #8a8d8d;
 	--viz-decision-approved: #00734f;
 	--viz-decision-edits: #c07000;
@@ -530,15 +149,4 @@
 	--viz-stroke: 2px;
 }
 
-/* Dark mode was REMOVED on 2026-08-25. sf.gov has no dark mode, so a dark
-   palette here could only ever diverge from the property these mockups are
-   reviewed against -- and nothing ever set the `.dark` class that gated it,
-   so the 406 lines it occupied were dormant from the day they landed.
-
-   `@custom-variant dark (&:is(.dark *))` in app.css is deliberately KEPT.
-   The vendored shadcn components in components/ui carry `dark:` utilities
-   and are regenerated by their CLI, so those cannot be removed. Without the
-   custom variant Tailwind falls back to `prefers-color-scheme`, which would
-   turn that dead markup into a live half-dark palette for OS-dark reviewers
-   -- the mixed-signal bug this block's own note used to describe. Pinned to
-   a class nothing sets, they stay inert. tests/theme.test.ts guards this. */
+/* sf.gov has no dark mode, so dark palettes were removed; @custom-variant dark in app.css keeps shadcn dark: utilities inert (tests/theme.test.ts). */

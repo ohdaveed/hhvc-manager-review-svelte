@@ -31,23 +31,8 @@ export type StaleEdit =
 	  };
 
 /**
- * Red blocks a save, amber needs a human decision but does not.
- *
- * Derived from the inventory rather than guessed from the wording of the
- * reason -- but NOT from `required` alone, which is a trap. Three panels are
- * flagged across the corpus and all three carry `required: true`:
- *
- *   primary_agency  requiredDoc: 'yes'                 Karl will not save without it
- *   public_records  requiredDoc: 'yes (panel marked)'  same
- *   cost            requiredDoc: 'yes (radio)'         NOT the same
- *
- * `cost` is a struct whose radio is required *once the block exists*, and the
- * block itself is optional -- the field map's own required column reads `no`
- * for it, and the 2026-08-23 precedence edits made Cost optional deliberately.
- * Keying off `required` alone therefore told a reviewer the page could not be
- * saved without a Cost, which is false and would send them inventing one.
- *
- * So a conditional requirement inside an optional block is advisory.
+ * Red blocks a Karl save, amber is advisory (`cost` has `required: true` on its inner radio,
+ * but the optional block itself is not required to save).
  */
 export type GapSeverity = 'blocking' | 'advisory';
 
@@ -60,14 +45,7 @@ export function karlNavPath(type: unknown): string {
 	return (KARL_NAV as unknown as Record<string, string>)[String(type)] ?? '';
 }
 
-/**
- * Karl's add-page URL segment per content type.
- *
- * Two of the eight do not follow from the type name by any rule -- `About us`
- * is `aboutpage` and `Resource Collection` is `resourcecollection` -- so this
- * is a lookup rather than a slugify. Hardcoding Transaction here would send a
- * reviewer to the wrong form and only fail on save.
- */
+/** Karl add-page URL segment per content type (lookup required for non-slug names like `aboutpage` and `resourcecollection`). */
 const FORM_SEGMENT: Record<string, string> = {
 	Transaction: 'transaction',
 	Information: 'information',

@@ -7,18 +7,7 @@
 	import SpecimenChrome from './SpecimenChrome.svelte';
 	import './specimen.css';
 
-	/**
-	 * Specimen route for the SF.gov design-system components.
-	 *
-	 * Public on purpose. playwright.config.ts runs `npm run build && npm run
-	 * preview`, so a dev-only guard would make this route invisible to
-	 * tests/sfgov-components.e2e.ts — the axe gate that is the whole reason it
-	 * exists. It is unlinked from any nav and excluded from the sitemap.
-	 *
-	 * The live axe result at the top is the same ruleset the e2e gate runs. It
-	 * is a convenience for whoever is editing a component, not the gate itself:
-	 * CI is what blocks a merge.
-	 */
+	/* Public on purpose so playwright preview can run the tests/sfgov-components.e2e.ts axe gate; unlinked from nav. */
 
 	type AxeState =
 		| { status: 'idle' | 'running' }
@@ -27,17 +16,7 @@
 
 	let axeState = $state<AxeState>({ status: 'idle' });
 
-	/**
-	 * The `done` variant's violations, or null in every other state.
-	 *
-	 * Narrowing a `$state` union inside the markup does not survive an
-	 * `{:else if}` chain that narrows by ELIMINATION -- svelte-check reported
-	 * `Property 'violations' does not exist` four times on the tail of this
-	 * chain, while the `{:else if ... === 'unavailable'}` branch above it was
-	 * fine because it tests the discriminant positively. Doing the
-	 * discrimination here keeps it in TypeScript, which narrows properly, and
-	 * leaves the markup checking a plain value.
-	 */
+	/* Narrowing in TypeScript rather than `{:else if}` elimination so svelte-check resolves `violations`. */
 	const axeViolations = $derived(axeState.status === 'done' ? axeState.violations : null);
 
 	const crumbs = [
@@ -119,7 +98,7 @@
 		{/if}
 	</section>
 
-	<!-- ACTIONS ------------------------------------------------------------ -->
+	<!-- Actions -->
 	<section aria-labelledby="buttons-h" class="spec">
 		<h2 id="buttons-h" class="specimen-h2">SiteButton</h2>
 		<p class="spec-note">
@@ -170,13 +149,13 @@
 		<Breadcrumbs items={crumbs} compact />
 	</section>
 
-	<!-- FORMS -------------------------------------------------------------- -->
+	<!-- Forms -->
 	<SpecimenForms />
 
-	<!-- CONTENT ------------------------------------------------------------ -->
+	<!-- Content -->
 	<SpecimenContent />
 
-	<!-- CHROME ------------------------------------------------------------- -->
+	<!-- Chrome -->
 	<SpecimenChrome />
 </main>
 
