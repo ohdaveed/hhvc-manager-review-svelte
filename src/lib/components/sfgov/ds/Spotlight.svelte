@@ -30,6 +30,8 @@
 		action?: LinkRef;
 		image?: string;
 		imageAlt?: string;
+		imageWidth?: number;
+		imageHeight?: number;
 		credit?: LinkRef;
 		class?: string;
 		children: Snippet;
@@ -43,6 +45,8 @@
 		action,
 		image,
 		imageAlt = '',
+		imageWidth = 420,
+		imageHeight = 315,
 		credit,
 		class: className = '',
 		children
@@ -65,7 +69,13 @@
 >
 	{#if layout !== 'none' && image}
 		<figure class="ds-figure m-0 flex flex-col gap-3">
-			<img src={image} alt={imageAlt} class="ds-img block" />
+			<img
+				src={image}
+				alt={imageAlt}
+				width={imageWidth}
+				height={imageHeight}
+				class="ds-img block"
+			/>
 			{#if credit}
 				<figcaption class="ds-credit flex gap-1 text-sm leading-5">
 					<span>Photo courtesy of</span>
@@ -248,6 +258,9 @@
 		.ds-spot[data-layout='side'] .ds-img {
 			width: 100%;
 			height: auto;
+		}
+		.ds-spot[data-layout='side'] .ds-img {
+			aspect-ratio: 4 / 3;
 		}
 	}
 </style>

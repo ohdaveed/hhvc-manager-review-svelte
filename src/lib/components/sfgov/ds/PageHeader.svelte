@@ -34,6 +34,8 @@
 		/** URL of the header image. Omit for the flush, image-less header. */
 		image?: string;
 		imageAlt?: string;
+		imageWidth?: number;
+		imageHeight?: number;
 		class?: string;
 	}
 
@@ -45,6 +47,8 @@
 		logo,
 		image,
 		imageAlt = '',
+		imageWidth = 1440,
+		imageHeight = 400,
 		class: className = ''
 	}: Props = $props();
 </script>
@@ -59,7 +63,14 @@
 
 <header class="ds-header {className}" class:has-image={!!image}>
 	{#if image}
-		<img src={image} alt={imageAlt} class="ds-hero block w-full" />
+		<img
+			src={image}
+			alt={imageAlt}
+			width={imageWidth}
+			height={imageHeight}
+			fetchpriority="high"
+			class="ds-hero block w-full"
+		/>
 	{/if}
 
 	<div class="ds-card flex flex-col gap-5">

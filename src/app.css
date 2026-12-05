@@ -375,7 +375,7 @@ input[type='checkbox'] {
 @media (hover: hover) {
 	.mock-page:not([data-presenting])
 		.edit-target:not(.edit-target-selected):is(:hover, :focus-visible)::after {
-		content: '✦ Edit with AI' / '';
+		content: 'Edit with AI' / '';
 		position: absolute;
 		top: -28px;
 		left: -8px;

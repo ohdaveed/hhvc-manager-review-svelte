@@ -105,7 +105,7 @@
 								aria-label={link.label}
 								class="ds-social inline-flex items-center justify-center"
 							>
-								<img src={link.icon} alt="" class="ds-social-icon block" />
+								<img src={link.icon} alt="" width="24" height="24" class="ds-social-icon block" />
 							</a>
 						{/each}
 					</div>

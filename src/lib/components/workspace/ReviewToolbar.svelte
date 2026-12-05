@@ -7,15 +7,8 @@
 	import { QUEUE_KEY } from '#lib/review/shortcuts.ts';
 	import { STATUS_LABELS, type ReviewStatus } from '#lib/review/statusLabels.ts';
 	import { pageStore } from '#lib/stores/pageData.svelte.ts';
-	import {
-		ArrowLeft,
-		ChevronLeft,
-		ChevronRight,
-		Layers,
-		List,
-		Presentation,
-		Sparkles
-	} from '@lucide/svelte';
+	import { ArrowLeft, ChevronLeft, ChevronRight, Layers, List, Presentation } from '@lucide/svelte';
+	import PencilLine from '@lucide/svelte/icons/pencil-line';
 	import { mergeProps } from 'bits-ui';
 	import ModeSwitch from './ModeSwitch.svelte';
 	import PreviewWidthMenu from './PreviewWidthMenu.svelte';
@@ -270,7 +263,7 @@
 						data-testid="edit-with-ai"
 						{...mergeProps(props, { onclick: onEditWithAi })}
 					>
-						<Sparkles class="size-3.5" aria-hidden="true" />
+						<PencilLine class="size-3.5" aria-hidden="true" />
 						<span class="@max-[62rem]/toolbar:sr-only">Edit with AI</span>
 						{#if unsavedCount > 0}
 							<span

@@ -11,7 +11,7 @@
 	 */
 	import { Button } from '#lib/components/ui/button/index.js';
 	import { Separator } from '#lib/components/ui/separator/index.js';
-	import Sparkles from '@lucide/svelte/icons/sparkles';
+	import PencilLine from '@lucide/svelte/icons/pencil-line';
 	import { resolveFields } from '#lib/corpus/fieldResolver.ts';
 	import { isLabelField } from '#lib/corpus/fieldKind.ts';
 	import { pageStore } from '#lib/stores/pageData.svelte.ts';
@@ -192,7 +192,7 @@
 				class="m-4 rounded-lg border border-dashed border-sfds-action/50 bg-sfds-blue-l1/40 p-4 focus:outline-2 focus:outline-sfds-action"
 			>
 				<h3 id="fields-empty-title" class="flex items-center gap-2 text-sm font-semibold">
-					<Sparkles class="size-4 flex-none text-sfds-action" aria-hidden="true" />
+					<PencilLine class="size-4 flex-none text-sfds-action" aria-hidden="true" />
 					Choose the copy to edit
 				</h3>
 				<p class="mt-1.5 text-xs leading-5 text-sfds-black">

@@ -4,7 +4,7 @@
 	import ChartColumn from '@lucide/svelte/icons/chart-column';
 	import Download from '@lucide/svelte/icons/download';
 	import Ellipsis from '@lucide/svelte/icons/ellipsis';
-	import Sparkles from '@lucide/svelte/icons/sparkles';
+	import PencilLine from '@lucide/svelte/icons/pencil-line';
 	import { resolve } from '$app/paths';
 	import { reviewHrefFor } from '#lib/corpus/draftPath.ts';
 	import { queueSteps } from '#lib/review/queueSteps.svelte.ts';
@@ -187,7 +187,7 @@
 			data-testid="bp-edit-with-ai"
 			onclick={() => openTool(() => pageStore.requestAiEdit())}
 		>
-			<Sparkles class="size-4" aria-hidden="true" />
+			<PencilLine class="size-4" aria-hidden="true" />
 			Edit with AI
 			<ArrowRight class="size-4" aria-hidden="true" />
 		</button>
