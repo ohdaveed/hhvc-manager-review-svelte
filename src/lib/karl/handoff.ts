@@ -129,16 +129,16 @@ export function staleEditsMarkdown(stale: StaleEdit[]): string {
 	const lines = ['## Saved edits that need a decision', ''];
 	for (const e of stale) {
 		if (e.kind === 'expired') {
-			lines.push(`- **Expired** \`${e.fieldId}\` — the base copy changed after this was saved.`);
+			lines.push(`- **Expired** \`${e.fieldId}\`: the base copy changed after this was saved.`);
 			lines.push(`  - Saved wording: ${e.accepted}`);
 			lines.push(`  - Base copy now: ${e.base}`);
 		} else if (e.linkedPage) {
 			lines.push(
-				`- **Orphaned** \`${e.fieldId}\` — this card's words come from the linked page "${e.linkedPage}". Change them there.`
+				`- **Orphaned** \`${e.fieldId}\`: this card's words come from the linked page "${e.linkedPage}". Change them there.`
 			);
 			lines.push(`  - Saved wording: ${e.accepted}`);
 		} else {
-			lines.push(`- **Orphaned** \`${e.fieldId}\` — this field is no longer on the page.`);
+			lines.push(`- **Orphaned** \`${e.fieldId}\`: this field is no longer on the page.`);
 			lines.push(`  - Saved wording: ${e.accepted}`);
 		}
 	}

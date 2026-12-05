@@ -83,7 +83,7 @@
 </script>
 
 <svelte:head>
-	<title>SF.gov components — specimen</title>
+	<title>SF.gov components: specimen</title>
 	<meta name="robots" content="noindex" />
 </svelte:head>
 
@@ -91,7 +91,7 @@
 	<h1 class="specimen-h1">SF.gov design-system components</h1>
 	<p class="specimen-lede">
 		Every component in <code>src/lib/components/sfgov/ds/</code>, in every state the frames specify.
-		Interactive states are real here — hover and focus the controls rather than reading a screenshot
+		Interactive states are real here: hover and focus the controls rather than reading a screenshot
 		of them.
 	</p>
 
@@ -112,7 +112,7 @@
 			<ul class="axe-list">
 				{#each axeViolations as violation (violation.id)}
 					<li>
-						<code>{violation.id}</code> ({violation.impact}) ×{violation.nodes} — {violation.help}
+						<code>{violation.id}</code> ({violation.impact}) ×{violation.nodes}: {violation.help}
 					</li>
 				{/each}
 			</ul>
@@ -131,13 +131,13 @@
 			<SiteButton variant="primary">Report a problem</SiteButton>
 			<SiteButton variant="secondary">Save draft</SiteButton>
 			<SiteButton variant="tertiary">Cancel</SiteButton>
-			<SiteButton variant="ghost">Learn more</SiteButton>
+			<SiteButton variant="ghost">View eligibility rules</SiteButton>
 		</div>
 		<div class="row">
 			<SiteButton variant="primary" disabled>Report a problem</SiteButton>
 			<SiteButton variant="secondary" disabled>Save draft</SiteButton>
 			<SiteButton variant="tertiary" disabled>Cancel</SiteButton>
-			<SiteButton variant="ghost" disabled>Learn more</SiteButton>
+			<SiteButton variant="ghost" disabled>View eligibility rules</SiteButton>
 		</div>
 		<div class="row">
 			<SiteButton variant="primary" demoState="hover">Forced hover</SiteButton>
@@ -154,7 +154,7 @@
 				<Icon src="/sfgov/icons/search.svg" decorative size={20} />
 			</SiteButton>
 			<span class="spec-caption">
-				<code>iconOnly</code> requires <code>label</code> — the type will not compile without it.
+				<code>iconOnly</code> requires <code>label</code>; the type will not compile without it.
 			</span>
 		</div>
 	</section>
@@ -162,7 +162,7 @@
 	<section aria-labelledby="crumbs-h" class="spec">
 		<h2 id="crumbs-h" class="specimen-h2">Breadcrumbs</h2>
 		<p class="spec-note">
-			Six levels, so the middle collapses to a <code>…</code> — a real button that expands the trail.
+			Six levels, so the middle collapses to a <code>…</code> (a real button that expands the trail).
 			The current page is never a link and is never truncated.
 		</p>
 		<Breadcrumbs items={crumbs} />

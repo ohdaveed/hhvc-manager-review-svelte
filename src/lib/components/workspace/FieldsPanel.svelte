@@ -243,7 +243,7 @@
 					</p>
 					<ul class="mt-1.5 list-disc space-y-0.5 pl-4 text-xs text-sfds-black">
 						{#each unverified as { fieldId, field } (fieldId)}
-							<li>{field.name}{field.unverifiedReason ? ` — ${field.unverifiedReason}` : ''}</li>
+							<li>{field.name}{field.unverifiedReason ? `: ${field.unverifiedReason}` : ''}</li>
 						{/each}
 					</ul>
 				</div>

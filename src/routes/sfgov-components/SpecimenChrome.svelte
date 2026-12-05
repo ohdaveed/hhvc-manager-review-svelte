@@ -7,8 +7,8 @@
 <section aria-labelledby="chrome-h" class="spec">
 	<h2 id="chrome-h" class="specimen-h2">SiteHeader and SiteFooter</h2>
 	<p class="spec-note">
-		Real links, a real language select and a real search form — unlike the inert mockup versions one
-		folder up.
+		Real links, a real language select and a real search form (unlike the inert mockup versions one
+		tab over).
 	</p>
 	<div class="frame">
 		<SiteHeader

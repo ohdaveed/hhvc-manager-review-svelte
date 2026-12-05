@@ -178,7 +178,7 @@
 					class="text-[0.8125rem] font-semibold text-destructive underline underline-offset-2"
 					onclick={retryNotes}
 				>
-					Not saved — retry
+					Not saved. Retry
 				</button>
 			{/if}
 		</div>

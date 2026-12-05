@@ -358,7 +358,7 @@ const PAGE_BLOCKS = new Set(['title', 'summary', 'primaryAgency']);
  */
 export function plainReason(reason: string): string {
 	const text = reason
-		.replace(/^U\d+\s*[—-]\s*/, '')
+		.replace(/^U\d+\s*[\u2014-]\s*/, '')
 		.replace(/\*\*|`|__/g, '')
 		.trim();
 	const first = text.match(/^.*?[.!?](?=\s|$)/)?.[0] ?? text;
@@ -794,7 +794,7 @@ export function placementsFor(
 		);
 		const subject =
 			PAGE_FIELD_NAMES[u.id] ??
-			(heading ? `“${heading}”${/\.button(Url)?$/.test(u.id) ? ' — its button' : ''}` : u.id);
+			(heading ? `“${heading}”${/\.button(Url)?$/.test(u.id) ? ': its button' : ''}` : u.id);
 		return { subject, reason: u.reason.replace(/\*\*|`|__/g, ''), fieldIds };
 	});
 	// A button and its URL are two transcript findings about one thing a reader

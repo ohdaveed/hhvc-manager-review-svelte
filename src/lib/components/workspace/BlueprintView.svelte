@@ -462,7 +462,7 @@
 						{placements.url.pattern}
 					{/if}
 					{#if placements.url.status === 'unconfirmed'}
-						<span class="bp-url-note">— Karl’s own pages disagree on this pattern.</span>
+						<span class="bp-url-note">(Karl’s own pages disagree on this pattern.)</span>
 					{/if}
 				</p>
 			{/if}

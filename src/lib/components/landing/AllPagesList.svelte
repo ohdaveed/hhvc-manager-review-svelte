@@ -229,11 +229,11 @@
 	const metaFor = (path: string): { meta: string; tone: 'default' | 'progress' | 'danger' } => {
 		const draft = $draftsStore.find((d) => d.path === path);
 		if (!draft) return { meta: sfPathOf(path), tone: 'default' };
-		if (draft.state === 'failed') return { meta: 'Draft failed — open to retry', tone: 'danger' };
-		if (isStaleDraft(draft)) return { meta: 'Drafting stalled — open to retry', tone: 'danger' };
+		if (draft.state === 'failed') return { meta: 'Draft failed. Open to retry', tone: 'danger' };
+		if (isStaleDraft(draft)) return { meta: 'Drafting stalled. Open to retry', tone: 'danger' };
 		if (draft.state === 'drafting')
 			return { meta: 'Drafting, about a minute. Safe to keep reviewing.', tone: 'progress' };
-		return { meta: 'Draft ready — needs edits', tone: 'default' };
+		return { meta: 'Draft ready: needs edits', tone: 'default' };
 	};
 
 	/** "1 of 7 decided" for a heading: of its pages that have a review row. */

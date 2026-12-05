@@ -65,7 +65,7 @@
 				{@const label = placeOf(edit.fieldId) ?? edit.fieldId}
 				<li class="bp-gap-item">
 					<p class="bp-gap-body">
-						{@render place(edit.fieldId)} — {staleMessage(edit)}
+						{@render place(edit.fieldId)}: {staleMessage(edit)}
 					</p>
 					{#if canJumpTo(edit.fieldId)}
 						<button
@@ -91,7 +91,7 @@
 				{@const label = placeOf(flag.path) ?? flag.path}
 				<li class="bp-gap-item">
 					<p class="bp-gap-body">
-						{@render place(flag.path)} — {@render reasonText(flag.reason)}
+						{@render place(flag.path)}: {@render reasonText(flag.reason)}
 					</p>
 					{#if canJumpTo(flag.path)}
 						<button

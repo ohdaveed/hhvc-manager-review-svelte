@@ -32,7 +32,7 @@
 		authored: 'Your card text publishes',
 		'title-only': 'Karl prints the destination’s title; your card text is dropped',
 		inherits: 'Karl prints the destination’s title and summary; your card text is dropped',
-		unknown: 'Not settled — check with the content team before typing anything from these cards'
+		unknown: 'Not settled. Check with the content team before typing anything from these cards'
 	};
 
 	/** The card's distinct rules, each naming its sections when they differ: "Report pests: …". */

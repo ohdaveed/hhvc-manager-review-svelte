@@ -84,7 +84,7 @@ describe('rats report (Transaction pilot)', () => {
 		const g = gap('rodentsReport');
 		expect(statusOf(g, 'sections.what-the-health-code-requires.button')).toBe('unplaced');
 		expect(g.unplaced.map((u) => u.subject)).toEqual([
-			'“What the Health Code requires” — its button'
+			'“What the Health Code requires”: its button'
 		]);
 	});
 

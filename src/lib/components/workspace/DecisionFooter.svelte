@@ -374,7 +374,7 @@
 				<span>This page is not in the review yet.</span>
 			{/if}
 			{#if decisionError}
-				<span class="text-destructive" role="alert">Not saved — try again</span>
+				<span class="text-destructive" role="alert">Not saved. Try again</span>
 			{/if}
 		</div>
 	{/if}

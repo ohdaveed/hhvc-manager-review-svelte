@@ -181,7 +181,7 @@
 			// which is the attribution forgery this feature's design names as its
 			// core harm, reached by accident. The only signal would otherwise be
 			// the button not changing to "Copied".
-			inviteCopyError = 'Could not copy it — select the link and copy it by hand.';
+			inviteCopyError = 'Could not copy it. Select the link and copy it by hand.';
 		}
 	}
 </script>
@@ -219,7 +219,7 @@
 							is what exposed it.
 						-->
 						<PageAlert kind="success" title="Send this link to {invitedTo}">
-							Anyone with this link signs in as them. It works once and then expires — treat it like
+							Anyone with this link signs in as them. It works once and then expires. Treat it like
 							a password.
 						</PageAlert>
 
@@ -254,7 +254,7 @@
 					<TextField
 						id="invite-email"
 						label="Email address"
-						help="You will get a link to send them yourself — no email goes out. Anyone you invite can edit copy and change review decisions on every page."
+						help="You will get a link to send them yourself: no email goes out. Anyone you invite can edit copy and change review decisions on every page."
 						type="email"
 						name="invite-email"
 						autocomplete="off"
@@ -272,8 +272,8 @@
 			</section>
 		{:else if sent}
 			<PageAlert kind="success" title="Check your email">
-				If <strong>{email}</strong> has an account, a sign-in link is on its way. Open it on this device
-				— the link carries the session, so it has to land in this browser. Reviewers are invited, so ask
+				If <strong>{email}</strong> has an account, a sign-in link is on its way. Open it on this device:
+				the link carries the session, so it has to land in this browser. Reviewers are invited, so ask
 				for an invitation if nothing arrives.
 			</PageAlert>
 			<div class="mt-6">
@@ -283,7 +283,7 @@
 			</div>
 		{:else}
 			<p class="mb-6 text-base text-muted-foreground">
-				Reviewers sign in with a link sent by email — there is no password. You can read every page
+				Reviewers sign in with a link sent by email (there is no password). You can read every page
 				without signing in; an account is what lets your edits be saved.
 			</p>
 
