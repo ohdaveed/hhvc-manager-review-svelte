@@ -56,7 +56,9 @@
 		</section>
 	{/if}
 	<div>
-		<label for="queue-filter" class="sr-only">Filter pages</label>
+		<label for="queue-filter" class="mb-1 block text-xs font-medium text-sfds-slate-l3">
+			Filter pages
+		</label>
 		<Input
 			id="queue-filter"
 			type="search"

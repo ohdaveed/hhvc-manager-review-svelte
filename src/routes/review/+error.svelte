@@ -35,7 +35,7 @@
 	class="text-sfds-red *:data-[slot=alert-description]:text-sfds-red"
 >
 	<Alert.Title>
-		{heading}
+		<h1 class="m-0! text-base! leading-snug! font-semibold!">{heading}</h1>
 	</Alert.Title>
 	<Alert.Description>{detail}</Alert.Description>
 </Alert.Root>

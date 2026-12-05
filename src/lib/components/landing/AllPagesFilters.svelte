@@ -45,11 +45,11 @@
 	}
 
 	const chip =
-		'h-9 rounded-full! border! border-slate-300! px-3 text-sm font-normal text-slate-900 hover:bg-sfds-blue-l1/60';
+		'min-h-11 rounded-full! border! border-slate-300! px-3 text-sm font-normal text-slate-900 hover:bg-sfds-blue-l1/60';
 	const chipOn =
 		'data-[state=on]:border-sfds-action! data-[state=on]:bg-sfds-blue-l1 data-[state=on]:font-semibold data-[state=on]:text-sfds-blue-dark data-[state=on]:hover:bg-sfds-blue-l1';
 	const control =
-		'h-10 rounded-[4px] border border-slate-300 bg-white text-sm text-sfds-black focus:border-sfds-action focus:ring-1 focus:ring-sfds-action focus:outline-none';
+		'h-11 rounded-[4px] border border-slate-300 bg-white text-sm text-sfds-black focus:border-sfds-action focus:ring-1 focus:ring-sfds-action focus:outline-none';
 </script>
 
 <div class="space-y-3 p-4 sm:p-5">
@@ -67,42 +67,46 @@
 		</div>
 		<div class="flex flex-wrap items-center gap-2">
 			<label for="page-sort" class="text-sm text-slate-700">Sort</label>
-			<select id="page-sort" bind:value={sort} class="{control} h-9 px-2">
+			<select id="page-sort" bind:value={sort} class="{control} px-2">
 				<option value="section">Section order</option>
 				<option value="title">Title A–Z</option>
 			</select>
 			{#if sort === 'section'}
-				<Button variant="ghost" class="h-9 text-sfds-action" onclick={onToggleAll}>
+				<Button variant="ghost" class="min-h-11 text-sfds-action" onclick={onToggleAll}>
 					{hasAnyOpen ? 'Collapse all' : 'Expand all'}
 				</Button>
 			{/if}
 		</div>
 	</div>
 
-	<div class="flex flex-wrap items-center gap-2">
-		<label class="sr-only" for="page-search">Search pages</label>
-		<div class="relative min-w-0 flex-[1_1_16rem]">
-			<Search
-				class="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-sfds-slate-l3"
-				aria-hidden="true"
-			/>
-			<input
-				id="page-search"
-				type="search"
-				bind:this={searchInput}
-				bind:value={query}
-				placeholder="Search by title or path"
-				autocomplete="off"
-				class="{control} w-full pr-3 pl-9 placeholder:text-sfds-slate-l3"
-			/>
+	<div class="flex flex-wrap items-end gap-2">
+		<div class="flex min-w-0 flex-[1_1_16rem] flex-col gap-1">
+			<label for="page-search" class="text-xs font-medium text-slate-700">Search pages</label>
+			<div class="relative">
+				<Search
+					class="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-sfds-slate-l3"
+					aria-hidden="true"
+				/>
+				<input
+					id="page-search"
+					type="search"
+					bind:this={searchInput}
+					bind:value={query}
+					placeholder="Search by title or path"
+					autocomplete="off"
+					class="{control} w-full pr-3 pl-9 placeholder:text-sfds-slate-l3"
+				/>
+			</div>
 		</div>
-		<label class="sr-only" for="page-template">Template</label>
-		<select id="page-template" bind:value={template} class="{control} px-2.5">
-			<option value="">All templates</option>
-			{#each templates as t (t)}
-				<option value={t}>{t}</option>
-			{/each}
-		</select>
+		<div class="flex flex-col gap-1">
+			<label for="page-template" class="text-xs font-medium text-slate-700">Template</label>
+			<select id="page-template" bind:value={template} class="{control} px-2.5">
+				<option value="">All templates</option>
+				{#each templates as t (t)}
+					<option value={t}>{t}</option>
+				{/each}
+			</select>
+		</div>
 	</div>
 
 	<!-- With only "All" to offer (every page shares one status, before the first
@@ -134,7 +138,7 @@
 					type="button"
 					aria-pressed={withNotes}
 					onclick={toggleWithNotes}
-					class="inline-flex h-9 items-center gap-1 rounded-full border px-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sfds-black {withNotes
+					class="inline-flex min-h-11 items-center gap-1 rounded-full border px-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sfds-black {withNotes
 						? 'border-sfds-action bg-sfds-blue-l1 font-semibold text-sfds-blue-dark'
 						: 'border-slate-300 text-slate-900 hover:bg-sfds-blue-l1/60'}"
 				>

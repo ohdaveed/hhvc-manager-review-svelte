@@ -158,7 +158,7 @@
      where SF.gov puts a 1:1 image) over its Listed Content. The slot holds
      the status card, so where the review stands and the one action that
      resumes it are above the fold on a phone, not under a guide. -->
-<div class="site-skin min-h-screen bg-site-tint!">
+<div class="site-skin min-h-dvh bg-site-tint!">
 	<header class="border-b border-site-border-subtle bg-white">
 		<div
 			class="mx-auto grid max-w-6xl gap-x-12 gap-y-6 px-5 py-8 sm:px-7 lg:grid-cols-[minmax(0,1fr)_26rem] lg:items-start lg:px-10 lg:py-12"

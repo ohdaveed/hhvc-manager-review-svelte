@@ -416,7 +416,7 @@
 </svelte:head>
 
 <div
-	class="review-shell grid h-screen w-full grid-rows-[minmax(0,1fr)] overflow-hidden bg-muted/40"
+	class="review-shell grid h-dvh w-full grid-rows-[minmax(0,1fr)] overflow-hidden bg-muted/40"
 	data-sheet={pageStore.mobileSheet}
 	data-build={karlState.building ? '' : undefined}
 	style:--review-grid-cols={karlState.building

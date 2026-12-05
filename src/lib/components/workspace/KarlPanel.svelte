@@ -79,7 +79,7 @@
 						<Button
 							variant="outline"
 							size="sm"
-							class="h-7 flex-none px-2.5 text-xs"
+							class="h-7 flex-none px-2.5 text-xs max-lg:min-h-11 max-lg:px-3"
 							aria-label="Show on page: {row.label}"
 							onclick={() => pageStore.highlightTarget(row.highlightKind, row.highlightTarget)}
 						>

@@ -131,7 +131,7 @@
 		{:else}
 			<span class="bp-step" data-off aria-hidden="true"><ArrowLeft class="size-4" /></span>
 		{/if}
-		<label class="sr-only" for="bp-page">Page</label>
+		<label class="text-xs font-semibold text-sfds-slate-l3" for="bp-page">Page</label>
 		<select id="bp-page" class="bp-page" value={pageId} onchange={handlePageChange}>
 			{#if at < 0}
 				<option value={pageId}>{title}</option>

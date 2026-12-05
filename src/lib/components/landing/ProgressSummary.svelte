@@ -108,7 +108,7 @@
 						<button
 							type="button"
 							onclick={() => onShow(entry.status)}
-							class="inline-flex min-h-8 items-center gap-1.5 rounded-[4px] text-sm text-slate-800 underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sfds-black"
+							class="inline-flex min-h-11 items-center gap-1.5 rounded-[4px] text-sm text-slate-800 underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sfds-black max-lg:px-1"
 						>
 							<span
 								class="size-2.5 shrink-0 rounded-[2px] {entry.status === 'needs-review'

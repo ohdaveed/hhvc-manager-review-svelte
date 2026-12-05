@@ -44,7 +44,7 @@
 		<Button
 			variant="outline"
 			size="sm"
-			class="h-7 px-2 text-xs"
+			class="h-7 px-2 text-xs max-lg:min-h-11 max-lg:px-3"
 			disabled={pageStore.agentRec.state === 'loading'}
 			onclick={onRecommend}
 		>
@@ -77,7 +77,7 @@
 				<Button
 					variant="outline"
 					size="sm"
-					class="h-8 text-xs"
+					class="h-8 text-xs max-lg:min-h-11 max-lg:px-3"
 					disabled={unsavedChange.rewriting}
 					onclick={() => onRewrite(preset.instruction)}
 				>
@@ -108,7 +108,7 @@
 	{/if}
 	<Button
 		size="sm"
-		class="mt-2 h-8 w-full text-xs"
+		class="mt-2 h-8 w-full text-xs max-lg:min-h-11 max-lg:px-3"
 		disabled={unsavedChange.rewriting || pageStore.rewriteInstruction.trim() === ''}
 		onclick={submitCustomRewrite}
 	>

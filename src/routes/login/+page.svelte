@@ -190,7 +190,7 @@
 	<title>Sign in · HHVC mockup review</title>
 </svelte:head>
 
-<div class="flex min-h-screen flex-col bg-background">
+<div class="flex min-h-dvh flex-col bg-background">
 	<SiteHeader />
 
 	<main class="mx-auto w-full max-w-[560px] flex-1 px-4 py-12">

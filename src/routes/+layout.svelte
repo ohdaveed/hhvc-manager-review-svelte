@@ -37,7 +37,7 @@
 <!-- One provider for every tooltip, so moving along the toolbar opens the next
      tip at once instead of waiting out the delay again. -->
 <Tooltip.Provider delayDuration={400} disableHoverableContent>
-	<div class="min-h-screen bg-slate-200/70 antialiased">
+	<div class="min-h-dvh bg-slate-200/70 antialiased">
 		{@render children?.()}
 	</div>
 </Tooltip.Provider>
