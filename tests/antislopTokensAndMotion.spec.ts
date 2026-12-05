@@ -48,6 +48,26 @@ describe('antislop contrast tokens, cursors, and reduced motion (R-19, R-25, R-3
 			'utf-8'
 		);
 		expect(siteButton).toMatch(/\.ds-btn:disabled\s*\{[\s\S]*cursor:\s*not-allowed\s*;/);
+
+		const disabledCursors: [string, RegExp][] = [
+			[
+				'src/lib/components/sfgov/ds/ChoiceGroup.svelte',
+				/\.ds-row\.is-disabled\s*\{[^}]*cursor:\s*not-allowed\s*;/
+			],
+			[
+				'src/lib/components/sfgov/ds/Dropdown.svelte',
+				/\.ds-select:disabled\s*\{[^}]*cursor:\s*not-allowed\s*;/
+			],
+			[
+				'src/lib/components/workspace/SiteMapView.svelte',
+				/\.link:disabled\s*\{[^}]*cursor:\s*not-allowed\s*;/
+			]
+		];
+		for (const [file, pattern] of disabledCursors) {
+			const src = fs.readFileSync(path.resolve(file), 'utf-8');
+			expect(src, file).toMatch(pattern);
+			expect(src, file).not.toMatch(/cursor:\s*default\s*;/);
+		}
 	});
 
 	it('honors prefers-reduced-motion and removes animate-pulse from draft dots', () => {

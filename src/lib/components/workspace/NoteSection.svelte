@@ -175,7 +175,7 @@
 				     named an action the UI did not offer. -->
 				<button
 					type="button"
-					class="text-[0.8125rem] font-semibold text-destructive underline underline-offset-2"
+					class="text-[0.8125rem] font-semibold text-destructive underline underline-offset-2 max-lg:inline-flex max-lg:min-h-11 max-lg:items-center"
 					onclick={retryNotes}
 				>
 					Not saved. Retry

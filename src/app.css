@@ -365,7 +365,7 @@ input[type='checkbox'] {
 	max-width: 1440px;
 }
 
-/* SF.gov horizontal gutters (20px phone, 28px >=760cqi tablet preset, 96px >=1000cqi desktop preset). */
+/* SF.gov horizontal gutters (20px phone, 28px >=760px tablet preset, 96px >=1000px desktop preset). */
 .mock-page {
 	padding-block: clamp(1.25rem, 4cqi, 2.5rem);
 	padding-inline: 20px;
@@ -649,7 +649,7 @@ input[type='checkbox'] {
 	}
 }
 
-/* Type and measure step up at 800cqi (between 768px Tablet and 1024px Desktop presets); reading measure widened 25% for review legibility. */
+/* Type and measure step up at 800px (between 768px Tablet and 1024px Desktop presets); reading measure widened 25% for review legibility. */
 @container mockup (min-width: 800px) {
 	.mock-page :is(.what-to-know, .page-content) {
 		max-width: calc(((min(100cqi, 1076px) + 28px) * 7 / 12 - 28px) * 1.25);
@@ -1216,11 +1216,9 @@ input[type='checkbox'] {
 }
 [data-slot='button'][class*='border-border']:disabled:hover {
 	background-color: var(--background);
-	color: inherit;
 }
 [data-slot='button']:not([class*='border-border'])[class*='hover:bg-muted']:disabled:hover {
 	background-color: transparent;
-	color: inherit;
 }
 
 @media (prefers-reduced-motion: reduce) {

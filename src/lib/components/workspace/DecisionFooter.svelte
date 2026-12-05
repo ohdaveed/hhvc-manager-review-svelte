@@ -325,7 +325,13 @@
 		<!-- Same condition as the "No review record" line above, narrowed to
 		     corpus pages: the button creates the row through PUT /api/pages. -->
 		<div class="flex flex-wrap items-center gap-2">
-			<Button variant="outline" size="sm" aria-busy={adding} onclick={addToReview}>
+			<Button
+				variant="outline"
+				size="sm"
+				class="max-lg:min-h-11 max-lg:px-3"
+				aria-busy={adding}
+				onclick={addToReview}
+			>
 				{adding ? 'Adding…' : 'Add to review'}
 			</Button>
 			{#if addFailed}
@@ -348,7 +354,7 @@
 						     so "2 details need a fix" leads to which two. -->
 						<button
 							type="button"
-							class="font-semibold text-sfds-action underline underline-offset-2 hover:text-sfds-blue-dark"
+							class="font-semibold text-sfds-action underline underline-offset-2 hover:text-sfds-blue-dark max-lg:inline-flex max-lg:min-h-11 max-lg:items-center"
 							onclick={onShowKarl}
 						>
 							Show in the Karl tab
@@ -442,7 +448,7 @@
 			     would be noise. Restores what the decision replaced. -->
 			<button
 				type="button"
-				class="font-semibold text-sfds-action underline underline-offset-2 hover:text-sfds-blue-dark"
+				class="font-semibold text-sfds-action underline underline-offset-2 hover:text-sfds-blue-dark max-lg:inline-flex max-lg:min-h-11 max-lg:items-center"
 				onclick={undoDecision}
 				data-testid="decision-undo"
 			>

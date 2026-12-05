@@ -34,6 +34,70 @@ describe('antislop mobile viewport, tap targets, headings, and labels (R-03, R-3
 		}
 	});
 
+	it('gives secondary workspace actions and blueprint controls >= 44px touch height at <= 1024px', () => {
+		const karlPanel = fs.readFileSync(
+			path.resolve('src/lib/components/workspace/KarlPanel.svelte'),
+			'utf-8'
+		);
+		expect(karlPanel).toMatch(
+			/<button(?:(?!<button)[\s\S])*?max-lg:min-h-11(?:(?!<button)[\s\S])*?d\.fieldId/
+		);
+
+		const yourChanges = fs.readFileSync(
+			path.resolve('src/lib/components/workspace/YourChanges.svelte'),
+			'utf-8'
+		);
+		expect(yourChanges).toMatch(
+			/<button(?:(?!<button)[\s\S])*?min-h-11(?:(?!<button)[\s\S])*?entry\.fieldId/
+		);
+
+		const decisionFooter = fs.readFileSync(
+			path.resolve('src/lib/components/workspace/DecisionFooter.svelte'),
+			'utf-8'
+		);
+		expect(decisionFooter).toMatch(
+			/<Button(?:(?!<Button)[\s\S])*?max-lg:min-h-11(?:(?!<Button)[\s\S])*?onclick=\{addToReview\}/
+		);
+		expect(decisionFooter).toMatch(
+			/<button(?:(?!<button)[\s\S])*?max-lg:min-h-11(?:(?!<button)[\s\S])*?onclick=\{onShowKarl\}/
+		);
+		expect(decisionFooter).toMatch(
+			/<button(?:(?!<button)[\s\S])*?max-lg:min-h-11(?:(?!<button)[\s\S])*?data-testid="decision-undo"/
+		);
+
+		const noteSection = fs.readFileSync(
+			path.resolve('src/lib/components/workspace/NoteSection.svelte'),
+			'utf-8'
+		);
+		expect(noteSection).toMatch(
+			/<button(?:(?!<button)[\s\S])*?max-lg:min-h-11(?:(?!<button)[\s\S])*?onclick=\{retryNotes\}/
+		);
+
+		const reviewQueue = fs.readFileSync(
+			path.resolve('src/lib/components/workspace/ReviewQueue.svelte'),
+			'utf-8'
+		);
+		expect(reviewQueue).toMatch(
+			/<Button(?:(?!<Button)[\s\S])*?max-lg:min-h-11(?:(?!<Button)[\s\S])*?onclick=\{retry\}/
+		);
+
+		const blueprintSlotCss = fs.readFileSync(
+			path.resolve('src/lib/components/workspace/blueprint-slot.css'),
+			'utf-8'
+		);
+		expect(blueprintSlotCss).toMatch(
+			/@media\s*\(max-width:\s*1024px\)\s*\{[\s\S]*?\.bp-show\s*\{[^}]*min-height:\s*44px\s*;/
+		);
+
+		const blueprintViewCss = fs.readFileSync(
+			path.resolve('src/lib/components/workspace/blueprint-view.css'),
+			'utf-8'
+		);
+		expect(blueprintViewCss).toMatch(
+			/@media\s*\(max-width:\s*1024px\)\s*\{[\s\S]*?\.bp-url-copy\s*\{[^}]*min-height:\s*44px\s*;/
+		);
+	});
+
 	it('renders an h1 on root error page and removes sr-only from form labels', () => {
 		const rootErr = fs.readFileSync(path.resolve('src/routes/+error.svelte'), 'utf-8');
 		expect(rootErr).toContain('<h1');

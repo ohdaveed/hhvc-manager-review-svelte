@@ -49,9 +49,7 @@
 	{#if log.length > 0}
 		<ul>
 			{#each log as entry (entry.key)}
-				<li
-					class="flex min-h-11 items-center gap-2.5 border-t border-sfds-grey-l2 px-3.5 py-2 text-sm"
-				>
+				<li class="flex items-center gap-2.5 border-t border-sfds-grey-l2 px-3.5 text-sm">
 					<span
 						class="flex size-[1.375rem] flex-none items-center justify-center rounded-full {entry.saved
 							? 'bg-sfds-green-l1 text-sfds-green'
@@ -64,7 +62,7 @@
 						     its new wording and left the reviewer to find it on the page. -->
 					<button
 						type="button"
-						class="min-w-0 flex-1 text-left underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sfds-black"
+						class="min-h-11 min-w-0 flex-1 py-2 text-left underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sfds-black"
 						title="Show on page"
 						onclick={() => pageStore.highlightTarget('field', entry.fieldId)}
 					>

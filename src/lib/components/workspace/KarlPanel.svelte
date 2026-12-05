@@ -92,7 +92,7 @@
 								<li class="text-xs text-sfds-black">
 									<button
 										type="button"
-										class="text-left font-semibold underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sfds-black"
+										class="text-left font-semibold underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sfds-black max-lg:inline-flex max-lg:min-h-11 max-lg:items-center"
 										onclick={() => pageStore.highlightTarget('field', d.fieldId)}
 									>
 										{d.label}<span class="sr-only">. Show on page.</span>

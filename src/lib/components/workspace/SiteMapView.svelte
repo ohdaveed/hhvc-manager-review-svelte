@@ -277,7 +277,7 @@
 	}
 
 	.link:disabled {
-		cursor: default;
+		cursor: not-allowed;
 	}
 
 	.link-title {

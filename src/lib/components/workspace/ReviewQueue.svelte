@@ -301,7 +301,13 @@
 				<p class="text-sm text-sfds-black">
 					The review data couldn’t be reached. Your decisions are safe.
 				</p>
-				<Button variant="outline" size="sm" aria-busy={retrying} onclick={retry}>
+				<Button
+					variant="outline"
+					size="sm"
+					class="max-lg:min-h-11 max-lg:px-3"
+					aria-busy={retrying}
+					onclick={retry}
+				>
 					{retrying ? 'Trying…' : 'Try again'}
 				</Button>
 			</div>
