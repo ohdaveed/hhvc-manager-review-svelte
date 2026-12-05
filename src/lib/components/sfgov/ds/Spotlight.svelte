@@ -3,24 +3,8 @@
 	import type { LinkRef, SpotlightTone, SpotlightLayout } from './types';
 
 	/**
-	 * Spotlight — the one loud block on a page.
-	 *
-	 * Rules the frames settle:
-	 * - One spotlight per page. Two of anything makes both ordinary.
-	 * - Three hues x light/dark, and three layouts. `side` puts a 420px image left of the
-	 *   copy, `full` stacks a full-width image above it, `none` is copy only.
-	 *
-	 * WCAG 2.1 AA:
-	 * - 1.4.3 Contrast. Dark carries #FCFCFC on #1B519E / #00646C / #942A00 —
-	 *   measured 7.53:1, 6.73:1 and 7.90:1,
-	 *   over the 4.5:1 floor for the 16px body copy. Do not lighten the fill.
-	 * - 1.4.11. On any dark tone the focus ring's first stop becomes white. The
-	 *   focus blue is 1.53:1 against the #1B519E fill — under the 3:1 floor for
-	 *   the indicator against the component it outlines.
-	 * - 2.4.4. The action is an `<a>` styled as a button, so it announces as a
-	 *   link and navigates — matching what it actually does.
-	 * - 1.1.1. `imageAlt` defaults to empty. A spotlight image is decoration
-	 *   beside copy that already says the thing.
+	 * Public SF.gov Spotlight block (WCAG 1.4.3 dark fills >=6.73:1, 1.4.11 white inner focus stop,
+	 * 2.4.4 link-styled CTA, and decorative `imageAlt=""` by default).
 	 */
 	interface Props {
 		tone?: SpotlightTone;
@@ -53,12 +37,7 @@
 	}: Props = $props();
 </script>
 
-<!-- Every `href` below is caller-supplied and falls back to `#`. They are
-     SF.gov destinations handed in by whoever renders the component -- absolute
-     URLs into sf.gov, or the `#` placeholder the specimen route passes -- and
-     `resolve()` turns THIS app's route ids into paths, so it has nothing to say
-     about any of them. Re-scope this if an internal route is ever hardcoded
-     here. -->
+<!-- Caller-supplied external SF.gov hrefs (or `#` specimen placeholders); re-scope if internal routes are added. -->
 <!-- eslint-disable svelte/no-navigation-without-resolve -->
 
 <div

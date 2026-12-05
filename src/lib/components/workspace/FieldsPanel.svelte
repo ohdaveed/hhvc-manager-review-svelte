@@ -248,16 +248,7 @@
 		{/if}
 	</div>
 
-	<!-- Footer. `Save N changes` counts this page's UNSAVED CHANGES -- typed or
-	     accepted -- not selected fields: they look alike and are routinely
-	     different numbers. Changes on other pages are named at the top of the
-	     panel, not counted here: this button cannot save them. -->
-	<!-- Only when there is something to save: an unsaved change on this page, a
-	     save running or its error. A selection alone is not enough: the bar
-	     then read a disabled "No changes to save" and took 57px from a panel
-	     that ran out of height at 1280x800 (audit, 2026-12-01). Changes on
-	     OTHER pages are named at the top of the panel; this button cannot save
-	     them. -->
+	<!-- Shown only when this page has unsaved/saving/errored edits to avoid wasting 57px on an idle footer. -->
 	{#if unsavedHere > 0 || unsavedChange.savingAll || unsavedChange.saveAllError}
 		<div class="flex-none border-t px-5 py-3">
 			{#if unsavedChange.saveAllError}

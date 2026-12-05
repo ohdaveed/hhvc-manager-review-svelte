@@ -128,11 +128,7 @@
 
 	const narrowWindow = () => !window.matchMedia('(min-width: 1025px)').matches;
 
-	/**
-	 * "Edit with AI": the panel on the Edit tab. Beside the page the store opens
-	 * the rail; below 1024px the panel is a sheet, which needs the focus handling
-	 * `openSheet` does, so it is opened here and the store only switches the tab.
-	 */
+	/** Opens the Edit tab (managing sheet focus below 1025px before switching tabs). */
 	async function editWithAi(event?: MouseEvent) {
 		if (narrowWindow() && pageStore.mobileSheet !== 'panel') {
 			if (event) await openSheet('panel', event);
@@ -144,12 +140,7 @@
 	let paletteOpen = $state(false);
 	const openPalette = () => (paletteOpen = true);
 
-	/**
-	 * What the palette offers: the commands the toolbar, the panel's tabs and
-	 * the More menu hold, each under its own name, then every page by title.
-	 * Built only while it is open -- a list of forty-odd titles has no reason to
-	 * be recomputed on every keystroke in a notes box.
-	 */
+	/** Command palette items computed lazily while open to avoid rebuilding on every keystroke. */
 	const paletteItems = $derived.by((): PaletteItem[] => {
 		if (!paletteOpen) return [];
 		const keys = pageStore.shortcutsOn;

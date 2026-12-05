@@ -1,10 +1,4 @@
-/**
- * Shared Karl handoff utilities: add-page URLs, nav paths, stale-edit folding,
- * gap severity, and the Markdown transcript export.
- *
- * Used by Build in Karl (`./placement.ts` and `BlueprintView.svelte`) so the
- * on-screen form and the exported `.md` file agree on every rule.
- */
+/** Shared Karl handoff rules (URLs, nav paths, stale edits, severity, markdown export) used by UI and `placement.ts`. */
 import { KARL_NAV, panelByRawName } from '#lib/legacy-core/karl-blocks.js';
 import { inheritedTargetOf } from './inheritedCards';
 import type { ReviewRecord } from './reviewRecord';
@@ -96,12 +90,7 @@ export function staleEditsOf(
 	];
 }
 
-/**
- * The transcript section for stale edits, or '' when there are none -- so a
- * page with none renders exactly as before, and the pinned snapshots hold.
- * Above the panels, because an editor should settle these before typing
- * anything into Karl.
- */
+/** Stale edits section placed above panels so editors resolve conflicts before copying into Karl. */
 export function staleEditsMarkdown(stale: StaleEdit[]): string {
 	if (stale.length === 0) return '';
 	const lines = ['## Saved edits that need a decision', ''];

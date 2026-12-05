@@ -49,10 +49,7 @@
 			errorMessage = error.message;
 			return;
 		}
-		// Unknown addresses fall through to the same confirmation as known ones.
-		// Saying "no account exists" here would turn the form into an oracle for
-		// who holds one, and the neutral wording still tells an uninvited person
-		// what to do next.
+		// Unknown addresses reuse the same confirmation as known ones so the form does not act as an account oracle.
 		sent = true;
 	}
 
@@ -93,12 +90,7 @@
 
 		const address = inviteEmail.trim();
 
-		// `fetch` REJECTS on a network failure rather than resolving a non-ok
-		// Response, and so does `getSession`. The sign-in half of this page needs
-		// no try because `signInWithOtp` returns `{ error }` instead of throwing.
-		// Without the `finally`, one dropped connection leaves `inviting` true
-		// for good: the field stays disabled, the button stays on "Sending…",
-		// and nothing is ever shown. Only a reload recovers.
+		// Guard against network rejection in `fetch`/`getSession` so `inviting` never stays stuck true.
 		try {
 			const {
 				data: { session }
@@ -143,13 +135,7 @@
 			inviteCopied = true;
 			setTimeout(() => (inviteCopied = false), 2000);
 		} catch {
-			// Saying nothing here is not neutral. A refused write (permissions, a
-			// non-secure context, an unfocused document) leaves the clipboard
-			// holding whatever was copied last -- plausibly the PREVIOUS invitee's
-			// link. Pasting that to the new person signs them in as someone else,
-			// which is the attribution forgery this feature's design names as its
-			// core harm, reached by accident. The only signal would otherwise be
-			// the button not changing to "Copied".
+			// Report clipboard failure explicitly so reviewers do not paste a prior invitee's link by mistake.
 			inviteCopyError = 'Could not copy it. Select the link and copy it by hand.';
 		}
 	}
@@ -179,14 +165,7 @@
 
 				{#if invitedTo}
 					<div class="mb-6">
-						<!--
-							The link and its button sit OUTSIDE PageAlert deliberately.
-							PageAlert renders `children` inside a `<p>`, and a `<button>` or a
-							block `<code>` inside a paragraph is invalid HTML -- the parser
-							closes the `<p>` early and scatters the content. Text-matching
-							tests passed over that malformed DOM; querying the button by role
-							is what exposed it.
-						-->
+						<!-- Keep link and copy button outside PageAlert (`<p>`) so browsers do not split invalid nested blocks. -->
 						<PageAlert kind="success" title="Send this link to {invitedTo}">
 							Anyone with this link signs in as them. It works once and then expires. Treat it like
 							a password.

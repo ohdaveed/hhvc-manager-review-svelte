@@ -54,12 +54,7 @@
 	 */
 	const undecided = $derived(counts['needs-review'] ?? 0);
 
-	/**
-	 * Nothing decided yet: the card is the count and nothing else. The bar would
-	 * be empty, the percentage 0%, and the key a single "Undecided" entry that
-	 * repeats the list's own filter chip -- three lines saying "not started"
-	 * above the list a new reviewer came to open.
-	 */
+	/** Hides empty 0% bar and redundant "Undecided" legend before the first decision. */
 	const started = $derived(decided > 0);
 </script>
 

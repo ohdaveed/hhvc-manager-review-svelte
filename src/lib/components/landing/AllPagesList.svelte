@@ -108,12 +108,7 @@
 			hasNotes
 		});
 
-	/**
-	 * What is listed. In section order, the themed headings with their matches
-	 * (a heading with none is dropped, so a filter never leaves a count with
-	 * nothing under it). Sorted by title, one list with no headings: a title
-	 * order that restarted under every heading would not be one.
-	 */
+	/** Filters and orders rows (section mode drops empty headings; title mode merges into one flat list). */
 	function computeVisible(secs: typeof sections, paths: string[], sortMode: 'section' | 'title') {
 		if (sortMode === 'title') {
 			const shown = shownIn(paths).sort((a, b) => titleFor(a).localeCompare(titleFor(b)));
@@ -233,13 +228,7 @@
 	/** The themes the rail links to: section order only, since title order has no headings. */
 	const themes = $derived(sort === 'section' ? sections.filter((s) => s.heading) : []);
 
-	/**
-	 * A rail link opens its theme if it was collapsed, then moves focus to the
-	 * theme's heading, which also scrolls it into view: a keyboard user lands
-	 * on the control for that group, as a mouse user sees it. A search that
-	 * matches nothing in a theme hides the heading, so the search is cleared
-	 * first rather than jumping to nothing.
-	 */
+	/** Opens the theme group (clearing active filters if hidden) and focuses its heading. */
 	async function jumpTo(id: string) {
 		if (!visibleState.visible.some((s) => s.id === id)) {
 			query = '';
@@ -324,12 +313,7 @@
 				<Button variant="outline" onclick={clearAll}>Clear search and filters</Button>
 			</div>
 		{:else}
-			<!-- Column labels for the eye, only where the rows are columns (`@3xl`).
-			     Quiet on purpose: small secondary text on white, no band, so they
-			     name the columns without competing with the theme headings. Each
-			     row's link already carries its template and decision in its name,
-			     so these are hidden from the accessibility tree rather than read
-			     as a stray line. -->
+			<!-- Visual column headers at `@3xl`; hidden from AT since each row link already announces template and status. -->
 			<div
 				aria-hidden="true"
 				class="hidden gap-4 border-t border-sfds-grey-l2 px-4 pt-2.5 pb-2 text-[0.75rem] leading-4 font-semibold text-slate-700 sm:px-5 @3xl:grid {columns}"

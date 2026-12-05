@@ -142,13 +142,7 @@ type PanelFill = {
 	notes: string[];
 };
 
-/**
- * A page's steps against Karl's limit on them: the one judgement, which the
- * section's reasons and the Analysis tab's "Number of steps" both read.
- *
- * Karl limits steps per page ("You can add up to 15 steps"), so `count` is
- * every step in every section the limited panel takes, not one section's.
- */
+/** Step count vs Karl's page-wide step limit (15 steps across all limited panels, not per section). */
 type StepCount = {
 	count: number;
 	/** The most Karl accepts. */
@@ -225,12 +219,7 @@ const LOCATION_LABELS: Record<string, string> = {
 	about_location: 'About'
 };
 
-/**
- * Topic's content stream holds several kinds of block, and the stream and one
- * of its block choices are both called "Child topics" on Karl's form (the field
- * map's "Naming trap"). So a Topic section is labelled by stream AND block:
- * `Child topics · Spotlight block`, never the stream alone.
- */
+/** Topic's content stream and one block share "Child topics", so sections show `stream · block`. */
 /** Page-level fields, named as a reader sees them rather than by field id. */
 const PAGE_FIELD_NAMES: Record<string, string> = {
 	primaryAgency: 'Primary agency',
@@ -259,13 +248,7 @@ const TOPIC_BLOCKS: Record<string, string> = {
 	content: 'Content block'
 };
 
-/**
- * The part of a field id after its section key, as Karl's form names it.
- *
- * Steps are named by type: on Step by step they are Step blocks (Title, Step
- * description, Transaction link); everywhere else they are Transaction's
- * what_to_do Sections. Same split as the transcript's `emitSteps`.
- */
+/** Field label after the section key (Step by step uses Step blocks; other types use Transaction sections). */
 function subLabel(rest: string, type = ''): string {
 	const stepByStep = type === 'Step by step';
 	// Report's Content stream offers two blocks: Body (rich text, whose H2s
@@ -321,12 +304,7 @@ const SECTION_COMPONENTS: Record<string, KarlComponent> = {
 /** Page-level fields that are a block of their own on the rendered page. */
 const PAGE_BLOCKS = new Set(['title', 'summary', 'primaryAgency']);
 
-/**
- * A transcript reason as a chip can show it: the first sentence, with the
- * register id and the markdown stripped. The transcript writes for a Karl
- * editor; a chip is read by a manager who is not one. The whole reason stays
- * available in the Blueprint's tray.
- */
+/** First sentence of a transcript reason without register IDs or markdown, for manager chips. */
 export function plainReason(reason: string): string {
 	const text = reason
 		.replace(/^U\d+\s*[\u2014-]\s*/, '')
@@ -922,11 +900,7 @@ export function placementsFor(
 	};
 }
 
-/**
- * The outline's one-line summary, in findings a manager can count: sections,
- * plus the things that won't carry over -- never leaf strings, which would
- * report "61 placed" for a page of five sections.
- */
+/** One-line outline summary counting sections and unplaced items (never leaf string counts). */
 export function outlineSummary(placements: PagePlacements): string {
 	const sections = [...placements.sections.values()].filter((s) => s.status !== 'unplaced');
 	const count = (status: PlacementStatus) => sections.filter((s) => s.status === status).length;

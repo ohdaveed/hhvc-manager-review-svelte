@@ -3,29 +3,8 @@
 	import type { ButtonVariant, DemoState } from './types';
 
 	/**
-	 * The public site's button. 40px tall, 4px radius, four variants.
-	 *
-	 * Rules the frames settle:
-	 * - Two control heights exist site-wide — 40px buttons, 48px fields. A third
-	 *   height means a component that should have been one of these two.
-	 * - One primary button per page. It is the loudest thing at its level, and
-	 *   two of them makes both ordinary.
-	 * - Sentence case. "Mark copied · next", not "Mark Copied".
-	 *
-	 * WCAG 2.1 AA:
-	 * - 1.4.11 Non-text Contrast. The focus ring is two stops — 4px of ground
-	 *   colour, then 3px #386EBF. The first stop assumes the page (#FCFCFC); on
-	 *   the navy footer or a filled card `onDark` swaps it to #FFFFFF.
-	 *   Measured: #386EBF is 3.90:1 against #000925 and would pass on its own,
-	 *   but only 1.53:1 against the #1B519E fill of the button it wraps — and
-	 *   1.4.11 asks for contrast against what is ADJACENT, which includes the
-	 *   component's own edge. #FFFFFF is 7.53:1 against that fill and 19.2:1
-	 *   against the navy, so the white stop is what makes the ring visible.
-	 * - 4.1.2 Name, Role, Value. An `iconOnly` button has no text node, so
-	 *   `label` is required by the type when `iconOnly` is set.
-	 * - 1.4.3 Contrast. Disabled controls are exempt from contrast minimums, and
-	 *   #AAABAB on #E9EAEA is below 4.5:1 by design — matching SFDS. Never use
-	 *   the disabled skin for a control that is actually operable.
+	 * Public SF.gov button (40px height, 4px radius, 4 variants; WCAG 1.4.11 two-stop focus ring and 4.1.2 `label` on `iconOnly`).
+	 * Disabled styling uses exempt SFDS muted tones and must never mask operable controls.
 	 */
 	interface Base {
 		variant?: ButtonVariant;
@@ -133,13 +112,7 @@
 		color: var(--color-site-action-dark, #043578);
 	}
 
-	/* The app's global focus rule (src/app.css) sets `outline-style: solid` on
-	   every focusable element and is deliberately unlayered so it outranks the
-	   shadcn utilities. That rule paints the REVIEW TOOL's ring, in --ring.
-	   These components belong to the public site and carry the site's own
-	   two-stop ring, so the outline is suppressed here and replaced. This is the
-	   one place a site component overrides tool chrome, and it is scoped to
-	   .ds-btn so nothing else is affected. */
+	/* Overrides src/app.css global unlayered outline so SF.gov buttons show the site's two-stop focus ring. */
 	.ds-btn:focus-visible,
 	.ds-btn[data-demo-state='focus'] {
 		outline: none;
