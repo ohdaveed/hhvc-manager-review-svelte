@@ -39,7 +39,14 @@
 		{selected.length}
 		{selected.length === 1 ? 'field' : 'fields'} selected
 	</span>
-	<Button variant="ghost" size="sm" class="h-7 px-2" onclick={clearSelection}>Clear</Button>
+	<Button
+		variant="ghost"
+		size="sm"
+		class="h-7 px-2 max-lg:min-h-11 max-lg:px-3"
+		onclick={clearSelection}
+	>
+		Clear
+	</Button>
 </div>
 
 <ol class="space-y-3 px-5 py-3" aria-label="Selected fields">
@@ -104,14 +111,14 @@
 						<Button
 							variant="ghost"
 							size="sm"
-							class="h-7 px-2 text-xs"
+							class="h-7 px-2 text-xs max-lg:min-h-11 max-lg:px-3"
 							onclick={() => unsavedChange.keepBaseCopy(pageId, fieldId)}
 						>
 							Use the base copy
 						</Button>
 						<Button
 							size="sm"
-							class="h-7 px-2 text-xs"
+							class="h-7 px-2 text-xs max-lg:min-h-11 max-lg:px-3"
 							onclick={() => unsavedChange.reconfirm(pageId, fieldId)}
 						>
 							Re-confirm wording
@@ -127,7 +134,7 @@
 					<Button
 						variant="ghost"
 						size="sm"
-						class="h-7 px-2 text-xs"
+						class="h-7 px-2 text-xs max-lg:min-h-11 max-lg:px-3"
 						aria-label="Cancel the change to {field.name}"
 						disabled={isSavingChange(fieldId)}
 						onclick={() => onCancel(fieldId)}
@@ -136,7 +143,7 @@
 					</Button>
 					<Button
 						size="sm"
-						class="h-7 px-2 text-xs"
+						class="h-7 px-2 text-xs max-lg:min-h-11 max-lg:px-3"
 						aria-label="Save the change to {field.name}"
 						disabled={isSavingChange(fieldId)}
 						onclick={() => onSave(fieldId)}

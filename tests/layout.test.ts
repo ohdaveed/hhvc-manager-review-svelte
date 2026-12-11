@@ -10,6 +10,6 @@ describe('Root Layout', () => {
 		const { container } = render(Layout);
 		// Each route owns its <main>; one here nested a second inside every page.
 		expect(container.querySelector('main')).toBeNull();
-		expect(container.querySelector('.min-h-screen')).toBeTruthy();
+		expect(container.querySelector('.min-h-dvh')).toBeTruthy();
 	});
 });

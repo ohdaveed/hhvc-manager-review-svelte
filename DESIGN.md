@@ -180,6 +180,8 @@ components:
 
 **Creative North Star: "The Proof Sheet"**
 
+Dial: ENERGY 1 / RHYTHM 1 / MOTION 1 (calm civic utility, uniform workspace rhythm, and hover-first controls with no decorative motion).
+
 Think of a printer's proof. The SF.gov mockup is the page exactly as it will ship, and the review tool is the reviewer's pencil marks around it. Two layers share every screen, and keeping them apart is the system's main job. The **mockup layer** reproduces SF.gov faithfully, from the Figma file "Public — User Interface Components" (`wv6CXpGGH0W8mAmkXKpiex`). The **chrome layer** (queue, panels, toolbars, landing page) is a neutral utility built on shadcn-svelte, tinted with the older SFDS blues and slates. It is plainly a tool and can't be mistaken for an SF.gov page.
 
 The chrome is dense and small (mostly 11–15px), with light surfaces and few accents. The one thing allowed to speak loudly is a **review mark**: Karl placement chips, review-status pills, and the expired, unverified and drafted-by-AI banners. Marks annotate the page; they never restyle it. A reviewer judges copy in the setting it will publish in, so anything that makes the mockup look less like SF.gov is a defect, however good it looks.
@@ -224,7 +226,7 @@ The mockup uses SF.gov's cool civic blues on near-white. The chrome uses quiet n
 
 **The Layer Boundary Rule.** On any screen that shows a mockup, a `site-*` color appears only inside the mockup frame, and an `sfds-*` color only outside it. Where the two disagree (`site-action` #1B519E against `sfds-action` #495ED4), both are correct, each in its own layer.
 
-**The Site-Skin Exception.** Two tool surfaces show no mockup and wear the site palette on purpose: `/login`, built from the site's own button, field and alert, and the landing page (`/`), wrapped in `.site-skin` (decided 2026-11-27). Since 2026-11-30 the landing page also takes SF.gov's layout, not just its palette: Figma's Basic Page Header (page-type eyebrow, Slab title, description, and the status card in the header's 1:1 slot) over Listed Content rows (blue title link, a meta line, a pill only for a decided page). `.site-skin` re-points the chrome tokens at the site palette inside itself, so the shared queue components follow without being edited. It is the only place the two palettes are aliased. Never put it on or around the review workspace, where the reviewer has to tell the tool from the page. Review-status colors are not remapped; they are review marks on every surface.
+**The Site-Skin Exception.** Two tool surfaces show no mockup and wear the site palette on purpose: `/login`, built from the site's own button, field and alert, and the landing page (`/`), wrapped in `.site-skin` (decided 2026-11-27). Since 2026-11-30 the landing page also takes SF.gov's layout, not just its palette: Figma's Basic Page Header (page-type eyebrow, Slab title, description, and the status card in the header's 1:1 slot) over Listed Content rows (blue title link, a meta line, a pill only for a decided page). `.site-skin` re-points the chrome tokens at the site palette inside itself, so the shared queue components follow without being edited. It is the only place the two palettes are aliased. Never put it on or around the review workspace, where the reviewer has to tell the tool from the page. Review-status colors are not remapped; they are review marks on every surface. _R-37 parity override:_ the static `Review tool` eyebrow pill above `<h1>` on `/` is kept intentionally to mirror SF.gov's `.page-type-eyebrow` Basic Page Header pattern.
 
 **The Figma Decides Rule.** When a `site-*` value disagrees with Figma, Figma wins and the CSS is fixed. This overrides the design-system export's older "theme.css wins" rule.
 
@@ -299,6 +301,10 @@ The mockup uses SF.gov's crisp 4px radius (`--site-radius`) on buttons, fields, 
 
 - **Karl chip:** 12px text in a 4px-radius tinted box with a 14px glyph, a status head, and an optional reason line. Four states, keyed by `data-karl-chip`. The chip annotates the section it describes and sits in the margin of the page.
 - **Review-status pill:** a fully round pill with an SFDS status triplet and a text label.
+
+### Icons
+
+- **Chrome icons (Lucide):** Tool controls use compact 14px–16px `@lucide/svelte` glyphs with a uniform 2px stroke so chrome actions stay clearly separated from SF.gov's heavier public-site icons; AI editing actions use `PencilLine` instead of decorative sparkle glyphs.
 
 ### Cards / Containers
 

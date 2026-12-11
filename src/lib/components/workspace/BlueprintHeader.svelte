@@ -4,7 +4,7 @@
 	import ChartColumn from '@lucide/svelte/icons/chart-column';
 	import Download from '@lucide/svelte/icons/download';
 	import Ellipsis from '@lucide/svelte/icons/ellipsis';
-	import Sparkles from '@lucide/svelte/icons/sparkles';
+	import PencilLine from '@lucide/svelte/icons/pencil-line';
 	import { resolve } from '$app/paths';
 	import { reviewHrefFor } from '#lib/corpus/draftPath.ts';
 	import { queueSteps } from '#lib/review/queueSteps.svelte.ts';
@@ -131,7 +131,7 @@
 		{:else}
 			<span class="bp-step" data-off aria-hidden="true"><ArrowLeft class="size-4" /></span>
 		{/if}
-		<label class="sr-only" for="bp-page">Page</label>
+		<label class="text-xs font-semibold text-sfds-slate-l3" for="bp-page">Page</label>
 		<select id="bp-page" class="bp-page" value={pageId} onchange={handlePageChange}>
 			{#if at < 0}
 				<option value={pageId}>{title}</option>
@@ -187,7 +187,7 @@
 			data-testid="bp-edit-with-ai"
 			onclick={() => openTool(() => pageStore.requestAiEdit())}
 		>
-			<Sparkles class="size-4" aria-hidden="true" />
+			<PencilLine class="size-4" aria-hidden="true" />
 			Edit with AI
 			<ArrowRight class="size-4" aria-hidden="true" />
 		</button>

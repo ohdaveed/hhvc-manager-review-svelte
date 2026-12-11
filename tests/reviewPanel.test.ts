@@ -91,14 +91,14 @@ describe('ReviewPanel', () => {
 
 		await typeNote('x');
 		await vi.advanceTimersByTimeAsync(500);
-		expect(screen.getByRole('button', { name: 'Not saved — retry' })).toBeTruthy();
+		expect(screen.getByRole('button', { name: 'Not saved. Retry' })).toBeTruthy();
 		expect(screen.queryByText('Saved')).toBeNull();
 		expect(screen.queryByText('Saving…')).toBeNull();
 
 		saveNotes.mockResolvedValue(true);
-		await fireEvent.click(screen.getByRole('button', { name: 'Not saved — retry' }));
+		await fireEvent.click(screen.getByRole('button', { name: 'Not saved. Retry' }));
 		await vi.advanceTimersByTimeAsync(0);
-		expect(screen.queryByRole('button', { name: 'Not saved — retry' })).toBeNull();
+		expect(screen.queryByRole('button', { name: 'Not saved. Retry' })).toBeNull();
 		expect(screen.getByText('Saved')).toBeTruthy();
 	});
 

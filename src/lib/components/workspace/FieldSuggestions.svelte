@@ -76,14 +76,14 @@
 				<Button
 					variant="ghost"
 					size="sm"
-					class="h-7 px-2 text-xs"
+					class="h-7 px-2 text-xs max-lg:min-h-11 max-lg:px-3"
 					onclick={() => unsavedChange.reject(fieldId)}
 				>
 					Reject
 				</Button>
 				<Button
 					size="sm"
-					class="h-7 px-2 text-xs"
+					class="h-7 px-2 text-xs max-lg:min-h-11 max-lg:px-3"
 					disabled={pageStore.hasUnsavedChange(pageId, fieldId)}
 					title={pageStore.hasUnsavedChange(pageId, fieldId)
 						? 'Save or cancel your unsaved change to this field first'
@@ -102,7 +102,7 @@
 				<Button
 					variant="ghost"
 					size="sm"
-					class="h-7 px-2 text-xs"
+					class="h-7 px-2 text-xs max-lg:min-h-11 max-lg:px-3"
 					aria-label="Undo {suggestion.status === 'accepted'
 						? 'accepting'
 						: 'rejecting'} this rewrite"
@@ -130,18 +130,28 @@
 			     leaving it one-way is the same trap as a one-way Accept, just
 			     easier to trigger by accident. -->
 			{#if cardCounts.decided > 0}
-				<Button variant="ghost" size="sm" class="h-7 px-2 text-xs" onclick={undoAll}>
+				<Button
+					variant="ghost"
+					size="sm"
+					class="h-7 px-2 text-xs max-lg:min-h-11 max-lg:px-3"
+					onclick={undoAll}
+				>
 					Undo all
 				</Button>
 			{/if}
 			{#if cardCounts.pending > 0}
-				<Button variant="ghost" size="sm" class="h-7 px-2 text-xs" onclick={rejectAll}>
+				<Button
+					variant="ghost"
+					size="sm"
+					class="h-7 px-2 text-xs max-lg:min-h-11 max-lg:px-3"
+					onclick={rejectAll}
+				>
 					Reject all
 				</Button>
 				<Button
 					variant="ghost"
 					size="sm"
-					class="h-7 px-2 text-xs text-sfds-action"
+					class="h-7 px-2 text-xs text-sfds-action max-lg:min-h-11 max-lg:px-3"
 					onclick={acceptAll}
 				>
 					Accept all

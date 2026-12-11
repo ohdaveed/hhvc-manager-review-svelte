@@ -8,11 +8,7 @@
 
 	let liveRecord = $derived(fieldCopy.liveRow(pageData?.id));
 
-	// ---- Your changes ------------------------------------------------------
-	//
-	// What the reviewer did to the copy on this page: the newest saved edit per
-	// field, and anything typed and not saved yet. Named by the new wording,
-	// which is what the reviewer will recognise; a field id would mean nothing.
+	// Unsaved and newest saved edits per field, keyed by the new excerpt text reviewers recognize.
 	const excerpt = (text: string) => {
 		const flat = text.replace(/\s+/g, ' ').trim();
 		return flat.length > 70 ? `${flat.slice(0, 69).trimEnd()}…` : flat;
@@ -53,9 +49,7 @@
 	{#if log.length > 0}
 		<ul>
 			{#each log as entry (entry.key)}
-				<li
-					class="flex min-h-11 items-center gap-2.5 border-t border-sfds-grey-l2 px-3.5 py-2 text-sm"
-				>
+				<li class="flex items-center gap-2.5 border-t border-sfds-grey-l2 px-3.5 text-sm">
 					<span
 						class="flex size-[1.375rem] flex-none items-center justify-center rounded-full {entry.saved
 							? 'bg-sfds-green-l1 text-sfds-green'
@@ -68,7 +62,7 @@
 						     its new wording and left the reviewer to find it on the page. -->
 					<button
 						type="button"
-						class="min-w-0 flex-1 text-left underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sfds-black"
+						class="min-h-11 min-w-0 flex-1 py-2 text-left underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sfds-black"
 						title="Show on page"
 						onclick={() => pageStore.highlightTarget('field', entry.fieldId)}
 					>

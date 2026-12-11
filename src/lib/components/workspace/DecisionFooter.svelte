@@ -45,17 +45,8 @@
 		onShowKarl?: () => void;
 	} = $props();
 
-	// What a decision is being made over. PRODUCT.md: a review succeeds when
-	// the Karl builder never has to go back to the manager, so Approve should
-	// not be pressed blind to the page's Karl outline or to edits still in
-	// flight. The Karl outline is shown, not enforced; unsaved edits now lock
-	// the control (below), because a decision over copy that is not saved is a
-	// decision about a page that does not exist yet.
+	// Unsaved edits lock decisions so reviewers cannot decide over unpersisted copy; presenting also locks decisions.
 	const unsavedHere = $derived(pageData?.id ? pageStore.unsavedChangesOn(pageData.id).length : 0);
-	// Deciding is off while the page has unsaved changes and while presenting:
-	// the footer said "save or discard before deciding" and left the buttons
-	// live, and a key pressed while showing the manager a page could record a
-	// decision mid-demo (critique, 2026-12-01).
 	const locked = $derived(unsavedHere > 0 || pageStore.presenting);
 	const expiredHere = $derived(
 		pageData?.id ? Object.keys(fieldCopy.staleEditsOn(pageData.id).expired).length : 0
@@ -70,11 +61,7 @@
 	);
 	const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
-	// Where the button under the decision goes. Only meaningful once a review
-	// has loaded: with no live rows (signed out) there is nothing to move on to.
-	// `review.nextUndecided` covers undecided rows first, then pages not yet in
-	// the review, and never names a retired page's row, whose link would 404.
-	// So with a live record and no next path, no page is left unreviewed either.
+	// Next undecided non-retired page once review rows load (empty when signed out or all pages reviewed).
 	const nextPath = $derived(pageData?.id ? review.nextUndecided(pageData.id) : undefined);
 	const nextTitle = $derived(
 		nextPath ? pageTitleFor(nextPath, pageStore.pages, $draftsStore, 'empty') : ''
@@ -102,30 +89,8 @@
 		adding = false;
 	}
 
-	// `tone` is the FILLED selected state: a faint ring was the only cue once,
-	// and in a ~380px panel it was easy to miss. The fills are the SFDS status
-	// triplets the pills, the progress bar and DESIGN.md use, so a status is one
-	// colour everywhere. Unselected, all three read alike; a red "Blocked" at
-	// rest looked like an error. White text on each fill, measured 2026-11-26:
-	// green 5.4, amber 5.7, red 6.4. The hover override keeps the outline
-	// variant's `hover:bg-muted` from washing out the selected item.
-	//
-	// THREE options, and pressing the selected one again CLEARS the decision.
-	// History, because this has been wrong before: with three pills and no
-	// handler for the deselect, clicking Approve twice put every pill in
-	// `data-state="off"`, sent NO write, and left the queue row under
-	// "Approved" -- the control said "no decision" while the database said
-	// approved. A fourth "Undecided" pill fixed that; this keeps the fix
-	// without the pill, by making the deselect a real write of `needs-review`
-	// (see `handleDecision`). Undecided is then what the control shows when
-	// nothing is pressed, which is what it is.
-	//
-	// The LABELS are `STATUS_LABELS[].label`, shared with the queue and the
-	// landing page. `tone` stays here: it is this control's selected fill, not
-	// the badge colour (white on a solid fill, where a badge is a solid
-	// foreground on a tint).
-	// `rest` is the unselected cell's text: the status colour on white,
-	// measured 2026-12-01 at green 5.4:1, amber 5.7:1, red 6.4:1.
+	// Filled SFDS status tones (`>=5.4:1` with white text) and white-ground rest styles (`STATUS_LABELS` shared labels);
+	// pressing the active decision writes `needs-review` so Undecided is the unselected state.
 	/**
 	 * The letter that records a status with Shift, read from `DECISION_KEYS` so
 	 * the hint on a cell cannot drift from the key that actually works.
@@ -163,11 +128,7 @@
 	const stored = () =>
 		liveRecord?.status && liveRecord.status !== 'needs-review' ? liveRecord.status : '';
 
-	// The RENDERED decision, kept in step with the stored row.
-	//
-	// `bind:value` is what makes the group controlled. Handed a one-way
-	// `value={...}` the bits-ui primitive keeps its own copy once the reviewer
-	// clicks, and no later render can correct it.
+	// `bind:value` keeps the bits-ui toggle group controlled across store updates.
 	let decision = $state('');
 	let syncedFrom = $state<string | undefined>(undefined);
 	$effect(() => {
@@ -181,14 +142,7 @@
 	});
 
 	let decisionError = $state(false);
-	// Proof the write landed. Before this the only signs were the fill
-	// changing and the queue row moving -- possibly out of view -- for the
-	// one action whose output is which pages may publish. Cleared on page
-	// change, and shown only while it still matches the stored status, so a
-	// realtime change from elsewhere cannot leave a stale receipt behind.
-	// `previous` is what Undo restores: clearing a decision used to drop it to
-	// Undecided, and a wrong press had no way back to what was there before.
-	// An undo's own receipt carries none, so Undo never ping-pongs.
+	// Save receipt cleared on page change or external realtime status mismatch; `previous` enables single-step Undo.
 	let receipt = $state<{ status: Decision; at: string; previous?: Decision } | null>(null);
 
 	let lastRecordId = $state<string | undefined>(undefined);
@@ -243,7 +197,7 @@
 		handleDecision(previous, { undo: true });
 	}
 
-	// ---- keyboard shortcuts (see `#lib/review/shortcuts.ts`) ------------------
+	// Keyboard shortcuts (see `#lib/review/shortcuts.ts`)
 
 	let root = $state<HTMLElement>();
 	let note = $state<{ focusNote: () => Promise<void> }>();
@@ -254,12 +208,8 @@
 	}
 
 	/**
-	 * Shift+A, R, B and U record a decision; ] opens the next undecided page.
-	 *
-	 * Handled HERE, not in the layout, and only while this footer is laid out
-	 * (`offsetParent`): it is unmounted when the panel's rail is collapsed, and
-	 * hidden below 1024px until its sheet opens. So a key can only make a
-	 * decision where the control and its receipt are on screen to show it.
+	 * Shift+A/R/B/U decide and `]` opens the next undecided page, gated on `offsetParent !== null`
+	 * so keys only fire while the footer and its receipt are visible on screen.
 	 */
 	function onShortcut(event: KeyboardEvent) {
 		if (!pageStore.shortcutsOn || !isPlainKey(event)) return;
@@ -362,19 +312,11 @@
 					</a> to record a decision
 				</span>
 			{:else if !liveRecord && pageData && sessionStore.signedIn && $pagesStore.length > 0}
-				<!-- Only once the review has loaded: an empty store while signed in
-			     is still loading, and saying "no record" then is a false alarm.
-
-			     `pageData` is required because `liveRecord` is looked up by
-			     `pageData?.id`. On a drafting, stale or failed draft there is no
-			     corpus entry, so the lookup misses even though a `pages` row for
-			     that `draft:<uuid>` does exist -- and claiming otherwise would be
-			     false. With no page to name, say nothing: the draft banner above
-			     already explains the state. -->
+				<!-- Shown only after `$pagesStore` loads and when `pageData` resolves, avoiding false alarms on drafts. -->
 				<span>This page is not in the review yet.</span>
 			{/if}
 			{#if decisionError}
-				<span class="text-destructive" role="alert">Not saved — try again</span>
+				<span class="text-destructive" role="alert">Not saved. Try again</span>
 			{/if}
 		</div>
 	{/if}
@@ -383,7 +325,13 @@
 		<!-- Same condition as the "No review record" line above, narrowed to
 		     corpus pages: the button creates the row through PUT /api/pages. -->
 		<div class="flex flex-wrap items-center gap-2">
-			<Button variant="outline" size="sm" aria-busy={adding} onclick={addToReview}>
+			<Button
+				variant="outline"
+				size="sm"
+				class="max-lg:min-h-11 max-lg:px-3"
+				aria-busy={adding}
+				onclick={addToReview}
+			>
 				{adding ? 'Adding…' : 'Add to review'}
 			</Button>
 			{#if addFailed}
@@ -406,7 +354,7 @@
 						     so "2 details need a fix" leads to which two. -->
 						<button
 							type="button"
-							class="font-semibold text-sfds-action underline underline-offset-2 hover:text-sfds-blue-dark"
+							class="font-semibold text-sfds-action underline underline-offset-2 hover:text-sfds-blue-dark max-lg:inline-flex max-lg:min-h-11 max-lg:items-center"
 							onclick={onShowKarl}
 						>
 							Show in the Karl tab
@@ -435,14 +383,7 @@
 		</ul>
 	{/if}
 
-	<!-- A segmented control: three equal cells on a grey track, the selected one
-	     filled in its status colour. Unselected cells are WHITE, in their status
-	     colour with a glyph: grey-on-grey read as disabled and let "Skip for now"
-	     outweigh the decision (critique, 2026-12-01), and the glyph keeps a
-	     status from resting on colour alone before anything is chosen. The `!`
-	     utilities beat the toggle group's `data-[spacing=0]` border and radius
-	     rules, which outrank a plain class. Labels wrap inside their cell, so a
-	     20px root still fits three. -->
+	<!-- Three equal status-colored cells (`!` overrides ToggleGroup spacing=0 borders/radii; wraps cleanly at 20px root). -->
 	<ToggleGroup.Root
 		type="single"
 		variant="outline"
@@ -507,7 +448,7 @@
 			     would be noise. Restores what the decision replaced. -->
 			<button
 				type="button"
-				class="font-semibold text-sfds-action underline underline-offset-2 hover:text-sfds-blue-dark"
+				class="font-semibold text-sfds-action underline underline-offset-2 hover:text-sfds-blue-dark max-lg:inline-flex max-lg:min-h-11 max-lg:items-center"
 				onclick={undoDecision}
 				data-testid="decision-undo"
 			>

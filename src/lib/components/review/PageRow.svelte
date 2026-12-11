@@ -75,7 +75,7 @@
 			     neutral grey now (app.css), so the switch has nothing left to fix. -->
 			{#if metaTone === 'progress'}
 				<span
-					class="mr-1.5 inline-block size-2 rounded-full bg-sfds-action align-[1px] motion-safe:animate-pulse"
+					class="mr-1.5 inline-block size-2 rounded-full bg-sfds-action align-[1px]"
 					aria-hidden="true"
 				></span>
 			{:else if dot}
@@ -90,18 +90,7 @@
 	{/if}
 {/snippet}
 
-<!-- ONE anchor is the whole row, so the hit area is the row and not the words,
-     and a list of 39 pages is 39 tab stops. Nothing inside it may be focusable:
-     the badge is a `<span>`, never a link or a button.
-
-     A left border rather than a filled row marks the current page: the fill
-     would compete with the selected-field highlight in the canvas, and there
-     are two selections on screen at once.
-
-     Hover is not the only cue -- it is invisible to a keyboard user and absent
-     on touch. The focus outline is black and inset, as `.edit-target`'s is:
-     black so it reads apart from the blue current-row border, inset so a
-     scroll container's `overflow` cannot clip it. -->
+<!-- Single anchor per row (non-focusable inner spans) with left border for active state and inset black focus ring. -->
 <a
 	href={resolve(reviewHrefFor(path))}
 	aria-current={current ? 'page' : undefined}
@@ -112,21 +101,7 @@
 		: 'border-transparent'}"
 >
 	{#if comfortable}
-		<!-- The badge sits in the title's own row, right-aligned, so a column of
-		     them can be scanned down the list -- and it comes BEFORE the meta line
-		     in the DOM, matching that visual order. The whole row is one anchor, so
-		     DOM order is the order a screen reader announces the name in: putting
-		     the badge after the meta would have it read "title, type, status" while
-		     the eye reads "title, status, type" (WCAG 1.3.2). -->
-		<!-- A grid, not a flex row: in the title's row the ~26px badge set that
-		     row's height, so a row with a badge had its type line pushed 10px
-		     further from its title than a row without one, and the list's rhythm
-		     changed row to row. Spanning both lines and centred, the badge no
-		     longer touches the text's spacing. DOM order is unchanged. -->
-		<!-- The trailing chevron is the row's resting "this opens a page" cue, for
-		     the eye that has not hovered yet and for touch, which never does. It
-		     takes its own column spanning both lines, beside the badge, so it sits
-		     in the same place on every row whether or not a badge is shown. -->
+		<!-- Grid keeps row spacing uniform regardless of badge height; badge stays before meta in DOM for WCAG 1.3.2 reading order. -->
 		<span class="grid min-w-0 flex-1 grid-cols-[minmax(0,1fr)_auto_auto] gap-x-3">
 			<span class="col-start-1 row-start-1 block min-w-0">{@render titleLine()}</span>
 			{#if badge}

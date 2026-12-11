@@ -1,17 +1,9 @@
 <script lang="ts">
 	import { tick } from 'svelte';
-	/**
-	 * The Fields tab: what the reviewer does with a selection.
-	 *
-	 * This is where `ActionBar` went. The bar could only ever hold one field,
-	 * because it was handed a captured `{name, content, update}`; the panel holds
-	 * a list of ids and resolves each one against the live corpus when it renders
-	 * or writes. A selection that no longer names a live field resolves to
-	 * `null` and is reported as stale rather than written to.
-	 */
+	/* Resolves selected field IDs against live corpus rather than captured values; missing IDs report as stale. */
 	import { Button } from '#lib/components/ui/button/index.js';
 	import { Separator } from '#lib/components/ui/separator/index.js';
-	import Sparkles from '@lucide/svelte/icons/sparkles';
+	import PencilLine from '@lucide/svelte/icons/pencil-line';
 	import { resolveFields } from '#lib/corpus/fieldResolver.ts';
 	import { isLabelField } from '#lib/corpus/fieldKind.ts';
 	import { pageStore } from '#lib/stores/pageData.svelte.ts';
@@ -116,13 +108,7 @@
 	});
 	let suggestionsEl = $state<HTMLElement | null>(null);
 
-	/**
-	 * After a rewrite, bring its result into view and put focus on it: the
-	 * Suggestions block renders below the fold, so a finished rewrite (or its
-	 * error) otherwise looked like nothing had happened. Scrolls the panel's
-	 * own scroller by offset, not `scrollIntoView`, which can scroll the whole
-	 * app shell (see WalkthroughDrawer's note 3).
-	 */
+	/** Scrolls the panel's own scroller to the suggestions block without scrolling the app shell. */
 	async function revealSuggestions() {
 		await tick();
 		const el = suggestionsEl;
@@ -192,7 +178,7 @@
 				class="m-4 rounded-lg border border-dashed border-sfds-action/50 bg-sfds-blue-l1/40 p-4 focus:outline-2 focus:outline-sfds-action"
 			>
 				<h3 id="fields-empty-title" class="flex items-center gap-2 text-sm font-semibold">
-					<Sparkles class="size-4 flex-none text-sfds-action" aria-hidden="true" />
+					<PencilLine class="size-4 flex-none text-sfds-action" aria-hidden="true" />
 					Choose the copy to edit
 				</h3>
 				<p class="mt-1.5 text-xs leading-5 text-sfds-black">
@@ -243,7 +229,7 @@
 					</p>
 					<ul class="mt-1.5 list-disc space-y-0.5 pl-4 text-xs text-sfds-black">
 						{#each unverified as { fieldId, field } (fieldId)}
-							<li>{field.name}{field.unverifiedReason ? ` — ${field.unverifiedReason}` : ''}</li>
+							<li>{field.name}{field.unverifiedReason ? `: ${field.unverifiedReason}` : ''}</li>
 						{/each}
 					</ul>
 				</div>
@@ -262,16 +248,7 @@
 		{/if}
 	</div>
 
-	<!-- Footer. `Save N changes` counts this page's UNSAVED CHANGES -- typed or
-	     accepted -- not selected fields: they look alike and are routinely
-	     different numbers. Changes on other pages are named at the top of the
-	     panel, not counted here: this button cannot save them. -->
-	<!-- Only when there is something to save: an unsaved change on this page, a
-	     save running or its error. A selection alone is not enough: the bar
-	     then read a disabled "No changes to save" and took 57px from a panel
-	     that ran out of height at 1280x800 (audit, 2026-12-01). Changes on
-	     OTHER pages are named at the top of the panel; this button cannot save
-	     them. -->
+	<!-- Shown only when this page has unsaved/saving/errored edits to avoid wasting 57px on an idle footer. -->
 	{#if unsavedHere > 0 || unsavedChange.savingAll || unsavedChange.saveAllError}
 		<div class="flex-none border-t px-5 py-3">
 			{#if unsavedChange.saveAllError}

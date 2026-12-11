@@ -19,7 +19,7 @@
 		variant="destructive"
 		class="text-sfds-red *:data-[slot=alert-description]:text-sfds-red"
 	>
-		<Alert.Title>{heading}</Alert.Title>
+		<Alert.Title><h1 class="text-base font-semibold">{heading}</h1></Alert.Title>
 		<Alert.Description class="space-y-3">
 			{#if detail}
 				<p>{detail}</p>

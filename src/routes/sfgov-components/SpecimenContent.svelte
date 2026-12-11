@@ -27,7 +27,7 @@
 	</p>
 	<div class="stack">
 		<PageAlert kind="information" title="Inspections are running about two weeks out">
-			File the report anyway — the queue is ordered by the date you file.
+			File the report anyway: the queue is ordered by the date you file.
 		</PageAlert>
 		<PageAlert kind="success" title="Your report was filed">
 			Your case number is EH-2026-00412. An inspector will contact you.

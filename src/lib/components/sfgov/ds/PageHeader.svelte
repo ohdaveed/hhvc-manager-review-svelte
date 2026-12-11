@@ -3,26 +3,8 @@
 	import type { LinkRef } from './types';
 
 	/**
-	 * The page masthead: eyebrow, H1, lede, "Part of" link, optional logo, and
-	 * an optional header image the title card overlaps.
-	 *
-	 * Rules the frames settle:
-	 * - One H1 per page, sentence case, under 65 characters — longer wraps on a
-	 *   phone.
-	 * - The description runs under 110 characters: a Topic listing reprints it,
-	 *   so it has to work away from the page as well as on it.
-	 * - When there is a header image the card lifts 160px into it and insets
-	 *   57px each side. Without one the card sits flush and carries no fill.
-	 *
-	 * WCAG 2.1 AA:
-	 * - 1.3.1 Info and Relationships. One `<h1>`, and nothing else in this
-	 *   component is a heading — the eyebrow is a `<span>`, not an `<h2>` above
-	 *   the title, which would put the page's outline out of order.
-	 * - 1.1.1. The header image is decorative page furniture and carries
-	 *   `alt=""`; if the image is content, put its meaning in the copy where
-	 *   every reader gets it.
-	 * - 1.4.10 Reflow. The overlap collapses under 900px so the title card never
-	 *   sits on top of the image on a phone.
+	 * Public SF.gov masthead: single `<h1>`, `<span>` eyebrow (WCAG 1.3.1), decorative hero image (`alt=""`, WCAG 1.1.1),
+	 * and card overlap collapsing below 900px (WCAG 1.4.10).
 	 */
 	interface Props {
 		eyebrow?: string;
@@ -34,6 +16,8 @@
 		/** URL of the header image. Omit for the flush, image-less header. */
 		image?: string;
 		imageAlt?: string;
+		imageWidth?: number;
+		imageHeight?: number;
 		class?: string;
 	}
 
@@ -45,21 +29,25 @@
 		logo,
 		image,
 		imageAlt = '',
+		imageWidth = 1440,
+		imageHeight = 400,
 		class: className = ''
 	}: Props = $props();
 </script>
 
-<!-- Every `href` below is caller-supplied and falls back to `#`. They are
-     SF.gov destinations handed in by whoever renders the component -- absolute
-     URLs into sf.gov, or the `#` placeholder the specimen route passes -- and
-     `resolve()` turns THIS app's route ids into paths, so it has nothing to say
-     about any of them. Re-scope this if an internal route is ever hardcoded
-     here. -->
+<!-- Caller-supplied external SF.gov hrefs (or `#` specimen placeholders); re-scope if internal routes are added. -->
 <!-- eslint-disable svelte/no-navigation-without-resolve -->
 
 <header class="ds-header {className}" class:has-image={!!image}>
 	{#if image}
-		<img src={image} alt={imageAlt} class="ds-hero block w-full" />
+		<img
+			src={image}
+			alt={imageAlt}
+			width={imageWidth}
+			height={imageHeight}
+			fetchpriority="high"
+			class="ds-hero block w-full"
+		/>
 	{/if}
 
 	<div class="ds-card flex flex-col gap-5">

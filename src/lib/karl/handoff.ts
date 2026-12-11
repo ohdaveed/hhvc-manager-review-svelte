@@ -1,10 +1,4 @@
-/**
- * Shared Karl handoff utilities: add-page URLs, nav paths, stale-edit folding,
- * gap severity, and the Markdown transcript export.
- *
- * Used by Build in Karl (`./placement.ts` and `BlueprintView.svelte`) so the
- * on-screen form and the exported `.md` file agree on every rule.
- */
+/** Shared Karl handoff rules (URLs, nav paths, stale edits, severity, markdown export) used by UI and `placement.ts`. */
 import { KARL_NAV, panelByRawName } from '#lib/legacy-core/karl-blocks.js';
 import { inheritedTargetOf } from './inheritedCards';
 import type { ReviewRecord } from './reviewRecord';
@@ -31,23 +25,8 @@ export type StaleEdit =
 	  };
 
 /**
- * Red blocks a save, amber needs a human decision but does not.
- *
- * Derived from the inventory rather than guessed from the wording of the
- * reason -- but NOT from `required` alone, which is a trap. Three panels are
- * flagged across the corpus and all three carry `required: true`:
- *
- *   primary_agency  requiredDoc: 'yes'                 Karl will not save without it
- *   public_records  requiredDoc: 'yes (panel marked)'  same
- *   cost            requiredDoc: 'yes (radio)'         NOT the same
- *
- * `cost` is a struct whose radio is required *once the block exists*, and the
- * block itself is optional -- the field map's own required column reads `no`
- * for it, and the 2026-08-23 precedence edits made Cost optional deliberately.
- * Keying off `required` alone therefore told a reviewer the page could not be
- * saved without a Cost, which is false and would send them inventing one.
- *
- * So a conditional requirement inside an optional block is advisory.
+ * Red blocks a Karl save, amber is advisory (`cost` has `required: true` on its inner radio,
+ * but the optional block itself is not required to save).
  */
 export type GapSeverity = 'blocking' | 'advisory';
 
@@ -60,14 +39,7 @@ export function karlNavPath(type: unknown): string {
 	return (KARL_NAV as unknown as Record<string, string>)[String(type)] ?? '';
 }
 
-/**
- * Karl's add-page URL segment per content type.
- *
- * Two of the eight do not follow from the type name by any rule -- `About us`
- * is `aboutpage` and `Resource Collection` is `resourcecollection` -- so this
- * is a lookup rather than a slugify. Hardcoding Transaction here would send a
- * reviewer to the wrong form and only fail on save.
- */
+/** Karl add-page URL segment per content type (lookup required for non-slug names like `aboutpage` and `resourcecollection`). */
 const FORM_SEGMENT: Record<string, string> = {
 	Transaction: 'transaction',
 	Information: 'information',
@@ -118,27 +90,22 @@ export function staleEditsOf(
 	];
 }
 
-/**
- * The transcript section for stale edits, or '' when there are none -- so a
- * page with none renders exactly as before, and the pinned snapshots hold.
- * Above the panels, because an editor should settle these before typing
- * anything into Karl.
- */
+/** Stale edits section placed above panels so editors resolve conflicts before copying into Karl. */
 export function staleEditsMarkdown(stale: StaleEdit[]): string {
 	if (stale.length === 0) return '';
 	const lines = ['## Saved edits that need a decision', ''];
 	for (const e of stale) {
 		if (e.kind === 'expired') {
-			lines.push(`- **Expired** \`${e.fieldId}\` — the base copy changed after this was saved.`);
+			lines.push(`- **Expired** \`${e.fieldId}\`: the base copy changed after this was saved.`);
 			lines.push(`  - Saved wording: ${e.accepted}`);
 			lines.push(`  - Base copy now: ${e.base}`);
 		} else if (e.linkedPage) {
 			lines.push(
-				`- **Orphaned** \`${e.fieldId}\` — this card's words come from the linked page "${e.linkedPage}". Change them there.`
+				`- **Orphaned** \`${e.fieldId}\`: this card's words come from the linked page "${e.linkedPage}". Change them there.`
 			);
 			lines.push(`  - Saved wording: ${e.accepted}`);
 		} else {
-			lines.push(`- **Orphaned** \`${e.fieldId}\` — this field is no longer on the page.`);
+			lines.push(`- **Orphaned** \`${e.fieldId}\`: this field is no longer on the page.`);
 			lines.push(`  - Saved wording: ${e.accepted}`);
 		}
 	}

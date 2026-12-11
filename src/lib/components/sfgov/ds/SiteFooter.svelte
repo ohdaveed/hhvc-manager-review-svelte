@@ -2,28 +2,8 @@
 	import type { ContactBlock, LinkRef, SocialLink } from './types';
 
 	/**
-	 * The global footer: optional contact band, optional feedback strip, then the
-	 * navy block with the City lockup, link columns and the skyline illustration.
-	 *
-	 * The lockup and the skyline are real supplied files, copied in unaltered.
-	 * Nothing here reconstructs a City mark, and nothing should. The skyline is
-	 * pinned at 103px and cropped by overflow rather than scaled.
-	 *
-	 * Distinct from `src/lib/components/sfgov/SiteFooter.svelte`, which is inert
-	 * mockup furniture for the review canvas. This one has real links.
-	 *
-	 * WCAG 2.1 AA:
-	 * - 1.4.11 / 2.4.7. Every link in the navy block sits on #000925, where the
-	 *   focus ring's usual #FCFCFC first stop is invisible. It is white here and
-	 *   the ring reads at ~18:1.
-	 * - 1.4.3. #FCFCFC on #000925 is 18.7:1. The underline is kept anyway —
-	 *   1.4.1 asks that a link not be identified by colour alone, and in a block
-	 *   where everything is white that is the only thing distinguishing them.
-	 * - 1.1.1. The lockup carries a real alt; the skyline is decorative and
-	 *   carries `alt=""`. Social links take their accessible name from `label`,
-	 *   which is required by the type.
-	 * - 1.3.1. Each link column is a `<nav>` with its heading as the label, so
-	 *   the two groups are distinguishable in a landmark list.
+	 * Public SF.gov footer with real links (distinct from inert review-canvas `SiteFooter.svelte`).
+	 * Keeps underlined links on `#000925` (WCAG 1.4.1/1.4.3), white focus stop (1.4.11), and labeled `<nav>` columns (1.3.1).
 	 */
 	interface Props {
 		contact?: ContactBlock[];
@@ -50,12 +30,7 @@
 	}: Props = $props();
 </script>
 
-<!-- Every `href` below is caller-supplied and falls back to `#`. They are
-     SF.gov destinations handed in by whoever renders the component -- absolute
-     URLs into sf.gov, or the `#` placeholder the specimen route passes -- and
-     `resolve()` turns THIS app's route ids into paths, so it has nothing to say
-     about any of them. Re-scope this if an internal route is ever hardcoded
-     here. -->
+<!-- Caller-supplied external SF.gov hrefs (or `#` specimen placeholders); re-scope if internal routes are added. -->
 <!-- eslint-disable svelte/no-navigation-without-resolve -->
 
 <footer class="ds-footer {className}">
@@ -105,7 +80,7 @@
 								aria-label={link.label}
 								class="ds-social inline-flex items-center justify-center"
 							>
-								<img src={link.icon} alt="" class="ds-social-icon block" />
+								<img src={link.icon} alt="" width="24" height="24" class="ds-social-icon block" />
 							</a>
 						{/each}
 					</div>

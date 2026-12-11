@@ -15,12 +15,7 @@
 		onShow: (fieldId: string) => void;
 	} = $props();
 
-	/**
-	 * Where a page-level gap or stale edit sits, named the way the page shows
-	 * it: the field's own name when it still resolves, else its section's
-	 * heading. Flag paths count sections by position (`sections.2.cards`) and
-	 * edit ids by key (`sections.<key>.…`), so both are tried.
-	 */
+	/** Resolves gap/edit location label (tries field ID first, then positional or keyed section heading). */
 	function placeOf(path: string): string | null {
 		const named = resolveField(page, path)?.name;
 		if (named) return named;
@@ -65,7 +60,7 @@
 				{@const label = placeOf(edit.fieldId) ?? edit.fieldId}
 				<li class="bp-gap-item">
 					<p class="bp-gap-body">
-						{@render place(edit.fieldId)} — {staleMessage(edit)}
+						{@render place(edit.fieldId)}: {staleMessage(edit)}
 					</p>
 					{#if canJumpTo(edit.fieldId)}
 						<button
@@ -91,7 +86,7 @@
 				{@const label = placeOf(flag.path) ?? flag.path}
 				<li class="bp-gap-item">
 					<p class="bp-gap-body">
-						{@render place(flag.path)} — {@render reasonText(flag.reason)}
+						{@render place(flag.path)}: {@render reasonText(flag.reason)}
 					</p>
 					{#if canJumpTo(flag.path)}
 						<button
