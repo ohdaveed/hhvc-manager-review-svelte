@@ -26,10 +26,39 @@ export const mosquitoControl = {
 			]
 		},
 		{
+			heading: 'Stop mosquitoes from breeding',
+			karl: 'Maps to an "Information section" → Title and text block: Title = this heading, Text = the paragraph plus the bulleted list below. Converted on 2026-12-12 from the SFDPH "Mosquito Prevention: Fight the Bite" flyer (EHB 5/15), whose HTML version sf.gov published on 2026-03-25 as api.sf.gov/documents/52928 (linked under More mosquito resources). The flyer lists about 25 breeding sources; they are grouped here into 5 bullets because SF.gov keeps a list to 3 to 5 items. Its "Self-treat fixed water sources, such as ponds, with approved products or mosquito fish" is kept without naming a product; confirm with HHVC whether to name Bti dunks, as the live Keeping your building free of vermin page does.',
+			kind: 'body',
+			paragraphs: [
+				'Mosquitoes need only a few inches of still water to grow. They can go from egg to adult in as little as 4 days. Check your home and yard once a week.'
+			],
+			bullets: [
+				'**Empty containers:** Dump water from buckets, plant saucers, pet dishes, bird baths, toys, and wheelbarrows.',
+				'**Cover or store items outside:** Cover trash cans, dumpsters, boats, and tires. Turn over tarps that hold water.',
+				'**Keep water moving or treated:** Clean pools and spas. Treat ponds with approved products or mosquito fish.',
+				'**Fix places that flood:** Clear roof gutters. Dry out flooded crawl spaces, light wells, and basements. Cap open fence posts.',
+				'**Keep water out of storm drains:** Do not let water run off your property into the street.'
+			]
+		},
+		{
+			heading: 'Avoid mosquito bites',
+			karl: 'Maps to an "Information section" → Title and text block: Title = this heading, Text = the paragraph plus the bulleted list below. Converted on 2026-12-12 from the same flyer ("How to Avoid Bites" and "Know the Facts").',
+			kind: 'body',
+			paragraphs: [
+				'Only female mosquitoes bite. They find you by your breath and body heat, and they bite most at dawn and dusk.'
+			],
+			bullets: [
+				'Use a mosquito repellent, such as one with DEET.',
+				'Stay indoors at dawn and dusk, or wear long sleeves and pants outside.',
+				'Keep screens on windows and doors, and seal gaps under doors.'
+			]
+		},
+		{
 			heading: 'More mosquito resources',
 			karl: 'Maps to an "Information section" → Title and text block: Title = this heading, Text = the bulleted list of external links in rich text (resolves D3 Finding B — Information has no external-link Related chooser).',
 			kind: 'body',
 			bullets: [
+				'[Mosquito prevention flyer](https://api.sf.gov/documents/52928/Mosquito_Flyer-_English.html). The SFDPH "Fight the Bite" flyer that inspectors hand out.',
 				'[SFMosquito.org](https://www.sfmosquito.org/) — program news, trap data, and West Nile tips.',
 				'[California West Nile virus info](https://www.westnile.ca.gov/) — State guide on West Nile risk and control.',
 				'[Report a dead bird to the State](https://westnile.ca.gov/report) — dead birds help track West Nile. Report them to the State.',

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "corpusHash": "c2c591514c3ad239bbc8b9645293ac7a0f752da006b30ad3540c6e1a8d032dcd",
+  "corpusHash": "0ae8b7b720626afdfcab5d8f4a72e0ee7e7a6ae535106883ad18be74643a419c",
   "pages": {
     "article-11-compliance-for-property-owners": {
       "contentHash": "13422f8e0ff7f53e68bb25edda101ceeb89342e37df5d99ddaf7dfb54d7adb08",
@@ -391,11 +391,12 @@
       }
     },
     "integrated-pest-management-for-property-owners-and-managers": {
-      "contentHash": "d71f7088c3eab7834e911793174068cdb76c18f1ca1aca0a1d1d44cb63e52b04",
+      "contentHash": "5a81bb9386b55af9456095ea7d108eaf960c6ba0975d9349ca267a99d4a685ac",
       "fieldHashes": {
         "sections.1-follow-san-francisco-owner-responsibilities.bullets.0": "10491813421755b77d8e90f7ad26f311f7e7d41e56b6b53f2c891d35e8076b56",
         "sections.1-follow-san-francisco-owner-responsibilities.bullets.1": "93d7500b5c5de78e010cbcc15789c278e01ae113793d26311ef5d0c9e474d3db",
         "sections.1-follow-san-francisco-owner-responsibilities.heading": "5d1425906d51118c765f574dc810c8aaf991eb4ddba1514281e1d477f171c624",
+        "sections.1-follow-san-francisco-owner-responsibilities.paragraphs.0~2": "ef8fd4529303765efedb27afb5acbcd65ec320bcee55a96c70946326732c2f78",
         "sections.1-follow-san-francisco-owner-responsibilities.paragraphs.0": "c94b962301225b79dfcffe5ac72aaa5bf7d7dbf10c2475293a2d0f6cbc260052",
         "sections.2-set-policies-plans-and-lease-expectations.bullets.0": "1431fa279c8b315e45b7ed067e0be61a960d717a7dd442b8b3b81ab4afa17f06",
         "sections.2-set-policies-plans-and-lease-expectations.bullets.1": "6fc3eda430f88e0c373a1b9afe35809ffd9fc50fceb16b611ca50a90af54f4ac",
@@ -458,7 +459,7 @@
       }
     },
     "keep-rats-and-mice-out-of-your-home": {
-      "contentHash": "dafb3f41c98b9c39f151762f9b65979ac83ea35280f4c3a58063eb93fe068792",
+      "contentHash": "d046e28cbc7f34e28d1e494344563facfa1cbd64795bf3d929ef345f60da6f40",
       "fieldHashes": {
         "sections.clean-up-droppings-safely.heading": "44a01c8d18ff68846a64e1305397e689b70175ac9ae94a2ae4d111763c9b67bb",
         "sections.clean-up-droppings-safely.paragraphs.0": "833ac3412d92976d2b6c4f521657a4db88a2ab2f32ef7eee65c2b024171c01c9",
@@ -476,6 +477,7 @@
         "sections.learn-more-about-rats-and-mice.bullets.1": "c59dde797a1585c913bcdf81165371079c936c1ba915bdc97461c3ad97569d82",
         "sections.learn-more-about-rats-and-mice.bullets.2": "2e998ba0892b293177b616a58af35b6a7e92a2b969d734f751beb6cc971768cb",
         "sections.learn-more-about-rats-and-mice.bullets.3": "7ba5a871a1e3b79a677591980e0c48ecde76a1521860117f2eea8408cc90467b",
+        "sections.learn-more-about-rats-and-mice.bullets.4~2": "82d1f8c116cffa4359693cdbc4865bab8bc9c273bd17fd247c2c6dcf75b4d036",
         "sections.learn-more-about-rats-and-mice.bullets.4": "acc5bfb32012975c435bb8b662f9dd5ba7833d57ef701d1eb8a8da379d05f69b",
         "sections.learn-more-about-rats-and-mice.heading": "d1558cc8bc1ffbf687105c18de5c7b90adc09c1ed357a59771cdf58b73d99684",
         "sections.learn-more-about-rats-and-mice.paragraphs.0": "7004651b9872e54d294903cf830e3a2e11bcb9e0ede045f04dccc050bedbd68e",
@@ -583,14 +585,27 @@
       }
     },
     "mosquito-control-program": {
-      "contentHash": "d8955fa0649c637faf42ffa17fe0cff9049c5fefe69338063c81973beb73d9ca",
+      "contentHash": "19cd6f89b4703bebdd4e655621f7164e408c946f66fcf31074b9ebcd4b9e8e63",
       "fieldHashes": {
+        "sections.avoid-mosquito-bites.bullets.0": "f1d19945eb6bca63c360c2b0067e52ab58b1987b465d8ae0d41abd40926c4036",
+        "sections.avoid-mosquito-bites.bullets.1": "f2d271d886a093036fe3d6471c6b767e3a0d00662f0b86f28c13b0db30aa3e56",
+        "sections.avoid-mosquito-bites.bullets.2": "796a48d5f942eb021288de4336d02e414f488c9f24023724ed00a1dbf33a5bea",
+        "sections.avoid-mosquito-bites.heading": "03d22e5c67f862d50e67d959cb1490a30a001973b5606e19e7ca9fd4eb422ee1",
+        "sections.avoid-mosquito-bites.paragraphs.0": "c244a834d7fe33183073c5e400bf4db0283df49f41f008031315a4bc02534d1f",
+        "sections.more-mosquito-resources.bullets.0~2": "23980c55b1d516e0ccfb327d42bd94b7caa774eef0d4429ee2d3b87ef97a9afe",
         "sections.more-mosquito-resources.bullets.0": "1669d810604887ba846de0cd1c6ad035c34c6359dce8a892d5e710bfe1e8eb1a",
         "sections.more-mosquito-resources.bullets.1": "93a0e53b29692b9a75ca7b739b27a1988e6a8d7dcde387fc88f1f09807f951d2",
         "sections.more-mosquito-resources.bullets.2": "c7ae129d9d6366fe04bbe4930a4d2ff9117c33fe5f557a412393d2334daec0d9",
         "sections.more-mosquito-resources.bullets.3": "c2b7cdd6bf12268c1e38d5b29cec3714f2d64c3437e25e8dd71c9d2b6e5a1f5b",
         "sections.more-mosquito-resources.heading": "ac31cbee0208a508219874fbe7233bd59c9e0e0064695b12f43f884390c2314f",
         "sections.prevent-mosquitoes-on-your-property.heading": "bf708e7bfc080735730c513df63487744f893d48009b9154aa9819b2ad92ed35",
+        "sections.stop-mosquitoes-from-breeding.bullets.0": "5eb56a149c44ad5bcbff65ba61ad9b4d247ce5720964b01b23c8c2cf130cb2f8",
+        "sections.stop-mosquitoes-from-breeding.bullets.1": "227277b03fec284beee7c8535cc4ba9282a430e5e0d31c226430d4c74ec4da5f",
+        "sections.stop-mosquitoes-from-breeding.bullets.2": "8130febbeb71e52172f46c3d12c7a1d05eb2cb56a6abb9d71ed2273bf6d4065d",
+        "sections.stop-mosquitoes-from-breeding.bullets.3": "dba525b80ff07e47b49b1eaa17008ca6292f35227e78032b54545ea6aaf3c01f",
+        "sections.stop-mosquitoes-from-breeding.bullets.4": "39ad8281042aca1c0fdee65bc9b96fda0825ceb9319977ab940e668d47da4054",
+        "sections.stop-mosquitoes-from-breeding.heading": "3e8fef44f9c730e3c2f30ea9357567d8792be388c62ca9d251cb25fe7bf6753f",
+        "sections.stop-mosquitoes-from-breeding.paragraphs.0": "ce4017dacea0de9a556fbc0f238e5e2588a0447edc2c0a17ad19e4c7f4e03c52",
         "sections.what-the-program-does.heading": "36513c509408175f880efc2161b033a401b3b0492621a0aa30479c74b6b3aa9f",
         "sections.what-the-program-does.paragraphs.0": "cfa19079bde96de5e246bd58cdb547ff8c8ba6a51123e4bfc65effd278c5b9eb",
         "sections.what-the-program-does.paragraphs.1": "e2ffa46396d90e3dc9c096f43f4424df6a8fdbfee58cf0338abc654047744fad",

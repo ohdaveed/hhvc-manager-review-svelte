@@ -95,9 +95,10 @@ export const ownerGuidance = {
 		},
 		{
 			heading: '1. Follow San Francisco owner responsibilities',
-			karl: "Maps to a fifth Title and text block: Title = this heading, Text = the paragraph plus the bulleted list below (SFDPH Director's Rules and Regulations requirements). On 2026-11-26 the 72-hour, recordkeeping and licensed-PCO bullets were removed: Article 11 compliance for property owners owns them, and the paragraph now links there.",
+			karl: "Maps to a fifth Title and text block: Title = this heading, Text = the paragraph plus the bulleted list below (SFDPH Director's Rules and Regulations requirements). On 2026-11-26 the 72-hour, recordkeeping and licensed-PCO bullets were removed: Article 11 compliance for property owners owns them, and the paragraph now links there. On 2026-12-12 a first paragraph added SFDPH's 2026 owner-operator guidelines (sf.gov HTML version, api.sf.gov/documents/52936, published 2026-03-25), whose duties this page and Article 11 compliance already carry. CONFIRM WITH HHVC: that document says owners must investigate pest reports within 48 hours; this page, Article 11 compliance and the Director's Rules say 72. The mockup keeps 72 until HHVC says which is current.",
 			kind: 'body',
 			paragraphs: [
+				"SFDPH's [Residential building owner-operator guidelines for vector control](https://api.sf.gov/documents/52936/R_Residential_Bldg_Owner-Operator_Guidelines_for_Vector_Control_2026_0SYmmSc.html) list every owner duty in one document.",
 				'The legal requirements, including the 72-hour response, recordkeeping and licensed pest control, are on [Article 11 compliance for property owners](article11Compliance). Two more practices help keep pests out:'
 			],
 			bullets: [
