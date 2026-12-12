@@ -21,10 +21,10 @@ export const cockroachesPrevention = {
 		{
 			heading: 'Why cockroaches are a health risk',
 			fieldKey: 'why-cockroaches-matter',
-			karl: 'Maps to an "Information section" → Title and text block: Title = this heading, Text = the two paragraphs below.',
+			karl: 'Maps to an "Information section" → Title and text block: Title = this heading, Text = the two paragraphs below. The EPA link in the first is a Link-tool External link, carried over on 2026-12-12 from the retiring resource collection ("Asthma Triggers: Gain Control").',
 			kind: 'body',
 			paragraphs: [
-				'Cockroach droppings and shed skins get into the air and can trigger asthma, especially in children who live in apartment buildings.',
+				'Cockroach droppings and shed skins get into the air and can trigger asthma, especially in children who live in apartment buildings. The EPA explains [how to control asthma triggers at home](https://www.epa.gov/asthma/asthma-triggers-gain-control).',
 				'The German cockroach is the most common kind in San Francisco homes. It lives indoors, near food and water, and spreads quickly.'
 			]
 		},

@@ -33,11 +33,11 @@ export const reduceMoisture = {
 					license: 'Public domain'
 				}
 			},
-			karl: 'Maps to an "Information section" → Title and text block: Title = this heading, Text = the two paragraphs below. Then an Information section → Image block right after it, holding the mold photo: it shows what "visible mold" on a wet wall looks like, which the paragraphs describe but do not picture. Upload the 1280×960 file (Information images need 700px+ wide, shown uncropped) with the alt text as written. It is a landscape crop of a portrait FEMA photo (Memphis, 2011), cropped so it does not run a full screen tall; the switch-plate markings are incidental text, which Karl allows. Public domain (US federal work) — no attribution required.',
+			karl: 'Maps to an "Information section" → Title and text block: Title = this heading, Text = the two paragraphs below; the EPA link in the second is a Link-tool External link, carried over on 2026-12-12 from the retiring resource collection ("Asthma Triggers: Gain Control"). Then an Information section → Image block right after it, holding the mold photo: it shows what "visible mold" on a wet wall looks like, which the paragraphs describe but do not picture. Upload the 1280×960 file (Information images need 700px+ wide, shown uncropped) with the alt text as written. It is a landscape crop of a portrait FEMA photo (Memphis, 2011), cropped so it does not run a full screen tall; the switch-plate markings are incidental text, which Karl allows. Public domain (US federal work) — no attribution required.',
 			kind: 'body',
 			paragraphs: [
 				'Tiny mold spores are in every home. They only grow into visible mold when a surface stays wet. Stop the water, and you stop the mold.',
-				'Mold can trigger asthma and allergies, especially in children and people with breathing problems. Mold can start to grow in just a couple of days, so act quickly.'
+				'Mold can trigger asthma and allergies, especially in children and people with breathing problems. Mold can start to grow in just a couple of days, so act quickly. The EPA lists [other asthma triggers at home](https://www.epa.gov/asthma/asthma-triggers-gain-control), such as dust mites and smoke.'
 			]
 		},
 		{

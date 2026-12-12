@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "corpusHash": "2fbc6a4675cdd1d789a156a40a1aa8eb77b326fae8f897b38c7a3f492ed46d8a",
+  "corpusHash": "165f3cdb0fb2445b67a5e78afaaa6027cc7e29bec232eec81e1a7e0d84168fc4",
   "pages": {
     "article-11-compliance-for-property-owners": {
       "contentHash": "80ce1bc524819020e5c25e0c9cf66f3f23530ddc590a19314f3eda095677a5c7",
@@ -236,7 +236,7 @@
       }
     },
     "get-rid-of-cockroaches-without-heavy-pesticides": {
-      "contentHash": "78de2306be431f9b5b6adc4d9998e01dba4f31a1dff7036159fc5ce9863b472e",
+      "contentHash": "3bf035ef38971900dbfbb39abccb6d8ef33271e1d3a7a0fdbfbd81b5d1b3bfc1",
       "fieldHashes": {
         "sections.learn-more-about-cockroaches.bullets.0": "1866da90889078b450d4112ea996ed1ba39a2818cb1f4314f9adfe4c840ce675",
         "sections.learn-more-about-cockroaches.bullets.1": "4df619dea5de6fb3f103a921e049f7f4c94161de09a454e0dcd62d724987943d",
@@ -272,7 +272,7 @@
         "sections.who-this-information-is-for.bullets.0": "83f687f1bef84027602c65231077c71128572df668b1f9eb567280580245c922",
         "sections.who-this-information-is-for.heading": "46c502c4c2c97e0ef59078280882f103e27790dbf304ac81dfa6c5a41ae5d2b9",
         "sections.why-cockroaches-matter.heading": "5f18c54ffcd5be1f629bf4e4c45b1ba372b908365bb4a6453f185fa0b200fcd4",
-        "sections.why-cockroaches-matter.paragraphs.0": "35d1314e08b59abfc18a95ea0273a390059f9b815760c1e1df410b6d24ea69aa",
+        "sections.why-cockroaches-matter.paragraphs.0": "313d8a06bf857d1b1520744af88e50ec528e6c604cbf16d187e8c706da91e418",
         "sections.why-cockroaches-matter.paragraphs.1": "53805510fc8a3b49a3fa92f403a310cf176ce1fc01fa5ee20fe27aab47f61c9f",
         "sections.why-sprays-and-bug-bombs-make-it-worse.heading": "44f1a5616944f59a9a0dfc738770d76b00370f3786c0dcceb558e07fd17efea1",
         "sections.why-sprays-and-bug-bombs-make-it-worse.paragraphs.0": "c861f6c8618ab06f29b26b9e9f30128567684631c47c542a914c566ece661dd6",
@@ -725,7 +725,7 @@
       }
     },
     "reduce-moisture-and-mold-in-your-home": {
-      "contentHash": "6977cd853b52abf0e0c221912a47ad09bf01e5c3140ef9afa69a2b507a2ef770",
+      "contentHash": "2a2c8ee29c0c69ca50de7e79c13dcbf2220c7843935aac1b5cfcaa3cef151caf",
       "fieldHashes": {
         "sections.check-your-humidity.heading": "176d73e25a9b61ef5f05eba77fc7558e452eb30aebdad4d371d301af8205196d",
         "sections.check-your-humidity.paragraphs.0": "86cbcb02153e8e73185506baf3a91d44a9184591ac37449ca3844b8417d3c4b2",
@@ -754,7 +754,7 @@
         "sections.learn-more.paragraphs.0": "44999e57465243cd58b63419bed2754d3fadeac849466cce104aba8a95e4838d",
         "sections.mold-is-a-moisture-problem.heading": "bf49c59823587ea38d5c0eaeffb47c8dc4951b911e3d8024a6ca8030c972255b",
         "sections.mold-is-a-moisture-problem.paragraphs.0": "ed4ad23ad4b6e31fda411dc2b3a893a557c19107dad1eeb077a81919aa8a9157",
-        "sections.mold-is-a-moisture-problem.paragraphs.1": "861e0ab9a21b0b02244954864a72615dad1fe371bdeea06963c0e2890d759b70",
+        "sections.mold-is-a-moisture-problem.paragraphs.1": "e85efb6647591fd4f71caa75995eee9a4b90a078c328182d7a330de16931a38b",
         "sections.related-pages.heading": "a3aae40a974e7f32803330a6f1d580ad7223dbb71dbf6b5c50bd5ed71cd2efbe",
         "sections.when-to-report-mold-to-the-city.bullets.0": "dcdc2727103c19450c2bff2aad3b920256f490b5d2fe7bcdbbcb9edf581bf14b",
         "sections.when-to-report-mold-to-the-city.bullets.1": "c56df5961297d37a0880ba31e19eea1e9d8b9db2cac20db107c0bd937c5044ee",
