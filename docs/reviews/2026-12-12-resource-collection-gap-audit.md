@@ -10,10 +10,10 @@ The live page has 52 distinct links: 21 English documents, 18 translations, 8 vi
 
 | Status                         | Count  | Notes                                                      |
 | ------------------------------ | ------ | ---------------------------------------------------------- |
-| Linked in the mockup           | 10     | 7 of them added on 2026-12-12                              |
+| Linked in the mockup           | 12     | 9 of them added on 2026-12-12                              |
 | Superseded, no link needed     | 2      | A newer version is linked                                  |
 | Content absorbed, not linked   | 4      | Pages cite them as sources; no reader-facing link          |
-| Owner tools and forms, missing | 4      | 4 more were linked on 2026-12-12 (see below)               |
+| Owner tools and forms, missing | 2      | 6 were linked on 2026-12-12 (see below)                    |
 | Guide, missing                 | 1      | Building Manager's Guide                                   |
 | Translations                   | 18     | 16 linked on 2026-12-12; 2 are dead links on the live page |
 | Videos                         | 8      | all 8 linked                                               |
@@ -33,6 +33,8 @@ The live page has 52 distinct links: 21 English documents, 18 translations, 8 vi
 | Bed bug complaint response log (23133, PDF)                     | Article 11 compliance, for bed bugs only (added 2026-12-12)                      |
 | Bed bug written plan (23125, PDF)                               | Bed bugs: prevent and prepare (added 2026-12-12)                                 |
 | Bed bug disclosure to prospective tenants (23711, DOCX)         | Bed bugs: prevent and prepare (added 2026-12-12)                                 |
+| Bed bug disposal label (23692, PDF)                             | Bed bugs: prevent and prepare (added 2026-12-12)                                 |
+| Pest Control Reporting Instructions (23713, PDF)                | Topic, beside the form (added 2026-12-12)                                        |
 
 ## Superseded
 
@@ -53,10 +55,10 @@ The live page has 52 distinct links: 21 English documents, 18 translations, 8 vi
 
 These are templates and forms, so they stay documents rather than becoming pages. Today nothing in the mockup links them, and once the collection retires nothing on sf.gov will either.
 
-- Bed bug disposal label (23692)
-- Pest Control Reporting Instructions (23713). The form it explains is linked from the Topic.
 - Employee training for bed bugs (23139)
 - SRO Hotel Managers Bed Bugs Control Guidelines (23589)
+
+**Linked 2026-12-12:** the disposal label (23692), a 2011 "infested material, do not take" sign in English, Spanish and Chinese, from the bullet on _Bed bugs: prevent and prepare_ that already told readers to label what they throw out; and the reporting instructions (23713) on the Topic beside their form. The instructions are a 2012 letter: the census-tract lookup it links (factfinder2.census.gov) no longer answers, and it names two staff contacts. Ask HHVC whether an updated version exists before publishing.
 
 **Fixed 2026-12-12:** _Article 11 compliance_ linked its "complaint forms and log template" through this collection, so the link would have landed on the Topic after the retirement. It now links the tenant complaint form (23130) and, for bed bugs, the response log (23133). The log is laid out for hotels and covers bed bugs only, so no general vermin log template exists. The complaint form still prints the old 1390 Market St address; ask HHVC for an updated file.
 

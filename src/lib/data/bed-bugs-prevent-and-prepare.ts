@@ -92,7 +92,7 @@ export const bedBugsInfo = {
 		},
 		{
 			heading: 'If you think you have bed bugs',
-			karl: 'Maps to a fifth Title and text block: Title = this heading, Text = the paragraph plus the bulleted list below. The 72-hour rule matches the wording already used on the insectsReport and rodentsReport Transaction pages. The label-before-discarding bullet matches the SFDPH tenant guidelines (treat, bag, and label as bed bug infested) and the SF Environment / Pestec, Guidelines for IPM in San Francisco Multi-Family Housing Communities (2013; local copy docs/source/hhvc-policy/2026-07-07-pestec-ipm-multifamily-housing.pdf), Appendix I.',
+			karl: 'Maps to a fifth Title and text block: Title = this heading, Text = the paragraph plus the bulleted list below. The 72-hour rule matches the wording already used on the insectsReport and rodentsReport Transaction pages. The label-before-discarding bullet matches the SFDPH tenant guidelines (treat, bag, and label as bed bug infested) and the SF Environment / Pestec, Guidelines for IPM in San Francisco Multi-Family Housing Communities (2013; local copy docs/source/hhvc-policy/2026-07-07-pestec-ipm-multifamily-housing.pdf), Appendix I. The disposal label (api.sf.gov document 23692) joined that bullet on 2026-12-12 from the retiring resource collection: a 2011 SFDPH sign reading "Bed bugs: infested material, do not take" in English, Spanish and Chinese. It is a Document Picker upload, linked with the Link tool in this block\'s rich text.',
 			kind: 'body',
 			paragraphs: [
 				'If you rent, tell your landlord or building manager in writing right away. Bed bugs spread quickly, so do not wait.'
@@ -105,7 +105,7 @@ export const bedBugsInfo = {
 						"From the SFDPH bed bug Director's Rules, Owner 2.4-2.6 (docs/source/hhvc-policy/2026-07-02-bed-bug-directors-rules-tenant-guidelines.md): within two working days of the tenant's complaint, contract a PCO to inspect the unit and adjacent units. This is the bed bug timeline, distinct from the general 72-hour owner investigation (see the v4 gap analysis, 'Three distinct timelines'). Confirm it still reads the same in the v4 Director's Rules draft before publication."
 				},
 				'**Do not throw furniture away yet.** Moving infested items can spread bed bugs to other units. Wait until the pest control company tells you what to do.',
-				'**Label anything you throw out.** Seal it in plastic and mark it "infested with bed bugs" so no one takes it home.',
+				'**Label anything you throw out.** Seal it in plastic and mark it "infested with bed bugs" so no one takes it home. You can print the City’s [bed bug disposal label (PDF)](https://api.sf.gov/documents/23692/BBDisposalLabel_MYHBOQV.pdf).',
 				'**Do not use bug bombs or foggers.** They do not kill bed bugs hiding in cracks, and they can push bugs into other rooms.',
 				'**Report it to the City** if your landlord does not start fixing the problem within 72 hours. [Report bed bugs](bedBugReport)'
 			]

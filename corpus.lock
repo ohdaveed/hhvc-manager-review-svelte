@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "corpusHash": "165f3cdb0fb2445b67a5e78afaaa6027cc7e29bec232eec81e1a7e0d84168fc4",
+  "corpusHash": "c5bee78c48a5e21ca6d261e9bf93cc5275eb0241e1a9d0e3e0ba26695def13b6",
   "pages": {
     "article-11-compliance-for-property-owners": {
       "contentHash": "80ce1bc524819020e5c25e0c9cf66f3f23530ddc590a19314f3eda095677a5c7",
@@ -50,7 +50,7 @@
       }
     },
     "bed-bugs-prevent-find-and-prepare-for-treatment": {
-      "contentHash": "2db241521882e5cb57b4e9de88b78039c2c90c88c16e45503aa91f25e7150f11",
+      "contentHash": "30308c567c24bd27dd02462b1218f159df312ffe5e311344debd43aceede31de",
       "fieldHashes": {
         "sections.check-for-bed-bugs.bullets.0": "d44bd88de28668418bb15ed6a197fde5c64af320f1ced1a98a0821c8470ea84a",
         "sections.check-for-bed-bugs.bullets.1": "4ab10d6d5a0ec5bf846e4bc8349194f960760ba1d35f80cb471d57e42e2357ab",
@@ -67,7 +67,7 @@
         "sections.how-bed-bugs-get-into-your-home.paragraphs.0": "3ebb88a035bdb30de208a8fafd7b0d0e43148b398414959424023ea8b3b21aad",
         "sections.if-you-think-you-have-bed-bugs.bullets.0": "6ce832a8624925fb5af11b0b0d8fe448fe4bd6ed6f620e926c85292819684846",
         "sections.if-you-think-you-have-bed-bugs.bullets.1": "94a901997e63cf6d2860ef908ba2a929e24e0f0bc0fc22f3be05682da3bff6b1",
-        "sections.if-you-think-you-have-bed-bugs.bullets.2": "b2a802a43ab1b349b5f40d62f5914cfb14d6d240ce3403592f2fc4cd57c318ff",
+        "sections.if-you-think-you-have-bed-bugs.bullets.2": "cf19714ec02fab20e2c2f7025ec459dacd0542afaf4e476d6f22735b173a2c63",
         "sections.if-you-think-you-have-bed-bugs.bullets.3": "8b8ab7f9ef0637e9111d8af76fbad815e1e92e88e11c17ba3ac22801e66b541b",
         "sections.if-you-think-you-have-bed-bugs.bullets.4": "ab10e75fa7514a3b46134800c33e5fe4a02c284f8be313693069ff9390eb2d84",
         "sections.if-you-think-you-have-bed-bugs.heading": "e2cf9b451d72b0ed4f7f52d48436d3f92c4a748ee2d7cbcae609c645d0ea033b",
@@ -987,7 +987,7 @@
       }
     },
     "topics--healthy-housing-conditions": {
-      "contentHash": "e3e6d86ec668813b80367598e6b0fec7db20bfd50eae12e0fe0967ab197897bb",
+      "contentHash": "a302425748102ceba3b8e3ad60df96e9169223f95a6c4ff5fdef6efb8c02a7f1",
       "fieldHashes": {
         "sections.for-property-owners.heading": "fca6336d9bef709786da917ca412021c730fa863ed15bf41988496491d349365",
         "sections.general-housing-issues.heading": "2e449dfec10b378d8e3fbaccd2386fd723c7652a174cdee05cf6ed98402a6929",
