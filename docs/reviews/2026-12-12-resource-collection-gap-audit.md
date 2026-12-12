@@ -16,7 +16,7 @@ The live page has 52 distinct links: 21 English documents, 18 translations, 8 vi
 | Owner tools and forms, missing | 4      | 4 more were linked on 2026-12-12 (see below)                   |
 | Guide, missing                 | 1      | Building Manager's Guide                                       |
 | Translations                   | 18     | 16 linked on 2026-12-12; 2 are dead links on the live page     |
-| Videos                         | 8      | 6 linked; indoor air and cleaning products are not             |
+| Videos                         | 8      | all 8 linked                                                   |
 | Other, missing                 | 2 of 5 | EPA asthma triggers; the Environmental Health fees report page |
 
 ## Linked in the mockup
@@ -81,7 +81,7 @@ All 16 that open are now on _Guides in other languages_ (2026-12-12), grouped by
 
 ## Videos
 
-Six of the eight are now linked, five of them added on 2026-12-12. All are on YouTube from Children's EHP SFDPH, SFDPH's Children's Environmental Health Program.
+All eight are now linked, seven of them added on 2026-12-12. Six are on YouTube from Children's EHP SFDPH, SFDPH's Children's Environmental Health Program; the indoor air and cleaning videos are SF Environment's.
 
 | Video                                  | Mockup page                                                  |
 | -------------------------------------- | ------------------------------------------------------------ |
@@ -90,10 +90,12 @@ Six of the eight are now linked, five of them added on 2026-12-12. All are on Yo
 | Roach prevention, Spanish              | Guides in other languages (added 2026-12-12)                 |
 | Dealing with mold, English             | Reduce moisture and mold (added 2026-12-12)                  |
 | Dealing with mold, Spanish and Chinese | Guides in other languages (added 2026-12-12)                 |
+| Improving indoor air quality           | Topic, Guides and forms (added 2026-12-12)                   |
+| Cleaning and disinfecting products     | Topic, Guides and forms (added 2026-12-12)                   |
 
 The live page calls the mold videos "Dealing with mold". On YouTube the English one is "Make a healthy home for your child: It's possible" (2016, 2:23). Its transcript confirms it is about mold: airing out rooms, getting leaks fixed, weekly cleaning.
 
-Still missing: _Improving indoor air quality_ and _Identifying cleaning and disinfecting products_.
+_Improving indoor air quality_ is "San Francisco Healthy Homes: Simple Actions Make a Difference" (SF Environment, June 2020). _Identifying cleaning and disinfecting products_ (misspelled "clenaing" on the live page) is "Safer Cleaning and Disinfection for a Healthy Home Presentation" (SF Environment, April 2021, 13:58). It was made during COVID-19, so HHVC should confirm it still wants it.
 
 ## Other, missing
 
