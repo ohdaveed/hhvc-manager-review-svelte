@@ -983,6 +983,10 @@ _Table block: choose the header option first, then add a column per heading. Use
 
 _Report has no page-card block — each of these becomes a hyperlink inside the Body rich text, and the card’s own description is dropped._
 
+_“Report mold” — Report Content -> inline page link. The Card is mockup presentation; use a text link in Karl if Report has no page-card block._
+
+_“Find Citywide healthy housing services” — Report Content -> external text link. This keeps lead-service routing out of the HHVC-only content model._
+
 **Body — Heading 2:**
 
 Mold and lead hazards
@@ -995,13 +999,17 @@ Mold and lead hazards
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
 - "Report mold" → Internal link → “Report mold”
-- "Find Citywide healthy housing services" → External link
+- "Find Citywide healthy housing services" → External link → https://www.sf.gov/topics--healthy-housing-conditions
 
 ### Content — \`content\` [TYPE] — page not approved
 
 _Table block: choose the header option first, then add a column per heading. Use 2 or 3 columns — more forces horizontal scrolling on a phone — and note that text inside a table is not machine translated while the rest of sf.gov is._
 
 _Report has no page-card block — each of these becomes a hyperlink inside the Body rich text, and the card’s own description is dropped._
+
+_“Report rats or mice” — Report Content -> inline page link._
+
+_“Report cockroaches or other insects” — Report Content -> inline page link._
 
 **Body — Heading 2:**
 
@@ -1047,6 +1055,10 @@ Learn more about what conditions HHVC can inspect at [Find out if HHVC can inspe
 _Table block: choose the header option first, then add a column per heading. Use 2 or 3 columns — more forces horizontal scrolling on a phone — and note that text inside a table is not machine translated while the rest of sf.gov is._
 
 _Report has no page-card block — each of these becomes a hyperlink inside the Body rich text, and the card’s own description is dropped._
+
+_“Correct a violation and close your case” — Report Content -> inline page link._
+
+_“What happens after you report” — Report Content -> inline page link._
 
 **Body — Heading 2:**
 
@@ -3635,9 +3647,17 @@ You do not need a written guide to get help. Interpretation is available when yo
 
 ### Body — \`body\` [TYPE] — page not approved
 
+_Entry 7 — Not a document: in Karl this is an External link in a Resources block under the same language subheader, not a Document Picker upload. Children’s EHP SFDPH on YouTube; the retiring resource collection lists it._
+
+_Entry 8 — Not a document: in Karl this is an External link in a Resources block under the same language subheader, not a Document Picker upload. Children’s EHP SFDPH on YouTube; the retiring resource collection lists it._
+
 **Document section — Title:**
 
-Pest and mold guides
+Chinese (中文)
+
+**Resource section — Title:**
+
+Chinese (中文)
 
 **Entry 1 — Title:**
 
@@ -3646,6 +3666,10 @@ Tenant complaint form (PDF)
 **Entry 1 — Text:**
 
 For tenants. Tell your landlord in writing about bed bugs, cockroaches, rodents, or mold. One form in English, Spanish, Tagalog, and Chinese.
+
+**Entry 1 — Document to upload (Document Picker):**
+
+https://api.sf.gov/documents/23130/BBComplaintReportForm_g120G9V.pdf
 
 **Entry 2 — Title:**
 
@@ -3655,6 +3679,10 @@ Prepare your unit for bed bug treatment (PDF)
 
 For tenants. How to get your unit ready for bed bug treatment.
 
+**Entry 2 — Document to upload (Document Picker):**
+
+https://www.sf.gov/sites/default/files/2024-01/GuidelinesforUnitPreparation_chinese.pdf
+
 **Entry 3 — Title:**
 
 Bed bug guide for tenants (PDF)
@@ -3662,6 +3690,10 @@ Bed bug guide for tenants (PDF)
 **Entry 3 — Text:**
 
 For tenants. Learn about bed bugs and how to prevent them.
+
+**Entry 3 — Document to upload (Document Picker):**
+
+https://www.sf.gov/sites/default/files/2024-02/TenantsGuideChinese.pdf
 
 **Entry 4 — Title:**
 
@@ -3671,6 +3703,10 @@ Mosquito prevention flyer (PDF)
 
 How to stop mosquitoes from breeding at home and avoid bites.
 
+**Entry 4 — Document to upload (Document Picker):**
+
+https://www.sf.gov/sites/default/files/2024-01/mosqflyer_chinese.pdf
+
 **Entry 5 — Title:**
 
 Bed bug guide for hotel managers (PDF)
@@ -3678,6 +3714,10 @@ Bed bug guide for hotel managers (PDF)
 **Entry 5 — Text:**
 
 For residential hotel (SRO) managers. How to prevent and control bed bugs.
+
+**Entry 5 — Document to upload (Document Picker):**
+
+https://www.sf.gov/sites/default/files/2024-02/ManagersGuideChinese.pdf
 
 **Entry 6 — Title:**
 
@@ -3687,6 +3727,10 @@ Sample bed bug plan for owners (PDF)
 
 For owners and managers. Goes through each owner duty in the City's bed bug rules.
 
+**Entry 6 — Document to upload (Document Picker):**
+
+https://www.sf.gov/sites/default/files/2024-01/BBWrittenPlan_Chinese.pdf
+
 **Entry 7 — Title:**
 
 Video: keep roaches away
@@ -3694,6 +3738,10 @@ Video: keep roaches away
 **Entry 7 — Text:**
 
 5 easy steps to keep cockroaches out of your home.
+
+**Entry 7 — Link:**
+
+External link → https://www.youtube.com/watch?v=REimdNDUDrM
 
 **Entry 8 — Title:**
 
@@ -3703,11 +3751,15 @@ Video: keep mold out of your home
 
 A parent shows how airing out rooms and fixing leaks stops mold.
 
+**Entry 8 — Link:**
+
+External link → https://www.youtube.com/watch?v=Xri8N4EJdL4
+
 ### Body — \`body\` [TYPE] — page not approved
 
 **Document section — Title:**
 
-Tenant rights guides
+Gujarati (ગુજરાતી)
 
 **Entry 1 — Title:**
 
@@ -3717,6 +3769,10 @@ Bed bug guide for tenants (PDF)
 
 For tenants. Learn about bed bugs and how to prevent them.
 
+**Entry 1 — Document to upload (Document Picker):**
+
+https://www.sf.gov/sites/default/files/2024-02/TenantsGuideGujarati.pdf
+
 **Entry 2 — Title:**
 
 Bed bug guide for hotel managers (PDF)
@@ -3724,6 +3780,10 @@ Bed bug guide for hotel managers (PDF)
 **Entry 2 — Text:**
 
 For residential hotel (SRO) managers. How to prevent and control bed bugs.
+
+**Entry 2 — Document to upload (Document Picker):**
+
+https://www.sf.gov/sites/default/files/2024-02/ManagersGuideGujarati.pdf
 
 **Entry 3 — Title:**
 
@@ -3733,6 +3793,10 @@ Sample bed bug plan for owners (PDF)
 
 For owners and managers. Goes through each owner duty in the City's bed bug rules.
 
+**Entry 3 — Document to upload (Document Picker):**
+
+https://www.sf.gov/sites/default/files/2024-01/BBWrittenPlan_Gujarati.pdf
+
 **Entry 4 — Title:**
 
 Bed bug complaint response log (PDF)
@@ -3741,7 +3805,15 @@ Bed bug complaint response log (PDF)
 
 For hotel managers. Record each bed bug complaint and what you did about it.
 
+**Entry 4 — Document to upload (Document Picker):**
+
+https://www.sf.gov/sites/default/files/2024-01/BBComplaintResponseLog_Gujarati.pdf
+
 ### Body — \`body\` [TYPE] — page not approved
+
+**Document section — Title:**
+
+Hindi (हिन्दी)
 
 **Entry 1 — Title:**
 
@@ -3751,6 +3823,10 @@ Tenant complaint form (PDF)
 
 For tenants. Tell your landlord in writing about bed bugs, cockroaches, rodents, or mold.
 
+**Entry 1 — Document to upload (Document Picker):**
+
+https://www.sf.gov/sites/default/files/2024-01/BBComplaintReportForm_Hindi.pdf
+
 **Entry 2 — Title:**
 
 Bed bug guide for tenants (PDF)
@@ -3758,6 +3834,10 @@ Bed bug guide for tenants (PDF)
 **Entry 2 — Text:**
 
 For tenants. Learn about bed bugs and how to prevent them.
+
+**Entry 2 — Document to upload (Document Picker):**
+
+https://www.sf.gov/sites/default/files/2024-02/TenantsGuideHindi.pdf
 
 **Entry 3 — Title:**
 
@@ -3767,6 +3847,10 @@ Bed bug guide for hotel managers (PDF)
 
 For residential hotel (SRO) managers. How to prevent and control bed bugs.
 
+**Entry 3 — Document to upload (Document Picker):**
+
+https://www.sf.gov/sites/default/files/2024-02/ManagersGuideHindi.pdf
+
 **Entry 4 — Title:**
 
 Sample bed bug plan for owners (PDF)
@@ -3774,6 +3858,10 @@ Sample bed bug plan for owners (PDF)
 **Entry 4 — Text:**
 
 For owners and managers. Goes through each owner duty in the City's bed bug rules.
+
+**Entry 4 — Document to upload (Document Picker):**
+
+https://www.sf.gov/sites/default/files/2024-01/BBWrittenPlan_Hindi.pdf
 
 **Entry 5 — Title:**
 
@@ -3783,7 +3871,15 @@ Bed bug complaint response log (PDF)
 
 For hotel managers. Record each bed bug complaint and what you did about it.
 
+**Entry 5 — Document to upload (Document Picker):**
+
+https://www.sf.gov/sites/default/files/2024-01/BBComplaintResponseLog_Hindi.pdf
+
 ### Body — \`body\` [TYPE] — page not approved
+
+**Document section — Title:**
+
+Russian (Русский)
 
 **Entry 1 — Title:**
 
@@ -3793,7 +3889,23 @@ Mosquito prevention flyer (PDF)
 
 How to stop mosquitoes from breeding at home and avoid bites.
 
+**Entry 1 — Document to upload (Document Picker):**
+
+https://www.sf.gov/sites/default/files/2024-01/mosqflyer_russian.pdf
+
 ### Body — \`body\` [TYPE] — page not approved
+
+_Entry 2 — Not a document: in Karl this is an External link in a Resources block under the same language subheader, not a Document Picker upload. Children’s EHP SFDPH on YouTube; the retiring resource collection lists it._
+
+_Entry 3 — Not a document: in Karl this is an External link in a Resources block under the same language subheader, not a Document Picker upload. Children’s EHP SFDPH on YouTube; the retiring resource collection lists it._
+
+**Document section — Title:**
+
+Spanish (Español)
+
+**Resource section — Title:**
+
+Spanish (Español)
 
 **Entry 1 — Title:**
 
@@ -3802,6 +3914,10 @@ Tenant complaint form (PDF)
 **Entry 1 — Text:**
 
 For tenants. Tell your landlord in writing about bed bugs, cockroaches, rodents, or mold. One form in English, Spanish, Tagalog, and Chinese.
+
+**Entry 1 — Document to upload (Document Picker):**
+
+https://api.sf.gov/documents/23130/BBComplaintReportForm_g120G9V.pdf
 
 **Entry 2 — Title:**
 
@@ -3811,6 +3927,10 @@ Video: keep roaches away
 
 5 easy steps to keep cockroaches out of your home.
 
+**Entry 2 — Link:**
+
+External link → https://www.youtube.com/watch?v=Jw5TB3Kgoeo
+
 **Entry 3 — Title:**
 
 Video: keep mold out of your home
@@ -3819,7 +3939,15 @@ Video: keep mold out of your home
 
 A parent shows how airing out rooms and fixing leaks stops mold.
 
+**Entry 3 — Link:**
+
+External link → https://www.youtube.com/watch?v=o1TlLA6g7Xg
+
 ### Body — \`body\` [TYPE] — page not approved
+
+**Document section — Title:**
+
+Tagalog (Filipino)
 
 **Entry 1 — Title:**
 
@@ -3829,6 +3957,10 @@ Tenant complaint form (PDF)
 
 For tenants. Tell your landlord in writing about bed bugs, cockroaches, rodents, or mold. One form in English, Spanish, Tagalog, and Chinese.
 
+**Entry 1 — Document to upload (Document Picker):**
+
+https://api.sf.gov/documents/23130/BBComplaintReportForm_g120G9V.pdf
+
 **Entry 2 — Title:**
 
 Mosquito prevention flyer (PDF)
@@ -3836,6 +3968,10 @@ Mosquito prevention flyer (PDF)
 **Entry 2 — Text:**
 
 How to stop mosquitoes from breeding at home and avoid bites.
+
+**Entry 2 — Document to upload (Document Picker):**
+
+https://www.sf.gov/sites/default/files/2024-01/mosqflyer_tagalog.pdf
 
 ### Body — \`body\` [CHOOSE] — page not approved
 

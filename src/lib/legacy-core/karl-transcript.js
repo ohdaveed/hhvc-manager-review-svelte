@@ -825,17 +825,22 @@ function emitSection(context, panel, source, section, index) {
 		// the only thing the chooser allows.
 		entry.fields.push({ label: 'Body — Heading 2', value: String(heading.value || '') });
 		emitSectionProse(context, entry, section, index, { headingAlreadyEmitted: true });
-		for (const card of section.cards) {
-			entry.links.push({
-				label: card.title,
-				target: card.target || card.url || '#',
-				representation: linkRepresentation(card.target || card.url || '#', context.pages)
-			});
-		}
-		claim(context, `sections.${index}.cards`);
 		entry.notes.push(
 			'Report has no page-card block — each of these becomes a hyperlink inside the Body rich text, and the card’s own description is dropped.'
 		);
+		for (const card of section.cards) {
+			const target = card.target || card.url || '#';
+			// A card's URL is nowhere else in the transcript, unlike an inline link's,
+			// so an external one is printed (as emitAuthoredCards does).
+			const representation =
+				!card.target && card.url
+					? `External link → ${card.url}`
+					: linkRepresentation(target, context.pages);
+			entry.links.push({ label: card.title, target, representation });
+			// Report cards carry no Entry numbering, so the note names its link.
+			if (card.karl) entry.notes.push(`“${card.title}” — ${card.karl}`);
+		}
+		claim(context, `sections.${index}.cards`);
 		context.transcript.entries.push(entry);
 		return;
 	}
@@ -891,8 +896,15 @@ function emitAuthoredCards(context, panel, entry, section, scope, heading) {
 	const isDocument = (card) => itemised && !card.target && isDocumentUrl(card.url);
 	const isLink = (card) => Boolean(card.target || card.url) && !isDocument(card);
 	if (scope === 'cards' && heading) {
-		const kind = section.cards.some(isLink) ? 'Resource' : 'Document';
-		entry.fields.push({ label: `${kind} section — Title`, value: String(heading) });
+		// Karl keeps documents and links in separate blocks, so a section mixing
+		// them (languageGuides' PDFs beside its videos) is two sections under one
+		// heading. A section with neither, still placeholders, is a Document one.
+		const hasLinks = section.cards.some(isLink);
+		const kinds = hasLinks && !section.cards.some(isDocument) ? [] : ['Document'];
+		if (hasLinks) kinds.push('Resource');
+		for (const kind of kinds) {
+			entry.fields.push({ label: `${kind} section — Title`, value: String(heading) });
+		}
 	}
 	section.cards.forEach((card, cardIndex) => {
 		const prefix = `Entry ${cardIndex + 1}`;
