@@ -983,6 +983,10 @@ _Table block: choose the header option first, then add a column per heading. Use
 
 _Report has no page-card block — each of these becomes a hyperlink inside the Body rich text, and the card’s own description is dropped._
 
+_“Report mold” — Report Content -> inline page link. The Card is mockup presentation; use a text link in Karl if Report has no page-card block._
+
+_“Find Citywide healthy housing services” — Report Content -> external text link. This keeps lead-service routing out of the HHVC-only content model._
+
 **Body — Heading 2:**
 
 Mold and lead hazards
@@ -995,13 +999,17 @@ Mold and lead hazards
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
 - "Report mold" → Internal link → “Report mold”
-- "Find Citywide healthy housing services" → External link
+- "Find Citywide healthy housing services" → External link → https://www.sf.gov/topics--healthy-housing-conditions
 
 ### Content — \`content\` [TYPE] — page not approved
 
 _Table block: choose the header option first, then add a column per heading. Use 2 or 3 columns — more forces horizontal scrolling on a phone — and note that text inside a table is not machine translated while the rest of sf.gov is._
 
 _Report has no page-card block — each of these becomes a hyperlink inside the Body rich text, and the card’s own description is dropped._
+
+_“Report rats or mice” — Report Content -> inline page link._
+
+_“Report cockroaches or other insects” — Report Content -> inline page link._
 
 **Body — Heading 2:**
 
@@ -1047,6 +1055,10 @@ Learn more about what conditions HHVC can inspect at [Find out if HHVC can inspe
 _Table block: choose the header option first, then add a column per heading. Use 2 or 3 columns — more forces horizontal scrolling on a phone — and note that text inside a table is not machine translated while the rest of sf.gov is._
 
 _Report has no page-card block — each of these becomes a hyperlink inside the Body rich text, and the card’s own description is dropped._
+
+_“Correct a violation and close your case” — Report Content -> inline page link._
+
+_“What happens after you report” — Report Content -> inline page link._
 
 **Body — Heading 2:**
 
@@ -3663,6 +3675,10 @@ _Entry 7 — Not a document: in Karl this is an External link in a Resources blo
 
 _Entry 8 — Not a document: in Karl this is an External link in a Resources block under the same language subheader, not a Document Picker upload. Children’s EHP SFDPH on YouTube; the retiring resource collection lists it._
 
+**Document section — Title:**
+
+Chinese (中文)
+
 **Resource section — Title:**
 
 Chinese (中文)
@@ -3906,6 +3922,10 @@ https://www.sf.gov/sites/default/files/2024-01/mosqflyer_russian.pdf
 _Entry 2 — Not a document: in Karl this is an External link in a Resources block under the same language subheader, not a Document Picker upload. Children’s EHP SFDPH on YouTube; the retiring resource collection lists it._
 
 _Entry 3 — Not a document: in Karl this is an External link in a Resources block under the same language subheader, not a Document Picker upload. Children’s EHP SFDPH on YouTube; the retiring resource collection lists it._
+
+**Document section — Title:**
+
+Spanish (Español)
 
 **Resource section — Title:**
 

@@ -825,17 +825,22 @@ function emitSection(context, panel, source, section, index) {
 		// the only thing the chooser allows.
 		entry.fields.push({ label: 'Body — Heading 2', value: String(heading.value || '') });
 		emitSectionProse(context, entry, section, index, { headingAlreadyEmitted: true });
-		for (const card of section.cards) {
-			entry.links.push({
-				label: card.title,
-				target: card.target || card.url || '#',
-				representation: linkRepresentation(card.target || card.url || '#', context.pages)
-			});
-		}
-		claim(context, `sections.${index}.cards`);
 		entry.notes.push(
 			'Report has no page-card block — each of these becomes a hyperlink inside the Body rich text, and the card’s own description is dropped.'
 		);
+		for (const card of section.cards) {
+			const target = card.target || card.url || '#';
+			// A card's URL is nowhere else in the transcript, unlike an inline link's,
+			// so an external one is printed (as emitAuthoredCards does).
+			const representation =
+				!card.target && card.url
+					? `External link → ${card.url}`
+					: linkRepresentation(target, context.pages);
+			entry.links.push({ label: card.title, target, representation });
+			// Report cards carry no Entry numbering, so the note names its link.
+			if (card.karl) entry.notes.push(`“${card.title}” — ${card.karl}`);
+		}
+		claim(context, `sections.${index}.cards`);
 		context.transcript.entries.push(entry);
 		return;
 	}
@@ -856,7 +861,7 @@ function emitSection(context, panel, source, section, index) {
 	if (scope !== 'cards')
 		emitSectionProse(context, entry, section, index, { heading: heading.value });
 	if (scope !== 'prose' && section.cards && cardClass === 'authored') {
-		emitAuthoredCards(context, panel, entry, section, scope, heading.value);
+		emitAuthoredCards(context, panel, entry, section, index, scope, heading.value);
 		claim(context, `sections.${index}.cards`);
 	}
 	if (entry.fields.length || entry.links.length) context.transcript.entries.push(entry);
@@ -886,13 +891,20 @@ function isDocumentUrl(url) {
  * `inherits`/`title-only` branch does; without it, two card sections on one
  * page came out as two untitled Body blocks each numbered from Entry 1.
  */
-function emitAuthoredCards(context, panel, entry, section, scope, heading) {
+function emitAuthoredCards(context, panel, entry, section, index, scope, heading) {
 	const itemised = context.type === 'Resource Collection' && panel.rawName === 'body';
 	const isDocument = (card) => itemised && !card.target && isDocumentUrl(card.url);
 	const isLink = (card) => Boolean(card.target || card.url) && !isDocument(card);
 	if (scope === 'cards' && heading) {
-		const kind = section.cards.some(isLink) ? 'Resource' : 'Document';
-		entry.fields.push({ label: `${kind} section — Title`, value: String(heading) });
+		// Karl keeps documents and links in separate blocks, so a section mixing
+		// them (languageGuides' PDFs beside its videos) is two sections under one
+		// heading. A section with neither, still placeholders, is a Document one.
+		const hasLinks = section.cards.some(isLink);
+		const kinds = hasLinks && !section.cards.some(isDocument) ? [] : ['Document'];
+		if (hasLinks) kinds.push('Resource');
+		for (const kind of kinds) {
+			entry.fields.push({ label: `${kind} section — Title`, value: String(heading) });
+		}
 	}
 	section.cards.forEach((card, cardIndex) => {
 		const prefix = `Entry ${cardIndex + 1}`;
@@ -911,6 +923,13 @@ function emitAuthoredCards(context, panel, entry, section, scope, heading) {
 			entry.fields.push({ label: `${prefix} — Link`, value: representation });
 		} else if (target) {
 			entry.links.push({ label: card.title, target, representation });
+		} else if (itemised) {
+			// A Body entry IS its file or its link: Karl has no item that is only a
+			// title and text, so without either this entry cannot be built.
+			context.transcript.flags.push({
+				path: `sections.${index}.cards.${cardIndex}`,
+				reason: `${prefix} “${card.title}” has no file to upload or link to enter. Every Resource Collection Body entry is an uploaded document or a link, so supply one before building this entry.`
+			});
 		}
 		if (card.karl) entry.notes.push(`${prefix} — ${card.karl}`);
 	});

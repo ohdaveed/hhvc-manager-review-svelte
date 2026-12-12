@@ -34,3 +34,34 @@ describe('transcriptFor', () => {
 		expect(JSON.stringify(t.unmapped)).not.toContain('"id"');
 	});
 });
+
+describe('Resource Collection Body entries', () => {
+	type Card = { title: string; url?: string; target?: string };
+	type Section = { heading?: string; cards?: Card[] };
+	const guides = (pagesByKey as Record<string, { sections: Section[] }>).languageGuides;
+	const index = guides.sections.findIndex((s) => s.heading === 'Gujarati (ગુજરાતી)');
+	const withCard = (card: Card) => ({
+		...guides,
+		sections: guides.sections.map((s, i) =>
+			i === index ? { ...s, cards: [...(s.cards ?? []), card] } : s
+		)
+	});
+
+	it('flags an entry with no file or link, which Karl cannot build', () => {
+		const t = transcriptFor(withCard({ title: 'Untranslated guide' }), null);
+		const flag = (t.flags ?? []).find((f) => f.path === `sections.${index}.cards.4`);
+		expect(flag?.reason).toContain('“Untranslated guide” has no file to upload or link to enter');
+		expect(transcriptMarkdown(t)).toContain('## Flags — resolve before saving');
+	});
+
+	it('does not flag entries that carry a file or a link', () => {
+		const t = transcriptFor(guides, null);
+		expect((t.flags ?? []).filter((f) => f.path.startsWith(`sections.${index}.cards.`))).toEqual(
+			[]
+		);
+		const linked = transcriptFor(withCard({ title: 'Video', url: 'https://example.org/v' }), null);
+		expect(
+			(linked.flags ?? []).filter((f) => f.path.startsWith(`sections.${index}.cards.`))
+		).toEqual([]);
+	});
+});
