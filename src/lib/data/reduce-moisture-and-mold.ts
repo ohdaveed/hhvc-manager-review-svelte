@@ -122,12 +122,13 @@ export const reduceMoisture = {
 		},
 		{
 			heading: 'Learn more',
-			karl: "Maps to a seventh Title and text block: Title = this heading, Text = the paragraph plus the bulleted list below. Each bullet carries a Link-tool External link folded into this block's rich text — the verified Information schema has no external-URL card. UC ANR has no indoor-mold guide, so the mold link is EPA; the two UC IPM links cover damp-home pests.",
+			karl: 'Maps to a seventh Title and text block: Title = this heading, Text = the paragraph plus the bulleted list below. Each bullet carries a Link-tool External link folded into this block\'s rich text — the verified Information schema has no external-URL card. UC ANR has no indoor-mold guide, so the mold link is EPA; the two UC IPM links cover damp-home pests. The video joined on 2026-12-12 from the retiring resource collection, which titles it "Dealing with mold"; on YouTube it is "Make a healthy home for your child: It\'s possible" (Children\'s EHP SFDPH, 2016, 2:23; transcript checked: airing out 5 minutes a day, asking the landlord to fix leaks and the fan, weekly cleaning). Its Spanish and Chinese versions are on Guides in other languages.',
 			kind: 'placement',
 			paragraphs: [
 				'Damp homes also attract pests that need water to survive. These guides explain how to spot and prevent them.'
 			],
 			bullets: [
+				'[Video: Keep mold out of your home](https://www.youtube.com/watch?v=7A56JwN4cao). In this 2-minute SFDPH video, a parent shows how airing out rooms and fixing leaks stops mold.',
 				'[CDC: Mold](https://www.cdc.gov/mold-health/about/index.html). How mold affects health.',
 				'[EPA: A brief guide to mold, moisture, and your home](https://www.epa.gov/mold/brief-guide-mold-moisture-and-your-home)',
 				'[UC IPM: Cockroaches](https://ipm.ucanr.edu/home-and-landscape/cockroaches/). Leaks and damp areas give cockroaches water.',

@@ -2,11 +2,12 @@ export const languageGuides = {
 	slug: 'sf.gov/guides-in-other-languages',
 	type: 'Resource Collection',
 	title: 'Guides in other languages',
-	summary: 'Get pest, mold, and tenant rights guides in a language besides English.',
+	summary:
+		'Get bed bug and mosquito guides, pest videos, and the tenant complaint form in a language besides English.',
 	reading: 'Grade 6',
 	proposed: true,
 	editorNote:
-		'PROPOSED PAGE — not in the current 29. `design/HHVC Page Ideas.dc.html` observes that the three existing Resource Collections are organised by AUDIENCE, and proposes three organised by ARTIFACT — the downloads a person is sent to find after a phone call, which is the other way people arrive. THE LANGUAGE LIST IS ONE OF THE FOUR FLAGGED PLACEHOLDERS. The source plan names Spanish, Chinese, Filipino, Russian and Vietnamese; that list is carried below as a PROPOSAL and is not confirmed, so the summary deliberately says "languages other than English" rather than naming five. Which guides exist in which languages has to be checked before this page saves — publishing a language that has no document is worse than omitting it, because a reader travels to a dead end. The audience list was removed (2026-11-26): the introductory text already speaks to the reader, and Resource Collection has no things_to_know or intro panel to hold it.',
+		'PROPOSED PAGE — not in the current 29. `design/HHVC Page Ideas.dc.html` observes that the three existing Resource Collections are organised by AUDIENCE, and proposes three organised by ARTIFACT — the downloads a person is sent to find after a phone call, which is the other way people arrive. The language list was a flagged PLACEHOLDER until 2026-12-12, when the real translated files on the live resource collection replaced it: Chinese, Gujarati, Hindi, Russian, Spanish and Tagalog. The source plan’s proposed Vietnamese has no document, and Spanish exists only inside the four-language complaint form (the live collection says nine guides are "also available in Spanish" but links no Spanish file). The pest, mold and tenant rights placeholders were removed rather than filled: no translated rodent, mold or tenant-rights guide exists. The audience list was removed (2026-11-26): the introductory text already speaks to the reader, and Resource Collection has no things_to_know or intro panel to hold it.',
 	editorStatus: 'needs-review',
 	sections: [
 		{
@@ -15,42 +16,173 @@ export const languageGuides = {
 			karl: 'Maps to Introductory text. Kept short — Resource Collection puts its weight in the Body, and a long preamble pushes the documents below the fold.',
 			kind: 'body',
 			paragraphs: [
-				'These are the Healthy Housing guides that exist in languages other than English. If the guide you need is not here, call 311 and ask for an interpreter.'
+				'These are the Healthy Housing guides we have in languages other than English. If the guide you need is not here, call 311 and ask for an interpreter.'
 			]
 		},
 		{
-			heading: 'Pest and mold guides',
-			karl: 'Maps to the Body panel → Documents block. Each card becomes an uploaded document carrying its own title and text (the document title, description and publish date), so the card copy is authored here, not inherited; Karl renders those as a styled list. PLACEHOLDER ENTRIES — no document is attached and no language is confirmed.',
+			heading: 'Chinese (中文)',
+			karl: "Maps to the Body panel → Documents block, one Document section per language (Title = this heading). Each card is a document with its own title and text, so the copy is authored here. Filled on 2026-12-12 from the live resource collection (sf.gov/resource--2024--healthy-housing-and-vermin-information), which is to be retired: every translated file it links that still opens (16 of 18; the Building Manager's Guide in Chinese and Filipino return 404). The translated files sit under sf.gov/sites/default/files, not api.sf.gov/documents, so each needs uploading through the Document Picker. Before publishing: title and describe each document in its own language (the English titles here are for review), and ask HHVC for current versions. The dated ones are 2011 to 2015 PDFs, and none is accessible HTML, and the complaint form still prints the old 1390 Market St address.",
 			kind: 'body',
 			cardClass: 'authored',
 			cards: [
 				{
-					title: 'PLACEHOLDER: preventing rats and mice in the home',
-					text: 'Languages not confirmed.'
+					title: 'Tenant complaint form (PDF)',
+					text: 'For tenants. Tell your landlord in writing about bed bugs, cockroaches, rodents, or mold. One form in English, Spanish, Tagalog, and Chinese.',
+					url: 'https://api.sf.gov/documents/23130/BBComplaintReportForm_g120G9V.pdf'
 				},
 				{
-					title: 'PLACEHOLDER: bed bug preparation instructions',
-					text: 'Languages not confirmed.'
+					title: 'Prepare your unit for bed bug treatment (PDF)',
+					text: 'For tenants. How to get your unit ready for bed bug treatment.',
+					url: 'https://www.sf.gov/sites/default/files/2024-01/GuidelinesforUnitPreparation_chinese.pdf'
 				},
 				{
-					title: 'PLACEHOLDER: mold and moisture in rental housing',
-					text: 'Languages not confirmed.'
+					title: 'Bed bug guide for tenants (PDF)',
+					text: 'For tenants. Learn about bed bugs and how to prevent them.',
+					url: 'https://www.sf.gov/sites/default/files/2024-02/TenantsGuideChinese.pdf'
+				},
+				{
+					title: 'Mosquito prevention flyer (PDF)',
+					text: 'How to stop mosquitoes from breeding at home and avoid bites.',
+					url: 'https://www.sf.gov/sites/default/files/2024-01/mosqflyer_chinese.pdf'
+				},
+				{
+					title: 'Bed bug guide for hotel managers (PDF)',
+					text: 'For residential hotel (SRO) managers. How to prevent and control bed bugs.',
+					url: 'https://www.sf.gov/sites/default/files/2024-02/ManagersGuideChinese.pdf'
+				},
+				{
+					title: 'Sample bed bug plan for owners (PDF)',
+					text: "For owners and managers. Goes through each owner duty in the City's bed bug rules.",
+					url: 'https://www.sf.gov/sites/default/files/2024-01/BBWrittenPlan_Chinese.pdf'
+				},
+				{
+					title: 'Video: keep roaches away',
+					text: '5 easy steps to keep cockroaches out of your home.',
+					url: 'https://www.youtube.com/watch?v=REimdNDUDrM',
+					karl: 'Not a document: in Karl this is an External link in a Resources block under the same language subheader, not a Document Picker upload. Children’s EHP SFDPH on YouTube; the retiring resource collection lists it.'
+				},
+				{
+					title: 'Video: keep mold out of your home',
+					text: 'A parent shows how airing out rooms and fixing leaks stops mold.',
+					url: 'https://www.youtube.com/watch?v=Xri8N4EJdL4',
+					karl: 'Not a document: in Karl this is an External link in a Resources block under the same language subheader, not a Document Picker upload. Children’s EHP SFDPH on YouTube; the retiring resource collection lists it.'
 				}
 			]
 		},
 		{
-			heading: 'Tenant rights guides',
-			karl: 'Maps to the Body panel → Documents block, grouped under its own subheader. As above, each card is a document with its own title and text. Documents and links can be grouped under subheaders, which is what keeps the two families apart on one page.',
+			heading: 'Gujarati (ગુજરાતી)',
+			karl: 'Maps to the Body panel → Documents block, a Document section for this language. Same notes as the first language section.',
 			kind: 'body',
 			cardClass: 'authored',
 			cards: [
 				{
-					title: 'PLACEHOLDER: what to do when you report a housing condition',
-					text: 'Languages not confirmed.'
+					title: 'Bed bug guide for tenants (PDF)',
+					text: 'For tenants. Learn about bed bugs and how to prevent them.',
+					url: 'https://www.sf.gov/sites/default/files/2024-02/TenantsGuideGujarati.pdf'
 				},
 				{
-					title: 'PLACEHOLDER: what a Notice of Violation means for a tenant',
-					text: 'Languages not confirmed.'
+					title: 'Bed bug guide for hotel managers (PDF)',
+					text: 'For residential hotel (SRO) managers. How to prevent and control bed bugs.',
+					url: 'https://www.sf.gov/sites/default/files/2024-02/ManagersGuideGujarati.pdf'
+				},
+				{
+					title: 'Sample bed bug plan for owners (PDF)',
+					text: "For owners and managers. Goes through each owner duty in the City's bed bug rules.",
+					url: 'https://www.sf.gov/sites/default/files/2024-01/BBWrittenPlan_Gujarati.pdf'
+				},
+				{
+					title: 'Bed bug complaint response log (PDF)',
+					text: 'For hotel managers. Record each bed bug complaint and what you did about it.',
+					url: 'https://www.sf.gov/sites/default/files/2024-01/BBComplaintResponseLog_Gujarati.pdf'
+				}
+			]
+		},
+		{
+			heading: 'Hindi (हिन्दी)',
+			karl: 'Maps to the Body panel → Documents block, a Document section for this language. Same notes as the first language section.',
+			kind: 'body',
+			cardClass: 'authored',
+			cards: [
+				{
+					title: 'Tenant complaint form (PDF)',
+					text: 'For tenants. Tell your landlord in writing about bed bugs, cockroaches, rodents, or mold.',
+					url: 'https://www.sf.gov/sites/default/files/2024-01/BBComplaintReportForm_Hindi.pdf'
+				},
+				{
+					title: 'Bed bug guide for tenants (PDF)',
+					text: 'For tenants. Learn about bed bugs and how to prevent them.',
+					url: 'https://www.sf.gov/sites/default/files/2024-02/TenantsGuideHindi.pdf'
+				},
+				{
+					title: 'Bed bug guide for hotel managers (PDF)',
+					text: 'For residential hotel (SRO) managers. How to prevent and control bed bugs.',
+					url: 'https://www.sf.gov/sites/default/files/2024-02/ManagersGuideHindi.pdf'
+				},
+				{
+					title: 'Sample bed bug plan for owners (PDF)',
+					text: "For owners and managers. Goes through each owner duty in the City's bed bug rules.",
+					url: 'https://www.sf.gov/sites/default/files/2024-01/BBWrittenPlan_Hindi.pdf'
+				},
+				{
+					title: 'Bed bug complaint response log (PDF)',
+					text: 'For hotel managers. Record each bed bug complaint and what you did about it.',
+					url: 'https://www.sf.gov/sites/default/files/2024-01/BBComplaintResponseLog_Hindi.pdf'
+				}
+			]
+		},
+		{
+			heading: 'Russian (Русский)',
+			karl: 'Maps to the Body panel → Documents block, a Document section for this language. Same notes as the first language section.',
+			kind: 'body',
+			cardClass: 'authored',
+			cards: [
+				{
+					title: 'Mosquito prevention flyer (PDF)',
+					text: 'How to stop mosquitoes from breeding at home and avoid bites.',
+					url: 'https://www.sf.gov/sites/default/files/2024-01/mosqflyer_russian.pdf'
+				}
+			]
+		},
+		{
+			heading: 'Spanish (Español)',
+			karl: 'Maps to the Body panel → Documents block, a Document section for this language. Same notes as the first language section.',
+			kind: 'body',
+			cardClass: 'authored',
+			cards: [
+				{
+					title: 'Tenant complaint form (PDF)',
+					text: 'For tenants. Tell your landlord in writing about bed bugs, cockroaches, rodents, or mold. One form in English, Spanish, Tagalog, and Chinese.',
+					url: 'https://api.sf.gov/documents/23130/BBComplaintReportForm_g120G9V.pdf'
+				},
+				{
+					title: 'Video: keep roaches away',
+					text: '5 easy steps to keep cockroaches out of your home.',
+					url: 'https://www.youtube.com/watch?v=Jw5TB3Kgoeo',
+					karl: 'Not a document: in Karl this is an External link in a Resources block under the same language subheader, not a Document Picker upload. Children’s EHP SFDPH on YouTube; the retiring resource collection lists it.'
+				},
+				{
+					title: 'Video: keep mold out of your home',
+					text: 'A parent shows how airing out rooms and fixing leaks stops mold.',
+					url: 'https://www.youtube.com/watch?v=o1TlLA6g7Xg',
+					karl: 'Not a document: in Karl this is an External link in a Resources block under the same language subheader, not a Document Picker upload. Children’s EHP SFDPH on YouTube; the retiring resource collection lists it.'
+				}
+			]
+		},
+		{
+			heading: 'Tagalog (Filipino)',
+			karl: 'Maps to the Body panel → Documents block, a Document section for this language. Same notes as the first language section.',
+			kind: 'body',
+			cardClass: 'authored',
+			cards: [
+				{
+					title: 'Tenant complaint form (PDF)',
+					text: 'For tenants. Tell your landlord in writing about bed bugs, cockroaches, rodents, or mold. One form in English, Spanish, Tagalog, and Chinese.',
+					url: 'https://api.sf.gov/documents/23130/BBComplaintReportForm_g120G9V.pdf'
+				},
+				{
+					title: 'Mosquito prevention flyer (PDF)',
+					text: 'How to stop mosquitoes from breeding at home and avoid bites.',
+					url: 'https://www.sf.gov/sites/default/files/2024-01/mosqflyer_tagalog.pdf'
 				}
 			]
 		},
@@ -90,5 +222,6 @@ export const languageGuides = {
 		}
 	],
 	seoTitle: 'Guides in other languages | SF.gov',
-	metaDescription: 'Get pest, mold, and tenant rights guides in a language besides English.'
+	metaDescription:
+		'Bed bug and mosquito guides, pest videos, and the tenant complaint form in Chinese, Gujarati, Hindi, Russian, Spanish, and Tagalog.'
 };

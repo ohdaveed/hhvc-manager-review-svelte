@@ -734,13 +734,14 @@ Respond to pest reports
 These requirements come from Article 11 and the San Francisco Department of Public Health (SFDPH) Director's Rules and Regulations.
 
 - Investigate tenant pest reports within 72 hours of receiving them.
-- Keep a written log of every report or sign of vermin: rodents, fleas, flies, bedbugs, spiders, cockroaches, wasps, and mosquitoes. Give the log to your pest control operator. You can use the City's [complaint forms and log template](https://www.sf.gov/resource/2024/healthy-housing-and-pest-information).
+- Keep a written log of every report or sign of vermin: rodents, fleas, flies, bedbugs, spiders, cockroaches, wasps, and mosquitoes. Give the log to your pest control operator. Give tenants the City's [tenant complaint form](https://api.sf.gov/documents/23130/BBComplaintReportForm_g120G9V.pdf) so they can report problems in writing. For bed bugs, you can use its [complaint response log](https://api.sf.gov/documents/23133/BBComplaintResponseLog_Y07dW86.pdf).
 - Hire only licensed pest control operators (PCOs) to apply pesticides or trap rats. Never use unlicensed staff or over-the-counter treatments for significant infestations.
 - Give tenants written notice before pesticide application, including the product name, date, and safety information.
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "complaint forms and log template" → External link
+- "tenant complaint form" → External link
+- "complaint response log" → External link
 
 ### Information section — \`information_section\` [TYPE] — page not approved
 
@@ -1474,14 +1475,19 @@ What owners and managers need to do
 
 Owners have more to do for bed bugs than for other pests. The duties for every treatment, like notice before pesticides, are on [What to expect when your building is treated for pests](pestTreatmentInfo).
 
+The City's [sample bed bug plan (PDF)](https://api.sf.gov/documents/23125/BBWrittenPlan_i4cgcrO.pdf) goes through each owner duty in the bed bug rules. Fill it in to show how your building meets them.
+
 - **Give tenants sealable plastic bags** for clothing before and after it is washed.
 - **Share a list of free and low-cost help** for unit preparation and laundry.
 - **Arrange reasonable accommodations** for tenants with a documented disability, such as help preparing the room or a different treatment method.
 - **Keep monitoring for 4 weeks after the last treatment.** Use bed bug monitors, such as interceptor cups under the bed legs, to check that the bed bugs are gone.
+- **Tell a new tenant about past bed bugs if they ask.** Before they move in, give them the unit's bed bug history for the last 2 years in writing. Use the City's [bed bug disclosure form (DOCX)](https://api.sf.gov/documents/23711/OwnerDiscolsureForm_2.docx).
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
 - "What to expect when your building is treated for pests" → Internal link → “What to expect when your building is treated for pests”
+- "sample bed bug plan (PDF)" → External link
+- "bed bug disclosure form (DOCX)" → External link
 
 ### Information section — \`information_section\` [TYPE] — page not approved
 
@@ -1687,6 +1693,8 @@ Learn more about cockroaches
 
 These guides come from the University of California Statewide Integrated Pest Management Program (UC IPM) and SF Environment.
 
+You can also watch SFDPH's video, [5 easy steps to keep roaches away](https://www.youtube.com/watch?v=S-aJzCk-rNQ).
+
 - [UC IPM: Cockroaches](https://ipm.ucanr.edu/home-and-landscape/cockroaches/). How to identify the kind you have and control it.
 - [UC IPM: Understanding pesticides](https://ipm.ucanr.edu/home-and-landscape/understanding-pesticides/). How to read a label and lower your risk.
 - [SF Environment: How can I control insect pests in my house?](https://www.sfenvironment.org/how-can-i-control-insect-pests-my-house)
@@ -1695,6 +1703,7 @@ These guides come from the University of California Statewide Integrated Pest Ma
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
+- "5 easy steps to keep roaches away" → External link
 - "UC IPM: Cockroaches" → External link
 - "UC IPM: Understanding pesticides" → External link
 - "SF Environment: How can I control insect pests in my house?" → External link
@@ -3590,7 +3599,7 @@ Guides in other languages
 
 **Description:**
 
-Get pest, mold, and tenant rights guides in a language besides English.
+Get bed bug and mosquito guides, pest videos, and the tenant complaint form in a language besides English.
 
 ### Primary agency — \`primary_agency\` [FLAG] — page not approved
 
@@ -3604,7 +3613,7 @@ Find a guide in your language
 
 **Text:**
 
-These are the Healthy Housing guides that exist in languages other than English. If the guide you need is not here, call 311 and ask for an interpreter.
+These are the Healthy Housing guides we have in languages other than English. If the guide you need is not here, call 311 and ask for an interpreter.
 
 ### Introductory text — \`introductory_text\` [TYPE] — page not approved
 
@@ -3628,45 +3637,197 @@ You do not need a written guide to get help. Interpretation is available when yo
 
 **Entry 1 — Title:**
 
-PLACEHOLDER: preventing rats and mice in the home
+Tenant complaint form (PDF)
 
 **Entry 1 — Text:**
 
-Languages not confirmed.
+For tenants. Tell your landlord in writing about bed bugs, cockroaches, rodents, or mold. One form in English, Spanish, Tagalog, and Chinese.
 
 **Entry 2 — Title:**
 
-PLACEHOLDER: bed bug preparation instructions
+Prepare your unit for bed bug treatment (PDF)
 
 **Entry 2 — Text:**
 
-Languages not confirmed.
+For tenants. How to get your unit ready for bed bug treatment.
 
 **Entry 3 — Title:**
 
-PLACEHOLDER: mold and moisture in rental housing
+Bed bug guide for tenants (PDF)
 
 **Entry 3 — Text:**
 
-Languages not confirmed.
+For tenants. Learn about bed bugs and how to prevent them.
+
+**Entry 4 — Title:**
+
+Mosquito prevention flyer (PDF)
+
+**Entry 4 — Text:**
+
+How to stop mosquitoes from breeding at home and avoid bites.
+
+**Entry 5 — Title:**
+
+Bed bug guide for hotel managers (PDF)
+
+**Entry 5 — Text:**
+
+For residential hotel (SRO) managers. How to prevent and control bed bugs.
+
+**Entry 6 — Title:**
+
+Sample bed bug plan for owners (PDF)
+
+**Entry 6 — Text:**
+
+For owners and managers. Goes through each owner duty in the City's bed bug rules.
+
+**Entry 7 — Title:**
+
+Video: keep roaches away
+
+**Entry 7 — Text:**
+
+5 easy steps to keep cockroaches out of your home.
+
+**Entry 8 — Title:**
+
+Video: keep mold out of your home
+
+**Entry 8 — Text:**
+
+A parent shows how airing out rooms and fixing leaks stops mold.
 
 ### Body — \`body\` [TYPE] — page not approved
 
 **Entry 1 — Title:**
 
-PLACEHOLDER: what to do when you report a housing condition
+Bed bug guide for tenants (PDF)
 
 **Entry 1 — Text:**
 
-Languages not confirmed.
+For tenants. Learn about bed bugs and how to prevent them.
 
 **Entry 2 — Title:**
 
-PLACEHOLDER: what a Notice of Violation means for a tenant
+Bed bug guide for hotel managers (PDF)
 
 **Entry 2 — Text:**
 
-Languages not confirmed.
+For residential hotel (SRO) managers. How to prevent and control bed bugs.
+
+**Entry 3 — Title:**
+
+Sample bed bug plan for owners (PDF)
+
+**Entry 3 — Text:**
+
+For owners and managers. Goes through each owner duty in the City's bed bug rules.
+
+**Entry 4 — Title:**
+
+Bed bug complaint response log (PDF)
+
+**Entry 4 — Text:**
+
+For hotel managers. Record each bed bug complaint and what you did about it.
+
+### Body — \`body\` [TYPE] — page not approved
+
+**Entry 1 — Title:**
+
+Tenant complaint form (PDF)
+
+**Entry 1 — Text:**
+
+For tenants. Tell your landlord in writing about bed bugs, cockroaches, rodents, or mold.
+
+**Entry 2 — Title:**
+
+Bed bug guide for tenants (PDF)
+
+**Entry 2 — Text:**
+
+For tenants. Learn about bed bugs and how to prevent them.
+
+**Entry 3 — Title:**
+
+Bed bug guide for hotel managers (PDF)
+
+**Entry 3 — Text:**
+
+For residential hotel (SRO) managers. How to prevent and control bed bugs.
+
+**Entry 4 — Title:**
+
+Sample bed bug plan for owners (PDF)
+
+**Entry 4 — Text:**
+
+For owners and managers. Goes through each owner duty in the City's bed bug rules.
+
+**Entry 5 — Title:**
+
+Bed bug complaint response log (PDF)
+
+**Entry 5 — Text:**
+
+For hotel managers. Record each bed bug complaint and what you did about it.
+
+### Body — \`body\` [TYPE] — page not approved
+
+**Entry 1 — Title:**
+
+Mosquito prevention flyer (PDF)
+
+**Entry 1 — Text:**
+
+How to stop mosquitoes from breeding at home and avoid bites.
+
+### Body — \`body\` [TYPE] — page not approved
+
+**Entry 1 — Title:**
+
+Tenant complaint form (PDF)
+
+**Entry 1 — Text:**
+
+For tenants. Tell your landlord in writing about bed bugs, cockroaches, rodents, or mold. One form in English, Spanish, Tagalog, and Chinese.
+
+**Entry 2 — Title:**
+
+Video: keep roaches away
+
+**Entry 2 — Text:**
+
+5 easy steps to keep cockroaches out of your home.
+
+**Entry 3 — Title:**
+
+Video: keep mold out of your home
+
+**Entry 3 — Text:**
+
+A parent shows how airing out rooms and fixing leaks stops mold.
+
+### Body — \`body\` [TYPE] — page not approved
+
+**Entry 1 — Title:**
+
+Tenant complaint form (PDF)
+
+**Entry 1 — Text:**
+
+For tenants. Tell your landlord in writing about bed bugs, cockroaches, rodents, or mold. One form in English, Spanish, Tagalog, and Chinese.
+
+**Entry 2 — Title:**
+
+Mosquito prevention flyer (PDF)
+
+**Entry 2 — Text:**
+
+How to stop mosquitoes from breeding at home and avoid bites.
 
 ### Body — \`body\` [CHOOSE] — page not approved
 
@@ -3705,7 +3866,7 @@ Guides in other languages | SF.gov
 
 **Meta description (\`search_description\`):**
 
-Get pest, mold, and tenant rights guides in a language besides English.
+Bed bug and mosquito guides, pest videos, and the tenant complaint form in Chinese, Gujarati, Hindi, Russian, Spanish, and Tagalog.
 "
 `;
 
@@ -3974,10 +4135,41 @@ Mosquitoes can spread diseases such as West Nile virus. Reducing standing water 
 
 **Title:**
 
+Stop mosquitoes from breeding
+
+**Text:**
+
+Mosquitoes need only a few inches of still water to grow. They can go from egg to adult in as little as 4 days. Check your home and yard once a week.
+
+- **Empty containers:** Dump water from buckets, plant saucers, pet dishes, bird baths, toys, and wheelbarrows.
+- **Cover or store items outside:** Cover trash cans, dumpsters, boats, and tires. Turn over tarps that hold water.
+- **Keep water moving or treated:** Clean pools and spas. Treat ponds with approved products or mosquito fish.
+- **Fix places that flood:** Clear roof gutters. Dry out flooded crawl spaces, light wells, and basements. Cap open fence posts.
+- **Keep water out of storm drains:** Do not let water run off your property into the street.
+
+### Information section — \`information_section\` [TYPE] — page not approved
+
+**Title:**
+
+Avoid mosquito bites
+
+**Text:**
+
+Only female mosquitoes bite. They find you by your breath and body heat, and they bite most at dawn and dusk.
+
+- Use a mosquito repellent, such as one with DEET.
+- Stay indoors at dawn and dusk, or wear long sleeves and pants outside.
+- Keep screens on windows and doors, and seal gaps under doors.
+
+### Information section — \`information_section\` [TYPE] — page not approved
+
+**Title:**
+
 More mosquito resources
 
 **Text:**
 
+- [Mosquito prevention flyer](https://api.sf.gov/documents/52928/Mosquito_Flyer-_English.html). The SFDPH "Fight the Bite" flyer that inspectors hand out.
 - [SFMosquito.org](https://www.sfmosquito.org/) — program news, trap data, and West Nile tips.
 - [California West Nile virus info](https://www.westnile.ca.gov/) — State guide on West Nile risk and control.
 - [Report a dead bird to the State](https://westnile.ca.gov/report) — dead birds help track West Nile. Report them to the State.
@@ -3985,6 +4177,7 @@ More mosquito resources
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
+- "Mosquito prevention flyer" → External link
 - "SFMosquito.org" → External link
 - "California West Nile virus info" → External link
 - "Report a dead bird to the State" → External link
@@ -4570,6 +4763,8 @@ Conditions outside and in shared areas that attract pests
 
 **Text:**
 
+SFDPH's [Residential building owner-operator guidelines for vector control](https://api.sf.gov/documents/52936/R_Residential_Bldg_Owner-Operator_Guidelines_for_Vector_Control_2026_0SYmmSc.html) list every owner duty in one document.
+
 The legal requirements, including the 72-hour response, recordkeeping and licensed pest control, are on [Article 11 compliance for property owners](article11Compliance). Two more practices help keep pests out:
 
 - **Garbage management:** Provide enough rigid plastic or metal containers with tight-fitting lids. Keep the garbage area clean and serviced often enough that it never overflows.
@@ -4585,6 +4780,7 @@ See fees, violation response, and other Article 11 obligations on SF.gov.
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
+- "Residential building owner-operator guidelines for vector control" → External link
 - "Article 11 compliance for property owners" → Internal link → “Article 11 compliance for property owners”
 
 ### Information section — \`information_section\` [TYPE] — page not approved
@@ -6010,6 +6206,7 @@ Learn more
 
 Damp homes also attract pests that need water to survive. These guides explain how to spot and prevent them.
 
+- [Video: Keep mold out of your home](https://www.youtube.com/watch?v=7A56JwN4cao). In this 2-minute SFDPH video, a parent shows how airing out rooms and fixing leaks stops mold.
 - [CDC: Mold](https://www.cdc.gov/mold-health/about/index.html). How mold affects health.
 - [EPA: A brief guide to mold, moisture, and your home](https://www.epa.gov/mold/brief-guide-mold-moisture-and-your-home)
 - [UC IPM: Cockroaches](https://ipm.ucanr.edu/home-and-landscape/cockroaches/). Leaks and damp areas give cockroaches water.
@@ -6017,6 +6214,7 @@ Damp homes also attract pests that need water to survive. These guides explain h
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
+- "Video: Keep mold out of your home" → External link
 - "CDC: Mold" → External link
 - "EPA: A brief guide to mold, moisture, and your home" → External link
 - "UC IPM: Cockroaches" → External link
@@ -6235,6 +6433,7 @@ These guides come from the University of California Statewide Integrated Pest Ma
 - [UC IPM: House mouse](https://ipm.ucanr.edu/home-and-landscape/house-mouse/). How to keep mice out of buildings.
 - [CDC: How to clean up after rodents](https://www.cdc.gov/healthy-pets/rodent-control/clean-up.html). Step-by-step cleanup that keeps germs out of the air.
 - [SF Environment: Managing pest problems without toxics](https://www.sfenvironment.org/managing-pest-problems-without-toxics). Simple do and do not tips for rodents and other pests.
+- [SF Environment: Rats and mice fact sheet](https://api.sf.gov/documents/52927/Integrated_Pest_Management_Rats_and_Mice_PpPaT5q.html). How to tell rats from mice, signs to look for, and how to set traps.
 - [UC IPM: Recursos en español](https://ipm.ucanr.edu/IPMPROJECT/recursos-espanol.html). Guías sobre plagas en español.
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
@@ -6243,6 +6442,7 @@ These guides come from the University of California Statewide Integrated Pest Ma
 - "UC IPM: House mouse" → External link
 - "CDC: How to clean up after rodents" → External link
 - "SF Environment: Managing pest problems without toxics" → External link
+- "SF Environment: Rats and mice fact sheet" → External link
 - "UC IPM: Recursos en español" → External link
 
 ### Topics — \`topics\` [TYPE] — page not approved

@@ -297,6 +297,18 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
 		]
 	},
 	{
+		id: 'bed-bug-history-disclosure',
+		question:
+			"Must an owner give a prospective tenant the unit's bed bug history for the last 2 years, in writing, if they ask, and is SFDPH's disclosure form still the one to use?",
+		note: 'The bed bug education page says so, quoting the SFDPH disclosure form (api.sf.gov/documents/23711), which cites Health Code §§620-623 in force from December 14, 2012. Confirm against the current Health Code.',
+		fields: [
+			{
+				slug: 'sf.gov/bed-bugs-prevent-find-and-prepare-for-treatment',
+				path: 'sections.8.bullets.4'
+			}
+		]
+	},
+	{
 		id: 'mold-action-threshold',
 		question:
 			'Should a minimum mold area at which the City can act be published, and if so, what is it?',
