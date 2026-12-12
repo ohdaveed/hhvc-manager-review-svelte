@@ -161,7 +161,7 @@ export const healthyHousingTopic = {
 		},
 		{
 			heading: 'Guides and forms',
-			karl: 'Maps to a Resources block of External links. Carries every outside document and site the retired Healthy housing and pest resources collection linked, so the fold loses none of them. The api.sf.gov documents are Document Picker uploads in Karl; confirm the current file before publishing. Guides in other languages joined first on 2026-11-26 (page review), from Learn more.',
+			karl: 'Maps to a Resources block of External links. Carries every outside document and site the retired Healthy housing and pest resources collection linked, so the fold loses none of them. The api.sf.gov documents are Document Picker uploads in Karl; confirm the current file before publishing. Guides in other languages joined first on 2026-11-26 (page review), from Learn more. The indoor air and safer cleaning videos joined on 2026-12-12 from the retiring resource collection, which titles them "Improving indoor air quality" and "Identifying cleaning and disinfecting products". Both are SF Environment videos, not SFDPH: "San Francisco Healthy Homes: Simple Actions Make a Difference" (June 2020; chapters cover asthma, pests, mold, toxic cleaners and how to dispose of them) and "Safer Cleaning and Disinfection for a Healthy Home Presentation" (April 2021, 13:58; written during COVID-19, so confirm HHVC still wants it). They are External links, not Document Picker uploads.',
 			kind: 'body',
 			component: 'resources',
 			cardClass: 'inherits',
@@ -191,6 +191,16 @@ export const healthyHousingTopic = {
 					title: 'Watch a roach-prevention video',
 					url: 'https://www.youtube.com/watch?v=S-aJzCk-rNQ',
 					text: 'A 3-minute video with 5 daily steps to keep roaches away.'
+				},
+				{
+					title: 'Watch a video on healthier indoor air',
+					url: 'https://www.youtube.com/watch?v=1iZnnSlsYWw',
+					text: 'SF Environment shows simple ways to keep pests, mold, and harsh chemicals out of the air at home.'
+				},
+				{
+					title: 'Watch a video on safer cleaning products',
+					url: 'https://www.youtube.com/watch?v=i6qNpr8mURA',
+					text: 'A 14-minute SF Environment talk on how to choose safer cleaners and use disinfectants safely.'
 				},
 				{
 					title: 'UC IPM resources for homes and buildings',
