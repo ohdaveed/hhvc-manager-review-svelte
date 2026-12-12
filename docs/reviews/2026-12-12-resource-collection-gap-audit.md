@@ -16,7 +16,7 @@ The live page has 52 distinct links: 21 English documents, 18 translations, 8 vi
 | Owner tools and forms, missing | 4      | 4 more were linked on 2026-12-12 (see below)                   |
 | Guide, missing                 | 1      | Building Manager's Guide                                       |
 | Translations                   | 18     | 16 linked on 2026-12-12; 2 are dead links on the live page     |
-| Videos, missing                | 7 of 8 | Only the English roach video is linked                         |
+| Videos                         | 8      | 6 linked; indoor air and cleaning products are not             |
 | Other, missing                 | 2 of 5 | EPA asthma triggers; the Environmental Health fees report page |
 
 ## Linked in the mockup
@@ -79,12 +79,21 @@ All 16 that open are now on _Guides in other languages_ (2026-12-12), grouped by
 
 **Live-page defect:** nine entries say "Also available in Spanish", but the word "Spanish" is part of the English document's link. No Spanish file is linked anywhere on the page.
 
-## Videos, missing
+## Videos
 
-- Roach Prevention, Chinese and Spanish (belong on _Guides in other languages_)
-- Dealing with mold, English, Spanish and Chinese (English belongs on _Reduce moisture and mold_)
-- Improving indoor air quality
-- Identifying cleaning and disinfecting products
+Six of the eight are now linked, five of them added on 2026-12-12. All are on YouTube from Children's EHP SFDPH, SFDPH's Children's Environmental Health Program.
+
+| Video                                  | Mockup page                                                  |
+| -------------------------------------- | ------------------------------------------------------------ |
+| Roach prevention, English              | Topic; Control cockroaches without sprays (added 2026-12-12) |
+| Roach prevention, Chinese              | Guides in other languages (added 2026-12-12)                 |
+| Roach prevention, Spanish              | Guides in other languages (added 2026-12-12)                 |
+| Dealing with mold, English             | Reduce moisture and mold (added 2026-12-12)                  |
+| Dealing with mold, Spanish and Chinese | Guides in other languages (added 2026-12-12)                 |
+
+The live page calls the mold videos "Dealing with mold". On YouTube the English one is "Make a healthy home for your child: It's possible" (2016, 2:23). Its transcript confirms it is about mold: airing out rooms, getting leaks fixed, weekly cleaning.
+
+Still missing: _Improving indoor air quality_ and _Identifying cleaning and disinfecting products_.
 
 ## Other, missing
 

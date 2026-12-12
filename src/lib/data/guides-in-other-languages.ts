@@ -3,7 +3,7 @@ export const languageGuides = {
 	type: 'Resource Collection',
 	title: 'Guides in other languages',
 	summary:
-		'Get bed bug and mosquito guides and the tenant complaint form in a language besides English.',
+		'Get bed bug and mosquito guides, pest videos, and the tenant complaint form in a language besides English.',
 	reading: 'Grade 6',
 	proposed: true,
 	editorNote:
@@ -54,6 +54,18 @@ export const languageGuides = {
 					title: 'Sample bed bug plan for owners (PDF)',
 					text: "For owners and managers. Goes through each owner duty in the City's bed bug rules.",
 					url: 'https://www.sf.gov/sites/default/files/2024-01/BBWrittenPlan_Chinese.pdf'
+				},
+				{
+					title: 'Video: keep roaches away',
+					text: '5 easy steps to keep cockroaches out of your home.',
+					url: 'https://www.youtube.com/watch?v=REimdNDUDrM',
+					karl: 'Not a document: in Karl this is an External link in a Resources block under the same language subheader, not a Document Picker upload. Children’s EHP SFDPH on YouTube; the retiring resource collection lists it.'
+				},
+				{
+					title: 'Video: keep mold out of your home',
+					text: 'A parent shows how airing out rooms and fixing leaks stops mold.',
+					url: 'https://www.youtube.com/watch?v=Xri8N4EJdL4',
+					karl: 'Not a document: in Karl this is an External link in a Resources block under the same language subheader, not a Document Picker upload. Children’s EHP SFDPH on YouTube; the retiring resource collection lists it.'
 				}
 			]
 		},
@@ -141,6 +153,18 @@ export const languageGuides = {
 					title: 'Tenant complaint form (PDF)',
 					text: 'For tenants. Tell your landlord in writing about bed bugs, cockroaches, rodents, or mold. One form in English, Spanish, Tagalog, and Chinese.',
 					url: 'https://api.sf.gov/documents/23130/BBComplaintReportForm_g120G9V.pdf'
+				},
+				{
+					title: 'Video: keep roaches away',
+					text: '5 easy steps to keep cockroaches out of your home.',
+					url: 'https://www.youtube.com/watch?v=Jw5TB3Kgoeo',
+					karl: 'Not a document: in Karl this is an External link in a Resources block under the same language subheader, not a Document Picker upload. Children’s EHP SFDPH on YouTube; the retiring resource collection lists it.'
+				},
+				{
+					title: 'Video: keep mold out of your home',
+					text: 'A parent shows how airing out rooms and fixing leaks stops mold.',
+					url: 'https://www.youtube.com/watch?v=o1TlLA6g7Xg',
+					karl: 'Not a document: in Karl this is an External link in a Resources block under the same language subheader, not a Document Picker upload. Children’s EHP SFDPH on YouTube; the retiring resource collection lists it.'
 				}
 			]
 		},
@@ -199,5 +223,5 @@ export const languageGuides = {
 	],
 	seoTitle: 'Guides in other languages | SF.gov',
 	metaDescription:
-		'Bed bug and mosquito guides and the tenant complaint form in Chinese, Gujarati, Hindi, Russian, Spanish, and Tagalog.'
+		'Bed bug and mosquito guides, pest videos, and the tenant complaint form in Chinese, Gujarati, Hindi, Russian, Spanish, and Tagalog.'
 };

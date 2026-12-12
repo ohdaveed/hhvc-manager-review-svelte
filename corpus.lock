@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "corpusHash": "564fe4c238bb777b88bb46e65972b4a5cf35c4f10da8725cfb06cd13463a9f47",
+  "corpusHash": "9893e1073937cc7b418c9b0321287fa909496375e35d9f8df6bf51fd20302b7c",
   "pages": {
     "article-11-compliance-for-property-owners": {
       "contentHash": "80ce1bc524819020e5c25e0c9cf66f3f23530ddc590a19314f3eda095677a5c7",
@@ -236,7 +236,7 @@
       }
     },
     "get-rid-of-cockroaches-without-heavy-pesticides": {
-      "contentHash": "c3f2ae67ed7b47a59d5a754853e18f7566d8e1c254eef2d3dcecad30a30e2a9e",
+      "contentHash": "78de2306be431f9b5b6adc4d9998e01dba4f31a1dff7036159fc5ce9863b472e",
       "fieldHashes": {
         "sections.learn-more-about-cockroaches.bullets.0": "1866da90889078b450d4112ea996ed1ba39a2818cb1f4314f9adfe4c840ce675",
         "sections.learn-more-about-cockroaches.bullets.1": "4df619dea5de6fb3f103a921e049f7f4c94161de09a454e0dcd62d724987943d",
@@ -245,6 +245,7 @@
         "sections.learn-more-about-cockroaches.bullets.4": "acc5bfb32012975c435bb8b662f9dd5ba7833d57ef701d1eb8a8da379d05f69b",
         "sections.learn-more-about-cockroaches.heading": "d8119c2e9be79ee308a88310d40c03d554e220aa2c24854f15fbcf481714d427",
         "sections.learn-more-about-cockroaches.paragraphs.0": "1975640bc6cc264332b4bd3ad426eaf6937286850644a7bf8d7637f288df85b0",
+        "sections.learn-more-about-cockroaches.paragraphs.1": "52116924fccbd3a8040a33f1693792b1642057b94b1ae46097df123413d86b1b",
         "sections.related-pages.heading": "a3aae40a974e7f32803330a6f1d580ad7223dbb71dbf6b5c50bd5ed71cd2efbe",
         "sections.take-away-food-water-and-hiding-places.bullets.0": "2c0996da4e90b415b0cddf0238cd97900e76aebcbee8952dbcd5ef3336a3cff8",
         "sections.take-away-food-water-and-hiding-places.bullets.1": "ce559519a2c60850bebf4cbc2fe407a941950bd17a63a9376abcff97992c23ad",
@@ -288,7 +289,7 @@
       }
     },
     "guides-in-other-languages": {
-      "contentHash": "bab1da3c23c1913bf4c6f303149606c1eae45f7fb10b6e90335d734bd5282906",
+      "contentHash": "c4eaa1bae701afc3df0a907da4dab2f86158f40e17641a9121d7d6eedf60b8d8",
       "fieldHashes": {
         "sections.about-these-guides.heading": "c0250895ba06a83425c9cb68fe33281d157679b9873d9e2f23d6d85a805f2569",
         "sections.about-these-guides.paragraphs.0": "0e99e08f102785be843b107bb19f1024e502e745b1d0a750aadaf11bc09ec503",
@@ -304,7 +305,7 @@
         "sections.russian.heading": "d5161c36c0622496e288460eaf80b0474a507d7eac6e273a00fd6c5a6ab4f477",
         "sections.spanish-espa-ol.heading": "89ad6b1604c950a9fbdb831e504c1ca23d48144100d61275bf605dfbc2e6fa01",
         "sections.tagalog-filipino.heading": "fedb0498383cbc69bb0180f63b64a55b843d87164162ea97159079f0fba18c19",
-        "summary": "5202a0e22e54259ced942bb43f3a5b60cac1144344a2899203c95423abc231f9",
+        "summary": "85308787cc241fdeed6cf6551f56af816c02e3968a32cb2cb4bcb53107fc61a2",
         "title": "852809ab671ac844466a4b790e062944209a6c47979fa56d2153d1bec53cfabb"
       }
     },
@@ -724,7 +725,7 @@
       }
     },
     "reduce-moisture-and-mold-in-your-home": {
-      "contentHash": "a1f373e69277a807522429ef7f3e4130d344952a268cbf98768602b464cafab8",
+      "contentHash": "6977cd853b52abf0e0c221912a47ad09bf01e5c3140ef9afa69a2b507a2ef770",
       "fieldHashes": {
         "sections.check-your-humidity.heading": "176d73e25a9b61ef5f05eba77fc7558e452eb30aebdad4d371d301af8205196d",
         "sections.check-your-humidity.paragraphs.0": "86cbcb02153e8e73185506baf3a91d44a9184591ac37449ca3844b8417d3c4b2",
@@ -744,6 +745,7 @@
         "sections.keep-your-home-dry-every-day.bullets.3": "b076c7e3f5c6a8e8be854b7e96cb3321a8985ec6ee54906ac9673c9941fe491b",
         "sections.keep-your-home-dry-every-day.heading": "37b78fbe831b5828e617727e6c0a34f7a4ae75f3df176a1e6507cf87996ac2e4",
         "sections.keep-your-home-dry-every-day.paragraphs.0": "1f436e6c181a246c1449d3fa588b106a8204937f2fabcd5b94061832f41927e2",
+        "sections.learn-more.bullets.0~2": "f457b174030cd86086cdf5203aba19aa6b31b0dbe0f9d634efbcae6f9575c6fa",
         "sections.learn-more.bullets.0": "32aed36a7f4d83063c88897a39c961de3b9a039cb7e38c1e945ec982922ad107",
         "sections.learn-more.bullets.1": "8af827c988669da9524b8d5cdb5ab4bdafe0faf8774d63452f81bb24b48562a2",
         "sections.learn-more.bullets.2": "061ceefd40af46a04794c0735fdf576a424d14a9d06156dab51374c74b8025f9",

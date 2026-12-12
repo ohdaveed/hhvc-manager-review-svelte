@@ -105,10 +105,11 @@ export const cockroachesPrevention = {
 		},
 		{
 			heading: 'Learn more about cockroaches',
-			karl: 'Maps to a sixth Title and text block: Title = this heading, Text = the paragraph plus the bulleted list below. Each bullet carries a Link-tool External link folded into this block\'s rich text — the verified Information schema has no external-URL card, so links are kept inline rather than as cards. "UC IPM: What is integrated pest management?" was removed on 2026-11-26, leaving 5 links: it was the least specific, and this page explains the approach itself.',
+			karl: 'Maps to a sixth Title and text block: Title = this heading, Text = the paragraph plus the bulleted list below. Each bullet carries a Link-tool External link folded into this block\'s rich text — the verified Information schema has no external-URL card, so links are kept inline rather than as cards. "UC IPM: What is integrated pest management?" was removed on 2026-11-26, leaving 5 links: it was the least specific, and this page explains the approach itself. The SFDPH roach video (Children’s EHP SFDPH) joined on 2026-12-12 as a second paragraph, not a sixth bullet, to keep the list at 5; the Topic links the same video. Its Spanish and Chinese versions are on Guides in other languages.',
 			kind: 'placement',
 			paragraphs: [
-				'These guides come from the University of California Statewide Integrated Pest Management Program (UC IPM) and SF Environment.'
+				'These guides come from the University of California Statewide Integrated Pest Management Program (UC IPM) and SF Environment.',
+				"You can also watch SFDPH's video, [5 easy steps to keep roaches away](https://www.youtube.com/watch?v=S-aJzCk-rNQ)."
 			],
 			bullets: [
 				'[UC IPM: Cockroaches](https://ipm.ucanr.edu/home-and-landscape/cockroaches/). How to identify the kind you have and control it.',

@@ -1693,6 +1693,8 @@ Learn more about cockroaches
 
 These guides come from the University of California Statewide Integrated Pest Management Program (UC IPM) and SF Environment.
 
+You can also watch SFDPH's video, [5 easy steps to keep roaches away](https://www.youtube.com/watch?v=S-aJzCk-rNQ).
+
 - [UC IPM: Cockroaches](https://ipm.ucanr.edu/home-and-landscape/cockroaches/). How to identify the kind you have and control it.
 - [UC IPM: Understanding pesticides](https://ipm.ucanr.edu/home-and-landscape/understanding-pesticides/). How to read a label and lower your risk.
 - [SF Environment: How can I control insect pests in my house?](https://www.sfenvironment.org/how-can-i-control-insect-pests-my-house)
@@ -1701,6 +1703,7 @@ These guides come from the University of California Statewide Integrated Pest Ma
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
+- "5 easy steps to keep roaches away" → External link
 - "UC IPM: Cockroaches" → External link
 - "UC IPM: Understanding pesticides" → External link
 - "SF Environment: How can I control insect pests in my house?" → External link
@@ -3596,7 +3599,7 @@ Guides in other languages
 
 **Description:**
 
-Get bed bug and mosquito guides and the tenant complaint form in a language besides English.
+Get bed bug and mosquito guides, pest videos, and the tenant complaint form in a language besides English.
 
 ### Primary agency — \`primary_agency\` [FLAG] — page not approved
 
@@ -3679,6 +3682,22 @@ Sample bed bug plan for owners (PDF)
 **Entry 6 — Text:**
 
 For owners and managers. Goes through each owner duty in the City's bed bug rules.
+
+**Entry 7 — Title:**
+
+Video: keep roaches away
+
+**Entry 7 — Text:**
+
+5 easy steps to keep cockroaches out of your home.
+
+**Entry 8 — Title:**
+
+Video: keep mold out of your home
+
+**Entry 8 — Text:**
+
+A parent shows how airing out rooms and fixing leaks stops mold.
 
 ### Body — \`body\` [TYPE] — page not approved
 
@@ -3776,6 +3795,22 @@ Tenant complaint form (PDF)
 
 For tenants. Tell your landlord in writing about bed bugs, cockroaches, rodents, or mold. One form in English, Spanish, Tagalog, and Chinese.
 
+**Entry 2 — Title:**
+
+Video: keep roaches away
+
+**Entry 2 — Text:**
+
+5 easy steps to keep cockroaches out of your home.
+
+**Entry 3 — Title:**
+
+Video: keep mold out of your home
+
+**Entry 3 — Text:**
+
+A parent shows how airing out rooms and fixing leaks stops mold.
+
 ### Body — \`body\` [TYPE] — page not approved
 
 **Entry 1 — Title:**
@@ -3831,7 +3866,7 @@ Guides in other languages | SF.gov
 
 **Meta description (\`search_description\`):**
 
-Bed bug and mosquito guides and the tenant complaint form in Chinese, Gujarati, Hindi, Russian, Spanish, and Tagalog.
+Bed bug and mosquito guides, pest videos, and the tenant complaint form in Chinese, Gujarati, Hindi, Russian, Spanish, and Tagalog.
 "
 `;
 
@@ -6171,6 +6206,7 @@ Learn more
 
 Damp homes also attract pests that need water to survive. These guides explain how to spot and prevent them.
 
+- [Video: Keep mold out of your home](https://www.youtube.com/watch?v=7A56JwN4cao). In this 2-minute SFDPH video, a parent shows how airing out rooms and fixing leaks stops mold.
 - [CDC: Mold](https://www.cdc.gov/mold-health/about/index.html). How mold affects health.
 - [EPA: A brief guide to mold, moisture, and your home](https://www.epa.gov/mold/brief-guide-mold-moisture-and-your-home)
 - [UC IPM: Cockroaches](https://ipm.ucanr.edu/home-and-landscape/cockroaches/). Leaks and damp areas give cockroaches water.
@@ -6178,6 +6214,7 @@ Damp homes also attract pests that need water to survive. These guides explain h
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
+- "Video: Keep mold out of your home" → External link
 - "CDC: Mold" → External link
 - "EPA: A brief guide to mold, moisture, and your home" → External link
 - "UC IPM: Cockroaches" → External link
