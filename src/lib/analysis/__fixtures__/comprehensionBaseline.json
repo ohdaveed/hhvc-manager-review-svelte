@@ -15,12 +15,10 @@
 		"sf.gov/article-11-compliance-for-property-owners": 9,
 		"sf.gov/integrated-pest-management-for-property-owners-and-managers": 10,
 		"sf.gov/integrated-pest-management-education": 9,
-		"sf.gov/guides-in-other-languages": 8,
 		"sf.gov/rat-free-blocks": 7,
 		"sf.gov/healthy-housing-inspections-annual-summary": 14
 	},
 	"plainLanguageErrors": {
-		"sf.gov/article-11-compliance-for-property-owners": ["subheading-cadence"],
-		"sf.gov/guides-in-other-languages": ["heading-case"]
+		"sf.gov/article-11-compliance-for-property-owners": ["subheading-cadence"]
 	}
 }

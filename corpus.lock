@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "corpusHash": "0ae8b7b720626afdfcab5d8f4a72e0ee7e7a6ae535106883ad18be74643a419c",
+  "corpusHash": "564fe4c238bb777b88bb46e65972b4a5cf35c4f10da8725cfb06cd13463a9f47",
   "pages": {
     "article-11-compliance-for-property-owners": {
-      "contentHash": "13422f8e0ff7f53e68bb25edda101ceeb89342e37df5d99ddaf7dfb54d7adb08",
+      "contentHash": "80ce1bc524819020e5c25e0c9cf66f3f23530ddc590a19314f3eda095677a5c7",
       "fieldHashes": {
         "sections.contact-healthy-housing-and-vector-control.heading": "894fd5f4df753dfd3e6a91a16b05555a82f9340ef3a31198ed566d93ed7505c2",
         "sections.contact-healthy-housing-and-vector-control.paragraphs.0": "828a6f144909c96956f4ccc9dfad64ba06b8b178b0cbf5e179c2f8f32f36d8a7",
@@ -38,7 +38,7 @@
         "sections.what-article-11-requires.heading": "13730549ea9f23737828819a2a1d3a454e04a41ae9d37b1877e06e15548029ce",
         "sections.what-article-11-requires.paragraphs.0": "1b0e7aa0994a23a46bae5f4393a91061c24aea83db7a6e2413746a6a3fa76c09",
         "sections.what-you-re-required-to-do.bullets.0": "0c6762557dc40e3fd8e34ffd0e5e8181622595703e623066aaff94f67f58e603",
-        "sections.what-you-re-required-to-do.bullets.1": "696be9df9fb92bdba33e0f0f2a8a19a6f52ae7f8e9340a0c3a24a1fc5cb233c3",
+        "sections.what-you-re-required-to-do.bullets.1": "0ead0f031331e6d40b807ab4b266f70ac5a25cd204cdb66d6604137f2993d6a3",
         "sections.what-you-re-required-to-do.bullets.2": "31e53cfed07a5db2046254cea90d3ea986af707c78542785ded5536f32517e95",
         "sections.what-you-re-required-to-do.bullets.3": "d2f9986df24ba2438b864ea83963562f8ab278fd224a1869fa7b700f56b05354",
         "sections.what-you-re-required-to-do.heading": "e51d88d770b1a85bf17aed4f9fcf1d00de25ba0c2a275444f59fdc7e3dbb10ca",
@@ -50,7 +50,7 @@
       }
     },
     "bed-bugs-prevent-find-and-prepare-for-treatment": {
-      "contentHash": "8ef7a9f78370984ed5303747007044d9b0c36707464f3362a5bde01da99dcab2",
+      "contentHash": "2db241521882e5cb57b4e9de88b78039c2c90c88c16e45503aa91f25e7150f11",
       "fieldHashes": {
         "sections.check-for-bed-bugs.bullets.0": "d44bd88de28668418bb15ed6a197fde5c64af320f1ced1a98a0821c8470ea84a",
         "sections.check-for-bed-bugs.bullets.1": "4ab10d6d5a0ec5bf846e4bc8349194f960760ba1d35f80cb471d57e42e2357ab",
@@ -97,8 +97,10 @@
         "sections.what-owners-and-managers-need-to-do.bullets.1": "c6a6dd0bc96bd8591827e83c29aade5f5e028f22f9f250b45b555c1db10c0b76",
         "sections.what-owners-and-managers-need-to-do.bullets.2": "bd936ebbdf5d9757ab0b2e2088cb92e7ec8ce39d089bccbca2c2c7ea9384f110",
         "sections.what-owners-and-managers-need-to-do.bullets.3": "b392cc58ddb77c9a744a04ae59f5585533ebdd803f52437330319422558ac28a",
+        "sections.what-owners-and-managers-need-to-do.bullets.2~2": "fd00a3736f16f1e397012045d32c3d285e01b335a6d06b0419a576f7c37fe2c2",
         "sections.what-owners-and-managers-need-to-do.heading": "e8b569092f996e83031d028f1538f45d323bd19c626dadc19550ed7499f17dde",
         "sections.what-owners-and-managers-need-to-do.paragraphs.0": "7f68ba28e81f5f1bdccf1ecd42782753dcfffd6272cf33c74f678dce5ebd48ad",
+        "sections.what-owners-and-managers-need-to-do.paragraphs.1": "1793856f2c6fbb2e838fc34327f3abc5c50556a8b26e67378eefdad4a54f1773",
         "sections.what-tenants-need-to-do-before-treatment.bullets.0": "9ab611773e763c987dd9617d2d0e66232315d0639bec98f84601586c8cf8c0ea",
         "sections.what-tenants-need-to-do-before-treatment.bullets.1": "522caabdb02a4ea117373a85d35f6588fa40b36bfaff7645238d738c7c0fbc45",
         "sections.what-tenants-need-to-do-before-treatment.bullets.2": "c295bb25af4ce27fad8808c0d7ee99dab70f8074ebd890d23b7a11983e386cc8",
@@ -286,19 +288,23 @@
       }
     },
     "guides-in-other-languages": {
-      "contentHash": "39ccfe21d0c68c22db57e31d271e7bbc093837e127693af09aaacf8e341c6f81",
+      "contentHash": "bab1da3c23c1913bf4c6f303149606c1eae45f7fb10b6e90335d734bd5282906",
       "fieldHashes": {
         "sections.about-these-guides.heading": "c0250895ba06a83425c9cb68fe33281d157679b9873d9e2f23d6d85a805f2569",
-        "sections.about-these-guides.paragraphs.0": "2768b24ba0808516598baf66ea8cac10fa30f6e654cbbb243d0a6647a5e6b35a",
+        "sections.about-these-guides.paragraphs.0": "0e99e08f102785be843b107bb19f1024e502e745b1d0a750aadaf11bc09ec503",
+        "sections.chinese.heading": "edfce42f2fedb1bf63c119deb9418f85f9d19bdb2df230cc923bcbbbda584633",
         "sections.getting-help-in-your-language.bullets.0": "3e5f43b73798f6a686564094af17ae82a9eaa4f63d9118dd83a5d0b2ec9ffec9",
         "sections.getting-help-in-your-language.bullets.1": "659f99a9cf376dc8f47bbefdadcf3406362f19c2518a2c42766562c5d3fdb9a4",
         "sections.getting-help-in-your-language.bullets.2": "81d65eef6f25855d5cb58a295dec6de2992e44622225325d2dd2cafe97aa62eb",
         "sections.getting-help-in-your-language.heading": "945fc0b0b0a1e176682e1f5f5e77deaa13c26d629f3f5ff8e4d2406f8be7f839",
         "sections.getting-help-in-your-language.paragraphs.0": "8f3d20402d8d43eb7384057759da48f3066068e01c920930cfa44b5e8430fef8",
-        "sections.pest-and-mold-guides.heading": "b29c289ccfe4d10a30032e67cafdd7f99d46e3b8465b94e930b8b0e86cca86b0",
+        "sections.gujarati.heading": "301f10e2d743716f83644353989da704883dfe908b83cff3547a86bea0cf5ed8",
+        "sections.hindi.heading": "6d6d1adcfe531ef6c3384f1c4421834c83df8ef64ff300c92542e4d71299c826",
         "sections.related-pages.heading": "a3aae40a974e7f32803330a6f1d580ad7223dbb71dbf6b5c50bd5ed71cd2efbe",
-        "sections.tenant-rights-guides.heading": "e2161c0186fa3cebef44fb12eeac2a81ae56d128a890d5bfacc73d835751c9d2",
-        "summary": "a5d384d36a8b1b05a24e49b8e2c85d37e34f949852e95ee024f527ab823e359b",
+        "sections.russian.heading": "d5161c36c0622496e288460eaf80b0474a507d7eac6e273a00fd6c5a6ab4f477",
+        "sections.spanish-espa-ol.heading": "89ad6b1604c950a9fbdb831e504c1ca23d48144100d61275bf605dfbc2e6fa01",
+        "sections.tagalog-filipino.heading": "fedb0498383cbc69bb0180f63b64a55b843d87164162ea97159079f0fba18c19",
+        "summary": "5202a0e22e54259ced942bb43f3a5b60cac1144344a2899203c95423abc231f9",
         "title": "852809ab671ac844466a4b790e062944209a6c47979fa56d2153d1bec53cfabb"
       }
     },

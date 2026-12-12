@@ -10,12 +10,12 @@ The live page has 52 distinct links: 21 English documents, 18 translations, 8 vi
 
 | Status                         | Count  | Notes                                                          |
 | ------------------------------ | ------ | -------------------------------------------------------------- |
-| Linked in the mockup           | 6      | 3 of them added on 2026-12-12                                  |
+| Linked in the mockup           | 10     | 7 of them added on 2026-12-12                                  |
 | Superseded, no link needed     | 2      | A newer version is linked                                      |
 | Content absorbed, not linked   | 4      | Pages cite them as sources; no reader-facing link              |
-| Owner tools and forms, missing | 8      | No page and no link anywhere                                   |
+| Owner tools and forms, missing | 4      | 4 more were linked on 2026-12-12 (see below)                   |
 | Guide, missing                 | 1      | Building Manager's Guide                                       |
-| Translations, missing          | 18     | **Guides in other languages** is still all PLACEHOLDER         |
+| Translations                   | 18     | 16 linked on 2026-12-12; 2 are dead links on the live page     |
 | Videos, missing                | 7 of 8 | Only the English roach video is linked                         |
 | Other, missing                 | 2 of 5 | EPA asthma triggers; the Environmental Health fees report page |
 
@@ -29,6 +29,10 @@ The live page has 52 distinct links: 21 English documents, 18 translations, 8 vi
 | Mosquito Flyer, English (52928, HTML)                           | Mosquito Control Program (added 2026-12-12, content converted into two sections) |
 | Tenant guidelines for unit preparation (23140, PDF)             | Topic                                                                            |
 | Pest Control Reporting Form (23712, XLS)                        | Topic                                                                            |
+| Tenant complaint form, four languages (23130, PDF)              | Article 11 compliance; Guides in other languages (added 2026-12-12)              |
+| Bed bug complaint response log (23133, PDF)                     | Article 11 compliance, for bed bugs only (added 2026-12-12)                      |
+| Bed bug written plan (23125, PDF)                               | Bed bugs: prevent and prepare (added 2026-12-12)                                 |
+| Bed bug disclosure to prospective tenants (23711, DOCX)         | Bed bugs: prevent and prepare (added 2026-12-12)                                 |
 
 ## Superseded
 
@@ -49,20 +53,18 @@ The live page has 52 distinct links: 21 English documents, 18 translations, 8 vi
 
 These are templates and forms, so they stay documents rather than becoming pages. Today nothing in the mockup links them, and once the collection retires nothing on sf.gov will either.
 
-- Bed bug written plan (23125)
-- Bed bug complaint response log (23133)
-- Tenant complaint form, English/Spanish/Tagalog/Chinese (23130)
 - Bed bug disposal label (23692)
-- Bed bug unit treatment disclosure to prospective tenants (23711, DOCX)
 - Pest Control Reporting Instructions (23713). The form it explains is linked from the Topic.
 - Employee training for bed bugs (23139)
 - SRO Hotel Managers Bed Bugs Control Guidelines (23589)
 
-**Broken by the retirement:** _Article 11 compliance_ links its "complaint forms and log template" to `sf.gov/resource/2024/healthy-housing-and-pest-information`, which redirects to this collection today. After the collection redirects to the Topic, that link lands on a page with neither. It should point at 23133 and 23130 directly.
+**Fixed 2026-12-12:** _Article 11 compliance_ linked its "complaint forms and log template" through this collection, so the link would have landed on the Topic after the retirement. It now links the tenant complaint form (23130) and, for bed bugs, the response log (23133). The log is laid out for hotels and covers bed bugs only, so no general vermin log template exists. The complaint form still prints the old 1390 Market St address; ask HHVC for an updated file.
 
-## Translations, missing
+## Translations
 
-_Guides in other languages_ has five PLACEHOLDER cards. The live collection already holds 18 translated files:
+All 16 that open are now on _Guides in other languages_ (2026-12-12), grouped by language, replacing its five PLACEHOLDER cards. The four-language tenant complaint form is listed under Chinese, Spanish and Tagalog too.
+
+**Dead on the live page:** the Building Manager's Guide in Chinese and in Filipino both return 404.
 
 | Document                       | Languages on the live page |
 | ------------------------------ | -------------------------- |

@@ -734,13 +734,14 @@ Respond to pest reports
 These requirements come from Article 11 and the San Francisco Department of Public Health (SFDPH) Director's Rules and Regulations.
 
 - Investigate tenant pest reports within 72 hours of receiving them.
-- Keep a written log of every report or sign of vermin: rodents, fleas, flies, bedbugs, spiders, cockroaches, wasps, and mosquitoes. Give the log to your pest control operator. You can use the City's [complaint forms and log template](https://www.sf.gov/resource/2024/healthy-housing-and-pest-information).
+- Keep a written log of every report or sign of vermin: rodents, fleas, flies, bedbugs, spiders, cockroaches, wasps, and mosquitoes. Give the log to your pest control operator. Give tenants the City's [tenant complaint form](https://api.sf.gov/documents/23130/BBComplaintReportForm_g120G9V.pdf) so they can report problems in writing. For bed bugs, you can use its [complaint response log](https://api.sf.gov/documents/23133/BBComplaintResponseLog_Y07dW86.pdf).
 - Hire only licensed pest control operators (PCOs) to apply pesticides or trap rats. Never use unlicensed staff or over-the-counter treatments for significant infestations.
 - Give tenants written notice before pesticide application, including the product name, date, and safety information.
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "complaint forms and log template" → External link
+- "tenant complaint form" → External link
+- "complaint response log" → External link
 
 ### Information section — \`information_section\` [TYPE] — page not approved
 
@@ -1474,14 +1475,19 @@ What owners and managers need to do
 
 Owners have more to do for bed bugs than for other pests. The duties for every treatment, like notice before pesticides, are on [What to expect when your building is treated for pests](pestTreatmentInfo).
 
+The City's [sample bed bug plan (PDF)](https://api.sf.gov/documents/23125/BBWrittenPlan_i4cgcrO.pdf) goes through each owner duty in the bed bug rules. Fill it in to show how your building meets them.
+
 - **Give tenants sealable plastic bags** for clothing before and after it is washed.
 - **Share a list of free and low-cost help** for unit preparation and laundry.
 - **Arrange reasonable accommodations** for tenants with a documented disability, such as help preparing the room or a different treatment method.
 - **Keep monitoring for 4 weeks after the last treatment.** Use bed bug monitors, such as interceptor cups under the bed legs, to check that the bed bugs are gone.
+- **Tell a new tenant about past bed bugs if they ask.** Before they move in, give them the unit's bed bug history for the last 2 years in writing. Use the City's [bed bug disclosure form (DOCX)](https://api.sf.gov/documents/23711/OwnerDiscolsureForm_2.docx).
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
 - "What to expect when your building is treated for pests" → Internal link → “What to expect when your building is treated for pests”
+- "sample bed bug plan (PDF)" → External link
+- "bed bug disclosure form (DOCX)" → External link
 
 ### Information section — \`information_section\` [TYPE] — page not approved
 
@@ -3590,7 +3596,7 @@ Guides in other languages
 
 **Description:**
 
-Get pest, mold, and tenant rights guides in a language besides English.
+Get bed bug and mosquito guides and the tenant complaint form in a language besides English.
 
 ### Primary agency — \`primary_agency\` [FLAG] — page not approved
 
@@ -3604,7 +3610,7 @@ Find a guide in your language
 
 **Text:**
 
-These are the Healthy Housing guides that exist in languages other than English. If the guide you need is not here, call 311 and ask for an interpreter.
+These are the Healthy Housing guides we have in languages other than English. If the guide you need is not here, call 311 and ask for an interpreter.
 
 ### Introductory text — \`introductory_text\` [TYPE] — page not approved
 
@@ -3628,45 +3634,165 @@ You do not need a written guide to get help. Interpretation is available when yo
 
 **Entry 1 — Title:**
 
-PLACEHOLDER: preventing rats and mice in the home
+Tenant complaint form (PDF)
 
 **Entry 1 — Text:**
 
-Languages not confirmed.
+For tenants. Tell your landlord in writing about bed bugs, cockroaches, rodents, or mold. One form in English, Spanish, Tagalog, and Chinese.
 
 **Entry 2 — Title:**
 
-PLACEHOLDER: bed bug preparation instructions
+Prepare your unit for bed bug treatment (PDF)
 
 **Entry 2 — Text:**
 
-Languages not confirmed.
+For tenants. How to get your unit ready for bed bug treatment.
 
 **Entry 3 — Title:**
 
-PLACEHOLDER: mold and moisture in rental housing
+Bed bug guide for tenants (PDF)
 
 **Entry 3 — Text:**
 
-Languages not confirmed.
+For tenants. Learn about bed bugs and how to prevent them.
+
+**Entry 4 — Title:**
+
+Mosquito prevention flyer (PDF)
+
+**Entry 4 — Text:**
+
+How to stop mosquitoes from breeding at home and avoid bites.
+
+**Entry 5 — Title:**
+
+Bed bug guide for hotel managers (PDF)
+
+**Entry 5 — Text:**
+
+For residential hotel (SRO) managers. How to prevent and control bed bugs.
+
+**Entry 6 — Title:**
+
+Sample bed bug plan for owners (PDF)
+
+**Entry 6 — Text:**
+
+For owners and managers. Goes through each owner duty in the City's bed bug rules.
 
 ### Body — \`body\` [TYPE] — page not approved
 
 **Entry 1 — Title:**
 
-PLACEHOLDER: what to do when you report a housing condition
+Bed bug guide for tenants (PDF)
 
 **Entry 1 — Text:**
 
-Languages not confirmed.
+For tenants. Learn about bed bugs and how to prevent them.
 
 **Entry 2 — Title:**
 
-PLACEHOLDER: what a Notice of Violation means for a tenant
+Bed bug guide for hotel managers (PDF)
 
 **Entry 2 — Text:**
 
-Languages not confirmed.
+For residential hotel (SRO) managers. How to prevent and control bed bugs.
+
+**Entry 3 — Title:**
+
+Sample bed bug plan for owners (PDF)
+
+**Entry 3 — Text:**
+
+For owners and managers. Goes through each owner duty in the City's bed bug rules.
+
+**Entry 4 — Title:**
+
+Bed bug complaint response log (PDF)
+
+**Entry 4 — Text:**
+
+For hotel managers. Record each bed bug complaint and what you did about it.
+
+### Body — \`body\` [TYPE] — page not approved
+
+**Entry 1 — Title:**
+
+Tenant complaint form (PDF)
+
+**Entry 1 — Text:**
+
+For tenants. Tell your landlord in writing about bed bugs, cockroaches, rodents, or mold.
+
+**Entry 2 — Title:**
+
+Bed bug guide for tenants (PDF)
+
+**Entry 2 — Text:**
+
+For tenants. Learn about bed bugs and how to prevent them.
+
+**Entry 3 — Title:**
+
+Bed bug guide for hotel managers (PDF)
+
+**Entry 3 — Text:**
+
+For residential hotel (SRO) managers. How to prevent and control bed bugs.
+
+**Entry 4 — Title:**
+
+Sample bed bug plan for owners (PDF)
+
+**Entry 4 — Text:**
+
+For owners and managers. Goes through each owner duty in the City's bed bug rules.
+
+**Entry 5 — Title:**
+
+Bed bug complaint response log (PDF)
+
+**Entry 5 — Text:**
+
+For hotel managers. Record each bed bug complaint and what you did about it.
+
+### Body — \`body\` [TYPE] — page not approved
+
+**Entry 1 — Title:**
+
+Mosquito prevention flyer (PDF)
+
+**Entry 1 — Text:**
+
+How to stop mosquitoes from breeding at home and avoid bites.
+
+### Body — \`body\` [TYPE] — page not approved
+
+**Entry 1 — Title:**
+
+Tenant complaint form (PDF)
+
+**Entry 1 — Text:**
+
+For tenants. Tell your landlord in writing about bed bugs, cockroaches, rodents, or mold. One form in English, Spanish, Tagalog, and Chinese.
+
+### Body — \`body\` [TYPE] — page not approved
+
+**Entry 1 — Title:**
+
+Tenant complaint form (PDF)
+
+**Entry 1 — Text:**
+
+For tenants. Tell your landlord in writing about bed bugs, cockroaches, rodents, or mold. One form in English, Spanish, Tagalog, and Chinese.
+
+**Entry 2 — Title:**
+
+Mosquito prevention flyer (PDF)
+
+**Entry 2 — Text:**
+
+How to stop mosquitoes from breeding at home and avoid bites.
 
 ### Body — \`body\` [CHOOSE] — page not approved
 
@@ -3705,7 +3831,7 @@ Guides in other languages | SF.gov
 
 **Meta description (\`search_description\`):**
 
-Get pest, mold, and tenant rights guides in a language besides English.
+Bed bug and mosquito guides and the tenant complaint form in Chinese, Gujarati, Hindi, Russian, Spanish, and Tagalog.
 "
 `;
 

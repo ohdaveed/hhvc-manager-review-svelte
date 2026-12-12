@@ -132,10 +132,11 @@ export const bedBugsInfo = {
 		},
 		{
 			heading: 'What owners and managers need to do',
-			karl: "Maps to a seventh Title and text block: Title = this heading, Text = the paragraph plus the bulleted list below. On 2026-11-26 the advance-notice bullet was removed: it applies to every treatment and the treatment page owns it; the paragraph links there. Paraphrases Director's Rules Owner 3.3-3.5 as quoted in the SFDPH tenant guidelines. The 4-week monitoring bullet is an HHVC decision 2026-11-26, and matches bed bug Director's Rules Owner 6.1 (monitoring devices used for at least four weeks to confirm effective treatment).",
+			karl: "Maps to a seventh Title and text block: Title = this heading, Text = the paragraph plus the bulleted list below. On 2026-11-26 the advance-notice bullet was removed: it applies to every treatment and the treatment page owns it; the paragraph links there. Paraphrases Director's Rules Owner 3.3-3.5 as quoted in the SFDPH tenant guidelines. The 4-week monitoring bullet is an HHVC decision 2026-11-26, and matches bed bug Director's Rules Owner 6.1 (monitoring devices used for at least four weeks to confirm effective treatment). Added 2026-12-12 from the retiring resource collection, so the two owner templates keep a home on sf.gov: the sample written plan (23125, a 7-page form keyed to Director's Rules Owner 1.1 onward) in the second paragraph, and the disclosure form (23711, DOCX) in the disclosure bullet, last in the list. Both are Document Picker uploads in Karl. The plan's Chinese, Gujarati and Hindi versions are on Guides in other languages.",
 			kind: 'body',
 			paragraphs: [
-				'Owners have more to do for bed bugs than for other pests. The duties for every treatment, like notice before pesticides, are on [What to expect when your building is treated for pests](pestTreatmentInfo).'
+				'Owners have more to do for bed bugs than for other pests. The duties for every treatment, like notice before pesticides, are on [What to expect when your building is treated for pests](pestTreatmentInfo).',
+				"The City's [sample bed bug plan (PDF)](https://api.sf.gov/documents/23125/BBWrittenPlan_i4cgcrO.pdf) goes through each owner duty in the bed bug rules. Fill it in to show how your building meets them."
 			],
 			bullets: [
 				'**Give tenants sealable plastic bags** for clothing before and after it is washed.',
@@ -146,7 +147,13 @@ export const bedBugsInfo = {
 					unverifiedReason:
 						'Director\'s Rules Owner 3.5 ("to the extent required by applicable City and County, State and Federal law"). Confirm the scope of this duty with HHVC and the City Attorney before publication.'
 				},
-				'**Keep monitoring for 4 weeks after the last treatment.** Use bed bug monitors, such as interceptor cups under the bed legs, to check that the bed bugs are gone.'
+				'**Keep monitoring for 4 weeks after the last treatment.** Use bed bug monitors, such as interceptor cups under the bed legs, to check that the bed bugs are gone.',
+				{
+					text: "**Tell a new tenant about past bed bugs if they ask.** Before they move in, give them the unit's bed bug history for the last 2 years in writing. Use the City's [bed bug disclosure form (DOCX)](https://api.sf.gov/documents/23711/OwnerDiscolsureForm_2.docx).",
+					unverified: true,
+					unverifiedReason:
+						"Quoted from the SFDPH disclosure form itself (api.sf.gov/documents/23711, read 2026-12-12), which cites San Francisco Health Code §§620-623 in force from December 14, 2012: on a prospective tenant's request, the owner or manager discloses the unit's bed bug infestation and abatement history for the previous two years (or that there is none), signed by both before possession. Confirm against the current Health Code before publication."
+				}
 			]
 		},
 		{
