@@ -268,9 +268,11 @@
 								</span>
 								{#if hasReview && progress.of > 0}
 									<span class="text-[0.8125rem] leading-[1.125rem] text-slate-700 tabular-nums">
-										<span>{progress.decided} of {progress.of}</span><span class="sr-only">
-											decided
-										</span>
+										<!-- The space goes BETWEEN the spans: Svelte trims whitespace
+										     inside an element, so a space inside the sr-only span never
+										     reached the accessible name, which read "1 of 2decided". -->
+										<span>{progress.decided} of {progress.of}</span>
+										<span class="sr-only">decided</span>
 									</span>
 								{/if}
 							</button>

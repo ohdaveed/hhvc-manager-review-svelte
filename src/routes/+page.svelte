@@ -36,8 +36,9 @@
 	);
 
 	// Short verb, then the page: "Continue: Report mold". The title is inside
-	// the button, so it truncates rather than push the button past a phone's
-	// edge, and the accessible name is the visible text, which is all of it.
+	// the button and wraps rather than push the button past a phone's edge:
+	// truncated, the one action on the page hid where it went.
+	// The accessible name is the visible text, which is all of it.
 	const verb = $derived(review.decided === 0 ? 'Start' : 'Continue');
 
 	// The list's search and status filter live here, not in the list, so the
@@ -205,9 +206,9 @@
 									<Button
 										href={resolve(resumeHref)}
 										size="lg"
-										class="h-11 w-full min-w-0 bg-site-action px-4 font-semibold text-white hover:bg-site-action-hover"
+										class="h-auto min-h-11 w-full min-w-0 bg-site-action px-4 py-2.5 font-semibold whitespace-normal text-white hover:bg-site-action-hover"
 									>
-										<span class="truncate">{verb}: {nextTitle}</span>
+										<span class="min-w-0">{verb}: {nextTitle}</span>
 										<ArrowRight aria-hidden="true" data-icon="inline-end" />
 									</Button>
 								</div>

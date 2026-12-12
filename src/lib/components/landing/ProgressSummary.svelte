@@ -84,14 +84,22 @@
 		{/if}
 
 		{#if started && legend.length > 0}
-			<ul class="flex flex-wrap gap-x-5 gap-y-1" aria-label="Show pages by decision">
+			<!-- Two columns wherever the card is narrow (a phone, and the 26rem header
+			     slot from lg): four 44px targets in a flex-wrap left one alone on a
+			     second row. From sm to lg the card spans the page and all four fit.
+			     The column minimum is in rem, so at 200% text it drops to one column
+			     instead of overlapping (a fixed `grid-cols-2` overflowed by 30px). -->
+			<ul
+				class="grid grid-cols-[repeat(auto-fill,minmax(8.5rem,1fr))] gap-x-4 sm:flex sm:flex-wrap sm:gap-x-5 lg:grid"
+				aria-label="Show pages by decision"
+			>
 				{#each legend as entry (entry.status)}
 					{@const label = STATUS_LABELS[entry.status].label}
 					<li>
 						<button
 							type="button"
 							onclick={() => onShow(entry.status)}
-							class="inline-flex min-h-11 items-center gap-1.5 rounded-[4px] text-sm text-slate-800 underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sfds-black max-lg:px-1"
+							class="-mx-1 inline-flex min-h-11 items-center gap-1.5 rounded-[4px] px-1 text-sm text-slate-800 underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sfds-black"
 						>
 							<span
 								class="size-2.5 shrink-0 rounded-[2px] {entry.status === 'needs-review'
