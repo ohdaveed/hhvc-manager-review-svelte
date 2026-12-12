@@ -861,7 +861,7 @@ function emitSection(context, panel, source, section, index) {
 	if (scope !== 'cards')
 		emitSectionProse(context, entry, section, index, { heading: heading.value });
 	if (scope !== 'prose' && section.cards && cardClass === 'authored') {
-		emitAuthoredCards(context, panel, entry, section, scope, heading.value);
+		emitAuthoredCards(context, panel, entry, section, index, scope, heading.value);
 		claim(context, `sections.${index}.cards`);
 	}
 	if (entry.fields.length || entry.links.length) context.transcript.entries.push(entry);
@@ -891,7 +891,7 @@ function isDocumentUrl(url) {
  * `inherits`/`title-only` branch does; without it, two card sections on one
  * page came out as two untitled Body blocks each numbered from Entry 1.
  */
-function emitAuthoredCards(context, panel, entry, section, scope, heading) {
+function emitAuthoredCards(context, panel, entry, section, index, scope, heading) {
 	const itemised = context.type === 'Resource Collection' && panel.rawName === 'body';
 	const isDocument = (card) => itemised && !card.target && isDocumentUrl(card.url);
 	const isLink = (card) => Boolean(card.target || card.url) && !isDocument(card);
@@ -923,6 +923,13 @@ function emitAuthoredCards(context, panel, entry, section, scope, heading) {
 			entry.fields.push({ label: `${prefix} — Link`, value: representation });
 		} else if (target) {
 			entry.links.push({ label: card.title, target, representation });
+		} else if (itemised) {
+			// A Body entry IS its file or its link: Karl has no item that is only a
+			// title and text, so without either this entry cannot be built.
+			context.transcript.flags.push({
+				path: `sections.${index}.cards.${cardIndex}`,
+				reason: `${prefix} “${card.title}” has no file to upload or link to enter. Every Resource Collection Body entry is an uploaded document or a link, so supply one before building this entry.`
+			});
 		}
 		if (card.karl) entry.notes.push(`${prefix} — ${card.karl}`);
 	});
