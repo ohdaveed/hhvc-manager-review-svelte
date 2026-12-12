@@ -112,7 +112,10 @@
 	<!-- With only "All" to offer (every page shares one status, before the first
 	     decision) and no notes, the row filters nothing: it is left out. -->
 	{#if hasReview && (filters.length > 1 || notesCount > 0 || withNotes)}
-		<div class="flex flex-wrap items-center gap-2">
+		<!-- `gap-x-4`, not a divider: a hairline between the two groups wrapped
+		     onto a line of its own on a phone. The wider gap still sets Has notes
+		     apart from the decision chips (each `gap-2`), and wraps cleanly. -->
+		<div class="flex flex-wrap items-center gap-x-4 gap-y-2">
 			<ToggleGroup.Root
 				type="single"
 				variant="outline"
@@ -133,7 +136,6 @@
 				{/each}
 			</ToggleGroup.Root>
 			{#if notesCount > 0 || withNotes}
-				<span class="mx-1 h-6 w-px bg-sfds-grey-l2" aria-hidden="true"></span>
 				<button
 					type="button"
 					aria-pressed={withNotes}
