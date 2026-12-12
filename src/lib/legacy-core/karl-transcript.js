@@ -856,14 +856,64 @@ function emitSection(context, panel, source, section, index) {
 	if (scope !== 'cards')
 		emitSectionProse(context, entry, section, index, { heading: heading.value });
 	if (scope !== 'prose' && section.cards && cardClass === 'authored') {
-		section.cards.forEach((card, cardIndex) => {
-			entry.fields.push({ label: `Entry ${cardIndex + 1} — Title`, value: card.title });
-			if (card.text)
-				entry.fields.push({ label: `Entry ${cardIndex + 1} — Text`, value: card.text });
-		});
+		emitAuthoredCards(context, panel, entry, section, scope, heading.value);
 		claim(context, `sections.${index}.cards`);
 	}
 	if (entry.fields.length || entry.links.length) context.transcript.entries.push(entry);
+}
+
+/** A URL that names a file, which Karl takes through the Document Picker rather than as a link. */
+function isDocumentUrl(url) {
+	return /\.(pdf|docx?|xlsx?|pptx?|csv|rtf|odt|ods|txt)(?:[?#]|$)/i.test(String(url || ''));
+}
+
+/**
+ * A section's authored cards: each entry's own title and text, where it goes,
+ * and the card's Karl note.
+ *
+ * Where a card goes depends on what it lands in. A Resource Collection's Body
+ * is a stream of Documents and Resources blocks, so each entry is an item
+ * with a destination of its own: a file URL is uploaded through the Document
+ * Picker (ownerHub's fee schedule), and anything else is a link. Everywhere
+ * else an authored card folds into Title and text rich text (tenantRights'
+ * "Where to get tenant help"), so its destination joins the Link-tool list
+ * with the rest of that block's links. That list prints only "External link"
+ * for an inline link, whose URL is in the text; a card's URL is nowhere else
+ * in the transcript, so it is printed here.
+ *
+ * A cards-scoped block's prose half went to another panel with the heading,
+ * so the heading is printed again as this block's own Title, as the
+ * `inherits`/`title-only` branch does; without it, two card sections on one
+ * page came out as two untitled Body blocks each numbered from Entry 1.
+ */
+function emitAuthoredCards(context, panel, entry, section, scope, heading) {
+	const itemised = context.type === 'Resource Collection' && panel.rawName === 'body';
+	const isDocument = (card) => itemised && !card.target && isDocumentUrl(card.url);
+	const isLink = (card) => Boolean(card.target || card.url) && !isDocument(card);
+	if (scope === 'cards' && heading) {
+		const kind = section.cards.some(isLink) ? 'Resource' : 'Document';
+		entry.fields.push({ label: `${kind} section — Title`, value: String(heading) });
+	}
+	section.cards.forEach((card, cardIndex) => {
+		const prefix = `Entry ${cardIndex + 1}`;
+		entry.fields.push({ label: `${prefix} — Title`, value: card.title });
+		if (card.text) entry.fields.push({ label: `${prefix} — Text`, value: card.text });
+		const target = card.target || card.url;
+		const representation = card.target
+			? linkRepresentation(card.target, context.pages)
+			: `External link → ${card.url}`;
+		if (isDocument(card)) {
+			entry.fields.push({
+				label: `${prefix} — Document to upload (Document Picker)`,
+				value: String(card.url)
+			});
+		} else if (target && itemised) {
+			entry.fields.push({ label: `${prefix} — Link`, value: representation });
+		} else if (target) {
+			entry.links.push({ label: card.title, target, representation });
+		}
+		if (card.karl) entry.notes.push(`${prefix} — ${card.karl}`);
+	});
 }
 
 /** A section that maps to a Spotlight block. */
