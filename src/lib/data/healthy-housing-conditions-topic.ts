@@ -161,7 +161,7 @@ export const healthyHousingTopic = {
 		},
 		{
 			heading: 'Guides and forms',
-			karl: 'Maps to a Resources block of External links. Carries every outside document and site the retired Healthy housing and pest resources collection linked, so the fold loses none of them. The api.sf.gov documents are Document Picker uploads in Karl; confirm the current file before publishing. Guides in other languages joined first on 2026-11-26 (page review), from Learn more. The indoor air and safer cleaning videos joined on 2026-12-12 from the retiring resource collection, which titles them "Improving indoor air quality" and "Identifying cleaning and disinfecting products". Both are SF Environment videos, not SFDPH: "San Francisco Healthy Homes: Simple Actions Make a Difference" (June 2020; chapters cover asthma, pests, mold, toxic cleaners and how to dispose of them) and "Safer Cleaning and Disinfection for a Healthy Home Presentation" (April 2021, 13:58; written during COVID-19, so confirm HHVC still wants it). They are External links, not Document Picker uploads.',
+			karl: 'Maps to a Resources block of External links. Carries every outside document and site the retired Healthy housing and pest resources collection linked, so the fold loses none of them. The api.sf.gov documents are Document Picker uploads in Karl; confirm the current file before publishing. Guides in other languages joined first on 2026-11-26 (page review), from Learn more. The indoor air and safer cleaning videos joined on 2026-12-12 from the retiring resource collection, which titles them "Improving indoor air quality" and "Identifying cleaning and disinfecting products". Both are SF Environment videos, not SFDPH: "San Francisco Healthy Homes: Simple Actions Make a Difference" (June 2020; chapters cover asthma, pests, mold, toxic cleaners and how to dispose of them) and "Safer Cleaning and Disinfection for a Healthy Home Presentation" (April 2021, 13:58; written during COVID-19, so confirm HHVC still wants it). They are External links, not Document Picker uploads. The reporting form instructions (api.sf.gov document 23713) joined on 2026-12-12 beside the form they explain. CONFIRM WITH HHVC before publishing: it is a 2012 letter announcing the requirement (Health Code Article 11, §621(f)) from January 2013, its census-tract lookup link (factfinder2.census.gov) no longer works, its Director\'s Rules link redirects to the DPH department page, and it names two staff contacts. An updated version would serve better.',
 			kind: 'body',
 			component: 'resources',
 			cardClass: 'inherits',
@@ -181,6 +181,11 @@ export const healthyHousingTopic = {
 					title: 'Pest control reporting form (XLS)',
 					url: 'https://api.sf.gov/documents/23712/PCOReportingForm_2.xls',
 					text: 'For pest control companies. Report the units you treated for bed bugs each month.'
+				},
+				{
+					title: 'Instructions for the pest control reporting form (PDF)',
+					url: 'https://api.sf.gov/documents/23713/PCOInstructions_2xVkMRj.pdf',
+					text: 'For pest control companies. What to put in the monthly bed bug report and why the City asks for it.'
 				},
 				{
 					title: '15 Steps to a Healthy Home',
