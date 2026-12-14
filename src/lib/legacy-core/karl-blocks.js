@@ -769,6 +769,7 @@ const KARL_PANELS = {
 			source: {
 				kind: 'sections',
 				match: {
+					component: null,
 					has: ['paragraphs']
 				},
 				emit: 'prose'
@@ -805,9 +806,15 @@ const KARL_PANELS = {
 			requiredDoc: 'not recorded',
 			repeatableDoc: 'repeatable',
 			blockTypesDoc: 'one type: Title and text, no chooser',
-			sourceDoc: '—',
+			sourceDoc: "section with component: 'custom'",
+			// Introductory text renders above the Body and Custom section below it, so
+			// prose that belongs after the documents is tagged rather than inferred:
+			// both panels take the same Title-and-text block.
 			source: {
-				kind: 'none'
+				kind: 'sections',
+				match: {
+					component: 'custom'
+				}
 			},
 			docLine: 393
 		},
@@ -942,29 +949,9 @@ const KARL_PANELS = {
 			docLine: 430
 		},
 		{
-			uiLabel: 'Spotlight 2',
-			rawName: 'spotlight_2',
-			order: 6,
-			required: false,
-			repeatable: true,
-			requiredDoc: 'not recorded',
-			repeatableDoc: 'repeatable, same as Spotlight 1',
-			blockTypesDoc: 'one type: Spotlight, no chooser',
-			sourceDoc: 'as above',
-			source: {
-				kind: 'sections',
-				match: {
-					component: 'spotlight'
-				},
-				nth: 1
-			},
-			docLine: 431,
-			note: 'Spotlight 1 and Spotlight 2 are two independent top-level fields, not one repeatable field with two slots, so a third spotlight concept has nowhere to go.'
-		},
-		{
 			uiLabel: 'Top facts',
 			rawName: 'facts_title + fact_items',
-			order: 7,
+			order: 6,
 			required: false,
 			repeatable: true,
 			requiredDoc: 'not recorded',
@@ -982,7 +969,7 @@ const KARL_PANELS = {
 		{
 			uiLabel: 'Additional content',
 			rawName: 'additional_content',
-			order: 8,
+			order: 7,
 			required: false,
 			repeatable: true,
 			requiredDoc: 'not recorded',
@@ -996,6 +983,26 @@ const KARL_PANELS = {
 				}
 			},
 			docLine: 433
+		},
+		{
+			uiLabel: 'Spotlight 2',
+			rawName: 'spotlight_2',
+			order: 8,
+			required: false,
+			repeatable: true,
+			requiredDoc: 'not recorded',
+			repeatableDoc: 'repeatable, same as Spotlight 1',
+			blockTypesDoc: 'one type: Spotlight, no chooser',
+			sourceDoc: 'as above',
+			source: {
+				kind: 'sections',
+				match: {
+					component: 'spotlight'
+				},
+				nth: 1
+			},
+			docLine: 431,
+			note: 'Spotlight 1 and Spotlight 2 are two independent top-level fields, not one repeatable field with two slots, so a third spotlight concept has nowhere to go.'
 		},
 		{
 			uiLabel: 'About',
@@ -1522,12 +1529,15 @@ const KARL_PANELS = {
 			requiredDoc: 'yes (panel marked)',
 			repeatableDoc: 'repeatable stream',
 			blockTypesDoc: 'Public records struct / links',
-			sourceDoc: '—',
+			sourceDoc: "section with component: 'public-records'",
 			source: {
-				kind: 'none'
+				kind: 'sections',
+				match: {
+					component: 'public-records'
+				}
 			},
 			docLine: 546,
-			note: 'Required panel with no mockup source: the asterisk marks a required StreamField that renders no input until a block is added.'
+			note: 'Required: the asterisk marks a required StreamField that renders no input until a block is added. The Help Center says Agencies must include public record request contact information to comply with the Sunshine Ordinance, as a Link, Email or Phone.'
 		},
 		{
 			uiLabel: 'Archive information',

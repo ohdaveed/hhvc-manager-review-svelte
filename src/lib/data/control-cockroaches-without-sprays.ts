@@ -7,7 +7,7 @@ export const cockroachesPrevention = {
 	reading: 'Grade 4–6',
 	editorStatus: 'needs-review',
 	editorNote:
-		'New community-education Information page. Sources: UC IPM Pest Notes: Cockroaches (rev. December 2019) — asthma risk in multi-unit housing, sprays repel and disperse cockroaches, sanitation, sticky-trap monitoring, bait placement; and the SF Environment / Pestec IPM Guidelines for Multifamily Housing (prohibit over-the-counter sprays, foggers, and bug bombs; seal cockroach gaps of 1/8 inch). Gives the ipmEducation Campaign page something to point residents to. UC IPM links verified 200 on 2026-11-26.',
+		'New community-education Information page. Sources: UC IPM Pest Notes: Cockroaches (rev. December 2019) — asthma risk in multi-unit housing, sprays repel and disperse cockroaches, sanitation, sticky-trap monitoring, bait placement; and the SF Environment / Pestec IPM Guidelines for Multifamily Housing (prohibit over-the-counter sprays, foggers, and bug bombs; seal cockroach gaps of 1/8 inch). Gives the ipmEducation Campaign page something to point residents to. UC IPM links verified 200 on 2026-11-26. GAP (2026-12-13 consistency audit): unlike the rat, bed bug and mold guides, this page has no signs section and no photo; the shared order leaves their place (after the health risk) empty rather than inventing one. A signs section needs sourced signs (droppings, egg cases, odor; UC IPM Pest Notes: Cockroaches is the likely source) and a photo that meets Karl\'s image rules; HHVC to decide. The SEO title now matches the page title ("heavy pesticides", not "sprays"); the file name control-cockroaches-without-sprays.ts is unchanged.',
 	topicTag: 'Agency: Healthy Housing and Vector Control',
 	sections: [
 		{
@@ -29,18 +29,9 @@ export const cockroachesPrevention = {
 			]
 		},
 		{
-			heading: 'Why sprays and bug bombs make it worse',
-			karl: 'Maps to a second Title and text block: Title = this heading, Text = the two paragraphs below.',
-			kind: 'body',
-			paragraphs: [
-				"Sprays and bug bombs only kill the cockroaches they touch. They also drive the rest deeper into walls and into your neighbors' units, and the cockroaches come back later.",
-				'Many cockroaches no longer die from the chemicals in common store-bought sprays.'
-			]
-		},
-		{
 			heading: 'Take away food and water',
 			fieldKey: 'take-away-food-water-and-hiding-places',
-			karl: 'Maps to a third Title and text block: Title = this heading, Text = the paragraph plus the bulleted list below. Vacuum technique and the small-appliance hiding spots are from the SF Environment / Pestec, Guidelines for IPM in San Francisco Multi-Family Housing Communities (2013; local copy docs/source/hhvc-policy/2026-07-07-pestec-ipm-multifamily-housing.pdf), Appendix F; the fridge-storage bullet is an HHVC decision 2026-11-26; the used-appliance check is from SF Environment\'s 2024 "Pest management in your home" handout. Split on 2026-11-26 from one 9-item list: SF.gov keeps a bulleted list to 3 to 5 items (A-to-Z, Bullets). Split into food and water (this section) and hiding places. The fieldKey keeps this section\'s original ids.',
+			karl: 'Maps to a Title and text block: Title = this heading, Text = the paragraph plus the bulleted list below. Vacuum technique and the small-appliance hiding spots are from the SF Environment / Pestec, Guidelines for IPM in San Francisco Multi-Family Housing Communities (2013; local copy docs/source/hhvc-policy/2026-07-07-pestec-ipm-multifamily-housing.pdf), Appendix F; the fridge-storage bullet is an HHVC decision 2026-11-26; the used-appliance check is from SF Environment\'s 2024 "Pest management in your home" handout. Split on 2026-11-26 from one 9-item list: SF.gov keeps a bulleted list to 3 to 5 items (A-to-Z, Bullets). Split into food and water (this section) and hiding places. The fieldKey keeps this section\'s original ids.',
 			kind: 'body',
 			paragraphs: [
 				'Cockroaches can live on tiny crumbs and drops of water. The less they find, the faster other steps will work.'
@@ -65,8 +56,17 @@ export const cockroachesPrevention = {
 			]
 		},
 		{
+			heading: 'Why sprays and bug bombs make it worse',
+			karl: 'Maps to a Title and text block: Title = this heading, Text = the two paragraphs below. Moved on 2026-12-13 (consistency audit) from right after the health risk to just before "Use baits and traps instead of sprays", which it introduces: the four pest guides share one order, prevention before control.',
+			kind: 'body',
+			paragraphs: [
+				"Sprays and bug bombs only kill the cockroaches they touch. They also drive the rest deeper into walls and into your neighbors' units, and the cockroaches come back later.",
+				'Many cockroaches no longer die from the chemicals in common store-bought sprays.'
+			]
+		},
+		{
 			heading: 'Use baits and traps instead of sprays',
-			karl: 'Maps to a fourth Title and text block: Title = this heading, Text = the paragraph plus the bulleted list below. Gel placement and the replacement schedule are from the SF Environment / Pestec, Guidelines for IPM in San Francisco Multi-Family Housing Communities (2013; local copy docs/source/hhvc-policy/2026-07-07-pestec-ipm-multifamily-housing.pdf), Appendix F; soapy water and the week-or-two timeline from SF Environment\'s "How can I control insect pests in my house?"; the Caution label rule from SF Environment\'s 2024 handout. Split on 2026-11-26 from one 7-item list: SF.gov keeps a bulleted list to 3 to 5 items (A-to-Z, Bullets). Split into baits and traps (this section) and using products safely.',
+			karl: 'Maps to a Title and text block: Title = this heading, Text = the paragraph plus the bulleted list below. Gel placement and the replacement schedule are from the SF Environment / Pestec, Guidelines for IPM in San Francisco Multi-Family Housing Communities (2013; local copy docs/source/hhvc-policy/2026-07-07-pestec-ipm-multifamily-housing.pdf), Appendix F; soapy water and the week-or-two timeline from SF Environment\'s "How can I control insect pests in my house?"; the Caution label rule from SF Environment\'s 2024 handout. Split on 2026-11-26 from one 7-item list: SF.gov keeps a bulleted list to 3 to 5 items (A-to-Z, Bullets). Split into baits and traps (this section) and using products safely.',
 			kind: 'body',
 			paragraphs: [
 				'Baits work slowly, but they work. Cockroaches eat the bait and carry it back to where they hide. It can take a week or two to see full results.'
@@ -89,8 +89,9 @@ export const cockroachesPrevention = {
 			]
 		},
 		{
-			heading: "Your landlord's part",
-			karl: "Maps to a fifth Title and text block: Title = this heading, Text = the two paragraphs plus the bulleted list below. 1/8-inch gap size is the Pestec multifamily guide's measurable standard. Sealing split (owners responsible; tenants may seal small cracks) and the no-foam rule are an HHVC decision 2026-11-26.",
+			heading: 'Tell your landlord and report it',
+			fieldKey: 'your-landlord-s-part',
+			karl: 'Maps to a Title and text block: Title = this heading, Text = the two paragraphs plus the bulleted list below. Headed "Your landlord\'s part" until 2026-12-13 (consistency audit), when it took the heading of the one closing handoff section the four pest guides share; the fieldKey keeps the original ids. Its report link is a bullet ending in an inline link, the style the four guides share. 1/8-inch gap size is the Pestec multifamily guide\'s measurable standard. Sealing split (owners responsible; tenants may seal small cracks) and the no-foam rule are an HHVC decision 2026-11-26.',
 			kind: 'body',
 			paragraphs: [
 				'Cockroaches move between units through gaps around pipes, under sinks, and along walls. In an apartment building, the whole building may need treatment.',
@@ -105,7 +106,7 @@ export const cockroachesPrevention = {
 		},
 		{
 			heading: 'Learn more about cockroaches',
-			karl: 'Maps to a sixth Title and text block: Title = this heading, Text = the paragraph plus the bulleted list below. Each bullet carries a Link-tool External link folded into this block\'s rich text — the verified Information schema has no external-URL card, so links are kept inline rather than as cards. "UC IPM: What is integrated pest management?" was removed on 2026-11-26, leaving 5 links: it was the least specific, and this page explains the approach itself. The SFDPH roach video (Children’s EHP SFDPH) joined on 2026-12-12 as a second paragraph, not a sixth bullet, to keep the list at 5; the Topic links the same video. Its Spanish and Chinese versions are on Guides in other languages.',
+			karl: 'Maps to a Title and text block: Title = this heading, Text = the two paragraphs plus the bulleted list below. Each bullet carries a Link-tool External link folded into this block\'s rich text — the verified Information schema has no external-URL card, so links are kept inline rather than as cards. "UC IPM: What is integrated pest management?" was removed on 2026-11-26, leaving 5 links: it was the least specific, and this page explains the approach itself. The SFDPH roach video (Children’s EHP SFDPH) joined on 2026-12-12 as a second paragraph, not a sixth bullet, to keep the list at 5; the Topic links the same video. Its Spanish and Chinese versions are on Guides in other languages.',
 			kind: 'placement',
 			paragraphs: [
 				'These guides come from the University of California Statewide Integrated Pest Management Program (UC IPM) and SF Environment.',
@@ -141,7 +142,7 @@ export const cockroachesPrevention = {
 			]
 		}
 	],
-	seoTitle: 'Get rid of cockroaches without sprays | SF.gov',
+	seoTitle: 'Get rid of cockroaches without heavy pesticides | SF.gov',
 	metaDescription:
 		'Why sprays fail, how to take away food and water, and how San Francisco tenants can use cockroach baits safely.'
 };

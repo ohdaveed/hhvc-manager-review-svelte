@@ -24,7 +24,7 @@
 		"who-we-are": "unknown",
 		"what-we-do": "unknown",
 		"how-the-team-is-organized": "unknown",
-		"program-information": "inherits"
+		"program-information": "title-only"
 	},
 	"afterReport": {
 		"who-this-information-is-for": "authored",

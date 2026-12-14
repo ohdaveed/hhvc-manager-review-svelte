@@ -19,8 +19,9 @@ export const bedBugsInfo = {
 			]
 		},
 		{
-			heading: 'What bed bugs are',
-			karl: 'Maps to an "Information section" → Title and text block: Title = this heading, Text = the two paragraphs below.',
+			heading: 'Why bed bugs are a health risk',
+			fieldKey: 'what-bed-bugs-are',
+			karl: 'Maps to an "Information section" → Title and text block: Title = this heading, Text = the two paragraphs below. Headed "What bed bugs are" until 2026-12-13 (consistency audit): the four pest guides now use one heading per job, "Why [pest] are a health risk" here; the fieldKey keeps the original ids.',
 			kind: 'body',
 			paragraphs: [
 				'Bed bugs are small, flat insects that feed on blood, usually at night while people sleep. Adults are about the size of an apple seed.',
@@ -28,8 +29,37 @@ export const bedBugsInfo = {
 			]
 		},
 		{
+			heading: 'Signs of bed bugs',
+			fieldKey: 'check-for-bed-bugs',
+			image: {
+				src: '/images/mockup/bed-bug-adult.webp',
+				alt: 'An adult bed bug, reddish brown with a flat oval body, feeding on a person’s arm.',
+				width: 1280,
+				height: 853,
+				credit: {
+					title: 'Adult bed bug, Cimex lectularius',
+					creator: 'CDC / Piotr Naskrecki',
+					sourceUrl: 'https://commons.wikimedia.org/wiki/File:Adult_bed_bug,_Cimex_lectularius.jpg',
+					license: 'Public domain'
+				}
+			},
+			karl: 'Maps to a Title and text block: Title = this heading, Text = the two paragraphs plus the bulleted list below. Headed "Check for bed bugs" until 2026-12-13 (consistency audit), when it took the signs heading the rat guide uses and moved up to follow the health risk, the order the four pest guides share; the fieldKey keeps the original ids. Then an Information section → Image block right after it, holding the bed bug photo: the page tells readers to find the bugs themselves, and a photo of an adult is what makes "reddish brown and flat" recognizable. Upload the 1280×853 file (Information images need 700px+ wide, shown uncropped) with the alt text as written. Source: CDC Public Health Image Library #9820, public domain — no attribution required. Karl\'s Image block has no caption field, so if HHVC wants the photo credited anyway, type it from the image\'s `credit` as one more line at the end of this block\'s Text, in the format the rat guide uses for its CC BY photo: “Adult bed bug, Cimex lectularius” by CDC / Piotr Naskrecki, Public domain, with the title linked to the Wikimedia Commons page. The mockup draws that line once, as the credit under the photo. Outlet covers as a hiding spot is an HHVC decision 2026-11-26. The 10-to-20-foot range and electronics hiding spots are from the SF Environment / Pestec, Guidelines for IPM in San Francisco Multi-Family Housing Communities (2013; local copy docs/source/hhvc-policy/2026-07-07-pestec-ipm-multifamily-housing.pdf), Appendix I (Bed Bug FAQ).',
+			kind: 'body',
+			paragraphs: [
+				'Bites alone cannot tell you it is bed bugs. Bites from fleas, mosquitoes, and bed bugs look alike. The only way to know is to find the bugs or their signs.',
+				'Most bed bugs hide in or near the bed, so check there first. Use a flashlight on the mattress seams and bed frame, then check nearby furniture and cracks along the walls.'
+			],
+			bullets: [
+				'**Small dark spots** on sheets or the mattress. These are bed bug droppings.',
+				'**Small blood spots** on sheets',
+				'**Tiny pale shells** that bed bugs shed as they grow',
+				'**Live bugs**, which are reddish brown and flat',
+				'**Hiding spots farther away**, like couch cushions, behind outlet covers, and electronics such as clocks, radios, and TVs. Bed bugs can be 10 to 20 feet from where people sleep or sit.'
+			]
+		},
+		{
 			heading: 'How bed bugs get into your home',
-			karl: 'Maps to a second Title and text block: Title = this heading, Text = the paragraph plus the bulleted list below.',
+			karl: 'Maps to a Title and text block: Title = this heading, Text = the paragraph plus the bulleted list below.',
 			kind: 'body',
 			paragraphs: [
 				'Bed bugs hitch a ride on things people carry. They can also move between units through walls and shared spaces.'
@@ -43,7 +73,7 @@ export const bedBugsInfo = {
 		{
 			heading: 'Keep bed bugs out of your home',
 			fieldKey: 'prevent-bed-bugs',
-			karl: 'Maps to a third Title and text block: Title = this heading, Text = the bulleted list below. Encasements and interceptors are from SF Environment\'s 2024 "Pest management in your home" handout; clear plastic bags when moving from the SF Environment / Pestec, Guidelines for IPM in San Francisco Multi-Family Housing Communities (2013; local copy docs/source/hhvc-policy/2026-07-07-pestec-ipm-multifamily-housing.pdf), Appendix I. Split on 2026-11-26 from one 7-item list: SF.gov keeps a bulleted list to 3 to 5 items (A-to-Z, Bullets). Split into home (this section) and travel. The fieldKey keeps this section\'s original ids.',
+			karl: 'Maps to a Title and text block: Title = this heading, Text = the bulleted list below. Encasements and interceptors are from SF Environment\'s 2024 "Pest management in your home" handout; clear plastic bags when moving from the SF Environment / Pestec, Guidelines for IPM in San Francisco Multi-Family Housing Communities (2013; local copy docs/source/hhvc-policy/2026-07-07-pestec-ipm-multifamily-housing.pdf), Appendix I. Split on 2026-11-26 from one 7-item list: SF.gov keeps a bulleted list to 3 to 5 items (A-to-Z, Bullets). Split into home (this section) and travel. The fieldKey keeps this section\'s original ids.',
 			kind: 'body',
 			bullets: [
 				'**Check used furniture before you bring it home.** Look closely at seams, cracks, and the underside.',
@@ -63,57 +93,19 @@ export const bedBugsInfo = {
 			]
 		},
 		{
-			heading: 'Check for bed bugs',
-			image: {
-				src: '/images/mockup/bed-bug-adult.webp',
-				alt: 'An adult bed bug, reddish brown with a flat oval body, feeding on a person’s arm.',
-				width: 1280,
-				height: 853,
-				credit: {
-					title: 'Adult bed bug, Cimex lectularius',
-					creator: 'CDC / Piotr Naskrecki',
-					sourceUrl: 'https://commons.wikimedia.org/wiki/File:Adult_bed_bug,_Cimex_lectularius.jpg',
-					license: 'Public domain'
-				}
-			},
-			karl: 'Maps to a fourth Title and text block: Title = this heading, Text = the two paragraphs plus the bulleted list below. Then an Information section → Image block right after it, holding the bed bug photo: the page tells readers to find the bugs themselves, and a photo of an adult is what makes "reddish brown and flat" recognizable. Upload the 1280×853 file (Information images need 700px+ wide, shown uncropped) with the alt text as written. Source: CDC Public Health Image Library #9820, public domain — no attribution required, but add "Photo: CDC / Piotr Naskrecki" if the block offers a caption. Outlet covers as a hiding spot is an HHVC decision 2026-11-26. The 10-to-20-foot range and electronics hiding spots are from the SF Environment / Pestec, Guidelines for IPM in San Francisco Multi-Family Housing Communities (2013; local copy docs/source/hhvc-policy/2026-07-07-pestec-ipm-multifamily-housing.pdf), Appendix I (Bed Bug FAQ).',
-			kind: 'body',
-			paragraphs: [
-				'Bites alone cannot tell you it is bed bugs. Bites from fleas, mosquitoes, and bed bugs look alike. The only way to know is to find the bugs or their signs.',
-				'Most bed bugs hide in or near the bed, so check there first. Use a flashlight on the mattress seams and bed frame, then check nearby furniture and cracks along the walls.'
-			],
-			bullets: [
-				'**Small dark spots** on sheets or the mattress. These are bed bug droppings.',
-				'**Small blood spots** on sheets',
-				'**Tiny pale shells** that bed bugs shed as they grow',
-				'**Live bugs**, which are reddish brown and flat',
-				'**Hiding spots farther away**, like couch cushions, behind outlet covers, and electronics such as clocks, radios, and TVs. Bed bugs can be 10 to 20 feet from where people sleep or sit.'
-			]
-		},
-		{
 			heading: 'If you think you have bed bugs',
-			karl: 'Maps to a fifth Title and text block: Title = this heading, Text = the paragraph plus the bulleted list below. The 72-hour rule matches the wording already used on the insectsReport and rodentsReport Transaction pages. The label-before-discarding bullet matches the SFDPH tenant guidelines (treat, bag, and label as bed bug infested) and the SF Environment / Pestec, Guidelines for IPM in San Francisco Multi-Family Housing Communities (2013; local copy docs/source/hhvc-policy/2026-07-07-pestec-ipm-multifamily-housing.pdf), Appendix I. The disposal label (api.sf.gov document 23692) joined that bullet on 2026-12-12 from the retiring resource collection: a 2011 SFDPH sign reading "Bed bugs: infested material, do not take" in English, Spanish and Chinese. It is a Document Picker upload, linked with the Link tool in this block\'s rich text.',
+			karl: 'Maps to a Title and text block: Title = this heading, Text = the bulleted list below. The label-before-discarding bullet matches the SFDPH tenant guidelines (treat, bag, and label as bed bug infested) and the SF Environment / Pestec, Guidelines for IPM in San Francisco Multi-Family Housing Communities (2013; local copy docs/source/hhvc-policy/2026-07-07-pestec-ipm-multifamily-housing.pdf), Appendix I. The disposal label (api.sf.gov document 23692) joined that bullet on 2026-12-12 from the retiring resource collection: a 2011 SFDPH sign reading "Bed bugs: infested material, do not take" in English, Spanish and Chinese. It is a Document Picker upload, linked with the Link tool in this block\'s rich text. On 2026-12-13 (consistency audit) the tell-your-landlord paragraph, the 2-working-day bullet and the report bullet moved word for word to "Tell your landlord and report it", the one closing handoff section the four pest guides share.',
 			kind: 'body',
-			paragraphs: [
-				'If you rent, tell your landlord or building manager in writing right away. Bed bugs spread quickly, so do not wait.'
-			],
 			bullets: [
-				{
-					text: '**Your landlord must act within 2 working days of your report.** They must hire a licensed pest control company to inspect your unit and the units next to it.',
-					unverified: true,
-					unverifiedReason:
-						"From the SFDPH bed bug Director's Rules, Owner 2.4-2.6 (docs/source/hhvc-policy/2026-07-02-bed-bug-directors-rules-tenant-guidelines.md): within two working days of the tenant's complaint, contract a PCO to inspect the unit and adjacent units. This is the bed bug timeline, distinct from the general 72-hour owner investigation (see the v4 gap analysis, 'Three distinct timelines'). Confirm it still reads the same in the v4 Director's Rules draft before publication."
-				},
 				'**Do not throw furniture away yet.** Moving infested items can spread bed bugs to other units. Wait until the pest control company tells you what to do.',
 				'**Label anything you throw out.** Seal it in plastic and mark it "infested with bed bugs" so no one takes it home. You can print the City’s [bed bug disposal label (PDF)](https://api.sf.gov/documents/23692/BBDisposalLabel_MYHBOQV.pdf).',
-				'**Do not use bug bombs or foggers.** They do not kill bed bugs hiding in cracks, and they can push bugs into other rooms.',
-				'**Report it to the City** if your landlord does not start fixing the problem within 72 hours. [Report bed bugs](bedBugReport)'
+				'**Do not use bug bombs or foggers.** They do not kill bed bugs hiding in cracks, and they can push bugs into other rooms.'
 			]
 		},
 		{
 			heading: 'What tenants need to do for treatment',
 			fieldKey: 'what-tenants-need-to-do-before-treatment',
-			karl: "Maps to a sixth Title and text block: Title = this heading, Text = the paragraph plus the bulleted list below. On 2026-11-26 'Let them in' and 'Make space' were removed: they apply to every treatment, and the linked treatment page says both. Paraphrases SFDPH Tenant Guidelines for Unit Preparation Prior to Bed Bug Treatment (Director's Rules Tenant 3.1-3.4). Dryer time is 45 minutes by HHVC decision 2026-11-26, following SF Environment's 2024 'Pest management in your home' handout; the 2012-era Director's Rules Tenant 3.4 states 30 minutes as the minimum. The 4-week monitoring bullet is also an HHVC decision 2026-11-26, consistent with bed bug Director's Rules Owner 6.1 (monitoring devices used for at least four weeks). The Callout below is its own Callout stream item. On 2026-11-26 the list went from 7 items to 5: the Prepare your unit link became a paragraph of its own, and the monitors bullet, which is about after treatment, joined \"Wait until you are cleared\" word for word. The heading says \"for treatment\" for that reason; the fieldKey keeps the original ids.",
+			karl: "Maps to a Title and text block: Title = this heading, Text = the paragraph plus the bulleted list below. On 2026-11-26 'Let them in' and 'Make space' were removed: they apply to every treatment, and the linked treatment page says both. Paraphrases SFDPH Tenant Guidelines for Unit Preparation Prior to Bed Bug Treatment (Director's Rules Tenant 3.1-3.4). Dryer time is 45 minutes by HHVC decision 2026-11-26, following SF Environment's 2024 'Pest management in your home' handout; the 2012-era Director's Rules Tenant 3.4 states 30 minutes as the minimum. The 4-week monitoring bullet is also an HHVC decision 2026-11-26, consistent with bed bug Director's Rules Owner 6.1 (monitoring devices used for at least four weeks). The Callout below is its own Callout stream item. On 2026-11-26 the list went from 7 items to 5: the Prepare your unit link became a paragraph of its own, and the monitors bullet, which is about after treatment, joined \"Wait until you are cleared\" word for word. The heading says \"for treatment\" for that reason; the fieldKey keeps the original ids.",
 			kind: 'body',
 			paragraphs: [
 				'Treatment only works if the unit is ready. The pest control company will give you a checklist. If it is different from the list below, follow their checklist.',
@@ -132,7 +124,7 @@ export const bedBugsInfo = {
 		},
 		{
 			heading: 'What owners and managers need to do',
-			karl: "Maps to a seventh Title and text block: Title = this heading, Text = the paragraph plus the bulleted list below. On 2026-11-26 the advance-notice bullet was removed: it applies to every treatment and the treatment page owns it; the paragraph links there. Paraphrases Director's Rules Owner 3.3-3.5 as quoted in the SFDPH tenant guidelines. The 4-week monitoring bullet is an HHVC decision 2026-11-26, and matches bed bug Director's Rules Owner 6.1 (monitoring devices used for at least four weeks to confirm effective treatment). Added 2026-12-12 from the retiring resource collection, so the two owner templates keep a home on sf.gov: the sample written plan (23125, a 7-page form keyed to Director's Rules Owner 1.1 onward) in the second paragraph, and the disclosure form (23711, DOCX) in the disclosure bullet, last in the list. Both are Document Picker uploads in Karl. The plan's Chinese, Gujarati and Hindi versions are on Guides in other languages.",
+			karl: "Maps to a Title and text block: Title = this heading, Text = the paragraph plus the bulleted list below. On 2026-11-26 the advance-notice bullet was removed: it applies to every treatment and the treatment page owns it; the paragraph links there. Paraphrases Director's Rules Owner 3.3-3.5 as quoted in the SFDPH tenant guidelines. The 4-week monitoring bullet is an HHVC decision 2026-11-26, and matches bed bug Director's Rules Owner 6.1 (monitoring devices used for at least four weeks to confirm effective treatment). Added 2026-12-12 from the retiring resource collection, so the two owner templates keep a home on sf.gov: the sample written plan (23125, a 7-page form keyed to Director's Rules Owner 1.1 onward) in the second paragraph, and the disclosure form (23711, DOCX) in the disclosure bullet, last in the list. Both are Document Picker uploads in Karl. The plan's Chinese, Gujarati and Hindi versions are on Guides in other languages.",
 			kind: 'body',
 			paragraphs: [
 				'Owners have more to do for bed bugs than for other pests. The duties for every treatment, like notice before pesticides, are on [What to expect when your building is treated for pests](pestTreatmentInfo).',
@@ -157,19 +149,36 @@ export const bedBugsInfo = {
 			]
 		},
 		{
+			heading: 'Tell your landlord and report it',
+			karl: 'Maps to a Title and text block: Title = this heading, Text = the paragraph plus the bulleted list below. Added 2026-12-13 (consistency audit) as the one closing handoff section the four pest guides share, under the same heading on each; the paragraph and both bullets moved word for word from "If you think you have bed bugs". The report link is a bullet ending in an inline link, the style the four guides share. The 2-working-day rule matches the bed bug Director\'s Rules; the 72-hour report trigger matches the wording on the insectsReport and rodentsReport Transaction pages. Which of the two should decide when a tenant reports is open: see the first bullet\'s unverifiedReason.',
+			kind: 'body',
+			paragraphs: [
+				'If you rent, tell your landlord or building manager in writing right away. Bed bugs spread quickly, so do not wait.'
+			],
+			bullets: [
+				{
+					text: '**Your landlord must act within 2 working days of your report.** They must hire a licensed pest control company to inspect your unit and the units next to it.',
+					unverified: true,
+					unverifiedReason:
+						"From the SFDPH bed bug Director's Rules, Owner 2.4-2.6 (docs/source/hhvc-policy/2026-07-02-bed-bug-directors-rules-tenant-guidelines.md): within two working days of the tenant's complaint, contract a PCO to inspect the unit and adjacent units. This is the bed bug timeline, distinct from the general 72-hour owner investigation (see the v4 gap analysis, 'Three distinct timelines'). Confirm it still reads the same in the v4 Director's Rules draft before publication. Also open (2026-12-13 consistency audit): the next bullet tells tenants to report if the landlord does not start fixing the problem within 72 hours, the general owner window, so the page gives two timelines side by side. The sources say what each covers (2 working days to have a PCO inspect; 72 hours for an owner to look into a pest report) but not which one should trigger a report to the City for bed bugs. HHVC to decide; the copy is unchanged until then."
+				},
+				'**Report it to the City** if your landlord does not start fixing the problem within 72 hours. [Report bed bugs](bedBugReport)'
+			]
+		},
+		{
 			heading: 'Learn more about bed bugs',
-			karl: "Maps to an eighth Title and text block: Title = this heading, Text = the paragraph plus the bulleted list below. Each bullet carries a Link-tool External link folded into this block's rich text — the verified Information schema has no external-URL card, so links are kept inline rather than as cards.",
+			karl: "Maps to a Title and text block: Title = this heading, Text = the two paragraphs plus the bulleted list below. Each link is a Link-tool External link folded into this block's rich text — the verified Information schema has no external-URL card, so links are kept inline rather than as cards. On 2026-12-13 (consistency audit) the UC IPM Spanish-resources link left the list for a paragraph of its own, word for word, to keep the list at 5, as the cockroach guide did with its video; the rat and mold guides carry it the same way.",
 			kind: 'placement',
 			paragraphs: [
-				'These guides come from the University of California Statewide Integrated Pest Management Program (UC IPM), the CDC, the EPA, and SF Environment.'
+				'These guides come from the University of California Statewide Integrated Pest Management Program (UC IPM), the CDC, the EPA, and SF Environment.',
+				'[UC IPM: Recursos en español](https://ipm.ucanr.edu/IPMPROJECT/recursos-espanol.html). Guías sobre plagas en español.'
 			],
 			bullets: [
 				'[UC IPM: Bed bugs](https://ipm.ucanr.edu/home-and-landscape/bed-bugs/). How to identify, find, and control bed bugs.',
 				'[CDC: About bed bugs](https://www.cdc.gov/bed-bugs/about/index.html). Bites, health risks, and prevention.',
 				'[EPA: Bed bugs](https://www.epa.gov/bedbugs). Federal guidance on finding and treating bed bugs.',
 				'[UC IPM: Hiring a pest control company](https://ipm.ucanr.edu/home-and-landscape/hiring-a-pest-control-company/). Questions to ask before you hire.',
-				'[SF Environment: Pest management in your home (PDF)](https://www.sfenvironment.org/media/13819). A handout in English, Spanish, and Chinese.',
-				'[UC IPM: Recursos en español](https://ipm.ucanr.edu/IPMPROJECT/recursos-espanol.html). Guías sobre plagas en español.'
+				'[SF Environment: Pest management in your home (PDF)](https://www.sfenvironment.org/media/13819). A handout in English, Spanish, and Chinese.'
 			]
 		},
 		{

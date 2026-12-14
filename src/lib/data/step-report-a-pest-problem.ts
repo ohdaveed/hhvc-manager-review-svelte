@@ -11,7 +11,7 @@ export const stepPestReport = {
 	sections: [
 		{
 			heading: 'Who this information is for',
-			karl: 'Maps to the Intro panel — Step by step has no things_to_know, so this is the free-text slot before the steps and the right home for an audience line. The live pattern is sf.gov/manage-covid-19-schools-childcare-and-youth-programs, which titles it "Who this information is for" and lists the audiences as bullets.',
+			karl: 'Maps to the Intro panel — Step by step has no things_to_know, so this is the free-text slot before the steps and the right home for an audience line. The live pattern is sf.gov/manage-covid-19-schools-childcare-and-youth-programs, which titles it "Who this information is for" and lists the audiences as bullets. Intro is one rich-text field with no Title of its own: the heading is typed into that rich text above the paragraph, or left out, and the paragraph and bullets follow in the same field.',
 			kind: 'body',
 			component: 'intro',
 			paragraphs: [
@@ -25,7 +25,7 @@ export const stepPestReport = {
 		},
 		{
 			heading: 'What to do',
-			karl: 'Maps to the repeatable Steps panel. Each step below is one Step block with step_type "number", a Title, and a rich-text Step description. Optional, Cost and Time stay blank — none has a confirmed case-independent value. The Transaction link on each step is the field that makes this an overview rather than a duplicate: it points at the page that already holds the detail.',
+			karl: 'Maps to the repeatable Steps panel. Each step below is one Step block with step_type "number", a Title, and a rich-text Step description. Optional, Cost and Time stay blank — none has a confirmed case-independent value. The Transaction link on each step is the field that makes this an overview rather than a duplicate: it points at the page that already holds the detail. The Steps panel has no title field, so "What to do" is the mockup\'s label and nothing is typed for it; this is not Transaction\'s What to do panel and there is no Section block.',
 			kind: 'body',
 			steps: [
 				{
@@ -46,7 +46,7 @@ export const stepPestReport = {
 						'You can report a building you do not live in, and you can report on behalf of someone else.',
 						'If you rent, tell your landlord first, unless the problem is urgent. [Tenant rights when reporting housing conditions](tenantRights) explains how long to wait.'
 					],
-					karl: 'Step 1. Step description: one Text block holding the paragraph and the bullets, whose rich-text Link tool carries the nine condition report pages as Internal links (report regroup, 2026-11-25). Transaction link: the reporting page closest to the reader — set per case, or left blank because nine apply here.'
+					karl: 'Step 1. Step description (one rich-text field, not a Text block) holds the paragraph and the bullets; its Link tool carries the nine condition report pages as Internal links (report regroup, 2026-11-25). Transaction link: the reporting page closest to the reader — set per case, or left blank because nine apply here.'
 				},
 				{
 					title: 'Check what Healthy Housing can inspect',

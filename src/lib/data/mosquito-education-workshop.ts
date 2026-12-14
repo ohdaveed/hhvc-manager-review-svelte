@@ -4,8 +4,12 @@ export const mosquitoWorkshop = {
 	title: 'Free mosquito education workshop for youth',
 	reading: 'Grade 7',
 	editorNote:
-		'Campaign page mock. Maps conceptually to Karl\'s "Campaign" content type (see docs/wagtail-content-mapping.md). Spotlight, Additional-content Accordion sections, and Top facts now render as their own real-Karl-matching components (verified live against sf.gov/shop-dine-sf and sf.gov/1865-til-infinity) — remaining Campaign page-level fields with no mockup equivalent: Primary agency, Logo, Background header image, Color theme (no source image assets exist for this illustrative program). Workshop form: the CTA links OUT to a Fillout form, matching how SF.gov form pages behave — the page describes the service and hands off to the real form rather than embedding one. The URL is a REPLACE-ME sentinel: no Fillout form exists for this workshop yet. The embedded mock at forms/mosquito-workshop-request/ is retained as a design reference for what that form should capture, but nothing links to it and it has no intake backend. SME placeholder — production form URL, intake backend, capacity, service area, lead time, and standards crosswalk below are illustrative example content for mockup review; confirm actual values with HHVC before publication. In Karl Button: screenreader label “Go to mosquito workshop request form.”',
+		'Campaign page mock. Maps conceptually to Karl\'s "Campaign" content type (see docs/wagtail-content-mapping.md). Spotlight, Additional-content Accordion sections, and Top facts now render as their own real-Karl-matching components (verified live against sf.gov/shop-dine-sf and sf.gov/1865-til-infinity) — remaining Campaign page-level fields with no mockup equivalent: Primary agency, Logo, Background header image, Color theme (no source image assets exist for this illustrative program). Workshop form: the CTA links OUT to a Fillout form, matching how SF.gov form pages behave — the page describes the service and hands off to the real form rather than embedding one. The URL is a REPLACE-ME sentinel: no Fillout form exists for this workshop yet. The embedded mock at forms/mosquito-workshop-request/ is retained as a design reference for what that form should capture, but nothing links to it and it has no intake backend. SME placeholder — production form URL, intake backend, capacity, service area, lead time, and standards crosswalk below are illustrative example content for mockup review; confirm actual values with HHVC before publication. In Karl Button: screenreader label “Go to mosquito workshop request form.” CONTACT US (2026-12-13): the program phone moved out of Top facts into the page-level contact, which maps to Contact us (Phone block: Owner = “Mosquito Control Program”, Phone number = 415-252-3806). UNVERIFIED: 415-252-3806 appears in no tier-1/2/3 source doc (source-of-truth audit 2026-07-06, cross-cutting finding #2); the tier-1-confirmed DPH number is 415-252-3800 and this reads as a digit swap. A contact entry is a plain string and cannot carry an `unverified` flag, so the flag lives here and in the open question `mosquito-program-phone`. Confirm the real program line with HHVC before entering it in Karl.',
 	editorStatus: 'placeholder',
+	contact: {
+		phone: ['415-252-3806'],
+		other: ['Mosquito Control Program']
+	},
 	sections: [
 		{
 			heading: 'Bring mosquito science to your students',
@@ -21,17 +25,40 @@ export const mosquitoWorkshop = {
 					license: 'CC0 (public domain)'
 				}
 			},
-			karl: 'Maps to Spotlight 1: Spotlight title = this heading, Spotlight description = the paragraphs below. Spotlight image = the magnified mosquito, which is what students see at the workshop\'s microscope stations — it carries the page\'s point rather than decorating it. Upload the 1390×1043 file (Spotlight needs 1080×350px+, 4:3 recommended; this is 4:3) with Image alignment "Full width", which puts the text under the image as the mockup shows. The source photo had a caption band printed along its bottom; that band is cropped off, because text in an image is not allowed on SF.gov. CC0, so no attribution is required. Spotlight 2 ("Request a workshop") still needs its own image — flag for Digital Services. No button set here; the workshop CTA lives in Spotlight 2 ("Request a workshop" section below) instead. Renders as a light-blue Spotlight box, confirmed live against sf.gov/shop-dine-sf and sf.gov/1865-til-infinity.',
+			karl: 'Maps to Spotlight 1: Spotlight title = this heading, Spotlight description = the paragraphs below. The last paragraph ("This is a free City service…") was a callout until 2026-12-13; Spotlight has no callout field, so it moved to the end of the Spotlight description with its words unchanged. Spotlight image = the magnified mosquito, which is what students see at the workshop\'s microscope stations — it carries the page\'s point rather than decorating it. Upload the 1390×1043 file (Spotlight needs 1080×350px+, 4:3 recommended; this is 4:3) with Image alignment "Full width", which puts the text under the image as the mockup shows. The source photo had a caption band printed along its bottom; that band is cropped off, because text in an image is not allowed on SF.gov. CC0, so no attribution is required. Spotlight 2 ("Request a workshop") still needs its own image — flag for Digital Services. No button set here; the workshop CTA lives in Spotlight 2 ("Request a workshop" section below) instead. Renders as a light-blue Spotlight box, confirmed live against sf.gov/shop-dine-sf and sf.gov/1865-til-infinity.',
 			kind: 'body',
 			component: 'spotlight',
 			paragraphs: [
 				'Healthy Housing and Vector Control (HHVC) offers a free mosquito education workshop for youth audiences in San Francisco.',
-				'Our team sets up science stations where students look at mosquitoes up close, find out where they breed, and learn how avoiding bites helps prevent disease.'
-			],
-			callout: {
-				karl: 'Spotlight has no callout field — fold this "free program" note into the Spotlight description as a bolded lead-in, or flag for Digital Services if a distinct callout is needed.',
-				text: 'This is a free City service for eligible schools, summer camps, museums, and science fairs within San Francisco.'
-			}
+				'Our team sets up science stations where students look at mosquitoes up close, find out where they breed, and learn how avoiding bites helps prevent disease.',
+				'This is a free City service for eligible schools, summer camps, museums, and science fairs within San Francisco.'
+			]
+		},
+		{
+			heading: 'Questions before you apply',
+			karl: 'Maps to Top facts: Facts title = this heading, and each fact below is one Fact item (Fact title = the short label, Fact text = the full detail). Sits directly after Spotlight 1 because that is where Karl renders Top facts (Spotlight 1, Top facts, Additional content, Spotlight 2); until 2026-12-13 it came after Spotlight 2, an order Karl cannot publish. Two things left this panel on 2026-12-13. The intro paragraph ("Call or email the Mosquito Control Program if you need help deciding…") went: Top facts has no intro field, it named no email, and its point is already Spotlight 2\'s second paragraph and the Contact us panel. The "Contact" fact moved to Contact us (the page-level contact), because a phone number belongs in Contact us\'s Phone block, not in a Fact item. Renders as a boxed Top facts panel.',
+			kind: 'body',
+			component: 'top-facts',
+			facts: [
+				{
+					label: 'Service area',
+					text: 'Available to schools, camps, museums, and youth groups located within San Francisco'
+				},
+				{
+					label: 'Group size',
+					text: 'Up to about 60 students a session. We can split larger groups',
+					unverified: true,
+					unverifiedReason:
+						'SME placeholder — capacity is illustrative example content for mockup review; confirm actual value with HHVC before publication (see page editorNote).'
+				},
+				{
+					label: 'Lead time',
+					text: 'Request at least 3 weeks before your event',
+					unverified: true,
+					unverifiedReason:
+						'SME placeholder — lead time is illustrative example content for mockup review; confirm actual value with HHVC before publication (see page editorNote).'
+				}
+			]
 		},
 		{
 			heading: 'Who can request a workshop',
@@ -66,23 +93,20 @@ export const mosquitoWorkshop = {
 		},
 		{
 			heading: 'Aligned with California education standards',
-			karl: 'Maps to a third Additional content → Accordion section block: Title = this heading, Accordion sidebar = the two paragraphs below, each bullet becomes one Accordion item. Renders as a collapsible accordion.',
+			karl: 'Maps to a third Additional content → Accordion section block: Title = this heading, Accordion sidebar = the three paragraphs below, each bullet becomes one Accordion item. The last paragraph ("Teachers can ask HHVC…") was a callout until 2026-12-13; Accordion section has no callout field, so it moved to the end of the sidebar with its words unchanged. Verify the final standards crosswalk with HHVC before publication. Renders as a collapsible accordion.',
 			kind: 'body',
 			component: 'supporting',
 			paragraphs: [
 				'The activities support California’s science standards for life science and public health.',
-				'At each station, students make observations, use them as evidence, and explain how mosquitoes depend on their surroundings.'
+				'At each station, students make observations, use them as evidence, and explain how mosquitoes depend on their surroundings.',
+				'Teachers can ask HHVC for a summary of which standards the workshop covers.'
 			],
 			bullets: [
 				'Life cycles and habitats of mosquitoes',
 				'How environmental conditions affect public health',
 				'Using tools such as microscopes to collect and interpret observations',
 				'Using what they learn to stop mosquitoes breeding at home'
-			],
-			callout: {
-				karl: 'No callout field on Accordion section or its items — fold this "standards summary available on request" note into the sidebar text or the last Accordion item\'s Body, or flag for Digital Services. Verify the final standards crosswalk with HHVC before publication (moved here from the callout text, 2026-11-26: it is an instruction to editors, not copy for teachers).',
-				text: 'Teachers can ask HHVC for a summary of which standards the workshop covers.'
-			}
+			]
 		},
 		{
 			heading: 'Request a workshop',
@@ -100,42 +124,6 @@ export const mosquitoWorkshop = {
 			],
 			button: 'Request a workshop online',
 			buttonUrl: 'https://forms.fillout.com/t/REPLACE-WITH-REAL-FORM-ID'
-		},
-		{
-			heading: 'Questions before you apply',
-			karl: 'Maps to Top facts: Facts title = this heading, and each fact below is one Fact item (Fact title = the short label, Fact text = the full detail). The phone number could alternatively live in the dedicated Contact us panel\'s Phone block (Owner = "Mosquito Control Program", Phone number = the confirmed program line) instead — Top facts is the closer fit for the other three logistics facts, so Contact us isn\'t used here to avoid splitting this content across two panels. FLAG: the 415-252-3806 number shown below is unverified (no tier-1/2/3 source; tier-1 cites 415-252-3800) — confirm with HHVC before entering it in any Karl phone field. Renders as a boxed Top facts panel.',
-			kind: 'body',
-			component: 'top-facts',
-			paragraphs: [
-				'Call or email the Mosquito Control Program if you need help deciding whether the workshop is right for your group.'
-			],
-			facts: [
-				{
-					label: 'Contact',
-					text: 'Contact the Mosquito Control Program at 415-252-3806',
-					unverified: true,
-					unverifiedReason:
-						'Phone number 415-252-3806 appears in no tier-1/2/3 source doc (source-of-truth audit 2026-07-06, cross-cutting finding #2). The tier-1-confirmed DPH number is 415-252-3800 — this reads as a digit swap. Confirm the real program line with HHVC before publication.'
-				},
-				{
-					label: 'Service area',
-					text: 'Available to schools, camps, museums, and youth groups located within San Francisco'
-				},
-				{
-					label: 'Group size',
-					text: 'Fits groups up to about 60 students per session; larger groups can be split into multiple sessions',
-					unverified: true,
-					unverifiedReason:
-						'SME placeholder — capacity is illustrative example content for mockup review; confirm actual value with HHVC before publication (see page editorNote).'
-				},
-				{
-					label: 'Lead time',
-					text: 'Request at least 3 weeks before your event date to allow time for scheduling, setup, and equipment transport',
-					unverified: true,
-					unverifiedReason:
-						'SME placeholder — lead time is illustrative example content for mockup review; confirm actual value with HHVC before publication (see page editorNote).'
-				}
-			]
 		},
 		{
 			heading: 'Related pages',

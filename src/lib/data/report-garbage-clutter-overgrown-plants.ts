@@ -21,19 +21,19 @@ export const garbageReport = {
 	whatToKnow: {
 		thingsToKnow: [
 			{
-				label: 'If someone may need support',
-				text: 'Adult Protective Services can help an older or dependent adult who is living with a lot of stored items. [Get help from Adult Protective Services](https://www.sf.gov/recognize-and-get-help-for-elder-abuse-in-san-francisco)'
+				label: 'How fast we respond',
+				text: 'It may take us a few weekdays to get back to you.'
 			},
 			{
-				label: 'If stored items block an exit',
-				text: 'If stored items block an exit or could start a fire, the Fire Marshal can help make the building safe. [Report a fire safety concern](https://www.sf.gov/report-fire-life-safety-issue)'
+				label: 'If someone may need support',
+				text: 'Adult Protective Services can help an older or dependent adult who is living with a lot of stored items. [Get help from Adult Protective Services](https://www.sf.gov/recognize-and-get-help-for-elder-abuse-in-san-francisco) If stored items block an exit or could start a fire, the Fire Marshal can help make the building safe. [Report a fire safety concern](https://www.sf.gov/report-fire-life-safety-issue)'
 			}
 		]
 	},
 	sections: [
 		{
 			heading: 'What to do',
-			karl: 'Karl: what_to_do StreamField. Each step below = one Section block (section_title + section_specifics). The 311 action comes first.',
+			karl: 'Karl: what_to_do StreamField. Each step below = one Section block (section_title + section_specifics). Step order is the one all 9 report pages share (2026-12-13): any step this condition needs first, then "Gather your details", then "Start your report" with the 311 button last. This page needs no step before Gather your details.',
 			kind: 'body',
 			steps: [
 				{
@@ -42,19 +42,18 @@ export const garbageReport = {
 						'Have these details ready before you start. Only share what applies to your situation:'
 					],
 					bullets: [
-						'The address or location',
-						'The condition: garbage, debris, clutter, stored items, overgrown plants and brush, or poison oak',
-						'Whether it is inside, outside, or in a shared area',
-						'How long it has been happening',
-						'Whether you saw rats, mice, or other pests nearby',
-						'Your contact information, if you want an inspector to contact you'
+						'**What you saw:** Garbage, debris, clutter, stored items, overgrown plants and brush, or poison oak.',
+						'**Where it is:** The address or location, and whether it is inside, outside, or in a shared area.',
+						'**When it started:** How long it has been happening.',
+						'**Other issues:** Whether you saw rats, mice, or other pests nearby.',
+						'**Your contact info:** Leave a phone number or email if you want an inspector to contact you.'
 					],
 					callout: {
 						karl: 'Callout block inside the "Gather your details" Section specifics: single rich text field, no separate title. Text: the one confidentiality sentence (Decided: the same on every page, once per page) plus the photo note. The old page\'s "Reporter identities are only shared with the City Attorney\'s Office" line is not carried (Decided).',
 						text: 'We never share your name or contact information. You do not need to send photos.',
 						title: false
 					},
-					karl: 'what_to_do -> Section. Section title: "Gather your details". Section specifics: Text block (intro sentence + bulleted checklist) + Callout block below.'
+					karl: 'what_to_do -> Section. Section title: "Gather your details". Section specifics: Text block (intro sentence + bulleted checklist) + Callout block below. The checklist took the bold lead-ins the other report pages use on 2026-12-13 (What you saw, Where it is, When it started, Other issues, Your contact info); the address and inside-or-outside lines became one Where it is item.'
 				},
 				{
 					title: 'Start your report',
@@ -63,25 +62,16 @@ export const garbageReport = {
 						'Poison oak is a noxious plant. When it is reported on private property, we require the property owner to remove it. If you see poison oak on public property, report it to Public Works.'
 					],
 					button: 'Report through 311',
-					after: [
-						'**Other ways to report**',
-						'**Call 311 to make a report**',
-						'415-701-2311 if you are outside of San Francisco',
-						'TDD/TTY 711 if you are deaf, hard of hearing, or have a speech disability',
-						'**Use our Mobile App**',
-						'Download our mobile app to report a problem and track your request. Available on Android or iOS.',
-						'[Learn more about the SF311 mobile app](https://www.sf.gov/sf311-mobile-app)'
-					],
-					karl: 'what_to_do -> Section. Section title: "Start your report". Section specifics: Text block (these two paragraphs; the poison oak one was added on 2026-11-26 from HHVC: owners must remove reported poison oak, and Public Works takes it on public property) + Button link block ("Report through 311") + Text block ("Other ways to report", the `after` lines). The one-line SRO note every report page carried was removed on 2026-11-26 (owner). The Article 11 line was folded in on 2026-11-26 from the retired "What the Health Code requires" custom section (HHVC content standards Ch. 8.7.1-8.7.2), and the who-can-report line was dropped: What happens after you report owns it.'
+					buttonUrl: 'https://www.sf.gov/topics--311-online-services',
+					karl: 'what_to_do -> Section. Section title: "Start your report". Section specifics: Text block (these two paragraphs; the poison oak one was added on 2026-11-26 from HHVC: owners must remove reported poison oak, and Public Works takes it on public property) + Button link block ("Report through 311", SF.gov page: the 311 online services page, https://www.sf.gov/topics--311-online-services, the same destination as the "View 311 online services" button on the live sf.gov/report-health-nuisance-or-hazards page; it is not in this corpus, so it is written as its URL). The 311 phone lines are not repeated in this step: the Contact us block carries them, and "Other ways to report" is an accordion in Special cases (2026-12-13). The one-line SRO note every report page carried was removed on 2026-11-26 (owner). The Article 11 line was folded in on 2026-11-26 from the retired "What the Health Code requires" custom section (HHVC content standards Ch. 8.7.1-8.7.2), and the who-can-report line was dropped: What happens after you report owns it.'
 				}
 			]
 		},
 		{
 			heading: 'While you wait: tips to help with the problem',
-			karl: 'Maps to supporting_information (Accordions), collapsed by default as the real accordion renders. Contents: one Text block (lead paragraph + tips). Cut on 2026-11-26 (page review, as on Report rats or mice) to the tips a resident can act on now. The NEHA link, a national reference with no step a resident can take, was dropped.',
+			karl: 'Maps to supporting_information (Accordions), collapsed by default as the real accordion renders. Contents: one Text block (tips). The response-time lead paragraph moved to Things to know on 2026-12-13, because every reader needs it and a collapsed accordion hides it. Cut on 2026-11-26 (page review, as on Report rats or mice) to the tips a resident can act on now. The NEHA link, a national reference with no step a resident can take, was dropped.',
 			kind: 'body',
 			component: 'supporting',
-			paragraphs: ['It may take us a few weekdays to get back to you.'],
 			bullets: [
 				'**Contain garbage:** Bag garbage before you toss it, and keep bin lids fully closed.',
 				'**Trim plants:** Cut back overgrown plants and brush, especially where they touch buildings or fences.',
@@ -89,8 +79,18 @@ export const garbageReport = {
 			]
 		},
 		{
+			heading: 'Other ways to report',
+			karl: 'Maps to supporting_information (Accordions), which Karl heads "Special cases" by default (special_cases left blank). That is where live sf.gov 311 report pages put "Other ways to report" (checked 2026-12-13 on sf.gov/report-health-nuisance-or-hazards). Contents: one Text block (the mobile app lines, with the Android and iOS store links the live page uses; the bold "Use our Mobile App" label was dropped because the accordion heading already names the block, and three one-line paragraphs read as a list). Moved here on 2026-12-13 from the `after` lines of the step with the 311 button; the "Call 311 to make a report" lines were dropped rather than moved, because the Contact us block already carries all three phone lines.',
+			kind: 'body',
+			component: 'supporting',
+			paragraphs: [
+				'Download our mobile app to report a problem and track your request. Available on [Android](https://play.google.com/store/apps/details?id=org.sfgov.sf311) or [iOS](https://apps.apple.com/us/app/sf311/id666635420).',
+				'[Learn more about the SF311 mobile app](https://www.sf.gov/sf311-mobile-app)'
+			]
+		},
+		{
 			heading: 'Related pages',
-			karl: 'Maps to the related panel: repeatable field "Page *" with a "Choose a page" button. 4 cards below = 4 related "Page" entries. All internal SF.gov pages — Karl Related is a page chooser and cannot hold external links.',
+			karl: 'Maps to the related panel: repeatable field "Page *" with a "Choose a page" button. 4 cards below = 4 related "Page" entries, in the order all 9 report pages share (2026-12-13): What happens after you report, Tenant rights, What HHVC can inspect, then the sibling report. All internal SF.gov pages — Karl Related is a page chooser and cannot hold external links.',
 			kind: 'placement',
 			cardClass: 'title-only',
 			cards: [
@@ -103,12 +103,12 @@ export const garbageReport = {
 					target: 'tenantRights'
 				},
 				{
-					title: 'Report rats or mice',
-					target: 'rodentsReport'
-				},
-				{
 					title: 'Learn what Healthy Housing and Vector Control can inspect',
 					target: 'scopeInfo'
+				},
+				{
+					title: 'Report rats or mice',
+					target: 'rodentsReport'
 				}
 			]
 		}

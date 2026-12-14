@@ -21,7 +21,7 @@ export const animalWasteReport = {
 		thingsToKnow: [
 			{
 				label: 'Private property only',
-				text: 'We respond to animal waste on private property, such as yards, buildings, and shared areas. We do not respond to dog waste on sidewalks or streets.'
+				text: 'We respond to animal waste on private property, such as yards, buildings, and shared areas. We do not respond to dog waste on sidewalks or streets. It may take us a few weekdays to get back to you.'
 			},
 			{
 				label: 'Raccoon droppings',
@@ -32,7 +32,7 @@ export const animalWasteReport = {
 	sections: [
 		{
 			heading: 'What to do',
-			karl: 'Karl: what_to_do StreamField. Each step below = one Section block (section_title + section_specifics). The 311 action comes first.',
+			karl: 'Karl: what_to_do StreamField. Each step below = one Section block (section_title + section_specifics). Step order is the one all 9 report pages share (2026-12-13): any step this condition needs first, then "Gather your details", then "Start your report" with the 311 button last.',
 			kind: 'body',
 			steps: [
 				{
@@ -67,25 +67,16 @@ export const animalWasteReport = {
 						'Pigeon droppings have their own page: [Report pigeon droppings, nesting, or feeding](pigeonReport).'
 					],
 					button: 'Report through 311',
-					after: [
-						'**Other ways to report**',
-						'**Call 311 to make a report**',
-						'415-701-2311 if you are outside of San Francisco',
-						'TDD/TTY 711 if you are deaf, hard of hearing, or have a speech disability',
-						'**Use our Mobile App**',
-						'Download our mobile app to report a problem and track your request. Available on Android or iOS.',
-						'[Learn more about the SF311 mobile app](https://www.sf.gov/sf311-mobile-app)'
-					],
-					karl: 'what_to_do -> Section. Section title: "Start your report". Section specifics: Text block (these 3 paragraphs: the action, the public-property routing, and the pigeon page) + Button link block ("Report through 311") + Text block ("Other ways to report", the `after` lines). The one-line SRO note every report page carried was removed on 2026-11-26 (owner). The Article 11 line was folded in on 2026-11-26 from the retired "What the Health Code requires" custom section (HHVC content standards Ch. 8.7.1-8.7.2), and the who-can-report line was dropped: What happens after you report owns it.'
+					buttonUrl: 'https://www.sf.gov/topics--311-online-services',
+					karl: 'what_to_do -> Section. Section title: "Start your report". Section specifics: Text block (these 3 paragraphs: the action, the public-property routing, and the pigeon page) + Button link block ("Report through 311", SF.gov page: the 311 online services page, https://www.sf.gov/topics--311-online-services, the same destination as the "View 311 online services" button on the live sf.gov/report-health-nuisance-or-hazards page; it is not in this corpus, so it is written as its URL). The 311 phone lines are not repeated in this step: the Contact us block carries them, and "Other ways to report" is an accordion in Special cases (2026-12-13). The one-line SRO note every report page carried was removed on 2026-11-26 (owner). The Article 11 line was folded in on 2026-11-26 from the retired "What the Health Code requires" custom section (HHVC content standards Ch. 8.7.1-8.7.2), and the who-can-report line was dropped: What happens after you report owns it.'
 				}
 			]
 		},
 		{
 			heading: 'While you wait: tips to help with the problem',
-			karl: 'Maps to supporting_information (Accordions), collapsed by default as the real accordion renders. Contents: one Text block (lead paragraph + tips). Cut on 2026-11-26 (page review, as on Report rats or mice) to the tips a resident can act on now. The pet waste tip is the Decided cross-link line.',
+			karl: 'Maps to supporting_information (Accordions), collapsed by default as the real accordion renders. Contents: one Text block (tips). The response-time lead paragraph moved to the first Things to know item on 2026-12-13, because every reader needs it and a collapsed accordion hides it (Help Center: response time belongs in Things to know). Cut on 2026-11-26 (page review, as on Report rats or mice) to the tips a resident can act on now. The pet waste tip is the Decided cross-link line.',
 			kind: 'body',
 			component: 'supporting',
-			paragraphs: ['It may take us a few weekdays to get back to you.'],
 			bullets: [
 				'**Pick up pet waste daily:** It feeds rats.',
 				'**Bag it:** Put pet waste in a bag, then in a bin with a tight lid.'
@@ -109,8 +100,18 @@ export const animalWasteReport = {
 			]
 		},
 		{
+			heading: 'Other ways to report',
+			karl: 'Maps to supporting_information (Accordions), which Karl heads "Special cases" by default (special_cases left blank). That is where live sf.gov 311 report pages put "Other ways to report" (checked 2026-12-13 on sf.gov/report-health-nuisance-or-hazards). Contents: one Text block (the mobile app lines, with the Android and iOS store links the live page uses; the bold "Use our Mobile App" label was dropped because the accordion heading already names the block, and three one-line paragraphs read as a list). Moved here on 2026-12-13 from the `after` lines of the step with the 311 button; the "Call 311 to make a report" lines were dropped rather than moved, because the Contact us block already carries all three phone lines.',
+			kind: 'body',
+			component: 'supporting',
+			paragraphs: [
+				'Download our mobile app to report a problem and track your request. Available on [Android](https://play.google.com/store/apps/details?id=org.sfgov.sf311) or [iOS](https://apps.apple.com/us/app/sf311/id666635420).',
+				'[Learn more about the SF311 mobile app](https://www.sf.gov/sf311-mobile-app)'
+			]
+		},
+		{
 			heading: 'Related pages',
-			karl: 'Maps to the related panel: repeatable field "Page *" with a "Choose a page" button. 4 cards below = 4 related "Page" entries. All internal SF.gov pages — Karl Related is a page chooser and cannot hold external links.',
+			karl: 'Maps to the related panel: repeatable field "Page *" with a "Choose a page" button. 5 cards below = 5 related "Page" entries, in the order all 9 report pages share (2026-12-13): What happens after you report, Tenant rights, What HHVC can inspect (added 2026-12-13), then the sibling reports. All internal SF.gov pages — Karl Related is a page chooser and cannot hold external links.',
 			kind: 'placement',
 			cardClass: 'title-only',
 			cards: [
@@ -119,16 +120,20 @@ export const animalWasteReport = {
 					target: 'afterReport'
 				},
 				{
+					title: 'Tenant rights when reporting housing conditions',
+					target: 'tenantRights'
+				},
+				{
+					title: 'Learn what Healthy Housing and Vector Control can inspect',
+					target: 'scopeInfo'
+				},
+				{
 					title: 'Report pigeon droppings, nesting, or feeding',
 					target: 'pigeonReport'
 				},
 				{
 					title: 'Report rats or mice',
 					target: 'rodentsReport'
-				},
-				{
-					title: 'Tenant rights when reporting housing conditions',
-					target: 'tenantRights'
 				}
 			]
 		}

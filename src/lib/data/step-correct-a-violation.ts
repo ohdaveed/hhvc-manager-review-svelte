@@ -12,7 +12,7 @@ export const stepCorrectViolation = {
 	sections: [
 		{
 			heading: 'Who this information is for',
-			karl: 'Maps to the Intro panel. Step by step has no things_to_know, so the audience line lives here.',
+			karl: 'Maps to the Intro panel. Step by step has no things_to_know, so the audience line lives here. Intro is one rich-text field with no Title of its own: the heading is typed into that rich text above the paragraph, or left out, and the paragraph and bullets follow in the same field.',
 			kind: 'body',
 			component: 'intro',
 			paragraphs: [
@@ -26,7 +26,7 @@ export const stepCorrectViolation = {
 		},
 		{
 			heading: 'What to do',
-			karl: 'Maps to the repeatable Steps panel, step_type "number". Cost and Time stay blank throughout: a reinspection fee applies only in some cases and no confirmed amount exists, and every interval is set by the notice rather than by the process.',
+			karl: 'Maps to the repeatable Steps panel, step_type "number". Cost and Time stay blank throughout: a reinspection fee applies only in some cases and no confirmed amount exists, and every interval is set by the notice rather than by the process. The Steps panel has no title field, so "What to do" is the mockup\'s label and nothing is typed for it; this is not Transaction\'s What to do panel and there is no Section block.',
 			kind: 'body',
 			steps: [
 				{

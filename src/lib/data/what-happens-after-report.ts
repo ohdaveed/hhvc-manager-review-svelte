@@ -33,7 +33,7 @@ export const afterReport = {
 			ordered: true,
 			bullets: [
 				'**You report through 311.** 311 receives the report and sends it to the right City department when possible.',
-				'**Environmental Health reviews the report.** HHVC may review the complaint if it involves a housing or pest-related public health concern. 311 routes the complaint to Environmental Health, and HHVC assigns it to an inspector. This can take a few days. We process complaints on weekdays.',
+				'**Environmental Health reviews the report.** Healthy Housing and Vector Control (HHVC) may review the complaint if it involves a housing or pest-related public health concern. 311 routes the complaint to Environmental Health, and HHVC assigns it to an inspector. This can take a few days. We process complaints on weekdays.',
 				{
 					text: '**Another agency may take it.** If your complaint involves structural water intrusion, HHVC routes it to the Department of Building Inspection (DBI). That includes leaking roof frames, structural plumbing leaks, and broken water heaters. DBI handles these under the San Francisco Housing Code (2025). HHVC handles only moisture from condensation, humidity, or poor ventilation.',
 					unverified: true,
@@ -61,13 +61,13 @@ export const afterReport = {
 		},
 		{
 			heading: 'Tenant rights and retaliation',
-			karl: 'Paragraphs map to a sixth Title and text block (Title = this heading, Text = the two paragraphs). Resolved schema gap: the verified Information form has no confirmed button/CTA block type (button converted to inline link) — folded into this block’s rich text (Internal link → tenantRights) — flag this gap for Digital Services rather than assuming a dedicated button block exists. On 2026-11-26 the opening sentence it shared word for word with tenantRights, and the rule that an owner cannot retaliate, moved to tenantRights, which is where a worried tenant lands; this block keeps the confidentiality sentence, which is about the report, and points there.',
+			karl: 'Paragraphs map to the "Tenant rights and retaliation" Title and text block (Title = this heading, Text = the two paragraphs). Resolved schema gap: the verified Information form has no confirmed button/CTA block type (button converted to inline link) — folded into this block’s rich text (Internal link → tenantRights) — flag this gap for Digital Services rather than assuming a dedicated button block exists. On 2026-11-26 the opening sentence it shared word for word with tenantRights, and the rule that an owner cannot retaliate, moved to tenantRights, which is where a worried tenant lands; this block keeps the confidentiality sentence, which is about the report, and points there.',
 			kind: 'body',
 			paragraphs: [
 				'You can report a condition in a building you rent. We never share your name or contact information.',
 				'Worried your landlord will retaliate? The tenant rights page explains what retaliation looks like and where to get help.'
 			],
-			bullets: ['[Tenant rights and reporting](tenantRights)']
+			bullets: ['[Tenant rights when reporting housing conditions](tenantRights)']
 		},
 		{
 			heading: 'If a problem is found',
@@ -109,7 +109,7 @@ export const afterReport = {
 		{
 			heading: 'What to expect on timing and results',
 			fieldKey: 'what-this-page-does-not-promise',
-			karl: 'Maps to an eighth Title and text block: Title = this heading, Text = the bulleted list below (no paragraphs precede it here).',
+			karl: 'Maps to the "What to expect on timing and results" Title and text block: Title = this heading, Text = the bulleted list below (no paragraphs precede it here).',
 			kind: 'body',
 			bullets: [
 				'HHVC cannot promise an exact time or date when an inspector will call you or arrive at your building.',

@@ -137,7 +137,7 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
 		fields: [
 			{
 				slug: 'sf.gov/find-healthy-housing-inspector-by-neighborhood',
-				path: 'sections.0.paragraphs.0'
+				path: 'sections.1.paragraphs.0'
 			}
 		]
 	},
@@ -232,44 +232,44 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
 	{
 		id: 'mosquito-program-phone',
 		question: 'What is the Mosquito Control Program phone number?',
-		note: 'Mockup uses 415-252-3806, which appears in no source; the audit found 415-252-3800 as a tier-1 SFDPH number and suspects a digit swap.',
-		fields: [{ slug: MOSQUITO_WS, path: 'sections.5.facts.0' }]
+		note: "Mockup uses 415-252-3806, which appears in no source; the audit found 415-252-3800 as a tier-1 SFDPH number and suspects a digit swap. Since 2026-12-13 the number is in the workshop page's `contact.phone` (Karl Contact us), not a Top facts item. A contact entry is a plain string with no `unverified` flag, so no corpus field is flagged and this question names none; the page's editorNote carries the warning.",
+		fields: []
 	},
 	{
 		id: 'mosquito-workshop-request',
 		question: 'How does a group request a mosquito education workshop?',
 		note: 'No request form exists yet; the button is a placeholder.',
-		fields: [{ slug: MOSQUITO_WS, path: 'sections.4.paragraphs.0' }]
+		fields: [{ slug: MOSQUITO_WS, path: 'sections.5.paragraphs.0' }]
 	},
 	{
 		id: 'mosquito-workshop-capacity',
 		question: 'How many students fit in one mosquito workshop session?',
 		note: 'Mockup placeholder: about 60.',
-		fields: [{ slug: MOSQUITO_WS, path: 'sections.5.facts.2' }]
+		fields: [{ slug: MOSQUITO_WS, path: 'sections.1.facts.1' }]
 	},
 	{
 		id: 'mosquito-workshop-lead-time',
 		question: 'How far ahead must a mosquito workshop be requested?',
 		note: 'Mockup placeholder: 3 weeks.',
-		fields: [{ slug: MOSQUITO_WS, path: 'sections.5.facts.3' }]
+		fields: [{ slug: MOSQUITO_WS, path: 'sections.1.facts.2' }]
 	},
 	{
 		id: 'ipm-session-request',
 		question: 'How does a group request an IPM education session?',
 		note: 'Mockup placeholder: through 311.',
-		fields: [{ slug: IPM_ED, path: 'sections.4.paragraphs.0' }]
+		fields: [{ slug: IPM_ED, path: 'sections.5.paragraphs.0' }]
 	},
 	{
 		id: 'ipm-session-capacity',
 		question: 'How many residents fit in one IPM education session?',
 		note: 'Mockup placeholder: about 40.',
-		fields: [{ slug: IPM_ED, path: 'sections.5.facts.2' }]
+		fields: [{ slug: IPM_ED, path: 'sections.1.facts.1' }]
 	},
 	{
 		id: 'ipm-session-lead-time',
 		question: 'How far ahead must an IPM education session be requested?',
 		note: 'Mockup placeholder: 2 weeks.',
-		fields: [{ slug: IPM_ED, path: 'sections.5.facts.3' }]
+		fields: [{ slug: IPM_ED, path: 'sections.1.facts.2' }]
 	},
 	// --- Community-education pages ported from HHVC_manager_review_current_tool_package
 	{
@@ -280,7 +280,7 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
 		fields: [
 			{
 				slug: 'sf.gov/bed-bugs-prevent-find-and-prepare-for-treatment',
-				path: 'sections.6.bullets.0'
+				path: 'sections.9.bullets.0'
 			}
 		]
 	},
@@ -328,7 +328,7 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
 		fields: [
 			{
 				slug: 'sf.gov/keep-rats-and-mice-out-of-your-home',
-				path: 'sections.6.bullets.3'
+				path: 'sections.9.bullets.1'
 			},
 			{
 				slug: 'sf.gov/what-to-expect-when-your-building-is-treated-for-pests',

@@ -9,7 +9,7 @@ export const article11Guide = {
 	metaDescription:
 		'Plain-language explanations of San Francisco Health Code Article 11 rules for garbage, pests, mold, rodents, and other public health nuisances.',
 	editorNote:
-		'Draft Report content for the Article 11 sections and violation types HHVC cites most often. It deliberately separates the legal citation from the plain-language translation, links each condition to the existing reporting route, and does not invent deadlines, fines, or case outcomes. Citations are based on the repository’s Article 11 interpretation guide and violation-content source; confirm every excerpt against the official municipal code and obtain legal review before publishing.',
+		'Draft Report content for the Article 11 sections and violation types HHVC cites most often. It deliberately separates the legal citation from the plain-language translation, links each condition to the existing reporting route, and does not invent deadlines, fines, or case outcomes. Citations are based on the repository’s Article 11 interpretation guide and violation-content source; confirm every excerpt against the official municipal code and obtain legal review before publishing. Report panels, recorded the same way on inspectionsAnnual so the two Reports can be compared (audit 2026-12-13): Date = reportDate; Spotlight = the municipal-code link; Content = every section, with links to other pages as internal links in the Body rich text (the cards are mockup presentation, and Karl publishes only their titles as link text). Left empty: Print version (no print document exists) and Partner agencies (none tagged; inspectionsAnnual tags Environmental Health, and whether this page should too is open). Primary agency is supplied by hand (U6).',
 	spotlight: {
 		title: 'Read the full Health Code',
 		paragraphs: [
@@ -120,7 +120,7 @@ export const article11Guide = {
 		},
 		{
 			heading: 'Mold and lead hazards',
-			karl: 'Report Content -> Table block. Covers Sec. 581(b)(6) and (10). The mold row links to the consolidated HHVC report path. Lead stays linked to Citywide services because it is not handled as an HHVC Article 11 reporting Transaction in this mockup.',
+			karl: 'Report Content -> Table block. Covers Sec. 581(b)(6) and (10). The mold row links to the consolidated HHVC report path. Lead is not handled as an HHVC Article 11 reporting Transaction in this mockup; the second card links the Healthy housing conditions Topic by corpus key, which does not cover lead (see that card’s note).',
 			kind: 'body',
 			table: [
 				['Health code', 'In plain language'],
@@ -139,13 +139,13 @@ export const article11Guide = {
 					title: 'Report mold',
 					text: 'Use 311 to report mold and describe the moisture source and affected area.',
 					target: 'moldReport',
-					karl: 'Report Content -> inline page link. The Card is mockup presentation; use a text link in Karl if Report has no page-card block.'
+					karl: 'Report Content -> Body rich text, internal link. Report has no page-card block, so Karl publishes only the link text (the card title) and drops this description.'
 				},
 				{
 					title: 'Find Citywide healthy housing services',
-					text: 'Find lead safety and other services outside HHVC.',
-					url: 'https://www.sf.gov/topics--healthy-housing-conditions',
-					karl: 'Report Content -> external text link. This keeps lead-service routing out of the HHVC-only content model.'
+					text: 'Report pests, mold, or garbage, look up building records, and find help keeping your home safe.',
+					target: 'healthyHousingTopic',
+					karl: "Report Content -> Body rich text, internal link to the Healthy housing conditions Topic (`healthyHousingTopic`). Linked by corpus key, not by URL, because this mockup redesigns that Topic (audit 2026-12-13). The card text was \"Find lead safety and other services outside HHVC\", which is wrong for this corpus: the Topic lists HHVC's own pages, and its editorNote records that the live page's lead content is not reproduced. It now uses the Topic's own Description. Report has no page-card block, so Karl publishes only the link text and drops this description. OPEN: this row no longer offers a lead-specific route; the Agency page routes lead to sf.gov/report-health-nuisance-or-hazards."
 				}
 			]
 		},
@@ -178,13 +178,13 @@ export const article11Guide = {
 					title: 'Report rats or mice',
 					text: 'Report rodents, burrows, droppings, and related pest concerns.',
 					target: 'rodentsReport',
-					karl: 'Report Content -> inline page link.'
+					karl: 'Report Content -> Body rich text, internal link. Report has no page-card block, so Karl publishes only the link text (the card title) and drops this description.'
 				},
 				{
 					title: 'Report cockroaches or other insects',
-					text: 'Report insect infestations and standing-water concerns.',
+					text: 'Report cockroaches, fleas, flies, wasps, or mites.',
 					target: 'insectsReport',
-					karl: 'Report Content -> inline page link.'
+					karl: 'Report Content -> Body rich text, internal link. Report has no page-card block, so Karl publishes only the link text (the card title) and drops this description.'
 				}
 			]
 		},
@@ -233,13 +233,13 @@ export const article11Guide = {
 					title: 'Correct a violation and close your case',
 					text: 'Understand the next steps after you receive a Notice of Violation.',
 					target: 'stepCorrectViolation',
-					karl: 'Report Content -> inline page link.'
+					karl: 'Report Content -> Body rich text, internal link. Report has no page-card block, so Karl publishes only the link text (the card title) and drops this description.'
 				},
 				{
 					title: 'What happens after you report',
 					text: 'Learn how a report may be reviewed and assigned for inspection.',
 					target: 'afterReport',
-					karl: 'Report Content -> inline page link.'
+					karl: 'Report Content -> Body rich text, internal link. Report has no page-card block, so Karl publishes only the link text (the card title) and drops this description.'
 				}
 			]
 		},

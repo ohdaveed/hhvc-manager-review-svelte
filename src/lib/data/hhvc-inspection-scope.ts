@@ -13,8 +13,8 @@ export const scopeInfo = {
 			karl: 'Maps to the first "Information section" → Title and text block: Title = this heading, Text = the bulleted list. The heading is the one sf.gov/manage-covid-19-schools-childcare-and-youth-programs gives an audience list (an H3 over bullets). This was the page-level `audience` field until 2026-11-26, when that field was retired; the transcript used to supply this block itself, so what goes into Karl is unchanged.',
 			kind: 'body',
 			bullets: [
-				'This page is for anyone deciding whether to report a pest or housing health problem to HHVC.',
-				'It is also for anyone who has been sent to the wrong department and needs to find the right one.'
+				'Anyone deciding whether to report a pest or housing health problem to Healthy Housing and Vector Control (HHVC).',
+				'Anyone who has been sent to the wrong department and needs to find the right one.'
 			]
 		},
 		{
@@ -33,7 +33,7 @@ export const scopeInfo = {
 		},
 		{
 			heading: 'Have this ready when you report',
-			karl: 'Maps to a second Title and text block: Title = this heading, Text = the paragraph plus three bullets. Adapted from the live Citywide "Report a health nuisance or hazards" service so HHVC reporters know what 311 needs without leaving this triage page.',
+			karl: 'Maps to the "Have this ready when you report" Title and text block: Title = this heading, Text = the paragraph plus three bullets. Adapted from the live Citywide "Report a health nuisance or hazards" service so HHVC reporters know what 311 needs without leaving this triage page.',
 			kind: 'body',
 			paragraphs: [
 				'You can make an HHVC report through 311. Having these details ready helps 311 send it to the right program.'
@@ -90,11 +90,11 @@ export const scopeInfo = {
 		},
 		{
 			heading: 'If your problem is not listed',
-			karl: 'Maps to a Title and text block: Title = this heading, Text = the bulleted list below. The Citywide health-nuisance route is an inline external link rather than an HHVC report page so this mockup does not claim responsibility for services other programs own. The Rent Board and start-with-311 bullets were removed on 2026-11-26: "Start with what you can see" already says both.',
+			karl: 'Maps to a Title and text block: Title = this heading, Text = the bulleted list below. The Citywide health-nuisance route is an inline link to the Citywide service rather than an HHVC report page so this mockup does not claim responsibility for services other programs own. Both it and the DBI link (sf.gov/report-residential-building-concern, the destination Report mold, Report a sewage leak or backup and the Agency page use; it was a placeholder "#" until 2026-12-13) are sf.gov pages outside this corpus: enter each as a Link-tool "Internal link" (page tree), even though the transcript lists them as External links by URL. The Rent Board and start-with-311 bullets were removed on 2026-11-26: "Start with what you can see" already says both.',
 			kind: 'body',
 			bullets: [
 				{
-					text: 'Some housing problems are handled by other City programs. For example, structural water intrusion, leaks, and major heating or utility failures go to the [Department of Building Inspection (DBI)](#). DBI handles these under the San Francisco Housing Code (2025).',
+					text: 'Some housing problems are handled by other City programs. For example, structural water intrusion, leaks, and major heating or utility failures go to the [Department of Building Inspection (DBI)](https://www.sf.gov/report-residential-building-concern). DBI handles these under the San Francisco Housing Code (2025).',
 					unverified: true,
 					unverifiedReason:
 						'The "San Francisco Housing Code (2025)" citation has zero tier-1 support (source-of-truth audit 2026-07-06, cross-cutting finding #1) — the DBI routing split looks intentional, but the statutory citation and "(2025)" edition tag trace only to tier-3 NotebookLM material. Source a real Housing Code citation or soften to "may be routed to DBI" before publication.'

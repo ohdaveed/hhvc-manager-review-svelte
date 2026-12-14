@@ -7,9 +7,11 @@ export const payFee = {
 	primaryAgency: 'Healthy Housing and Vector Control',
 	reading: 'Grade 7',
 	editorNote:
-		'Transaction redesign based on the live FY 2026-27 payment page and fee schedule. It puts the payment action first, then separates eligibility, annual fee tiers, invoice corrections, and late-payment consequences. The annual apartment-building fee and a reinspection fee are distinct charges; do not present reinspection rates as part of the annual bill.',
+		'Transaction redesign based on the live FY 2026-27 payment page and fee schedule. It puts the payment action first, then separates eligibility, annual fee tiers, invoice corrections, and late-payment consequences. The annual apartment-building fee and a reinspection fee are distinct charges; do not present reinspection rates as part of the annual bill. COST IN KARL (2026-12-13, audit B2): choose the Cost radio "Range", minimum $103, maximum $808. The mockup data has no field for the radio, so the Cost string below states the range in words and is kept within the 120-character Cost description cap; in Karl, where the radio already shows the range, type only what the radio does not say (based on the number of rental units; check your invoice).',
 	whatToKnow: {
-		cost: 'Annual fee based on how many rental units you have. It ranges from $103 (3 units) to $808 (more than 30 units). Check your invoice for the exact amount.',
+		// Karl: Cost radio "Range" ($103 minimum, $808 maximum); see editorNote.
+		// The description is capped at 120 characters (audit B2, was 152).
+		cost: '$103 (3 units) to $808 (more than 30 units), based on your number of rental units. Check your invoice for your amount.',
 		// Reorganized into ~2 named subsections (Karl's own "no more than 2, if
 		// you can" guidance) to match how real sf.gov Things to know entries
 		// render — each with its own H3, not one joined bullet list. The
@@ -18,7 +20,7 @@ export const payFee = {
 		// it, and none of these dollar figures are touched/reworded.
 		thingsToKnow: [
 			{
-				label: 'Who must pay',
+				label: 'Who this information is for',
 				text: 'You must pay if you own an apartment building with 3 or more rental units. This applies even if you live there.'
 			},
 			{
@@ -30,7 +32,7 @@ export const payFee = {
 	sections: [
 		{
 			heading: 'What to do',
-			karl: 'Maps to the repeatable What to Do panel — each mockup step becomes one Section carrying a Section title and one Text block in Section specifics. Transaction hosts no per-step cost, time or optional flag and no per-step page link; its Cost is a single page-level statement, which is where any fee amount belongs. The confirmed external payment URL is carried by the mockup button; confirm the production Transaction editor’s external-link treatment before publishing.',
+			karl: 'Maps to the repeatable What to Do panel — each mockup step becomes one Section carrying a Section title and one Text block in Section specifics. Transaction hosts no per-step cost, time or optional flag and no per-step page link; its Cost is a single page-level statement, which is where any fee amount belongs. The page-level Cost uses the Range radio ($103 minimum, $808 maximum). The PaySF payment URL is a Button link block in the third Section, set to its External URL radio.',
 			kind: 'body',
 			steps: [
 				{
@@ -72,9 +74,9 @@ export const payFee = {
 						unverified: true,
 						unverifiedReason:
 							'Confirm the additional half-hour reinspection fees ($128 Inspector, $115 Technician) against the FY 2026-27 Environmental Health Branch fee schedule (C7b, reopened 2026-11-26).',
-						karl: 'Callout inside the Transaction Step rich-text description. Keep the reinspection rates separate from the annual tier list so a reviewer does not mistake a potential enforcement cost for the amount due on the annual invoice. Rates are from the FY 2026-27 Environmental Health Branch fee schedule.'
+						karl: 'A Callout block in this Section’s Section specifics, a sibling of the Text block rather than part of it; Karl has one callout style and no callout title. Keep the reinspection rates separate from the annual tier list so a reviewer does not mistake a potential enforcement cost for the amount due on the annual invoice. Rates are from the FY 2026-27 Environmental Health Branch fee schedule.'
 					},
-					karl: 'what_to_do -> Section. Section title: "Confirm your annual fee". Section specifics: one Text block (intro plus seven fee-tier bullets) + one Callout block. The Callout is a single rich text field with no separate title field like this mockup callout has, and the distinction is the bolded lead-in of that one field -- retype it exactly, bold included. The tier rates are from the FY 2026-27 Environmental Health Branch fee schedule; recheck against a newly certified schedule before publication.'
+					karl: 'what_to_do -> Section. Section title: "Confirm your annual fee". Section specifics: one Text block (intro plus seven fee-tier bullets) + one Callout block. The Callout is a single rich text field with no title field, so the distinction is the bolded lead-in of that one field -- retype it exactly, bold included. The tier rates are from the FY 2026-27 Environmental Health Branch fee schedule; recheck against a newly certified schedule before publication.'
 				},
 				{
 					title: 'Pay online, in person, or by mail',

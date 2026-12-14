@@ -415,14 +415,24 @@ function findPageKey(page, pages) {
  */
 function emitPanelSources(context, panel, sources) {
 	const bySectionIndex = new Map();
+	let emittedOther = false;
 	for (const source of sources) {
 		if (!source || source.kind !== 'sections') {
 			emitPanel(context, panel, source);
+			emittedOther = true;
 			continue;
 		}
 		for (const index of matchedSectionIndexes(context, source)) {
 			if (!bySectionIndex.has(index)) bySectionIndex.set(index, source);
 		}
+	}
+	// A required panel fed only by sections, none of which the page has, is as
+	// empty as one with no source: say so rather than emit nothing. (Agency's
+	// Public records has read from a tagged section since 2026-12-13; an Agency
+	// without that section would otherwise lose the flag it used to get.)
+	if (!emittedOther && bySectionIndex.size === 0 && panel.required) {
+		emitEmptyPanel(context, panel);
+		return;
 	}
 	for (const index of [...bySectionIndex.keys()].sort((a, b) => a - b)) {
 		const source = bySectionIndex.get(index);
@@ -520,6 +530,14 @@ function emitPathPanel(context, panel, source) {
 	if (panel.note) entry.notes.push(panel.note);
 
 	if (usedPath === 'whatToKnow.cost') {
+		// A bare "Free" is the radio, not a description: typing "Free" into the
+		// description repeats what the Free radio already publishes.
+		if (String(value).trim() === 'Free') {
+			entry.fields.push({ label: 'Cost', value: 'Free (radio)' });
+			entry.notes.push('Choose the Free radio and leave Cost description empty.');
+			context.transcript.entries.push(entry);
+			return;
+		}
 		entry.fields.push({ label: 'Cost description', value: String(value) });
 		const length = String(value).length;
 		if (length > KARL_FLAGS.costDescriptionMaxChars) {
@@ -652,7 +670,7 @@ function emitSpotlightValue(context, entry, spotlight, basePath) {
 		entry.fields.push({ label: 'Button link — Link text', value: spotlight.button });
 		entry.fields.push({
 			label: 'Button link — destination',
-			value: buttonDestination(context, spotlight)
+			value: buttonDestination(context, spotlight, `${basePath}.button`)
 		});
 		noteButtonLength(entry, spotlight.button);
 	}
@@ -669,13 +687,21 @@ function emitSpotlightValue(context, entry, spotlight, basePath) {
 	if (entry.fields.length) context.transcript.entries.push(entry);
 }
 
-/** A button's destination, as the editor has to express it. */
-function buttonDestination(context, holder) {
+/**
+ * A button's destination, as the editor has to express it. A Button link with
+ * none cannot be built -- Karl's Button link is an SF.gov page or an External
+ * URL -- so a missing one is flagged at `path`, the button's own.
+ */
+function buttonDestination(context, holder, path) {
 	if (holder.buttonTarget) {
 		const destination = context.pages[holder.buttonTarget];
 		return `SF.gov page → "${destination ? destination.title : holder.buttonTarget}"`;
 	}
 	if (holder.buttonUrl) return `External URL → ${holder.buttonUrl}`;
+	context.transcript.flags.push({
+		path,
+		reason: `The button “${holder.button}” has no destination. A Button link must point to an SF.gov page or an External URL, so supply one before saving.`
+	});
 	return 'None';
 }
 
@@ -730,8 +756,13 @@ function emitSection(context, panel, source, section, index) {
 	entry.scope = scope;
 	if (panel.note) entry.notes.push(panel.note);
 	if (entry.inferred) {
+		// The Transaction reasoning is about Transaction's Custom Section; on the
+		// types not yet in use (Step by step, Location) the field map records the
+		// panels and no mockup source at all.
 		entry.notes.push(
-			'Inferred mapping — the field map documents this panel only for supporting sections. A Transaction page has no general body, and this is its only repeatable Title-and-text panel, so verify the destination before saving.'
+			context.type === 'Transaction'
+				? 'Inferred mapping — the field map documents this panel only for supporting sections. A Transaction page has no general body, and this is its only repeatable Title-and-text panel, so verify the destination before saving.'
+				: `Inferred mapping — the field map lists this panel on ${context.type} pages but records no mockup source for it, so verify the destination before saving.`
 		);
 	}
 
@@ -747,9 +778,12 @@ function emitSection(context, panel, source, section, index) {
 		// carries its own fixed label, and `special_cases` overrides the headings of
 		// supporting_information and custom_section, not this one. Saying so is the
 		// point — an editor who sees the mockup heading and no instruction for it
-		// will otherwise go looking for a field that does not exist.
+		// will otherwise go looking for a field that does not exist. Step by step's
+		// Steps panel has no heading field either; its blocks are Steps.
 		entry.notes.push(
-			`The mockup heading “${heading.value || ''}” is not typed anywhere — Karl’s What to Do panel carries its own label. Each step below becomes one Section block.`
+			context.type === 'Step by step'
+				? `The mockup heading “${heading.value || ''}” is not typed anywhere — Karl’s Steps panel has no heading field. Each step below becomes one Step block.`
+				: `The mockup heading “${heading.value || ''}” is not typed anywhere — Karl’s What to Do panel carries its own label. Each step below becomes one Section block.`
 		);
 		emitSteps(context, entry, section, index);
 		context.transcript.entries.push(entry);
@@ -771,7 +805,27 @@ function emitSection(context, panel, source, section, index) {
 		entry.notes.push(
 			'Fact items can’t be edited in this review, so these are the authored values rather than reviewed ones.'
 		);
-		emitSectionProse(context, entry, section, index, { headingAlreadyEmitted: true });
+		// Top facts is a Facts title and Fact items and nothing else, so prose
+		// beside the facts has no field: flagged, not typed.
+		for (const field of ['paragraphs', 'bullets']) {
+			const path = `sections.${index}.${field}`;
+			const { value } = resolveValue(context.page, context.reviewRecord, path);
+			claim(context, path);
+			if (
+				!foldTextAndBullets(field === 'paragraphs' ? value : [], field === 'bullets' ? value : [])
+			)
+				continue;
+			context.transcript.flags.push({
+				path,
+				reason:
+					'Top facts has only a Facts title and Fact items, with no text field. Fold this text into a Fact item, or drop it.'
+			});
+		}
+		if (section.callout)
+			emitCallout(context, entry, section.callout, `sections.${index}.callout`, {
+				host: 'Top facts',
+				field: 'a Fact item'
+			});
 		context.transcript.entries.push(entry);
 		return;
 	}
@@ -858,7 +912,17 @@ function emitSection(context, panel, source, section, index) {
 		claim(context, `sections.${index}.cards`);
 	}
 
-	if (scope !== 'cards')
+	if (SINGLE_RICH_TEXT.has(`${context.type}:${panel.rawName}`)) {
+		// One rich-text field and no Title, so the heading has no field of its own.
+		if (heading.value)
+			entry.notes.push(
+				`${panel.uiLabel} is a single rich-text field with no Title, so the mockup heading “${heading.value}” has no field of its own. Type it as the first line of the text, or leave it out.`
+			);
+		emitSectionProse(context, entry, section, index, {
+			headingAlreadyEmitted: true,
+			textLabel: panel.uiLabel
+		});
+	} else if (scope !== 'cards')
 		emitSectionProse(context, entry, section, index, { heading: heading.value });
 	if (scope !== 'prose' && section.cards && cardClass === 'authored') {
 		emitAuthoredCards(context, panel, entry, section, index, scope, heading.value);
@@ -873,6 +937,12 @@ function isDocumentUrl(url) {
 }
 
 /**
+ * Panels that are one rich-text field with no Title, so a section heading has
+ * nowhere to go: Step by step's Intro (field map, Step by step: `intro`).
+ */
+const SINGLE_RICH_TEXT = new Set(['Step by step:intro']);
+
+/**
  * A section's authored cards: each entry's own title and text, where it goes,
  * and the card's Karl note.
  *
@@ -881,8 +951,8 @@ function isDocumentUrl(url) {
  * with a destination of its own: a file URL is uploaded through the Document
  * Picker (ownerHub's fee schedule), and anything else is a link. Everywhere
  * else an authored card folds into Title and text rich text (tenantRights'
- * "Where to get tenant help"), so its destination joins the Link-tool list
- * with the rest of that block's links. That list prints only "External link"
+ * "Where to get tenant help"), so it is typed as no field of its own: its
+ * destination joins the Link-tool list with the rest of that block's links. That list prints only "External link"
  * for an inline link, whose URL is in the text; a card's URL is nowhere else
  * in the transcript, so it is printed here.
  *
@@ -908,22 +978,37 @@ function emitAuthoredCards(context, panel, entry, section, index, scope, heading
 	}
 	section.cards.forEach((card, cardIndex) => {
 		const prefix = `Entry ${cardIndex + 1}`;
-		entry.fields.push({ label: `${prefix} — Title`, value: card.title });
-		if (card.text) entry.fields.push({ label: `${prefix} — Text`, value: card.text });
 		const target = card.target || card.url;
 		const representation = card.target
 			? linkRepresentation(card.target, context.pages)
 			: `External link → ${card.url}`;
+		if (!itemised) {
+			// Title and text is a Title and a rich Text and nothing else, so a card
+			// here has no Entry fields: it is a link in the Text, labelled with the
+			// card's title, as Report's Body takes its cards.
+			if (target) entry.links.push({ label: card.title, target, representation });
+			else
+				context.transcript.flags.push({
+					path: `sections.${index}.cards.${cardIndex}`,
+					reason: `“${card.title}” has no destination. It becomes a link in this block’s Text, so it needs a page or a URL to link to.`
+				});
+			if (card.text)
+				entry.notes.push(
+					`“${card.title}” — its description has no field of its own: work it into the Text beside the link, or drop it. It reads: “${card.text}”`
+				);
+			if (card.karl) entry.notes.push(`“${card.title}” — ${card.karl}`);
+			return;
+		}
+		entry.fields.push({ label: `${prefix} — Title`, value: card.title });
+		if (card.text) entry.fields.push({ label: `${prefix} — Text`, value: card.text });
 		if (isDocument(card)) {
 			entry.fields.push({
 				label: `${prefix} — Document to upload (Document Picker)`,
 				value: String(card.url)
 			});
-		} else if (target && itemised) {
-			entry.fields.push({ label: `${prefix} — Link`, value: representation });
 		} else if (target) {
-			entry.links.push({ label: card.title, target, representation });
-		} else if (itemised) {
+			entry.fields.push({ label: `${prefix} — Link`, value: representation });
+		} else {
 			// A Body entry IS its file or its link: Karl has no item that is only a
 			// title and text, so without either this entry cannot be built.
 			context.transcript.flags.push({
@@ -953,7 +1038,11 @@ function emitSectionSpotlight(context, entry, section, index, heading) {
 	for (const field of ['paragraphs', 'image', 'button', 'buttonUrl']) {
 		if (section[field]) claim(context, `sections.${index}.${field}`);
 	}
-	if (section.callout) emitCallout(context, entry, section.callout, `sections.${index}.callout`);
+	if (section.callout)
+		emitCallout(context, entry, section.callout, `sections.${index}.callout`, {
+			host: 'A Spotlight',
+			field: 'the Spotlight description'
+		});
 }
 
 /** The prose half of a section: heading, paragraphs, bullets, table, callout. */
@@ -979,7 +1068,7 @@ function emitSectionProse(context, entry, section, index, options) {
 	const bullets = resolveValue(context.page, context.reviewRecord, bulletsPath);
 	const text = foldTextAndBullets(paragraphs.value, bullets.value, section.ordered === true);
 	if (text) {
-		entry.fields.push({ label: 'Text', value: text });
+		entry.fields.push({ label: options.textLabel || 'Text', value: text });
 		entry.overlaid = entry.overlaid || paragraphs.overlaid || bullets.overlaid;
 		collectLinks(context, entry, text);
 		claim(context, paragraphsPath);
@@ -1019,13 +1108,52 @@ function emitSectionProse(context, entry, section, index, options) {
 		claim(context, `sections.${index}.image`);
 	}
 
-	if (section.callout) emitCallout(context, entry, section.callout, `sections.${index}.callout`);
+	if (section.callout)
+		emitCallout(
+			context,
+			entry,
+			section.callout,
+			`sections.${index}.callout`,
+			CALLOUT_FOLD[`${context.type}:${entry.rawName}`]
+		);
 }
 
-/** A Callout block, and the title problem every one of them has. */
-function emitCallout(context, entry, callout, basePath) {
+/**
+ * Hosts with no callout field, and the field of theirs a callout folds into.
+ * Campaign's Additional content is an Accordion section: "Title, Accordion
+ * sidebar, Accordion item" (field map, Campaign), with no Callout block.
+ */
+const CALLOUT_FOLD = {
+	'Campaign:additional_content': {
+		host: 'A Campaign Accordion section',
+		field: 'the Accordion sidebar'
+	}
+};
+
+/**
+ * A Callout block, and the title problem every one of them has.
+ *
+ * `foldInto` names the field to fold the callout into when its host has no
+ * callout field at all (a Spotlight anywhere; a Campaign Accordion section).
+ * Then nothing is typed: the callout is flagged, so it counts, rather than
+ * printed under a label the editor would look for and not find.
+ */
+function emitCallout(context, entry, callout, basePath, foldInto) {
 	const textPath = `${basePath}.text`;
 	const text = resolveValue(context.page, context.reviewRecord, textPath);
+	if (foldInto) {
+		const titlePath = `${basePath}.title`;
+		const title = resolveValue(context.page, context.reviewRecord, titlePath);
+		if (text.value || title.value) {
+			context.transcript.flags.push({
+				path: text.value ? textPath : titlePath,
+				reason: `${foldInto.host} has no callout field. Fold this callout into ${foldInto.field}, or drop it.`
+			});
+		}
+		claim(context, textPath);
+		claim(context, titlePath);
+		return;
+	}
 	if (text.value) {
 		// U18: Report's `content` chooser offers Body and Table and nothing else —
 		// opened in the live form on 2026-08-15, against a component matrix that
@@ -1066,12 +1194,27 @@ function emitCallout(context, entry, callout, basePath) {
 /** A section's cards, where the cards are pickers rather than authored copy. */
 function emitCardChoices(context, entry, section, index, cardClass) {
 	entry.outcome = 'CHOOSE';
+	// Campaign's Related is link shape 4: every entry is an SF.gov page or an
+	// External URL plus a required "Link text" (field map, Campaign:
+	// `related_links`, "Page" and "Link text" per entry). It still has no
+	// description, but it is not a bare page list, so each entry gets its text.
+	const linkText = context.type === 'Campaign' && entry.rawName === 'related_links';
 	entry.notes.push(
-		cardClass === 'inherits'
-			? 'This block publishes the destination page’s title and its summary. Choose the page and type no description — anything typed here cannot appear.'
-			: 'This block publishes the destination page’s title and a link, and nothing else. Choose the page and type no description.'
+		linkText
+			? 'Each entry is an SF.gov page or an External URL with a Link text, which Karl requires. Choose the page (or enter the URL) and type its Link text. The block has no description field.'
+			: cardClass === 'inherits'
+				? 'This block publishes the destination page’s title and its summary. Choose the page and type no description — anything typed here cannot appear.'
+				: 'This block publishes the destination page’s title and a link, and nothing else. Choose the page and type no description.'
 	);
 	section.cards.forEach((card, cardIndex) => {
+		if (linkText) {
+			entry.fields.push({ label: `Entry ${cardIndex + 1} — Link text`, value: card.title });
+			if (!card.target)
+				entry.fields.push({
+					label: `Entry ${cardIndex + 1} — External URL`,
+					value: card.url || ''
+				});
+		}
 		if (card.target) {
 			const destination = context.pages[card.target];
 			entry.choices.push({
@@ -1086,9 +1229,11 @@ function emitCardChoices(context, entry, section, index, cardClass) {
 		// a title-only block the opposite holds: that component renders no
 		// description for ANY entry, so a description here is dead.
 		entry.outcome = entry.choices.length ? entry.outcome : 'TYPE';
-		entry.fields.push({ label: `External link ${cardIndex + 1} — Title`, value: card.title });
-		entry.fields.push({ label: `External link ${cardIndex + 1} — URL`, value: card.url || '' });
-		if (cardClass === 'inherits' && card.text) {
+		if (!linkText) {
+			entry.fields.push({ label: `External link ${cardIndex + 1} — Title`, value: card.title });
+			entry.fields.push({ label: `External link ${cardIndex + 1} — URL`, value: card.url || '' });
+		}
+		if (cardClass === 'inherits' && card.text && !linkText) {
 			entry.fields.push({
 				label: `External link ${cardIndex + 1} — Description`,
 				value: card.text
@@ -1156,7 +1301,7 @@ function emitSteps(context, entry, section, index) {
 			});
 			entry.fields.push({
 				label: label(stepIndex + 1, 'destination'),
-				value: buttonDestination(context, step)
+				value: buttonDestination(context, step, `${base}.button`)
 			});
 			noteButtonLength(entry, step.button);
 			claim(context, `${base}.button`);

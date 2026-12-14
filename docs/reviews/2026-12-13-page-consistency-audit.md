@@ -6,6 +6,17 @@ Every page gives **0 unmapped and 0 flags** from `buildTranscript`. That number 
 
 Findings marked **✔** were re-measured by the orchestrator after the auditor reported them.
 
+**Status, 2026-12-13:** the findings below were fixed in the commit after this report on the same branch, with these exceptions, which stay open:
+
+- Facts no source confirms: the 415-252-3806 workshop line, 311 texting, the workshop and IPM placeholders, the Report date and the Rat-free blocks contact. Each is now recorded in its page's notes or in `src/lib/facts/registry.ts`.
+- The "Contact the inspector or investigator" actions on Information pages. They are open questions in the editorNotes.
+- The bed bugs response timeline. It is flagged in `unverifiedReason`.
+- Straight versus curly apostrophes. Changing them would give every affected field a new id for a cosmetic difference.
+- Primary agency on 22 pages, which the transcript still flags. It is chosen by hand in Karl on every page (U6).
+- The one callout left on the Article 11 guide.
+
+Copy changed on 35 of the 41 pages, so the fields whose wording changed have new ids (`corpus.lock` regenerated). Saved review edits on an old id now show as orphaned. Production has the new copy only after `bun run corpus:import`.
+
 ## 1. Blocks the build
 
 | #   | Page                                                                                              | Finding                                                                                                                                                                                                                                                                                    | Source                                                                                                   |

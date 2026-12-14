@@ -44,10 +44,10 @@ export const aboutHhvcTeam = {
 		},
 		{
 			heading: 'Program information',
-			karl: 'Maps to Resources (Title = "Resources", one Resource sub-group here titled this heading, Links = each card below — same repeatable Title+Links shape confirmed on Topic and reused via renderResourcesRegion()/renderServiceGroup(). Card titles/descriptions are inherited from each destination page, same rule as every other Services/Resources subsection in this mockup.',
+			karl: 'Maps to Resources (Title = "Resources", one Resource sub-group here titled this heading, Links = each card below — same repeatable Title+Links shape confirmed on Topic and reused via renderResourcesRegion()/renderServiceGroup(). Each card is an SF.gov page entry, which the field map records as a bare page reference: Karl publishes the destination page\'s title and link, nothing else. This was `inherits` (title and summary) until 2026-12-13, with no evidence recorded; the field map gives `inherits` to Agency Services/Resources subsection entries only, and About us `resources` is the shared Resources section component (U17), so the class is `title-only`.',
 			kind: 'body',
 			component: 'resources',
-			cardClass: 'inherits',
+			cardClass: 'title-only',
 			cards: [
 				{ title: 'Learn what Healthy Housing and Vector Control can inspect', target: 'scopeInfo' },
 				{ title: 'Health Code Article 11 in plain language', target: 'article11Guide' },

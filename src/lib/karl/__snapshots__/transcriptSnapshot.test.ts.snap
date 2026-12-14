@@ -65,7 +65,7 @@ Healthy Housing and Vector Control is part of the Environmental Health branch of
 
 ### Resources — \`resources\` [CHOOSE] — page not approved
 
-_This block publishes the destination page’s title and its summary. Choose the page and type no description — anything typed here cannot appear._
+_This block publishes the destination page’s title and a link, and nothing else. Choose the page and type no description._
 
 1. Choose page: "Learn what Healthy Housing and Vector Control can inspect" (\`scopeInfo\` → /sf.gov/learn-what-hhvc-can-inspect)
 2. Choose page: "Health Code Article 11 in plain language" (\`article11Guide\` → /sf.gov/health-code-article-11-plain-language)
@@ -156,7 +156,7 @@ How a report moves through the City
 **Text:**
 
 1. **You report through 311.** 311 receives the report and sends it to the right City department when possible.
-2. **Environmental Health reviews the report.** HHVC may review the complaint if it involves a housing or pest-related public health concern. 311 routes the complaint to Environmental Health, and HHVC assigns it to an inspector. This can take a few days. We process complaints on weekdays.
+2. **Environmental Health reviews the report.** Healthy Housing and Vector Control (HHVC) may review the complaint if it involves a housing or pest-related public health concern. 311 routes the complaint to Environmental Health, and HHVC assigns it to an inspector. This can take a few days. We process complaints on weekdays.
 3. **Another agency may take it.** If your complaint involves structural water intrusion, HHVC routes it to the Department of Building Inspection (DBI). That includes leaking roof frames, structural plumbing leaks, and broken water heaters. DBI handles these under the San Francisco Housing Code (2025). HHVC handles only moisture from condensation, humidity, or poor ventilation.
 4. **An inspector may contact you.** If you gave contact information, an inspector may contact you to ask questions or schedule a visit.
 5. **An inspection may happen.** If you did not give contact information, an inspection may still happen without notice when areas can be accessed. This is more likely if the report describes an urgent health or safety risk. To get ready for a visit, follow [Report a pest problem, start to finish](stepPestReport).
@@ -192,11 +192,11 @@ You can report a condition in a building you rent. We never share your name or c
 
 Worried your landlord will retaliate? The tenant rights page explains what retaliation looks like and where to get help.
 
-- [Tenant rights and reporting](tenantRights)
+- [Tenant rights when reporting housing conditions](tenantRights)
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "Tenant rights and reporting" → Internal link → “Tenant rights when reporting housing conditions”
+- "Tenant rights when reporting housing conditions" → Internal link → “Tenant rights when reporting housing conditions”
 
 ### Information section — \`information_section\` [TYPE] — page not approved
 
@@ -306,7 +306,7 @@ Private property only
 
 **Block 1 — Text:**
 
-We respond to animal waste on private property, such as yards, buildings, and shared areas. We do not respond to dog waste on sidewalks or streets.
+We respond to animal waste on private property, such as yards, buildings, and shared areas. We do not respond to dog waste on sidewalks or streets. It may take us a few weekdays to get back to you.
 
 **Block 2 — Title:**
 
@@ -362,29 +362,12 @@ Report through 311
 
 **Section 2 — Button link → destination:**
 
-None
-
-**Section 2 — Section specifics → Text (after the Button link):**
-
-**Other ways to report**
-
-**Call 311 to make a report**
-
-415-701-2311 if you are outside of San Francisco
-
-TDD/TTY 711 if you are deaf, hard of hearing, or have a speech disability
-
-**Use our Mobile App**
-
-Download our mobile app to report a problem and track your request. Available on Android or iOS.
-
-[Learn more about the SF311 mobile app](https://www.sf.gov/sf311-mobile-app)
+External URL → https://www.sf.gov/topics--311-online-services
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
 - "Health Code" → External link
 - "Report pigeon droppings, nesting, or feeding" → Internal link → “Report pigeon droppings, nesting, or feeding”
-- "Learn more about the SF311 mobile app" → External link
 
 ### Accordion title and text — \`supporting_information\` [TYPE] — page not approved
 
@@ -393,8 +376,6 @@ Download our mobile app to report a problem and track your request. Available on
 While you wait: tips to help with the problem
 
 **Text:**
-
-It may take us a few weekdays to get back to you.
 
 - **Pick up pet waste daily:** It feeds rats.
 - **Bag it:** Put pet waste in a bag, then in a bin with a tight lid.
@@ -423,14 +404,33 @@ The eggs take 2 to 4 weeks to become harmful and can live in soil for years. Onc
 - "CDC: Raccoon latrines identification and clean-up (PDF)" → External link
 - "CDC: About raccoon roundworm" → External link
 
+### Accordion title and text — \`supporting_information\` [TYPE] — page not approved
+
+**Title:**
+
+Other ways to report
+
+**Text:**
+
+Download our mobile app to report a problem and track your request. Available on [Android](https://play.google.com/store/apps/details?id=org.sfgov.sf311) or [iOS](https://apps.apple.com/us/app/sf311/id666635420).
+
+[Learn more about the SF311 mobile app](https://www.sf.gov/sf311-mobile-app)
+
+**Links in this text — recreate each with the Link tool, do not paste them:**
+
+- "Android" → External link
+- "iOS" → External link
+- "Learn more about the SF311 mobile app" → External link
+
 ### Related — \`related\` [CHOOSE] — page not approved
 
 _This block publishes the destination page’s title and a link, and nothing else. Choose the page and type no description._
 
 1. Choose page: "What happens after you report a housing or pest problem" (\`afterReport\` → /sf.gov/what-happens-after-you-report-housing-pest-problem)
-2. Choose page: "Report pigeon droppings, nesting, or feeding" (\`pigeonReport\` → /sf.gov/report-pigeon-droppings-nesting-or-feeding)
-3. Choose page: "Report rats or mice" (\`rodentsReport\` → /sf.gov/report-rats-or-mice)
-4. Choose page: "Tenant rights when reporting housing conditions" (\`tenantRights\` → /sf.gov/tenant-rights-and-reporting-housing-conditions)
+2. Choose page: "Tenant rights when reporting housing conditions" (\`tenantRights\` → /sf.gov/tenant-rights-and-reporting-housing-conditions)
+3. Choose page: "Learn what Healthy Housing and Vector Control can inspect" (\`scopeInfo\` → /sf.gov/learn-what-hhvc-can-inspect)
+4. Choose page: "Report pigeon droppings, nesting, or feeding" (\`pigeonReport\` → /sf.gov/report-pigeon-droppings-nesting-or-feeding)
+5. Choose page: "Report rats or mice" (\`rodentsReport\` → /sf.gov/report-rats-or-mice)
 
 ### Contact us — \`get_help\` [TYPE] — page not approved
 
@@ -512,11 +512,11 @@ _U6, narrowed — the mockup names the agency as text, not as a page reference, 
 
 ### Cost — \`cost\` [TYPE] — page not approved
 
-_Choose the Cost radio first (Free, Flat fee, Range, Minimum and up, None) — all five variants end at this same description field._
+_Choose the Free radio and leave Cost description empty._
 
-**Cost description:**
+**Cost:**
 
-No fee is charged for asking about a notice.
+Free (radio)
 
 ### Things to Know — \`things_to_know\` [TYPE] — page not approved
 
@@ -675,7 +675,7 @@ Who this information is for
 
 **Text:**
 
-- This page is for property owners and managers responsible for Article 11 compliance.
+- Property owners and managers responsible for Article 11 compliance.
 
 ### Information section — \`information_section\` [TYPE] — page not approved
 
@@ -715,7 +715,7 @@ If you need more time or miss a deadline
 
 **Text:**
 
-Contact the inspector named on your notice before the deadline if you need more time. HHVC may give you an extension.
+Contact the inspector named on your notice before the deadline if you need more time. Healthy Housing and Vector Control (HHVC) may give you an extension.
 
 If you miss the deadline, HHVC may charge reinspection fees. These are $256/hour for inspectors and $234/hour for technicians.
 
@@ -983,9 +983,9 @@ _Table block: choose the header option first, then add a column per heading. Use
 
 _Report has no page-card block — each of these becomes a hyperlink inside the Body rich text, and the card’s own description is dropped._
 
-_“Report mold” — Report Content -> inline page link. The Card is mockup presentation; use a text link in Karl if Report has no page-card block._
+_“Report mold” — Report Content -> Body rich text, internal link. Report has no page-card block, so Karl publishes only the link text (the card title) and drops this description._
 
-_“Find Citywide healthy housing services” — Report Content -> external text link. This keeps lead-service routing out of the HHVC-only content model._
+_“Find Citywide healthy housing services” — Report Content -> Body rich text, internal link to the Healthy housing conditions Topic (\`healthyHousingTopic\`). Linked by corpus key, not by URL, because this mockup redesigns that Topic (audit 2026-12-13). The card text was "Find lead safety and other services outside HHVC", which is wrong for this corpus: the Topic lists HHVC's own pages, and its editorNote records that the live page's lead content is not reproduced. It now uses the Topic's own Description. Report has no page-card block, so Karl publishes only the link text and drops this description. OPEN: this row no longer offers a lead-specific route; the Agency page routes lead to sf.gov/report-health-nuisance-or-hazards._
 
 **Body — Heading 2:**
 
@@ -999,7 +999,7 @@ Mold and lead hazards
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
 - "Report mold" → Internal link → “Report mold”
-- "Find Citywide healthy housing services" → External link → https://www.sf.gov/topics--healthy-housing-conditions
+- "Find Citywide healthy housing services" → Internal link → “Healthy housing conditions”
 
 ### Content — \`content\` [TYPE] — page not approved
 
@@ -1007,9 +1007,9 @@ _Table block: choose the header option first, then add a column per heading. Use
 
 _Report has no page-card block — each of these becomes a hyperlink inside the Body rich text, and the card’s own description is dropped._
 
-_“Report rats or mice” — Report Content -> inline page link._
+_“Report rats or mice” — Report Content -> Body rich text, internal link. Report has no page-card block, so Karl publishes only the link text (the card title) and drops this description._
 
-_“Report cockroaches or other insects” — Report Content -> inline page link._
+_“Report cockroaches or other insects” — Report Content -> Body rich text, internal link. Report has no page-card block, so Karl publishes only the link text (the card title) and drops this description._
 
 **Body — Heading 2:**
 
@@ -1056,9 +1056,9 @@ _Table block: choose the header option first, then add a column per heading. Use
 
 _Report has no page-card block — each of these becomes a hyperlink inside the Body rich text, and the card’s own description is dropped._
 
-_“Correct a violation and close your case” — Report Content -> inline page link._
+_“Correct a violation and close your case” — Report Content -> Body rich text, internal link. Report has no page-card block, so Karl publishes only the link text (the card title) and drops this description._
 
-_“What happens after you report” — Report Content -> inline page link._
+_“What happens after you report” — Report Content -> Body rich text, internal link. Report has no page-card block, so Karl publishes only the link text (the card title) and drops this description._
 
 **Body — Heading 2:**
 
@@ -1160,11 +1160,11 @@ _Optional, and this page leaves it out. If the form has inserted a Cost block, r
 
 **Block 1 — Title:**
 
-Your privacy
+How fast we respond
 
 **Block 1 — Text:**
 
-We never share your name or contact information.
+It may take us a few weekdays to get back to you.
 
 ### What to Do — \`what_to_do\` [TYPE] — page not approved
 
@@ -1180,8 +1180,6 @@ Tell the owner
 
 If you rent, tell the property owner or manager about the bed bugs right away. Owners must look into pest reports from tenants. You do not have to wait for the owner before you report to 311.
 
-The [Health Code](https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_health/0-0-0-1890) requires property owners to keep buildings free of bed bugs.
-
 - The owner or manager must start professional treatment within 2 working days of confirming bed bugs.
 - Bed bugs spread between units. The owner may also need to inspect or treat the units next to yours.
 
@@ -1191,13 +1189,17 @@ Gather your details
 
 **Section 2 — Section specifics → Text:**
 
-Have these details ready before you start. You do not need to send photos. Only share what applies to your situation:
+Have these details ready before you start. Only share what applies to your situation:
 
 - **What you saw:** Bites, live bugs, shed skins, or small dark spots on bedding or furniture.
 - **Where it is:** The address and unit number, and whether neighbors have bed bugs too.
 - **When it started:** How long this has been happening.
 - **The owner:** Whether you told the owner or manager, and whether treatment has started.
 - **Your contact info:** Leave a phone number or email if you want an inspector to contact you.
+
+**Callout (rich text, no title field):**
+
+We never share your name or contact information. You do not need to send photos.
 
 **Section 3 — Section title:**
 
@@ -1207,34 +1209,19 @@ Start your report
 
 Use 311 to report bed bugs to the City, especially if the owner does not respond or start treatment.
 
+The [Health Code](https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_health/0-0-0-1890) requires property owners to keep buildings free of bed bugs.
+
 **Section 3 — Section specifics → Button link → Link text:**
 
 Report through 311
 
 **Section 3 — Button link → destination:**
 
-None
-
-**Section 3 — Section specifics → Text (after the Button link):**
-
-**Other ways to report**
-
-**Call 311 to make a report**
-
-415-701-2311 if you are outside of San Francisco
-
-TDD/TTY 711 if you are deaf, hard of hearing, or have a speech disability
-
-**Use our Mobile App**
-
-Download our mobile app to report a problem and track your request. Available on Android or iOS.
-
-[Learn more about the SF311 mobile app](https://www.sf.gov/sf311-mobile-app)
+External URL → https://www.sf.gov/topics--311-online-services
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
 - "Health Code" → External link
-- "Learn more about the SF311 mobile app" → External link
 
 ### Accordion title and text — \`supporting_information\` [TYPE] — page not approved
 
@@ -1244,8 +1231,6 @@ While you wait: tips to help with the problem
 
 **Text:**
 
-It may take us a few weekdays to get back to you.
-
 - **Keep your furniture:** Do not throw out furniture before treatment. Moving it can spread the bugs.
 - **Wash on high heat:** Wash and dry bedding and clothes on the hottest setting they can take.
 - **Get your unit ready:** Treatment works only if the unit is ready. [Bed bugs: prevent them, find them, and get ready for treatment](bedBugsInfo) explains what to wash, bag, and leave in place.
@@ -1254,15 +1239,33 @@ It may take us a few weekdays to get back to you.
 
 - "Bed bugs: prevent them, find them, and get ready for treatment" → Internal link → “Bed bugs: prevent them, find them, and get ready for treatment”
 
+### Accordion title and text — \`supporting_information\` [TYPE] — page not approved
+
+**Title:**
+
+Other ways to report
+
+**Text:**
+
+Download our mobile app to report a problem and track your request. Available on [Android](https://play.google.com/store/apps/details?id=org.sfgov.sf311) or [iOS](https://apps.apple.com/us/app/sf311/id666635420).
+
+[Learn more about the SF311 mobile app](https://www.sf.gov/sf311-mobile-app)
+
+**Links in this text — recreate each with the Link tool, do not paste them:**
+
+- "Android" → External link
+- "iOS" → External link
+- "Learn more about the SF311 mobile app" → External link
+
 ### Related — \`related\` [CHOOSE] — page not approved
 
 _This block publishes the destination page’s title and a link, and nothing else. Choose the page and type no description._
 
 1. Choose page: "What happens after you report a housing or pest problem" (\`afterReport\` → /sf.gov/what-happens-after-you-report-housing-pest-problem)
 2. Choose page: "Tenant rights when reporting housing conditions" (\`tenantRights\` → /sf.gov/tenant-rights-and-reporting-housing-conditions)
-3. Choose page: "Report cockroaches or other insects" (\`insectsReport\` → /sf.gov/report-cockroaches-or-other-insects)
-4. Choose page: "Learn what Healthy Housing and Vector Control can inspect" (\`scopeInfo\` → /sf.gov/learn-what-hhvc-can-inspect)
-5. Choose page: "Bed bugs: prevent them, find them, and get ready for treatment" (\`bedBugsInfo\` → /sf.gov/bed-bugs-prevent-find-and-prepare-for-treatment)
+3. Choose page: "Learn what Healthy Housing and Vector Control can inspect" (\`scopeInfo\` → /sf.gov/learn-what-hhvc-can-inspect)
+4. Choose page: "Bed bugs: prevent them, find them, and get ready for treatment" (\`bedBugsInfo\` → /sf.gov/bed-bugs-prevent-find-and-prepare-for-treatment)
+5. Choose page: "Report cockroaches or other insects" (\`insectsReport\` → /sf.gov/report-cockroaches-or-other-insects)
 
 ### Contact us — \`get_help\` [TYPE] — page not approved
 
@@ -1354,13 +1357,45 @@ Who this information is for
 
 **Title:**
 
-What bed bugs are
+Why bed bugs are a health risk
 
 **Text:**
 
 Bed bugs are small, flat insects that feed on blood, usually at night while people sleep. Adults are about the size of an apple seed.
 
 Bed bugs are not a sign of a dirty home. Anyone can get them. They have not been shown to spread disease, but their bites can itch, and scratching can cause skin infections.
+
+### Information section — \`information_section\` [TYPE] — page not approved
+
+_The Image is a separate block in the Information section stream: add it directly after this Title and text block (+ → Image → Choose an image → Upload), then type the alt text. Information images show uncropped and need to be at least 700px wide._
+
+**Title:**
+
+Signs of bed bugs
+
+**Text:**
+
+Bites alone cannot tell you it is bed bugs. Bites from fleas, mosquitoes, and bed bugs look alike. The only way to know is to find the bugs or their signs.
+
+Most bed bugs hide in or near the bed, so check there first. Use a flashlight on the mattress seams and bed frame, then check nearby furniture and cracks along the walls.
+
+- **Small dark spots** on sheets or the mattress. These are bed bug droppings.
+- **Small blood spots** on sheets
+- **Tiny pale shells** that bed bugs shed as they grow
+- **Live bugs**, which are reddish brown and flat
+- **Hiding spots farther away**, like couch cushions, behind outlet covers, and electronics such as clocks, radios, and TVs. Bed bugs can be 10 to 20 feet from where people sleep or sit.
+
+**Then add an Image block — file:**
+
+/images/mockup/bed-bug-adult.webp (1280×853)
+
+**Then add an Image block — alt text:**
+
+An adult bed bug, reddish brown with a flat oval body, feeding on a person’s arm.
+
+**Then add an Image block — attribution (not required):**
+
+“Adult bed bug, Cimex lectularius” by CDC / Piotr Naskrecki, Public domain — https://commons.wikimedia.org/wiki/File:Adult_bed_bug,_Cimex_lectularius.jpg
 
 ### Information section — \`information_section\` [TYPE] — page not approved
 
@@ -1403,56 +1438,19 @@ Prevent bed bugs when you travel
 
 ### Information section — \`information_section\` [TYPE] — page not approved
 
-_The Image is a separate block in the Information section stream: add it directly after this Title and text block (+ → Image → Choose an image → Upload), then type the alt text. Information images show uncropped and need to be at least 700px wide._
-
-**Title:**
-
-Check for bed bugs
-
-**Text:**
-
-Bites alone cannot tell you it is bed bugs. Bites from fleas, mosquitoes, and bed bugs look alike. The only way to know is to find the bugs or their signs.
-
-Most bed bugs hide in or near the bed, so check there first. Use a flashlight on the mattress seams and bed frame, then check nearby furniture and cracks along the walls.
-
-- **Small dark spots** on sheets or the mattress. These are bed bug droppings.
-- **Small blood spots** on sheets
-- **Tiny pale shells** that bed bugs shed as they grow
-- **Live bugs**, which are reddish brown and flat
-- **Hiding spots farther away**, like couch cushions, behind outlet covers, and electronics such as clocks, radios, and TVs. Bed bugs can be 10 to 20 feet from where people sleep or sit.
-
-**Then add an Image block — file:**
-
-/images/mockup/bed-bug-adult.webp (1280×853)
-
-**Then add an Image block — alt text:**
-
-An adult bed bug, reddish brown with a flat oval body, feeding on a person’s arm.
-
-**Then add an Image block — attribution (not required):**
-
-“Adult bed bug, Cimex lectularius” by CDC / Piotr Naskrecki, Public domain — https://commons.wikimedia.org/wiki/File:Adult_bed_bug,_Cimex_lectularius.jpg
-
-### Information section — \`information_section\` [TYPE] — page not approved
-
 **Title:**
 
 If you think you have bed bugs
 
 **Text:**
 
-If you rent, tell your landlord or building manager in writing right away. Bed bugs spread quickly, so do not wait.
-
-- **Your landlord must act within 2 working days of your report.** They must hire a licensed pest control company to inspect your unit and the units next to it.
 - **Do not throw furniture away yet.** Moving infested items can spread bed bugs to other units. Wait until the pest control company tells you what to do.
 - **Label anything you throw out.** Seal it in plastic and mark it "infested with bed bugs" so no one takes it home. You can print the City’s [bed bug disposal label (PDF)](https://api.sf.gov/documents/23692/BBDisposalLabel_MYHBOQV.pdf).
 - **Do not use bug bombs or foggers.** They do not kill bed bugs hiding in cracks, and they can push bugs into other rooms.
-- **Report it to the City** if your landlord does not start fixing the problem within 72 hours. [Report bed bugs](bedBugReport)
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
 - "bed bug disposal label (PDF)" → External link
-- "Report bed bugs" → Internal link → “Report bed bugs”
 
 ### Information section — \`information_section\` [TYPE] — page not approved
 
@@ -1506,27 +1504,45 @@ The City's [sample bed bug plan (PDF)](https://api.sf.gov/documents/23125/BBWrit
 
 **Title:**
 
+Tell your landlord and report it
+
+**Text:**
+
+If you rent, tell your landlord or building manager in writing right away. Bed bugs spread quickly, so do not wait.
+
+- **Your landlord must act within 2 working days of your report.** They must hire a licensed pest control company to inspect your unit and the units next to it.
+- **Report it to the City** if your landlord does not start fixing the problem within 72 hours. [Report bed bugs](bedBugReport)
+
+**Links in this text — recreate each with the Link tool, do not paste them:**
+
+- "Report bed bugs" → Internal link → “Report bed bugs”
+
+### Information section — \`information_section\` [TYPE] — page not approved
+
+**Title:**
+
 Learn more about bed bugs
 
 **Text:**
 
 These guides come from the University of California Statewide Integrated Pest Management Program (UC IPM), the CDC, the EPA, and SF Environment.
 
+[UC IPM: Recursos en español](https://ipm.ucanr.edu/IPMPROJECT/recursos-espanol.html). Guías sobre plagas en español.
+
 - [UC IPM: Bed bugs](https://ipm.ucanr.edu/home-and-landscape/bed-bugs/). How to identify, find, and control bed bugs.
 - [CDC: About bed bugs](https://www.cdc.gov/bed-bugs/about/index.html). Bites, health risks, and prevention.
 - [EPA: Bed bugs](https://www.epa.gov/bedbugs). Federal guidance on finding and treating bed bugs.
 - [UC IPM: Hiring a pest control company](https://ipm.ucanr.edu/home-and-landscape/hiring-a-pest-control-company/). Questions to ask before you hire.
 - [SF Environment: Pest management in your home (PDF)](https://www.sfenvironment.org/media/13819). A handout in English, Spanish, and Chinese.
-- [UC IPM: Recursos en español](https://ipm.ucanr.edu/IPMPROJECT/recursos-espanol.html). Guías sobre plagas en español.
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
+- "UC IPM: Recursos en español" → External link
 - "UC IPM: Bed bugs" → External link
 - "CDC: About bed bugs" → External link
 - "EPA: Bed bugs" → External link
 - "UC IPM: Hiring a pest control company" → External link
 - "SF Environment: Pest management in your home (PDF)" → External link
-- "UC IPM: Recursos en español" → External link
 
 ### Topics — \`topics\` [TYPE] — page not approved
 
@@ -1615,18 +1631,6 @@ The German cockroach is the most common kind in San Francisco homes. It lives in
 
 **Title:**
 
-Why sprays and bug bombs make it worse
-
-**Text:**
-
-Sprays and bug bombs only kill the cockroaches they touch. They also drive the rest deeper into walls and into your neighbors' units, and the cockroaches come back later.
-
-Many cockroaches no longer die from the chemicals in common store-bought sprays.
-
-### Information section — \`information_section\` [TYPE] — page not approved
-
-**Title:**
-
 Take away food and water
 
 **Text:**
@@ -1651,6 +1655,18 @@ Take away hiding places
 - **Vacuum cracks and corners.** Start high and work down. A vacuum with a HEPA filter keeps allergens out of the air. Seal the vacuum bag and throw it out.
 - **Clean small appliances.** Cockroaches hide in toasters, microwaves, and clocks. Unplug them, then vacuum and wipe them out.
 - **Check used appliances and furniture** before you bring them home.
+
+### Information section — \`information_section\` [TYPE] — page not approved
+
+**Title:**
+
+Why sprays and bug bombs make it worse
+
+**Text:**
+
+Sprays and bug bombs only kill the cockroaches they touch. They also drive the rest deeper into walls and into your neighbors' units, and the cockroaches come back later.
+
+Many cockroaches no longer die from the chemicals in common store-bought sprays.
 
 ### Information section — \`information_section\` [TYPE] — page not approved
 
@@ -1683,7 +1699,7 @@ Use products safely
 
 **Title:**
 
-Your landlord's part
+Tell your landlord and report it
 
 **Text:**
 
@@ -1749,7 +1765,7 @@ sf.gov/get-rid-of-cockroaches-without-heavy-pesticides
 
 **Title tag (\`seo_title\`):**
 
-Get rid of cockroaches without sprays | SF.gov
+Get rid of cockroaches without heavy pesticides | SF.gov
 
 **Meta description (\`search_description\`):**
 
@@ -1790,7 +1806,7 @@ Visit, mail, or call the Healthy Housing and Vector Control team.
 
 ⚠ Inferred mapping — verify the destination before saving.
 
-_Inferred mapping — the field map documents this panel only for supporting sections. A Transaction page has no general body, and this is its only repeatable Title-and-text panel, so verify the destination before saving._
+_Inferred mapping — the field map lists this panel on Location pages but records no mockup source for it, so verify the destination before saving._
 
 **Title:**
 
@@ -1815,7 +1831,7 @@ Reporting a problem, checking a record, and paying a fee are all quicker without
 
 ⚠ Inferred mapping — verify the destination before saving.
 
-_Inferred mapping — the field map documents this panel only for supporting sections. A Transaction page has no general body, and this is its only repeatable Title-and-text panel, so verify the destination before saving._
+_Inferred mapping — the field map lists this panel on Location pages but records no mockup source for it, so verify the destination before saving._
 
 **Title:**
 
@@ -1834,7 +1850,7 @@ PLACEHOLDER: the street address, floor, and public counter hours are not confirm
 
 ⚠ Inferred mapping — verify the destination before saving.
 
-_Inferred mapping — the field map documents this panel only for supporting sections. A Transaction page has no general body, and this is its only repeatable Title-and-text panel, so verify the destination before saving._
+_Inferred mapping — the field map lists this panel on Location pages but records no mockup source for it, so verify the destination before saving._
 
 _This block publishes the destination page’s title and a link, and nothing else. Choose the page and type no description._
 
@@ -1845,7 +1861,7 @@ _This block publishes the destination page’s title and a link, and nothing els
 
 ⚠ Inferred mapping — verify the destination before saving.
 
-_Inferred mapping — the field map documents this panel only for supporting sections. A Transaction page has no general body, and this is its only repeatable Title-and-text panel, so verify the destination before saving._
+_Inferred mapping — the field map lists this panel on Location pages but records no mockup source for it, so verify the destination before saving._
 
 **Title:**
 
@@ -1865,7 +1881,7 @@ Most Healthy Housing services do not need a visit. Report a problem through 311,
 
 _Location has its own services field, like Agency — the field map calls that out specifically._
 
-_Inferred mapping — the field map documents this panel only for supporting sections. A Transaction page has no general body, and this is its only repeatable Title-and-text panel, so verify the destination before saving._
+_Inferred mapping — the field map lists this panel on Location pages but records no mockup source for it, so verify the destination before saving._
 
 _This block publishes the destination page’s title and its summary. Choose the page and type no description — anything typed here cannot appear._
 
@@ -1953,11 +1969,11 @@ _U6, narrowed — the mockup names the agency as text, not as a page reference, 
 
 ### Cost — \`cost\` [TYPE] — page not approved
 
-_Choose the Cost radio first (Free, Flat fee, Range, Minimum and up, None) — all five variants end at this same description field._
+_Choose the Free radio and leave Cost description empty._
 
-**Cost description:**
+**Cost:**
 
-Free
+Free (radio)
 
 ### Things to Know — \`things_to_know\` [TYPE] — page not approved
 
@@ -1971,11 +1987,11 @@ This lookup covers residential hotels, SROs, and shelters. It is a separate data
 
 **Block 2 — Title:**
 
-Leaving SF.gov
+Use the general lookup for other buildings
 
 **Block 2 — Text:**
 
-The link opens on the Department of Public Health website. You will leave SF.gov.
+For a standard apartment, a mixed-use building, or a regular tourist hotel, use the general complaints and inspection lookup.
 
 ### What to Do — \`what_to_do\` [TYPE] — page not approved
 
@@ -1999,24 +2015,6 @@ Open hotel lookup
 
 External URL → https://sfdph.org/dph/EH/ResidentialHotels/default.asp
 
-### Custom Section — \`custom_section\` [TYPE] — page not approved
-
-⚠ Inferred mapping — verify the destination before saving.
-
-_Inferred mapping — the field map documents this panel only for supporting sections. A Transaction page has no general body, and this is its only repeatable Title-and-text panel, so verify the destination before saving._
-
-**Title:**
-
-What this tool covers
-
-**Text:**
-
-Environmental Health inspects residential hotels, SROs, shelters, and related housing programs under separate datasets from the general residential complaint search.
-
-Use this page for records about a residential hotel, SRO, or shelter. For a standard apartment or mixed-use building, use the general lookup.
-
-- If you are staying at a regular tourist hotel, you can use the general complaints and inspection lookup.
-
 ### Related — \`related\` [CHOOSE] — page not approved
 
 _This block publishes the destination page’s title and a link, and nothing else. Choose the page and type no description._
@@ -2030,7 +2028,7 @@ _This block publishes the destination page’s title and a link, and nothing els
 
 _A page chooser restricted to Agency pages. These entries name real SF.gov department pages outside this mockup, so search Karl for each by title._
 
-1. Choose page: "Department of Public Health"
+1. Choose page: "Environmental Health"
 
 ### Topics — \`topics\` [TYPE] — page not approved
 
@@ -2089,11 +2087,11 @@ _U6, narrowed — the mockup names the agency as text, not as a page reference, 
 
 ### Cost — \`cost\` [TYPE] — page not approved
 
-_Choose the Cost radio first (Free, Flat fee, Range, Minimum and up, None) — all five variants end at this same description field._
+_Choose the Free radio and leave Cost description empty._
 
-**Cost description:**
+**Cost:**
 
-Free
+Free (radio)
 
 ### Things to Know — \`things_to_know\` [TYPE] — page not approved
 
@@ -2107,11 +2105,11 @@ Complaint records are public. We never share the name or contact information of 
 
 **Block 2 — Title:**
 
-Leaving SF.gov
+What you can look up
 
 **Block 2 — Text:**
 
-The link opens on the Department of Public Health website. You will leave SF.gov.
+Search by street address, complaint ID, or location ID. You can see about five years of investigated complaints and inspections, violation history, and complaint status.
 
 ### What to Do — \`what_to_do\` [TYPE] — page not approved
 
@@ -2141,46 +2139,20 @@ External URL → https://xnet.sfdph.org:8443/ords/eeop/f?p=119:1
 
 - "Healthy Housing and Vector Control" → Internal link → “Healthy Housing and Vector Control”
 
-### Custom Section — \`custom_section\` [TYPE] — page not approved
-
-⚠ Inferred mapping — verify the destination before saving.
-
-_Inferred mapping — the field map documents this panel only for supporting sections. A Transaction page has no general body, and this is its only repeatable Title-and-text panel, so verify the destination before saving._
-
-**Title:**
-
-What you can look up
-
-**Text:**
-
-Use the Environmental Health lookup tool to search investigated complaints and inspections. Search by street address, complaint ID, or location ID.
-
-The tool shows about five years of investigated complaint and inspection activity for residential health code enforcement.
-
-- Street address searches
-- Complaint ID or location ID searches
-- Past inspections and violation history
-- Complaint status for investigated cases
-
 ### Related — \`related\` [CHOOSE] — page not approved
 
 _This block publishes the destination page’s title and a link, and nothing else. Choose the page and type no description._
 
 1. Choose page: "Report rats or mice" (\`rodentsReport\` → /sf.gov/report-rats-or-mice)
 2. Choose page: "What happens after you report a housing or pest problem" (\`afterReport\` → /sf.gov/what-happens-after-you-report-housing-pest-problem)
-
-### Related — \`related\` [CHOOSE] — page not approved
-
-_This block publishes the destination page’s title and a link, and nothing else. Choose the page and type no description._
-
-1. Choose page: "Healthy housing conditions" (\`healthyHousingTopic\` → /sf.gov/topics--healthy-housing-conditions)
-2. Choose page: "Find residential hotel and shelter records" (\`findHotelRecords\` → /sf.gov/find-residential-hotel-and-shelter-records)
+3. Choose page: "Healthy housing conditions" (\`healthyHousingTopic\` → /sf.gov/topics--healthy-housing-conditions)
+4. Choose page: "Find residential hotel and shelter records" (\`findHotelRecords\` → /sf.gov/find-residential-hotel-and-shelter-records)
 
 ### Partner agencies — \`partner_agencies\` [CHOOSE] — page not approved
 
 _A page chooser restricted to Agency pages. These entries name real SF.gov department pages outside this mockup, so search Karl for each by title._
 
-1. Choose page: "Department of Public Health"
+1. Choose page: "Environmental Health"
 
 ### Topics — \`topics\` [TYPE] — page not approved
 
@@ -2245,19 +2217,19 @@ _Optional, and this page leaves it out. If the form has inserted a Cost block, r
 
 **Block 1 — Title:**
 
-If someone may need support
+How fast we respond
 
 **Block 1 — Text:**
 
-Adult Protective Services can help an older or dependent adult who is living with a lot of stored items. [Get help from Adult Protective Services](https://www.sf.gov/recognize-and-get-help-for-elder-abuse-in-san-francisco)
+It may take us a few weekdays to get back to you.
 
 **Block 2 — Title:**
 
-If stored items block an exit
+If someone may need support
 
 **Block 2 — Text:**
 
-If stored items block an exit or could start a fire, the Fire Marshal can help make the building safe. [Report a fire safety concern](https://www.sf.gov/report-fire-life-safety-issue)
+Adult Protective Services can help an older or dependent adult who is living with a lot of stored items. [Get help from Adult Protective Services](https://www.sf.gov/recognize-and-get-help-for-elder-abuse-in-san-francisco) If stored items block an exit or could start a fire, the Fire Marshal can help make the building safe. [Report a fire safety concern](https://www.sf.gov/report-fire-life-safety-issue)
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
@@ -2278,12 +2250,11 @@ Gather your details
 
 Have these details ready before you start. Only share what applies to your situation:
 
-- The address or location
-- The condition: garbage, debris, clutter, stored items, overgrown plants and brush, or poison oak
-- Whether it is inside, outside, or in a shared area
-- How long it has been happening
-- Whether you saw rats, mice, or other pests nearby
-- Your contact information, if you want an inspector to contact you
+- **What you saw:** Garbage, debris, clutter, stored items, overgrown plants and brush, or poison oak.
+- **Where it is:** The address or location, and whether it is inside, outside, or in a shared area.
+- **When it started:** How long it has been happening.
+- **Other issues:** Whether you saw rats, mice, or other pests nearby.
+- **Your contact info:** Leave a phone number or email if you want an inspector to contact you.
 
 **Callout (rich text, no title field):**
 
@@ -2305,28 +2276,11 @@ Report through 311
 
 **Section 2 — Button link → destination:**
 
-None
-
-**Section 2 — Section specifics → Text (after the Button link):**
-
-**Other ways to report**
-
-**Call 311 to make a report**
-
-415-701-2311 if you are outside of San Francisco
-
-TDD/TTY 711 if you are deaf, hard of hearing, or have a speech disability
-
-**Use our Mobile App**
-
-Download our mobile app to report a problem and track your request. Available on Android or iOS.
-
-[Learn more about the SF311 mobile app](https://www.sf.gov/sf311-mobile-app)
+External URL → https://www.sf.gov/topics--311-online-services
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
 - "Health Code" → External link
-- "Learn more about the SF311 mobile app" → External link
 
 ### Accordion title and text — \`supporting_information\` [TYPE] — page not approved
 
@@ -2336,11 +2290,27 @@ While you wait: tips to help with the problem
 
 **Text:**
 
-It may take us a few weekdays to get back to you.
-
 - **Contain garbage:** Bag garbage before you toss it, and keep bin lids fully closed.
 - **Trim plants:** Cut back overgrown plants and brush, especially where they touch buildings or fences.
 - **Store items off the ground:** Keep stored items on shelves or pallets so pests cannot hide under them.
+
+### Accordion title and text — \`supporting_information\` [TYPE] — page not approved
+
+**Title:**
+
+Other ways to report
+
+**Text:**
+
+Download our mobile app to report a problem and track your request. Available on [Android](https://play.google.com/store/apps/details?id=org.sfgov.sf311) or [iOS](https://apps.apple.com/us/app/sf311/id666635420).
+
+[Learn more about the SF311 mobile app](https://www.sf.gov/sf311-mobile-app)
+
+**Links in this text — recreate each with the Link tool, do not paste them:**
+
+- "Android" → External link
+- "iOS" → External link
+- "Learn more about the SF311 mobile app" → External link
 
 ### Related — \`related\` [CHOOSE] — page not approved
 
@@ -2348,8 +2318,8 @@ _This block publishes the destination page’s title and a link, and nothing els
 
 1. Choose page: "What happens after you report a housing or pest problem" (\`afterReport\` → /sf.gov/what-happens-after-you-report-housing-pest-problem)
 2. Choose page: "Tenant rights when reporting housing conditions" (\`tenantRights\` → /sf.gov/tenant-rights-and-reporting-housing-conditions)
-3. Choose page: "Report rats or mice" (\`rodentsReport\` → /sf.gov/report-rats-or-mice)
-4. Choose page: "Learn what Healthy Housing and Vector Control can inspect" (\`scopeInfo\` → /sf.gov/learn-what-hhvc-can-inspect)
+3. Choose page: "Learn what Healthy Housing and Vector Control can inspect" (\`scopeInfo\` → /sf.gov/learn-what-hhvc-can-inspect)
+4. Choose page: "Report rats or mice" (\`rodentsReport\` → /sf.gov/report-rats-or-mice)
 
 ### Contact us — \`get_help\` [TYPE] — page not approved
 
@@ -2485,9 +2455,8 @@ _This block publishes the destination page’s title and its summary. Choose the
 If you got a notice
 
 1. Choose page: "Correct a violation and close your case" (\`stepCorrectViolation\` → /sf.gov/correct-a-violation-and-close-your-case)
-2. Choose page: "What tenants need to do after a Notice of Violation" (\`tenantNoticeSteps\` → /sf.gov/tenant-steps-after-notice-of-violation)
-3. Choose page: "Question a Notice of Violation" (\`appealNotice\` → /sf.gov/question-notice-of-violation)
-4. Choose page: "Pay a Healthy Housing citation" (\`payCitation\` → /sf.gov/pay-healthy-housing-citation)
+2. Choose page: "Question a Notice of Violation" (\`appealNotice\` → /sf.gov/question-notice-of-violation)
+3. Choose page: "Pay a Healthy Housing citation" (\`payCitation\` → /sf.gov/pay-healthy-housing-citation)
 
 ### Child topics (outer StreamField; internally "Page content") — \`content_fields\` [CHOOSE] — page not approved
 
@@ -2498,9 +2467,6 @@ _This block publishes the destination page’s title and its summary. Choose the
 For property owners
 
 1. Choose page: "Pay your annual Healthy Housing fee for apartment buildings" (\`payFee\` → /sf.gov/pay-your-annual-healthy-housing-fee-apartment-buildings)
-2. Choose page: "Property owner responsibilities" (\`ownerHub\` → /sf.gov/property-owner-responsibilities-hhvc)
-3. Choose page: "Article 11 compliance for property owners" (\`article11Compliance\` → /sf.gov/article-11-compliance-for-property-owners)
-4. Choose page: "Integrated pest management for property owners and managers" (\`ownerGuidance\` → /sf.gov/integrated-pest-management-for-property-owners-and-managers)
 
 ### Child topics (outer StreamField; internally "Page content") — \`content_fields\` [CHOOSE] — page not approved
 
@@ -2514,6 +2480,19 @@ Look up records
 2. Choose page: "Find residential hotel and shelter records" (\`findHotelRecords\` → /sf.gov/find-residential-hotel-and-shelter-records)
 3. Choose page: "Find your Healthy Housing inspector by neighborhood" (\`inspectorLookup\` → /sf.gov/find-healthy-housing-inspector-by-neighborhood)
 4. Choose page: "Make a public records request" (\`publicRecords\` → /sf.gov/make-public-records-request-environmental-health)
+
+### Child topics (outer StreamField; internally "Page content") — \`content_fields\` [CHOOSE] — page not approved
+
+_This block publishes the destination page’s title and its summary. Choose the page and type no description — anything typed here cannot appear._
+
+**Title:**
+
+More for owners and tenants
+
+1. Choose page: "What tenants need to do after a Notice of Violation" (\`tenantNoticeSteps\` → /sf.gov/tenant-steps-after-notice-of-violation)
+2. Choose page: "Property owner responsibilities" (\`ownerHub\` → /sf.gov/property-owner-responsibilities-hhvc)
+3. Choose page: "Article 11 compliance for property owners" (\`article11Compliance\` → /sf.gov/article-11-compliance-for-property-owners)
+4. Choose page: "Integrated pest management for property owners and managers" (\`ownerGuidance\` → /sf.gov/integrated-pest-management-for-property-owners-and-managers)
 5. Choose page: "Healthy Housing inspections: annual summary" (\`inspectionsAnnual\` → /sf.gov/healthy-housing-inspections-annual-summary)
 
 ### Child topics (outer StreamField; internally "Page content") — \`content_fields\` [CHOOSE] — page not approved
@@ -2575,117 +2554,133 @@ How tenants get a unit ready for bed bug treatment. Lists help with laundry and 
 
 **External link 3 — Title:**
 
-Residential building owner-operator guidelines for vector control
+15 Steps to a Healthy Home
 
 **External link 3 — URL:**
 
-https://api.sf.gov/documents/52936/R_Residential_Bldg_Owner-Operator_Guidelines_for_Vector_Control_2026_0SYmmSc.html
+https://api.sf.gov/documents/52246/16_Steps_to_a_Healthy_Home.html
 
 **External link 3 — Description:**
 
-Pest control steps for building owners and managers. Covers bed bugs, rats, mosquitoes, and pigeons.
+Simple steps to keep pests and mold out of your home.
 
 **External link 4 — Title:**
 
-Pest control reporting form (XLS)
+UC IPM resources for homes and buildings
 
 **External link 4 — URL:**
 
-https://api.sf.gov/documents/23712/PCOReportingForm_2.xls
+https://ipm.ucanr.edu/home-and-landscape/
 
 **External link 4 — Description:**
 
-For pest control companies. Report the units you treated for bed bugs each month.
-
-**External link 5 — Title:**
-
-Instructions for the pest control reporting form (PDF)
-
-**External link 5 — URL:**
-
-https://api.sf.gov/documents/23713/PCOInstructions_2xVkMRj.pdf
-
-**External link 5 — Description:**
-
-For pest control companies. What to put in the monthly bed bug report and why the City asks for it.
-
-**External link 6 — Title:**
-
-15 Steps to a Healthy Home
-
-**External link 6 — URL:**
-
-https://api.sf.gov/documents/52246/16_Steps_to_a_Healthy_Home.html
-
-**External link 6 — Description:**
-
-Simple steps to keep pests and mold out of your home.
-
-**External link 7 — Title:**
-
-Watch a roach-prevention video
-
-**External link 7 — URL:**
-
-https://www.youtube.com/watch?v=S-aJzCk-rNQ
-
-**External link 7 — Description:**
-
-A 3-minute video with 5 daily steps to keep roaches away.
-
-**External link 8 — Title:**
-
-Watch a video on healthier indoor air
-
-**External link 8 — URL:**
-
-https://www.youtube.com/watch?v=1iZnnSlsYWw
-
-**External link 8 — Description:**
-
-SF Environment shows simple ways to keep pests, mold, and harsh chemicals out of the air at home.
-
-**External link 9 — Title:**
-
-Watch a video on safer cleaning products
-
-**External link 9 — URL:**
-
-https://www.youtube.com/watch?v=i6qNpr8mURA
-
-**External link 9 — Description:**
-
-A 14-minute SF Environment talk on how to choose safer cleaners and use disinfectants safely.
-
-**External link 10 — Title:**
-
-UC IPM resources for homes and buildings
-
-**External link 10 — URL:**
-
-https://ipm.ucanr.edu/home-and-landscape/
-
-**External link 10 — Description:**
-
 University of California guides to pests in homes and gardens. Learn ways to use fewer pesticides.
-
-**External link 11 — Title:**
-
-Environmental Health Branch fee schedule (PDF)
-
-**External link 11 — URL:**
-
-https://api.sf.gov/documents/17453/Website_Fees_FY25-26_fgM2WjX.pdf
-
-**External link 11 — Description:**
-
-Environmental Health fees for permits, licenses, and inspections. Covers fiscal year 2025–26. Check for a newer one before you use it.
 
 **Title:**
 
-Guides and forms
+Guides for residents
 
 1. Choose page: "Guides in other languages" (\`languageGuides\` → /sf.gov/guides-in-other-languages)
+
+### Child topics (outer StreamField; internally "Page content") — \`content_fields\` [TYPE] — page not approved
+
+_This block publishes the destination page’s title and its summary. Choose the page and type no description — anything typed here cannot appear._
+
+**External link 1 — Title:**
+
+Watch a roach-prevention video
+
+**External link 1 — URL:**
+
+https://www.youtube.com/watch?v=S-aJzCk-rNQ
+
+**External link 1 — Description:**
+
+A 3-minute video with 5 daily steps to keep roaches away.
+
+**External link 2 — Title:**
+
+Watch a video on healthier indoor air
+
+**External link 2 — URL:**
+
+https://www.youtube.com/watch?v=1iZnnSlsYWw
+
+**External link 2 — Description:**
+
+SF Environment shows simple ways to keep pests, mold, and harsh chemicals out of the air at home.
+
+**External link 3 — Title:**
+
+Watch a video on safer cleaning products
+
+**External link 3 — URL:**
+
+https://www.youtube.com/watch?v=i6qNpr8mURA
+
+**External link 3 — Description:**
+
+A 14-minute SF Environment talk on how to choose safer cleaners and use disinfectants safely.
+
+**Title:**
+
+Videos
+
+### Child topics (outer StreamField; internally "Page content") — \`content_fields\` [TYPE] — page not approved
+
+_This block publishes the destination page’s title and its summary. Choose the page and type no description — anything typed here cannot appear._
+
+**External link 1 — Title:**
+
+Residential building owner-operator guidelines for vector control
+
+**External link 1 — URL:**
+
+https://api.sf.gov/documents/52936/R_Residential_Bldg_Owner-Operator_Guidelines_for_Vector_Control_2026_0SYmmSc.html
+
+**External link 1 — Description:**
+
+Pest control steps for building owners and managers. Covers bed bugs, rats, mosquitoes, and pigeons.
+
+**External link 2 — Title:**
+
+Pest control reporting form (XLS)
+
+**External link 2 — URL:**
+
+https://api.sf.gov/documents/23712/PCOReportingForm_2.xls
+
+**External link 2 — Description:**
+
+For pest control companies. Report the units you treated for bed bugs each month.
+
+**External link 3 — Title:**
+
+Instructions for the pest control reporting form (PDF)
+
+**External link 3 — URL:**
+
+https://api.sf.gov/documents/23713/PCOInstructions_2xVkMRj.pdf
+
+**External link 3 — Description:**
+
+For pest control companies. What to put in the monthly bed bug report and why the City asks for it.
+
+**External link 4 — Title:**
+
+SFDPH Environmental Health Branch fee schedule (PDF)
+
+**External link 4 — URL:**
+
+https://api.sf.gov/documents/17453/Website_Fees_FY25-26_fgM2WjX.pdf
+
+**External link 4 — Description:**
+
+Environmental Health fees for permits, licenses, and inspections. Rates apply from July 1, 2025 to June 30, 2026. Check for a newer one before you use it.
+
+**Title:**
+
+Guides and forms for owners and pest control companies
 
 ### Partner agencies — \`partner_agencies\` [CHOOSE] — page not approved
 
@@ -2844,25 +2839,13 @@ Read the City rules on communicable-disease prevention and rodent control.
 2. Choose page: "Health Code Article 11 in plain language" (\`article11Guide\` → /sf.gov/health-code-article-11-plain-language)
 3. Choose page: "Make a public records request" (\`publicRecords\` → /sf.gov/make-public-records-request-environmental-health)
 
-### Subsection — \`resources\` [TYPE] — page not approved
+### Subsection — \`resources\` [CHOOSE] — page not approved
 
 _This block publishes the destination page’s title and its summary. Choose the page and type no description — anything typed here cannot appear._
 
 **Subsection — Title:**
 
 Other City housing services
-
-**External link 1 — Title:**
-
-Healthy housing conditions
-
-**External link 1 — URL:**
-
-https://www.sf.gov/topics--healthy-housing-conditions
-
-**External link 1 — Description:**
-
-Find City services for lead safety and other healthy housing concerns outside HHVC.
 
 **External link 2 — Title:**
 
@@ -2888,6 +2871,8 @@ https://www.sf.gov/report-residential-building-concern
 
 Report problems with a building or living conditions in a residential building or single room occupancy (SRO) hotel.
 
+1. Choose page: "Healthy housing conditions" (\`healthyHousingTopic\` → /sf.gov/topics--healthy-housing-conditions)
+
 ### About — \`about_description\` [TYPE] — page not approved
 
 **Title:**
@@ -2906,9 +2891,21 @@ Lead safety, water service, noise, asbestos, and structural construction concern
 
 - "About Healthy Housing and Vector Control" → Internal link → “About Healthy Housing and Vector Control”
 
-### Public records — \`public_records\` [FLAG] — page not approved
+### Public records — \`public_records\` [TYPE] — page not approved
 
-_Required panel with no mockup source: the asterisk marks a required StreamField that renders no input until a block is added._
+_Required: the asterisk marks a required StreamField that renders no input until a block is added. The Help Center says Agencies must include public record request contact information to comply with the Sunshine Ordinance, as a Link, Email or Phone._
+
+**Title:**
+
+Public records
+
+**Text:**
+
+- [Make a public records request](publicRecords)
+
+**Links in this text — recreate each with the Link tool, do not paste them:**
+
+- "Make a public records request" → Internal link → “Make a public records request”
 
 ### Redirect this page to — \`agency_redirect\` [TYPE] — page not approved
 
@@ -2973,19 +2970,19 @@ _Optional, and this page leaves it out. If the form has inserted a Cost block, r
 
 **Block 1 — Title:**
 
-Flies often point to another problem
+How fast we respond
 
 **Block 1 — Text:**
 
-Flies usually breed in garbage or animal waste. If you see that too, use [Report garbage, clutter, or overgrown plants](garbageReport) or [Report animal waste on a property](animalWasteReport).
+It may take us a few weekdays to get back to you.
 
 **Block 2 — Title:**
 
-Mites
+Flies and mites often point to another problem
 
 **Block 2 — Text:**
 
-Mites often come with rats, mice, or pigeons. If you see those too, use [Report rats or mice](rodentsReport) or [Report pigeon droppings, nesting, or feeding](pigeonReport).
+Flies usually breed in garbage or animal waste. If you see that too, use [Report garbage, clutter, or overgrown plants](garbageReport) or [Report animal waste on a property](animalWasteReport). Mites often come with rats, mice, or pigeons. If you see those too, use [Report rats or mice](rodentsReport) or [Report pigeon droppings, nesting, or feeding](pigeonReport).
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
@@ -3002,9 +2999,21 @@ _A step with text, a button and a callout becomes one Section block whose Sectio
 
 **Section 1 — Section title:**
 
-Gather your details
+If you see a wasp nest
 
 **Section 1 — Section specifics → Text:**
+
+Do not disturb the nest. Mark the spot and keep people and pets away.
+
+We confirm the nest. If it is on public property, we refer it to Public Works.
+
+PLACEHOLDER: what happens when the nest is on private property.
+
+**Section 2 — Section title:**
+
+Gather your details
+
+**Section 2 — Section specifics → Text:**
 
 Have these details ready before you start. Only share what applies to your situation:
 
@@ -3018,58 +3027,29 @@ Have these details ready before you start. Only share what applies to your situa
 
 We never share your name or contact information. You do not need to send photos.
 
-**Section 2 — Section title:**
+**Section 3 — Section title:**
 
 Start your report
 
-**Section 2 — Section specifics → Text:**
+**Section 3 — Section specifics → Text:**
 
 Use 311 to report cockroaches, fleas, flies, wasps, or mites to the City. The [Health Code](https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_health/0-0-0-1890) requires property owners to keep buildings free of them.
 
 Bed bugs and mosquitoes have their own pages: [Report bed bugs](bedBugReport) and [Report mosquitoes or standing water](mosquitoReport).
 
-**Section 2 — Section specifics → Button link → Link text:**
+**Section 3 — Section specifics → Button link → Link text:**
 
 Report through 311
 
-**Section 2 — Button link → destination:**
+**Section 3 — Button link → destination:**
 
-None
-
-**Section 2 — Section specifics → Text (after the Button link):**
-
-**Other ways to report**
-
-**Call 311 to make a report**
-
-415-701-2311 if you are outside of San Francisco
-
-TDD/TTY 711 if you are deaf, hard of hearing, or have a speech disability
-
-**Use our Mobile App**
-
-Download our mobile app to report a problem and track your request. Available on Android or iOS.
-
-[Learn more about the SF311 mobile app](https://www.sf.gov/sf311-mobile-app)
-
-**Section 3 — Section title:**
-
-If you see a wasp nest
-
-**Section 3 — Section specifics → Text:**
-
-Do not disturb the nest. Mark the spot and keep people and pets away.
-
-We confirm the nest. If it is on public property, we refer it to Public Works.
-
-PLACEHOLDER: what happens when the nest is on private property.
+External URL → https://www.sf.gov/topics--311-online-services
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
 - "Health Code" → External link
 - "Report bed bugs" → Internal link → “Report bed bugs”
 - "Report mosquitoes or standing water" → Internal link → “Report mosquitoes or standing water”
-- "Learn more about the SF311 mobile app" → External link
 
 ### Accordion title and text — \`supporting_information\` [TYPE] — page not approved
 
@@ -3079,10 +3059,26 @@ While you wait: tips to help with the problem
 
 **Text:**
 
-It may take us a few weekdays to get back to you.
-
 - **Cockroaches:** Clean up crumbs and grease, and fix dripping faucets and leaks. Use bait stations instead of sprays.
 - **Flies:** Bag garbage tightly and keep bin lids closed so flies cannot breed in it. For drain flies, scrub slow or unused drains with a brush and flush them with hot water. For fruit flies, throw out overripe fruit and rinse cans and bottles before you recycle them.
+
+### Accordion title and text — \`supporting_information\` [TYPE] — page not approved
+
+**Title:**
+
+Other ways to report
+
+**Text:**
+
+Download our mobile app to report a problem and track your request. Available on [Android](https://play.google.com/store/apps/details?id=org.sfgov.sf311) or [iOS](https://apps.apple.com/us/app/sf311/id666635420).
+
+[Learn more about the SF311 mobile app](https://www.sf.gov/sf311-mobile-app)
+
+**Links in this text — recreate each with the Link tool, do not paste them:**
+
+- "Android" → External link
+- "iOS" → External link
+- "Learn more about the SF311 mobile app" → External link
 
 ### Related — \`related\` [CHOOSE] — page not approved
 
@@ -3325,17 +3321,17 @@ _U6, narrowed — the mockup names the agency as text, not as a page reference, 
 
 ### Cost — \`cost\` [TYPE] — page not approved
 
-_Choose the Cost radio first (Free, Flat fee, Range, Minimum and up, None) — all five variants end at this same description field._
+_Choose the Free radio and leave Cost description empty._
 
-**Cost description:**
+**Cost:**
 
-Free
+Free (radio)
 
 ### Things to Know — \`things_to_know\` [TYPE] — page not approved
 
 **Block 1 — Title:**
 
-_(empty)_
+Lookup tool not confirmed
 
 **Block 1 — Text:**
 
@@ -3393,6 +3389,12 @@ _This block publishes the destination page’s title and a link, and nothing els
 
 1. Choose page: "Healthy housing conditions" (\`healthyHousingTopic\` → /sf.gov/topics--healthy-housing-conditions)
 2. Choose page: "Find complaints and inspection records" (\`findRecords\` → /sf.gov/find-complaints-and-inspection-records)
+
+### Partner agencies — \`partner_agencies\` [CHOOSE] — page not approved
+
+_A page chooser restricted to Agency pages. These entries name real SF.gov department pages outside this mockup, so search Karl for each by title._
+
+1. Choose page: "Environmental Health"
 
 ### Topics — \`topics\` [TYPE] — page not approved
 
@@ -3457,35 +3459,7 @@ Healthy Housing and Vector Control offers free integrated pest management (IPM) 
 
 IPM is a prevention-first approach. Instead of relying on heavy pesticide use, it focuses on sealing entry points and removing food and water sources. It also catches problems early.
 
-**Callout (rich text, no title field):**
-
 This is a free City service for eligible tenant groups, resident councils, and community organizations within San Francisco.
-
-### Spotlight 2 — \`spotlight_2\` [TYPE] — page not approved
-
-_Spotlight 1 and Spotlight 2 are two independent top-level fields, not one repeatable field with two slots, so a third spotlight concept has nowhere to go._
-
-_Image alignment (Side by side / Full width) and Image position (Right / Left) are both required radios with no mockup equivalent — choose them by hand._
-
-_Campaign shows up to 2 Spotlights. That is a rendering and editorial cap, not one the form enforces._
-
-**Spotlight title:**
-
-Request a session
-
-**Spotlight description:**
-
-Contact 311 to request a free IPM education session for your tenant group, resident council, or community organization. Tell them your group type, size, preferred dates, and meeting location.
-
-You can also reach the Healthy Housing and Vector Control program directly with questions before requesting a session.
-
-**Button link — Link text:**
-
-Request through 311
-
-**Button link — destination:**
-
-External URL → https://www.sf311.org/
 
 ### Top facts — \`facts_title + fact_items\` [TYPE] — page not approved
 
@@ -3497,39 +3471,27 @@ Questions before you request
 
 **Fact 1 — title:**
 
-Contact
+Service area
 
 **Fact 1 — text:**
 
-Contact Healthy Housing and Vector Control by calling or texting 311, or by email at healthyhousing@sf.gov
+Available to tenant groups, resident councils, and community organizations located within San Francisco
 
 **Fact 2 — title:**
 
-Service area
+Group size
 
 **Fact 2 — text:**
 
-Available to tenant groups, resident councils, and community organizations located within San Francisco
+Up to about 40 residents a session. We can split larger groups
 
 **Fact 3 — title:**
 
-Group size
+Lead time
 
 **Fact 3 — text:**
 
-Fits groups up to about 40 residents per session; larger groups can be split into multiple sessions
-
-**Fact 4 — title:**
-
-Lead time
-
-**Fact 4 — text:**
-
-Request at least 2 weeks before your event date to allow time for scheduling and materials preparation
-
-**Text:**
-
-Contact Healthy Housing and Vector Control if you need help deciding whether a session is right for your group.
+Request at least 2 weeks before your event
 
 ### Additional content — \`additional_content\` [TYPE] — page not approved
 
@@ -3577,21 +3539,57 @@ Grounded in San Francisco health code and UC IPM guidance
 
 Session content follows the same integrated pest management guidance HHVC recommends to property owners and managers. That guidance sits under Article 11 of the San Francisco Health Code.
 
+See [Integrated pest management for property owners and managers](ownerGuidance) for the compliance-focused version of this guidance.
+
 - University of California Statewide IPM Program (UC IPM) prevention practices
 - Article 11 tenant protections against unsafe or unsanitary conditions
 - When a property owner is responsible for fixing a pest problem
-
-**Callout (rich text, no title field):**
-
-See [Integrated pest management for property owners and managers](ownerGuidance) for the compliance-focused version of this guidance.
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
 - "Integrated pest management for property owners and managers" → Internal link → “Integrated pest management for property owners and managers”
 
+### Spotlight 2 — \`spotlight_2\` [TYPE] — page not approved
+
+_Spotlight 1 and Spotlight 2 are two independent top-level fields, not one repeatable field with two slots, so a third spotlight concept has nowhere to go._
+
+_Image alignment (Side by side / Full width) and Image position (Right / Left) are both required radios with no mockup equivalent — choose them by hand._
+
+_Campaign shows up to 2 Spotlights. That is a rendering and editorial cap, not one the form enforces._
+
+**Spotlight title:**
+
+Request a session
+
+**Spotlight description:**
+
+Contact 311 to request a free IPM education session for your tenant group, resident council, or community organization. Tell them your group type, size, preferred dates, and meeting location.
+
+You can also reach the Healthy Housing and Vector Control program directly with questions before requesting a session.
+
+**Button link — Link text:**
+
+Request through 311
+
+**Button link — destination:**
+
+External URL → https://www.sf311.org/
+
 ### Related — \`related_links\` [CHOOSE] — page not approved
 
-_This block publishes the destination page’s title and a link, and nothing else. Choose the page and type no description._
+_Each entry is an SF.gov page or an External URL with a Link text, which Karl requires. Choose the page (or enter the URL) and type its Link text. The block has no description field._
+
+**Entry 1 — Link text:**
+
+Integrated pest management for property owners and managers
+
+**Entry 2 — Link text:**
+
+Free mosquito education workshop for youth
+
+**Entry 3 — Link text:**
+
+Report rats or mice
 
 1. Choose page: "Integrated pest management for property owners and managers" (\`ownerGuidance\` → /sf.gov/integrated-pest-management-for-property-owners-and-managers)
 2. Choose page: "Free mosquito education workshop for youth" (\`mosquitoWorkshop\` → /sf.gov/mosquito-education-workshop)
@@ -3668,35 +3666,9 @@ Find a guide in your language
 
 These are the Healthy Housing guides we have in languages other than English. If the guide you need is not here, call 311 and ask for an interpreter.
 
-### Introductory text — \`introductory_text\` [TYPE] — page not approved
-
-**Title:**
-
-Getting help in your language
-
-**Text:**
-
-You do not need a written guide to get help. Interpretation is available when you call, and for an inspection.
-
-- Call 311 and say which language you need.
-- Ask for an interpreter before an inspection, not on the day.
-- [Tenant rights when reporting housing conditions](tenantRights)
-
-**Links in this text — recreate each with the Link tool, do not paste them:**
-
-- "Tenant rights when reporting housing conditions" → Internal link → “Tenant rights when reporting housing conditions”
-
 ### Body — \`body\` [TYPE] — page not approved
 
-_Entry 7 — Not a document: in Karl this is an External link in a Resources block under the same language subheader, not a Document Picker upload. Children’s EHP SFDPH on YouTube; the retiring resource collection lists it._
-
-_Entry 8 — Not a document: in Karl this is an External link in a Resources block under the same language subheader, not a Document Picker upload. Children’s EHP SFDPH on YouTube; the retiring resource collection lists it._
-
 **Document section — Title:**
-
-Chinese (中文)
-
-**Resource section — Title:**
 
 Chinese (中文)
 
@@ -3771,30 +3743,6 @@ For owners and managers. Goes through each owner duty in the City's bed bug rule
 **Entry 6 — Document to upload (Document Picker):**
 
 https://www.sf.gov/sites/default/files/2024-01/BBWrittenPlan_Chinese.pdf
-
-**Entry 7 — Title:**
-
-Video: keep roaches away
-
-**Entry 7 — Text:**
-
-5 easy steps to keep cockroaches out of your home.
-
-**Entry 7 — Link:**
-
-External link → https://www.youtube.com/watch?v=REimdNDUDrM
-
-**Entry 8 — Title:**
-
-Video: keep mold out of your home
-
-**Entry 8 — Text:**
-
-A parent shows how airing out rooms and fixing leaks stops mold.
-
-**Entry 8 — Link:**
-
-External link → https://www.youtube.com/watch?v=Xri8N4EJdL4
 
 ### Body — \`body\` [TYPE] — page not approved
 
@@ -3936,15 +3884,7 @@ https://www.sf.gov/sites/default/files/2024-01/mosqflyer_russian.pdf
 
 ### Body — \`body\` [TYPE] — page not approved
 
-_Entry 2 — Not a document: in Karl this is an External link in a Resources block under the same language subheader, not a Document Picker upload. Children’s EHP SFDPH on YouTube; the retiring resource collection lists it._
-
-_Entry 3 — Not a document: in Karl this is an External link in a Resources block under the same language subheader, not a Document Picker upload. Children’s EHP SFDPH on YouTube; the retiring resource collection lists it._
-
 **Document section — Title:**
-
-Spanish (Español)
-
-**Resource section — Title:**
 
 Spanish (Español)
 
@@ -3959,30 +3899,6 @@ For tenants. Tell your landlord in writing about bed bugs, cockroaches, rodents,
 **Entry 1 — Document to upload (Document Picker):**
 
 https://api.sf.gov/documents/23130/BBComplaintReportForm_g120G9V.pdf
-
-**Entry 2 — Title:**
-
-Video: keep roaches away
-
-**Entry 2 — Text:**
-
-5 easy steps to keep cockroaches out of your home.
-
-**Entry 2 — Link:**
-
-External link → https://www.youtube.com/watch?v=Jw5TB3Kgoeo
-
-**Entry 3 — Title:**
-
-Video: keep mold out of your home
-
-**Entry 3 — Text:**
-
-A parent shows how airing out rooms and fixing leaks stops mold.
-
-**Entry 3 — Link:**
-
-External link → https://www.youtube.com/watch?v=o1TlLA6g7Xg
 
 ### Body — \`body\` [TYPE] — page not approved
 
@@ -4014,6 +3930,74 @@ How to stop mosquitoes from breeding at home and avoid bites.
 
 https://www.sf.gov/sites/default/files/2024-01/mosqflyer_tagalog.pdf
 
+### Body — \`body\` [TYPE] — page not approved
+
+_Entry 1 — Not a document: an External link in this Resource section, not a Document Picker upload. Children’s EHP SFDPH on YouTube; the retiring resource collection lists it._
+
+_Entry 2 — Not a document: an External link in this Resource section, not a Document Picker upload. Children’s EHP SFDPH on YouTube; the retiring resource collection lists it._
+
+**Resource section — Title:**
+
+Videos in Chinese (中文)
+
+**Entry 1 — Title:**
+
+Video: keep roaches away
+
+**Entry 1 — Text:**
+
+5 easy steps to keep cockroaches out of your home.
+
+**Entry 1 — Link:**
+
+External link → https://www.youtube.com/watch?v=REimdNDUDrM
+
+**Entry 2 — Title:**
+
+Video: keep mold out of your home
+
+**Entry 2 — Text:**
+
+A parent shows how airing out rooms and fixing leaks stops mold.
+
+**Entry 2 — Link:**
+
+External link → https://www.youtube.com/watch?v=Xri8N4EJdL4
+
+### Body — \`body\` [TYPE] — page not approved
+
+_Entry 1 — Not a document: an External link in this Resource section, not a Document Picker upload. Children’s EHP SFDPH on YouTube; the retiring resource collection lists it._
+
+_Entry 2 — Not a document: an External link in this Resource section, not a Document Picker upload. Children’s EHP SFDPH on YouTube; the retiring resource collection lists it._
+
+**Resource section — Title:**
+
+Videos in Spanish (Español)
+
+**Entry 1 — Title:**
+
+Video: keep roaches away
+
+**Entry 1 — Text:**
+
+5 easy steps to keep cockroaches out of your home.
+
+**Entry 1 — Link:**
+
+External link → https://www.youtube.com/watch?v=Jw5TB3Kgoeo
+
+**Entry 2 — Title:**
+
+Video: keep mold out of your home
+
+**Entry 2 — Text:**
+
+A parent shows how airing out rooms and fixing leaks stops mold.
+
+**Entry 2 — Link:**
+
+External link → https://www.youtube.com/watch?v=o1TlLA6g7Xg
+
 ### Body — \`body\` [CHOOSE] — page not approved
 
 _This block publishes the destination page’s title and a link, and nothing else. Choose the page and type no description._
@@ -4025,6 +4009,24 @@ Related pages
 1. Choose page: "Healthy housing conditions" (\`healthyHousingTopic\` → /sf.gov/topics--healthy-housing-conditions)
 2. Choose page: "Learn what Healthy Housing and Vector Control can inspect" (\`scopeInfo\` → /sf.gov/learn-what-hhvc-can-inspect)
 3. Choose page: "Report a pest problem, start to finish" (\`stepPestReport\` → /sf.gov/report-a-pest-problem)
+
+### Custom section — \`custom_section\` [TYPE] — page not approved
+
+**Title:**
+
+Getting help in your language
+
+**Text:**
+
+You do not need a written guide to get help. Interpretation is available when you call, and for an inspection.
+
+- Call 311 and say which language you need.
+- Ask for an interpreter before an inspection, not on the day.
+- [Tenant rights when reporting housing conditions](tenantRights)
+
+**Links in this text — recreate each with the Link tool, do not paste them:**
+
+- "Tenant rights when reporting housing conditions" → Internal link → “Tenant rights when reporting housing conditions”
 
 ### Topics — \`topics\` [TYPE] — page not approved
 
@@ -4096,7 +4098,7 @@ When we can act
 
 **Block 1 — Text:**
 
-For mold on a wall or ceiling, we can act when the affected area totals at least 10 square feet.
+For mold on a wall or ceiling, we can act when the affected area totals at least 10 square feet. It may take us a few weekdays to get back to you.
 
 **Block 2 — Title:**
 
@@ -4120,15 +4122,7 @@ Find the moisture source
 
 Mold needs excess moisture to grow. Look for leaks from plumbing, roofs, or windows, and for condensation from humid indoor air.
 
-If a leak is causing the mold, report it to the Department of Building Inspection instead.
-
-**Section 1 — Section specifics → Button link → Link text:**
-
-Report a leak to DBI
-
-**Section 1 — Button link → destination:**
-
-External URL → https://www.sf.gov/report-residential-building-concern
+If a leak is causing the mold, [report the leak to the Department of Building Inspection](https://www.sf.gov/report-residential-building-concern) instead.
 
 **Section 2 — Section title:**
 
@@ -4138,8 +4132,6 @@ Tell the owner in writing
 
 If you rent, tell the property owner or manager in writing as soon as you find the mold. Include the date, where the mold is, and where you think the moisture is coming from. Keep a copy of your message.
 
-The [Health Code](https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_health/0-0-0-1890) lists visible mold inside a building as a public health nuisance. Fixing it means fixing the moisture source too.
-
 **Section 3 — Section title:**
 
 Gather your details
@@ -4148,12 +4140,12 @@ Gather your details
 
 Have these details ready before you start. Only share what applies to your situation:
 
-- The address, and the room or shared area
-- Whether the mold is on a wall, ceiling, or somewhere else
-- The size of the area, and whether it is spreading
-- What you think is causing the moisture
-- Whether you told the property owner or manager, if you rent
-- Your contact information, if you want an inspector to contact you
+- **What you saw:** Whether the mold is on a wall, ceiling, or somewhere else.
+- **Where it is:** The address, and the room or shared area.
+- **How big it is:** The size of the area, and whether it is spreading.
+- **The moisture source:** What you think is causing the moisture.
+- **The owner:** Whether you told the property owner or manager, if you rent.
+- **Your contact info:** Leave a phone number or email if you want an inspector to contact you.
 - Do not rely on a third-party mold test kit when you report. Describe the visible condition and moisture source instead.
 
 **Callout (rich text, no title field):**
@@ -4168,34 +4160,20 @@ Start your report
 
 Use 311 to report mold caused by humidity or condensation.
 
+The [Health Code](https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_health/0-0-0-1890) lists visible mold inside a building as a public health nuisance. Fixing it means fixing the moisture source too.
+
 **Section 4 — Section specifics → Button link → Link text:**
 
 Report through 311
 
 **Section 4 — Button link → destination:**
 
-None
-
-**Section 4 — Section specifics → Text (after the Button link):**
-
-**Other ways to report**
-
-**Call 311 to make a report**
-
-415-701-2311 if you are outside of San Francisco
-
-TDD/TTY 711 if you are deaf, hard of hearing, or have a speech disability
-
-**Use our Mobile App**
-
-Download our mobile app to report a problem and track your request. Available on Android or iOS.
-
-[Learn more about the SF311 mobile app](https://www.sf.gov/sf311-mobile-app)
+External URL → https://www.sf.gov/topics--311-online-services
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
+- "report the leak to the Department of Building Inspection" → External link
 - "Health Code" → External link
-- "Learn more about the SF311 mobile app" → External link
 
 ### Accordion title and text — \`supporting_information\` [TYPE] — page not approved
 
@@ -4205,9 +4183,25 @@ While you wait: tips to help with the problem
 
 **Text:**
 
-It may take us a few weekdays to get back to you.
-
 - **Reduce indoor moisture:** Open windows or run fans in kitchens and bathrooms to slow mold growth.
+
+### Accordion title and text — \`supporting_information\` [TYPE] — page not approved
+
+**Title:**
+
+Other ways to report
+
+**Text:**
+
+Download our mobile app to report a problem and track your request. Available on [Android](https://play.google.com/store/apps/details?id=org.sfgov.sf311) or [iOS](https://apps.apple.com/us/app/sf311/id666635420).
+
+[Learn more about the SF311 mobile app](https://www.sf.gov/sf311-mobile-app)
+
+**Links in this text — recreate each with the Link tool, do not paste them:**
+
+- "Android" → External link
+- "iOS" → External link
+- "Learn more about the SF311 mobile app" → External link
 
 ### Related — \`related\` [CHOOSE] — page not approved
 
@@ -4302,7 +4296,7 @@ Who this information is for
 
 **Text:**
 
-- This page is for residents and property owners or managers dealing with standing water or mosquitoes.
+- Residents and property owners or managers dealing with standing water or mosquitoes.
 
 ### Information section — \`information_section\` [TYPE] — page not approved
 
@@ -4312,7 +4306,7 @@ What the program does
 
 **Text:**
 
-The San Francisco Mosquito Control Program is part of Healthy Housing and Vector Control. The program monitors mosquito activity and treats catch basins and standing water when appropriate. It also responds to reports that may affect public health.
+The San Francisco Mosquito Control Program is part of Healthy Housing and Vector Control. The program monitors mosquito activity and treats catch basins and standing water when needed. It also responds to reports that may affect public health.
 
 Mosquitoes can spread diseases such as West Nile virus. Reducing standing water around homes and buildings is the most effective way to prevent breeding.
 
@@ -4438,7 +4432,7 @@ What we check
 
 **Block 1 — Text:**
 
-We look for water sources on private property, if the owner or resident lets us in, and in public spaces. We also check public catch basins near your report for mosquito larvae.
+We look for water sources on private property, if the owner or resident lets us in, and in public spaces. We also check public catch basins near your report for mosquito larvae. It may take us a few weekdays to get back to you.
 
 **Block 2 — Title:**
 
@@ -4486,44 +4480,11 @@ Report through 311
 
 **Section 2 — Button link → destination:**
 
-None
-
-**Section 2 — Section specifics → Text (after the Button link):**
-
-**Other ways to report**
-
-**Call 311 to make a report**
-
-415-701-2311 if you are outside of San Francisco
-
-TDD/TTY 711 if you are deaf, hard of hearing, or have a speech disability
-
-**Use our Mobile App**
-
-Download our mobile app to report a problem and track your request. Available on Android or iOS.
-
-[Learn more about the SF311 mobile app](https://www.sf.gov/sf311-mobile-app)
-
-**Section 3 — Section title:**
-
-See a dead bird? Report it to the State
-
-**Section 3 — Section specifics → Text:**
-
-Dead birds help track West Nile virus. The State West Nile virus program collects these reports, not 311.
-
-**Section 3 — Section specifics → Button link → Link text:**
-
-Report a dead bird
-
-**Section 3 — Button link → destination:**
-
-External URL → https://westnile.ca.gov/report
+External URL → https://www.sf.gov/topics--311-online-services
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
 - "Health Code" → External link
-- "Learn more about the SF311 mobile app" → External link
 
 ### Accordion title and text — \`supporting_information\` [TYPE] — page not approved
 
@@ -4533,20 +4494,53 @@ While you wait: tips to help with the problem
 
 **Text:**
 
-It may take us a few weekdays to get back to you.
-
 - **Dump standing water:** Empty buckets, planters, saucers, and toys at least once a week.
 - **Clear gutters:** Clogged gutters hold water where mosquitoes breed.
 - **Fix screens:** Repair holes in window and door screens.
+
+### Accordion title and text — \`supporting_information\` [TYPE] — page not approved
+
+**Title:**
+
+See a dead bird? Report it to the State
+
+**Text:**
+
+Dead birds help track West Nile virus. The State West Nile virus program collects these reports, not 311.
+
+[Report a dead bird](https://westnile.ca.gov/report)
+
+**Links in this text — recreate each with the Link tool, do not paste them:**
+
+- "Report a dead bird" → External link
+
+### Accordion title and text — \`supporting_information\` [TYPE] — page not approved
+
+**Title:**
+
+Other ways to report
+
+**Text:**
+
+Download our mobile app to report a problem and track your request. Available on [Android](https://play.google.com/store/apps/details?id=org.sfgov.sf311) or [iOS](https://apps.apple.com/us/app/sf311/id666635420).
+
+[Learn more about the SF311 mobile app](https://www.sf.gov/sf311-mobile-app)
+
+**Links in this text — recreate each with the Link tool, do not paste them:**
+
+- "Android" → External link
+- "iOS" → External link
+- "Learn more about the SF311 mobile app" → External link
 
 ### Related — \`related\` [CHOOSE] — page not approved
 
 _This block publishes the destination page’s title and a link, and nothing else. Choose the page and type no description._
 
-1. Choose page: "Mosquito Control Program" (\`mosquitoControl\` → /sf.gov/mosquito-control-program)
-2. Choose page: "What happens after you report a housing or pest problem" (\`afterReport\` → /sf.gov/what-happens-after-you-report-housing-pest-problem)
-3. Choose page: "Free mosquito education workshop for youth" (\`mosquitoWorkshop\` → /sf.gov/mosquito-education-workshop)
-4. Choose page: "Learn what Healthy Housing and Vector Control can inspect" (\`scopeInfo\` → /sf.gov/learn-what-hhvc-can-inspect)
+1. Choose page: "What happens after you report a housing or pest problem" (\`afterReport\` → /sf.gov/what-happens-after-you-report-housing-pest-problem)
+2. Choose page: "Tenant rights when reporting housing conditions" (\`tenantRights\` → /sf.gov/tenant-rights-and-reporting-housing-conditions)
+3. Choose page: "Learn what Healthy Housing and Vector Control can inspect" (\`scopeInfo\` → /sf.gov/learn-what-hhvc-can-inspect)
+4. Choose page: "Mosquito Control Program" (\`mosquitoControl\` → /sf.gov/mosquito-control-program)
+5. Choose page: "Free mosquito education workshop for youth" (\`mosquitoWorkshop\` → /sf.gov/mosquito-education-workshop)
 
 ### Contact us — \`get_help\` [TYPE] — page not approved
 
@@ -4634,6 +4628,8 @@ Healthy Housing and Vector Control (HHVC) offers a free mosquito education works
 
 Our team sets up science stations where students look at mosquitoes up close, find out where they breed, and learn how avoiding bites helps prevent disease.
 
+This is a free City service for eligible schools, summer camps, museums, and science fairs within San Francisco.
+
 **Spotlight image (chooser, min 1080×350) — file:**
 
 /images/mockup/culex-mosquito-magnified.webp (1390×1043)
@@ -4646,36 +4642,6 @@ A Culex mosquito’s head under magnification, with its large green compound eye
 
 “Culex” by Alex Wild, Insects Unlocked, University of Texas at Austin, CC0 (public domain) — https://commons.wikimedia.org/wiki/File:Culex_(25414001085).jpg
 
-**Callout (rich text, no title field):**
-
-This is a free City service for eligible schools, summer camps, museums, and science fairs within San Francisco.
-
-### Spotlight 2 — \`spotlight_2\` [TYPE] — page not approved
-
-_Spotlight 1 and Spotlight 2 are two independent top-level fields, not one repeatable field with two slots, so a third spotlight concept has nowhere to go._
-
-_Image alignment (Side by side / Full width) and Image position (Right / Left) are both required radios with no mockup equivalent — choose them by hand._
-
-_Campaign shows up to 2 Spotlights. That is a rendering and editorial cap, not one the form enforces._
-
-**Spotlight title:**
-
-Request a workshop
-
-**Spotlight description:**
-
-Use the online request form to tell us about your organization, audience, dates, and event space. HHVC will follow up about availability.
-
-You can also contact the Mosquito Control Program directly if you have questions before submitting the form.
-
-**Button link — Link text:**
-
-Request a workshop online
-
-**Button link — destination:**
-
-External URL → https://forms.fillout.com/t/REPLACE-WITH-REAL-FORM-ID
-
 ### Top facts — \`facts_title + fact_items\` [TYPE] — page not approved
 
 _Fact items can’t be edited in this review, so these are the authored values rather than reviewed ones._
@@ -4686,39 +4652,27 @@ Questions before you apply
 
 **Fact 1 — title:**
 
-Contact
+Service area
 
 **Fact 1 — text:**
 
-Contact the Mosquito Control Program at 415-252-3806
+Available to schools, camps, museums, and youth groups located within San Francisco
 
 **Fact 2 — title:**
 
-Service area
+Group size
 
 **Fact 2 — text:**
 
-Available to schools, camps, museums, and youth groups located within San Francisco
+Up to about 60 students a session. We can split larger groups
 
 **Fact 3 — title:**
 
-Group size
+Lead time
 
 **Fact 3 — text:**
 
-Fits groups up to about 60 students per session; larger groups can be split into multiple sessions
-
-**Fact 4 — title:**
-
-Lead time
-
-**Fact 4 — text:**
-
-Request at least 3 weeks before your event date to allow time for scheduling, setup, and equipment transport
-
-**Text:**
-
-Call or email the Mosquito Control Program if you need help deciding whether the workshop is right for your group.
+Request at least 3 weeks before your event
 
 ### Additional content — \`additional_content\` [TYPE] — page not approved
 
@@ -4767,36 +4721,76 @@ The activities support California’s science standards for life science and pub
 
 At each station, students make observations, use them as evidence, and explain how mosquitoes depend on their surroundings.
 
+Teachers can ask HHVC for a summary of which standards the workshop covers.
+
 - Life cycles and habitats of mosquitoes
 - How environmental conditions affect public health
 - Using tools such as microscopes to collect and interpret observations
 - Using what they learn to stop mosquitoes breeding at home
 
-**Callout (rich text, no title field):**
+### Spotlight 2 — \`spotlight_2\` [TYPE] — page not approved
 
-Teachers can ask HHVC for a summary of which standards the workshop covers.
+_Spotlight 1 and Spotlight 2 are two independent top-level fields, not one repeatable field with two slots, so a third spotlight concept has nowhere to go._
+
+_Image alignment (Side by side / Full width) and Image position (Right / Left) are both required radios with no mockup equivalent — choose them by hand._
+
+_Campaign shows up to 2 Spotlights. That is a rendering and editorial cap, not one the form enforces._
+
+**Spotlight title:**
+
+Request a workshop
+
+**Spotlight description:**
+
+Use the online request form to tell us about your organization, audience, dates, and event space. HHVC will follow up about availability.
+
+You can also contact the Mosquito Control Program directly if you have questions before submitting the form.
+
+**Button link — Link text:**
+
+Request a workshop online
+
+**Button link — destination:**
+
+External URL → https://forms.fillout.com/t/REPLACE-WITH-REAL-FORM-ID
 
 ### Related — \`related_links\` [CHOOSE] — page not approved
 
-_This block publishes the destination page’s title and a link, and nothing else. Choose the page and type no description._
+_Each entry is an SF.gov page or an External URL with a Link text, which Karl requires. Choose the page (or enter the URL) and type its Link text. The block has no description field._
 
-**External link 2 — Title:**
+**Entry 1 — Link text:**
+
+Mosquito Control Program
+
+**Entry 2 — Link text:**
 
 CDC: Preventing mosquito bites
 
-**External link 2 — URL:**
+**Entry 2 — External URL:**
 
 https://www.cdc.gov/mosquitoes/prevention/index.html
 
-**External link 3 — Title:**
+**Entry 3 — Link text:**
 
 Report a dead bird to the State
 
-**External link 3 — URL:**
+**Entry 3 — External URL:**
 
 https://westnile.ca.gov/report
 
 1. Choose page: "Mosquito Control Program" (\`mosquitoControl\` → /sf.gov/mosquito-control-program)
+
+### Contact us — \`contact\` [TYPE] — page not approved
+
+_Address is a snippet chooser referencing a stored Address record, not inline fields, and Phone number’s first field is labelled "Owner" rather than "Name"._
+
+**Phone number:**
+
+415-252-3806
+
+**Additional info:**
+
+Mosquito Control Program
 
 ### Promote → For search engines — \`promote\` [TYPE] — page not approved
 
@@ -4865,22 +4859,16 @@ Pests put residents' health at risk, and the risk grows the longer they go untre
 
 Common pests cause these health problems:
 
-- Rodents can spread Hantavirus and Leptospirosis
-- Cockroach allergens can trigger asthma
-- Bed bug and mite bites cause skin irritation and stress
-- Bird droppings can carry fungal spores that affect breathing
+- **Rodents** can spread Hantavirus and Leptospirosis.
+- **Cockroach allergens** can trigger asthma.
+- **Bed bug and mite bites** cause skin irritation and stress.
+- **Bird droppings** can carry fungal spores that affect breathing.
 
 **Callout (rich text, no title field):**
 
 Children, older adults, and people with existing health conditions or weakened immune systems are most at risk from unmanaged pests.
 
 ### Information section — \`information_section\` [TYPE] — page not approved
-
-_Entry 1 — This card links to an external URL, not an internal page — it does not fit the verified "Related" field (an unrestricted but internal-only Page chooser; no external-URL support observed). No block type in the verified Information schema holds a card-style external link with its own title/description. Best option: fold this in as a Link-tool External link within this block's own Title and text rich text — flag for Digital Services rather than assuming a dedicated field._
-
-_Entry 2 — Body external link: UC IPM multi-unit housing resources index_
-
-_Entry 3 — Body external link: SF Environment Pestec multifamily IPM guidelines (supplemental)_
 
 **Title:**
 
@@ -4890,37 +4878,7 @@ Use IPM to prevent pests
 
 Integrated pest management (IPM) prevents pests first. It uses inspection, maintenance, sanitation, sealing entry points, monitoring, and targeted treatment, and limits heavy pesticide use.
 
-HHVC recommends the University of California IPM program (UC IPM) guide for multi-unit housing. It has policies, checklists, monitoring forms, and resident handouts. Where it differs from the San Francisco Health Code or SFDPH Director’s Rules, follow the San Francisco rules.
-
-**Entry 1 — Title:**
-
-UC IPM: Guide for property managers
-
-**Entry 1 — Text:**
-
-Start here for the full UC ANR guide to integrated pest management in multi-unit housing. It covers policies, prevention, monitoring, and resident outreach.
-
-**Entry 2 — Title:**
-
-UC IPM: More multi-unit housing resources
-
-**Entry 2 — Text:**
-
-Browse more UC ANR trainings, Pest Notes, and prevention publications for housing managers.
-
-**Entry 3 — Title:**
-
-SF Environment: Pestec IPM guidelines for multifamily housing
-
-**Entry 3 — Text:**
-
-SF-local operations manual for multi-unit buildings. Covers turnover proofing, resident toolkit gap sizes, and sample IPM plans.
-
-**Links in this text — recreate each with the Link tool, do not paste them:**
-
-- "UC IPM: Guide for property managers" → External link → https://ipm.ucanr.edu/home-and-landscape/guide-for-property-managers/
-- "UC IPM: More multi-unit housing resources" → External link → https://ipm.ucanr.edu/home-and-landscape/resources-for-multi-unit-housing-managers/
-- "SF Environment: Pestec IPM guidelines for multifamily housing" → External link → https://sfenvironment.org/article/integrated-pest-management-ipm-guidelines-for-multifamily-housing
+Healthy Housing and Vector Control (HHVC) recommends the University of California IPM program (UC IPM) guide for multi-unit housing. It has policies, checklists, monitoring forms, and resident handouts. Where it differs from the San Francisco Health Code or SFDPH Director’s Rules, follow the San Francisco rules.
 
 ### Information section — \`information_section\` [TYPE] — page not approved
 
@@ -4932,9 +4890,9 @@ Conditions inside the building that attract pests
 
 Most pest problems in buildings start with a few common conditions. Fixing them early prevents infestations.
 
-- Unsealed gaps, cracks, and utility openings that let pests enter
-- Standing water, leaks, and damp spaces
-- Clutter, cardboard storage, and unused materials that offer shelter
+- **Unsealed gaps, cracks, and utility openings** that let pests enter.
+- **Standing water, leaks, and damp spaces.**
+- **Clutter, cardboard storage, and unused materials** that offer shelter.
 
 ### Information section — \`information_section\` [TYPE] — page not approved
 
@@ -4944,9 +4902,9 @@ Conditions outside and in shared areas that attract pests
 
 **Text:**
 
-- Overflowing, uncovered, or poorly serviced garbage areas
-- Overgrown landscaping and debris close to walls and foundations
-- Pet waste in yards and shared areas. Pick up pet waste daily. It feeds rats. [Report animal waste on a property](animalWasteReport)
+- **Overflowing, uncovered, or poorly serviced garbage areas.**
+- **Overgrown landscaping and debris** close to walls and foundations.
+- **Pet waste in yards and shared areas.** Pick up pet waste daily. It feeds rats. [Report animal waste on a property](animalWasteReport)
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
@@ -4954,34 +4912,24 @@ Conditions outside and in shared areas that attract pests
 
 ### Information section — \`information_section\` [TYPE] — page not approved
 
-_Entry 1 — This card links to an internal page inline, mid-body — not in the final Related section. Two options for Digital Services: fold it in as an internal Link-tool link within this block's own Title and text rich text (preserves its inline placement), or move it to the page-level "Related" field (an unrestricted page chooser) — but Related has no custom title/text per item, so this card's description would have no home there either way._
-
 **Title:**
 
 1. Follow San Francisco owner responsibilities
 
 **Text:**
 
-SFDPH's [Residential building owner-operator guidelines for vector control](https://api.sf.gov/documents/52936/R_Residential_Bldg_Owner-Operator_Guidelines_for_Vector_Control_2026_0SYmmSc.html) list every owner duty in one document.
+SFDPH's [Residential building owner-operator guidelines for vector control](https://api.sf.gov/documents/52936/R_Residential_Bldg_Owner-Operator_Guidelines_for_Vector_Control_2026_0SYmmSc.html) list every owner duty in one document. See fees, violation response, and other Article 11 obligations on [Property owner responsibilities](ownerHub).
 
 The legal requirements, including the 72-hour response, recordkeeping and licensed pest control, are on [Article 11 compliance for property owners](article11Compliance). Two more practices help keep pests out:
 
-- **Garbage management:** Provide enough rigid plastic or metal containers with tight-fitting lids. Keep the garbage area clean and serviced often enough that it never overflows.
-- **Staff training:** Train building staff on pest recognition, sanitation, exclusion, and safe disposal of infested items.
-
-**Entry 1 — Title:**
-
-Property owner responsibilities
-
-**Entry 1 — Text:**
-
-See fees, violation response, and other Article 11 obligations on SF.gov.
+- **Garbage management.** Provide enough rigid plastic or metal containers with tight-fitting lids. Keep the garbage area clean and serviced often enough that it never overflows.
+- **Staff training.** Train building staff on pest recognition, sanitation, exclusion, and safe disposal of infested items.
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
 - "Residential building owner-operator guidelines for vector control" → External link
-- "Article 11 compliance for property owners" → Internal link → “Article 11 compliance for property owners”
 - "Property owner responsibilities" → Internal link → “Property owner responsibilities”
+- "Article 11 compliance for property owners" → Internal link → “Article 11 compliance for property owners”
 
 ### Information section — \`information_section\` [TYPE] — page not approved
 
@@ -4995,10 +4943,10 @@ Put pest prevention expectations in building policies, written plans, staff proc
 
 [UC IPM: Policies, plans, and templates](https://ipm.ucanr.edu/home-and-landscape/guide-for-property-managers/policies-plans-and-templates/)
 
-- Set a clear way for residents to report pest activity
-- Explain how residents should prepare for inspections or treatment
-- Define staff roles for sanitation, repairs, monitoring, and follow-up
-- Keep pest prevention language consistent across leases, notices, and house rules
+- **Set a clear way** for residents to report pest activity.
+- **Explain how residents should prepare** for inspections or treatment.
+- **Define staff roles** for sanitation, repairs, monitoring, and follow-up.
+- **Keep pest prevention language consistent** across leases, notices, and house rules.
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
@@ -5016,11 +4964,11 @@ Prevent pest problems by fixing the conditions that let pests enter, hide, feed,
 
 [UC IPM: Pest prevention](https://ipm.ucanr.edu/home-and-landscape/guide-for-property-managers/pest-prevention/) and [SF Environment: Pest Prevention by Design](https://sfenvironment.org/download/pest-prevention-by-design-guidelines)
 
-- Seal gaps larger than 1/4 inch around doors, windows, pipes, vents, and utility openings with rodent-proof materials. Examples include hardware cloth, copper mesh, sheet metal, concrete, mortar, or steel wool backed by sealant.
-- Keep tree and shrub branches at least 6 feet from walls or roofs. This stops rodents climbing onto structures (Pest Prevention by Design). Director's Rules require at least 3 feet for enforcement inspections.
-- Keep a 24-inch clear space along fences and exterior walls to reduce rodent movement and allow visibility.
-- Apply gravel around foundations to prevent burrowing. Store wood piles, lumber, and other materials at least 6 inches off the ground. Keep them 6 inches from any wall or fence, so rub marks and runways stay visible during an inspection.
-- Build pest-proofing into repair, remodeling, and construction work.
+- **Seal gaps larger than 1/4 inch** around doors, windows, pipes, vents, and utility openings with rodent-proof materials. Examples include hardware cloth, copper mesh, sheet metal, concrete, mortar, or steel wool backed by sealant.
+- **Keep tree and shrub branches at least 6 feet from walls or roofs.** This stops rodents climbing onto structures (Pest Prevention by Design). Director's Rules require at least 3 feet for enforcement inspections.
+- **Keep a 24-inch clear space** along fences and exterior walls to reduce rodent movement and allow visibility.
+- **Apply gravel around foundations** to prevent burrowing. Store wood piles, lumber, and other materials at least 6 inches off the ground. Keep them 6 inches from any wall or fence, so rub marks and runways stay visible during an inspection.
+- **Build pest-proofing into repair, remodeling, and construction work.**
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
@@ -5039,11 +4987,11 @@ Track pest activity so you can see patterns and respond before problems spread.
 
 [UC IPM: Pest monitoring and recordkeeping](https://ipm.ucanr.edu/home-and-landscape/guide-for-property-managers/pest-monitoring-and-recordkeeping/)
 
-- Use one system to log complaints, repairs, sanitation work, and contractor visits. You must keep a written log of vermin reports. It is not just good practice. See [Article 11 compliance for property owners](article11Compliance).
-- Make sure your pest control company inspects fully and names the pest and how bad the infestation is.
-- Inspect adjacent units: When an infestation is reported, the pest control company must inspect every adjacent unit. Treat them if needed (Director's Rules §VI.6).
-- Use least-toxic methods: Prioritize non-chemical methods (vacuuming, heat, steam, freezing) and gel baits over chemical sprays.
-- Review records regularly to find repeated or building-wide problems.
+- **Use one system to log complaints, repairs, sanitation work, and contractor visits.** You must keep a written log of vermin reports. It is not just good practice. See [Article 11 compliance for property owners](article11Compliance).
+- **Make sure your pest control company inspects fully** and names the pest and how bad the infestation is.
+- **Inspect adjacent units.** When an infestation is reported, the pest control company must inspect every adjacent unit. Treat them if needed (Director's Rules §VI.6).
+- **Use least-toxic methods.** Prioritize non-chemical methods (vacuuming, heat, steam, freezing) and gel baits over chemical sprays.
+- **Review records regularly** to find repeated or building-wide problems.
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
@@ -5062,10 +5010,10 @@ Tenant cooperation is important, but pest prevention cannot depend on tenants al
 
 [UC IPM: Outreach to residents](https://ipm.ucanr.edu/home-and-landscape/guide-for-property-managers/outreach-to-residents/)
 
-- Explain how residents should report pest activity in writing.
-- Give proper written notice before pesticide treatments, following state laws.
-- Help tenants who cannot safely prepare their unit for treatment because of a disability or medical need. Contact support services for them.
-- Use translated materials to share simple food storage, garbage, and clutter prevention steps.
+- **Explain how residents should report pest activity** in writing.
+- **Give proper written notice** before pesticide treatments, following state laws.
+- **Help tenants who cannot safely prepare their unit** for treatment because of a disability or medical need. Contact support services for them.
+- **Use translated materials** to share simple food storage, garbage, and clutter prevention steps.
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
@@ -5082,6 +5030,26 @@ Contact Healthy Housing and Vector Control
 Call or text 311.
 
 Call Healthy Housing and Vector Control at 415-252-3800, or email healthyhousing@sf.gov.
+
+### Information section — \`information_section\` [TYPE] — page not approved
+
+**Title:**
+
+Learn more about integrated pest management
+
+**Text:**
+
+These guides come from the University of California Statewide Integrated Pest Management Program (UC IPM) and SF Environment.
+
+- [UC IPM: Guide for property managers](https://ipm.ucanr.edu/home-and-landscape/guide-for-property-managers/). Start here for the full UC ANR guide to integrated pest management in multi-unit housing. It covers policies, prevention, monitoring, and resident outreach.
+- [UC IPM: More multi-unit housing resources](https://ipm.ucanr.edu/home-and-landscape/resources-for-multi-unit-housing-managers/). Browse more UC ANR trainings, Pest Notes, and prevention publications for housing managers.
+- [SF Environment: Pestec IPM guidelines for multifamily housing](https://sfenvironment.org/article/integrated-pest-management-ipm-guidelines-for-multifamily-housing). SF-local operations manual for multi-unit buildings. Covers turnover proofing, resident toolkit gap sizes, and sample IPM plans.
+
+**Links in this text — recreate each with the Link tool, do not paste them:**
+
+- "UC IPM: Guide for property managers" → External link
+- "UC IPM: More multi-unit housing resources" → External link
+- "SF Environment: Pestec IPM guidelines for multifamily housing" → External link
 
 ### Topics — \`topics\` [TYPE] — page not approved
 
@@ -5169,7 +5137,7 @@ Owner obligations
 
 ### Body — \`body\` [TYPE] — page not approved
 
-_Entry 1 — Document Picker upload in the real CMS (see section-level karl note); content now sourced from docs/source/hhvc-policy/2026-07-06-dph-ehb-fee-schedule-fy26-27.md (current fiscal year). NOTE: the \`url\` above still points to the FY25-26 PDF's live SF.gov location — the FY26-27 PDF was obtained directly and has no confirmed public URL yet; do not publish this card until a live FY26-27 URL is confirmed._
+_Entry 1 — Document Picker upload in the real CMS (see section-level karl note). The \`url\` above is the FY 2025–26 PDF's live SF.gov location (its pages read "FY 25-26" and "Revised 9/12/2025", and it does list the Healthy Housing apartment tiers and reinspection rates; checked 2026-12-13), so since 2026-12-13 the description says FY 2025–26, as the Topic's card for the same file does, and the two cards share this title. Until then it said "Rates apply from July 1, 2026 to June 30, 2027", which described a different file. The FY26-27 PDF (docs/source/hhvc-policy/2026-07-06-dph-ehb-fee-schedule-fy26-27.md) was obtained directly and has no confirmed public URL yet; do not publish this card until a live FY26-27 URL is confirmed, then point it there and change the year back._
 
 **Document section — Title:**
 
@@ -5181,7 +5149,7 @@ SFDPH Environmental Health Branch fee schedule (PDF)
 
 **Entry 1 — Text:**
 
-Official fee schedule, including the Healthy Housing apartment-building fee tiers and hourly reinspection rates. Rates apply from July 1, 2026 to June 30, 2027. Check for a newer schedule before you rely on it for a billing year.
+Official fee schedule, including the Healthy Housing apartment-building fee tiers and hourly reinspection rates. Rates apply from July 1, 2025 to June 30, 2026. Check for a newer schedule before you rely on it for a billing year.
 
 **Entry 1 — Document to upload (Document Picker):**
 
@@ -5313,7 +5281,6 @@ Correct the condition as well
 The violation stays open until the cited conditions are corrected and confirmed, whether or not the citation is paid.
 
 - [Correct a violation and close your case](stepCorrectViolation)
-- [Correct a violation and close your case](stepCorrectViolation)
 
 **Section 4 — Section title:**
 
@@ -5329,7 +5296,6 @@ Contact the investigator named on your notice if you disagree. Do not simply wit
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
 - "Environmental Health office" → Internal link → “Environmental Health office”
-- "Correct a violation and close your case" → Internal link → “Correct a violation and close your case”
 - "Correct a violation and close your case" → Internal link → “Correct a violation and close your case”
 - "Question a Notice of Violation" → Internal link → “Question a Notice of Violation”
 
@@ -5402,21 +5368,19 @@ _U6, narrowed — the mockup names the agency as text, not as a page reference, 
 
 1. Choose page: "Healthy Housing and Vector Control"
 
-### Cost — \`cost\` [FLAG] — page not approved
-
-_Cost description is 152 characters; Karl caps this field at 120. Shorten it before typing._
+### Cost — \`cost\` [TYPE] — page not approved
 
 _Choose the Cost radio first (Free, Flat fee, Range, Minimum and up, None) — all five variants end at this same description field._
 
 **Cost description:**
 
-Annual fee based on how many rental units you have. It ranges from $103 (3 units) to $808 (more than 30 units). Check your invoice for the exact amount.
+$103 (3 units) to $808 (more than 30 units), based on your number of rental units. Check your invoice for your amount.
 
 ### Things to Know — \`things_to_know\` [TYPE] — page not approved
 
 **Block 1 — Title:**
 
-Who must pay
+Who this information is for
 
 **Block 1 — Text:**
 
@@ -5580,7 +5544,7 @@ What to expect when your building is treated for pests
 
 **Description:**
 
-Learn what tenants and owners each need to do before, during, and after a pest control visit so treatment works.
+Learn what tenants and owners need to do before, during, and after a pest control visit so treatment works.
 
 ### Primary agency — \`primary_agency\` [FLAG] — page not approved
 
@@ -5643,13 +5607,14 @@ Before the visit
 
 **Text:**
 
+For bed bugs, there are extra laundry and bagging steps. [Bed bugs: prevent them, find them, and get ready for treatment](bedBugsInfo)
+
 Your checklist comes first. These steps are common for most treatments.
 
 - **Clear the floor along walls** and under sinks so the technician can reach cracks and corners.
 - **Put food and dishes away** in sealed containers or the fridge.
 - **Plan for children and pets.** Ask if anyone needs to leave, and for how long.
 - **Ask what product will be used** if the notice does not say, especially if anyone at home is pregnant, under two, or has asthma.
-- **For bed bugs, there are extra laundry and bagging steps.** [Bed bugs: prevent them, find them, and get ready for treatment](bedBugsInfo)
 - **Ask for the treatment plan.** The pest control company should give you a plan that lists its methods and products. It should also say what the landlord and tenants need to do.
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
@@ -5791,7 +5756,7 @@ Who we contact
 
 **Block 1 — Text:**
 
-We contact the property owner. Health Code Article 11 also lets us act against a manager, or whoever created the problem.
+We contact the property owner. Health Code Article 11 also lets us act against a manager, or whoever created the problem. It may take us a few weekdays to get back to you.
 
 **Block 2 — Title:**
 
@@ -5809,9 +5774,19 @@ _A step with text, a button and a callout becomes one Section block whose Sectio
 
 **Section 1 — Section title:**
 
-Gather your details
+If someone is feeding pigeons
 
 **Section 1 — Section specifics → Text:**
+
+Tell us where and when the feeding happens. The person feeding them may be a neighbor, not the property owner.
+
+PLACEHOLDER: what HHVC does when the person feeding pigeons is not the property owner.
+
+**Section 2 — Section title:**
+
+Gather your details
+
+**Section 2 — Section specifics → Text:**
 
 Have these details ready before you start. Only share what applies to your situation:
 
@@ -5825,52 +5800,25 @@ Have these details ready before you start. Only share what applies to your situa
 
 We never share your name or contact information. You do not need to send photos.
 
-**Section 2 — Section title:**
+**Section 3 — Section title:**
 
 Start your report
 
-**Section 2 — Section specifics → Text:**
+**Section 3 — Section specifics → Text:**
 
 Use 311 to report pigeon droppings, nesting, roosting, or feeding to the City. The [Health Code](https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_health/0-0-0-1890) does not allow pigeons to nest or roost on a property in ways that create a health hazard.
 
-**Section 2 — Section specifics → Button link → Link text:**
+**Section 3 — Section specifics → Button link → Link text:**
 
 Report through 311
 
-**Section 2 — Button link → destination:**
+**Section 3 — Button link → destination:**
 
-None
-
-**Section 2 — Section specifics → Text (after the Button link):**
-
-**Other ways to report**
-
-**Call 311 to make a report**
-
-415-701-2311 if you are outside of San Francisco
-
-TDD/TTY 711 if you are deaf, hard of hearing, or have a speech disability
-
-**Use our Mobile App**
-
-Download our mobile app to report a problem and track your request. Available on Android or iOS.
-
-[Learn more about the SF311 mobile app](https://www.sf.gov/sf311-mobile-app)
-
-**Section 3 — Section title:**
-
-If someone is feeding pigeons
-
-**Section 3 — Section specifics → Text:**
-
-Tell us where and when the feeding happens. The person feeding them may be a neighbor, not the property owner.
-
-PLACEHOLDER: what HHVC does when the person feeding pigeons is not the property owner.
+External URL → https://www.sf.gov/topics--311-online-services
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
 - "Health Code" → External link
-- "Learn more about the SF311 mobile app" → External link
 
 ### Accordion title and text — \`supporting_information\` [TYPE] — page not approved
 
@@ -5880,19 +5828,35 @@ While you wait: tips to help with the problem
 
 **Text:**
 
-It may take us a few weekdays to get back to you.
-
 - **Do not feed pigeons:** Feeding attracts droppings, roosting, and other pests.
 - **Clean up droppings safely:** Wet down droppings with a disinfectant and wear gloves. Never dry-sweep them.
+
+### Accordion title and text — \`supporting_information\` [TYPE] — page not approved
+
+**Title:**
+
+Other ways to report
+
+**Text:**
+
+Download our mobile app to report a problem and track your request. Available on [Android](https://play.google.com/store/apps/details?id=org.sfgov.sf311) or [iOS](https://apps.apple.com/us/app/sf311/id666635420).
+
+[Learn more about the SF311 mobile app](https://www.sf.gov/sf311-mobile-app)
+
+**Links in this text — recreate each with the Link tool, do not paste them:**
+
+- "Android" → External link
+- "iOS" → External link
+- "Learn more about the SF311 mobile app" → External link
 
 ### Related — \`related\` [CHOOSE] — page not approved
 
 _This block publishes the destination page’s title and a link, and nothing else. Choose the page and type no description._
 
 1. Choose page: "What happens after you report a housing or pest problem" (\`afterReport\` → /sf.gov/what-happens-after-you-report-housing-pest-problem)
-2. Choose page: "Report animal waste on a property" (\`animalWasteReport\` → /sf.gov/report-animal-waste-on-property)
-3. Choose page: "Tenant rights when reporting housing conditions" (\`tenantRights\` → /sf.gov/tenant-rights-and-reporting-housing-conditions)
-4. Choose page: "Learn what Healthy Housing and Vector Control can inspect" (\`scopeInfo\` → /sf.gov/learn-what-hhvc-can-inspect)
+2. Choose page: "Tenant rights when reporting housing conditions" (\`tenantRights\` → /sf.gov/tenant-rights-and-reporting-housing-conditions)
+3. Choose page: "Learn what Healthy Housing and Vector Control can inspect" (\`scopeInfo\` → /sf.gov/learn-what-hhvc-can-inspect)
+4. Choose page: "Report animal waste on a property" (\`animalWasteReport\` → /sf.gov/report-animal-waste-on-property)
 
 ### Contact us — \`get_help\` [TYPE] — page not approved
 
@@ -5974,11 +5938,11 @@ _U6, narrowed — the mockup names the agency as text, not as a page reference, 
 
 ### Cost — \`cost\` [TYPE] — page not approved
 
-_Choose the Cost radio first (Free, Flat fee, Range, Minimum and up, None) — all five variants end at this same description field._
+_Choose the Free radio and leave Cost description empty._
 
-**Cost description:**
+**Cost:**
 
-Free
+Free (radio)
 
 ### Things to Know — \`things_to_know\` [TYPE] — page not approved
 
@@ -5992,11 +5956,11 @@ Many complaint and inspection records are already in the online lookup tools. Ch
 
 **Block 2 — Title:**
 
-Leaving SF.gov
+Before you request records
 
 **Block 2 — Text:**
 
-You make requests through the citywide San Francisco NextRequest portal. You will leave SF.gov.
+Make a request for certified copies, more records, or records the lookup tools do not have. Give the address or complaint number, the dates, and the records you need.
 
 ### What to Do — \`what_to_do\` [TYPE] — page not approved
 
@@ -6019,26 +5983,6 @@ Request records
 **Section 1 — Button link → destination:**
 
 External URL → https://sanfrancisco.nextrequest.com/requests/new
-
-### Custom Section — \`custom_section\` [TYPE] — page not approved
-
-⚠ Inferred mapping — verify the destination before saving.
-
-_Inferred mapping — the field map documents this panel only for supporting sections. A Transaction page has no general body, and this is its only repeatable Title-and-text panel, so verify the destination before saving._
-
-**Title:**
-
-Before you request records
-
-**Text:**
-
-Many complaint and inspection records are already available through the online lookup tools.
-
-Use a formal public records request for certified copies or a broader record set. It also covers records the public lookup tools do not have.
-
-- Property address or complaint number
-- Date range for the records you need
-- A clear description of the records you are requesting
 
 ### Related — \`related\` [CHOOSE] — page not approved
 
@@ -6122,30 +6066,6 @@ Report rats and mice
 
 SF.gov page → "Report rats or mice"
 
-### Spotlight 2 — \`spotlight_2\` [TYPE] — page not approved
-
-_Spotlight 1 and Spotlight 2 are two independent top-level fields, not one repeatable field with two slots, so a third spotlight concept has nowhere to go._
-
-_Image alignment (Side by side / Full width) and Image position (Right / Left) are both required radios with no mockup equivalent — choose them by hand._
-
-_Campaign shows up to 2 Spotlights. That is a rendering and editorial cap, not one the form enforces._
-
-**Spotlight title:**
-
-For owners and managers
-
-**Spotlight description:**
-
-Under Article 11, rodent conditions on a property you own or manage are yours to correct. This applies whether or not anyone has reported them.
-
-**Button link — Link text:**
-
-See what owners must do
-
-**Button link — destination:**
-
-SF.gov page → "Property owner responsibilities"
-
 ### Top facts — \`facts_title + fact_items\` [TYPE] — page not approved
 
 _Fact items can’t be edited in this review, so these are the authored values rather than reviewed ones._
@@ -6207,6 +6127,30 @@ A week when the whole block cleans up together does more than properties acting 
 - "animal waste" → Internal link → “Report animal waste on a property”
 - "garbage, clutter, or overgrown plants" → Internal link → “Report garbage, clutter, or overgrown plants”
 
+### Spotlight 2 — \`spotlight_2\` [TYPE] — page not approved
+
+_Spotlight 1 and Spotlight 2 are two independent top-level fields, not one repeatable field with two slots, so a third spotlight concept has nowhere to go._
+
+_Image alignment (Side by side / Full width) and Image position (Right / Left) are both required radios with no mockup equivalent — choose them by hand._
+
+_Campaign shows up to 2 Spotlights. That is a rendering and editorial cap, not one the form enforces._
+
+**Spotlight title:**
+
+For owners and managers
+
+**Spotlight description:**
+
+Under Article 11, rodent conditions on a property you own or manage are yours to correct. This applies whether or not anyone has reported them.
+
+**Button link — Link text:**
+
+See what owners must do
+
+**Button link — destination:**
+
+SF.gov page → "Property owner responsibilities"
+
 ### About — \`about_campaign\` [TYPE] — page not approved
 
 **Title:**
@@ -6228,7 +6172,19 @@ _A page chooser restricted to Agency pages. These entries name real SF.gov depar
 
 ### Related — \`related_links\` [CHOOSE] — page not approved
 
-_This block publishes the destination page’s title and a link, and nothing else. Choose the page and type no description._
+_Each entry is an SF.gov page or an External URL with a Link text, which Karl requires. Choose the page (or enter the URL) and type its Link text. The block has no description field._
+
+**Entry 1 — Link text:**
+
+Integrated pest management for property owners and managers
+
+**Entry 2 — Link text:**
+
+Free integrated pest management workshop for residents
+
+**Entry 3 — Link text:**
+
+Healthy housing conditions
 
 1. Choose page: "Integrated pest management for property owners and managers" (\`ownerGuidance\` → /sf.gov/integrated-pest-management-for-property-owners-and-managers)
 2. Choose page: "Free integrated pest management workshop for residents" (\`ipmEducation\` → /sf.gov/integrated-pest-management-education)
@@ -6295,7 +6251,7 @@ _The Image is a separate block in the Information section stream: add it directl
 
 **Title:**
 
-Mold is a moisture problem
+Why mold is a health risk
 
 **Text:**
 
@@ -6394,15 +6350,15 @@ You can clean small spots of mold yourself.
 
 **Title:**
 
-When to report mold to the City
+Tell your landlord and report it
 
 **Text:**
 
-Tell your landlord first, in writing. If your landlord does not fix a leak or a mold problem, you can report it.
+Tell your landlord first, in writing.
 
 - **The City can act** when mold covers at least 10 square feet of walls or ceilings. The owner must then clean it and paint with mold-resistant paint.
 - **The City cannot help** with mold on personal items like furniture or clothing.
-- [Report mold](moldReport)
+- **If your landlord does not fix a leak or a mold problem, you can report it.** [Report mold](moldReport)
 - [Health Code Article 11 in plain language](article11Guide)
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
@@ -6414,11 +6370,13 @@ Tell your landlord first, in writing. If your landlord does not fix a leak or a 
 
 **Title:**
 
-Learn more
+Learn more about mold
 
 **Text:**
 
 Damp homes also attract pests that need water to survive. These guides explain how to spot and prevent them.
+
+[UC IPM: Recursos en español](https://ipm.ucanr.edu/IPMPROJECT/recursos-espanol.html). Guías sobre plagas en español.
 
 - [Video: Keep mold out of your home](https://www.youtube.com/watch?v=7A56JwN4cao). In this 2-minute SFDPH video, a parent shows how airing out rooms and fixing leaks stops mold.
 - [CDC: Mold](https://www.cdc.gov/mold-health/about/index.html). How mold affects health.
@@ -6428,6 +6386,7 @@ Damp homes also attract pests that need water to survive. These guides explain h
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
+- "UC IPM: Recursos en español" → External link
 - "Video: Keep mold out of your home" → External link
 - "CDC: Mold" → External link
 - "EPA: A brief guide to mold, moisture, and your home" → External link
@@ -6484,7 +6443,7 @@ Keep rats and mice out of your home
 
 **Description:**
 
-Learn the signs of rats and mice, how to cut off their food and hiding places, and what your landlord must fix.
+Learn the signs of rats and mice, how to cut off food and hiding places, and what your landlord must fix.
 
 ### Primary agency — \`primary_agency\` [FLAG] — page not approved
 
@@ -6591,19 +6550,8 @@ A mouse can squeeze through a hole about the size of a pencil (about 1/4 inch). 
 
 In a rental, sealing the building is the owner's responsibility. The owner should close holes with metal, concrete, or steel wool covered with caulk. Rats and mice chew through foam, rubber, plastic, and wood.
 
-- **Tell your landlord in writing** about the signs you see and any holes you find.
 - **You can fill small gaps inside your home yourself.** Stuff the gap tightly with steel wool or copper mesh, then seal it with caulk.
-- **Do not use spray foam.** HHVC does not recommend it, because no one can see whether steel wool was packed in first.
-- **Your landlord must look into it within 72 hours** and use a licensed pest control company.
-- **If nothing starts within 72 hours, report it.** If there is a serious health or safety danger, report it right away. [Report rats or mice](rodentsReport)
-
-**Callout (rich text, no title field):**
-
-You can report anonymously. We never share your name or contact information.
-
-**Links in this text — recreate each with the Link tool, do not paste them:**
-
-- "Report rats or mice" → Internal link → “Report rats or mice”
+- **Do not use spray foam.** Healthy Housing and Vector Control (HHVC) does not recommend it, because no one can see whether steel wool was packed in first.
 
 ### Information section — \`information_section\` [TYPE] — page not approved
 
@@ -6637,27 +6585,48 @@ Wear gloves and wet droppings down with disinfectant before you wipe them up. Ne
 
 **Title:**
 
+Tell your landlord and report it
+
+**Text:**
+
+- **Tell your landlord in writing** about the signs you see and any holes you find.
+- **Your landlord must look into it within 72 hours** and use a licensed pest control company.
+- **If nothing starts within 72 hours, report it.** If there is a serious health or safety danger, report it right away. [Report rats or mice](rodentsReport)
+
+**Callout (rich text, no title field):**
+
+You can report anonymously. We never share your name or contact information.
+
+**Links in this text — recreate each with the Link tool, do not paste them:**
+
+- "Report rats or mice" → Internal link → “Report rats or mice”
+
+### Information section — \`information_section\` [TYPE] — page not approved
+
+**Title:**
+
 Learn more about rats and mice
 
 **Text:**
 
 These guides come from the University of California Statewide Integrated Pest Management Program (UC IPM), the CDC, and SF Environment.
 
+[UC IPM: Recursos en español](https://ipm.ucanr.edu/IPMPROJECT/recursos-espanol.html). Guías sobre plagas en español.
+
 - [UC IPM: Rats](https://ipm.ucanr.edu/home-and-landscape/rats/). Signs, prevention, and trapping.
 - [UC IPM: House mouse](https://ipm.ucanr.edu/home-and-landscape/house-mouse/). How to keep mice out of buildings.
 - [CDC: How to clean up after rodents](https://www.cdc.gov/healthy-pets/rodent-control/clean-up.html). Step-by-step cleanup that keeps germs out of the air.
 - [SF Environment: Managing pest problems without toxics](https://www.sfenvironment.org/managing-pest-problems-without-toxics). Simple do and do not tips for rodents and other pests.
 - [SF Environment: Rats and mice fact sheet](https://api.sf.gov/documents/52927/Integrated_Pest_Management_Rats_and_Mice_PpPaT5q.html). How to tell rats from mice, signs to look for, and how to set traps.
-- [UC IPM: Recursos en español](https://ipm.ucanr.edu/IPMPROJECT/recursos-espanol.html). Guías sobre plagas en español.
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
+- "UC IPM: Recursos en español" → External link
 - "UC IPM: Rats" → External link
 - "UC IPM: House mouse" → External link
 - "CDC: How to clean up after rodents" → External link
 - "SF Environment: Managing pest problems without toxics" → External link
 - "SF Environment: Rats and mice fact sheet" → External link
-- "UC IPM: Recursos en español" → External link
 
 ### Topics — \`topics\` [TYPE] — page not approved
 
@@ -6727,11 +6696,11 @@ _Optional, and this page leaves it out. If the form has inserted a Cost block, r
 
 **Block 1 — Title:**
 
-If you rent
+How fast we respond
 
 **Block 1 — Text:**
 
-The [Health Code](https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_health/0-0-0-1890) requires property owners to keep buildings free of rats and mice. Tell your landlord first, unless the problem is urgent. [Tenant rights when reporting housing conditions](tenantRights) explains how long to wait.
+It may take us a few weekdays to get back to you.
 
 **Block 2 — Title:**
 
@@ -6739,12 +6708,7 @@ What you can report
 
 **Block 2 — Text:**
 
-You can report a problem in your home, a shared area, or at work, or report for someone else. We inspect for rats and mice, not live wildlife like raccoons.
-
-**Links in this text — recreate each with the Link tool, do not paste them:**
-
-- "Health Code" → External link
-- "Tenant rights when reporting housing conditions" → Internal link → “Tenant rights when reporting housing conditions”
+We inspect for rats and mice, not live wildlife like raccoons.
 
 ### What to Do — \`what_to_do\` [TYPE] — page not approved
 
@@ -6778,33 +6742,19 @@ Start your report
 
 Use 311 to report rats or mice to the City.
 
+The [Health Code](https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_health/0-0-0-1890) requires property owners to keep buildings free of rats and mice.
+
 **Section 2 — Section specifics → Button link → Link text:**
 
 Report through 311
 
 **Section 2 — Button link → destination:**
 
-None
-
-**Section 2 — Section specifics → Text (after the Button link):**
-
-**Other ways to report**
-
-**Call 311 to make a report**
-
-415-701-2311 if you are outside of San Francisco
-
-TDD/TTY 711 if you are deaf, hard of hearing, or have a speech disability
-
-**Use our Mobile App**
-
-Download our mobile app to report a problem and track your request. Available on Android or iOS.
-
-[Learn more about the SF311 mobile app](https://www.sf.gov/sf311-mobile-app)
+External URL → https://www.sf.gov/topics--311-online-services
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "Learn more about the SF311 mobile app" → External link
+- "Health Code" → External link
 
 ### Accordion title and text — \`supporting_information\` [TYPE] — page not approved
 
@@ -6813,8 +6763,6 @@ Download our mobile app to report a problem and track your request. Available on
 While you wait: tips to help with the problem
 
 **Text:**
-
-It may take us a few weekdays to get back to you.
 
 - **Cut off food:** Store food and garbage in bins with tight-fitting lids. Do not leave pet food out overnight.
 - **Pick up pet waste daily:** It feeds rats. [Report animal waste on a property](animalWasteReport)
@@ -6825,16 +6773,34 @@ It may take us a few weekdays to get back to you.
 
 - "Report animal waste on a property" → Internal link → “Report animal waste on a property”
 
+### Accordion title and text — \`supporting_information\` [TYPE] — page not approved
+
+**Title:**
+
+Other ways to report
+
+**Text:**
+
+Download our mobile app to report a problem and track your request. Available on [Android](https://play.google.com/store/apps/details?id=org.sfgov.sf311) or [iOS](https://apps.apple.com/us/app/sf311/id666635420).
+
+[Learn more about the SF311 mobile app](https://www.sf.gov/sf311-mobile-app)
+
+**Links in this text — recreate each with the Link tool, do not paste them:**
+
+- "Android" → External link
+- "iOS" → External link
+- "Learn more about the SF311 mobile app" → External link
+
 ### Related — \`related\` [CHOOSE] — page not approved
 
 _This block publishes the destination page’s title and a link, and nothing else. Choose the page and type no description._
 
 1. Choose page: "What happens after you report a housing or pest problem" (\`afterReport\` → /sf.gov/what-happens-after-you-report-housing-pest-problem)
 2. Choose page: "Tenant rights when reporting housing conditions" (\`tenantRights\` → /sf.gov/tenant-rights-and-reporting-housing-conditions)
-3. Choose page: "Report garbage, clutter, or overgrown plants" (\`garbageReport\` → /sf.gov/report-garbage-clutter-or-overgrown-plants)
-4. Choose page: "Learn what Healthy Housing and Vector Control can inspect" (\`scopeInfo\` → /sf.gov/learn-what-hhvc-can-inspect)
+3. Choose page: "Learn what Healthy Housing and Vector Control can inspect" (\`scopeInfo\` → /sf.gov/learn-what-hhvc-can-inspect)
+4. Choose page: "Keep rats and mice out of your home" (\`rodentsPrevention\` → /sf.gov/keep-rats-and-mice-out-of-your-home)
 5. Choose page: "Rat-free blocks" (\`ratFreeBlocks\` → /sf.gov/rat-free-blocks)
-6. Choose page: "Keep rats and mice out of your home" (\`rodentsPrevention\` → /sf.gov/keep-rats-and-mice-out-of-your-home)
+6. Choose page: "Report garbage, clutter, or overgrown plants" (\`garbageReport\` → /sf.gov/report-garbage-clutter-or-overgrown-plants)
 
 ### Contact us — \`get_help\` [TYPE] — page not approved
 
@@ -6920,8 +6886,8 @@ Who this information is for
 
 **Text:**
 
-- This page is for anyone deciding whether to report a pest or housing health problem to HHVC.
-- It is also for anyone who has been sent to the wrong department and needs to find the right one.
+- Anyone deciding whether to report a pest or housing health problem to Healthy Housing and Vector Control (HHVC).
+- Anyone who has been sent to the wrong department and needs to find the right one.
 
 ### Information section — \`information_section\` [TYPE] — page not approved
 
@@ -7032,14 +6998,14 @@ If your problem is not listed
 
 **Text:**
 
-- Some housing problems are handled by other City programs. For example, structural water intrusion, leaks, and major heating or utility failures go to the [Department of Building Inspection (DBI)](#). DBI handles these under the San Francisco Housing Code (2025).
+- Some housing problems are handled by other City programs. For example, structural water intrusion, leaks, and major heating or utility failures go to the [Department of Building Inspection (DBI)](https://www.sf.gov/report-residential-building-concern). DBI handles these under the San Francisco Housing Code (2025).
 - A fire hazard or a blocked exit goes to the Fire Department.
 - For lead, pesticides, water quality, food sanitation, or business hygiene, use the [Citywide health nuisance and hazards reporting service](https://www.sf.gov/report-health-nuisance-or-hazards).
 - If you are not sure whether HHVC can review your problem, it is still okay to report it. HHVC will look at it and decide whether it is a housing or pest health concern it handles.
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "Department of Building Inspection (DBI)" → No destination yet
+- "Department of Building Inspection (DBI)" → External link
 - "Citywide health nuisance and hazards reporting service" → External link
 
 ### Information section — \`information_section\` [TYPE] — page not approved
@@ -7152,41 +7118,9 @@ _A step with text, a button and a callout becomes one Section block whose Sectio
 
 **Section 1 — Section title:**
 
-Report it right away
-
-**Section 1 — Section specifics → Text:**
-
-Use 311 to report sewage as soon as you see it. Stay away from it, and keep children and pets away.
-
-**Section 1 — Section specifics → Button link → Link text:**
-
-Report through 311
-
-**Section 1 — Button link → destination:**
-
-None
-
-**Section 1 — Section specifics → Text (after the Button link):**
-
-**Other ways to report**
-
-**Call 311 to make a report**
-
-415-701-2311 if you are outside of San Francisco
-
-TDD/TTY 711 if you are deaf, hard of hearing, or have a speech disability
-
-**Use our Mobile App**
-
-Download our mobile app to report a problem and track your request. Available on Android or iOS.
-
-[Learn more about the SF311 mobile app](https://www.sf.gov/sf311-mobile-app)
-
-**Section 2 — Section title:**
-
 Tell us where it is
 
-**Section 2 — Section specifics → Text:**
+**Section 1 — Section specifics → Text:**
 
 Only share the details that apply to your situation:
 
@@ -7199,17 +7133,31 @@ Only share the details that apply to your situation:
 
 We never share your name or contact information. You do not need to send photos.
 
-**Section 3 — Section title:**
+**Section 2 — Section title:**
+
+Report it right away
+
+**Section 2 — Section specifics → Text:**
+
+Use 311 to report sewage as soon as you see it. Stay away from it, and keep children and pets away.
+
+**Section 2 — Section specifics → Button link → Link text:**
+
+Report through 311
+
+**Section 2 — Button link → destination:**
+
+External URL → https://www.sf.gov/topics--311-online-services
+
+### Accordion title and text — \`supporting_information\` [TYPE] — page not approved
+
+**Title:**
 
 What happens next
 
-**Section 3 — Section specifics → Text:**
+**Text:**
 
 The property owner must hire a plumber to fix the problem. We check that the sewage is removed and the area is cleaned and sanitized.
-
-**Links in this text — recreate each with the Link tool, do not paste them:**
-
-- "Learn more about the SF311 mobile app" → External link
 
 ### Accordion title and text — \`supporting_information\` [TYPE] — page not approved
 
@@ -7221,6 +7169,24 @@ While you wait: tips to stay safe
 
 - **Stop using it:** Do not use the sink, toilet, or drain that is backing up.
 - **Wash up:** Wash your hands well if you touch anything the sewage reached.
+
+### Accordion title and text — \`supporting_information\` [TYPE] — page not approved
+
+**Title:**
+
+Other ways to report
+
+**Text:**
+
+Download our mobile app to report a problem and track your request. Available on [Android](https://play.google.com/store/apps/details?id=org.sfgov.sf311) or [iOS](https://apps.apple.com/us/app/sf311/id666635420).
+
+[Learn more about the SF311 mobile app](https://www.sf.gov/sf311-mobile-app)
+
+**Links in this text — recreate each with the Link tool, do not paste them:**
+
+- "Android" → External link
+- "iOS" → External link
+- "Learn more about the SF311 mobile app" → External link
 
 ### Related — \`related\` [CHOOSE] — page not approved
 
@@ -7312,13 +7278,11 @@ The steps from a Notice of Violation to a passed re-inspection, and who is respo
 
 _Step by step has no things_to_know and no page-level cost, so a Transaction page's whatToKnow has nowhere to go here. Intro is the one free-text slot before the steps, which makes it where an audience line ("Who this information is for") belongs on this type._
 
-_Inferred mapping — the field map documents this panel only for supporting sections. A Transaction page has no general body, and this is its only repeatable Title-and-text panel, so verify the destination before saving._
+_Inferred mapping — the field map lists this panel on Step by step pages but records no mockup source for it, so verify the destination before saving._
 
-**Title:**
+_Intro is a single rich-text field with no Title, so the mockup heading “Who this information is for” has no field of its own. Type it as the first line of the text, or leave it out._
 
-Who this information is for
-
-**Text:**
+**Intro:**
 
 These steps follow one case, from the day the notice arrives to the day the case closes. Each step says who is responsible for it.
 
@@ -7330,7 +7294,7 @@ These steps follow one case, from the day the notice arrives to the day the case
 
 _The block 27 mockup karl notes were describing. Unlike Transaction's what_to_do Section, a Step carries its own cost and time, and a Transaction link chooser — which is how a Step by step points at the Transaction pages holding the detail._
 
-_The mockup heading “What to do” is not typed anywhere — Karl’s What to Do panel carries its own label. Each step below becomes one Section block._
+_The mockup heading “What to do” is not typed anywhere — Karl’s Steps panel has no heading field. Each step below becomes one Step block._
 
 _Each step is one Step block: its Title, then its Step description (text and bullets together). A step can link to one Transaction page or none, chosen with the page chooser rather than typed._
 
@@ -7498,13 +7462,11 @@ Follow a 311 report from filing through inspection, notice, and re-inspection.
 
 _Step by step has no things_to_know and no page-level cost, so a Transaction page's whatToKnow has nowhere to go here. Intro is the one free-text slot before the steps, which makes it where an audience line ("Who this information is for") belongs on this type._
 
-_Inferred mapping — the field map documents this panel only for supporting sections. A Transaction page has no general body, and this is its only repeatable Title-and-text panel, so verify the destination before saving._
+_Inferred mapping — the field map lists this panel on Step by step pages but records no mockup source for it, so verify the destination before saving._
 
-**Title:**
+_Intro is a single rich-text field with no Title, so the mockup heading “Who this information is for” has no field of its own. Type it as the first line of the text, or leave it out._
 
-Who this information is for
-
-**Text:**
+**Intro:**
 
 Follow one pest report from the day you file it until the case closes. Each stage links to its own page for the details.
 
@@ -7516,7 +7478,7 @@ Follow one pest report from the day you file it until the case closes. Each stag
 
 _The block 27 mockup karl notes were describing. Unlike Transaction's what_to_do Section, a Step carries its own cost and time, and a Transaction link chooser — which is how a Step by step points at the Transaction pages holding the detail._
 
-_The mockup heading “What to do” is not typed anywhere — Karl’s What to Do panel carries its own label. Each step below becomes one Section block._
+_The mockup heading “What to do” is not typed anywhere — Karl’s Steps panel has no heading field. Each step below becomes one Step block._
 
 _Each step is one Step block: its Title, then its Step description (text and bullets together). A step can link to one Transaction page or none, chosen with the page chooser rather than typed._
 
@@ -7699,7 +7661,7 @@ Prepare your unit
 
 - Read your Notice of Violation to see which corrective actions are listed for your unit or a shared area.
 - Clear the area that needs treatment or repair so the work can be completed.
-- Follow any preparation instructions from your property owner, manager, or HHVC.
+- Follow any preparation instructions from your property owner, manager, or Healthy Housing and Vector Control (HHVC).
 - Allow properly noticed access to your unit for scheduled treatment, repair work, or a follow-up inspection.
 
 ### Information section — \`information_section\` [TYPE] — page not approved
@@ -7802,7 +7764,7 @@ Who this information is for
 
 **Text:**
 
-- This page is for tenants, and anyone helping a tenant, worried about retaliation for reporting a housing problem.
+- Tenants, and anyone helping a tenant, worried about retaliation for reporting a housing problem.
 
 ### Information section — \`information_section\` [TYPE] — page not approved
 
@@ -7874,34 +7836,19 @@ These steps can help protect you if you are worried about reporting a housing co
 
 ### Information section — \`information_section\` [TYPE] — page not approved
 
-_Entry 1 — Maps to a Link-tool "External link" inside the Title and text block's rich text above (link text = this card's title, target = the sf.gov/departments/rent-board URL) — External link is a confirmed Link-tool type, not a gap like the page-only Related field._
-
-_Entry 2 — Maps to a Link-tool "External link" inside the same Title and text block's rich text (link text = this card's title, target = the URL below) — External link is a confirmed Link-tool type. Verify the final SF.gov destination before publication._
-
 **Title:**
 
 Where to get tenant help
 
-**Entry 1 — Title:**
+**Text:**
 
-SF Rent Board
-
-**Entry 1 — Text:**
-
-Get information about tenant rights, landlord rules, and rent-related questions.
-
-**Entry 2 — Title:**
-
-Get tenant help
-
-**Entry 2 — Text:**
-
-Use tenant support resources if you are worried about retaliation or eviction.
+- [SF Rent Board](https://www.sf.gov/departments--rent-board) — Get information about tenant rights, landlord rules, and rent-related questions.
+- [Get tenant help](https://www.sf.gov/topics--housing) — Use tenant support resources if you are worried about retaliation or eviction.
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "SF Rent Board" → External link → https://www.sf.gov/departments/rent-board
-- "Get tenant help" → External link → https://www.sf.gov/topics/housing
+- "SF Rent Board" → External link
+- "Get tenant help" → External link
 
 ### Topics — \`topics\` [TYPE] — page not approved
 

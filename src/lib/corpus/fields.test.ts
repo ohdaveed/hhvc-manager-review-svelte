@@ -414,7 +414,11 @@ describe('extractFields/extractCopy coverage of the real corpus', () => {
 	const COPY_ONLY_FACT = ['label', 'text'];
 	const NON_COPY_FACT = ['unverified', 'unverifiedReason'];
 
-	const COPY_ONLY_STEP = ['title', 'text', 'button', 'buttonUrl', 'callout', 'bullets', 'after'];
+	// `after` left this list on 2026-12-13, when the last report step that
+	// used it lost its line (the 311 lines moved to an accordion). extractCopy,
+	// resolveField and StepsBlock still read it, so a step that has one keeps
+	// working; the list only records what the corpus exercises.
+	const COPY_ONLY_STEP = ['title', 'text', 'button', 'buttonUrl', 'callout', 'bullets'];
 	const NON_COPY_STEP = ['karl'];
 
 	const COPY_ONLY_STEP_CALLOUT = ['title', 'text'];

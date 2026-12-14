@@ -228,6 +228,9 @@ const PAGE_FIELD_NAMES: Record<string, string> = {
 	contact: 'Contact us'
 };
 
+/** Required panels the editor fills by hand on every page, never from the page's copy. */
+const BY_HAND = new Set(['primary_agency']);
+
 /** What a block kind is called when it is counted. */
 const BLOCK_NOUNS: Record<string, string> = { supporting: 'accordion', spotlight: 'spotlight' };
 
@@ -350,6 +353,11 @@ export function placementsFor(
 	);
 
 	// Instance numbers: the second Custom Section on a page is "Custom Section 2".
+	// Numbered in page order, not claim order: the transcript's claims are keyed
+	// by path and sorted as strings, so `sections.10` comes before `sections.2`,
+	// and a page with ten or more sections (the Topic, since 2026-12-13) would
+	// otherwise number its later blocks first.
+	const pageOrder = new Map(sections.map((_, index) => [keyOf(index), index]));
 	const instances = new Map<string, string[]>();
 	for (const [id, raw] of claims) {
 		const key = sectionKeyOf(id);
@@ -358,6 +366,8 @@ export function placementsFor(
 		if (!seen.includes(key)) seen.push(key);
 		instances.set(raw, seen);
 	}
+	for (const seen of instances.values())
+		seen.sort((a, b) => (pageOrder.get(a) ?? 0) - (pageOrder.get(b) ?? 0));
 	const componentOf = new Map(
 		sections.map((section, index) => [
 			keyOf(index),
@@ -616,7 +626,15 @@ export function placementsFor(
 		let label = panelLabel(type, raw);
 		if (sectionKey) {
 			const rest = id.slice(`sections.${sectionKey}.`.length);
-			const sub = raw === 'what_to_do' && rest === 'heading' ? 'Heading' : subLabel(rest, type);
+			// Step by step's Intro is one rich-text field: no Title, and the text is
+			// the field itself (the transcript says the same).
+			const intro = type === 'Step by step' && raw === 'intro';
+			const sub =
+				(raw === 'what_to_do' || intro) && rest === 'heading'
+					? 'Heading'
+					: intro && /^(paragraphs|bullets)\.\d+$/.test(rest)
+						? ''
+						: subLabel(rest, type);
 			label = [instanceLabel(raw, sectionKey), sub].filter(Boolean).join(' · ');
 		} else {
 			const ttk = id.match(/^whatToKnow\.thingsToKnow\.(\d+)\.(label|text)$/);
@@ -821,6 +839,13 @@ export function placementsFor(
 		const fieldIds = [...fields.values()]
 			.filter((f) => f.rawName === panel.rawName)
 			.map((f) => f.fieldId);
+		const filled = values.length > 0 || choices.length > 0;
+		// A panel's status is read off the copy placed in it, so an empty one read
+		// as placed even when Karl cannot save without it (Agency's Public
+		// records). Primary agency is the exception: it is chosen by hand on every
+		// page, by design, so the page has no copy for it to be missing (U6).
+		const missing =
+			panel.required && !filled && flag?.severity === 'blocking' && !BY_HAND.has(panel.rawName);
 		panels.push({
 			rawName: panel.rawName,
 			label:
@@ -829,17 +854,21 @@ export function placementsFor(
 				panel.label,
 			required: panel.required,
 			inert: panel.inert,
-			filled: values.length > 0 || choices.length > 0,
+			filled,
 			values,
 			choices,
 			flag,
 			mappingNotes,
 			fieldIds,
-			status: worstOf(fieldIds.map((id) => fields.get(id)!.status)),
+			status: worstOf([
+				...fieldIds.map((id) => fields.get(id)!.status),
+				...(missing ? (['needs-fix'] as const) : [])
+			]),
 			// A repeatable panel holds several sections; the slot's status is the
 			// worst of them, so it has to say which one and why.
 			reasons: [
 				...new Set([
+					...(missing ? ['Karl requires this panel, and the page has nothing for it.'] : []),
 					...[...sectionPlacements.values()]
 						.filter((s) => s.rawName === panel.rawName && s.reasons.length > 0)
 						.flatMap((s) => s.reasons.map((r) => (s.heading ? `“${s.heading}”: ${r}` : r))),
