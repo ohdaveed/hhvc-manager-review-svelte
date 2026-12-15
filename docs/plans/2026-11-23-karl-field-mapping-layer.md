@@ -1,7 +1,9 @@
-# Karl field-mapping layer: Karl outline + Blueprint (plan, not started)
+# Karl field-mapping layer: Karl outline + Blueprint
 
-Status: **plan only, awaiting approval.** No code changed. Measurements below came from a scratch
-copy of `karl-transcript.js` run with `bun` over the real corpus on 2026-11-23.
+Status: **built.** Checked 2026-12-15: `pageStore.karlOutline`, `data-karl-field` on `EditTarget`,
+`#lib/karl/placement` and the Blueprint components are in the tree. The Walkthrough this plan keeps
+beside Blueprint was later folded into Build in Karl and retired (#377). The original status read
+"plan only, awaiting approval". Measurements below came from a scratch copy of `karl-transcript.js` run with `bun` over the real corpus on 2026-11-23.
 
 ## 1. Findings: what already exists
 

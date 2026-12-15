@@ -6,14 +6,14 @@ export const mosquitoControl = {
 		'Learn about mosquito surveillance, catch-basin treatment, and where to report standing water.',
 	reading: 'Grade 7',
 	editorNote:
-		'SF.gov landing page for Vector Control / Mosquito Control Program resources. Primary CTA opens SFMosquito.org. Verify phone numbers and external URLs before publication. 2026-11-25 (report regroup, Decided Nov 24, 2026): the "Report mosquitoes or standing water" task section is removed, and the page links to the new Report mosquitoes or standing water Transaction instead. That section carried the unverified 415-252-3806 program number, which goes with it; confirm the program line with HHVC if the number is wanted back.',
+		'SF.gov landing page for Vector Control / Mosquito Control Program resources. SFMosquito.org is linked from "More mosquito resources"; an Information page has no button, so there is no primary CTA (corrected 2026-12-13). Verify phone numbers and external URLs before publication. 2026-11-25 (report regroup, Decided Nov 24, 2026): the "Report mosquitoes or standing water" task section is removed, and the page links to the new Report mosquitoes or standing water Transaction instead. That section carried the unverified 415-252-3806 program number, which goes with it; confirm the program line with HHVC if the number is wanted back.',
 	sections: [
 		{
 			heading: 'Who this information is for',
 			karl: 'Maps to the first "Information section" → Title and text block: Title = this heading, Text = the bulleted list. The heading is the one sf.gov/manage-covid-19-schools-childcare-and-youth-programs gives an audience list (an H3 over bullets). This was the page-level `audience` field until 2026-11-26, when that field was retired; the transcript used to supply this block itself, so what goes into Karl is unchanged.',
 			kind: 'body',
 			bullets: [
-				'This page is for residents and property owners or managers dealing with standing water or mosquitoes.'
+				'Residents and property owners or managers dealing with standing water or mosquitoes.'
 			]
 		},
 		{
@@ -21,7 +21,7 @@ export const mosquitoControl = {
 			karl: 'Maps to an "Information section" → Title and text block: Title = this heading, Text = the two paragraphs below.',
 			kind: 'body',
 			paragraphs: [
-				'The San Francisco Mosquito Control Program is part of Healthy Housing and Vector Control. The program monitors mosquito activity and treats catch basins and standing water when appropriate. It also responds to reports that may affect public health.',
+				'The San Francisco Mosquito Control Program is part of Healthy Housing and Vector Control. The program monitors mosquito activity and treats catch basins and standing water when needed. It also responds to reports that may affect public health.',
 				'Mosquitoes can spread diseases such as West Nile virus. Reducing standing water around homes and buildings is the most effective way to prevent breeding.'
 			]
 		},
@@ -55,7 +55,7 @@ export const mosquitoControl = {
 		},
 		{
 			heading: 'More mosquito resources',
-			karl: 'Maps to an "Information section" → Title and text block: Title = this heading, Text = the bulleted list of external links in rich text (resolves D3 Finding B — Information has no external-link Related chooser).',
+			karl: 'Maps to an "Information section" → Title and text block: Title = this heading, Text = the bulleted list of links in rich text (resolves D3 Finding B — Information has no external-link Related chooser). The flyer (api.sf.gov/documents/52928) is a Document link (Choose a document): pick it with the Document icon in the rich text toolbar rather than typing the file URL, which changes when the document is replaced (Help Center › Body, Main body, Text and title › Document); the transcript lists it as an External link by URL. The other four are External links.',
 			kind: 'body',
 			bullets: [
 				'[Mosquito prevention flyer](https://api.sf.gov/documents/52928/Mosquito_Flyer-_English.html). The SFDPH "Fight the Bite" flyer that inspectors hand out.',
@@ -66,8 +66,13 @@ export const mosquitoControl = {
 			]
 		},
 		{
-			heading: 'Prevent mosquitoes on your property',
-			karl: 'This card-only section (no paragraph content, just internal-page cards) maps most cleanly to the Related field: a generic unrestricted "Page" chooser, repeatable, that accepts any page type (Information, Transaction, or Campaign, matching this section\'s mixed targets). Resolved schema gap: Related has no custom title/text per item.',
+			heading: 'Related pages',
+			// Pinned: the section was headed "Prevent mosquitoes on your property"
+			// until 2026-12-13, so edits and comments saved against its cards keep
+			// resolving.
+			fieldKey: 'prevent-mosquitoes-on-your-property',
+			component: 'related',
+			karl: 'Maps to the Related field: a page picker, repeatable, which Karl publishes under the heading "Related". It takes only Transaction, Information, Campaign and Topic pages (Help Center › Components › Related); these two are a Campaign and a Transaction. Related has no custom title or text per item. Headed "Prevent mosquitoes on your property" in the mockup until 2026-12-13, which is not what Karl publishes.',
 			kind: 'placement',
 			cardClass: 'title-only',
 			cards: [

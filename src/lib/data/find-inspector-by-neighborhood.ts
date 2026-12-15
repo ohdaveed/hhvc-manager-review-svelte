@@ -9,23 +9,17 @@ export const inspectorLookup = {
 	editorNote:
 		"New page reinstating content dropped in the 40->19 page consolidation (previously the retired findInspector key, aliased to scopeInfo — see js/core/page-data.js's HHVC_DELETED_PAGE_ALIASES). Confirmed during design (docs/superpowers/specs/2026-08-11-hhvc-page-gap-additions-design.md) that scopeInfo holds no inspector-lookup content; the alias exists only so an old shared link resolves to something. Modeled on findHotelRecords' explainer-plus-lookup-button shape. The lookup tool's actual entry point (URL or internal tool) is unconfirmed — the button below targets the inert \"#\" placeholder until HHVC confirms a real destination; do not invent a URL.",
 	whatToKnow: {
+		// Karl: Cost radio "Free" with no Cost description; 'Free' is the
+		// mockup's rendering of that radio (the data has no radio field).
 		cost: 'Free',
-		thingsToKnow: ['The exact lookup tool and destination have not been confirmed yet.']
+		thingsToKnow: [
+			{
+				label: 'Lookup tool not confirmed',
+				text: 'The exact lookup tool and destination have not been confirmed yet.'
+			}
+		]
 	},
 	sections: [
-		{
-			heading: 'What this tool covers',
-			karl: 'Best real-schema fit: a things_to_know entry (Title = this heading, Text = the paragraph below).',
-			kind: 'body',
-			paragraphs: [
-				{
-					text: 'Healthy Housing and Vector Control assigns inspectors by neighborhood. Find contact information for the inspector who covers your area.',
-					unverified: true,
-					unverifiedReason:
-						'Whether HHVC organizes inspector assignments strictly by neighborhood, or by some other territory division, has no tier-1 source. Confirm with HHVC before publication.'
-				}
-			]
-		},
 		{
 			heading: 'What to do',
 			fieldKey: 'open-the-lookup-tool',
@@ -47,6 +41,19 @@ export const inspectorLookup = {
 			]
 		},
 		{
+			heading: 'What this tool covers',
+			karl: 'Maps to custom_section: one Title and text block (Title = this heading, Text = the paragraph). Karl renders custom_section after What to do, so this section sits after it here too (moved 2026-12-13; the note used to say things_to_know, which the transcript never did). It stays out of Things to know because its paragraph is unverified (facts registry: inspector-territories) and a Things to know entry cannot carry that flag; fold it in once HHVC confirms how inspectors are assigned.',
+			kind: 'body',
+			paragraphs: [
+				{
+					text: 'Healthy Housing and Vector Control assigns inspectors by neighborhood. Find contact information for the inspector who covers your area.',
+					unverified: true,
+					unverifiedReason:
+						'Whether HHVC organizes inspector assignments strictly by neighborhood, or by some other territory division, has no tier-1 source. Confirm with HHVC before publication.'
+				}
+			]
+		},
+		{
 			heading: 'Related pages',
 			karl: 'Maps to the Related field: a generic unrestricted "Page" chooser, repeatable. The Healthy Housing and Vector Control card is now an Internal link in the "Open the lookup tool" step (2026-11-26): Karl’s Related takes only Transaction, Information, Campaign and Topic pages (Help Center › Components › Related), and this is an Agency page.',
 			kind: 'placement',
@@ -61,6 +68,15 @@ export const inspectorLookup = {
 					target: 'findRecords'
 				}
 			]
+		}
+	],
+	// Karl's Partner agencies field, named as on the sibling lookup pages:
+	// the inspectors this page looks up are Environmental Health's, as the
+	// page's own description says.
+	partnerAgencies: [
+		{
+			title: 'Environmental Health',
+			url: 'https://www.sf.gov/departments--department-public-health--environmental-health'
 		}
 	],
 	seoTitle: 'Find your Healthy Housing inspector by neighborhood | SF.gov',

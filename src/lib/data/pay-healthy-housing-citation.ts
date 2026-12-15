@@ -26,7 +26,7 @@ export const payCitation = {
 	sections: [
 		{
 			heading: 'What to do',
-			karl: 'Maps to the repeatable What to Do panel. Cost is left blank on every step: the amount is per citation and is not a case-independent value.',
+			karl: 'Maps to the repeatable What to Do panel: each step is one Section block (Section title + Section specifics). Transaction steps have no Cost field; Cost is the one page-level panel under What to know, and the amount there is a PLACEHOLDER because it is set per citation and is not a case-independent value.',
 			kind: 'body',
 			steps: [
 				{
@@ -48,17 +48,14 @@ export const payCitation = {
 						'Quote the case or notice number so the payment reaches the right case.',
 						'[Environmental Health office](ehOffice)'
 					],
-					karl: 'Section 2. No outbound link until a confirmed payment destination exists; on Transaction that link is placed with the rich-text Link tool inside Section specifics, not by a per-step chooser. The Location page is linked for the in-person and postal route rather than an address being restated here.'
+					karl: 'Section 2. No outbound link until a confirmed payment destination exists; on Transaction that link would be a Button link block or a rich-text link in a Text block, both chosen inside Section specifics. The Location page is linked for the in-person and postal route rather than an address being restated here.'
 				},
 				{
 					title: 'Correct the condition as well',
 					text: [
 						'The violation stays open until the cited conditions are corrected and confirmed, whether or not the citation is paid.'
 					],
-					bullets: [
-						'[Correct a violation and close your case](stepCorrectViolation)',
-						'[Correct a violation and close your case](stepCorrectViolation)'
-					],
+					bullets: ['[Correct a violation and close your case](stepCorrectViolation)'],
 					karl: 'Section 3. The point the whole page exists to make, so it is a step rather than a footnote.'
 				},
 				{

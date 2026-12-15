@@ -49,7 +49,12 @@ const SECTION_COMPONENTS = [
 	'what-to-do',
 	'supporting',
 	'intro',
-	'top-facts'
+	'top-facts',
+	// Local divergence (2026-12-13), not in HHVC_manager_review_current_tool_package:
+	// tags for Resource Collection's Custom section and Agency's required Public
+	// records panel, which karl-blocks.js maps by component.
+	'custom',
+	'public-records'
 ];
 
 const calloutSchema = {

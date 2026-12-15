@@ -54,18 +54,6 @@ export const languageGuides = {
 					title: 'Sample bed bug plan for owners (PDF)',
 					text: "For owners and managers. Goes through each owner duty in the City's bed bug rules.",
 					url: 'https://www.sf.gov/sites/default/files/2024-01/BBWrittenPlan_Chinese.pdf'
-				},
-				{
-					title: 'Video: keep roaches away',
-					text: '5 easy steps to keep cockroaches out of your home.',
-					url: 'https://www.youtube.com/watch?v=REimdNDUDrM',
-					karl: 'Not a document: in Karl this is an External link in a Resources block under the same language subheader, not a Document Picker upload. Children’s EHP SFDPH on YouTube; the retiring resource collection lists it.'
-				},
-				{
-					title: 'Video: keep mold out of your home',
-					text: 'A parent shows how airing out rooms and fixing leaks stops mold.',
-					url: 'https://www.youtube.com/watch?v=Xri8N4EJdL4',
-					karl: 'Not a document: in Karl this is an External link in a Resources block under the same language subheader, not a Document Picker upload. Children’s EHP SFDPH on YouTube; the retiring resource collection lists it.'
 				}
 			]
 		},
@@ -153,18 +141,6 @@ export const languageGuides = {
 					title: 'Tenant complaint form (PDF)',
 					text: 'For tenants. Tell your landlord in writing about bed bugs, cockroaches, rodents, or mold. One form in English, Spanish, Tagalog, and Chinese.',
 					url: 'https://api.sf.gov/documents/23130/BBComplaintReportForm_g120G9V.pdf'
-				},
-				{
-					title: 'Video: keep roaches away',
-					text: '5 easy steps to keep cockroaches out of your home.',
-					url: 'https://www.youtube.com/watch?v=Jw5TB3Kgoeo',
-					karl: 'Not a document: in Karl this is an External link in a Resources block under the same language subheader, not a Document Picker upload. Children’s EHP SFDPH on YouTube; the retiring resource collection lists it.'
-				},
-				{
-					title: 'Video: keep mold out of your home',
-					text: 'A parent shows how airing out rooms and fixing leaks stops mold.',
-					url: 'https://www.youtube.com/watch?v=o1TlLA6g7Xg',
-					karl: 'Not a document: in Karl this is an External link in a Resources block under the same language subheader, not a Document Picker upload. Children’s EHP SFDPH on YouTube; the retiring resource collection lists it.'
 				}
 			]
 		},
@@ -187,16 +163,43 @@ export const languageGuides = {
 			]
 		},
 		{
-			heading: 'Getting help in your language',
-			karl: 'Maps to the Body panel → Resources block. This is a links group rather than a documents group, which is the distinction the Body chooser draws.',
+			heading: 'Videos in Chinese (中文)',
+			karl: "Maps to the Body panel → Resources block, a Resource section for this language's videos (Title = this heading). Split out of the Chinese Document section on 2026-12-13: Karl gathers every Document section under one Documents heading and every Resource section under one Resources heading, so videos left inside a language's documents could not stay beside them. Each card is an External link with its own title and text.",
 			kind: 'body',
-			paragraphs: [
-				'You do not need a written guide to get help. Interpretation is available when you call, and for an inspection.'
-			],
-			bullets: [
-				'Call 311 and say which language you need.',
-				'Ask for an interpreter before an inspection, not on the day.',
-				'[Tenant rights when reporting housing conditions](tenantRights)'
+			cardClass: 'authored',
+			cards: [
+				{
+					title: 'Video: keep roaches away',
+					text: '5 easy steps to keep cockroaches out of your home.',
+					url: 'https://www.youtube.com/watch?v=REimdNDUDrM',
+					karl: 'Not a document: an External link in this Resource section, not a Document Picker upload. Children’s EHP SFDPH on YouTube; the retiring resource collection lists it.'
+				},
+				{
+					title: 'Video: keep mold out of your home',
+					text: 'A parent shows how airing out rooms and fixing leaks stops mold.',
+					url: 'https://www.youtube.com/watch?v=Xri8N4EJdL4',
+					karl: 'Not a document: an External link in this Resource section, not a Document Picker upload. Children’s EHP SFDPH on YouTube; the retiring resource collection lists it.'
+				}
+			]
+		},
+		{
+			heading: 'Videos in Spanish (Español)',
+			karl: "Maps to the Body panel → Resources block, a Resource section for this language's videos (Title = this heading). Split out of the Spanish Document section on 2026-12-13: Karl gathers every Document section under one Documents heading and every Resource section under one Resources heading, so videos left inside a language's documents could not stay beside them. Each card is an External link with its own title and text.",
+			kind: 'body',
+			cardClass: 'authored',
+			cards: [
+				{
+					title: 'Video: keep roaches away',
+					text: '5 easy steps to keep cockroaches out of your home.',
+					url: 'https://www.youtube.com/watch?v=Jw5TB3Kgoeo',
+					karl: 'Not a document: an External link in this Resource section, not a Document Picker upload. Children’s EHP SFDPH on YouTube; the retiring resource collection lists it.'
+				},
+				{
+					title: 'Video: keep mold out of your home',
+					text: 'A parent shows how airing out rooms and fixing leaks stops mold.',
+					url: 'https://www.youtube.com/watch?v=o1TlLA6g7Xg',
+					karl: 'Not a document: an External link in this Resource section, not a Document Picker upload. Children’s EHP SFDPH on YouTube; the retiring resource collection lists it.'
+				}
 			]
 		},
 		{
@@ -208,6 +211,20 @@ export const languageGuides = {
 				{ title: 'Healthy housing conditions', target: 'healthyHousingTopic' },
 				{ title: 'Learn what Healthy Housing and Vector Control can inspect', target: 'scopeInfo' },
 				{ title: 'Report a pest problem, start to finish', target: 'stepPestReport' }
+			]
+		},
+		{
+			heading: 'Getting help in your language',
+			component: 'custom',
+			karl: 'Maps to Custom section (one Title and text block: Title = this heading, Text = the paragraph and the bullets, with the Link tool carrying the internal link). Custom section renders after the Body, so this section sits last in the data too. Until 2026-12-13 it sat before Related pages, and this note sent it to a Body → Resources block, which holds links, not prose. It is tagged `component: custom` so the transcript sends it to Custom section rather than to Introductory text, which renders above the documents.',
+			kind: 'body',
+			paragraphs: [
+				'You do not need a written guide to get help. Interpretation is available when you call, and for an inspection.'
+			],
+			bullets: [
+				'Call 311 and say which language you need.',
+				'Ask for an interpreter before an inspection, not on the day.',
+				'[Tenant rights when reporting housing conditions](tenantRights)'
 			]
 		}
 	],

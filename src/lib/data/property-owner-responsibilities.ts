@@ -28,22 +28,22 @@ export const ownerHub = {
 				{
 					title: 'Article 11 compliance for property owners',
 					target: 'article11Compliance',
-					karl: "SF.gov page link block, links to an existing Information page. Added 2026-11-26: the compliance page linked to this hub but the hub did not link back, though it is the one page that lists the obligations this section is named for. This block is just an unrestricted page reference — it has no custom title/text field, so this card's `text` description has no home in Karl; flag for Digital Services if the description must survive."
+					karl: "SF.gov page link block, links to an existing Information page. Added 2026-11-26: the compliance page linked to this hub but the hub did not link back, though it is the one page that lists the obligations this section is named for. This block is just an unrestricted page reference with no custom title or description field; Karl shows the linked page's own title."
 				},
 				{
 					title: 'Pay your annual Healthy Housing fee for apartment buildings',
 					target: 'payFee',
-					karl: "SF.gov page link block, links to an existing Transaction page. This block is just an unrestricted page reference — it has no custom title/text field, so this card's `text` description has no home in Karl; flag for Digital Services if the description must survive."
+					karl: "SF.gov page link block, links to an existing Transaction page. This block is just an unrestricted page reference with no custom title or description field; Karl shows the linked page's own title."
 				},
 				{
 					title: 'Correct a violation and close your case',
 					target: 'stepCorrectViolation',
-					karl: "SF.gov page link block, links to an existing Information page. This block is just an unrestricted page reference — it has no custom title/text field, so this card's `text` description has no home in Karl; flag for Digital Services if the description must survive."
+					karl: "SF.gov page link block, links to an existing Step by step page. This block is just an unrestricted page reference with no custom title or description field; Karl shows the linked page's own title."
 				},
 				{
 					title: 'Integrated pest management for property owners and managers',
 					target: 'ownerGuidance',
-					karl: "SF.gov page link block, links to an existing Information page. This block is just an unrestricted page reference — it has no custom title/text field, so this card's `text` description has no home in Karl; flag for Digital Services if the description must survive."
+					karl: "SF.gov page link block, links to an existing Information page. This block is just an unrestricted page reference with no custom title or description field; Karl shows the linked page's own title."
 				},
 				{
 					title: 'Find complaints and inspection records',
@@ -60,9 +60,9 @@ export const ownerHub = {
 			cards: [
 				{
 					title: 'SFDPH Environmental Health Branch fee schedule (PDF)',
-					text: 'Official fee schedule, including the Healthy Housing apartment-building fee tiers and hourly reinspection rates. Rates apply from July 1, 2026 to June 30, 2027. Check for a newer schedule before you rely on it for a billing year.',
+					text: 'Official fee schedule, including the Healthy Housing apartment-building fee tiers and hourly reinspection rates. Rates apply from July 1, 2025 to June 30, 2026. Check for a newer schedule before you rely on it for a billing year.',
 					url: 'https://api.sf.gov/documents/17453/Website_Fees_FY25-26_fgM2WjX.pdf',
-					karl: "Document Picker upload in the real CMS (see section-level karl note); content now sourced from docs/source/hhvc-policy/2026-07-06-dph-ehb-fee-schedule-fy26-27.md (current fiscal year). NOTE: the `url` above still points to the FY25-26 PDF's live SF.gov location — the FY26-27 PDF was obtained directly and has no confirmed public URL yet; do not publish this card until a live FY26-27 URL is confirmed."
+					karl: 'Document Picker upload in the real CMS (see section-level karl note). The `url` above is the FY 2025–26 PDF\'s live SF.gov location (its pages read "FY 25-26" and "Revised 9/12/2025", and it does list the Healthy Housing apartment tiers and reinspection rates; checked 2026-12-13), so since 2026-12-13 the description says FY 2025–26, as the Topic\'s card for the same file does, and the two cards share this title. Until then it said "Rates apply from July 1, 2026 to June 30, 2027", which described a different file. The FY26-27 PDF (docs/source/hhvc-policy/2026-07-06-dph-ehb-fee-schedule-fy26-27.md) was obtained directly and has no confirmed public URL yet; do not publish this card until a live FY26-27 URL is confirmed, then point it there and change the year back.'
 				}
 			]
 		},
@@ -75,12 +75,12 @@ export const ownerHub = {
 				{
 					title: 'Healthy Housing and Vector Control',
 					target: 'hhvcAgency',
-					karl: 'SF.gov page link block within the "Related pages" Resource section (Body → Resources). No custom title/text field, so this card\'s `text` description has no home in Karl.'
+					karl: 'SF.gov page link block within the "Related pages" Resource section (Body → Resources). No custom title or description field; Karl shows the linked page\'s own title.'
 				},
 				{
 					title: 'What happens after you report a housing or pest problem',
 					target: 'afterReport',
-					karl: 'SF.gov page link block within the "Related pages" Resource section (Body → Resources). No custom title/text field, so this card\'s `text` description has no home in Karl.'
+					karl: 'SF.gov page link block within the "Related pages" Resource section (Body → Resources). No custom title or description field; Karl shows the linked page\'s own title.'
 				}
 			]
 		}

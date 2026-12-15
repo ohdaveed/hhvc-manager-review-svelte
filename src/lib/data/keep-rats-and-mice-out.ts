@@ -3,7 +3,7 @@ export const rodentsPrevention = {
 	type: 'Information',
 	title: 'Keep rats and mice out of your home',
 	summary:
-		'Learn the signs of rats and mice, how to cut off their food and hiding places, and what your landlord must fix.',
+		'Learn the signs of rats and mice, how to cut off food and hiding places, and what your landlord must fix.',
 	reading: 'Grade 4–6',
 	editorStatus: 'needs-review',
 	editorNote:
@@ -41,7 +41,7 @@ export const rodentsPrevention = {
 					license: 'CC BY 2.0'
 				}
 			},
-			karl: 'Maps to a second Title and text block: Title = this heading, Text = the bulleted list below. Then an Information section → Image block right after it, holding the rat photo: it shows the brown (Norway) rat that lives along building walls, the travel route the "greasy rub marks" bullet describes. Upload the 1024×768 file (Information images need 700px+ wide) with the alt text as written. The photo is CC BY 2.0, so the attribution is REQUIRED: "“Brown Rat” by oatsy40, CC BY 2.0" with links to the Flickr page and to creativecommons.org/licenses/by/2.0. Licence confirmed on the Flickr page 2026-11-26.',
+			karl: 'Maps to a Title and text block: Title = this heading, Text = the bulleted list below, then one more line at the end of the Text: the photo attribution. The photo is CC BY 2.0, so Karl requires an attribution, and its Image block has no caption field, so the attribution goes in this Text. Type it from the image\'s `credit` in Karl\'s format: “Brown Rat” by oatsy40, CC BY 2.0, with the title linked to the source (https://www.flickr.com/photos/68089229@N06/7832536462) and "CC BY 2.0" linked to creativecommons.org/licenses/by/2.0. It is not a separate field: the mockup draws that line once, as the credit under the photo, so it is not repeated in the copy above. Then an Information section → Image block right after this block, holding the rat photo: it shows the brown (Norway) rat that lives along building walls, the travel route the "greasy rub marks" bullet describes. Upload the 1024×768 file (Information images need 700px+ wide) with the alt text as written. Licence confirmed on the Flickr page 2026-11-26.',
 			kind: 'body',
 			bullets: [
 				'**Droppings** about the size and shape of a grain of rice, often near food, under sinks, or along walls',
@@ -54,7 +54,7 @@ export const rodentsPrevention = {
 		{
 			heading: 'Store food and garbage safely',
 			fieldKey: 'cut-off-their-food-and-water',
-			karl: "Maps to a third Title and text block: Title = this heading, Text = the paragraph plus the bulleted list below. The fridge-storage bullet is an HHVC decision 2026-11-26. Split on 2026-11-26 from one 7-item list: SF.gov keeps a bulleted list to 3 to 5 items (A-to-Z, Bullets). Split into storing food (this section) and cleaning up food and water. The fieldKey keeps this section's original ids.",
+			karl: "Maps to a Title and text block: Title = this heading, Text = the paragraph plus the bulleted list below. The fridge-storage bullet is an HHVC decision 2026-11-26. Split on 2026-11-26 from one 7-item list: SF.gov keeps a bulleted list to 3 to 5 items (A-to-Z, Bullets). Split into storing food (this section) and cleaning up food and water. The fieldKey keeps this section's original ids.",
 			kind: 'body',
 			paragraphs: [
 				'Rats and mice stay where they can find food. Taking away food is one of the most important things you can do.'
@@ -78,7 +78,7 @@ export const rodentsPrevention = {
 		},
 		{
 			heading: 'Take away hiding places',
-			karl: 'Maps to a fourth Title and text block: Title = this heading, Text = the bulleted list below.',
+			karl: 'Maps to a Title and text block: Title = this heading, Text = the bulleted list below.',
 			kind: 'body',
 			bullets: [
 				'**Clear clutter**, like piles of paper, boxes, and bags, where mice can nest.',
@@ -88,34 +88,21 @@ export const rodentsPrevention = {
 		},
 		{
 			heading: 'Seal holes and gaps',
-			karl: 'Maps to a fifth Title and text block: Title = this heading, Text = the two paragraphs plus the bulleted list below. Gap sizes are UC IPM (rats and mice: seal holes larger than 1/4 inch). Sealing split (owners responsible; tenants may fill small gaps) and the no-foam rule are an HHVC decision 2026-11-26; steel wool or copper mesh then caulk follows the Pestec multifamily guide (Appendix F). The Callout below is its own Callout stream item.',
+			karl: 'Maps to a Title and text block: Title = this heading, Text = the two paragraphs plus the bulleted list below. Gap sizes are UC IPM (rats and mice: seal holes larger than 1/4 inch). Sealing split (owners responsible; tenants may fill small gaps) and the no-foam rule are an HHVC decision 2026-11-26; steel wool or copper mesh then caulk follows the Pestec multifamily guide (Appendix F). On 2026-12-13 (consistency audit) the tell-your-landlord, 72-hour and report bullets and the anonymity Callout moved word for word to "Tell your landlord and report it", the one closing handoff section the four pest guides share, leaving a list of 2 here.',
 			kind: 'body',
 			paragraphs: [
 				'A mouse can squeeze through a hole about the size of a pencil (about 1/4 inch). Rats and mice get in around pipes, vents, and gaps under doors.',
 				"In a rental, sealing the building is the owner's responsibility. The owner should close holes with metal, concrete, or steel wool covered with caulk. Rats and mice chew through foam, rubber, plastic, and wood."
 			],
 			bullets: [
-				'**Tell your landlord in writing** about the signs you see and any holes you find.',
 				'**You can fill small gaps inside your home yourself.** Stuff the gap tightly with steel wool or copper mesh, then seal it with caulk.',
-				'**Do not use spray foam.** HHVC does not recommend it, because no one can see whether steel wool was packed in first.',
-				{
-					text: '**Your landlord must look into it within 72 hours** and use a licensed pest control company.',
-					unverified: true,
-					unverifiedReason:
-						"From the Residential Building Owner/Operator Guidelines for Vector Control (Director's Rules excerpt, items 2-3). Confirm against the v4 Director's Rules draft before publication."
-				},
-				'**If nothing starts within 72 hours, report it.** If there is a serious health or safety danger, report it right away. [Report rats or mice](rodentsReport)'
-			],
-			callout: {
-				karl: 'Maps to its own Callout stream item (a sibling of the Title and text item above). Single rich text field only, no separate title field — this callout has none, so no mismatch.',
-				variant: 'info',
-				text: 'You can report anonymously. We never share your name or contact information.'
-			}
+				'**Do not use spray foam.** Healthy Housing and Vector Control (HHVC) does not recommend it, because no one can see whether steel wool was packed in first.'
+			]
 		},
 		{
 			heading: 'Trap safely',
 			fieldKey: 'trap-and-clean-up-safely',
-			karl: 'Maps to a sixth Title and text block: Title = this heading, Text = the bulleted list below. Wording matches rodentsReport\'s "While you wait" tips. Pre-baiting and the no-glue-trap rule are from SF Environment\'s "Managing pest problems without toxics"; the daily check and one-week stopping rule, rice-grain droppings, and metal pet-food storage are from the SF Environment / Pestec, Guidelines for IPM in San Francisco Multi-Family Housing Communities (2013; local copy docs/source/hhvc-policy/2026-07-07-pestec-ipm-multifamily-housing.pdf), Appendix F. Split on 2026-11-26 from one 7-item list (SF.gov keeps a bulleted list to 3 to 5 items): the five trapping bullets stay here and the two clean-up bullets are a paragraph in "Clean up droppings safely". The fieldKey keeps this section\'s original ids.',
+			karl: 'Maps to a Title and text block: Title = this heading, Text = the bulleted list below. Wording matches rodentsReport\'s "While you wait" tips. Pre-baiting and the no-glue-trap rule are from SF Environment\'s "Managing pest problems without toxics"; the daily check and one-week stopping rule, rice-grain droppings, and metal pet-food storage are from the SF Environment / Pestec, Guidelines for IPM in San Francisco Multi-Family Housing Communities (2013; local copy docs/source/hhvc-policy/2026-07-07-pestec-ipm-multifamily-housing.pdf), Appendix F. Split on 2026-11-26 from one 7-item list (SF.gov keeps a bulleted list to 3 to 5 items): the five trapping bullets stay here and the two clean-up bullets are a paragraph in "Clean up droppings safely". The fieldKey keeps this section\'s original ids. The Callout below is its own Callout stream item.',
 			kind: 'body',
 			bullets: [
 				'**Use snap traps indoors.** Put them along walls and in corners, out of reach of children and pets.',
@@ -125,8 +112,7 @@ export const rodentsPrevention = {
 				'**Do not use poison.** It can harm children, pets, and wildlife.'
 			],
 			callout: {
-				karl: 'Maps to its own Callout stream item (a second Callout sibling). Single rich text field only, no separate title field — this callout has none, so no mismatch.',
-				variant: 'warning',
+				karl: 'Maps to its own Callout stream item (a sibling of the "Trap safely" Title and text item above). Single rich text field only, no separate title field — this callout has none, so no mismatch.',
 				text: 'Traps help, but they do not fix the problem. Rats and mice will keep coming back until food, hiding places, and holes are taken care of.'
 			}
 		},
@@ -139,19 +125,39 @@ export const rodentsPrevention = {
 			]
 		},
 		{
+			heading: 'Tell your landlord and report it',
+			karl: 'Maps to a Title and text block: Title = this heading, Text = the bulleted list below. Added 2026-12-13 (consistency audit) as the one closing handoff section the four pest guides share, under the same heading on each; its three bullets and the Callout moved word for word from "Seal holes and gaps". The report link is a bullet ending in an inline link, the style the four guides share. The Callout below is its own Callout stream item.',
+			kind: 'body',
+			bullets: [
+				'**Tell your landlord in writing** about the signs you see and any holes you find.',
+				{
+					text: '**Your landlord must look into it within 72 hours** and use a licensed pest control company.',
+					unverified: true,
+					unverifiedReason:
+						"From the Residential Building Owner/Operator Guidelines for Vector Control (Director's Rules excerpt, items 2-3). Confirm against the v4 Director's Rules draft before publication."
+				},
+				'**If nothing starts within 72 hours, report it.** If there is a serious health or safety danger, report it right away. [Report rats or mice](rodentsReport)'
+			],
+			callout: {
+				karl: 'Maps to its own Callout stream item (a sibling of the "Tell your landlord and report it" Title and text item above). Single rich text field only, no separate title field — this callout has none, so no mismatch.',
+				variant: 'info',
+				text: 'You can report anonymously. We never share your name or contact information.'
+			}
+		},
+		{
 			heading: 'Learn more about rats and mice',
-			karl: "Maps to a seventh Title and text block: Title = this heading, Text = the paragraph plus the bulleted list below. Each bullet carries a Link-tool External link folded into this block's rich text — the verified Information schema has no external-URL card, so links are kept inline rather than as cards.",
+			karl: "Maps to a Title and text block: Title = this heading, Text = the two paragraphs plus the bulleted list below. Each link is a Link-tool External link folded into this block's rich text — the verified Information schema has no external-URL card, so links are kept inline rather than as cards. On 2026-12-13 (consistency audit) the UC IPM Spanish-resources link left the list for a paragraph of its own, word for word, to keep the list at 5, as the cockroach guide did with its video; the bed bug and mold guides carry it the same way.",
 			kind: 'placement',
 			paragraphs: [
-				'These guides come from the University of California Statewide Integrated Pest Management Program (UC IPM), the CDC, and SF Environment.'
+				'These guides come from the University of California Statewide Integrated Pest Management Program (UC IPM), the CDC, and SF Environment.',
+				'[UC IPM: Recursos en español](https://ipm.ucanr.edu/IPMPROJECT/recursos-espanol.html). Guías sobre plagas en español.'
 			],
 			bullets: [
 				'[UC IPM: Rats](https://ipm.ucanr.edu/home-and-landscape/rats/). Signs, prevention, and trapping.',
 				'[UC IPM: House mouse](https://ipm.ucanr.edu/home-and-landscape/house-mouse/). How to keep mice out of buildings.',
 				'[CDC: How to clean up after rodents](https://www.cdc.gov/healthy-pets/rodent-control/clean-up.html). Step-by-step cleanup that keeps germs out of the air.',
 				'[SF Environment: Managing pest problems without toxics](https://www.sfenvironment.org/managing-pest-problems-without-toxics). Simple do and do not tips for rodents and other pests.',
-				'[SF Environment: Rats and mice fact sheet](https://api.sf.gov/documents/52927/Integrated_Pest_Management_Rats_and_Mice_PpPaT5q.html). How to tell rats from mice, signs to look for, and how to set traps.',
-				'[UC IPM: Recursos en español](https://ipm.ucanr.edu/IPMPROJECT/recursos-espanol.html). Guías sobre plagas en español.'
+				'[SF Environment: Rats and mice fact sheet](https://api.sf.gov/documents/52927/Integrated_Pest_Management_Rats_and_Mice_PpPaT5q.html). How to tell rats from mice, signs to look for, and how to set traps.'
 			]
 		},
 		{

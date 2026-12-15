@@ -200,9 +200,13 @@ describe('resolveField — extractCopy parity (Group D)', () => {
 	});
 
 	it('whatToKnow.thingsToKnow.N (plain-string form)', () => {
-		const page = findPage('sf.gov/find-healthy-housing-inspector-by-neighborhood');
+		// No corpus page uses the plain-string form since 2026-12-13 (the
+		// inspector lookup's item gained a label), but the shape is still
+		// valid data, so it is exercised on a copy that has it.
+		const page = structuredClone(findPage('sf.gov/find-healthy-housing-inspector-by-neighborhood'));
+		page.whatToKnow.thingsToKnow[0] = 'The lookup tool has not been confirmed yet.';
 		const id = 'whatToKnow.thingsToKnow.0';
-		expect(resolveField(page, id)!.value).toMatch(/have not been confirmed/);
+		expect(resolveField(page, id)!.value).toMatch(/has not been confirmed/);
 		resolveField(page, id)!.set('Rewritten thing to know.');
 		expect(resolveField(page, id)!.value).toBe('Rewritten thing to know.');
 	});
@@ -220,21 +224,21 @@ describe('resolveField — extractCopy parity (Group D)', () => {
 	});
 
 	it('sections.<key>.cards.N.{title,text,url}, and leaves cards.N.target null', () => {
-		const page = findPage('sf.gov/health-code-article-11-plain-language');
-		const base = 'sections.mold-and-lead-hazards.cards.1';
-		expect(resolveField(page, `${base}.title`)!.value).toBe(
-			'Find Citywide healthy housing services'
-		);
+		const page = findPage('sf.gov/departments--healthy-housing-and-vector-control');
+		const base = 'sections.need-another-city-housing-service.cards.1';
+		expect(resolveField(page, `${base}.title`)!.value).toBe('Report a health nuisance or hazard');
 		expect(resolveField(page, `${base}.url`)!.value).toMatch(/^https:\/\/www\.sf\.gov/);
 		resolveField(page, `${base}.url`)!.set('https://example.com/updated');
 		expect(resolveField(page, `${base}.url`)!.value).toBe('https://example.com/updated');
 		// Structural routing id, deliberately unread by extractCopy.
-		expect(resolveField(page, 'sections.mold-and-lead-hazards.cards.0.target')).toBeNull();
+		expect(
+			resolveField(page, 'sections.need-another-city-housing-service.cards.0.target')
+		).toBeNull();
 	});
 
 	it('sections.<key>.facts.N.{label,text}', () => {
 		const page = findPage('sf.gov/mosquito-education-workshop');
-		const base = 'sections.questions-before-you-apply.facts.1';
+		const base = 'sections.questions-before-you-apply.facts.0';
 		expect(resolveField(page, `${base}.label`)!.value).toBe('Service area');
 		expect(resolveField(page, `${base}.text`)!.value).toMatch(/schools, camps, museums/);
 		resolveField(page, `${base}.text`)!.set('Updated service area.');
@@ -363,9 +367,7 @@ describe('resolveField — extractCopy parity (Group D)', () => {
 
 	it('partnerAgencies.N.{title,url}', () => {
 		const page = findPage('sf.gov/find-complaints-and-inspection-records');
-		expect(resolveField(page, 'partnerAgencies.0.title')!.value).toBe(
-			'Department of Public Health'
-		);
+		expect(resolveField(page, 'partnerAgencies.0.title')!.value).toBe('Environmental Health');
 		resolveField(page, 'partnerAgencies.0.url')!.set('https://example.com/dph');
 		expect(resolveField(page, 'partnerAgencies.0.url')!.value).toBe('https://example.com/dph');
 	});

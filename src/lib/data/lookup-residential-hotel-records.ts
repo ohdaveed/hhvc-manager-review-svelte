@@ -9,34 +9,30 @@ export const findHotelRecords = {
 		'SF.gov landing page for a separate external lookup from the general complaint search. SME placeholder — the button below links to the public Residential Hotel Program context page as an illustrative interim destination for mockup review; confirm the final xnet lookup entry point with HHVC before publication.',
 	editorStatus: 'placeholder',
 	whatToKnow: {
+		// Karl: Cost radio "Free" with no Cost description; 'Free' is the
+		// mockup's rendering of that radio (the data has no radio field).
 		cost: 'Free',
 		// Reorganized into named subsections (Karl's own "no more than 2, if you
 		// can" guidance) to match how real sf.gov Things to know entries render
-		// — each with its own H3, not one joined bullet list.
+		// — each with its own H3, not one joined bullet list. 2026-12-13: the
+		// duplicate "What this tool covers" section (its note said
+		// things_to_know, the transcript sent it to custom_section after What to
+		// do) is removed; its one fact this entry did not already say, which
+		// buildings belong in the general lookup, is the second entry. That
+		// replaces "Leaving SF.gov", which repeated the step's own "You will
+		// leave SF.gov".
 		thingsToKnow: [
 			{
 				label: 'What this tool covers',
 				text: 'This lookup covers residential hotels, SROs, and shelters. It is a separate dataset from the general complaints and inspection lookup.'
 			},
 			{
-				label: 'Leaving SF.gov',
-				text: 'The link opens on the Department of Public Health website. You will leave SF.gov.'
+				label: 'Use the general lookup for other buildings',
+				text: 'For a standard apartment, a mixed-use building, or a regular tourist hotel, use the general complaints and inspection lookup.'
 			}
 		]
 	},
 	sections: [
-		{
-			heading: 'What this tool covers',
-			karl: 'Best real-schema fit: a things_to_know entry (Title = this heading, Text = the paragraphs). Resolved schema gap: things_to_know is Title + Text only, no nested callout — folded the audience-guidance callout below into the Text field. THINGS TO KNOW COUNT — OPTION (a), CHOSEN DELIBERATELY 2026-08-31: with this section the page carries 3 things_to_know entries, one past the Karl Help Center guidance of two. That is a decision, not an oversight. things_to_know has no schema maximum, so the page builds and publishes. The alternative was custom_section, which is uncapped and holds the same title_and_text block — it was built that way and reverted, because custom_section renders AFTER what_to_do while things_to_know renders BEFORE it, and this section is a scope explainer that has to reach the reader before the action, not after it. Reading order was judged worth the one-item overage. To revisit: move this to custom_section and accept it sitting below the action, or fold it into one of the two What-to-know entries.',
-			kind: 'body',
-			paragraphs: [
-				'Environmental Health inspects residential hotels, SROs, shelters, and related housing programs under separate datasets from the general residential complaint search.',
-				'Use this page for records about a residential hotel, SRO, or shelter. For a standard apartment or mixed-use building, use the general lookup.'
-			],
-			bullets: [
-				'If you are staying at a regular tourist hotel, you can use the general complaints and inspection lookup.'
-			]
-		},
 		{
 			heading: 'What to do',
 			fieldKey: 'open-the-lookup-tool',
@@ -83,12 +79,13 @@ export const findHotelRecords = {
 		}
 	],
 	// Karl's Partner agencies field (distinct from Primary Agency, which the
-	// parent-program link above already represents) — the lookup tool this
-	// page links to is hosted on the Department of Public Health's own site.
+	// parent-program link above already represents) — Environmental Health
+	// holds the records this lookup searches. Named as on the other HHVC
+	// Transaction pages (2026-12-13; was Department of Public Health).
 	partnerAgencies: [
 		{
-			title: 'Department of Public Health',
-			url: 'https://www.sf.gov/departments--department-public-health'
+			title: 'Environmental Health',
+			url: 'https://www.sf.gov/departments--department-public-health--environmental-health'
 		}
 	],
 	seoTitle: 'Find residential hotel and shelter records | SF.gov',

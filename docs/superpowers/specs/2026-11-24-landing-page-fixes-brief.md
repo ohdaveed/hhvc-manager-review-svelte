@@ -1,6 +1,8 @@
 # Landing page fixes — design brief
 
-Status: **draft, awaiting confirmation.** Source: the dashboard review of
+Status: **superseded.** Checked 2026-12-15: `/` has been redesigned since (#339, #341, #343,
+#373, #387), and a failed load now shows a retry card through `ReviewLoad`. Read this brief as
+history, not as open work. The original status read "draft, awaiting confirmation". Source: the dashboard review of
 2026-11-24 (rendered at 1440/768/375, signed out and in, plus loading, error,
 empty-search and keyboard states).
 

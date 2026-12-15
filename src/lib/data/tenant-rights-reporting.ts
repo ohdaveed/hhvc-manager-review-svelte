@@ -11,7 +11,7 @@ export const tenantRights = {
 			karl: 'Maps to the first "Information section" → Title and text block: Title = this heading, Text = the bulleted list. The heading is the one sf.gov/manage-covid-19-schools-childcare-and-youth-programs gives an audience list (an H3 over bullets). This was the page-level `audience` field until 2026-11-26, when that field was retired; the transcript used to supply this block itself, so what goes into Karl is unchanged.',
 			kind: 'body',
 			bullets: [
-				'This page is for tenants, and anyone helping a tenant, worried about retaliation for reporting a housing problem.'
+				'Tenants, and anyone helping a tenant, worried about retaliation for reporting a housing problem.'
 			]
 		},
 		{
@@ -48,7 +48,7 @@ export const tenantRights = {
 		},
 		{
 			heading: 'What retaliation can look like',
-			karl: 'Maps to a second Title and text block: Title = this heading, Text = the paragraph plus the bulleted list below. General information, not legal advice.',
+			karl: 'Maps to the "What retaliation can look like" Title and text block: Title = this heading, Text = the paragraph plus the bulleted list below. General information, not legal advice.',
 			kind: 'body',
 			paragraphs: [
 				'Retaliation is when a property owner or manager punishes you for reporting a condition. It can include:'
@@ -63,7 +63,7 @@ export const tenantRights = {
 		},
 		{
 			heading: 'What you can do',
-			karl: 'Maps to a third Title and text block: Title = this heading, Text = the paragraph plus the bulleted list below. General information, not legal advice.',
+			karl: 'Maps to the "What you can do" Title and text block: Title = this heading, Text = the paragraph plus the bulleted list below. General information, not legal advice.',
 			kind: 'body',
 			paragraphs: [
 				'These steps can help protect you if you are worried about reporting a housing condition.'
@@ -78,22 +78,11 @@ export const tenantRights = {
 		},
 		{
 			heading: 'Where to get tenant help',
-			karl: 'Maps to a fourth Title and text block: Title = this heading, Text = the two card descriptions below, each written as a Link-tool "External link" (a confirmed link type in the rich text "/" menu) rather than as separate blocks — this section has no paragraphs of its own, only the two link cards. Verify active URLs before publication.',
-			kind: 'placement',
-			cardClass: 'authored',
-			cards: [
-				{
-					title: 'SF Rent Board',
-					text: 'Get information about tenant rights, landlord rules, and rent-related questions.',
-					url: 'https://www.sf.gov/departments/rent-board',
-					karl: 'Maps to a Link-tool "External link" inside the Title and text block\'s rich text above (link text = this card\'s title, target = the sf.gov/departments/rent-board URL) — External link is a confirmed Link-tool type, not a gap like the page-only Related field.'
-				},
-				{
-					title: 'Get tenant help',
-					text: 'Use tenant support resources if you are worried about retaliation or eviction.',
-					url: 'https://www.sf.gov/topics/housing',
-					karl: 'Maps to a Link-tool "External link" inside the same Title and text block\'s rich text (link text = this card\'s title, target = the URL below) — External link is a confirmed Link-tool type. Verify the final SF.gov destination before publication.'
-				}
+			karl: 'Maps to the "Where to get tenant help" Title and text block: Title = this heading, Text = the bulleted list below. Each bullet\'s link is a Link-tool "Internal link" (page tree) to an sf.gov page: the Rent Board department page and the Housing topic. Neither page is in this corpus, so the transcript lists them as External links by URL; in Karl, pick them in the page tree. Until 2026-12-13 the two links were drawn as tiles (authored cards), but an Information section offers only Title and text, Image and Callout, so Karl publishes them as links in this block\'s rich text, and the mockup now shows them that way (2026-12-13 consistency audit). The same day the URLs moved from the slash form (sf.gov/departments/rent-board, sf.gov/topics/housing), which 308-redirects, to the `--` form sf.gov serves (both 200 on 2026-12-13). Verify the Housing topic is the right destination for tenant help before publication.',
+			kind: 'body',
+			bullets: [
+				'[SF Rent Board](https://www.sf.gov/departments--rent-board) — Get information about tenant rights, landlord rules, and rent-related questions.',
+				'[Get tenant help](https://www.sf.gov/topics--housing) — Use tenant support resources if you are worried about retaliation or eviction.'
 			]
 		},
 		{

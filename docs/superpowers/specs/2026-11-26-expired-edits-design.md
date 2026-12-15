@@ -1,6 +1,7 @@
 # Expired edits — design
 
-**Status:** agreed 2026-11-26, not yet built.
+**Status:** agreed 2026-11-26; built. Checked 2026-12-15: `statusOf` in `#lib/review/fieldCopy`
+reports `expired`, and `edits` carries the base hash (`20261126100000_edits_base_hash.sql`).
 **Decision record:** `docs/adr/0001-edits-anchor-to-base-copy-hash.md`.
 **Supersedes:** decisions 7, 8, 9 and 15 of
 `2026-08-23-mockup-version-history-design.md`. Terms are `CONTEXT.md`'s.

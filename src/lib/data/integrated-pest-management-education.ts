@@ -15,17 +15,40 @@ export const ipmEducation = {
 	sections: [
 		{
 			heading: 'Learn how to prevent pests without heavy pesticide use',
-			karl: 'Maps to Spotlight 1: Spotlight title = this heading, Spotlight description = the paragraphs below. Spotlight requires a Spotlight image (min 1080×350px) with no mockup equivalent — flag for Digital Services. No button set here; the request CTA lives in Spotlight 2 ("Request a session" section below) instead. Renders as a light-blue Spotlight box, confirmed live against sf.gov/shop-dine-sf and sf.gov/1865-til-infinity.',
+			karl: 'Maps to Spotlight 1: Spotlight title = this heading, Spotlight description = the paragraphs below. The last paragraph ("This is a free City service…") was a callout until 2026-12-13; Spotlight has no callout field, so it moved to the end of the Spotlight description with its words unchanged. Spotlight requires a Spotlight image (min 1080×350px) with no mockup equivalent — flag for Digital Services. No button set here; the request CTA lives in Spotlight 2 ("Request a session" section below) instead. Renders as a light-blue Spotlight box, confirmed live against sf.gov/shop-dine-sf and sf.gov/1865-til-infinity.',
 			kind: 'body',
 			component: 'spotlight',
 			paragraphs: [
 				'Healthy Housing and Vector Control offers free integrated pest management (IPM) education sessions in San Francisco. They are for tenants, resident groups, and community organizations.',
-				'IPM is a prevention-first approach. Instead of relying on heavy pesticide use, it focuses on sealing entry points and removing food and water sources. It also catches problems early.'
-			],
-			callout: {
-				karl: 'Spotlight has no callout field — fold this "free program" note into the Spotlight description as a bolded lead-in, or flag for Digital Services if a distinct callout is needed.',
-				text: 'This is a free City service for eligible tenant groups, resident councils, and community organizations within San Francisco.'
-			}
+				'IPM is a prevention-first approach. Instead of relying on heavy pesticide use, it focuses on sealing entry points and removing food and water sources. It also catches problems early.',
+				'This is a free City service for eligible tenant groups, resident councils, and community organizations within San Francisco.'
+			]
+		},
+		{
+			heading: 'Questions before you request',
+			karl: 'Maps to Top facts: Facts title = this heading, and each fact below is one Fact item (Fact title = the short label, Fact text = the full detail). Sits directly after Spotlight 1 because that is where Karl renders Top facts (Spotlight 1, Top facts, Additional content, Spotlight 2); until 2026-12-13 it came after Spotlight 2, an order Karl cannot publish. Two things left this panel on 2026-12-13. The intro paragraph ("Contact Healthy Housing and Vector Control if you need help deciding…") went: Top facts has no intro field, and its point is already Spotlight 2\'s second paragraph and the Contact us panel. The "Contact" fact went too: it repeated the page-level contact (311 and healthyhousing@sf.gov), which is what Contact us publishes. Renders as a boxed Top facts panel.',
+			kind: 'body',
+			component: 'top-facts',
+			facts: [
+				{
+					label: 'Service area',
+					text: 'Available to tenant groups, resident councils, and community organizations located within San Francisco'
+				},
+				{
+					label: 'Group size',
+					text: 'Up to about 40 residents a session. We can split larger groups',
+					unverified: true,
+					unverifiedReason:
+						'SME placeholder — capacity is illustrative example content for mockup review; confirm actual value with HHVC before publication (see page editorNote).'
+				},
+				{
+					label: 'Lead time',
+					text: 'Request at least 2 weeks before your event',
+					unverified: true,
+					unverifiedReason:
+						'SME placeholder — lead time is illustrative example content for mockup review; confirm actual value with HHVC before publication (see page editorNote).'
+				}
+			]
 		},
 		{
 			heading: 'Who can request a session',
@@ -66,21 +89,18 @@ export const ipmEducation = {
 		},
 		{
 			heading: 'Grounded in San Francisco health code and UC IPM guidance',
-			karl: 'Maps to a third Additional content → Accordion section block: Title = this heading, Accordion sidebar = the paragraph below, each bullet becomes one Accordion item. Renders as a collapsible accordion.',
+			karl: 'Maps to a third Additional content → Accordion section block: Title = this heading, Accordion sidebar = the two paragraphs below (the Link tool carries the internal link), each bullet becomes one Accordion item. The second paragraph ("See Integrated pest management for property owners and managers…") was a callout until 2026-12-13; Accordion section has no callout field, so it moved to the end of the sidebar with its words unchanged. Renders as a collapsible accordion.',
 			kind: 'body',
 			component: 'supporting',
 			paragraphs: [
-				'Session content follows the same integrated pest management guidance HHVC recommends to property owners and managers. That guidance sits under Article 11 of the San Francisco Health Code.'
+				'Session content follows the same integrated pest management guidance HHVC recommends to property owners and managers. That guidance sits under Article 11 of the San Francisco Health Code.',
+				'See [Integrated pest management for property owners and managers](ownerGuidance) for the compliance-focused version of this guidance.'
 			],
 			bullets: [
 				'University of California Statewide IPM Program (UC IPM) prevention practices',
 				'Article 11 tenant protections against unsafe or unsanitary conditions',
 				'When a property owner is responsible for fixing a pest problem'
-			],
-			callout: {
-				karl: "No callout field on Accordion section or its items — fold this cross-reference into the sidebar text or the last Accordion item's Body, or flag for Digital Services.",
-				text: 'See [Integrated pest management for property owners and managers](ownerGuidance) for the compliance-focused version of this guidance.'
-			}
+			]
 		},
 		{
 			heading: 'Request a session',
@@ -100,43 +120,9 @@ export const ipmEducation = {
 			buttonUrl: 'https://www.sf311.org/'
 		},
 		{
-			heading: 'Questions before you request',
-			karl: 'Maps to Top facts: Facts title = this heading, and each fact below is one Fact item (Fact title = the short label, Fact text = the full detail). Renders as a boxed Top facts panel.',
-			kind: 'body',
-			component: 'top-facts',
-			paragraphs: [
-				'Contact Healthy Housing and Vector Control if you need help deciding whether a session is right for your group.'
-			],
-			facts: [
-				{
-					label: 'Contact',
-					text: 'Contact Healthy Housing and Vector Control by calling or texting 311, or by email at healthyhousing@sf.gov'
-				},
-				{
-					label: 'Service area',
-					text: 'Available to tenant groups, resident councils, and community organizations located within San Francisco'
-				},
-				{
-					label: 'Group size',
-					text: 'Fits groups up to about 40 residents per session; larger groups can be split into multiple sessions',
-					unverified: true,
-					unverifiedReason:
-						'SME placeholder — capacity is illustrative example content for mockup review; confirm actual value with HHVC before publication (see page editorNote).'
-				},
-				{
-					label: 'Lead time',
-					text: 'Request at least 2 weeks before your event date to allow time for scheduling and materials preparation',
-					unverified: true,
-					unverifiedReason:
-						'SME placeholder — lead time is illustrative example content for mockup review; confirm actual value with HHVC before publication (see page editorNote).'
-				}
-			]
-		},
-		{
 			heading: 'Related pages',
-			karl: "Maps to Campaign's Related field (raw name `related_links`, a repeatable StreamField — confirmed via live admin, 2026-07-06; each entry is a Page block: Link to radio SF.gov page/External URL/None, Page chooser, Link text). All 3 cards below map directly to separate related_links entries (Link to = SF.gov page, Page = target, Link text = title). The Healthy Housing and Vector Control card that ended this list is now an Internal link in the “Who can request” accordion sidebar (2026-11-26): the Help Center's Related page lists only Transaction, Information, Campaign and Topic pages, and whether that rule binds a Campaign's `related_links` is unconfirmed, so the link moved rather than wait on it.",
+			karl: "Maps to Campaign's Related field (raw name `related_links`, a repeatable StreamField — confirmed via live admin, 2026-07-06; each entry is a Page block: Link to radio SF.gov page/External URL/None, Page chooser, Link text). All 3 cards below map directly to separate related_links entries (Link to = SF.gov page, Page = target, Link text = title). The Healthy Housing and Vector Control card that ended this list is now an Internal link in the “Who can request” accordion sidebar (2026-11-26): the Help Center's Related page lists only Transaction, Information, Campaign and Topic pages, and whether that rule binds a Campaign's `related_links` is unconfirmed, so the link moved rather than wait on it. Tagged `kind: 'placement'` with no `component` on 2026-12-13, the convention most Related sections in the corpus use and now the same on all three Campaigns (it carried `component: 'related'` here).",
 			kind: 'placement',
-			component: 'related',
 			cardClass: 'title-only',
 			cards: [
 				{

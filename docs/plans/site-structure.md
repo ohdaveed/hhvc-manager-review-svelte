@@ -40,7 +40,7 @@ changed pages, CI green. Merging publishes production on Netlify — ask first.
 - [x] Slugs: flat `sf.gov/[slug]` for non-Agency/About/Topic pages (17 pages flattened)
 - [x] Rename misleading keys/files (`pestsTopic` → `hhvcAgency`, `respond-to-notice-of-violation.ts`) — the file went in #212; `pestsTopic` renamed here
 - [x] `pages.path` migration: `supabase/migrations/20261130200000_flat_page_paths.sql`
-- [ ] Merge applies the migration to production (no staging project since 2026-11-26)
+- [x] Merge applies the migration to production (no staging project since 2026-11-26)
 
 ## PR 5 — Proposed pages flagged in data
 

@@ -104,14 +104,16 @@ describe('the corpus', () => {
 			unmount();
 		}
 		expect(found).toEqual({
-			'mosquito-education-workshop': ['callout', 'callout'],
-			'integrated-pest-management-education': ['callout', 'callout'],
-			'health-code-article-11-plain-language': ['callout'],
+			// Since 2026-12-13 (consistency audit) the two Campaign pages carry no
+			// callout (Karl has none on a Campaign: their text moved into the
+			// Spotlight or Accordion it belonged to), and the property managers'
+			// guide carries no resource tiles (they became inline links in a Title
+			// and text section). This one callout is the open item that remains.
 			// No 'contact' since 2026-11-26: Information has no Contact us panel, so
 			// both pages' contact boxes became a Title and text section in the body.
 			// No 'related' on either since the same day: their Related cards to a
 			// Resource Collection moved into the body.
-			'integrated-pest-management-for-property-owners-and-managers': ['resources']
+			'health-code-article-11-plain-language': ['callout']
 		});
 	}, 20_000);
 });

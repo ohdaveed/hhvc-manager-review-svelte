@@ -96,7 +96,9 @@ const PILOTS = [
 	{
 		slug: 'departments--healthy-housing-and-vector-control',
 		first: ['title', 'show_agency_list', 'description', 'logo', 'main_image'],
-		empty: ['Logo (empty)', 'Public records (empty)'],
+		// Public records was the second until 2026-12-13, when the Agency gained
+		// the section that fills it.
+		empty: ['Logo (empty)', 'Main image (empty)'],
 		tray: 0
 	},
 	{
@@ -373,11 +375,22 @@ test.describe('Blueprint', () => {
 		// A formatted value is shown, and copied, as the text it stands for: no
 		// markdown brackets or asterisks on screen or on the clipboard. The
 		// clipboard carries bare HTML too, with the outside link as a real link.
-		const rich = page.locator('[data-karl-panel="things_to_know"] .bp-value').nth(1);
+		// Since 2026-12-13 the Health Code line sits in "Start your report"
+		// (What to do), and no value on the page carries both kinds of link, so
+		// the internal one is read from the "While you wait" accordion.
+		const rich = page
+			.locator('[data-karl-panel="what_to_do"] .bp-value')
+			.filter({ hasText: 'The Health Code requires' })
+			.first();
 		await expect(rich.locator('.bp-value-text')).toContainText('The Health Code requires');
 		await expect(rich.locator('.bp-value-text')).not.toContainText('](');
-		await expect(rich.getByRole('list', { name: /^Links in / })).toContainText(
-			/External link.*Internal link\s*choose the page/s
+		await expect(rich.getByRole('list', { name: /^Links in / })).toContainText(/External link/);
+		const internal = page
+			.locator('[data-karl-panel="supporting_information"] .bp-value')
+			.filter({ hasText: 'Report animal waste on a property' })
+			.first();
+		await expect(internal.getByRole('list', { name: /^Links in / })).toContainText(
+			/Internal link\s*choose the page/
 		);
 		await rich.getByRole('button', { name: /^Copy / }).click();
 		// The write is asynchronous: read only once the button says it landed, or

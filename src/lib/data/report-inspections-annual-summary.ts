@@ -5,7 +5,7 @@ export const inspectionsAnnual = {
 	reading: 'Grade 8',
 	proposed: true,
 	editorNote:
-		'PROPOSED PAGE — not in the current 29. Report is the only Karl type that supports tables and the only one carrying a publication date, which is what makes it right for a figures page and wrong for the plain-language guide it is currently also used for (see `article11Guide`, where the type IS correct because that page is built from tables too). EVERY NUMBER IN THE TABLES BELOW IS A PLACEHOLDER. None is estimated, rounded, or carried over from another document — the cells read "PLACEHOLDER" rather than holding a figure, because a page of invented statistics is the single most damaging thing this corpus could publish, and a plausible number is harder to catch than an obvious gap. The table STRUCTURE is the reviewable part: what gets counted, and cut which way. Karl generates the table of contents from Heading 2s, which is why the section headings below are the navigation. Tables work best at three columns or fewer, so none here exceeds three.',
+		'PROPOSED PAGE — not in the current 29. Report is the only Karl type that supports tables and the only one carrying a publication date, which is what makes it right for a figures page and wrong for the plain-language guide it is currently also used for (see `article11Guide`, where the type IS correct because that page is built from tables too). EVERY NUMBER IN THE TABLES BELOW IS A PLACEHOLDER. None is estimated, rounded, or carried over from another document — the cells read "PLACEHOLDER" rather than holding a figure, because a page of invented statistics is the single most damaging thing this corpus could publish, and a plausible number is harder to catch than an obvious gap. The table STRUCTURE is the reviewable part: what gets counted, and cut which way. Karl generates the table of contents from Heading 2s, which is why the section headings below are the navigation. Tables work best at three columns or fewer, so none here exceeds three. Report panels, recorded the same way on article11Guide so the two Reports can be compared (audit 2026-12-13): Content = every section, with links to other pages as internal links in the Body rich text, the same shape article11Guide’s cards publish as; Partner agencies = Environmental Health. Left empty: Date — a Report’s publication date, and this page has none to give: the reporting period and the date the figures were pulled still read PLACEHOLDER, so any date would be invented; set it when the figures are published. Spotlight — no existing copy fits one (article11Guide’s points at the legal code it summarises; this page has no source document to point at yet). Print version — no document. Primary agency is supplied by hand (U6).',
 	editorStatus: 'needs-review',
 	sections: [
 		{
@@ -73,7 +73,7 @@ export const inspectionsAnnual = {
 		},
 		{
 			heading: 'More Healthy Housing resources',
-			karl: 'Report Content → Body block: use Heading 2 for this heading, followed by the bulleted list of internal links in rich text (Report has no Related panel in Karl; resolves D3 Row 14).',
+			karl: 'Report Content → Body rich text, internal links: Heading 2 for this heading, then the bulleted list of links (Report has no Related panel and no page-card block in Karl; resolves D3 Row 14). Same tagging as article11Guide, whose cards Karl also publishes as internal links.',
 			kind: 'body',
 			bullets: [
 				'[Health Code Article 11 in plain language](article11Guide)',

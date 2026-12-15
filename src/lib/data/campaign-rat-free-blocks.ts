@@ -84,8 +84,8 @@ export const ratFreeBlocks = {
 		},
 		{
 			heading: 'Related pages',
-			karl: 'Maps to the Related field (`related_links`). Campaign is not linked automatically from anything, so every route into this page has to be placed by hand — on the Agency page, a Topic, or an Information page.',
-			kind: 'body',
+			karl: "Maps to the Related field (`related_links`). Campaign is not linked automatically from anything, so every route into this page has to be placed by hand — on the Agency page, a Topic, or an Information page. Tagged `kind: 'placement'` with no `component` on 2026-12-13, the convention most Related sections in the corpus use and now the same on all three Campaigns (it was `kind: 'body'` here).",
+			kind: 'placement',
 			cardClass: 'title-only',
 			cards: [
 				{

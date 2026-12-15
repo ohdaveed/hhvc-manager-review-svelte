@@ -19,7 +19,8 @@ export const reduceMoisture = {
 			]
 		},
 		{
-			heading: 'Mold is a moisture problem',
+			heading: 'Why mold is a health risk',
+			fieldKey: 'mold-is-a-moisture-problem',
 			image: {
 				src: '/images/mockup/mold-above-light-switch.webp',
 				alt: 'Dark spots of mold spread across a damp wall above a light switch.',
@@ -33,7 +34,7 @@ export const reduceMoisture = {
 					license: 'Public domain'
 				}
 			},
-			karl: 'Maps to an "Information section" → Title and text block: Title = this heading, Text = the two paragraphs below; the EPA link in the second is a Link-tool External link, carried over on 2026-12-12 from the retiring resource collection ("Asthma Triggers: Gain Control"). Then an Information section → Image block right after it, holding the mold photo: it shows what "visible mold" on a wet wall looks like, which the paragraphs describe but do not picture. Upload the 1280×960 file (Information images need 700px+ wide, shown uncropped) with the alt text as written. It is a landscape crop of a portrait FEMA photo (Memphis, 2011), cropped so it does not run a full screen tall; the switch-plate markings are incidental text, which Karl allows. Public domain (US federal work) — no attribution required.',
+			karl: 'Maps to an "Information section" → Title and text block: Title = this heading, Text = the two paragraphs below. Headed "Mold is a moisture problem" until 2026-12-13 (consistency audit): the four pest guides now use one heading per job, "Why [pest] is a health risk" here; the fieldKey keeps the original ids. The EPA link in the second paragraph is a Link-tool External link, carried over on 2026-12-12 from the retiring resource collection ("Asthma Triggers: Gain Control"). Then an Information section → Image block right after it, holding the mold photo: it shows what "visible mold" on a wet wall looks like, which the paragraphs describe but do not picture. Upload the 1280×960 file (Information images need 700px+ wide, shown uncropped) with the alt text as written. It is a landscape crop of a portrait FEMA photo (Memphis, 2011), cropped so it does not run a full screen tall; the switch-plate markings are incidental text, which Karl allows. Public domain (US federal work) — no attribution required. Karl\'s Image block has no caption field; if HHVC wants the photo credited anyway, type it from the image\'s `credit` as one more line at the end of this block\'s Text, in the format the rat guide uses for its CC BY photo. The mockup draws that line once, as the credit under the photo.',
 			kind: 'body',
 			paragraphs: [
 				'Tiny mold spores are in every home. They only grow into visible mold when a surface stays wet. Stop the water, and you stop the mold.',
@@ -42,7 +43,7 @@ export const reduceMoisture = {
 		},
 		{
 			heading: 'Where the water comes from',
-			karl: 'Maps to a second Title and text block: Title = this heading, Text = the paragraph plus the bulleted list below. Responsibility split is SFDPH\'s own framing in "Mold Guidance for Tenants and Landlords".',
+			karl: 'Maps to a Title and text block: Title = this heading, Text = the paragraph plus the bulleted list below. Responsibility split is SFDPH\'s own framing in "Mold Guidance for Tenants and Landlords".',
 			kind: 'body',
 			paragraphs: ['Who fixes mold usually depends on where the water comes from.'],
 			bullets: [
@@ -59,7 +60,7 @@ export const reduceMoisture = {
 		{
 			heading: 'Let damp air out',
 			fieldKey: 'keep-your-home-dry-every-day',
-			karl: 'Maps to a third Title and text block: Title = this heading, Text = the paragraph plus the bulleted list below. Tips are condensed from SFDPH "Tips to Control Moisture and Prevent Mold". Split on 2026-11-26 from one 7-item list: SF.gov keeps a bulleted list to 3 to 5 items (A-to-Z, Bullets). Split into letting damp air out (this section) and keeping air moving. The fieldKey keeps this section\'s original ids.',
+			karl: 'Maps to a Title and text block: Title = this heading, Text = the paragraph plus the bulleted list below. Tips are condensed from SFDPH "Tips to Control Moisture and Prevent Mold". Split on 2026-11-26 from one 7-item list: SF.gov keeps a bulleted list to 3 to 5 items (A-to-Z, Bullets). Split into letting damp air out (this section) and keeping air moving. The fieldKey keeps this section\'s original ids.',
 			kind: 'body',
 			paragraphs: [
 				'Fresh, moving air is your best tool against mold. These steps cost little or nothing.'
@@ -83,7 +84,7 @@ export const reduceMoisture = {
 		},
 		{
 			heading: 'Check your humidity',
-			karl: 'Maps to a fourth Title and text block: Title = this heading, Text = the two paragraphs below.',
+			karl: 'Maps to a Title and text block: Title = this heading, Text = the two paragraphs below.',
 			kind: 'body',
 			paragraphs: [
 				'A small gauge called a hygrometer measures how damp the air is. You can buy one for about $15 to $25.',
@@ -92,7 +93,7 @@ export const reduceMoisture = {
 		},
 		{
 			heading: 'Clean small areas of mold',
-			karl: 'Maps to a fifth Title and text block: Title = this heading, Text = the paragraph plus the bulleted list below.',
+			karl: 'Maps to a Title and text block: Title = this heading, Text = the paragraph plus the bulleted list below.',
 			kind: 'body',
 			paragraphs: ['You can clean small spots of mold yourself.'],
 			bullets: [
@@ -102,12 +103,11 @@ export const reduceMoisture = {
 			]
 		},
 		{
-			heading: 'When to report mold to the City',
-			karl: 'Maps to a sixth Title and text block: Title = this heading, Text = the paragraph plus the bulleted list below. Report route is moldReport, the dedicated mold report page.',
+			heading: 'Tell your landlord and report it',
+			fieldKey: 'when-to-report-mold-to-the-city',
+			karl: 'Maps to a Title and text block: Title = this heading, Text = the paragraph plus the bulleted list below. Report route is moldReport, the dedicated mold report page. Headed "When to report mold to the City" until 2026-12-13 (consistency audit), when it took the heading of the one closing handoff section the four pest guides share; the fieldKey keeps the original ids. The same day the paragraph\'s second sentence moved word for word into the report bullet, so the report link is a bullet ending in an inline link, the style the four guides share.',
 			kind: 'body',
-			paragraphs: [
-				'Tell your landlord first, in writing. If your landlord does not fix a leak or a mold problem, you can report it.'
-			],
+			paragraphs: ['Tell your landlord first, in writing.'],
 			bullets: [
 				{
 					text: '**The City can act** when mold covers at least 10 square feet of walls or ceilings. The owner must then clean it and paint with mold-resistant paint.',
@@ -116,16 +116,18 @@ export const reduceMoisture = {
 						'The 10 sq ft action threshold is from internal SFDPH program guidance (2026-07-02-mold-moisture-guidance.md), not a cited Health Code section. Confirm HHVC wants this number published.'
 				},
 				'**The City cannot help** with mold on personal items like furniture or clothing.',
-				'[Report mold](moldReport)',
+				'**If your landlord does not fix a leak or a mold problem, you can report it.** [Report mold](moldReport)',
 				'[Health Code Article 11 in plain language](article11Guide)'
 			]
 		},
 		{
-			heading: 'Learn more',
-			karl: 'Maps to a seventh Title and text block: Title = this heading, Text = the paragraph plus the bulleted list below. Each bullet carries a Link-tool External link folded into this block\'s rich text — the verified Information schema has no external-URL card. UC ANR has no indoor-mold guide, so the mold link is EPA; the two UC IPM links cover damp-home pests. The video joined on 2026-12-12 from the retiring resource collection, which titles it "Dealing with mold"; on YouTube it is "Make a healthy home for your child: It\'s possible" (Children\'s EHP SFDPH, 2016, 2:23; transcript checked: airing out 5 minutes a day, asking the landlord to fix leaks and the fan, weekly cleaning). Its Spanish and Chinese versions are on Guides in other languages.',
+			heading: 'Learn more about mold',
+			fieldKey: 'learn-more',
+			karl: 'Maps to a Title and text block: Title = this heading, Text = the two paragraphs plus the bulleted list below. Each link is a Link-tool External link folded into this block\'s rich text — the verified Information schema has no external-URL card. Headed "Learn more" until 2026-12-13 (consistency audit), when it took the "Learn more about [pest]" heading the other three pest guides use; the fieldKey keeps the original ids. The same day the UC IPM Spanish-resources link joined as a paragraph of its own, word for word as on the rat and bed bug guides (the cockroach guide keeps it in its list of 5), so this list stays at 5. UC ANR has no indoor-mold guide, so the mold link is EPA; the two UC IPM links cover damp-home pests. The video joined on 2026-12-12 from the retiring resource collection, which titles it "Dealing with mold"; on YouTube it is "Make a healthy home for your child: It\'s possible" (Children\'s EHP SFDPH, 2016, 2:23; transcript checked: airing out 5 minutes a day, asking the landlord to fix leaks and the fan, weekly cleaning). Its Spanish and Chinese versions are on Guides in other languages.',
 			kind: 'placement',
 			paragraphs: [
-				'Damp homes also attract pests that need water to survive. These guides explain how to spot and prevent them.'
+				'Damp homes also attract pests that need water to survive. These guides explain how to spot and prevent them.',
+				'[UC IPM: Recursos en español](https://ipm.ucanr.edu/IPMPROJECT/recursos-espanol.html). Guías sobre plagas en español.'
 			],
 			bullets: [
 				'[Video: Keep mold out of your home](https://www.youtube.com/watch?v=7A56JwN4cao). In this 2-minute SFDPH video, a parent shows how airing out rooms and fixing leaks stops mold.',

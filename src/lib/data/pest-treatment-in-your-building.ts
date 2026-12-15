@@ -3,7 +3,7 @@ export const pestTreatmentInfo = {
 	type: 'Information',
 	title: 'What to expect when your building is treated for pests',
 	summary:
-		'Learn what tenants and owners each need to do before, during, and after a pest control visit so treatment works.',
+		'Learn what tenants and owners need to do before, during, and after a pest control visit so treatment works.',
 	reading: 'Grade 4–6',
 	editorStatus: 'needs-review',
 	editorNote:
@@ -29,7 +29,7 @@ export const pestTreatmentInfo = {
 		},
 		{
 			heading: 'What owners and managers must do',
-			karl: 'Maps to a second Title and text block: Title = this heading, Text = the bulleted list below. Paraphrases the Residential Building Owner/Operator Guidelines for Vector Control, items 2, 3, and 5.',
+			karl: 'Maps to a Title and text block: Title = this heading, Text = the bulleted list below. Paraphrases the Residential Building Owner/Operator Guidelines for Vector Control, items 2, 3, and 5.',
 			kind: 'body',
 			bullets: [
 				{
@@ -45,7 +45,7 @@ export const pestTreatmentInfo = {
 		},
 		{
 			heading: 'What tenants need to do',
-			karl: 'Maps to a third Title and text block: Title = this heading, Text = the bulleted list below. Grant-entry and checklist duties paraphrase SFDPH bed bug tenant guidelines (Tenant 3.1); housekeeping duty is Owner/Operator Guidelines item 7.',
+			karl: 'Maps to a Title and text block: Title = this heading, Text = the bulleted list below. Grant-entry and checklist duties paraphrase SFDPH bed bug tenant guidelines (Tenant 3.1); housekeeping duty is Owner/Operator Guidelines item 7.',
 			kind: 'body',
 			bullets: [
 				'**Let the pest control company in** after you get notice of the visit.',
@@ -57,21 +57,23 @@ export const pestTreatmentInfo = {
 		},
 		{
 			heading: 'Before the visit',
-			karl: 'Maps to a fourth Title and text block: Title = this heading, Text = the paragraph plus the bulleted list below. The treatment-plan bullet is from the SF Environment / Pestec, Guidelines for IPM in San Francisco Multi-Family Housing Communities (2013; local copy docs/source/hhvc-policy/2026-07-07-pestec-ipm-multifamily-housing.pdf), Appendix I.',
+			karl: 'Maps to a Title and text block: Title = this heading, Text = the two paragraphs plus the bulleted list below. The treatment-plan bullet is from the SF Environment / Pestec, Guidelines for IPM in San Francisco Multi-Family Housing Communities (2013; local copy docs/source/hhvc-policy/2026-07-07-pestec-ipm-multifamily-housing.pdf), Appendix I. On 2026-12-13 (consistency audit) the bed bug pointer left the list for a paragraph of its own, keeping its words and link, placed first so the checklist sentence still leads into the list. That leaves a list of 5 (SF.gov keeps a bulleted list to 3 to 5 items), as the cockroach guide did with its video.',
 			kind: 'body',
-			paragraphs: ['Your checklist comes first. These steps are common for most treatments.'],
+			paragraphs: [
+				'For bed bugs, there are extra laundry and bagging steps. [Bed bugs: prevent them, find them, and get ready for treatment](bedBugsInfo)',
+				'Your checklist comes first. These steps are common for most treatments.'
+			],
 			bullets: [
 				'**Clear the floor along walls** and under sinks so the technician can reach cracks and corners.',
 				'**Put food and dishes away** in sealed containers or the fridge.',
 				'**Plan for children and pets.** Ask if anyone needs to leave, and for how long.',
 				'**Ask what product will be used** if the notice does not say, especially if anyone at home is pregnant, under two, or has asthma.',
-				'**For bed bugs, there are extra laundry and bagging steps.** [Bed bugs: prevent them, find them, and get ready for treatment](bedBugsInfo)',
 				'**Ask for the treatment plan.** The pest control company should give you a plan that lists its methods and products. It should also say what the landlord and tenants need to do.'
 			]
 		},
 		{
 			heading: 'During and after the visit',
-			karl: 'Maps to a fifth Title and text block: Title = this heading, Text = the paragraph plus the bulleted list below. The Caution label rule is from SF Environment\'s 2024 "Pest management in your home" handout. The Callout below is its own Callout stream item. The "Caution" bullet joined the own-sprays bullet on 2026-11-26, leaving a list of 5: they are one piece of advice. The label rule is one sentence so the bullet stays within SF.gov\'s 3.',
+			karl: 'Maps to a Title and text block: Title = this heading, Text = the paragraph plus the bulleted list below. The Caution label rule is from SF Environment\'s 2024 "Pest management in your home" handout. The Callout below is its own Callout stream item. The "Caution" bullet joined the own-sprays bullet on 2026-11-26, leaving a list of 5: they are one piece of advice. The label rule is one sentence so the bullet stays within SF.gov\'s 3.',
 			kind: 'body',
 			paragraphs: [
 				'Most treatments need more than one visit. Pests that were missed or hatched later may still show up for a few weeks.'
@@ -84,13 +86,12 @@ export const pestTreatmentInfo = {
 			],
 			callout: {
 				karl: 'Maps to its own Callout stream item (a sibling of the Title and text item above). Single rich text field only, no separate title field — this callout has none, so no mismatch.',
-				variant: 'warning',
 				text: 'If you think someone was exposed to a pesticide, call Poison Control at 1-800-222-1222. Call 911 for an emergency.'
 			}
 		},
 		{
 			heading: 'If treatment is not working',
-			karl: 'Maps to a sixth Title and text block: Title = this heading, Text = the paragraph plus the bulleted list below.',
+			karl: 'Maps to a Title and text block: Title = this heading, Text = the paragraph plus the bulleted list below.',
 			kind: 'body',
 			paragraphs: [
 				'Tell your landlord in writing that pests are still there. If the problem continues and is not being fixed, you can report it to the City.'
@@ -103,7 +104,7 @@ export const pestTreatmentInfo = {
 		},
 		{
 			heading: 'Learn more about pest control',
-			karl: "Maps to a seventh Title and text block: Title = this heading, Text = the paragraph plus the bulleted list below. Each bullet carries a Link-tool External link folded into this block's rich text — the verified Information schema has no external-URL card, so links are kept inline rather than as cards.",
+			karl: "Maps to a Title and text block: Title = this heading, Text = the paragraph plus the bulleted list below. Each bullet carries a Link-tool External link folded into this block's rich text — the verified Information schema has no external-URL card, so links are kept inline rather than as cards.",
 			kind: 'placement',
 			paragraphs: [
 				'These guides come from the University of California Statewide Integrated Pest Management Program (UC IPM), the California Structural Pest Control Board, and SF Environment.'

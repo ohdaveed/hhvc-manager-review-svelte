@@ -20,9 +20,11 @@ const RULES = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
 const PILOTS = [
 	{
 		slug: 'report-rats-or-mice',
-		// 3 sections since the Health Code section folded into What to know (2026-11-26).
-		summary: '3 sections go into Karl.',
-		sections: { placed: 4, unconfirmed: 0, unplaced: 0 }
+		// 3 sections since the Health Code section folded into What to know
+		// (2026-11-26); 4 since "Other ways to report" became an accordion
+		// (2026-12-13).
+		summary: '4 sections go into Karl.',
+		sections: { placed: 5, unconfirmed: 0, unplaced: 0 }
 	},
 	{
 		slug: 'what-happens-after-you-report-housing-pest-problem',
@@ -50,10 +52,12 @@ const PILOTS = [
 		slug: 'topics--healthy-housing-conditions',
 		// 8 sections since the Topic merge folded both hubs in (2026-11-25), plus
 		// the prevention Resources block for the ported education pages; 10 since
-		// Programs and workshops split out of Learn more (2026-11-26).
-		summary: '10 sections go into Karl. 1 detail is unconfirmed.',
+		// Programs and workshops split out of Learn more (2026-11-26); 13 since
+		// Services kept only Transaction and Step by step pages and "Guides and
+		// forms" split in three (2026-12-13).
+		summary: '13 sections go into Karl. 1 detail is unconfirmed.',
 		caveat: 'Only SF.gov Digital Services can create a new Topic page.',
-		sections: { placed: 10, unplaced: 0 }
+		sections: { placed: 13, unplaced: 0 }
 	},
 	{
 		// Rollout step 3: Campaign. About PLACEHOLDER text needs a fix (the
@@ -64,9 +68,10 @@ const PILOTS = [
 		sections: { placed: 6, unplaced: 0 }
 	},
 	{
-		// Two callouts Karl has no Campaign component for; Contact us unconfirmed.
+		// Contact us unconfirmed. The two callouts Karl has no Campaign
+		// component for moved into the Spotlight and Accordion text (2026-12-13).
 		slug: 'integrated-pest-management-education',
-		summary: '7 sections go into Karl. 2 details need a fix, 1 detail is unconfirmed.',
+		summary: '7 sections go into Karl. 1 detail is unconfirmed.',
 		sections: { placed: 7 }
 	},
 	{
@@ -79,10 +84,11 @@ const PILOTS = [
 	},
 	{
 		// Rollout step 5: Agency. Four Subsection intro paragraphs have no field
-		// (U20); the sections themselves place.
+		// (U20); the sections themselves place. 7 since the Public records
+		// section filled its required panel (2026-12-13).
 		slug: 'departments--healthy-housing-and-vector-control',
-		summary: '6 sections go into Karl.',
-		sections: { placed: 6 }
+		summary: '7 sections go into Karl.',
+		sections: { placed: 7 }
 	},
 	{
 		// Rollout step 6: Location. Every mapping is inferred (U26); the address

@@ -21,7 +21,7 @@ export const pigeonReport = {
 		thingsToKnow: [
 			{
 				label: 'Who we contact',
-				text: 'We contact the property owner. Health Code Article 11 also lets us act against a manager, or whoever created the problem.'
+				text: 'We contact the property owner. Health Code Article 11 also lets us act against a manager, or whoever created the problem. It may take us a few weekdays to get back to you.'
 			},
 			{
 				label: 'Bird mites',
@@ -32,9 +32,17 @@ export const pigeonReport = {
 	sections: [
 		{
 			heading: 'What to do',
-			karl: 'Karl: what_to_do StreamField. Each step below = one Section block (section_title + section_specifics). The 311 action comes first.',
+			karl: 'Karl: what_to_do StreamField. Each step below = one Section block (section_title + section_specifics). Step order is the one all 9 report pages share (2026-12-13): any step this condition needs first, then "Gather your details", then "Start your report" with the 311 button last. Here that first step is If someone is feeding pigeons: it tells the reader what to put in the report, so it moved ahead of the 311 button on 2026-12-13.',
 			kind: 'body',
 			steps: [
+				{
+					title: 'If someone is feeding pigeons',
+					text: [
+						'Tell us where and when the feeding happens. The person feeding them may be a neighbor, not the property owner.',
+						'PLACEHOLDER: what HHVC does when the person feeding pigeons is not the property owner.'
+					],
+					karl: 'what_to_do -> Section. Section title: "If someone is feeding pigeons". Section specifics: one Text block. Decided: say what HHVC does in the feeding case. The answer is still open, so it reads PLACEHOLDER (C3). Moved from after Start your report to the first step on 2026-12-13, because it says what to include in the report.'
+				},
 				{
 					title: 'Gather your details',
 					text: [
@@ -60,41 +68,34 @@ export const pigeonReport = {
 						'Use 311 to report pigeon droppings, nesting, roosting, or feeding to the City. The [Health Code](https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_health/0-0-0-1890) does not allow pigeons to nest or roost on a property in ways that create a health hazard.'
 					],
 					button: 'Report through 311',
-					after: [
-						'**Other ways to report**',
-						'**Call 311 to make a report**',
-						'415-701-2311 if you are outside of San Francisco',
-						'TDD/TTY 711 if you are deaf, hard of hearing, or have a speech disability',
-						'**Use our Mobile App**',
-						'Download our mobile app to report a problem and track your request. Available on Android or iOS.',
-						'[Learn more about the SF311 mobile app](https://www.sf.gov/sf311-mobile-app)'
-					],
-					karl: 'what_to_do -> Section. Section title: "Start your report". Section specifics: Text block (this paragraph) + Button link block ("Report through 311") + Text block ("Other ways to report", the `after` lines). The one-line SRO note every report page carried was removed on 2026-11-26 (owner). The Article 11 line was folded in on 2026-11-26 from the retired "What the Health Code requires" custom section (HHVC content standards Ch. 8.7.1-8.7.2), and the who-can-report line was dropped: What happens after you report owns it.'
-				},
-				{
-					title: 'If someone is feeding pigeons',
-					text: [
-						'Tell us where and when the feeding happens. The person feeding them may be a neighbor, not the property owner.',
-						'PLACEHOLDER: what HHVC does when the person feeding pigeons is not the property owner.'
-					],
-					karl: 'what_to_do -> Section. Section title: "If someone is feeding pigeons". Section specifics: one Text block. Decided: say what HHVC does in the feeding case. The answer is still open, so it reads PLACEHOLDER (C3).'
+					buttonUrl: 'https://www.sf.gov/topics--311-online-services',
+					karl: 'what_to_do -> Section. Section title: "Start your report". Section specifics: Text block (this paragraph) + Button link block ("Report through 311", SF.gov page: the 311 online services page, https://www.sf.gov/topics--311-online-services, the same destination as the "View 311 online services" button on the live sf.gov/report-health-nuisance-or-hazards page; it is not in this corpus, so it is written as its URL). The 311 phone lines are not repeated in this step: the Contact us block carries them, and "Other ways to report" is an accordion in Special cases (2026-12-13). The one-line SRO note every report page carried was removed on 2026-11-26 (owner). The Article 11 line was folded in on 2026-11-26 from the retired "What the Health Code requires" custom section (HHVC content standards Ch. 8.7.1-8.7.2), and the who-can-report line was dropped: What happens after you report owns it.'
 				}
 			]
 		},
 		{
 			heading: 'While you wait: tips to help with the problem',
-			karl: 'Maps to supporting_information (Accordions), collapsed by default as the real accordion renders. Contents: one Text block (lead paragraph + tips). Cut on 2026-11-26 (page review, as on Report rats or mice) to the tips a resident can act on now. No external links: UC IPM no longer publishes a pigeon Pest Note.',
+			karl: 'Maps to supporting_information (Accordions), collapsed by default as the real accordion renders. Contents: one Text block (tips). The response-time lead paragraph moved to the first Things to know item on 2026-12-13, because every reader needs it and a collapsed accordion hides it. Cut on 2026-11-26 (page review, as on Report rats or mice) to the tips a resident can act on now. No external links: UC IPM no longer publishes a pigeon Pest Note.',
 			kind: 'body',
 			component: 'supporting',
-			paragraphs: ['It may take us a few weekdays to get back to you.'],
 			bullets: [
 				'**Do not feed pigeons:** Feeding attracts droppings, roosting, and other pests.',
 				'**Clean up droppings safely:** Wet down droppings with a disinfectant and wear gloves. Never dry-sweep them.'
 			]
 		},
 		{
+			heading: 'Other ways to report',
+			karl: 'Maps to supporting_information (Accordions), which Karl heads "Special cases" by default (special_cases left blank). That is where live sf.gov 311 report pages put "Other ways to report" (checked 2026-12-13 on sf.gov/report-health-nuisance-or-hazards). Contents: one Text block (the mobile app lines, with the Android and iOS store links the live page uses; the bold "Use our Mobile App" label was dropped because the accordion heading already names the block, and three one-line paragraphs read as a list). Moved here on 2026-12-13 from the `after` lines of the step with the 311 button; the "Call 311 to make a report" lines were dropped rather than moved, because the Contact us block already carries all three phone lines.',
+			kind: 'body',
+			component: 'supporting',
+			paragraphs: [
+				'Download our mobile app to report a problem and track your request. Available on [Android](https://play.google.com/store/apps/details?id=org.sfgov.sf311) or [iOS](https://apps.apple.com/us/app/sf311/id666635420).',
+				'[Learn more about the SF311 mobile app](https://www.sf.gov/sf311-mobile-app)'
+			]
+		},
+		{
 			heading: 'Related pages',
-			karl: 'Maps to the related panel: repeatable field "Page *" with a "Choose a page" button. 4 cards below = 4 related "Page" entries. All internal SF.gov pages — Karl Related is a page chooser and cannot hold external links.',
+			karl: 'Maps to the related panel: repeatable field "Page *" with a "Choose a page" button. 4 cards below = 4 related "Page" entries, in the order all 9 report pages share (2026-12-13): What happens after you report, Tenant rights, What HHVC can inspect, then the sibling report. All internal SF.gov pages — Karl Related is a page chooser and cannot hold external links.',
 			kind: 'placement',
 			cardClass: 'title-only',
 			cards: [
@@ -103,16 +104,16 @@ export const pigeonReport = {
 					target: 'afterReport'
 				},
 				{
-					title: 'Report animal waste on a property',
-					target: 'animalWasteReport'
-				},
-				{
 					title: 'Tenant rights when reporting housing conditions',
 					target: 'tenantRights'
 				},
 				{
 					title: 'Learn what Healthy Housing and Vector Control can inspect',
 					target: 'scopeInfo'
+				},
+				{
+					title: 'Report animal waste on a property',
+					target: 'animalWasteReport'
 				}
 			]
 		}

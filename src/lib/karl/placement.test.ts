@@ -316,11 +316,13 @@ describe('the page object the app renders', () => {
 
 describe('outline summary', () => {
 	it('counts sections and things that will not carry over, not strings', () => {
+		// 5, not 4, since "Other ways to report" became an accordion (2026-12-13).
 		expect(outlineSummary(gap('rodentsReport'))).toBe(
-			'4 sections: 3 go into Karl, 1 unconfirmed. 1 thing won’t carry over to Karl.'
+			'5 sections: 4 go into Karl, 1 unconfirmed. 1 thing won’t carry over to Karl.'
 		);
-		// 3, not 4, since the Health Code section folded into What to know (2026-11-26).
-		expect(outlineSummary(of('rodentsReport'))).toBe('3 sections go into Karl.');
+		// 3 once the Health Code section folded into What to know (2026-11-26);
+		// 4 since "Other ways to report" became an accordion (2026-12-13).
+		expect(outlineSummary(of('rodentsReport'))).toBe('4 sections go into Karl.');
 		// 8: "If a problem is found" split into three (2026-11-26), then "If a deadline is missed" moved to the owner page.
 		expect(outlineSummary(gap('afterReport'))).toBe(
 			'8 sections go into Karl. 1 thing won’t carry over to Karl.'
@@ -508,9 +510,11 @@ describe('Topic', () => {
 
 	it('names the stream and the block, never the stream alone', () => {
 		expect([...p.sections.values()].map((s) => s.label)).toEqual([
-			// Five Services and four Resources blocks: two since the Topic merge
-			// (2026-11-25), plus the prevention block for the ported education pages,
-			// plus Programs and workshops, split out of Learn more (2026-11-26).
+			// Five Services and seven Resources blocks. On 2026-12-13 Services kept
+			// only Transaction and Step by step pages (Help Center: Topic Services),
+			// the rest moving to a new "More for owners and tenants" Resources
+			// block, and "Guides and forms" split in three. Numbered in page order
+			// even past ten sections.
 			'Child topics · Spotlight block',
 			'Child topics · Services block 1',
 			'Child topics · Services block 2',
@@ -520,7 +524,10 @@ describe('Topic', () => {
 			'Child topics · Resources block 1',
 			'Child topics · Resources block 2',
 			'Child topics · Resources block 3',
-			'Child topics · Resources block 4'
+			'Child topics · Resources block 4',
+			'Child topics · Resources block 5',
+			'Child topics · Resources block 6',
+			'Child topics · Resources block 7'
 		]);
 	});
 
@@ -568,7 +575,19 @@ describe('Topic', () => {
 
 describe('Campaign', () => {
 	it('says a callout needs a fix: Karl has no callout on a Campaign page', () => {
-		const f = of('mosquitoWorkshop').fields.get(
+		// The corpus Campaigns have carried no callout since 2026-12-13 (their
+		// text moved into the Spotlight or Accordion), so the check runs against
+		// the workshop with one put back.
+		const real = page('mosquitoWorkshop') as unknown as { sections: { heading?: string }[] };
+		const overlay = {
+			...real,
+			sections: real.sections.map((s) =>
+				s.heading === 'Bring mosquito science to your students'
+					? { ...s, callout: { text: 'This is a free City service.' } }
+					: s
+			)
+		};
+		const f = placementsFor(overlay as never, null, pagesByKey).fields.get(
 			'sections.bring-mosquito-science-to-your-students.callout.text'
 		);
 		expect(f?.status).toBe('needs-fix');
@@ -647,11 +666,13 @@ describe('Campaign', () => {
 	});
 
 	it('counts findings inside placed sections in the summary', () => {
+		// The two Campaigns' callout findings went on 2026-12-13, when their
+		// callout text moved into the Spotlight or Accordion it belonged to.
 		expect(outlineSummary(gap('mosquitoWorkshop'))).toBe(
-			'7 sections go into Karl. 2 details need a fix. 1 thing won’t carry over to Karl.'
+			'7 sections go into Karl. 1 detail is unconfirmed. 1 thing won’t carry over to Karl.'
 		);
 		expect(outlineSummary(gap('ipmEducation'))).toBe(
-			'7 sections go into Karl. 2 details need a fix, 1 detail is unconfirmed. 1 thing won’t carry over to Karl.'
+			'7 sections go into Karl. 1 detail is unconfirmed. 1 thing won’t carry over to Karl.'
 		);
 		expect(outlineSummary(gap('ratFreeBlocks'))).toBe(
 			'5 sections go into Karl. 1 detail needs a fix. 2 things won’t carry over to Karl.'
@@ -749,10 +770,12 @@ describe('Agency', () => {
 		expect(titles.map((x) => x.values.map((v) => v.value))).toEqual([['Services'], ['Resources']]);
 	});
 
-	it('flags the required, empty Public records panel', () => {
+	it('fills the required Public records panel from its tagged section', () => {
+		// Empty until 2026-12-13, when the Agency gained a `public-records`
+		// section that maps here.
 		expect(p.panels.find((x) => x.rawName === 'public_records')).toMatchObject({
 			required: true,
-			filled: false
+			filled: true
 		});
 	});
 
@@ -882,8 +905,23 @@ describe('component checks the placements took over', () => {
 		);
 	});
 
-	it('resource tiles on an Information page need a fix (ownerGuidance)', () => {
-		const p = of('ownerGuidance');
+	it('resource tiles on an Information page need a fix', () => {
+		// ownerGuidance's tiles became inline links on 2026-12-13, so the check
+		// runs against a page that still has them.
+		const p = at({
+			type: 'Information',
+			title: 'T',
+			sections: [
+				{
+					heading: 'Primary source: UC IPM guide for property managers',
+					component: 'resources',
+					kind: 'placement',
+					cardClass: 'authored',
+					paragraphs: ['p'],
+					cards: [{ title: 'UC IPM', text: 't', url: 'https://ipm.ucanr.edu/' }]
+				}
+			]
+		});
 		const s = p.sections.get('primary-source-uc-ipm-guide-for-property-managers');
 		expect(s?.status).toBe('needs-fix');
 		expect(s?.reasons).toContain(
@@ -915,8 +953,13 @@ describe('Blueprint handoff enrichment', () => {
 		expect(agency.filled).toBe(false);
 		expect(agency.flag?.severity).toBe('blocking');
 
-		const fee = of('payFee');
-		const cost = fee.panels.find((x) => x.rawName === 'cost')!;
+		// No corpus page has an advisory flag since 2026-12-13 (the fee page's
+		// Cost description was cut to fit), so the long one is put back on a copy.
+		const real = page('payFee') as unknown as { whatToKnow: Record<string, unknown> };
+		const long = { ...real, whatToKnow: { ...real.whatToKnow, cost: 'x '.repeat(70).trim() } };
+		const cost = placementsFor(long as never, null, pagesByKey).panels.find(
+			(x) => x.rawName === 'cost'
+		)!;
 		expect(cost.filled).toBe(true);
 		expect(cost.flag?.severity).toBe('advisory');
 	});
@@ -928,5 +971,49 @@ describe('Blueprint handoff enrichment', () => {
 
 		const g = gap('afterReport');
 		expect(Array.isArray(g.flags)).toBe(true);
+	});
+});
+
+describe('a required panel the page has nothing for', () => {
+	it('marks the Agency’s empty Public records panel as needing a fix', () => {
+		// The corpus Agency fills it since 2026-12-13; drop that section to test
+		// the empty case.
+		const real = page('hhvcAgency') as unknown as { sections: { component?: string }[] };
+		const empty = {
+			...real,
+			sections: real.sections.filter((s) => s.component !== 'public-records')
+		};
+		const p = placementsFor(empty as never, null, pagesByKey);
+		const panel = p.panels.find((x) => x.rawName === 'public_records');
+		expect(panel).toMatchObject({ required: true, filled: false, status: 'needs-fix' });
+		expect(panel?.reasons.join(' ')).toMatch(/requires this panel/);
+	});
+
+	it('leaves Primary agency alone: it is chosen by hand on every page (U6)', () => {
+		const p = of('hhvcAgency');
+		expect(p.panels.find((x) => x.rawName === 'primary_agency')?.status).not.toBe('needs-fix');
+		const info = of('tenantRights');
+		expect(info.panels.find((x) => x.rawName === 'primary_agency')?.status).toBe('placed');
+	});
+});
+
+describe('Step by step Intro', () => {
+	it('labels the Intro as one rich-text field, with no Title', () => {
+		const p = placementsFor(
+			{
+				type: 'Step by step',
+				title: 'Steps',
+				slug: 'sf.gov/steps',
+				summary: 'Steps.',
+				sections: [
+					{ heading: 'Who this is for', component: 'intro', paragraphs: ['Follow one report.'] }
+				]
+			} as never,
+			null,
+			pagesByKey
+		);
+		const labels = [...p.fields.values()].filter((f) => f.rawName === 'intro').map((f) => f.label);
+		expect(labels).not.toContain('Intro · Title');
+		expect(labels).toContain('Intro');
 	});
 });

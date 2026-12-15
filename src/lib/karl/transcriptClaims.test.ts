@@ -43,7 +43,10 @@ describe('transcript claims', () => {
 			'sections.0.steps.1.button': 'what_to_do',
 			'sections.0.steps.0.callout.text': 'what_to_do',
 			'sections.1.heading': 'supporting_information',
-			'sections.2.cards': 'related',
+			// "Other ways to report" (2026-12-13) is a second accordion, so
+			// Related moved from sections.2 to sections.3.
+			'sections.2.heading': 'supporting_information',
+			'sections.3.cards': 'related',
 			partnerAgencies: 'partner_agencies'
 		});
 	});

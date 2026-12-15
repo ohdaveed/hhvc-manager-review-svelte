@@ -9,36 +9,28 @@ export const publicRecords = {
 	editorNote:
 		'SF.gov landing page for the citywide public records service (NextRequest). Primary CTA is external. Verify whether HHVC needs a program-specific intro or routes entirely to the citywide portal.',
 	whatToKnow: {
+		// Karl: Cost radio "Free" with no Cost description; 'Free' is the
+		// mockup's rendering of that radio (the data has no radio field).
 		cost: 'Free',
 		// Reorganized into named subsections (Karl's own "no more than 2, if you
 		// can" guidance) to match how real sf.gov Things to know entries render
-		// — each with its own H3, not one joined bullet list.
+		// — each with its own H3, not one joined bullet list. 2026-12-13: the
+		// "Before you request records" section (its note said things_to_know,
+		// the transcript sent it to custom_section after What to do) is folded
+		// in as the second entry, replacing "Leaving SF.gov", which repeated the
+		// step's own "You will leave SF.gov".
 		thingsToKnow: [
 			{
 				label: 'Check the lookup tools first',
 				text: 'Many complaint and inspection records are already in the online lookup tools. Check there first.'
 			},
 			{
-				label: 'Leaving SF.gov',
-				text: 'You make requests through the citywide San Francisco NextRequest portal. You will leave SF.gov.'
+				label: 'Before you request records',
+				text: 'Make a request for certified copies, more records, or records the lookup tools do not have. Give the address or complaint number, the dates, and the records you need.'
 			}
 		]
 	},
 	sections: [
-		{
-			heading: 'Before you request records',
-			karl: 'Best real-schema fit: a things_to_know entry (Title = this heading, Text = the two paragraphs plus the bulleted list below). THINGS TO KNOW COUNT — OPTION (a), CHOSEN DELIBERATELY 2026-08-31: with this section the page carries 3 things_to_know entries, one past the Karl Help Center guidance of two. That is a decision, not an oversight. things_to_know has no schema maximum, so the page builds and publishes. The alternative was custom_section, which is uncapped and holds the same title_and_text block — it was built that way and reverted, because custom_section renders AFTER what_to_do while things_to_know renders BEFORE it, and this section is a scope explainer that has to reach the reader before the action, not after it. Reading order was judged worth the one-item overage. To revisit: move this to custom_section and accept it sitting below the action, or fold it into one of the two What-to-know entries.',
-			kind: 'body',
-			paragraphs: [
-				'Many complaint and inspection records are already available through the online lookup tools.',
-				'Use a formal public records request for certified copies or a broader record set. It also covers records the public lookup tools do not have.'
-			],
-			bullets: [
-				'Property address or complaint number',
-				'Date range for the records you need',
-				'A clear description of the records you are requesting'
-			]
-		},
 		{
 			heading: 'What to do',
 			fieldKey: 'submit-your-request',
