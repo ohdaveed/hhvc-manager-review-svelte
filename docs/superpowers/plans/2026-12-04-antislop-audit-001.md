@@ -1,5 +1,7 @@
 # Antislop Audit 001 Implementation Plan
 
+**Status:** complete. All 16 findings were fixed in #379 (`1b9922c`); boxes ticked 2026-12-15.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Resolve all 16 findings from `anti-slop/audit-001-2026-12-04.md` on branch `fix/antislop-audit-001` while keeping all repo ratchets, unit tests, and Playwright e2e gates green.
@@ -57,7 +59,7 @@
 - Consumes: none.
 - Produces: user-facing button label `'Not saved. Retry'` in `NoteSection.svelte` and unplaced button subject format `` `“${heading}”: its button` `` in `src/lib/karl/placement.ts`.
 
-- [ ] **Step 1: Write the failing copy hygiene test (`tests/antislopCopy.spec.ts`)**
+- [x] **Step 1: Write the failing copy hygiene test (`tests/antislopCopy.spec.ts`)**
 
 ```ts
 import fs from 'node:fs';
@@ -109,12 +111,12 @@ describe('antislop copy hygiene (R-02, R-15)', () => {
 });
 ```
 
-- [ ] **Step 2: Run test to verify it fails**
+- [x] **Step 2: Run test to verify it fails**
 
 Run: `bun run test:unit -- --run tests/antislopCopy.spec.ts`
 Expected: FAIL on em dashes in `src/routes/login/+page.svelte` (and the remaining 14 files) and `"Learn more"` in `src/routes/sfgov-components/+page.svelte`.
 
-- [ ] **Step 3: Apply exact Slice 1 copy replacements and update pinned assertions**
+- [x] **Step 3: Apply exact Slice 1 copy replacements and update pinned assertions**
 
 Apply the exact replacements specified in `docs/superpowers/specs/2026-12-04-antislop-audit-001-design.md` (Slice 1) across all 15 source files (`login/+page.svelte`, `AllPagesList.svelte`, `DecisionFooter.svelte`, `NoteSection.svelte`, `FieldsPanel.svelte`, `WhatToKnow.svelte`, `BlueprintGaps.svelte`, `BlueprintSlotCard.svelte`, `BlueprintView.svelte`, `SiteMapView.svelte`, `handoff.ts`, `placement.ts`, `sfgov-components/+page.svelte`, `SpecimenChrome.svelte`, `SpecimenContent.svelte`). In `placement.ts:361`, keep the regex character class `[—-]` inside the code comment or replace the comment-stripped regex check with `\u2014` (`/^U\d+\s*[\u2014-]\s*/`) if needed so the literal character only strips legacy data strings without triggering R-02 string checks.
 
@@ -123,7 +125,7 @@ Update pinned assertions in:
 - `tests/reviewPanel.test.ts` lines 94, 99, 101: change `'Not saved — retry'` to `'Not saved. Retry'`.
 - `src/lib/karl/placement.test.ts` line 87: change `'“What the Health Code requires” — its button'` to `'“What the Health Code requires”: its button'`.
 
-- [ ] **Step 4: Run unit tests and Prettier on touched files**
+- [x] **Step 4: Run unit tests and Prettier on touched files**
 
 Run: `bun run test:unit -- --run`
 Expected: PASS across the full Vitest suite.
@@ -131,7 +133,7 @@ Expected: PASS across the full Vitest suite.
 Run Prettier on all modified/created files in Task 1:
 `bunx prettier --write tests/antislopCopy.spec.ts tests/reviewPanel.test.ts src/lib/karl/placement.test.ts src/routes/login/+page.svelte src/lib/components/landing/AllPagesList.svelte src/lib/components/workspace/DecisionFooter.svelte src/lib/components/workspace/NoteSection.svelte src/lib/components/workspace/FieldsPanel.svelte src/lib/components/WhatToKnow.svelte src/lib/components/workspace/BlueprintGaps.svelte src/lib/components/workspace/BlueprintSlotCard.svelte src/lib/components/workspace/BlueprintView.svelte src/lib/components/workspace/SiteMapView.svelte src/lib/karl/handoff.ts src/lib/karl/placement.ts src/routes/sfgov-components/+page.svelte src/routes/sfgov-components/SpecimenChrome.svelte src/routes/sfgov-components/SpecimenContent.svelte`
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add tests/antislopCopy.spec.ts tests/reviewPanel.test.ts src/lib/karl/placement.test.ts src/routes/login/+page.svelte src/lib/components/landing/AllPagesList.svelte src/lib/components/workspace/DecisionFooter.svelte src/lib/components/workspace/NoteSection.svelte src/lib/components/workspace/FieldsPanel.svelte src/lib/components/WhatToKnow.svelte src/lib/components/workspace/BlueprintGaps.svelte src/lib/components/workspace/BlueprintSlotCard.svelte src/lib/components/workspace/BlueprintView.svelte src/lib/components/workspace/SiteMapView.svelte src/lib/karl/handoff.ts src/lib/karl/placement.ts src/routes/sfgov-components/+page.svelte src/routes/sfgov-components/SpecimenChrome.svelte src/routes/sfgov-components/SpecimenContent.svelte
@@ -157,7 +159,7 @@ git commit -m "fix(copy): remove em dashes and generic specimen CTAs"
 - Consumes: `src/css/sfds.css` (`--sfds-color-green-l3`, `--sfds-color-purple-l3`, `--sfds-color-slate-l2`), `src/lib/components/ui/button/button.svelte` (`[data-slot='button']`).
 - Produces: WCAG AA compliant `--destructive` (`#b7202e`), `--border` (`oklch(0.64 0 0)`), and `--status-*-border` tokens; base-layer `cursor: pointer`/`cursor: not-allowed`; reduced-motion view-transition guard.
 
-- [ ] **Step 1: Write the failing token, cursor, and motion contract test (`tests/antislopTokensAndMotion.spec.ts`)**
+- [x] **Step 1: Write the failing token, cursor, and motion contract test (`tests/antislopTokensAndMotion.spec.ts`)**
 
 ```ts
 import fs from 'node:fs';
@@ -231,12 +233,12 @@ describe('antislop contrast tokens, cursors, and reduced motion (R-19, R-25, R-3
 });
 ```
 
-- [ ] **Step 2: Run test to verify it fails**
+- [x] **Step 2: Run test to verify it fails**
 
 Run: `bun run test:unit -- --run tests/antislopTokensAndMotion.spec.ts`
 Expected: FAIL on `--destructive`, `--border`, `--status-*-border`, base cursors, `SiteButton.svelte` disabled cursor, `prefers-reduced-motion`, and `animate-pulse`.
 
-- [ ] **Step 3: Implement tokens, cursors, and reduced motion**
+- [x] **Step 3: Implement tokens, cursors, and reduced motion**
 
 1. In `src/app.css`:
    - Change `--destructive` to `#b7202e;` and `--border` to `oklch(0.64 0 0);`.
@@ -272,7 +274,7 @@ Expected: FAIL on `--destructive`, `--border`, `--status-*-border`, base cursors
 5. In `src/lib/components/landing/AllPagesRowList.svelte:80` and `src/lib/components/review/PageRow.svelte:78`:
    - Remove `motion-safe:animate-pulse`, keeping the static blue status dot beside "Drafting…".
 
-- [ ] **Step 4: Run tests and Prettier on touched files**
+- [x] **Step 4: Run tests and Prettier on touched files**
 
 Run: `bun run test:unit -- --run`
 Expected: PASS (including `tests/antislopTokensAndMotion.spec.ts` and `tests/theme.test.ts`).
@@ -280,7 +282,7 @@ Expected: PASS (including `tests/antislopTokensAndMotion.spec.ts` and `tests/the
 Format touched files:
 `bunx prettier --write tests/antislopTokensAndMotion.spec.ts src/app.css src/css/theme.css src/lib/components/sfgov/ds/SiteButton.svelte src/routes/+layout.svelte src/lib/components/landing/AllPagesRowList.svelte src/lib/components/review/PageRow.svelte`
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add tests/antislopTokensAndMotion.spec.ts src/app.css src/css/theme.css src/lib/components/sfgov/ds/SiteButton.svelte src/routes/+layout.svelte src/lib/components/landing/AllPagesRowList.svelte src/lib/components/review/PageRow.svelte
@@ -319,7 +321,7 @@ git commit -m "fix(a11y): harden contrast tokens, cursors, and reduced motion"
 - Consumes: `tests/panelHeight.e2e.ts` desktop header/footer height constraints (`<= 56px` header, `<= 136px` footer).
 - Produces: real `<h1>` inside `<Alert.Title>` on both error routes (`src/routes/+error.svelte`, `src/routes/review/+error.svelte`).
 
-- [ ] **Step 1: Update `tests/reviewError.test.ts` and write failing `tests/antislopSemantics.spec.ts`**
+- [x] **Step 1: Update `tests/reviewError.test.ts` and write failing `tests/antislopSemantics.spec.ts`**
 
 Add an assertion in `tests/reviewError.test.ts` inside the 404 test:
 
@@ -387,12 +389,12 @@ describe('antislop mobile viewport, tap targets, headings, and labels (R-03, R-3
 });
 ```
 
-- [ ] **Step 2: Run tests to verify they fail**
+- [x] **Step 2: Run tests to verify they fail**
 
 Run: `bun run test:unit -- --run tests/reviewError.test.ts tests/antislopSemantics.spec.ts`
 Expected: FAIL on `getByRole('heading', { level: 1 })`, `h-screen`/`min-h-screen`, missing `min-h-11`, missing `<h1>` in `+error.svelte`, and `sr-only` labels.
 
-- [ ] **Step 3: Implement Slice 3 changes**
+- [x] **Step 3: Implement Slice 3 changes**
 
 1. Viewport units (#3): replace `h-screen` with `h-dvh` in `src/routes/review/+layout.svelte:419` and `min-h-screen` with `min-h-dvh` in `src/routes/+layout.svelte:39`, `src/routes/+page.svelte:161`, and `src/routes/login/+page.svelte:193`.
 2. Tap targets (#4):
@@ -409,14 +411,14 @@ Expected: FAIL on `getByRole('heading', { level: 1 })`, `h-screen`/`min-h-screen
    - `BlueprintHeader.svelte`: replace `sr-only` on `<label for="bp-page">` with `<label class="text-xs font-semibold text-sfds-slate-l3" for="bp-page">Page</label>` inside `.bp-stepper` (kept inline beside the select).
    - `NoteSection.svelte`: replace `sr-only` on `<label for="notes">` with `<label for="notes" class="text-xs font-semibold text-sfds-slate-l3">Notes</label>` inside the expanded `<details>` body so closed footer height does not grow.
 
-- [ ] **Step 4: Run unit tests and Prettier on touched files**
+- [x] **Step 4: Run unit tests and Prettier on touched files**
 
 Run: `bun run test:unit -- --run`
 Expected: PASS across the full unit suite.
 
 Format all 19 touched files with `bunx prettier --write ...`.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add tests/reviewError.test.ts tests/antislopSemantics.spec.ts src/routes/review/+layout.svelte src/routes/+layout.svelte src/routes/+page.svelte src/routes/login/+page.svelte src/lib/components/landing/AllPagesFilters.svelte src/lib/components/landing/ProgressSummary.svelte src/lib/components/landing/AllPagesRowList.svelte src/lib/components/workspace/AnalysisPanel.svelte src/lib/components/workspace/KarlPanel.svelte src/lib/components/workspace/FieldAssistantSection.svelte src/lib/components/workspace/FieldSuggestions.svelte src/lib/components/workspace/SelectedFieldsList.svelte src/lib/components/workspace/OtherUnsavedChanges.svelte src/routes/+error.svelte src/routes/review/+error.svelte src/lib/components/workspace/QueuePinnedHeader.svelte src/lib/components/workspace/BlueprintHeader.svelte src/lib/components/workspace/NoteSection.svelte
@@ -443,7 +445,7 @@ git commit -m "fix(mobile): use dvh, 44px touch targets, error h1, and visible l
 - Consumes: none.
 - Produces: optional `imageWidth?: number` and `imageHeight?: number` props on `PageHeader.svelte` (defaults `1440`, `400`) and `Spotlight.svelte` (defaults `420`, `315`).
 
-- [ ] **Step 1: Write the failing media and icon test (`tests/antislopMediaIcons.test.ts`)**
+- [x] **Step 1: Write the failing media and icon test (`tests/antislopMediaIcons.test.ts`)**
 
 ```ts
 import fs from 'node:fs';
@@ -502,12 +504,12 @@ describe('antislop media dimensions and AI icons (R-04, R-40)', () => {
 });
 ```
 
-- [ ] **Step 2: Run test to verify it fails**
+- [x] **Step 2: Run test to verify it fails**
 
 Run: `bun run test:unit -- --run tests/antislopMediaIcons.test.ts`
 Expected: FAIL on missing `width`, `height`, `fetchpriority`, `Sparkles`, and `✦`.
 
-- [ ] **Step 3: Implement Slice 4 changes**
+- [x] **Step 3: Implement Slice 4 changes**
 
 1. `PageHeader.svelte`: add `imageWidth?: number` (default `1440`) and `imageHeight?: number` (default `400`) to `Props`, and set `width={imageWidth} height={imageHeight} fetchpriority="high"` on `<img class="ds-hero">`.
 2. `Spotlight.svelte`: add `imageWidth?: number` (default `420`) and `imageHeight?: number` (default `315`) to `Props`, set `width={imageWidth} height={imageHeight}` on `<img class="ds-img">`, and add `aspect-ratio: 4 / 3;` inside `@media (max-width: 900px) { .ds-spot[data-layout='side'] .ds-img { ... } }`.
@@ -515,7 +517,7 @@ Expected: FAIL on missing `width`, `height`, `fetchpriority`, `Sparkles`, and `�
 4. `ReviewToolbar.svelte`, `FieldsPanel.svelte`, `BlueprintHeader.svelte`: replace `Sparkles` import and `<Sparkles ... />` usage with `PencilLine` from `@lucide/svelte/icons/pencil-line` (in `ReviewToolbar.svelte`, keep named import or use `@lucide/svelte/icons/pencil-line` matching the other two).
 5. `src/app.css:359`: change `content: '✦ Edit with AI' / '';` to `content: 'Edit with AI' / '';`.
 
-- [ ] **Step 4: Run tests and Prettier on touched files**
+- [x] **Step 4: Run tests and Prettier on touched files**
 
 Run: `bun run test:unit -- --run`
 Expected: PASS across the full unit suite.
@@ -523,7 +525,7 @@ Expected: PASS across the full unit suite.
 Format touched files:
 `bunx prettier --write tests/antislopMediaIcons.test.ts src/lib/components/sfgov/ds/PageHeader.svelte src/lib/components/sfgov/ds/Spotlight.svelte src/lib/components/sfgov/ds/SiteFooter.svelte src/lib/components/workspace/ReviewToolbar.svelte src/lib/components/workspace/FieldsPanel.svelte src/lib/components/workspace/BlueprintHeader.svelte src/app.css`
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add tests/antislopMediaIcons.test.ts src/lib/components/sfgov/ds/PageHeader.svelte src/lib/components/sfgov/ds/Spotlight.svelte src/lib/components/sfgov/ds/SiteFooter.svelte src/lib/components/workspace/ReviewToolbar.svelte src/lib/components/workspace/FieldsPanel.svelte src/lib/components/workspace/BlueprintHeader.svelte src/app.css
@@ -547,7 +549,7 @@ git commit -m "fix(ui): add ds image dimensions and replace sparkle AI icons"
 - Consumes: `tests/theme.test.ts` invariants (preserving `--brand-40`, `--sfds-color-action`, and dark-mode removal comment in `src/css/theme.css`).
 - Produces: `Dial: ENERGY 1 / RHYTHM 1 / MOTION 1` declaration in `DESIGN.md`, tightened Prettier `BASELINE = 37`, and Mode 2 report `anti-slop/report-001-2026-12-04.md`.
 
-- [ ] **Step 1: Write the failing hygiene & `DESIGN.md` spec (`tests/antislopHygiene.spec.ts`)**
+- [x] **Step 1: Write the failing hygiene & `DESIGN.md` spec (`tests/antislopHygiene.spec.ts`)**
 
 ```ts
 import fs from 'node:fs';
@@ -589,12 +591,12 @@ describe('antislop DESIGN.md dials and comment banner hygiene (R-09, R-31, R-37)
 });
 ```
 
-- [ ] **Step 2: Run test to verify it fails**
+- [x] **Step 2: Run test to verify it fails**
 
 Run: `bun run test:unit -- --run tests/antislopHygiene.spec.ts`
 Expected: FAIL on missing `Dial: ENERGY 1 / RHYTHM 1 / MOTION 1` in `DESIGN.md` and decorative banner lines in the 10 banner files.
 
-- [ ] **Step 3: Update `DESIGN.md` (#12, #15)**
+- [x] **Step 3: Update `DESIGN.md` (#12, #15)**
 
 In `DESIGN.md`:
 
@@ -602,12 +604,12 @@ In `DESIGN.md`:
 - Add a one-line Purpose-Gate rationale for Lucide icons in the chrome (compact, uniform 2px stroke glyphs clearly separated from SF.gov's public-site icons).
 - Under **The Site-Skin Exception** (or **Named Rules**), record the static `Review tool` eyebrow pill above `<h1>` on `/` as an explicit R-37 SF.gov Basic Page Header parity override.
 
-- [ ] **Step 4: Strip decorative banners and trim essay comments in touched files (#16, Scope Option A)**
+- [x] **Step 4: Strip decorative banners and trim essay comments in touched files (#16, Scope Option A)**
 
 1. Remove all `={5,}` and `-{10,}` decorative separator lines across the 10 banner files (`src/app.css`, `src/css/sfds.css`, `src/css/theme.css`, `src/routes/sfgov-components/+page.svelte`, `BlueprintView.svelte`, `DecisionFooter.svelte`, `YourChanges.svelte`, `src/lib/corpus/links.ts`, `src/lib/review/shortcuts.ts`, `src/lib/stores/pageData.svelte.ts`), leaving executable code and `src/css/sfds.css` token values untouched.
 2. Trim multi-paragraph essay comments (`>= 3` lines) in the files already modified by Tasks 1 through 4 (plus `src/css/theme.css` and `src/app.css`) to concise 1 to 2 line constraint notes, preserving load-order warnings, WCAG rationale, and `tests/theme.test.ts` dark-mode documentation guards.
 
-- [ ] **Step 5: Format touched files and tighten Prettier ratchet**
+- [x] **Step 5: Format touched files and tighten Prettier ratchet**
 
 Run Prettier on all files touched in Task 5:
 `bunx prettier --write tests/antislopHygiene.spec.ts DESIGN.md src/css/sfds.css src/css/theme.css src/app.css src/routes/sfgov-components/+page.svelte src/lib/components/workspace/BlueprintView.svelte src/lib/components/workspace/DecisionFooter.svelte src/lib/components/workspace/YourChanges.svelte src/lib/corpus/links.ts src/lib/review/shortcuts.ts src/lib/stores/pageData.svelte.ts`
@@ -615,7 +617,7 @@ Run Prettier on all files touched in Task 5:
 Update `const BASELINE = 37;` in `scripts/prettier-ratchet.ts` and format `scripts/prettier-ratchet.ts`.
 Note: Check `git status --short`; if pre-existing uncommitted changes in `AGENTS.md`/`CLAUDE.md` affect `bun run format:ratchet`, inspect `bun run format:ratchet` output carefully and do not touch `AGENTS.md`/`CLAUDE.md` without noting why in verification output.
 
-- [ ] **Step 6: Run all ratchets, build checks, and Playwright e2e suite**
+- [x] **Step 6: Run all ratchets, build checks, and Playwright e2e suite**
 
 Run in order:
 
@@ -628,11 +630,11 @@ Run in order:
 
 Expected: All unit tests, ratchets (`check:ratchet`, `lint:ratchet`, `format:ratchet`), `verify`, and Playwright e2e specs (`panelHeight.e2e.ts`, `focusContrast.e2e.ts`, `sfgov-components.e2e.ts`, `accessibility.e2e.ts`, `accessibilitySignedIn.e2e.ts`, `mobileSheet.e2e.ts`, etc.) pass with zero errors.
 
-- [ ] **Step 7: Live Playwright click-through (Delivery Gate R-35 evidence)**
+- [x] **Step 7: Live Playwright click-through (Delivery Gate R-35 evidence)**
 
 Start a preview server (`bun run build` + `bun run preview`) or run a Playwright verification script against `/`, `/login`, `/sfgov-components`, and `/review/report-mold` at both desktop (`1280x800`) and mobile (`390x844`) viewports, clicking every interactive control (search/filter/sort/collapse, `Propose a page` panel open/Esc close, `/login` form validation, review toolbar controls, mobile Queue/Review sheets, `/sfgov-components` breadcrumb expand and form inputs) and verifying zero console errors and zero horizontal overflow (`document.documentElement.scrollWidth <= window.innerWidth`).
 
-- [ ] **Step 8: Write Mode 2 follow-up report (`anti-slop/report-001-2026-12-04.md`)**
+- [x] **Step 8: Write Mode 2 follow-up report (`anti-slop/report-001-2026-12-04.md`)**
 
 Write `anti-slop/report-001-2026-12-04.md` documenting:
 
@@ -642,7 +644,7 @@ Write `anti-slop/report-001-2026-12-04.md` documenting:
 
 Format `anti-slop/report-001-2026-12-04.md` with `bunx prettier --write anti-slop/report-001-2026-12-04.md`.
 
-- [ ] **Step 9: Commit Task 5**
+- [x] **Step 9: Commit Task 5**
 
 ```bash
 git add tests/antislopHygiene.spec.ts DESIGN.md scripts/prettier-ratchet.ts src/css/sfds.css src/css/theme.css src/app.css src/routes/sfgov-components/+page.svelte src/lib/components/workspace/BlueprintView.svelte src/lib/components/workspace/DecisionFooter.svelte src/lib/components/workspace/YourChanges.svelte src/lib/corpus/links.ts src/lib/review/shortcuts.ts src/lib/stores/pageData.svelte.ts anti-slop/report-001-2026-12-04.md

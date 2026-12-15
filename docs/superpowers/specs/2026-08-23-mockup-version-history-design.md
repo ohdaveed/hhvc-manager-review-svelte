@@ -1,6 +1,10 @@
 # Mockup version history, accepted-edit overlay, and durable notes
 
-**Status:** design approved after adversarial review, not yet planned
+**Status:** design approved after adversarial review. Checked 2026-12-15: slice 1 is built
+(`corpus_versions`, `page_versions`, `corpus:import`, `corpus.lock` and its check). Its expiry
+decisions were replaced by `docs/adr/0001-edits-anchor-to-base-copy-hash.md`, which is built.
+Slices 2 to 5 (`page_notes`, `edit_decisions`, the diff UI, `corpus:materialize`) are not built
+and not planned.
 **Date:** 2026-08-23
 **Supersedes:** PLAN.md item **F5** ("The hosted database has no data"), which becomes slice 1 of this work.
 
