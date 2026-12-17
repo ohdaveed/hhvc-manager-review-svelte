@@ -2,6 +2,7 @@
 	import { Button } from '#lib/components/ui/button/index.js';
 	import { Textarea } from '#lib/components/ui/textarea/index.js';
 	import { unsavedChange } from '#lib/review/unsavedChange.svelte.ts';
+	import { MAX_INSTRUCTION_CHARS } from '#lib/review/unsavedChange.ts';
 	import { pageStore } from '#lib/stores/pageData.svelte.ts';
 
 	const PRESETS = [
@@ -32,6 +33,15 @@
 
 	function submitCustomRewrite() {
 		onRewrite(pageStore.rewriteInstruction.trim());
+	}
+
+	function onRewriteKeydown(e: KeyboardEvent) {
+		if (e.isComposing) return;
+		if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) {
+			e.preventDefault();
+			const trimmed = pageStore.rewriteInstruction.trim();
+			if (!unsavedChange.rewriting && trimmed !== '') onRewrite(trimmed);
+		}
 	}
 </script>
 
@@ -90,12 +100,19 @@
 	<Textarea
 		bind:value={pageStore.rewriteInstruction}
 		rows={2}
+		maxlength={MAX_INSTRUCTION_CHARS}
 		class="text-[0.8125rem]"
 		aria-label="Rewrite instruction"
 		placeholder={prosePresets
 			? 'Or describe the change in your own words…'
 			: 'Describe the change in your own words…'}
+		onkeydown={onRewriteKeydown}
 	/>
+	{#if pageStore.rewriteInstruction.length >= MAX_INSTRUCTION_CHARS - 200}
+		<p class="mt-1 text-right text-[0.6875rem] text-sfds-slate-l3 tabular-nums">
+			{(MAX_INSTRUCTION_CHARS - pageStore.rewriteInstruction.length).toLocaleString()} characters left
+		</p>
+	{/if}
 	{#if unsavedChange.instructionError}
 		<p class="mt-1.5 text-xs leading-[1.0625rem] text-sfds-red" role="alert">
 			{unsavedChange.instructionError}

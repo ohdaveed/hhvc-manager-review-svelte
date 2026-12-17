@@ -23,6 +23,7 @@ describe('/review error page', () => {
 		const h1 = screen.getByRole('heading', { level: 1, name: 'Page not found' });
 		expect(h1.className).toContain('text-base!');
 		expect(screen.getByText('This page isn’t in the review.')).toBeTruthy();
+		expect(screen.getByRole('link', { name: 'Back to all pages' }).getAttribute('href')).toBe('/');
 		expect(document.title).toBe('Page not found · HHVC mockup review');
 	});
 

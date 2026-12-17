@@ -305,7 +305,7 @@
 			{/if}
 			<Tip
 				text={pageStore.presenting
-					? 'Stop presenting: make the copy editable again'
+					? 'Stop presenting (Esc): make the copy editable again'
 					: 'Present: show the page as SF.gov would, with working links and accordions'}
 			>
 				{#snippet children(props)}

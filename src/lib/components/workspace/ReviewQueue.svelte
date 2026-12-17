@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { page as routePage } from '$app/state';
 	import { resolve } from '$app/paths';
+	import { tick } from 'svelte';
 	import { SvelteMap } from 'svelte/reactivity';
 	import { pagesStore } from '#lib/stores/reviewState.ts';
 	import { groupPaths, movePageInSections } from '#lib/landing/groups.ts';
@@ -203,6 +204,15 @@
 	// would land among rows the filter is hiding, somewhere the reviewer cannot
 	// see. The saved order is kept, and returns when the filter is cleared.
 	const filtering = $derived(needle !== '' || proposedOnly || karlTodoOnly);
+	let filterInput = $state<HTMLInputElement | null>(null);
+
+	async function clearFilters() {
+		query = '';
+		proposedOnly = false;
+		karlTodoOnly = false;
+		await tick();
+		filterInput?.focus();
+	}
 
 	const queueView = $derived(
 		computeQueueView(
@@ -215,6 +225,13 @@
 			filtering
 		)
 	);
+
+	const visibleCount = $derived(
+		browsing
+			? queueView.corpusShown.length
+			: queueView.shown.length + queueView.unreviewedShown.length
+	);
+	const totalFilterableCount = $derived(browsing ? pageStore.pages.length : total);
 
 	type DragItem = { path: string };
 
@@ -328,19 +345,35 @@
 			bind:query
 			bind:proposedOnly
 			bind:karlTodoOnly
+			bind:filterInput
+			{filtering}
+			shownCount={visibleCount}
+			totalCount={totalFilterableCount}
 			hasCustomOrder={Boolean(pageStore.queueSectionOrder)}
 			onResetOrder={resetOrder}
 		/>
-		{#if (browsing ? queueView.corpusShown.length : queueView.shown.length + queueView.unreviewedShown.length) === 0}
-			<p role="status" class="text-sm text-sfds-slate-l3">
-				{#if karlTodoOnly && query.trim() === ''}
-					No {proposedOnly ? 'proposed ' : ''}pages are ready for Karl.
-				{:else if proposedOnly && query.trim() === ''}
-					No proposed pages.
-				{:else}
-					No {proposedOnly ? 'proposed ' : ''}{karlTodoOnly ? 'Karl-ready ' : ''}pages match “{query.trim()}”.
+		{#if visibleCount === 0}
+			<div class="space-y-2">
+				<p role="status" class="text-sm text-sfds-slate-l3">
+					{#if karlTodoOnly && query.trim() === ''}
+						No {proposedOnly ? 'proposed ' : ''}pages are ready for Karl.
+					{:else if proposedOnly && query.trim() === ''}
+						No proposed pages.
+					{:else}
+						No {proposedOnly ? 'proposed ' : ''}{karlTodoOnly ? 'Karl-ready ' : ''}pages match “{query.trim()}”.
+					{/if}
+				</p>
+				{#if filtering}
+					<Button
+						variant="outline"
+						size="xs"
+						class="max-lg:min-h-11 max-lg:px-3"
+						onclick={clearFilters}
+					>
+						Clear filters
+					</Button>
 				{/if}
-			</p>
+			</div>
 		{/if}
 	{/if}
 

@@ -1,5 +1,6 @@
 <script lang="ts">
 	import RotateCcw from '@lucide/svelte/icons/rotate-ccw';
+	import Search from '@lucide/svelte/icons/search';
 	import StatusBar from '#lib/components/review/StatusBar.svelte';
 	import { Input } from '#lib/components/ui/input/index.js';
 	import { Toggle } from '#lib/components/ui/toggle/index.js';
@@ -14,6 +15,10 @@
 		query = $bindable(''),
 		proposedOnly = $bindable(false),
 		karlTodoOnly = $bindable(false),
+		filterInput = $bindable<HTMLInputElement | null>(null),
+		filtering = false,
+		shownCount = 0,
+		totalCount = total,
 		hasCustomOrder,
 		onResetOrder
 	}: {
@@ -25,6 +30,10 @@
 		query?: string;
 		proposedOnly?: boolean;
 		karlTodoOnly?: boolean;
+		filterInput?: HTMLInputElement | null;
+		filtering?: boolean;
+		shownCount?: number;
+		totalCount?: number;
 		hasCustomOrder: boolean;
 		onResetOrder: () => void;
 	} = $props();
@@ -56,17 +65,31 @@
 		</section>
 	{/if}
 	<div>
-		<label for="queue-filter" class="mb-1 block text-xs font-medium text-sfds-slate-l3">
-			Filter pages
-		</label>
-		<Input
-			id="queue-filter"
-			type="search"
-			bind:value={query}
-			placeholder="Filter by title or path"
-			autocomplete="off"
-			class="text-sfds-small max-lg:min-h-11"
-		/>
+		<div class="mb-1 flex items-center justify-between gap-2">
+			<label for="queue-filter" class="block text-xs font-medium text-sfds-slate-l3">
+				Filter pages
+			</label>
+			{#if filtering}
+				<span class="text-[0.6875rem] font-semibold text-sfds-slate-l3 tabular-nums">
+					{shownCount} of {totalCount}
+				</span>
+			{/if}
+		</div>
+		<div class="relative">
+			<Search
+				class="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-sfds-slate-l3"
+				aria-hidden="true"
+			/>
+			<Input
+				id="queue-filter"
+				bind:ref={filterInput}
+				type="search"
+				bind:value={query}
+				placeholder="Filter by title or path"
+				autocomplete="off"
+				class="pl-8 text-sfds-small max-lg:min-h-11"
+			/>
+		</div>
 	</div>
 	<!-- Chips, not checkboxes: two independent on/off filters on one row,
 	     each a toggle button announced with its pressed state. The group's name

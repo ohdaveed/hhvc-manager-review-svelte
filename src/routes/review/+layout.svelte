@@ -229,8 +229,12 @@
 	});
 
 	const onWindowKeydown = (event: KeyboardEvent) => {
-		if (event.key === 'Escape' && !event.defaultPrevented && pageStore.mobileSheet !== 'none')
-			closeSheet();
+		if (event.key === 'Escape' && !event.defaultPrevented) {
+			if (pageStore.mobileSheet !== 'none') closeSheet();
+			else if (pageStore.presenting) pageStore.togglePresent();
+			else if (pageStore.mode === 'sitemap') pageStore.showReview();
+			return;
+		}
 
 		// The palette is a convention, not a single-key shortcut: it needs a
 		// modifier, so dictation cannot type it and it stays on with the keys off.
