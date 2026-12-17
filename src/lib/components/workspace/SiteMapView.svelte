@@ -12,6 +12,32 @@
 	const entries = $derived(buildSitemap(corpusPages));
 	const breakdown = $derived(typeBreakdown(corpusPages));
 
+	let query = $state('');
+	let filterInput = $state<HTMLInputElement | null>(null);
+	const needle = $derived(query.trim().toLowerCase());
+	const filteredEntries = $derived(
+		needle === ''
+			? entries
+			: entries.filter(
+					(e) =>
+						e.title.toLowerCase().includes(needle) ||
+						e.slug.toLowerCase().includes(needle) ||
+						e.type.toLowerCase().includes(needle)
+				)
+	);
+
+	// Escape clears a non-empty filter before the layout's window Escape handler closes the site map.
+	function onFilterKeydown(event: KeyboardEvent) {
+		if (event.key !== 'Escape' || query === '') return;
+		query = '';
+		event.preventDefault();
+	}
+
+	function clearSearch() {
+		query = '';
+		filterInput?.focus();
+	}
+
 	/** What Karl does with the card text the referring page wrote. */
 	const PUBLISHES: Record<Publishes, string> = {
 		authored: 'Your card text publishes',
@@ -57,53 +83,80 @@
 	</nav>
 
 	<div class="sm-body">
-		<div class="sm-grid">
-			{#each entries as entry (entry.id)}
-				<section class="card">
-					<header class="card-head">
-						<div class="card-head-row">
-							<span class="chip">{entry.type}</span>
-							<span class="card-count">
-								{entry.outgoing.length} out · {entry.incoming} in
-							</span>
-						</div>
-						<h3 class="card-title">
-							<button type="button" class="card-open" onclick={() => open(entry.id)}>
-								{entry.title}
-							</button>
-						</h3>
-						<p class="card-slug">{entry.slug}</p>
-						<!-- What Karl does with this card's link text, said once here rather
-						     than under every link: per section, since the rule is. -->
-						{#each cardRules(entry.outgoing) as rule (rule)}
-							<p class="card-rule">{rule}</p>
-						{/each}
-					</header>
-
-					{#if entry.outgoing.length > 0}
-						<ul class="links">
-							{#each entry.outgoing as link, i (i)}
-								<li>
-									<button
-										type="button"
-										class="link"
-										disabled={!link.live}
-										onclick={() => open(link.id)}
-									>
-										<span class="link-title" class:link-dead={!link.live}>{link.title}</span>
-										<span class="link-meta">
-											{link.sectionHeading}
-										</span>
-									</button>
-								</li>
-							{/each}
-						</ul>
-					{:else}
-						<p class="links-empty">Links to nothing in this corpus.</p>
+		<div class="sm-filter-bar">
+			<label for="sitemap-filter" class="sm-filter-label">Filter site map</label>
+			<div class="sm-filter-row">
+				<input
+					id="sitemap-filter"
+					bind:this={filterInput}
+					type="search"
+					bind:value={query}
+					onkeydown={onFilterKeydown}
+					placeholder="Filter by title, slug, or template"
+					autocomplete="off"
+					class="sm-filter-input"
+				/>
+				<span class="sm-filter-count" role="status">
+					{#if needle !== ''}
+						{filteredEntries.length} of {entries.length} pages
 					{/if}
-				</section>
-			{/each}
+				</span>
+			</div>
 		</div>
+		{#if filteredEntries.length === 0}
+			<div class="sm-empty">
+				<p role="status">No pages match “{query.trim()}”.</p>
+				<button type="button" class="sm-exit" onclick={clearSearch}>Clear search</button>
+			</div>
+		{:else}
+			<div class="sm-grid">
+				{#each filteredEntries as entry (entry.id)}
+					<section class="card">
+						<header class="card-head">
+							<div class="card-head-row">
+								<span class="chip">{entry.type}</span>
+								<span class="card-count">
+									{entry.outgoing.length} out · {entry.incoming} in
+								</span>
+							</div>
+							<h3 class="card-title">
+								<button type="button" class="card-open" onclick={() => open(entry.id)}>
+									{entry.title}
+								</button>
+							</h3>
+							<p class="card-slug">{entry.slug}</p>
+							<!-- What Karl does with this card's link text, said once here rather
+							     than under every link: per section, since the rule is. -->
+							{#each cardRules(entry.outgoing) as rule (rule)}
+								<p class="card-rule">{rule}</p>
+							{/each}
+						</header>
+
+						{#if entry.outgoing.length > 0}
+							<ul class="links">
+								{#each entry.outgoing as link, i (i)}
+									<li>
+										<button
+											type="button"
+											class="link"
+											disabled={!link.live}
+											onclick={() => open(link.id)}
+										>
+											<span class="link-title" class:link-dead={!link.live}>{link.title}</span>
+											<span class="link-meta">
+												{link.sectionHeading}
+											</span>
+										</button>
+									</li>
+								{/each}
+							</ul>
+						{:else}
+							<p class="links-empty">Links to nothing in this corpus.</p>
+						{/if}
+					</section>
+				{/each}
+			</div>
+		{/if}
 	</div>
 </div>
 
@@ -155,29 +208,100 @@
 
 	.sm-exit {
 		flex: none;
-		height: 28px;
+		min-height: 28px;
 		padding: 0 12px;
 		border: 1px solid var(--sfds-color-grey-l2);
 		border-radius: 6px;
-		background: #f7f7f7;
+		background: #ffffff;
+		color: var(--color-sfds-black, #212123);
 		font-size: 0.75rem;
 		font-weight: 600;
 		cursor: pointer;
+		transition:
+			background-color 150ms ease,
+			border-color 150ms ease;
+	}
+
+	.sm-exit:hover {
+		background: var(--color-sfds-blue-l1, #edf4f7);
+		border-color: var(--color-sfds-action, #495ed4);
 	}
 
 	.sm-body {
 		flex: 1;
 		min-height: 0;
 		overflow-y: auto;
-		padding: 24px 28px 80px;
+		padding: 20px 20px 80px;
+	}
+
+	.sm-filter-bar {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+		max-width: 1100px;
+		margin-bottom: 16px;
+	}
+
+	.sm-filter-label {
+		font-size: 0.75rem;
+		font-weight: 500;
+		color: var(--color-sfds-slate-l3);
+	}
+
+	.sm-filter-row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 10px 14px;
+	}
+
+	.sm-filter-input {
+		width: min(100%, 340px);
+		height: 34px;
+		padding: 0 12px;
+		border: 1px solid var(--sfds-color-grey-l2);
+		border-radius: 4px;
+		background: #ffffff;
+		color: var(--color-sfds-black, #212123);
+		font-size: 0.8125rem;
+	}
+
+	.sm-filter-input::placeholder {
+		color: var(--color-sfds-slate-l3);
+	}
+
+	.sm-filter-count {
+		font-size: 0.8125rem;
+		color: var(--color-sfds-slate-l3);
+		font-variant-numeric: tabular-nums;
+	}
+
+	.sm-empty {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 12px;
+		font-size: 0.875rem;
+		color: var(--color-sfds-slate-l3);
+	}
+
+	.sm-empty p {
+		margin: 0;
 	}
 
 	.sm-grid {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
 		gap: 20px;
 		align-items: start;
 		max-width: 1100px;
+	}
+
+	@media (max-width: 1024px) {
+		.sm-exit,
+		.sm-filter-input {
+			min-height: 44px;
+		}
 	}
 
 	.card {

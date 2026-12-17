@@ -806,4 +806,21 @@ describe('ReviewQueue reordering', () => {
 		expect(screen.queryByText('Drop a page here')).toBeNull();
 		expect(screen.queryByText('About HHVC')).toBeNull();
 	});
+
+	it('shows filtered count and returns focus when Clear filters is clicked', async () => {
+		render(ReviewQueue);
+		const box = screen.getByRole('searchbox', { name: 'Filter pages' }) as HTMLInputElement;
+		await fireEvent.input(box, { target: { value: 'mold' } });
+		expect(screen.getByText('1 of 3')).toBeTruthy();
+
+		await fireEvent.input(box, { target: { value: 'zzzz-no-match' } });
+		expect(screen.getByText('0 of 3')).toBeTruthy();
+
+		const clearBtn = screen.getByRole('button', { name: 'Clear filters' });
+		await fireEvent.click(clearBtn);
+
+		expect(box.value).toBe('');
+		expect(document.activeElement).toBe(box);
+		expect(screen.queryByText(/of 3$/)).toBeNull();
+	});
 });

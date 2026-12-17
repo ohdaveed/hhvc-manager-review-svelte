@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import * as Alert from '#lib/components/ui/alert/index.js';
 
@@ -24,5 +25,15 @@
 	<Alert.Title>
 		<h1 class="m-0! text-base! leading-snug! font-semibold!">{heading}</h1>
 	</Alert.Title>
-	<Alert.Description>{detail}</Alert.Description>
+	<Alert.Description>
+		<p>{detail}</p>
+		<p class="mt-3">
+			<a
+				href={resolve('/')}
+				class="inline-flex items-center font-semibold text-sfds-action underline underline-offset-2 hover:text-sfds-blue-dark max-lg:min-h-11"
+			>
+				Back to all pages
+			</a>
+		</p>
+	</Alert.Description>
 </Alert.Root>

@@ -714,4 +714,22 @@ describe('FieldsPanel unsaved changes', () => {
 		await vi.waitFor(() => expect(pageStore.getChange(PAGE_ID, 'title')).toBeUndefined());
 		expect(saveInlineEdit).toHaveBeenCalledWith('live-1', 'title', 'Parked then saved', ANCHOR);
 	});
+
+	it('submits the rewrite instruction on Ctrl+Enter and shows characters left near the cap', async () => {
+		requestGeneration.mockResolvedValue({ ok: true, fields: [] });
+		const page = storePage();
+		pageStore.selectedFieldIds = ['summary'];
+		render(FieldsPanel, { props: { pageData: page, livePageId: 'live-1' } });
+
+		const box = screen.getByLabelText('Rewrite instruction') as HTMLTextAreaElement;
+		await fireEvent.input(box, { target: { value: 'a'.repeat(1850) } });
+		expect(screen.getByText('150 characters left')).toBeTruthy();
+
+		await fireEvent.keyDown(box, { key: 'Enter', ctrlKey: true, isComposing: true });
+		expect(requestGeneration).not.toHaveBeenCalled();
+
+		await fireEvent.keyDown(box, { key: 'Enter', ctrlKey: true });
+		await vi.waitFor(() => expect(requestGeneration).toHaveBeenCalledTimes(1));
+		pageStore.rewriteInstruction = '';
+	});
 });
