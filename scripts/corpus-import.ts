@@ -39,6 +39,7 @@ import { readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { allPages } from '../src/lib/data/index.js';
 import { derivePagePath, verifyCorpusLock } from '../src/lib/corpus/lock.js';
+import { dbSsl } from './dbSsl.js';
 
 let parsedLock: unknown;
 try {
@@ -69,10 +70,9 @@ if (!connectionString) {
 	process.exit(1);
 }
 
-const isLocal = /^(127\.0\.0\.1|localhost)$/.test(new URL(connectionString).hostname);
 const client = new Client({
 	connectionString,
-	ssl: isLocal ? false : { rejectUnauthorized: true }
+	ssl: dbSsl(connectionString)
 });
 
 await client.connect();

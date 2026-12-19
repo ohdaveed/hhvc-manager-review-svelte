@@ -62,6 +62,17 @@ Postgres connection** because `pg_proc.proacl` is not reachable through
 PostgREST, and it names the target by hostname only — the connection string
 carries the database password.
 
+**Both direct-Postgres scripts (`audit:privileges`, `corpus:import`) need Supabase's
+root CA to reach a hosted project.** The database and pooler hosts present a chain
+ending at "Supabase Root 2021 CA", which no public trust store holds, so strict
+verification with no `ca` fails every time with `SELF_SIGNED_CERT_IN_CHAIN`
+(measured 2026-12-16). `scripts/dbSsl.ts` reads the root from `SUPABASE_DB_CA_CERT`
+(a path), else `supabase/prod-ca-2021.crt`, and refuses to connect without it.
+Download it from the dashboard (Project Settings → Database → SSL Configuration),
+not from a server's own chain. Do not "fix" a TLS error with
+`rejectUnauthorized: false`: that accepts any certificate and hands the database
+password to whoever answers.
+
 It exists because `20260823130000` closed the anon-EXECUTE hole **for one
 function**, and the hosted projects' `ALTER DEFAULT PRIVILEGES` grant EXECUTE to
 `anon` and `authenticated` by name, so every new function arrives

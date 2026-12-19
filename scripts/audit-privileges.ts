@@ -21,6 +21,7 @@
  * environment and never printed.
  */
 import { Client } from 'pg';
+import { dbSsl } from './dbSsl.js';
 
 export type FunctionGrant = {
 	name: string;
@@ -95,7 +96,7 @@ async function main() {
 	const host = new URL(connectionString).hostname;
 	const client = new Client({
 		connectionString,
-		ssl: local ? false : { rejectUnauthorized: true }
+		ssl: dbSsl(connectionString)
 	});
 
 	await client.connect();
