@@ -18,6 +18,8 @@
  * way through a loop is two passes: create every page's shell first, then
  * paste and pick.
  */
+import { panelsFor } from '#lib/legacy-core/karl-blocks.js';
+import { requiredToSave } from './schema';
 import type { Corpus, Transcript } from './transcript';
 import { transcriptFor } from './transcript';
 
@@ -220,8 +222,17 @@ export function buildOrderMarkdown(corpus: Corpus): string {
 	for (const targets of graph.values())
 		for (const t of targets) incoming.set(t, (incoming.get(t) ?? 0) + 1);
 
+	// What a shell must hold to save: every panel Karl requires to save, read
+	// from the same schema predicate the placement gaps use, plus the slug.
+	const toSave = (type: unknown) =>
+		[
+			...(panelsFor as unknown as (t: string) => { uiLabel: string }[])(String(type))
+				.filter((panel) => requiredToSave(panel as never))
+				.map((panel) => panel.uiLabel),
+			'Slug'
+		].join(', ');
 	const row = ([key, p]: [string, CorpusPage]) =>
-		`| ${String(p.title)} | ${String(p.type)} | \`${String(p.slug)}\` | ${incoming.get(key) ?? 0} | ${graph.get(key)?.size ?? 0} |`;
+		`| ${String(p.title)} | ${String(p.type)} | \`${String(p.slug)}\` | ${toSave(p.type)} | ${incoming.get(key) ?? 0} | ${graph.get(key)?.size ?? 0} |`;
 
 	return [
 		'# Karl build order',
@@ -234,17 +245,16 @@ export function buildOrderMarkdown(corpus: Corpus): string {
 		'',
 		'So: create every page as a shell first, then paste.',
 		'',
-		'Two things this depends on are not yet confirmed in Karl, and the first real paste test should settle them:',
+		'A shell has to save, and Karl checks required fields when you save a draft, not only when you publish: its help centre says an empty required field gives "an error message on saving" ([What’s new in 2026](https://sfdigitalservices.gitbook.io/karl-sf.gov-editor-help-center/welcome/whats-new-in-2026)). So each shell fills every field Karl requires to save, listed per page below, and nothing else.',
 		'',
-		'- **Saving a shell with required fields empty.** Wagtail 7.0 and later lets a draft save with required fields left empty and checks them on publish ([Wagtail guide, "New in Wagtail 7.0"](https://guide.wagtail.org/en/releases/new-in-wagtail-7-0/)). Which Wagtail version Karl runs is not known here.',
-		'- **Picking a page that is still a draft.** Karl’s help centre does not say whether its page search lists unpublished pages.',
+		'One thing this depends on is not confirmed, and the first real paste test should settle it: **whether Karl’s page search lists a page that is still a draft.** Karl’s help centre does not say. If it does not, pass 2 has to wait for each picked page to be published.',
 		'',
 		'## Pass 1: create the shells',
 		'',
-		'Each shell needs only its title, its slug (Promote tab) and its Primary agency. The Agency page comes first because every other page picks it; Digital Services creates Agency pages.',
+		'The Agency page comes first because every other page picks it as Primary agency, and Primary agency is required to save. Digital Services creates Agency pages.',
 		'',
-		'| Page | Type | Slug | Picked by | Picks |',
-		'| --- | --- | --- | --- | --- |',
+		'| Page | Type | Slug | Fill to save | Picked by | Picks |',
+		'| --- | --- | --- | --- | --- | --- |',
 		...agencies.map(row),
 		...rest.map(row),
 		'',
