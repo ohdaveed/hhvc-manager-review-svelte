@@ -131,5 +131,5 @@ export const pigeonReport = {
 	],
 	seoTitle: 'Report pigeon droppings, nesting, or feeding | SF.gov',
 	metaDescription:
-		'Report pigeons roosting or nesting, droppings or feathers, or people feeding pigeons at a San Francisco property.'
+		'Report pigeon droppings, nesting, roosting, or feeding at a San Francisco home or building.'
 };

@@ -145,5 +145,5 @@ export const moldReport = {
 	],
 	seoTitle: 'Report mold | SF.gov',
 	metaDescription:
-		'Report mold from humidity or condensation in a San Francisco home or building, and find where to report a leak.'
+		'Report mold from humidity or condensation in a San Francisco home, and find where to report a leak.'
 };

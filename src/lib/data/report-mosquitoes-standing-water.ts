@@ -138,5 +138,5 @@ export const mosquitoReport = {
 	],
 	seoTitle: 'Report mosquitoes or standing water | SF.gov',
 	metaDescription:
-		'Report biting mosquitoes or standing water where they breed in San Francisco, and report dead birds to the State.'
+		'Report biting mosquitoes or standing water where they breed in San Francisco. Report dead birds to the State.'
 };
