@@ -26,32 +26,32 @@ export const languageGuides = {
 			cardClass: 'authored',
 			cards: [
 				{
-					title: 'Tenant complaint form (PDF)',
+					title: 'Tenant complaint form in English, Spanish, Tagalog, and Chinese (PDF)',
 					text: 'For tenants. Tell your landlord in writing about bed bugs, cockroaches, rodents, or mold. One form in English, Spanish, Tagalog, and Chinese.',
 					url: 'https://api.sf.gov/documents/23130/BBComplaintReportForm_g120G9V.pdf'
 				},
 				{
-					title: 'Prepare your unit for bed bug treatment (PDF)',
+					title: 'Prepare your unit for bed bug treatment in Chinese (PDF)',
 					text: 'For tenants. How to get your unit ready for bed bug treatment.',
 					url: 'https://www.sf.gov/sites/default/files/2024-01/GuidelinesforUnitPreparation_chinese.pdf'
 				},
 				{
-					title: 'Bed bug guide for tenants (PDF)',
+					title: 'Bed bug guide for tenants in Chinese (PDF)',
 					text: 'For tenants. Learn about bed bugs and how to prevent them.',
 					url: 'https://www.sf.gov/sites/default/files/2024-02/TenantsGuideChinese.pdf'
 				},
 				{
-					title: 'Mosquito prevention flyer (PDF)',
+					title: 'Mosquito prevention flyer in Chinese (PDF)',
 					text: 'How to stop mosquitoes from breeding at home and avoid bites.',
 					url: 'https://www.sf.gov/sites/default/files/2024-01/mosqflyer_chinese.pdf'
 				},
 				{
-					title: 'Bed bug guide for hotel managers (PDF)',
+					title: 'Bed bug guide for hotel managers in Chinese (PDF)',
 					text: 'For residential hotel (SRO) managers. How to prevent and control bed bugs.',
 					url: 'https://www.sf.gov/sites/default/files/2024-02/ManagersGuideChinese.pdf'
 				},
 				{
-					title: 'Sample bed bug plan for owners (PDF)',
+					title: 'Sample bed bug plan for owners in Chinese (PDF)',
 					text: "For owners and managers. Goes through each owner duty in the City's bed bug rules.",
 					url: 'https://www.sf.gov/sites/default/files/2024-01/BBWrittenPlan_Chinese.pdf'
 				}
@@ -64,22 +64,22 @@ export const languageGuides = {
 			cardClass: 'authored',
 			cards: [
 				{
-					title: 'Bed bug guide for tenants (PDF)',
+					title: 'Bed bug guide for tenants in Gujarati (PDF)',
 					text: 'For tenants. Learn about bed bugs and how to prevent them.',
 					url: 'https://www.sf.gov/sites/default/files/2024-02/TenantsGuideGujarati.pdf'
 				},
 				{
-					title: 'Bed bug guide for hotel managers (PDF)',
+					title: 'Bed bug guide for hotel managers in Gujarati (PDF)',
 					text: 'For residential hotel (SRO) managers. How to prevent and control bed bugs.',
 					url: 'https://www.sf.gov/sites/default/files/2024-02/ManagersGuideGujarati.pdf'
 				},
 				{
-					title: 'Sample bed bug plan for owners (PDF)',
+					title: 'Sample bed bug plan for owners in Gujarati (PDF)',
 					text: "For owners and managers. Goes through each owner duty in the City's bed bug rules.",
 					url: 'https://www.sf.gov/sites/default/files/2024-01/BBWrittenPlan_Gujarati.pdf'
 				},
 				{
-					title: 'Bed bug complaint response log (PDF)',
+					title: 'Bed bug complaint response log in Gujarati (PDF)',
 					text: 'For hotel managers. Record each bed bug complaint and what you did about it.',
 					url: 'https://www.sf.gov/sites/default/files/2024-01/BBComplaintResponseLog_Gujarati.pdf'
 				}
@@ -92,27 +92,27 @@ export const languageGuides = {
 			cardClass: 'authored',
 			cards: [
 				{
-					title: 'Tenant complaint form (PDF)',
+					title: 'Tenant complaint form in Hindi (PDF)',
 					text: 'For tenants. Tell your landlord in writing about bed bugs, cockroaches, rodents, or mold.',
 					url: 'https://www.sf.gov/sites/default/files/2024-01/BBComplaintReportForm_Hindi.pdf'
 				},
 				{
-					title: 'Bed bug guide for tenants (PDF)',
+					title: 'Bed bug guide for tenants in Hindi (PDF)',
 					text: 'For tenants. Learn about bed bugs and how to prevent them.',
 					url: 'https://www.sf.gov/sites/default/files/2024-02/TenantsGuideHindi.pdf'
 				},
 				{
-					title: 'Bed bug guide for hotel managers (PDF)',
+					title: 'Bed bug guide for hotel managers in Hindi (PDF)',
 					text: 'For residential hotel (SRO) managers. How to prevent and control bed bugs.',
 					url: 'https://www.sf.gov/sites/default/files/2024-02/ManagersGuideHindi.pdf'
 				},
 				{
-					title: 'Sample bed bug plan for owners (PDF)',
+					title: 'Sample bed bug plan for owners in Hindi (PDF)',
 					text: "For owners and managers. Goes through each owner duty in the City's bed bug rules.",
 					url: 'https://www.sf.gov/sites/default/files/2024-01/BBWrittenPlan_Hindi.pdf'
 				},
 				{
-					title: 'Bed bug complaint response log (PDF)',
+					title: 'Bed bug complaint response log in Hindi (PDF)',
 					text: 'For hotel managers. Record each bed bug complaint and what you did about it.',
 					url: 'https://www.sf.gov/sites/default/files/2024-01/BBComplaintResponseLog_Hindi.pdf'
 				}
@@ -125,7 +125,7 @@ export const languageGuides = {
 			cardClass: 'authored',
 			cards: [
 				{
-					title: 'Mosquito prevention flyer (PDF)',
+					title: 'Mosquito prevention flyer in Russian (PDF)',
 					text: 'How to stop mosquitoes from breeding at home and avoid bites.',
 					url: 'https://www.sf.gov/sites/default/files/2024-01/mosqflyer_russian.pdf'
 				}
@@ -138,7 +138,7 @@ export const languageGuides = {
 			cardClass: 'authored',
 			cards: [
 				{
-					title: 'Tenant complaint form (PDF)',
+					title: 'Tenant complaint form in English, Spanish, Tagalog, and Chinese (PDF)',
 					text: 'For tenants. Tell your landlord in writing about bed bugs, cockroaches, rodents, or mold. One form in English, Spanish, Tagalog, and Chinese.',
 					url: 'https://api.sf.gov/documents/23130/BBComplaintReportForm_g120G9V.pdf'
 				}
@@ -151,12 +151,12 @@ export const languageGuides = {
 			cardClass: 'authored',
 			cards: [
 				{
-					title: 'Tenant complaint form (PDF)',
+					title: 'Tenant complaint form in English, Spanish, Tagalog, and Chinese (PDF)',
 					text: 'For tenants. Tell your landlord in writing about bed bugs, cockroaches, rodents, or mold. One form in English, Spanish, Tagalog, and Chinese.',
 					url: 'https://api.sf.gov/documents/23130/BBComplaintReportForm_g120G9V.pdf'
 				},
 				{
-					title: 'Mosquito prevention flyer (PDF)',
+					title: 'Mosquito prevention flyer in Tagalog (PDF)',
 					text: 'How to stop mosquitoes from breeding at home and avoid bites.',
 					url: 'https://www.sf.gov/sites/default/files/2024-01/mosqflyer_tagalog.pdf'
 				}
@@ -169,13 +169,13 @@ export const languageGuides = {
 			cardClass: 'authored',
 			cards: [
 				{
-					title: 'Video: keep roaches away',
+					title: 'Video in Chinese: keep roaches away',
 					text: '5 easy steps to keep cockroaches out of your home.',
 					url: 'https://www.youtube.com/watch?v=REimdNDUDrM',
 					karl: 'Not a document: an External link in this Resource section, not a Document Picker upload. Children’s EHP SFDPH on YouTube; the retiring resource collection lists it.'
 				},
 				{
-					title: 'Video: keep mold out of your home',
+					title: 'Video in Chinese: keep mold out of your home',
 					text: 'A parent shows how airing out rooms and fixing leaks stops mold.',
 					url: 'https://www.youtube.com/watch?v=Xri8N4EJdL4',
 					karl: 'Not a document: an External link in this Resource section, not a Document Picker upload. Children’s EHP SFDPH on YouTube; the retiring resource collection lists it.'
@@ -189,13 +189,13 @@ export const languageGuides = {
 			cardClass: 'authored',
 			cards: [
 				{
-					title: 'Video: keep roaches away',
+					title: 'Video in Spanish: keep roaches away',
 					text: '5 easy steps to keep cockroaches out of your home.',
 					url: 'https://www.youtube.com/watch?v=Jw5TB3Kgoeo',
 					karl: 'Not a document: an External link in this Resource section, not a Document Picker upload. Children’s EHP SFDPH on YouTube; the retiring resource collection lists it.'
 				},
 				{
-					title: 'Video: keep mold out of your home',
+					title: 'Video in Spanish: keep mold out of your home',
 					text: 'A parent shows how airing out rooms and fixing leaks stops mold.',
 					url: 'https://www.youtube.com/watch?v=o1TlLA6g7Xg',
 					karl: 'Not a document: an External link in this Resource section, not a Document Picker upload. Children’s EHP SFDPH on YouTube; the retiring resource collection lists it.'

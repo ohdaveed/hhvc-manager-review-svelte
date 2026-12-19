@@ -149,7 +149,7 @@ export const rodentsPrevention = {
 			karl: "Maps to a Title and text block: Title = this heading, Text = the two paragraphs plus the bulleted list below. Each link is a Link-tool External link folded into this block's rich text — the verified Information schema has no external-URL card, so links are kept inline rather than as cards. On 2026-12-13 (consistency audit) the UC IPM Spanish-resources link left the list for a paragraph of its own, word for word, to keep the list at 5, as the cockroach guide did with its video; the bed bug and mold guides carry it the same way.",
 			kind: 'placement',
 			paragraphs: [
-				'These guides come from the University of California Statewide Integrated Pest Management Program (UC IPM), the CDC, and SF Environment.',
+				'These guides come from the University of California Statewide Integrated Pest Management Program (UC IPM), the Centers for Disease Control and Prevention (CDC), and SF Environment.',
 				'[UC IPM: Recursos en español](https://ipm.ucanr.edu/IPMPROJECT/recursos-espanol.html). Guías sobre plagas en español.'
 			],
 			bullets: [

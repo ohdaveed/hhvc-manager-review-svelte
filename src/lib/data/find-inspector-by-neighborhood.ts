@@ -35,7 +35,7 @@ export const inspectorLookup = {
 					button: 'Find your inspector',
 					buttonUrl: '#',
 					callout: {
-						text: 'This button is a placeholder until HHVC confirms the real lookup tool and entry point.'
+						text: 'This button is a placeholder until Healthy Housing and Vector Control confirms the real lookup tool and entry point.'
 					}
 				}
 			]

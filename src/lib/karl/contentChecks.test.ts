@@ -3,8 +3,9 @@
  *
  * A ratchet in both directions, like the repo's other baselines: a new finding
  * fails, and so does a fixed one still listed here, so the list only shrinks
- * and nobody has to remember to tighten it. The findings below are the ones
- * the 2026-12-19 paste-readiness audit found, kept until the copy is fixed.
+ * and nobody has to remember to tighten it. The 2026-12-19 paste-readiness
+ * audit found 19; the copy fixes that followed the same day brought the list
+ * to zero, so any finding now is new.
  * A failing run prints the list it expects; copy it, never hand-edit a count.
  */
 import { describe, expect, it } from 'vitest';
@@ -12,27 +13,7 @@ import { pagesByKey } from '#lib/data/index.ts';
 import { contentCheckFindings } from './contentChecks';
 import { transcriptFor, type Corpus, type Transcript } from './transcript';
 
-const KNOWN: string[] = [
-	"afterReport · p-as-heading · **Complaint → Inspection → Notice of Violation → Compliance period → Follow-up inspection → Reinspection fee → Citation or Director's Hearing if unresolved.**",
-	'animalWasteReport · pdf-link-unlabelled · CDC: Raccoon latrines identification and clean-up (PDF)',
-	'article11Compliance · pdf-link-unlabelled · tenant complaint form',
-	'article11Compliance · pdf-link-unlabelled · complaint response log',
-	'mosquitoControl · link-name-raw-url · SFMosquito.org',
-	'languageGuides · duplicate-document-title · Bed bug guide for tenants (PDF)',
-	'languageGuides · duplicate-document-title · Bed bug guide for hotel managers (PDF)',
-	'languageGuides · duplicate-document-title · Sample bed bug plan for owners (PDF)',
-	'languageGuides · duplicate-document-title · Tenant complaint form (PDF)',
-	'languageGuides · duplicate-document-title · Bed bug guide for tenants (PDF)',
-	'languageGuides · duplicate-document-title · Bed bug guide for hotel managers (PDF)',
-	'languageGuides · duplicate-document-title · Sample bed bug plan for owners (PDF)',
-	'languageGuides · duplicate-document-title · Bed bug complaint response log (PDF)',
-	'languageGuides · duplicate-document-title · Mosquito prevention flyer (PDF)',
-	'languageGuides · duplicate-document-title · Tenant complaint form (PDF)',
-	'languageGuides · duplicate-document-title · Tenant complaint form (PDF)',
-	'languageGuides · duplicate-document-title · Mosquito prevention flyer (PDF)',
-	'bedBugsInfo · pdf-link-unlabelled · bed bug disposal label (PDF)',
-	'bedBugsInfo · pdf-link-unlabelled · sample bed bug plan (PDF)'
-];
+const KNOWN: string[] = [];
 
 const corpus = pagesByKey as unknown as Corpus;
 

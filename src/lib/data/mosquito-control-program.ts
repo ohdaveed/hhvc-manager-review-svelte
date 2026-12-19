@@ -58,8 +58,8 @@ export const mosquitoControl = {
 			karl: 'Maps to an "Information section" → Title and text block: Title = this heading, Text = the bulleted list of links in rich text (resolves D3 Finding B — Information has no external-link Related chooser). The flyer (api.sf.gov/documents/52928) is a Document link (Choose a document): pick it with the Document icon in the rich text toolbar rather than typing the file URL, which changes when the document is replaced (Help Center › Body, Main body, Text and title › Document); the transcript lists it as an External link by URL. The other four are External links.',
 			kind: 'body',
 			bullets: [
-				'[Mosquito prevention flyer](https://api.sf.gov/documents/52928/Mosquito_Flyer-_English.html). The SFDPH "Fight the Bite" flyer that inspectors hand out.',
-				'[SFMosquito.org](https://www.sfmosquito.org/) — program news, trap data, and West Nile tips.',
+				'[Mosquito prevention flyer](https://api.sf.gov/documents/52928/Mosquito_Flyer-_English.html). The "Fight the Bite" flyer our inspectors hand out.',
+				'[Mosquito news, trap data, and West Nile tips at SFMosquito.org](https://www.sfmosquito.org/).',
 				'[California West Nile virus info](https://www.westnile.ca.gov/) — State guide on West Nile risk and control.',
 				'[Report a dead bird to the State](https://westnile.ca.gov/report) — dead birds help track West Nile. Report them to the State.',
 				'[UC IPM Pest Notes: Mosquitoes](https://ipm.ucanr.edu/home-and-landscape/mosquitoes/) — UC guide on cutting mosquitoes at home.'

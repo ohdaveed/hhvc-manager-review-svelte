@@ -93,7 +93,7 @@ export const ipmEducation = {
 			kind: 'body',
 			component: 'supporting',
 			paragraphs: [
-				'Session content follows the same integrated pest management guidance HHVC recommends to property owners and managers. That guidance sits under Article 11 of the San Francisco Health Code.',
+				'Session content follows the same integrated pest management guidance Healthy Housing and Vector Control recommends to property owners and managers. That guidance sits under Article 11 of the San Francisco Health Code.',
 				'See [Integrated pest management for property owners and managers](ownerGuidance) for the compliance-focused version of this guidance.'
 			],
 			bullets: [

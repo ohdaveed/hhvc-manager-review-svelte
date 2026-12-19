@@ -75,7 +75,7 @@ export const afterReport = {
 			kind: 'body',
 			paragraphs: [
 				'If an inspection identifies a violation, Environmental Health will issue a Notice of Violation (NOV) to the responsible parties. The NOV lists what must be corrected and sets a deadline based on how serious the problem is.',
-				"**Complaint → Inspection → Notice of Violation → Compliance period → Follow-up inspection → Reinspection fee → Citation or Director's Hearing if unresolved.**"
+				"The usual order is: your complaint, an inspection, a Notice of Violation, time to fix the problem, and a follow-up inspection. If the problem is still not fixed, the owner pays a reinspection fee and can get a citation or a Director's Hearing."
 			]
 		},
 		{
