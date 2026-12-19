@@ -35,13 +35,13 @@ export const afterReport = {
 				'**You report through 311.** 311 receives the report and sends it to the right City department when possible.',
 				'**Environmental Health reviews the report.** Healthy Housing and Vector Control (HHVC) may review the complaint if it involves a housing or pest-related public health concern. 311 routes the complaint to Environmental Health, and HHVC assigns it to an inspector. This can take a few days. We process complaints on weekdays.',
 				{
-					text: '**Another agency may take it.** If your complaint involves structural water intrusion, HHVC routes it to the Department of Building Inspection (DBI). That includes leaking roof frames, structural plumbing leaks, and broken water heaters. DBI handles these under the San Francisco Housing Code (2025). HHVC handles only moisture from condensation, humidity, or poor ventilation.',
+					text: '**Another agency may take it.** HHVC sends structural water leaks to the Department of Building Inspection (DBI), such as leaking roof frames, structural plumbing leaks, and broken water heaters. DBI handles these under the San Francisco Housing Code (2025). HHVC handles only moisture from condensation, humidity, or poor ventilation.',
 					unverified: true,
 					unverifiedReason:
 						'The "San Francisco Housing Code (2025)" citation has zero tier-1 support (source-of-truth audit 2026-07-06, cross-cutting finding #1) — the DBI routing split looks intentional, but the statutory citation and "(2025)" edition tag trace only to tier-3 NotebookLM material. Source a real Housing Code citation or soften to "may be routed to DBI" before publication.'
 				},
 				'**An inspector may contact you.** If you gave contact information, an inspector may contact you to ask questions or schedule a visit.',
-				'**An inspection may happen.** If you did not give contact information, an inspection may still happen without notice when areas can be accessed. This is more likely if the report describes an urgent health or safety risk. To get ready for a visit, follow [Report a pest problem, start to finish](stepPestReport).'
+				'**An inspection may happen.** If you did not give contact information, an inspector may still visit without notice when they can get in. This is more likely for an urgent health or safety risk. To get ready, follow [Report a pest problem, start to finish](stepPestReport).'
 			]
 		},
 		{

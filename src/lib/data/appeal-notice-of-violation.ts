@@ -92,5 +92,5 @@ export const appealNotice = {
 	],
 	seoTitle: 'Question a Notice of Violation | SF.gov',
 	metaDescription:
-		'Talk to the investigator named on your notice if you disagree with a Healthy Housing and Vector Control violation.'
+		'If you disagree with a notice of violation, talk to the investigator named on your notice.'
 };
