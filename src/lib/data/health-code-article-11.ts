@@ -7,7 +7,7 @@ export const article11Guide = {
 	editorStatus: 'needs-review',
 	seoTitle: 'Health Code Article 11 in plain language | SF.gov',
 	metaDescription:
-		'Plain-language explanations of San Francisco Health Code Article 11 rules for garbage, pests, mold, rodents, and other public health nuisances.',
+		'Plain-language guide to San Francisco Health Code Article 11 rules on garbage, pests, mold, and rodents.',
 	editorNote:
 		'Draft Report content for the Article 11 sections and violation types HHVC cites most often. It deliberately separates the legal citation from the plain-language translation, links each condition to the existing reporting route, and does not invent deadlines, fines, or case outcomes. Citations are based on the repository’s Article 11 interpretation guide and violation-content source; confirm every excerpt against the official municipal code and obtain legal review before publishing. Report panels, recorded the same way on inspectionsAnnual so the two Reports can be compared (audit 2026-12-13): Date = reportDate; Spotlight = the municipal-code link; Content = every section, with links to other pages as internal links in the Body rich text (the cards are mockup presentation, and Karl publishes only their titles as link text). Left empty: Print version (no print document exists) and Partner agencies (none tagged; inspectionsAnnual tags Environmental Health, and whether this page should too is open). Primary agency is supplied by hand (U6).',
 	spotlight: {
