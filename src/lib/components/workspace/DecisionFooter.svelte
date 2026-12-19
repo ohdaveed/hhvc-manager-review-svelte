@@ -54,9 +54,9 @@
 	// "3 sections go into Karl." says nothing to act on, so the line shows only
 	// when the summary names something that needs attention.
 	const karlProblem = $derived(
-		!!karlReadiness &&
+		Boolean(karlReadiness) &&
 			(['needs-fix', 'unconfirmed', 'unplaced'] as const).some((s) =>
-				PLACEMENT_LABELS[s].counted.some((w) => karlReadiness.includes(w))
+				PLACEMENT_LABELS[s].counted.some((w) => karlReadiness!.includes(w))
 			)
 	);
 	const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;

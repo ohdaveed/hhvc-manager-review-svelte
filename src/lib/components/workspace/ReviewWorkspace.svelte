@@ -106,7 +106,7 @@
 	// outline use, not a second measurement. `null` with no page to read.
 	const outline = outlineContext();
 	const openIssues = $derived.by(() => {
-		if (!page || typeof pageData !== 'object' || !pageData) return null;
+		if (!page) return null;
 		let n = 0;
 		if (analyzeReadability(pageData as never).targetStatus === 'issue') n++;
 		const plain = plainLanguageFindings(pageData as never);
