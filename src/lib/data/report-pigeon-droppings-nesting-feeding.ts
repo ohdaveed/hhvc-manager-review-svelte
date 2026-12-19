@@ -2,7 +2,8 @@ export const pigeonReport = {
 	slug: 'sf.gov/report-pigeon-droppings-nesting-or-feeding',
 	type: 'Transaction',
 	title: 'Report pigeon droppings, nesting, or feeding',
-	summary: 'Roosting birds, feathers, or bird waste on a building, and people who feed them.',
+	summary:
+		'Report pigeons roosting or nesting, their droppings or feathers, or people feeding them at a building.',
 	primaryAgency: 'Healthy Housing and Vector Control',
 	// Karl's Contact us block (get_help -> Phone number), in the order and wording
 	// live SF.gov 311 report pages use (2026-11-26 page review). In the step text

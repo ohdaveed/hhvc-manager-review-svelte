@@ -2,7 +2,8 @@ export const animalWasteReport = {
 	slug: 'sf.gov/report-animal-waste-on-property',
 	type: 'Transaction',
 	title: 'Report animal waste on a property',
-	summary: 'Dog poop, cat waste, or raccoon droppings in a yard, building, or shared area.',
+	summary:
+		'Report dog poop, cat waste, or raccoon droppings left in a yard, building, or shared area.',
 	primaryAgency: 'Healthy Housing and Vector Control',
 	// Karl's Contact us block (get_help -> Phone number), in the order and wording
 	// live SF.gov 311 report pages use (2026-11-26 page review). In the step text

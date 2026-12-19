@@ -3,7 +3,7 @@ export const mosquitoReport = {
 	type: 'Transaction',
 	title: 'Report mosquitoes or standing water',
 	summary:
-		'Biting insects or breeding water in a yard, building, public space, or nearby catch basin.',
+		'Report biting mosquitoes, or standing water where they breed, at a home, building, or public space.',
 	primaryAgency: 'Healthy Housing and Vector Control',
 	// Karl's Contact us block (get_help -> Phone number), in the order and wording
 	// live SF.gov 311 report pages use (2026-11-26 page review). In the step text

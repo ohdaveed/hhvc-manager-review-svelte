@@ -3,7 +3,7 @@ export const sewageReport = {
 	type: 'Transaction',
 	title: 'Report a sewage leak or backup',
 	summary:
-		'Raw waste from a drain, toilet, cleanout, or pipe, inside a building or in a yard or shared area.',
+		'Report sewage from a drain, toilet, cleanout, or pipe inside a building, or in a yard or shared area.',
 	primaryAgency: 'Healthy Housing and Vector Control',
 	// Karl's Contact us block (get_help -> Phone number), in the order and wording
 	// live SF.gov 311 report pages use (2026-11-26 page review). In the step text

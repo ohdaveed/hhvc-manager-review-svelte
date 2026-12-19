@@ -3,7 +3,7 @@ export const moldReport = {
 	type: 'Transaction',
 	title: 'Report mold',
 	summary:
-		'Visible growth on a wall or ceiling from humidity, condensation, or a leak in a home or building.',
+		'Report mold on a wall or ceiling from humidity, condensation, or a leak in a home or building.',
 	primaryAgency: 'Healthy Housing and Vector Control',
 	// Karl's Contact us block (get_help -> Phone number), in the order and wording
 	// live SF.gov 311 report pages use (2026-11-26 page review). In the step text

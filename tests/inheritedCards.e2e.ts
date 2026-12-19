@@ -11,7 +11,7 @@ import { gotoSignedIn } from './signedIn';
  */
 const PAGE = '/review/departments--healthy-housing-and-vector-control';
 const SUMMARY =
-	'Droppings, burrows, gnaw marks, or rodent mites in a home, building, yard, or shared area.';
+	'Report rats, mice, or signs of them, like droppings or gnaw marks, in a home, building, or yard.';
 
 test('an inherited Services card shows its linked page’s summary and cannot be edited', async ({
 	page

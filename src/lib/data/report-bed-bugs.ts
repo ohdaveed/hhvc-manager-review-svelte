@@ -3,7 +3,7 @@ export const bedBugReport = {
 	type: 'Transaction',
 	title: 'Report bed bugs',
 	summary:
-		'Report bed bugs in your unit or building to 311, and learn what property owners must do.',
+		'Report bed bugs, or signs of them, like bites or small dark spots, in your unit or building.',
 	primaryAgency: 'Healthy Housing and Vector Control',
 	// Karl's Contact us block (get_help -> Phone number), in the order and wording
 	// live SF.gov 311 report pages use (2026-11-26 page review). In the step text

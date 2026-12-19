@@ -2,7 +2,8 @@ export const insectsReport = {
 	slug: 'sf.gov/report-cockroaches-or-other-insects',
 	type: 'Transaction',
 	title: 'Report cockroaches or other insects',
-	summary: 'Cockroaches, fleas, flies, wasps, or mites in a home, building, yard, or shared area.',
+	summary:
+		'Report cockroaches, fleas, flies, wasps, or mites in a home, building, yard, or shared area.',
 	primaryAgency: 'Healthy Housing and Vector Control',
 	// Karl's Contact us block (get_help -> Phone number), in the order and wording
 	// live SF.gov 311 report pages use (2026-11-26 page review). In the step text
