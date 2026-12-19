@@ -1,9 +1,10 @@
 /** Shared Karl handoff rules (URLs, nav paths, stale edits, severity, markdown export) used by UI and `placement.ts`. */
 import { KARL_NAV, panelByRawName } from '#lib/legacy-core/karl-blocks.js';
+import { afterPasteMarkdown, pagesToLink } from './afterPaste';
 import { inheritedTargetOf } from './inheritedCards';
 import type { ReviewRecord } from './reviewRecord';
 import { requiredToSave } from './schema';
-import { transcriptFor, transcriptMarkdown, type Corpus } from './transcript';
+import { transcriptFor, transcriptMarkdown, type Corpus, type Transcript } from './transcript';
 
 /* eslint-disable-next-line @typescript-eslint/no-explicit-any --
    the legacy Karl modules and corpus pages are untyped at this boundary. */
@@ -131,7 +132,23 @@ export function buildTranscriptMarkdown(
 ): string {
 	const transcript = transcriptFor(page, record, pages);
 	const stale = staleEditsOf(record, page, pages);
-	return withStale(transcriptMarkdown(transcript), stale);
+	return exportMarkdown(transcript, stale, pages, page);
+}
+
+/**
+ * The export as an editor works through it: stale edits above the first panel,
+ * the panels, then the pages to pick once the copy is pasted. That last part
+ * is at the end because it is the last thing done; see `./afterPaste`.
+ */
+function exportMarkdown(
+	transcript: Transcript,
+	stale: StaleEdit[],
+	pages: Corpus,
+	page: AnyEntry
+): string {
+	const body = withStale(transcriptMarkdown(transcript), stale);
+	const after = afterPasteMarkdown(pagesToLink(transcript, pages, page));
+	return after ? `${body.trimEnd()}\n\n${after}` : body;
 }
 
 export type BlueprintHandoff = {
@@ -149,6 +166,6 @@ export function handoffFor(
 	const stale = staleEditsOf(record, page, pages);
 	return {
 		stale,
-		markdown: withStale(transcriptMarkdown(transcript), stale)
+		markdown: exportMarkdown(transcript, stale, pages, page)
 	};
 }
