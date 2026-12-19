@@ -24,7 +24,7 @@ export const cockroachesPrevention = {
 			karl: 'Maps to an "Information section" → Title and text block: Title = this heading, Text = the two paragraphs below. The EPA link in the first is a Link-tool External link, carried over on 2026-12-12 from the retiring resource collection ("Asthma Triggers: Gain Control").',
 			kind: 'body',
 			paragraphs: [
-				'Cockroach droppings and shed skins get into the air and can trigger asthma, especially in children who live in apartment buildings. The EPA explains [how to control asthma triggers at home](https://www.epa.gov/asthma/asthma-triggers-gain-control).',
+				'Cockroach droppings and shed skins get into the air and can trigger asthma, especially in children who live in apartment buildings. The U.S. Environmental Protection Agency (EPA) explains [how to control asthma triggers at home](https://www.epa.gov/asthma/asthma-triggers-gain-control).',
 				'The German cockroach is the most common kind in San Francisco homes. It lives indoors, near food and water, and spreads quickly.'
 			]
 		},
@@ -110,7 +110,7 @@ export const cockroachesPrevention = {
 			kind: 'placement',
 			paragraphs: [
 				'These guides come from the University of California Statewide Integrated Pest Management Program (UC IPM) and SF Environment.',
-				"You can also watch SFDPH's video, [5 easy steps to keep roaches away](https://www.youtube.com/watch?v=S-aJzCk-rNQ)."
+				"You can also watch the San Francisco Department of Public Health's video, [5 easy steps to keep roaches away](https://www.youtube.com/watch?v=S-aJzCk-rNQ)."
 			],
 			bullets: [
 				'[UC IPM: Cockroaches](https://ipm.ucanr.edu/home-and-landscape/cockroaches/). How to identify the kind you have and control it.',

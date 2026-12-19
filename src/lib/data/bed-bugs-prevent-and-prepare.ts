@@ -98,7 +98,7 @@ export const bedBugsInfo = {
 			kind: 'body',
 			bullets: [
 				'**Do not throw furniture away yet.** Moving infested items can spread bed bugs to other units. Wait until the pest control company tells you what to do.',
-				'**Label anything you throw out.** Seal it in plastic and mark it "infested with bed bugs" so no one takes it home. You can print the City’s [bed bug disposal label (PDF)](https://api.sf.gov/documents/23692/BBDisposalLabel_MYHBOQV.pdf).',
+				'**Label anything you throw out.** Seal it in plastic and mark it "infested with bed bugs" so no one takes it home. You can print the City’s [bed bug disposal label (PDF, 488 KB)](https://api.sf.gov/documents/23692/BBDisposalLabel_MYHBOQV.pdf).',
 				'**Do not use bug bombs or foggers.** They do not kill bed bugs hiding in cracks, and they can push bugs into other rooms.'
 			]
 		},
@@ -128,7 +128,7 @@ export const bedBugsInfo = {
 			kind: 'body',
 			paragraphs: [
 				'Owners have more to do for bed bugs than for other pests. The duties for every treatment, like notice before pesticides, are on [What to expect when your building is treated for pests](pestTreatmentInfo).',
-				"The City's [sample bed bug plan (PDF)](https://api.sf.gov/documents/23125/BBWrittenPlan_i4cgcrO.pdf) goes through each owner duty in the bed bug rules. Fill it in to show how your building meets them."
+				"The City's [sample bed bug plan (PDF, 122 KB)](https://api.sf.gov/documents/23125/BBWrittenPlan_i4cgcrO.pdf) goes through each owner duty in the bed bug rules. Fill it in to show how your building meets them."
 			],
 			bullets: [
 				'**Give tenants sealable plastic bags** for clothing before and after it is washed.',
@@ -170,7 +170,7 @@ export const bedBugsInfo = {
 			karl: "Maps to a Title and text block: Title = this heading, Text = the two paragraphs plus the bulleted list below. Each link is a Link-tool External link folded into this block's rich text — the verified Information schema has no external-URL card, so links are kept inline rather than as cards. On 2026-12-13 (consistency audit) the UC IPM Spanish-resources link left the list for a paragraph of its own, word for word, to keep the list at 5, as the cockroach guide did with its video; the rat and mold guides carry it the same way.",
 			kind: 'placement',
 			paragraphs: [
-				'These guides come from the University of California Statewide Integrated Pest Management Program (UC IPM), the CDC, the EPA, and SF Environment.',
+				'These guides come from the University of California Statewide Integrated Pest Management Program (UC IPM), the Centers for Disease Control and Prevention (CDC), the U.S. Environmental Protection Agency (EPA), and SF Environment.',
 				'[UC IPM: Recursos en español](https://ipm.ucanr.edu/IPMPROJECT/recursos-espanol.html). Guías sobre plagas en español.'
 			],
 			bullets: [

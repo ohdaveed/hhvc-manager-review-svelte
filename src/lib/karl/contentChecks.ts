@@ -10,8 +10,8 @@
  * `contentChecks.test.ts` holds the corpus to them.
  *
  * Two project rules ride along because they fail the same reader: a PDF link
- * must say "(PDF, <size>)" so nobody downloads a file blind, and two document
- * entries on one page must not share a title, because Karl uses a document's
+ * must say "(PDF, <size>)" so nobody downloads a file blind, and two different
+ * documents on one page must not share a title, because Karl uses a document's
  * title as its link text and a screen reader's link list could not tell them
  * apart.
  *
@@ -45,7 +45,7 @@ const HEADING_FIELD =
 export function contentCheckFindings(transcript: Transcript): CheckFinding[] {
 	const findings: CheckFinding[] = [];
 	const linkTargets = new Map<string, string>();
-	const documentTitles = new Set<string>();
+	const documentTitles = new Map<string, string>();
 
 	for (const entry of transcript.entries) {
 		const fields: { label: string; value: string }[] = entry.fields ?? [];
@@ -59,13 +59,18 @@ export function contentCheckFindings(transcript: Transcript): CheckFinding[] {
 			if (HEADING_FIELD.test(field.label) && !value.trim()) add('empty-heading', '');
 
 			// A document entry is `Entry N — Title`, `— Text`, `— Document to upload`.
+			// The same file listed twice under one title is fine (one form in
+			// several languages); one title on two files is what a link list
+			// cannot tell apart.
 			const documentEntry = /^(Entry \d+) — Title$/.exec(field.label)?.[1];
-			const isDocument =
-				documentEntry !== undefined &&
-				fields.some((f) => f.label.startsWith(`${documentEntry} — Document to upload`));
-			if (isDocument && value.trim()) {
-				if (documentTitles.has(value)) add('duplicate-document-title', value);
-				documentTitles.add(value);
+			const file =
+				documentEntry === undefined
+					? undefined
+					: fields.find((f) => f.label.startsWith(`${documentEntry} — Document to upload`))?.value;
+			if (file !== undefined && value.trim()) {
+				const seen = documentTitles.get(value);
+				if (seen !== undefined && seen !== file) add('duplicate-document-title', value);
+				if (seen === undefined) documentTitles.set(value, file);
 			}
 
 			for (const line of value.split('\n')) {

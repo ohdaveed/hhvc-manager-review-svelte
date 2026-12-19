@@ -67,11 +67,12 @@ export const insectsReport = {
 					title: 'Start your report',
 					text: [
 						'Use 311 to report cockroaches, fleas, flies, wasps, or mites to the City. The [Health Code](https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_health/0-0-0-1890) requires property owners to keep buildings free of them.',
-						'Bed bugs and mosquitoes have their own pages: [Report bed bugs](bedBugReport) and [Report mosquitoes or standing water](mosquitoReport).'
+						'Bed bugs and mosquitoes have their own pages: [Report bed bugs](bedBugReport) and [Report mosquitoes or standing water](mosquitoReport).',
+						'If you see cockroaches or other insects in a restaurant, grocery store, or other food business, still report through 311. Our [Food Safety program](https://www.sf.gov/departments--food-safety) inspects places that sell food.'
 					],
 					button: 'Report through 311',
 					buttonUrl: 'https://www.sf.gov/topics--311-online-services',
-					karl: 'what_to_do -> Section. Section title: "Start your report". Section specifics: Text block (these 2 paragraphs: the action with the Article 11 requirement, folded in on 2026-11-26 from the retired "What the Health Code requires" custom section per HHVC content standards Ch. 8.7.1-8.7.2, and the two pages that took over bed bugs and mosquitoes) + Button link block ("Report through 311", SF.gov page: the 311 online services page, https://www.sf.gov/topics--311-online-services, the same destination as the "View 311 online services" button on the live sf.gov/report-health-nuisance-or-hazards page; it is not in this corpus, so it is written as its URL). The 311 phone lines are not repeated in this step: the Contact us block carries them, and "Other ways to report" is an accordion in Special cases (2026-12-13). The one-line SRO note every report page carried was removed on 2026-11-26 (owner).'
+					karl: 'what_to_do -> Section. Section title: "Start your report". Section specifics: Text block (these 3 paragraphs: the food-business line, added 2026-12-19 with the Food Safety page checked live that day, comes last; the action with the Article 11 requirement, folded in on 2026-11-26 from the retired "What the Health Code requires" custom section per HHVC content standards Ch. 8.7.1-8.7.2, and the two pages that took over bed bugs and mosquitoes) + Button link block ("Report through 311", SF.gov page: the 311 online services page, https://www.sf.gov/topics--311-online-services, the same destination as the "View 311 online services" button on the live sf.gov/report-health-nuisance-or-hazards page; it is not in this corpus, so it is written as its URL). The 311 phone lines are not repeated in this step: the Contact us block carries them, and "Other ways to report" is an accordion in Special cases (2026-12-13). The one-line SRO note every report page carried was removed on 2026-11-26 (owner).'
 				}
 			]
 		},

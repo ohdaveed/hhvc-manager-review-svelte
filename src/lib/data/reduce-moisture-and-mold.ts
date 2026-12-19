@@ -34,11 +34,12 @@ export const reduceMoisture = {
 					license: 'Public domain'
 				}
 			},
-			karl: 'Maps to an "Information section" → Title and text block: Title = this heading, Text = the two paragraphs below. Headed "Mold is a moisture problem" until 2026-12-13 (consistency audit): the four pest guides now use one heading per job, "Why [pest] is a health risk" here; the fieldKey keeps the original ids. The EPA link in the second paragraph is a Link-tool External link, carried over on 2026-12-12 from the retiring resource collection ("Asthma Triggers: Gain Control"). Then an Information section → Image block right after it, holding the mold photo: it shows what "visible mold" on a wet wall looks like, which the paragraphs describe but do not picture. Upload the 1280×960 file (Information images need 700px+ wide, shown uncropped) with the alt text as written. It is a landscape crop of a portrait FEMA photo (Memphis, 2011), cropped so it does not run a full screen tall; the switch-plate markings are incidental text, which Karl allows. Public domain (US federal work) — no attribution required. Karl\'s Image block has no caption field; if HHVC wants the photo credited anyway, type it from the image\'s `credit` as one more line at the end of this block\'s Text, in the format the rat guide uses for its CC BY photo. The mockup draws that line once, as the credit under the photo.',
+			karl: 'Maps to an "Information section" → Title and text block: Title = this heading, Text = the three paragraphs below (the EPA sentence became its own paragraph on 2026-12-19, when spelling out EPA pushed the second paragraph past the length limit). Headed "Mold is a moisture problem" until 2026-12-13 (consistency audit): the four pest guides now use one heading per job, "Why [pest] is a health risk" here; the fieldKey keeps the original ids. The EPA link in the third paragraph is a Link-tool External link, carried over on 2026-12-12 from the retiring resource collection ("Asthma Triggers: Gain Control"). Then an Information section → Image block right after it, holding the mold photo: it shows what "visible mold" on a wet wall looks like, which the paragraphs describe but do not picture. Upload the 1280×960 file (Information images need 700px+ wide, shown uncropped) with the alt text as written. It is a landscape crop of a portrait FEMA photo (Memphis, 2011), cropped so it does not run a full screen tall; the switch-plate markings are incidental text, which Karl allows. Public domain (US federal work) — no attribution required. Karl\'s Image block has no caption field; if HHVC wants the photo credited anyway, type it from the image\'s `credit` as one more line at the end of this block\'s Text, in the format the rat guide uses for its CC BY photo. The mockup draws that line once, as the credit under the photo.',
 			kind: 'body',
 			paragraphs: [
 				'Tiny mold spores are in every home. They only grow into visible mold when a surface stays wet. Stop the water, and you stop the mold.',
-				'Mold can trigger asthma and allergies, especially in children and people with breathing problems. Mold can start to grow in just a couple of days, so act quickly. The EPA lists [other asthma triggers at home](https://www.epa.gov/asthma/asthma-triggers-gain-control), such as dust mites and smoke.'
+				'Mold can trigger asthma and allergies, especially in children and people with breathing problems. Mold can start to grow in just a couple of days, so act quickly.',
+				'The U.S. Environmental Protection Agency (EPA) lists [other asthma triggers at home](https://www.epa.gov/asthma/asthma-triggers-gain-control), such as dust mites and smoke.'
 			]
 		},
 		{
@@ -130,7 +131,7 @@ export const reduceMoisture = {
 				'[UC IPM: Recursos en español](https://ipm.ucanr.edu/IPMPROJECT/recursos-espanol.html). Guías sobre plagas en español.'
 			],
 			bullets: [
-				'[Video: Keep mold out of your home](https://www.youtube.com/watch?v=7A56JwN4cao). In this 2-minute SFDPH video, a parent shows how airing out rooms and fixing leaks stops mold.',
+				'[Video: Keep mold out of your home](https://www.youtube.com/watch?v=7A56JwN4cao). In this 2-minute video from the San Francisco Department of Public Health, a parent shows how airing out rooms and fixing leaks stops mold.',
 				'[CDC: Mold](https://www.cdc.gov/mold-health/about/index.html). How mold affects health.',
 				'[EPA: A brief guide to mold, moisture, and your home](https://www.epa.gov/mold/brief-guide-mold-moisture-and-your-home)',
 				'[UC IPM: Cockroaches](https://ipm.ucanr.edu/home-and-landscape/cockroaches/). Leaks and damp areas give cockroaches water.',
