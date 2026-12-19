@@ -3,7 +3,7 @@ export const garbageReport = {
 	type: 'Transaction',
 	title: 'Report garbage, clutter, or overgrown plants',
 	summary:
-		'Trash build-up, stored materials, or brush that draws pests to a home, yard, or shared area.',
+		'Report garbage, clutter, stored items, or overgrown plants that draw pests to a home or yard.',
 	primaryAgency: 'Healthy Housing and Vector Control',
 	// Karl's Contact us block (get_help -> Phone number), in the order and wording
 	// live SF.gov 311 report pages use (2026-11-26 page review). In the step text

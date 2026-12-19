@@ -3,7 +3,7 @@ export const rodentsReport = {
 	type: 'Transaction',
 	title: 'Report rats or mice',
 	summary:
-		'Droppings, burrows, gnaw marks, or rodent mites in a home, building, yard, or shared area.',
+		'Report rats, mice, or signs of them, like droppings or gnaw marks, in a home, building, or yard.',
 	primaryAgency: 'Healthy Housing and Vector Control',
 	// Karl's Contact us block (get_help -> Phone number), in the order and wording
 	// live SF.gov 311 report pages use (2026-11-26 page review). In the step text
