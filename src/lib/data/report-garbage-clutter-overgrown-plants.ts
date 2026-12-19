@@ -26,7 +26,7 @@ export const garbageReport = {
 			},
 			{
 				label: 'If someone may need support',
-				text: 'Adult Protective Services can help an older or dependent adult who is living with a lot of stored items. [Get help from Adult Protective Services](https://www.sf.gov/recognize-and-get-help-for-elder-abuse-in-san-francisco) If stored items block an exit or could start a fire, the Fire Marshal can help make the building safe. [Report a fire safety concern](https://www.sf.gov/report-fire-life-safety-issue) If you or someone you know is struggling with hoarding, [find hoarding and cluttering support](https://www.sf.gov/information--information-hoarding-and-cluttering).'
+				text: 'Adult Protective Services can help an older or dependent adult who is living with a lot of stored items. [Get help from Adult Protective Services](https://www.sf.gov/recognize-and-get-help-for-elder-abuse-in-san-francisco).\n\nIf stored items block an exit or could start a fire, the Fire Marshal can help make the building safe. [Report a fire safety concern](https://www.sf.gov/report-fire-life-safety-issue).\n\nIf you or someone you know is struggling with hoarding, [find hoarding and cluttering support](https://www.sf.gov/information--information-hoarding-and-cluttering).'
 			}
 		]
 	},

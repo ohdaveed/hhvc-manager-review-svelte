@@ -125,5 +125,5 @@ export const sewageReport = {
 	],
 	seoTitle: 'Report a sewage leak or backup | SF.gov',
 	metaDescription:
-		'Report sewage from a drain, toilet, cleanout, or pipe at a San Francisco home or building. We respond within 48 hours.'
+		'Report sewage from a drain, toilet, or pipe at a San Francisco home or building. We respond within 48 hours.'
 };
