@@ -1845,7 +1845,7 @@ PLACEHOLDER: the street address, floor, and public counter hours are not confirm
 
 - PLACEHOLDER: street address and floor
 - PLACEHOLDER: public counter hours, and whether an appointment is needed
-- PLACEHOLDER: mailing address, if it differs from the street address
+- **Mail to:** Department of Public Health, 49 South Van Ness Ave, Suite 600, San Francisco, CA 94103
 - PLACEHOLDER: accessible entrance and nearest transit
 
 ### Body — \`body\` [CHOOSE] — page not approved
@@ -4322,6 +4322,8 @@ The San Francisco Mosquito Control Program is part of Healthy Housing and Vector
 
 Mosquitoes can spread diseases such as West Nile virus. Reducing standing water around homes and buildings is the most effective way to prevent breeding.
 
+We may put mosquito traps on a property for a few days to find where mosquitoes breed. Then we work with the owner to fix the problem.
+
 ### Information section — \`information_section\` [TYPE] — page not approved
 
 **Title:**
@@ -5425,7 +5427,7 @@ You need to pay if you own an apartment building with 3 or more rental units dur
 - If you own and live in the building, count the rental units. If you rent 3 or more units, you still need to pay.
 - If you rent fewer than 3 units, complete, sign, and return the certification on your invoice.
 - Vacant units and units occupied by relatives still count as rental units.
-- Condominium, commercial, and tenancy-in-common buildings do not pay this fee. Send the proof requested on your invoice.
+- Condominium, commercial, and tenancy-in-common (TIC) buildings do not pay this fee. Mark your building type on the invoice and send proof, such as a condominium grand deed, business permits, or a TIC agreement.
 - [Property owner responsibilities](ownerHub)
 
 **Section 2 — Section title:**
@@ -5593,7 +5595,7 @@ What owners and managers must do
 **Text:**
 
 - **Look into pest reports within 72 hours**, and write each one in a log the pest control company can see.
-- **Hire a licensed pest control company.** The company must also be licensed to do business in San Francisco.
+- **Hire a licensed pest control company.** It must also be licensed to do business in San Francisco. Check a license with the California Structural Pest Control Board at 916-561-8704. If a company cannot show proof, call us at 415-252-3862.
 - **Give tenants notice before any pesticide is used.** The notice must name the product and give the phone number for Poison Control.
 - **Help tenants who cannot prepare their unit** because of a disability or medical need.
 
@@ -5842,6 +5844,7 @@ While you wait: tips to help with the problem
 
 - **Do not feed pigeons:** Feeding attracts droppings, roosting, and other pests.
 - **Clean up droppings safely:** Wet down droppings with a disinfectant and wear gloves. Never dry-sweep them.
+- **Never poison, trap, or shoot pigeons:** It is not allowed. If you own the building, ask the San Francisco Fire Department before you put up netting that could block an emergency exit.
 
 ### Accordion title and text — \`supporting_information\` [TYPE] — page not approved
 
@@ -6989,7 +6992,7 @@ Other conditions HHVC can inspect
 
 **Text:**
 
-- Shared kitchens, bathrooms, and garbage areas in single room occupancy (SRO) hotels
+- Shared kitchens, bathrooms, and garbage areas in single room occupancy (SRO) hotels, tourist hotels, and shelters such as transitional homes, drop-in centers, and drug treatment centers
 - Places where pests nest or hide, such as burrows, nesting materials, or wildlife dens, when they create a health hazard
 - Other conditions the Director of Health decides are a threat to public health or safety
 

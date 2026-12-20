@@ -18,11 +18,12 @@ export const mosquitoControl = {
 		},
 		{
 			heading: 'What the program does',
-			karl: 'Maps to an "Information section" → Title and text block: Title = this heading, Text = the two paragraphs below.',
+			karl: 'Maps to an "Information section" → Title and text block: Title = this heading, Text = the three paragraphs below. The third (traps) is from the live sf.gov page Keeping your building free of vermin, read 2026-12-20.',
 			kind: 'body',
 			paragraphs: [
 				'The San Francisco Mosquito Control Program is part of Healthy Housing and Vector Control. The program monitors mosquito activity and treats catch basins and standing water when needed. It also responds to reports that may affect public health.',
-				'Mosquitoes can spread diseases such as West Nile virus. Reducing standing water around homes and buildings is the most effective way to prevent breeding.'
+				'Mosquitoes can spread diseases such as West Nile virus. Reducing standing water around homes and buildings is the most effective way to prevent breeding.',
+				'We may put mosquito traps on a property for a few days to find where mosquitoes breed. Then we work with the owner to fix the problem.'
 			]
 		},
 		{

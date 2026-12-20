@@ -52,7 +52,12 @@ export const ehOffice = {
 			bullets: [
 				'PLACEHOLDER: street address and floor',
 				'PLACEHOLDER: public counter hours, and whether an appointment is needed',
-				'PLACEHOLDER: mailing address, if it differs from the street address',
+				{
+					text: '**Mail to:** Department of Public Health, 49 South Van Ness Ave, Suite 600, San Francisco, CA 94103',
+					unverified: true,
+					unverifiedReason:
+						'Taken from the live sf.gov page Pay your annual healthy housing fee for apartment buildings (read 2026-12-20), which gives it as the address for letters. Confirm it is current, and whether it is also the street address for visits.'
+				},
 				'PLACEHOLDER: accessible entrance and nearest transit'
 			]
 		},

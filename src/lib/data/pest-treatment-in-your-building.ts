@@ -38,7 +38,12 @@ export const pestTreatmentInfo = {
 					unverifiedReason:
 						"Owner/Operator Guidelines item 2 (Director's Rules excerpt). Confirm against the v4 Director's Rules draft before publication."
 				},
-				'**Hire a licensed pest control company.** The company must also be licensed to do business in San Francisco.',
+				{
+					text: '**Hire a licensed pest control company.** It must also be licensed to do business in San Francisco. Check a license with the California Structural Pest Control Board at 916-561-8704. If a company cannot show proof, call us at 415-252-3862.',
+					unverified: true,
+					unverifiedReason:
+						'Both numbers are from the live sf.gov page Keeping your building free of vermin (read 2026-12-20). 415-252-3862 is not the main HHVC line (415-252-3800): confirm it still reaches HHVC.'
+				},
 				'**Give tenants notice before any pesticide is used.** The notice must name the product and give the phone number for Poison Control.',
 				'**Help tenants who cannot prepare their unit** because of a disability or medical need.'
 			]
