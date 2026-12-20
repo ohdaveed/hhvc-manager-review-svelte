@@ -33,9 +33,9 @@ export const afterReport = {
 			ordered: true,
 			bullets: [
 				'**You report through 311.** 311 receives the report and sends it to the right City department when possible.',
-				'**We review your report.** If it is about pests, mold, garbage, sewage, or an unsanitary building, 311 sends it to Healthy Housing and Vector Control (HHVC), part of Environmental Health. We assign it to an inspector. This can take a few days, and we process reports on weekdays.',
+				'**We review your report.** If it is about pests, mold, garbage, sewage, or an unsanitary building, 311 sends it to Healthy Housing and Vector Control, part of Environmental Health. We assign it to an inspector. This can take a few days, and we process reports on weekdays.',
 				{
-					text: '**Another agency may take it.** HHVC sends structural water leaks to the Department of Building Inspection (DBI), such as leaking roof frames, structural plumbing leaks, and broken water heaters. DBI handles these under the San Francisco Housing Code (2025). HHVC handles only moisture from condensation, humidity, or poor ventilation.',
+					text: '**Another agency may take it.** We send structural water leaks to the Department of Building Inspection, such as leaking roof frames, structural plumbing leaks, and broken water heaters. Building Inspection handles these under the San Francisco Housing Code (2025). We handle only moisture from condensation, humidity, or poor ventilation.',
 					unverified: true,
 					unverifiedReason:
 						'The "San Francisco Housing Code (2025)" citation has zero tier-1 support (source-of-truth audit 2026-07-06, cross-cutting finding #1) — the DBI routing split looks intentional, but the statutory citation and "(2025)" edition tag trace only to tier-3 NotebookLM material. Source a real Housing Code citation or soften to "may be routed to DBI" before publication.'
@@ -74,7 +74,7 @@ export const afterReport = {
 			karl: 'Maps to a Title and text block: Title = this heading, Text = the two paragraphs below. The enforcement-chain line (Article 11 Interpretation Guide v1.0) was the first item of an 8-item list until 2026-11-26; it is a sentence, so it is a paragraph now, and the deadlines and consequences that followed it are the next two sections.',
 			kind: 'body',
 			paragraphs: [
-				'If an inspection identifies a violation, Environmental Health will issue a Notice of Violation (NOV) to the responsible parties. The NOV lists what must be corrected and sets a deadline based on how serious the problem is.',
+				'If an inspection identifies a violation, Environmental Health will issue a notice of violation to the responsible parties. The notice lists what must be corrected and sets a deadline based on how serious the problem is.',
 				"The usual order is: your complaint, an inspection, a Notice of Violation, time to fix the problem, and a follow-up inspection. If the problem is still not fixed, the owner pays a reinspection fee and can get a citation or a Director's Hearing."
 			]
 		},
@@ -112,7 +112,7 @@ export const afterReport = {
 			karl: 'Maps to the "What to expect on timing and results" Title and text block: Title = this heading, Text = the bulleted list below (no paragraphs precede it here).',
 			kind: 'body',
 			bullets: [
-				'HHVC cannot promise an exact time or date when an inspector will call you or arrive at your building.',
+				'We cannot promise an exact time or date when an inspector will call you or arrive at your building.',
 				'We cannot promise a specific inspection finding or guarantee that a Notice of Violation will be issued.',
 				'It does not replace a notice, citation, or legal document.'
 			]

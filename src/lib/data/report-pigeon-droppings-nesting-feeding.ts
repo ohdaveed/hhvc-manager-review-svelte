@@ -12,7 +12,7 @@ export const pigeonReport = {
 		phone: [
 			'311',
 			'415-701-2311 if you are outside of San Francisco',
-			'TDD/TTY 711 if you are deaf, hard of hearing, or have a speech disability'
+			'Dial 711 for relay service if you are deaf, hard of hearing, or have a speech disability'
 		]
 	},
 	reading: 'Grade 6',
@@ -40,7 +40,7 @@ export const pigeonReport = {
 					title: 'If someone is feeding pigeons',
 					text: [
 						'Tell us where and when the feeding happens. The person feeding them may be a neighbor, not the property owner.',
-						'PLACEHOLDER: what HHVC does when the person feeding pigeons is not the property owner.'
+						'PLACEHOLDER: what we do when the person feeding pigeons is not the property owner.'
 					],
 					karl: 'what_to_do -> Section. Section title: "If someone is feeding pigeons". Section specifics: one Text block. Decided: say what HHVC does in the feeding case. The answer is still open, so it reads PLACEHOLDER (C3). Moved from after Start your report to the first step on 2026-12-13, because it says what to include in the report.'
 				},

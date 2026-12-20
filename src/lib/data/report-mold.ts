@@ -12,7 +12,7 @@ export const moldReport = {
 		phone: [
 			'311',
 			'415-701-2311 if you are outside of San Francisco',
-			'TDD/TTY 711 if you are deaf, hard of hearing, or have a speech disability'
+			'Dial 711 for relay service if you are deaf, hard of hearing, or have a speech disability'
 		]
 	},
 	reading: 'Grade 6',

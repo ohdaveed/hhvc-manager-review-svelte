@@ -12,7 +12,7 @@ export const animalWasteReport = {
 		phone: [
 			'311',
 			'415-701-2311 if you are outside of San Francisco',
-			'TDD/TTY 711 if you are deaf, hard of hearing, or have a speech disability'
+			'Dial 711 for relay service if you are deaf, hard of hearing, or have a speech disability'
 		]
 	},
 	reading: 'Grade 6',
@@ -26,7 +26,7 @@ export const animalWasteReport = {
 			},
 			{
 				label: 'Raccoon droppings',
-				text: 'Raccoon feces can carry roundworm eggs that cause severe brain, eye, or organ damage. Report them to 311 instead of cleaning them up without safety gear. [CDC: About raccoon roundworm](https://www.cdc.gov/baylisascaris/about/index.html)'
+				text: 'Raccoon feces can carry roundworm eggs that cause severe brain, eye, or organ damage. Report them to 311 instead of cleaning them up without safety gear. [Centers for Disease Control and Prevention: About raccoon roundworm](https://www.cdc.gov/baylisascaris/about/index.html)'
 			}
 		]
 	},
@@ -96,9 +96,9 @@ export const animalWasteReport = {
 			bullets: [
 				'**Keep people and pets away:** Block off raccoon waste areas and cover sandboxes.',
 				'**Do not dry-sweep:** Sweeping or blowing dry droppings puts roundworm eggs into the air.',
-				'**Follow CDC cleanup steps:** Wear gloves, rubber boots, and an N95 mask in tight spaces, and use boiling water to kill eggs. [CDC: Preventing raccoon roundworm](https://www.cdc.gov/baylisascaris/prevention/index.html)',
-				'**Read the CDC latrine guide:** Learn how to spot raccoon latrines and throw away waste safely. [CDC: Raccoon latrines identification and clean-up (PDF, 111 KB)](https://www.cdc.gov/parasites/baylisascaris/resources/raccoonlatrines.pdf)',
-				'**Learn the health risks:** Read how roundworm spreads and what signs to watch for. [CDC: About raccoon roundworm](https://www.cdc.gov/baylisascaris/about/index.html)'
+				'**Follow federal cleanup steps:** Wear gloves, rubber boots, and an N95 mask in tight spaces, and use boiling water to kill eggs. [Centers for Disease Control and Prevention: Preventing raccoon roundworm](https://www.cdc.gov/baylisascaris/prevention/index.html)',
+				'**Read the federal latrine guide:** Learn how to spot raccoon latrines and throw away waste safely. [Centers for Disease Control and Prevention: Raccoon latrines identification and clean-up (PDF, 111 KB)](https://www.cdc.gov/parasites/baylisascaris/resources/raccoonlatrines.pdf)',
+				'**Learn the health risks:** Read how roundworm spreads and what signs to watch for. [Centers for Disease Control and Prevention: About raccoon roundworm](https://www.cdc.gov/baylisascaris/about/index.html)'
 			]
 		},
 		{

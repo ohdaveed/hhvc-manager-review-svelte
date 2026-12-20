@@ -195,7 +195,7 @@ export const hhvcAgency = {
 				},
 				{
 					title: 'Report a residential building concern',
-					text: 'Report problems with a building or living conditions in a residential building or single room occupancy (SRO) hotel.',
+					text: 'Report problems with a building or living conditions in a residential building or residential hotel.',
 					url: 'https://www.sf.gov/report-residential-building-concern',
 					karl: 'Resources subsection entry -> External link to the Citywide residential-building reporting service. This is the FIRST service on the live "Healthy housing conditions" topic and the only one covering SRO habitability, but it spans structural and habitability problems well beyond Article 11, so it is a referral rather than an HHVC reporting path. It belongs here rather than in the Services section for that reason: a visitor whose problem is the building itself needs the door, and the HHVC page should not appear to own it.'
 				}

@@ -15,7 +15,7 @@ export const bedBugsInfo = {
 			karl: 'Maps to the first "Information section" → Title and text block: Title = this heading, Text = the bulleted list. The heading is the one sf.gov/manage-covid-19-schools-childcare-and-youth-programs gives an audience list (an H3 over bullets). This was the page-level `audience` field until 2026-11-26, when that field was retired; the transcript used to supply this block itself, so what goes into Karl is unchanged.',
 			kind: 'body',
 			bullets: [
-				'This page is for tenants, residents of SROs and shelters, and property owners and managers dealing with bed bugs.'
+				'This page is for tenants, residents of residential hotels and shelters, and property owners and managers dealing with bed bugs.'
 			]
 		},
 		{
@@ -170,13 +170,13 @@ export const bedBugsInfo = {
 			karl: "Maps to a Title and text block: Title = this heading, Text = the two paragraphs plus the bulleted list below. Each link is a Link-tool External link folded into this block's rich text — the verified Information schema has no external-URL card, so links are kept inline rather than as cards. On 2026-12-13 (consistency audit) the UC IPM Spanish-resources link left the list for a paragraph of its own, word for word, to keep the list at 5, as the cockroach guide did with its video; the rat and mold guides carry it the same way.",
 			kind: 'placement',
 			paragraphs: [
-				'These guides come from the University of California pest management program, the Centers for Disease Control and Prevention (CDC), the U.S. Environmental Protection Agency (EPA), and SF Environment.',
+				'These guides come from the University of California pest management program, the Centers for Disease Control and Prevention, the U.S. Environmental Protection Agency, and SF Environment.',
 				'[University of California: Recursos en español](https://ipm.ucanr.edu/IPMPROJECT/recursos-espanol.html). Guías sobre plagas en español.'
 			],
 			bullets: [
 				'[University of California: Bed bugs](https://ipm.ucanr.edu/home-and-landscape/bed-bugs/). How to identify, find, and control bed bugs.',
-				'[CDC: About bed bugs](https://www.cdc.gov/bed-bugs/about/index.html). Bites, health risks, and prevention.',
-				'[EPA: Bed bugs](https://www.epa.gov/bedbugs). Federal guidance on finding and treating bed bugs.',
+				'[Centers for Disease Control and Prevention: About bed bugs](https://www.cdc.gov/bed-bugs/about/index.html). Bites, health risks, and prevention.',
+				'[Environmental Protection Agency: Bed bugs](https://www.epa.gov/bedbugs). Federal guidance on finding and treating bed bugs.',
 				'[University of California: Hiring a pest control company](https://ipm.ucanr.edu/home-and-landscape/hiring-a-pest-control-company/). Questions to ask before you hire.',
 				'[SF Environment: Pest management in your home (PDF)](https://www.sfenvironment.org/media/13819). A handout in English, Spanish, and Chinese.'
 			]

@@ -59,7 +59,7 @@ export const ownerHub = {
 			cardClass: 'authored',
 			cards: [
 				{
-					title: 'SFDPH Environmental Health Branch fee schedule (PDF)',
+					title: 'Environmental Health fee schedule (PDF)',
 					text: 'Official fee schedule, including the Healthy Housing apartment-building fee tiers and hourly reinspection rates. Rates apply from July 1, 2025 to June 30, 2026. Check for a newer schedule before you rely on it for a billing year.',
 					url: 'https://api.sf.gov/documents/17453/Website_Fees_FY25-26_fgM2WjX.pdf',
 					karl: 'Document Picker upload in the real CMS (see section-level karl note). The `url` above is the FY 2025–26 PDF\'s live SF.gov location (its pages read "FY 25-26" and "Revised 9/12/2025", and it does list the Healthy Housing apartment tiers and reinspection rates; checked 2026-12-13), so since 2026-12-13 the description says FY 2025–26, as the Topic\'s card for the same file does, and the two cards share this title. Until then it said "Rates apply from July 1, 2026 to June 30, 2027", which described a different file. The FY26-27 PDF (docs/source/hhvc-policy/2026-07-06-dph-ehb-fee-schedule-fy26-27.md) was obtained directly and has no confirmed public URL yet; do not publish this card until a live FY26-27 URL is confirmed, then point it there and change the year back.'

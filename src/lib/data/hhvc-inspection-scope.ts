@@ -5,7 +5,7 @@ export const scopeInfo = {
 	summary:
 		'See which pest and housing problems Healthy Housing and Vector Control inspects in homes, hotels, and shelters.',
 	reading: 'Grade 7',
-	seoTitle: 'Learn what HHVC can inspect | SF.gov',
+	seoTitle: 'Learn what housing health problems we inspect | SF.gov',
 	metaDescription:
 		'Check whether Healthy Housing and Vector Control inspects your pest, mold, garbage, or sewage problem.',
 	sections: [
@@ -14,7 +14,7 @@ export const scopeInfo = {
 			karl: 'Maps to the first "Information section" → Title and text block: Title = this heading, Text = the bulleted list. The heading is the one sf.gov/manage-covid-19-schools-childcare-and-youth-programs gives an audience list (an H3 over bullets). This was the page-level `audience` field until 2026-11-26, when that field was retired; the transcript used to supply this block itself, so what goes into Karl is unchanged.',
 			kind: 'body',
 			bullets: [
-				'Anyone deciding whether to report a pest or housing health problem to Healthy Housing and Vector Control (HHVC).',
+				'Anyone deciding whether to report a pest or housing health problem to Healthy Housing and Vector Control.',
 				'Anyone who has been sent to the wrong department and needs to find the right one.'
 			]
 		},
@@ -39,16 +39,16 @@ export const scopeInfo = {
 			karl: 'Maps to the "Have this ready when you report" Title and text block: Title = this heading, Text = the paragraph plus three bullets. Adapted from the live Citywide "Report a health nuisance or hazards" service so HHVC reporters know what 311 needs without leaving this triage page.',
 			kind: 'body',
 			paragraphs: [
-				'You can make an HHVC report through 311. Having these details ready helps 311 send it to the right program.'
+				'You can report a problem to us through 311. Having these details ready helps 311 send it to the right program.'
 			],
 			bullets: [
-				'The address and type of property, such as an apartment, single room occupancy (SRO) hotel, business, or shared area',
+				'The address and type of property, such as an apartment, residential hotel, business, or shared area',
 				'What you saw, where it is, and how long it has been happening',
 				'Your contact information if you want an inspector to contact you with questions'
 			]
 		},
 		{
-			heading: 'Pests HHVC can inspect',
+			heading: 'Pests we can inspect',
 			fieldKey: 'how-to-choose-the-right-page',
 			karl: 'Maps to a Title and text block: Title = this heading, Text = the bulleted list below. On 2026-11-26 the "Indoor pests" and "Outdoor pests and birds" lists merged with "Choose where to report a pest problem", which named the same conditions a second time: each condition now carries its own report link. Details the old lists held stay in the bold label (flies that breed in garbage, ground wasp nests, mites from rodents or birds). The fieldKey keeps the ids of the link list this replaced.',
 			kind: 'body',
@@ -61,7 +61,8 @@ export const scopeInfo = {
 			]
 		},
 		{
-			heading: 'Sanitation and moisture problems HHVC can inspect',
+			heading: 'Sanitation and moisture problems we can inspect',
+			fieldKey: 'sanitation-and-moisture-problems-hhvc-can-inspect',
 			karl: 'Maps to a Title and text block: Title = this heading, Text = the bulleted list below. Merged on 2026-11-26 with "Choose where to report a sanitation or moisture problem", which named the same four conditions a second time. The 10 square feet threshold for mold stays in its label. Poison oak on private property was added on 2026-11-26 from HHVC: owners must remove it when it is reported.',
 			kind: 'body',
 			bullets: [
@@ -72,12 +73,13 @@ export const scopeInfo = {
 			]
 		},
 		{
-			heading: 'Other conditions HHVC can inspect',
+			heading: 'Other conditions we can inspect',
+			fieldKey: 'other-conditions-hhvc-can-inspect',
 			karl: 'Maps to a Title and text block: Title = this heading, Text = the bulleted list below. Plain-language pass on 2026-11-26: "harborage" became where pests nest or hide, and the Article 2, Section 92 rodent line left because "Rats or mice" above already covers droppings, gnaw marks and rodent access.',
 			kind: 'body',
 			bullets: [
 				{
-					text: 'Shared kitchens, bathrooms, and garbage areas in single room occupancy (SRO) hotels, tourist hotels, and shelters such as transitional homes, drop-in centers, and drug treatment centers',
+					text: 'Shared kitchens, bathrooms, and garbage areas in residential hotels, tourist hotels, and shelters such as transitional homes, drop-in centers, and drug treatment centers',
 					unverified: true,
 					unverifiedReason:
 						'Hotel and shelter types from the live sf.gov page Healthy housing inspection programs (read 2026-12-20). Confirm the list is current.'
@@ -102,14 +104,14 @@ export const scopeInfo = {
 			kind: 'body',
 			bullets: [
 				{
-					text: 'Some housing problems are handled by other City programs. For example, structural water intrusion, leaks, and major heating or utility failures go to the [Department of Building Inspection (DBI)](https://www.sf.gov/report-residential-building-concern). DBI handles these under the San Francisco Housing Code (2025).',
+					text: 'Some housing problems are handled by other City programs. For example, structural water intrusion, leaks, and major heating or utility failures go to the [Department of Building Inspection](https://www.sf.gov/report-residential-building-concern). Building Inspection handles these under the San Francisco Housing Code (2025).',
 					unverified: true,
 					unverifiedReason:
 						'The "San Francisco Housing Code (2025)" citation has zero tier-1 support (source-of-truth audit 2026-07-06, cross-cutting finding #1) — the DBI routing split looks intentional, but the statutory citation and "(2025)" edition tag trace only to tier-3 NotebookLM material. Source a real Housing Code citation or soften to "may be routed to DBI" before publication.'
 				},
 				'A fire hazard or a blocked exit goes to the Fire Department.',
 				'For lead, pesticides, water quality, food sanitation, or business hygiene, use the [Citywide health nuisance and hazards reporting service](https://www.sf.gov/report-health-nuisance-or-hazards).',
-				'If you are not sure whether HHVC can review your problem, it is still okay to report it. HHVC will look at it and decide whether it is a housing or pest health concern it handles.'
+				'If you are not sure whether we can review your problem, it is still okay to report it. We will look at it and decide whether it is a housing or pest health concern we handle.'
 			]
 		},
 		{
@@ -121,7 +123,7 @@ export const scopeInfo = {
 			],
 			bullets: [
 				'Reporting to one office does not open a case with another.',
-				'An HHVC inspection covers the conditions in Article 11, not everything wrong with a building.',
+				'Our inspection covers the conditions in Article 11, not everything wrong with a building.',
 				'[What happens after you report a housing or pest problem](afterReport)'
 			]
 		},

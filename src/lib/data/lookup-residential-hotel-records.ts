@@ -2,7 +2,7 @@ export const findHotelRecords = {
 	slug: 'sf.gov/find-residential-hotel-and-shelter-records',
 	type: 'Transaction',
 	title: 'Find residential hotel and shelter records',
-	summary: 'Look up inspection and program history for SROs and emergency shelters.',
+	summary: 'Look up inspection records for residential hotels and shelters.',
 	primaryAgency: 'Healthy Housing and Vector Control',
 	reading: 'Grade 7',
 	editorNote:
@@ -24,7 +24,7 @@ export const findHotelRecords = {
 		thingsToKnow: [
 			{
 				label: 'What this tool covers',
-				text: 'This lookup covers residential hotels, SROs, and shelters. It is a separate dataset from the general complaints and inspection lookup.'
+				text: 'This lookup covers residential hotels and shelters. It is separate from the main complaints and inspection lookup.'
 			},
 			{
 				label: 'Use the general lookup for other buildings',
@@ -90,5 +90,5 @@ export const findHotelRecords = {
 	],
 	seoTitle: 'Find residential hotel and shelter records | SF.gov',
 	metaDescription:
-		'Look up Environmental Health records for San Francisco residential hotels, SROs, and shelters.'
+		'Look up Environmental Health records for San Francisco residential hotels and shelters.'
 };

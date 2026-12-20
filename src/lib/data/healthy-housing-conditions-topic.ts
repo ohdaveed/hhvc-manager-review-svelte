@@ -246,7 +246,7 @@ export const healthyHousingTopic = {
 					text: 'For pest control companies. What to put in the monthly bed bug report and why the City asks for it.'
 				},
 				{
-					title: 'SFDPH Environmental Health Branch fee schedule (PDF)',
+					title: 'Environmental Health fee schedule (PDF)',
 					url: 'https://api.sf.gov/documents/17453/Website_Fees_FY25-26_fgM2WjX.pdf',
 					text: 'Environmental Health fees for permits, licenses, and inspections. Rates apply from July 1, 2025 to June 30, 2026. Check for a newer one before you use it.'
 				}

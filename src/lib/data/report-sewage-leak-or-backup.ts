@@ -12,7 +12,7 @@ export const sewageReport = {
 		phone: [
 			'311',
 			'415-701-2311 if you are outside of San Francisco',
-			'TDD/TTY 711 if you are deaf, hard of hearing, or have a speech disability'
+			'Dial 711 for relay service if you are deaf, hard of hearing, or have a speech disability'
 		]
 	},
 	reading: 'Grade 6',
@@ -26,7 +26,7 @@ export const sewageReport = {
 			},
 			{
 				label: 'A leak with no sewage',
-				text: 'A leaking pipe with no sewage goes to the Department of Building Inspection. [Report a building concern to DBI](https://www.sf.gov/report-residential-building-concern)'
+				text: 'A leaking pipe with no sewage goes to the Department of Building Inspection. [Report a building concern to the Department of Building Inspection](https://www.sf.gov/report-residential-building-concern)'
 			}
 		]
 	},

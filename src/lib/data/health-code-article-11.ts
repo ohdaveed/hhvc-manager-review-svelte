@@ -26,7 +26,7 @@ export const article11Guide = {
 			karl: 'Report Content -> Title and text block. Keep this disclaimer before the reference tables so a reader understands that the page translates, but does not replace, the legal code.',
 			kind: 'body',
 			paragraphs: [
-				'Healthy Housing and Vector Control (HHVC) enforces Health Code Article 11, the City rules about public health nuisances. This guide explains the sections most often used for housing, pest, mold, garbage, and animal-related conditions.',
+				'Healthy Housing and Vector Control enforces Health Code Article 11, the City rules about public health nuisances. This guide explains the sections most often used for housing, pest, mold, garbage, and animal-related conditions.',
 				'The left column names the code section. The right column explains what that rule means in everyday language. A condition may involve more than one section, and an inspector reviews the facts of each case.'
 			],
 			callout: {
@@ -53,7 +53,7 @@ export const article11Guide = {
 				[
 					'**Sec. 596**',
 					'Complaints, notices, hearings, orders, and abatement procedures',
-					'HHVC can use a formal process to require correction after it finds a nuisance.'
+					'We can use a formal process to require repairs after we find a nuisance.'
 				],
 				[
 					'**Sec. 600**',
@@ -192,9 +192,7 @@ export const article11Guide = {
 			heading: 'Animals, clutter, and other health threats',
 			karl: 'Report Content -> Table block. Covers Sec. 581(b)(12) and (18). Both citations need a case-specific inspection finding, so the plain-language column intentionally avoids declaring that a particular animal count or stored item is automatically a violation.',
 			kind: 'body',
-			paragraphs: [
-				'Learn more about what conditions HHVC can inspect at [Find out if HHVC can inspect the problem](scopeInfo).'
-			],
+			paragraphs: ['[Find out what problems we can inspect](scopeInfo).'],
 			table: [
 				['Health code', 'In plain language'],
 				[
@@ -208,11 +206,12 @@ export const article11Guide = {
 			]
 		},
 		{
-			heading: 'What happens after HHVC finds a violation',
+			heading: 'What happens after we find a violation',
+			fieldKey: 'what-happens-after-hhvc-finds-a-violation',
 			karl: 'Report Content -> Title and text plus a two-column Table. Covers Sec. 596 and 600 without assigning a generic correction deadline, repeating a fine amount, or promising a particular outcome. Case-specific requirements belong in the Notice of Violation.',
 			kind: 'body',
 			paragraphs: [
-				'If HHVC confirms a public health nuisance, the City may use the Article 11 enforcement process to require correction.',
+				'If we confirm a public health nuisance, the City may use the Article 11 enforcement process to require correction.',
 				'The notice for a specific case identifies:'
 			],
 			bullets: ['The condition', 'The responsible party', 'The work to be done', 'The deadline'],
@@ -220,7 +219,7 @@ export const article11Guide = {
 				['Health code', 'In plain language'],
 				[
 					'**Sec. 596:** Complaint, notice, hearing, order, and abatement procedures.',
-					'HHVC may inspect after a complaint and issue a Notice of Violation when it finds a nuisance. Further steps may include follow-up inspection and enforcement if the condition is not corrected.'
+					'We may inspect after a complaint and issue a notice of violation when we find a nuisance. Further steps may include follow-up inspection and enforcement if the condition is not corrected.'
 				],
 				[
 					'**Sec. 600:** Penalties for Article 11 violations.',

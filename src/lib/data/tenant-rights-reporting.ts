@@ -81,7 +81,7 @@ export const tenantRights = {
 			karl: 'Maps to the "Where to get tenant help" Title and text block: Title = this heading, Text = the bulleted list below. Each bullet\'s link is a Link-tool "Internal link" (page tree) to an sf.gov page: the Rent Board department page and the Housing topic. Neither page is in this corpus, so the transcript lists them as External links by URL; in Karl, pick them in the page tree. Until 2026-12-13 the two links were drawn as tiles (authored cards), but an Information section offers only Title and text, Image and Callout, so Karl publishes them as links in this block\'s rich text, and the mockup now shows them that way (2026-12-13 consistency audit). The same day the URLs moved from the slash form (sf.gov/departments/rent-board, sf.gov/topics/housing), which 308-redirects, to the `--` form sf.gov serves (both 200 on 2026-12-13). Verify the Housing topic is the right destination for tenant help before publication.',
 			kind: 'body',
 			bullets: [
-				'[SF Rent Board](https://www.sf.gov/departments--rent-board) — Get information about tenant rights, landlord rules, and rent-related questions.',
+				'[Rent Board](https://www.sf.gov/departments--rent-board) — Get information about tenant rights, landlord rules, and rent-related questions.',
 				'[Get tenant help](https://www.sf.gov/topics--housing) — Use tenant support resources if you are worried about retaliation or eviction.'
 			]
 		},
