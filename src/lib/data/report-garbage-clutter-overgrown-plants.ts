@@ -39,7 +39,7 @@ export const garbageReport = {
 				{
 					title: 'Gather your details',
 					text: [
-						'Have these details ready before you start. Only share what applies to your situation:'
+						'If you rent, tell your landlord in writing first and give them 3 days to fix it, unless the problem is urgent. Have these details ready when you report. Only share what applies to your situation:'
 					],
 					bullets: [
 						'**What you saw:** Garbage, debris, clutter, stored items, overgrown plants and brush, or poison oak.',

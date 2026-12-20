@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "corpusHash": "c5fc6cc8912665df9cd3737e65b3df1df00b85c221ed606c83d3f65b5f067f3f",
+  "corpusHash": "f9a5f557b4f7c59b1566fbbc0ad73cfefa4b527e26f0f4e8545b8fe885643fb4",
   "pages": {
     "article-11-compliance-for-property-owners": {
       "contentHash": "bcd99323d60b42b192ce64a438b50de9755c32df9b660ab63d505ea0fc68e71d",
@@ -129,7 +129,7 @@
       }
     },
     "departments--healthy-housing-and-vector-control": {
-      "contentHash": "34f2acb103a32f0d7a0ec342ad93e86749ac00e554939dc76ab1c2f2766aba58",
+      "contentHash": "46543eb3f1ece45a75e3e836d3284a41516bf18514adc402d79c28acdf8716fb",
       "fieldHashes": {
         "sections.about-healthy-housing-and-vector-control.bullets.0": "e37512c23166c962510967ef585876fec724eec3d3fea21d555aac60ae7667b3",
         "sections.about-healthy-housing-and-vector-control.heading": "b3a0da0297589220c360c0576541a7e4a1134dcf8060626c73f7264df3778cda",
@@ -142,12 +142,12 @@
         "sections.other-city-housing-services.heading": "1a4479c2b149470bbfedf0494f0367af286097b0e6a0becc29acb4b8c3deeb34",
         "sections.public-records.bullets.0": "28b1531e3eec2916afa43dbf1105993e7b2a8a44fe53243ed62d5b7ff3ff2da8",
         "sections.public-records.heading": "eedfd56ac16a3b91b64b2752569440bd9389bc5166b7b7d547c4d4c8d11bbb0a",
-        "summary": "308b76031ab875ffd35ab2133a37264a0f423b98909c802d8d54dc72e3bce6ad",
+        "summary": "0a4545000de29af4f90ced55dd706bca68bb39b905ab5ab78c018ad279f66ec1",
         "title": "8a2847f0ee854052d30378a2ef091f979c9737bbd8219086a1e04dc0abd84f9f"
       }
     },
     "departments--healthy-housing-and-vector-control--about": {
-      "contentHash": "54ce809816b1e0e005de85cd56be89591d0c927836aafa24f0aba4601c873f13",
+      "contentHash": "719490de9bbd1814077f10bb390995f0eb3132620e36185492174b653e515c0d",
       "fieldHashes": {
         "sections.how-the-team-is-organized.bullets.0": "e9db4d36f817f3ba050f4840db47832038679f57873b87a911e6b745ef99d553",
         "sections.how-the-team-is-organized.bullets.1": "d515f44bc7c6e63af71792e719438070f670d746fb92e9fea5015db453fbae2e",
@@ -161,9 +161,10 @@
         "sections.what-we-do.bullets.3": "bc6b1b5455f37c7d1f461fceb09948d4e53141b7247965b4fb988bc7f988ffdb",
         "sections.what-we-do.bullets.4": "5af3761e85a8e969d23b640777fe0a5e43ea5b2a708bef923d1354128d3619f3",
         "sections.what-we-do.heading": "8783c085bdc96251f0ce96b2fbcf8fa854378c0efaa4f6af1b6d7a8ae9c62503",
-        "sections.what-we-do.paragraphs.0": "9bc0a5d3904a707918d9b907e33429cc8f2f2a15e86cdc46786627fd889d0aa0",
+        "sections.what-we-do.paragraphs.0": "dd4342a0684b89f6172f52843aa52972397d49cd2af223b31c5b941343b8777d",
         "sections.who-we-are.heading": "696ab4d5bfb5383b32834cc7435b2425605f1535be8004319519b2d27cc90b99",
-        "sections.who-we-are.paragraphs.0": "4f9d55cc86b088e4fad6d63baf37f04ff41d55a903e36fe98d2ae8fde23b6247",
+        "sections.who-we-are.paragraphs.0": "8ca2952032aeaed54281fd2e14a7d9bde8373fd21ca60bc753da9e1c25b272a1",
+        "sections.who-we-are.paragraphs.1~2": "9561906c1590b33bb1c9f4adfd61143e5d4ac6a949aca09198e92554490ee10e",
         "sections.who-we-are.paragraphs.1": "1e41ff23beb96be33c8febcd98febe71110d8a836ab658a946dc7cb2ebd74d7e",
         "title": "b3a0da0297589220c360c0576541a7e4a1134dcf8060626c73f7264df3778cda"
       }
@@ -523,7 +524,7 @@
       }
     },
     "learn-what-hhvc-can-inspect": {
-      "contentHash": "330913f5b28ba13959cda11052b7da1544deab037fe4e979aec56ae7f360f175",
+      "contentHash": "a493d5525d44c990552822f74c3f69b0a58f543a477cceedb9c18b6eacad458c",
       "fieldHashes": {
         "sections.have-this-ready-when-you-report.bullets.0": "0ada99febc0d66588ce80c35d0e44a6adc092048167eaf3c935b2eed2ad6ba76",
         "sections.have-this-ready-when-you-report.bullets.1": "62a32de0fa2c16248fe057bc4bf0435e996baa49b5f0c86bc229147d27d5e075",
@@ -560,6 +561,8 @@
         "sections.start-with-what-you-can-see.bullets.2": "61d3bad97eb4a96aafbdc3cb9df88485f25801bf17f378d8d2af4eb07ed3d83c",
         "sections.start-with-what-you-can-see.bullets.3": "8cafd313ea31f8ae165cdd5bb5c13a5c6cf9fdc9a46bff84f53a2c567199b92f",
         "sections.start-with-what-you-can-see.heading": "763b127b20c96d750284a7970d3deec115413cb622d9073b0ee785862e44e0e6",
+        "sections.start-with-what-you-can-see.paragraphs.0~2": "8ca2952032aeaed54281fd2e14a7d9bde8373fd21ca60bc753da9e1c25b272a1",
+        "sections.start-with-what-you-can-see.paragraphs.1": "9561906c1590b33bb1c9f4adfd61143e5d4ac6a949aca09198e92554490ee10e",
         "sections.start-with-what-you-can-see.paragraphs.0": "2425e3bf0d96c095d0278a5499dcffa22b6ddb7f335f08e63871462abafce401",
         "sections.when-more-than-one-office-is-involved.bullets.0": "293e0ea140169fe8e094de7e5d6b66796f3de061fc2c81d4844ff5e2adcf3306",
         "sections.when-more-than-one-office-is-involved.bullets.1": "e033ad0f9d0b4b17d940db0e0f19fe78251b71cd3d4d2f283f131bbd1b527667",
@@ -569,7 +572,7 @@
         "sections.who-this-information-is-for.bullets.0": "8693d70ddca88ca2c9a988a49b02fb24425e908deb44f1e3660c5e8bdb087f64",
         "sections.who-this-information-is-for.bullets.1": "f6f6121c3c52548b5277c063883ba94fbb1d7dca5a204b9a12ea1ad713f3ec65",
         "sections.who-this-information-is-for.heading": "46c502c4c2c97e0ef59078280882f103e27790dbf304ac81dfa6c5a41ae5d2b9",
-        "summary": "68891b8cb21cf9419e434af81349a98c5659f1c3e4cf0ef329bc8a955d18f968",
+        "summary": "4c00a53e534a1afafc0306735bbadf924bfa4d537b0bf000232115d014876198",
         "title": "ce3e45b1c4923e43f5e0e09e3eb9a10f08b6a00ae07569c610adc2172de7a800"
       }
     },
@@ -768,7 +771,7 @@
       }
     },
     "report-a-pest-problem": {
-      "contentHash": "54542ff3bd0df66be448b7c9d01ac71c612ebfa068de53ec0d2d2415c783878d",
+      "contentHash": "734ed5744b9cfec09646941e957c9ffc1d8fda179cb631e67dc9043a078519f5",
       "fieldHashes": {
         "sections.what-to-do.heading": "f47f1edc44ed92664871471b0cf8f463813788468c23680c12f52a36c2827e26",
         "sections.who-this-information-is-for.bullets.0": "a527b0db5457b8ba908158e4414bac4d656f0faaaebf9998a3a3127ad3e7a5dd",
@@ -781,7 +784,7 @@
       }
     },
     "report-animal-waste-on-property": {
-      "contentHash": "c6860546d679a8f731db866b21276ec79fe6174e70318026abc77918cff69c88",
+      "contentHash": "64a6fc43d955c9f82357a6cde47c8e0ae815663a5500c7b0e1e9e4a5e138837e",
       "fieldHashes": {
         "primaryAgency": "8a2847f0ee854052d30378a2ef091f979c9737bbd8219086a1e04dc0abd84f9f",
         "sections.dangers-of-raccoon-feces-and-safe-cleanup.bullets.0": "4072f44093fbca2648e3de649296a5945eecd9cd9637fd8350c74975e0da9856",
@@ -805,7 +808,7 @@
       }
     },
     "report-bed-bugs": {
-      "contentHash": "be1e80f6fc1b7d8eb89e00263284e0b8d6a77187a86f702024462ef13ee0567e",
+      "contentHash": "e42248d8586f731fd83012d244ff0f4ac2eae6b360882ef34a02c43d18f57807",
       "fieldHashes": {
         "primaryAgency": "8a2847f0ee854052d30378a2ef091f979c9737bbd8219086a1e04dc0abd84f9f",
         "sections.other-ways-to-report.heading": "0e2a0c2ca790c2831dc7564e6dd687bcb0998fa4bc3cca10f4d7cb7982a278e9",
@@ -822,7 +825,7 @@
       }
     },
     "report-cockroaches-or-other-insects": {
-      "contentHash": "987c9493b974f96fd7afa67f4461ba9c9ca8b9354636aedf4fd6a0a1fee4160b",
+      "contentHash": "aec30d9596bf1e9fa16ca68296eda883d67512543af2e4ac1cd378e0821de19a",
       "fieldHashes": {
         "primaryAgency": "8a2847f0ee854052d30378a2ef091f979c9737bbd8219086a1e04dc0abd84f9f",
         "sections.other-ways-to-report.heading": "0e2a0c2ca790c2831dc7564e6dd687bcb0998fa4bc3cca10f4d7cb7982a278e9",
@@ -838,7 +841,7 @@
       }
     },
     "report-garbage-clutter-or-overgrown-plants": {
-      "contentHash": "709ecc445748c6b326aa35357835dad71c419474c9517b0de6335862b73d4e38",
+      "contentHash": "19ce137708d8aceb32af4745a6c46fe2c8ac6c75e566710b3d0f15bf2507b5f7",
       "fieldHashes": {
         "primaryAgency": "8a2847f0ee854052d30378a2ef091f979c9737bbd8219086a1e04dc0abd84f9f",
         "sections.other-ways-to-report.heading": "0e2a0c2ca790c2831dc7564e6dd687bcb0998fa4bc3cca10f4d7cb7982a278e9",
@@ -855,7 +858,7 @@
       }
     },
     "report-mold": {
-      "contentHash": "0446bb8fa9f355f7166b96e36827452d0d8512fb903ff202dedc7683632821b8",
+      "contentHash": "bde2e14773f530cbe6e8a785d5b4ba8c8786889b95f6246955de08ebd7a86861",
       "fieldHashes": {
         "primaryAgency": "8a2847f0ee854052d30378a2ef091f979c9737bbd8219086a1e04dc0abd84f9f",
         "sections.other-ways-to-report.heading": "0e2a0c2ca790c2831dc7564e6dd687bcb0998fa4bc3cca10f4d7cb7982a278e9",
@@ -870,7 +873,7 @@
       }
     },
     "report-mosquitoes-or-standing-water": {
-      "contentHash": "f6490924f2464a22fedd884299f859633d211c0285f60253842272eee45026c7",
+      "contentHash": "74a58068eed9e03389335518b67b0c5018aaf3b5959ada985cda47946e2d8878",
       "fieldHashes": {
         "primaryAgency": "8a2847f0ee854052d30378a2ef091f979c9737bbd8219086a1e04dc0abd84f9f",
         "sections.other-ways-to-report.heading": "0e2a0c2ca790c2831dc7564e6dd687bcb0998fa4bc3cca10f4d7cb7982a278e9",
@@ -890,7 +893,7 @@
       }
     },
     "report-pigeon-droppings-nesting-or-feeding": {
-      "contentHash": "d11a864f822f48ba448c07a85b8fff14f4c4790027fa5d27352bae38e535f65e",
+      "contentHash": "fcb278adf32faf9160288ece8711305cb8f47d1ffd5aedd1d02b9cd9f22515ae",
       "fieldHashes": {
         "primaryAgency": "8a2847f0ee854052d30378a2ef091f979c9737bbd8219086a1e04dc0abd84f9f",
         "sections.other-ways-to-report.heading": "0e2a0c2ca790c2831dc7564e6dd687bcb0998fa4bc3cca10f4d7cb7982a278e9",
@@ -906,7 +909,7 @@
       }
     },
     "report-rats-or-mice": {
-      "contentHash": "6f053ac9b3532d4435b7f273338439b963664183eafec0348ff75092c49cf604",
+      "contentHash": "885dc8cfe0907773a721ab9bd88d20d6aad02427dcc4f9674c2f90d1313e6dc9",
       "fieldHashes": {
         "primaryAgency": "8a2847f0ee854052d30378a2ef091f979c9737bbd8219086a1e04dc0abd84f9f",
         "sections.other-ways-to-report.heading": "0e2a0c2ca790c2831dc7564e6dd687bcb0998fa4bc3cca10f4d7cb7982a278e9",
@@ -1027,7 +1030,7 @@
       }
     },
     "what-happens-after-you-report-housing-pest-problem": {
-      "contentHash": "70f540fc13747e77d26248f16a428eda5957035a8bdc70e92ea37abcef7e491b",
+      "contentHash": "c1657f4dac3ec8277257a9b1eefec0c11240f21730c362e01ebaa01c96d16d9d",
       "fieldHashes": {
         "sections.deadlines-to-fix-a-violation.bullets.0": "401e9605fea8a86213ceac57dfc20be14c31e4327cbd3a0bc0f71c4095f45d44",
         "sections.deadlines-to-fix-a-violation.bullets.1": "b4f2be3fc116bd90dc3944bea7ff36a91cc4d57f9b967bf318dcc2067e13b344",
@@ -1035,7 +1038,7 @@
         "sections.deadlines-to-fix-a-violation.heading": "2315db1493596bc104578edd917ffa22bcb8e71b8642dbc9b2e873acee99f5f7",
         "sections.deadlines-to-fix-a-violation.paragraphs.0": "09cc6c6a19528666b2d5c7eaad6ed0acbbc636b6df4bc9d4787a1c9e1b7cf52b",
         "sections.how-a-report-moves-through-the-city.bullets.0": "9d6e74b59346d39437ca8f7f4fb021bee9a96ab270f10366f0b6b4a0d5246ef3",
-        "sections.how-a-report-moves-through-the-city.bullets.1": "efcbc06fd61183566d05339f7926f99b61a92b19b75fda96e72e7ae4d25f457b",
+        "sections.how-a-report-moves-through-the-city.bullets.1": "2f97349c36d36bfdd70b1d6e8cb269a09e636b976c6bff1d67f2d9304e4bc87a",
         "sections.how-a-report-moves-through-the-city.bullets.2": "a02fd2717cdde2e9993b305ef7b04b1ce79d9591a49da8d3a7be7d8627d4f341",
         "sections.how-a-report-moves-through-the-city.bullets.3": "a20b7428ba9a7a03dfa52d976c5edd85d0709c55f6487fbc514a6400894a1080",
         "sections.how-a-report-moves-through-the-city.bullets.4": "6d2d66108130eae1beb5d0b96050d0ac225974fb513ed9f58d877d621c969fc8",
@@ -1062,7 +1065,7 @@
         "sections.who-can-report.bullets.1": "8a6466a920982fa6e1168c6d99b5b5645de5e49099d9cd4a854a25f9a83933a2",
         "sections.who-can-report.bullets.2": "e4cb4c19943573fa705e600f74f58f197131f37f9150e523ebff7eb75b50ee84",
         "sections.who-can-report.bullets.3": "c611ee16da4ff1079def378046b55e1a2e6ddc15845ebff14a8522c0e14ee08e",
-        "sections.who-can-report.bullets.4": "f65e38b65f8404e2c78da5080eb74a232f530a3e8eac41c358f1d399c9f0f28e",
+        "sections.who-can-report.bullets.4": "e4870e0bffb825b1aa888ee42ba0909bc1009eef93763cbcbe4919101beea897",
         "sections.who-can-report.heading": "6064adc0166993c48c324a25e804f61ceac486a7d447b1a71a99ddf23935c8af",
         "sections.who-can-report.paragraphs.0": "b387bcfb3dda2092588e2fdafac5464b369a9b5508af057eb4adc8104954a510",
         "sections.who-this-information-is-for.bullets.0": "ab7c2ae91dde4a165cb5bfad6b59c9357c277cb3b90296ea67f37d60a88ffd9a",

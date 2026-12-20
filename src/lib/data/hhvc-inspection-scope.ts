@@ -3,10 +3,11 @@ export const scopeInfo = {
 	type: 'Information',
 	title: 'Learn what Healthy Housing and Vector Control can inspect',
 	summary:
-		'See which conditions Environmental Health checks in apartments, residential hotels, and shelters.',
+		'See which pest and housing problems Healthy Housing and Vector Control inspects in homes, hotels, and shelters.',
 	reading: 'Grade 7',
 	seoTitle: 'Learn what HHVC can inspect | SF.gov',
-	metaDescription: 'Check whether HHVC may review a pest, vector, or housing health condition.',
+	metaDescription:
+		'Check whether Healthy Housing and Vector Control inspects your pest, mold, garbage, or sewage problem.',
 	sections: [
 		{
 			heading: 'Who this information is for',
@@ -19,9 +20,11 @@ export const scopeInfo = {
 		},
 		{
 			heading: 'Start with what you can see',
-			karl: 'Maps to an Information section → Title and text block. The opening paragraph plus the routing bullets fold into one rich text field. Moved here on 2026-11-26 from the retired "Who to call about a housing problem" page, which carried the same boundary as this page and had begun to drift from it. Organised by the condition the reader can see rather than by the department that owns it, because the reader knows the former and not the latter.',
+			karl: 'Maps to an Information section → Title and text block. The opening paragraphs plus the routing bullets fold into one rich text field. The first paragraph (2026-12-19) says what the team does before the routing, so a reader who has never heard of it knows what it is. Moved here on 2026-11-26 from the retired "Who to call about a housing problem" page, which carried the same boundary as this page and had begun to drift from it. Organised by the condition the reader can see rather than by the department that owns it, because the reader knows the former and not the latter.',
 			kind: 'body',
 			paragraphs: [
+				'We inspect homes and buildings in San Francisco for pests and health problems. These include rats, bed bugs, cockroaches, mold, garbage, and sewage.',
+				'When we find a problem, we tell the person responsible what to fix. Then we check that it gets done.',
 				'San Francisco splits housing problems across several offices. You do not need to know which one. Name the condition, and the condition decides.'
 			],
 			bullets: [
