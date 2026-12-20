@@ -108,12 +108,13 @@ describe('the corpus', () => {
 			// callout (Karl has none on a Campaign: their text moved into the
 			// Spotlight or Accordion it belonged to), and the property managers'
 			// guide carries no resource tiles (they became inline links in a Title
-			// and text section). This one callout is the open item that remains.
+			// and text section). The Article 11 guide's callout, the last open item,
+			// became the last paragraph of its section's Body on 2026-12-20: Report
+			// content offers only Body and Table.
 			// No 'contact' since 2026-11-26: Information has no Contact us panel, so
 			// both pages' contact boxes became a Title and text section in the body.
 			// No 'related' on either since the same day: their Related cards to a
 			// Resource Collection moved into the body.
-			'health-code-article-11-plain-language': ['callout']
 		});
 	}, 20_000);
 });

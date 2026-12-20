@@ -907,8 +907,6 @@ Healthy Housing and Vector Control enforces Health Code Article 11, the City rul
 
 The left column names the code section. The right column explains what that rule means in everyday language. A condition may involve more than one section, and an inspector reviews the facts of each case.
 
-**Body — fold in as a bolded lead-in (Report has no Callout block):**
-
 **This is not legal advice.** The municipal code controls if this guide and the code differ. If you get a Notice of Violation, it names the sections that apply and what you must correct.
 
 ### Content — \`content\` [TYPE] — page not approved
@@ -1118,10 +1116,6 @@ Health Code housing rules in plain language | SF.gov
 **Meta description (\`search_description\`):**
 
 What the San Francisco Health Code says about garbage, pests, mold, and rodents in housing, in plain words.
-
-## Flags — resolve before saving — page not approved
-
-- \`sections.0.callout.text\` — Report’s content chooser offers Body and Table only, so this callout has no block of its own. Fold it into the Body rich text as a bolded lead-in.
 "
 `;
 
