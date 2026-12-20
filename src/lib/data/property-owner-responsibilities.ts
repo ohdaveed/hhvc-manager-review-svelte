@@ -26,7 +26,7 @@ export const ownerHub = {
 			cardClass: 'title-only',
 			cards: [
 				{
-					title: 'Article 11 compliance for property owners',
+					title: 'Housing health rules for property owners',
 					target: 'article11Compliance',
 					karl: "SF.gov page link block, links to an existing Information page. Added 2026-11-26: the compliance page linked to this hub but the hub did not link back, though it is the one page that lists the obligations this section is named for. This block is just an unrestricted page reference with no custom title or description field; Karl shows the linked page's own title."
 				},

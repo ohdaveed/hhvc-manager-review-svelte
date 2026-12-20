@@ -37,7 +37,7 @@ export const stepCorrectViolation = {
 					bullets: [
 						'Check which actions are assigned to the owner, to the manager, and to a tenant.',
 						'A notice can list actions for the building, shared areas, or a specific unit.',
-						'[Health Code Article 11 in plain language](article11Guide)'
+						'[San Francisco Health Code housing rules in plain language](article11Guide)'
 					],
 					karl: 'Step 1. Transaction link: none. noticeOfViolation merged into this page (C1, decided Nov 24, 2026); its "check which actions apply to the building, shared areas, or a specific unit" line is the second bullet. Deliberately states that the deadline comes from the notice, so the page cannot go stale against a policy change.'
 				},
@@ -51,7 +51,7 @@ export const stepCorrectViolation = {
 						'Do not wait on a tenant’s task before starting work you control.',
 						'[Property owner responsibilities](ownerHub)',
 						'[Integrated pest management for property owners and managers](ownerGuidance)',
-						'[Article 11 compliance for property owners](article11Compliance)'
+						'[Housing health rules for property owners](article11Compliance)'
 					],
 					karl: 'Step 2. Party-specific by design — the responsibilities are split across Steps 2 and 3 rather than combined in one bulleted list, so neither party has to filter the other’s work out of theirs.'
 				},

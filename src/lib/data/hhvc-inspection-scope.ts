@@ -92,7 +92,7 @@ export const scopeInfo = {
 			kind: 'body',
 			bullets: [
 				'**Dead birds:** [Report a dead bird to the State West Nile virus program](https://westnile.ca.gov/report)',
-				'**Health Code Article 11:** [Read Article 11 in plain language](article11Guide)',
+				'**Health Code Article 11:** [Read the Health Code housing rules in plain language](article11Guide)',
 				'**Every report in one place:** [Healthy Housing and Vector Control](hhvcAgency)'
 			]
 		},

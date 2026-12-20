@@ -53,7 +53,10 @@ export const aboutHhvcTeam = {
 			cardClass: 'title-only',
 			cards: [
 				{ title: 'Learn what Healthy Housing and Vector Control can inspect', target: 'scopeInfo' },
-				{ title: 'Health Code Article 11 in plain language', target: 'article11Guide' },
+				{
+					title: 'San Francisco Health Code housing rules in plain language',
+					target: 'article11Guide'
+				},
 				{
 					title: 'Integrated pest management for property owners and managers',
 					target: 'ownerGuidance'

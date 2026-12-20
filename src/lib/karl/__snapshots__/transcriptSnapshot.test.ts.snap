@@ -70,7 +70,7 @@ Healthy Housing and Vector Control is part of the Environmental Health branch of
 _This block publishes the destination page’s title and a link, and nothing else. Choose the page and type no description._
 
 1. Choose page: "Learn what Healthy Housing and Vector Control can inspect" (\`scopeInfo\` → /sf.gov/learn-what-hhvc-can-inspect)
-2. Choose page: "Health Code Article 11 in plain language" (\`article11Guide\` → /sf.gov/health-code-article-11-plain-language)
+2. Choose page: "San Francisco Health Code housing rules in plain language" (\`article11Guide\` → /sf.gov/health-code-article-11-plain-language)
 3. Choose page: "Integrated pest management for property owners and managers" (\`ownerGuidance\` → /sf.gov/integrated-pest-management-for-property-owners-and-managers)
 4. Choose page: "Mosquito Control Program" (\`mosquitoControl\` → /sf.gov/mosquito-control-program)
 
@@ -566,7 +566,7 @@ Most disagreements are about what a notice covers or who it names, and the inves
 - Ask what condition was cited and what evidence it rests on.
 - Say so right away if you believe the notice names the wrong party.
 - Bring dated photos, receipts, and treatment reports if you have them.
-- [Health Code Article 11 in plain language](article11Guide)
+- [San Francisco Health Code housing rules in plain language](article11Guide)
 
 **Section 3 — Section title:**
 
@@ -580,7 +580,7 @@ A notice can cite several conditions. Questioning one does not put the others on
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "Health Code Article 11 in plain language" → Internal link → “Health Code Article 11 in plain language”
+- "San Francisco Health Code housing rules in plain language" → Internal link → “San Francisco Health Code housing rules in plain language”
 - "Correct a violation and close your case" → Internal link → “Correct a violation and close your case”
 
 ### Related — \`related\` [CHOOSE] — page not approved
@@ -643,7 +643,7 @@ If you disagree with a notice of violation, talk to the investigator named on yo
 `;
 
 exports[`transcript Markdown, every corpus page > article11Compliance 1`] = `
-"# Article 11 compliance for property owners — Karl transcript
+"# Housing health rules for property owners — Karl transcript
 
 **Karl path:** New: Information → Content
 **Decision:** no review recorded
@@ -657,7 +657,7 @@ exports[`transcript Markdown, every corpus page > article11Compliance 1`] = `
 
 **Page title:**
 
-Article 11 compliance for property owners
+Housing health rules for property owners
 
 ### Description — \`description\` [TYPE] — page not approved
 
@@ -759,7 +759,7 @@ Keep records and stay in compliance
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "See the full owner-responsibility table" → Internal link → “Health Code Article 11 in plain language”
+- "See the full owner-responsibility table" → Internal link → “San Francisco Health Code housing rules in plain language”
 
 ### Information section — \`information_section\` [TYPE] — page not approved
 
@@ -778,7 +778,7 @@ Buildings with 3 or more rental units pay an annual Healthy Housing fee. Current
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
 - "See the full fee schedule for exact tier amounts and reinspection rates" → Internal link → “Pay your annual Healthy Housing fee for apartment buildings”
-- "See the full Article 11 guide for the complete section-by-section mapping" → Internal link → “Health Code Article 11 in plain language”
+- "See the full Article 11 guide for the complete section-by-section mapping" → Internal link → “San Francisco Health Code housing rules in plain language”
 - "See all property owner responsibilities" → Internal link → “Property owner responsibilities”
 
 ### Information section — \`information_section\` [TYPE] — page not approved
@@ -800,7 +800,7 @@ Article 11 defines these requirements and how HHVC enforces them.
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
 - "View Health Code Article 11 on municode" → External link
-- "See the full section-by-section mapping" → Internal link → “Health Code Article 11 in plain language”
+- "See the full section-by-section mapping" → Internal link → “San Francisco Health Code housing rules in plain language”
 
 ### Information section — \`information_section\` [TYPE] — page not approved
 
@@ -836,16 +836,16 @@ sf.gov/article-11-compliance-for-property-owners
 
 **Title tag (\`seo_title\`):**
 
-Article 11 compliance for property owners | SF.gov
+Housing health rules for property owners | SF.gov
 
 **Meta description (\`search_description\`):**
 
-What San Francisco property owners must do under Health Code Article 11, including fees and response times.
+What San Francisco landlords and property owners must do to keep housing free of pests, mold, and garbage.
 "
 `;
 
 exports[`transcript Markdown, every corpus page > article11Guide 1`] = `
-"# Health Code Article 11 in plain language — Karl transcript
+"# San Francisco Health Code housing rules in plain language — Karl transcript
 
 **Karl path:** New: Report → Content
 **Decision:** no review recorded
@@ -859,7 +859,7 @@ exports[`transcript Markdown, every corpus page > article11Guide 1`] = `
 
 **Title:**
 
-Health Code Article 11 in plain language
+San Francisco Health Code housing rules in plain language
 
 ### Date — \`date\` [TYPE] — page not approved
 
@@ -1113,11 +1113,11 @@ sf.gov/health-code-article-11-plain-language
 
 **Title tag (\`seo_title\`):**
 
-Health Code Article 11 in plain language | SF.gov
+Health Code housing rules in plain language | SF.gov
 
 **Meta description (\`search_description\`):**
 
-Plain-language guide to San Francisco Health Code Article 11 rules on garbage, pests, mold, and rodents.
+What the San Francisco Health Code says about garbage, pests, mold, and rodents in housing, in plain words.
 
 ## Flags — resolve before saving — page not approved
 
@@ -2498,7 +2498,7 @@ More for owners and tenants
 
 1. Choose page: "What tenants need to do after a Notice of Violation" (\`tenantNoticeSteps\` → /sf.gov/tenant-steps-after-notice-of-violation)
 2. Choose page: "Property owner responsibilities" (\`ownerHub\` → /sf.gov/property-owner-responsibilities-hhvc)
-3. Choose page: "Article 11 compliance for property owners" (\`article11Compliance\` → /sf.gov/article-11-compliance-for-property-owners)
+3. Choose page: "Housing health rules for property owners" (\`article11Compliance\` → /sf.gov/article-11-compliance-for-property-owners)
 4. Choose page: "Integrated pest management for property owners and managers" (\`ownerGuidance\` → /sf.gov/integrated-pest-management-for-property-owners-and-managers)
 5. Choose page: "Healthy Housing inspections: annual summary" (\`inspectionsAnnual\` → /sf.gov/healthy-housing-inspections-annual-summary)
 
@@ -2514,7 +2514,7 @@ Learn more
 2. Choose page: "Report a pest problem, start to finish" (\`stepPestReport\` → /sf.gov/report-a-pest-problem)
 3. Choose page: "What happens after you report a housing or pest problem" (\`afterReport\` → /sf.gov/what-happens-after-you-report-housing-pest-problem)
 4. Choose page: "Tenant rights when reporting housing conditions" (\`tenantRights\` → /sf.gov/tenant-rights-and-reporting-housing-conditions)
-5. Choose page: "Health Code Article 11 in plain language" (\`article11Guide\` → /sf.gov/health-code-article-11-plain-language)
+5. Choose page: "San Francisco Health Code housing rules in plain language" (\`article11Guide\` → /sf.gov/health-code-article-11-plain-language)
 
 ### Child topics (outer StreamField; internally "Page content") — \`content_fields\` [CHOOSE] — page not approved
 
@@ -2843,7 +2843,7 @@ https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_health/0-0-0-59718
 Read the City rules on communicable-disease prevention and rodent control.
 
 1. Choose page: "Find complaints and inspection records" (\`findRecords\` → /sf.gov/find-complaints-and-inspection-records)
-2. Choose page: "Health Code Article 11 in plain language" (\`article11Guide\` → /sf.gov/health-code-article-11-plain-language)
+2. Choose page: "San Francisco Health Code housing rules in plain language" (\`article11Guide\` → /sf.gov/health-code-article-11-plain-language)
 3. Choose page: "Make a public records request" (\`publicRecords\` → /sf.gov/make-public-records-request-environmental-health)
 
 ### Subsection — \`resources\` [CHOOSE] — page not approved
@@ -3266,13 +3266,13 @@ More Healthy Housing resources
 
 **Text:**
 
-- [Health Code Article 11 in plain language](article11Guide)
+- [San Francisco Health Code housing rules in plain language](article11Guide)
 - [Find complaints and inspection records](findRecords)
 - [Learn what Healthy Housing and Vector Control can inspect](scopeInfo)
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "Health Code Article 11 in plain language" → Internal link → “Health Code Article 11 in plain language”
+- "San Francisco Health Code housing rules in plain language" → Internal link → “San Francisco Health Code housing rules in plain language”
 - "Find complaints and inspection records" → Internal link → “Find complaints and inspection records”
 - "Learn what Healthy Housing and Vector Control can inspect" → Internal link → “Learn what Healthy Housing and Vector Control can inspect”
 
@@ -4934,7 +4934,7 @@ Conditions outside and in shared areas that attract pests
 
 The San Francisco Department of Public Health's [Residential building owner-operator guidelines for vector control](https://api.sf.gov/documents/52936/R_Residential_Bldg_Owner-Operator_Guidelines_for_Vector_Control_2026_0SYmmSc.html) list every owner duty in one document. See fees, violation response, and other Article 11 obligations on [Property owner responsibilities](ownerHub).
 
-The legal requirements, including the 72-hour response, recordkeeping and licensed pest control, are on [Article 11 compliance for property owners](article11Compliance). Two more practices help keep pests out:
+The legal requirements, including the 72-hour response, recordkeeping and licensed pest control, are on [Housing health rules for property owners](article11Compliance). Two more practices help keep pests out:
 
 - **Garbage management.** Provide enough rigid plastic or metal containers with tight-fitting lids. Keep the garbage area clean and serviced often enough that it never overflows.
 - **Staff training.** Train building staff on pest recognition, sanitation, exclusion, and safe disposal of infested items.
@@ -4943,7 +4943,7 @@ The legal requirements, including the 72-hour response, recordkeeping and licens
 
 - "Residential building owner-operator guidelines for vector control" → External link
 - "Property owner responsibilities" → Internal link → “Property owner responsibilities”
-- "Article 11 compliance for property owners" → Internal link → “Article 11 compliance for property owners”
+- "Housing health rules for property owners" → Internal link → “Housing health rules for property owners”
 
 ### Information section — \`information_section\` [TYPE] — page not approved
 
@@ -5001,7 +5001,7 @@ Track pest activity so you can see patterns and respond before problems spread.
 
 [UC IPM: Pest monitoring and recordkeeping](https://ipm.ucanr.edu/home-and-landscape/guide-for-property-managers/pest-monitoring-and-recordkeeping/)
 
-- **Use one system to log complaints, repairs, sanitation work, and contractor visits.** You must keep a written log of vermin reports. It is not just good practice. See [Article 11 compliance for property owners](article11Compliance).
+- **Use one system to log complaints, repairs, sanitation work, and contractor visits.** You must keep a written log of vermin reports. It is not just good practice. See [Housing health rules for property owners](article11Compliance).
 - **Make sure your pest control company inspects fully** and names the pest and how bad the infestation is.
 - **Inspect adjacent units.** When an infestation is reported, the pest control company must inspect every adjacent unit. Treat them if needed (Director's Rules §VI.6).
 - **Use least-toxic methods.** Prioritize non-chemical methods (vacuuming, heat, steam, freezing) and gel baits over chemical sprays.
@@ -5010,7 +5010,7 @@ Track pest activity so you can see patterns and respond before problems spread.
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
 - "UC IPM: Pest monitoring and recordkeeping" → External link
-- "Article 11 compliance for property owners" → Internal link → “Article 11 compliance for property owners”
+- "Housing health rules for property owners" → Internal link → “Housing health rules for property owners”
 
 ### Information section — \`information_section\` [TYPE] — page not approved
 
@@ -5143,7 +5143,7 @@ _This block publishes the destination page’s title and a link, and nothing els
 
 Owner obligations
 
-1. Choose page: "Article 11 compliance for property owners" (\`article11Compliance\` → /sf.gov/article-11-compliance-for-property-owners)
+1. Choose page: "Housing health rules for property owners" (\`article11Compliance\` → /sf.gov/article-11-compliance-for-property-owners)
 2. Choose page: "Pay your annual Healthy Housing fee for apartment buildings" (\`payFee\` → /sf.gov/pay-your-annual-healthy-housing-fee-apartment-buildings)
 3. Choose page: "Correct a violation and close your case" (\`stepCorrectViolation\` → /sf.gov/correct-a-violation-and-close-your-case)
 4. Choose page: "Integrated pest management for property owners and managers" (\`ownerGuidance\` → /sf.gov/integrated-pest-management-for-property-owners-and-managers)
@@ -5319,7 +5319,7 @@ _This block publishes the destination page’s title and a link, and nothing els
 
 1. Choose page: "Pay your annual Healthy Housing fee for apartment buildings" (\`payFee\` → /sf.gov/pay-your-annual-healthy-housing-fee-apartment-buildings)
 2. Choose page: "Question a Notice of Violation" (\`appealNotice\` → /sf.gov/question-notice-of-violation)
-3. Choose page: "Article 11 compliance for property owners" (\`article11Compliance\` → /sf.gov/article-11-compliance-for-property-owners)
+3. Choose page: "Housing health rules for property owners" (\`article11Compliance\` → /sf.gov/article-11-compliance-for-property-owners)
 
 ### Partner agencies — \`partner_agencies\` [CHOOSE] — page not approved
 
@@ -6376,12 +6376,12 @@ Tell your landlord first, in writing.
 - **The City can act** when mold covers at least 10 square feet of walls or ceilings. The owner must then clean it and paint with mold-resistant paint.
 - **The City cannot help** with mold on personal items like furniture or clothing.
 - **If your landlord does not fix a leak or a mold problem, you can report it.** [Report mold](moldReport)
-- [Health Code Article 11 in plain language](article11Guide)
+- [San Francisco Health Code housing rules in plain language](article11Guide)
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
 - "Report mold" → Internal link → “Report mold”
-- "Health Code Article 11 in plain language" → Internal link → “Health Code Article 11 in plain language”
+- "San Francisco Health Code housing rules in plain language" → Internal link → “San Francisco Health Code housing rules in plain language”
 
 ### Information section — \`information_section\` [TYPE] — page not approved
 
@@ -7005,13 +7005,13 @@ Other places to report or learn more
 **Text:**
 
 - **Dead birds:** [Report a dead bird to the State West Nile virus program](https://westnile.ca.gov/report)
-- **Health Code Article 11:** [Read Article 11 in plain language](article11Guide)
+- **Health Code Article 11:** [Read the Health Code housing rules in plain language](article11Guide)
 - **Every report in one place:** [Healthy Housing and Vector Control](hhvcAgency)
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
 - "Report a dead bird to the State West Nile virus program" → External link
-- "Read Article 11 in plain language" → Internal link → “Health Code Article 11 in plain language”
+- "Read the Health Code housing rules in plain language" → Internal link → “San Francisco Health Code housing rules in plain language”
 - "Healthy Housing and Vector Control" → Internal link → “Healthy Housing and Vector Control”
 
 ### Information section — \`information_section\` [TYPE] — page not approved
@@ -7332,7 +7332,7 @@ The notice lists the conditions to correct and the date they are due. Use that d
 
 - Check which actions are assigned to the owner, to the manager, and to a tenant.
 - A notice can list actions for the building, shared areas, or a specific unit.
-- [Health Code Article 11 in plain language](article11Guide)
+- [San Francisco Health Code housing rules in plain language](article11Guide)
 
 **Step 2 — Title:**
 
@@ -7346,7 +7346,7 @@ Work in shared areas, structural repairs, professional pest treatment, and garba
 - Do not wait on a tenant’s task before starting work you control.
 - [Property owner responsibilities](ownerHub)
 - [Integrated pest management for property owners and managers](ownerGuidance)
-- [Article 11 compliance for property owners](article11Compliance)
+- [Housing health rules for property owners](article11Compliance)
 
 **Step 3 — Title:**
 
@@ -7414,10 +7414,10 @@ Follow the instructions and deadlines in any later notice you receive.
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "Health Code Article 11 in plain language" → Internal link → “Health Code Article 11 in plain language”
+- "San Francisco Health Code housing rules in plain language" → Internal link → “San Francisco Health Code housing rules in plain language”
 - "Property owner responsibilities" → Internal link → “Property owner responsibilities”
 - "Integrated pest management for property owners and managers" → Internal link → “Integrated pest management for property owners and managers”
-- "Article 11 compliance for property owners" → Internal link → “Article 11 compliance for property owners”
+- "Housing health rules for property owners" → Internal link → “Housing health rules for property owners”
 - "What to expect when your building is treated for pests" → Internal link → “What to expect when your building is treated for pests”
 - "What tenants need to do after a Notice of Violation" → Internal link → “What tenants need to do after a Notice of Violation”
 - "Tenant rights when reporting housing conditions" → Internal link → “Tenant rights when reporting housing conditions”
@@ -7555,7 +7555,7 @@ After the visit you find out whether a violation was written. You also learn wha
 
 - [What happens after you report a housing or pest problem](afterReport)
 - A notice can name an owner, a manager, a tenant, or more than one party.
-- [Health Code Article 11 in plain language](article11Guide)
+- [San Francisco Health Code housing rules in plain language](article11Guide)
 
 **Step 5 — Title:**
 
@@ -7585,7 +7585,7 @@ A case closes when the cited conditions are corrected and that has been confirme
 - "Learn what Healthy Housing and Vector Control can inspect" → Internal link → “Learn what Healthy Housing and Vector Control can inspect”
 - "Find your Healthy Housing inspector by neighborhood" → Internal link → “Find your Healthy Housing inspector by neighborhood”
 - "What happens after you report a housing or pest problem" → Internal link → “What happens after you report a housing or pest problem”
-- "Health Code Article 11 in plain language" → Internal link → “Health Code Article 11 in plain language”
+- "San Francisco Health Code housing rules in plain language" → Internal link → “San Francisco Health Code housing rules in plain language”
 - "Correct a violation and close your case" → Internal link → “Correct a violation and close your case”
 - "What tenants need to do after a Notice of Violation" → Internal link → “What tenants need to do after a Notice of Violation”
 - "Correct a violation and close your case" → Internal link → “Correct a violation and close your case”
