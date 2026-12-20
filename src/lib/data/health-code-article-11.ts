@@ -23,16 +23,13 @@ export const article11Guide = {
 		{
 			heading: 'See which Article 11 rules apply to housing',
 			fieldKey: 'how-to-use-this-guide',
-			karl: 'Report Content -> Title and text block. Keep this disclaimer before the reference tables so a reader understands that the page translates, but does not replace, the legal code.',
+			karl: 'Report Content -> Body. Keep this disclaimer before the reference tables so a reader understands that the page translates, but does not replace, the legal code. The disclaimer is the last paragraph of this Body, with its bold lead-in: Report content offers only Body and Table blocks, so there is no Callout to put it in (field map, Report, E1 2026-08-15). Moved out of a callout 2026-12-20.',
 			kind: 'body',
 			paragraphs: [
 				'Healthy Housing and Vector Control enforces Health Code Article 11, the City rules about public health nuisances. This guide explains the sections most often used for housing, pest, mold, garbage, and animal-related conditions.',
-				'The left column names the code section. The right column explains what that rule means in everyday language. A condition may involve more than one section, and an inspector reviews the facts of each case.'
-			],
-			callout: {
-				text: '**This is not legal advice.** The municipal code controls if this guide and the code differ. If you get a Notice of Violation, it names the sections that apply and what you must correct.',
-				karl: 'Report Content -> Callout-style rich-text block. Karl’s Report editor does not have a dedicated legal-disclaimer component; retain the bold lead-in in the rich text if a visual callout is unavailable.'
-			}
+				'The left column names the code section. The right column explains what that rule means in everyday language. A condition may involve more than one section, and an inspector reviews the facts of each case.',
+				'**This is not legal advice.** The municipal code controls if this guide and the code differ. If you get a Notice of Violation, it names the sections that apply and what you must correct.'
+			]
 		},
 		{
 			heading: 'Article 11 sections at a glance',

@@ -17,6 +17,17 @@ Findings marked **✔** were re-measured by the orchestrator after the auditor r
 
 Copy changed on 35 of the 41 pages, so the fields whose wording changed have new ids (`corpus.lock` regenerated). Saved review edits on an old id now show as orphaned. Production has the new copy only after `bun run corpus:import`.
 
+**Status, 2026-12-20**, re-measured on `641c4dd`:
+
+- The Article 11 callout is fixed. Report content offers only Body and Table, so the disclaimer is now the last paragraph of its section's Body, with its bold lead-in. No page in the corpus carries a callout Karl cannot place (`tests/karlOrphanNotice.test.ts` expects none).
+- B1 has a destination since #401: the 9 report pages' `Report through 311` button links the 311 residential building form (`cs_residential_building`).
+- These four exceptions still stand:
+  - The unconfirmed facts are all still present: `phone: ['415-252-3806']` on the mosquito workshop, "Call or text 311." on the Article 11 compliance page and the IPM property managers page, and `PLACEHOLDER` text on the citation payment page, the insects and pigeon reports, Rat-free blocks and the annual inspections report. HHVC has to answer each one; none can be fixed from a source this repo has.
+  - The "Contact the inspector or investigator" actions are still on 4 pages: the citation payment page, the Article 11 compliance page, tenant steps after a notice and the correct-a-violation step.
+  - The bed bugs timelines still conflict: "within 2 working days" (`unverifiedReason`, Director's Rules Owner 2.4–2.6) and "within 72 hours" on `bed-bugs-prevent-and-prepare.ts`, and "within 2 working days" on `report-bed-bugs.ts`.
+  - The apostrophe and Primary agency items are unchanged: straight apostrophes are left as they are, and Primary agency is still chosen by hand in Karl.
+- Production still needs `bun run corpus:import` for the copy changed since 2026-12-13.
+
 ## 1. Blocks the build
 
 | #   | Page                                                                                              | Finding                                                                                                                                                                                                                                                                                    | Source                                                                                                   |
@@ -122,4 +133,4 @@ Copy changed on 35 of the 41 pages, so the fields whose wording changed have new
 - Every button label is 25 characters or fewer, and every title is 65 or fewer.
 - Images pass `findImageIssues` and match their declared sizes.
 - Partner-agency names and URLs are identical everywhere.
-- `healthyhousing@sf.gov` is the only email in the corpus.
+- `healthyhousing@sf.gov` is the only email in the corpus. Since #401 that address is `healthyhousing@sfdph.org`, on 6 pages.

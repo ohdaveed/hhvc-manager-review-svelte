@@ -717,10 +717,10 @@ describe('Report', () => {
 		]);
 	});
 
-	it('keeps the callout, the body resource links and the PLACEHOLDER cells as placed/fixes', () => {
-		expect(guide.fields.get('sections.how-to-use-this-guide.callout.text')?.reasons[0]).toMatch(
-			/^Karl has no callout on a Report page/
-		);
+	it('keeps the body resource links and the PLACEHOLDER cells as placed/fixes', () => {
+		// The disclaimer was a callout until 2026-12-20. Report content offers only
+		// Body and Table, so it is now the last paragraph of the section's Body.
+		expect(guide.fields.has('sections.how-to-use-this-guide.callout.text')).toBe(false);
 		expect(annual.sections.get('more-healthy-housing-resources')?.status).toBe('placed');
 		expect(outlineSummary(gap('inspectionsAnnual'))).toBe(
 			'6 sections go into Karl. 18 details need a fix. 1 thing won’t carry over to Karl.'
