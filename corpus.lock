@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "corpusHash": "602f2b7afabfdb1384c67e44bbc7eb8de5ce3ddb2e8ec3782d017aa0a2e6c12f",
+  "corpusHash": "323e6e350ead270ac206f9f91fd4a0667613711eb161f688cb1b586a6578cb58",
   "pages": {
     "article-11-compliance-for-property-owners": {
       "contentHash": "01a0367628f0c19625cc6cd64060520632eaa32f66931255b84c6769f38d9c01",
@@ -784,7 +784,7 @@
       }
     },
     "report-animal-waste-on-property": {
-      "contentHash": "64a6fc43d955c9f82357a6cde47c8e0ae815663a5500c7b0e1e9e4a5e138837e",
+      "contentHash": "572b181e23bddfea4886b06bdcf6b87645ea7fbb70a049767c81d5ec1eca309d",
       "fieldHashes": {
         "primaryAgency": "8a2847f0ee854052d30378a2ef091f979c9737bbd8219086a1e04dc0abd84f9f",
         "sections.dangers-of-raccoon-feces-and-safe-cleanup.bullets.0": "4072f44093fbca2648e3de649296a5945eecd9cd9637fd8350c74975e0da9856",
@@ -808,7 +808,7 @@
       }
     },
     "report-bed-bugs": {
-      "contentHash": "e42248d8586f731fd83012d244ff0f4ac2eae6b360882ef34a02c43d18f57807",
+      "contentHash": "4867a4a7a50fc57a9d04648e78da781305ad90ab53c64545b3fbe5cb5a94c1bd",
       "fieldHashes": {
         "primaryAgency": "8a2847f0ee854052d30378a2ef091f979c9737bbd8219086a1e04dc0abd84f9f",
         "sections.other-ways-to-report.heading": "0e2a0c2ca790c2831dc7564e6dd687bcb0998fa4bc3cca10f4d7cb7982a278e9",
@@ -825,7 +825,7 @@
       }
     },
     "report-cockroaches-or-other-insects": {
-      "contentHash": "aec30d9596bf1e9fa16ca68296eda883d67512543af2e4ac1cd378e0821de19a",
+      "contentHash": "7b6deb70dc6ccb9e2f317292f4d24397fd47362ba60d194a204fb09741db6303",
       "fieldHashes": {
         "primaryAgency": "8a2847f0ee854052d30378a2ef091f979c9737bbd8219086a1e04dc0abd84f9f",
         "sections.other-ways-to-report.heading": "0e2a0c2ca790c2831dc7564e6dd687bcb0998fa4bc3cca10f4d7cb7982a278e9",
@@ -841,7 +841,7 @@
       }
     },
     "report-garbage-clutter-or-overgrown-plants": {
-      "contentHash": "19ce137708d8aceb32af4745a6c46fe2c8ac6c75e566710b3d0f15bf2507b5f7",
+      "contentHash": "c220fd21a489ab42615be57499237477f3de78ea4b7a6b4fbfb6a278c77a11b4",
       "fieldHashes": {
         "primaryAgency": "8a2847f0ee854052d30378a2ef091f979c9737bbd8219086a1e04dc0abd84f9f",
         "sections.other-ways-to-report.heading": "0e2a0c2ca790c2831dc7564e6dd687bcb0998fa4bc3cca10f4d7cb7982a278e9",
@@ -858,7 +858,7 @@
       }
     },
     "report-mold": {
-      "contentHash": "bde2e14773f530cbe6e8a785d5b4ba8c8786889b95f6246955de08ebd7a86861",
+      "contentHash": "9880ef0d64cc27f93c153b0fa16de4434586e468f4d9055a0f2e93cfc9b596ad",
       "fieldHashes": {
         "primaryAgency": "8a2847f0ee854052d30378a2ef091f979c9737bbd8219086a1e04dc0abd84f9f",
         "sections.other-ways-to-report.heading": "0e2a0c2ca790c2831dc7564e6dd687bcb0998fa4bc3cca10f4d7cb7982a278e9",
@@ -873,7 +873,7 @@
       }
     },
     "report-mosquitoes-or-standing-water": {
-      "contentHash": "74a58068eed9e03389335518b67b0c5018aaf3b5959ada985cda47946e2d8878",
+      "contentHash": "502b8c175df58ad724dde1ddc842689359069dad17677bfbff59e3a93c61db06",
       "fieldHashes": {
         "primaryAgency": "8a2847f0ee854052d30378a2ef091f979c9737bbd8219086a1e04dc0abd84f9f",
         "sections.other-ways-to-report.heading": "0e2a0c2ca790c2831dc7564e6dd687bcb0998fa4bc3cca10f4d7cb7982a278e9",
@@ -893,7 +893,7 @@
       }
     },
     "report-pigeon-droppings-nesting-or-feeding": {
-      "contentHash": "fcb278adf32faf9160288ece8711305cb8f47d1ffd5aedd1d02b9cd9f22515ae",
+      "contentHash": "a6d3ee74a786dddc62b8a0b08df6af1cff217b612a37b586b6407e12d500071e",
       "fieldHashes": {
         "primaryAgency": "8a2847f0ee854052d30378a2ef091f979c9737bbd8219086a1e04dc0abd84f9f",
         "sections.other-ways-to-report.heading": "0e2a0c2ca790c2831dc7564e6dd687bcb0998fa4bc3cca10f4d7cb7982a278e9",
@@ -909,7 +909,7 @@
       }
     },
     "report-rats-or-mice": {
-      "contentHash": "885dc8cfe0907773a721ab9bd88d20d6aad02427dcc4f9674c2f90d1313e6dc9",
+      "contentHash": "02e7a95194fe75114d9da2e95a23b90a7d59ee03c838a3778de1c16a9748310a",
       "fieldHashes": {
         "primaryAgency": "8a2847f0ee854052d30378a2ef091f979c9737bbd8219086a1e04dc0abd84f9f",
         "sections.other-ways-to-report.heading": "0e2a0c2ca790c2831dc7564e6dd687bcb0998fa4bc3cca10f4d7cb7982a278e9",
@@ -927,7 +927,7 @@
       }
     },
     "report-sewage-leak-or-backup": {
-      "contentHash": "cdde6fd522b48c7f7445a1479fc8558e9aa4cb6fb0792b999258adc552daa36a",
+      "contentHash": "cac079e512363c4e0bde52e84b8c2e7a2d927d01223df20acd29f441937dd239",
       "fieldHashes": {
         "primaryAgency": "8a2847f0ee854052d30378a2ef091f979c9737bbd8219086a1e04dc0abd84f9f",
         "sections.other-ways-to-report.heading": "0e2a0c2ca790c2831dc7564e6dd687bcb0998fa4bc3cca10f4d7cb7982a278e9",
