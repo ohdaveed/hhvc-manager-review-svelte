@@ -82,7 +82,13 @@ export const pigeonReport = {
 			component: 'supporting',
 			bullets: [
 				'**Do not feed pigeons:** Feeding attracts droppings, roosting, and other pests.',
-				'**Clean up droppings safely:** Wet down droppings with a disinfectant and wear gloves. Never dry-sweep them.'
+				'**Clean up droppings safely:** Wet down droppings with a disinfectant and wear gloves. Never dry-sweep them.',
+				{
+					text: '**Never poison, trap, or shoot pigeons:** It is not allowed. If you own the building, ask the San Francisco Fire Department before you put up netting that could block an emergency exit.',
+					unverified: true,
+					unverifiedReason:
+						'From the live sf.gov page Keeping your building free of vermin (read 2026-12-20). Confirm with HHVC before publication.'
+				}
 			]
 		},
 		{

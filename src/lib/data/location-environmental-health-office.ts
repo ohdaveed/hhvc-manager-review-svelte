@@ -6,7 +6,7 @@ export const ehOffice = {
 	reading: 'Grade 6',
 	proposed: true,
 	editorNote:
-		'PROPOSED PAGE — not in the current 29, and the ninth Karl type, which the corpus has never used. `design/HHVC Page Ideas.dc.html` argues a team that sends people mail and takes walk-ins needs one, and it is the most straightforwardly missing page in the set. THE ADDRESS AND HOURS BELOW ARE PLACEHOLDERS AND MUST BE CONFIRMED BEFORE THIS PAGE SAVES — the source plan flags the office address as one of its four unverified facts. The phone numbers are confirmed by HHVC (2026-08-31): 311 and 415-252-3800. The email was recorded then as healthyhousing@sf.gov; David changed it to healthyhousing@sfdph.org on 2026-12-20, the address the live fee page uses. An earlier draft of this note called them confirmed on the grounds that `article11Compliance` already published them — that was circular, and both values it carried were wrong. Location was captured at panel level only, so its block internals are unknown; the karl notes below say which panel a section maps to and stop there rather than naming a block type the field map never recorded. Required markers were never measured on this type, so nothing here is marked required.',
+		'PROPOSED PAGE — not in the current 29, and the ninth Karl type, which the corpus has never used. `design/HHVC Page Ideas.dc.html` argues a team that sends people mail and takes walk-ins needs one, and it is the most straightforwardly missing page in the set. THE ADDRESS AND HOURS BELOW ARE PLACEHOLDERS AND MUST BE CONFIRMED BEFORE THIS PAGE SAVES — the source plan flags the office address as one of its four unverified facts. The phone number and email are confirmed by HHVC (2026-08-31): 311, 415-252-3800 and healthyhousing@sfdph.org. An earlier draft of this note called them confirmed on the grounds that `article11Compliance` already published them — that was circular, and both values it carried were wrong. Location was captured at panel level only, so its block internals are unknown; the karl notes below say which panel a section maps to and stop there rather than naming a block type the field map never recorded. Required markers were never measured on this type, so nothing here is marked required.',
 	editorStatus: 'needs-review',
 	contact: {
 		phone: ['311 (call or text)', '415-252-3800'],
@@ -52,7 +52,12 @@ export const ehOffice = {
 			bullets: [
 				'PLACEHOLDER: street address and floor',
 				'PLACEHOLDER: public counter hours, and whether an appointment is needed',
-				'PLACEHOLDER: mailing address, if it differs from the street address',
+				{
+					text: '**Mail to:** Department of Public Health, 49 South Van Ness Ave, Suite 600, San Francisco, CA 94103',
+					unverified: true,
+					unverifiedReason:
+						'Taken from the live sf.gov page Pay your annual healthy housing fee for apartment buildings (read 2026-12-20), which gives it as the address for letters. Confirm it is current, and whether it is also the street address for visits.'
+				},
 				'PLACEHOLDER: accessible entrance and nearest transit'
 			]
 		},

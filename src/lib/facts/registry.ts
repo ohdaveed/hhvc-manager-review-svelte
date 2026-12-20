@@ -347,5 +347,51 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
 				path: 'sections.0.steps.1.callout'
 			}
 		]
+	},
+	{
+		id: 'hhvc-mailing-address',
+		question:
+			'What is the current mailing address for Healthy Housing and Vector Control, and is it also the street address for visits?',
+		note: 'The live sf.gov fee page (read 2026-12-20) gives a Department of Public Health address on South Van Ness Ave for letters. The office page uses it as the mailing address only.',
+		fields: [{ slug: 'sf.gov/environmental-health-office', path: 'sections.2.bullets.2' }]
+	},
+	{
+		id: 'pest-control-license-check-numbers',
+		question:
+			'Which phone numbers should owners use to check a pest control license and to report a company that cannot show proof?',
+		note: 'The live sf.gov page Keeping your building free of vermin (read 2026-12-20) gives a Structural Pest Control Board number and an HHVC number that is not the main line.',
+		fields: [
+			{
+				slug: 'sf.gov/what-to-expect-when-your-building-is-treated-for-pests',
+				path: 'sections.2.bullets.1'
+			}
+		]
+	},
+	{
+		id: 'pigeon-control-limits',
+		question:
+			'Which pigeon control methods are not allowed, and must owners ask the Fire Department before installing netting?',
+		note: 'From the live sf.gov page Keeping your building free of vermin (read 2026-12-20).',
+		fields: [
+			{ slug: 'sf.gov/report-pigeon-droppings-nesting-or-feeding', path: 'sections.1.bullets.2' }
+		]
+	},
+	{
+		id: 'fee-exemption-proof',
+		question:
+			'What proof must condominium, commercial, and tenancy-in-common buildings send to be exempt from the annual fee?',
+		note: 'The live sf.gov fee page (read 2026-12-20) lists examples for each building type; the mockup names three of them.',
+		fields: [
+			{
+				slug: 'sf.gov/pay-your-annual-healthy-housing-fee-apartment-buildings',
+				path: 'sections.0.steps.0.bullets.3'
+			}
+		]
+	},
+	{
+		id: 'hotel-and-shelter-types-inspected',
+		question: 'Which types of hotels and shelters does Healthy Housing and Vector Control inspect?',
+		note: 'From the live sf.gov page Healthy housing inspection programs (read 2026-12-20).',
+		fields: [{ slug: 'sf.gov/learn-what-hhvc-can-inspect', path: 'sections.5.bullets.0' }]
 	}
 ];

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "corpusHash": "323e6e350ead270ac206f9f91fd4a0667613711eb161f688cb1b586a6578cb58",
+  "corpusHash": "1ac5890815c374e9135a507c12a48c4bc75b668526c5c56d63dd4d70153f4b1c",
   "pages": {
     "article-11-compliance-for-property-owners": {
       "contentHash": "01a0367628f0c19625cc6cd64060520632eaa32f66931255b84c6769f38d9c01",
@@ -170,11 +170,11 @@
       }
     },
     "environmental-health-office": {
-      "contentHash": "696f902b3df98073fafd41cd4dbf39f006bdfb06027c33420c8d558df7ed878c",
+      "contentHash": "3dcd64226a4d8d7f2a5ed063dda704ba9b687f07255d8ed676e2dc611c3ed769",
       "fieldHashes": {
         "sections.address-and-hours.bullets.0": "6b28692e9ce20519ecda233546f8ed28c4c11c1263281a978ed192c86edbeaec",
         "sections.address-and-hours.bullets.1": "c0299aca3f8e5af8c12ce26413e13f96b56111a4b7cc6d9286eee231af1c467f",
-        "sections.address-and-hours.bullets.2": "0a4ef71ffad4ca72e6a23bdd70da78f22bc29cf8de0cd81339e29de77961d70a",
+        "sections.address-and-hours.bullets.2": "f04e53b7d19b46f47aa4ee3a472a4311f10d43fbe22d77bde15ece5fcd07fbe5",
         "sections.address-and-hours.bullets.3": "ae982acc1a74b83a4ca0e8e2030ac0e06ed1381634af4536d2f126f7c78092b1",
         "sections.address-and-hours.heading": "bfd4c16de992bb160d00f7c06cdfd83c695bda7f4b18547952bd30a4f011dbea",
         "sections.address-and-hours.paragraphs.0": "fd6876b263f99bf323a670c5630b71978197acbe1f2ac44194033806c6c70847",
@@ -524,7 +524,7 @@
       }
     },
     "learn-what-hhvc-can-inspect": {
-      "contentHash": "a493d5525d44c990552822f74c3f69b0a58f543a477cceedb9c18b6eacad458c",
+      "contentHash": "35fd80a12935a151c89e70050a63bf5eee8be37bb01b50f37cc2f1ce5ec1c5ba",
       "fieldHashes": {
         "sections.have-this-ready-when-you-report.bullets.0": "0ada99febc0d66588ce80c35d0e44a6adc092048167eaf3c935b2eed2ad6ba76",
         "sections.have-this-ready-when-you-report.bullets.1": "62a32de0fa2c16248fe057bc4bf0435e996baa49b5f0c86bc229147d27d5e075",
@@ -542,7 +542,7 @@
         "sections.if-your-problem-is-not-listed.bullets.2": "c3ef1792bbf958e58003a41cef7fbc29a4a5e93120acc9df3ff4f3d38fd0aa4c",
         "sections.if-your-problem-is-not-listed.bullets.3": "d813837420a7a8f2e87b84c7485940fcf38c1f91ab3b1dd1f435c30dbb279255",
         "sections.if-your-problem-is-not-listed.heading": "34c80a16dc6767a8945ad8e02f6249fa6ca1d79b66e5365db606cb196fc149fa",
-        "sections.other-conditions-hhvc-can-inspect.bullets.0": "a175680f9e5da115949d1d456c1c3741013f01f94f2ef2e5390d435754f040ee",
+        "sections.other-conditions-hhvc-can-inspect.bullets.0": "7652488d158855157d10aca0a082cc799638ed86215d1fb1097e7eac3853b985",
         "sections.other-conditions-hhvc-can-inspect.bullets.1": "afae8a766aacf24b089b37bfd313a8e0a54967edbf12d5101cf872e0691d9796",
         "sections.other-conditions-hhvc-can-inspect.bullets.2": "ec954b98a9640c68aa4a1e535b17f78e6140b9582bda8f00c4b26554f665e399",
         "sections.other-conditions-hhvc-can-inspect.heading": "f74ef39af355b81ab2e01eade8fd2a08c37a5a09797ad9aba7da0277bf39da70",
@@ -587,7 +587,7 @@
       }
     },
     "mosquito-control-program": {
-      "contentHash": "d63f2e03ef224c69b50406182328c659bd7565a8b4debf63a0ac170236c9a7cb",
+      "contentHash": "d6111b40672649206d64ea98304ef143712f2584b45a19c4226d4a9c98a0c00e",
       "fieldHashes": {
         "sections.avoid-mosquito-bites.bullets.0": "f1d19945eb6bca63c360c2b0067e52ab58b1987b465d8ae0d41abd40926c4036",
         "sections.avoid-mosquito-bites.bullets.1": "f2d271d886a093036fe3d6471c6b767e3a0d00662f0b86f28c13b0db30aa3e56",
@@ -611,6 +611,7 @@
         "sections.what-the-program-does.heading": "36513c509408175f880efc2161b033a401b3b0492621a0aa30479c74b6b3aa9f",
         "sections.what-the-program-does.paragraphs.0": "e41a03670325d02fc6433c145a391cd949ff8828e9595060e64863a4b4c51e46",
         "sections.what-the-program-does.paragraphs.1": "e2ffa46396d90e3dc9c096f43f4424df6a8fdbfee58cf0338abc654047744fad",
+        "sections.what-the-program-does.paragraphs.2": "a2c519ca9ea40f274f0178c8d35dd85bd34737448669d1d7afff6b107a62ff0a",
         "sections.who-this-information-is-for.bullets.0": "e104c2500d366a6f882244d9f32212244d542ef5e33f331fbb48cb190a0fe2c3",
         "sections.who-this-information-is-for.heading": "46c502c4c2c97e0ef59078280882f103e27790dbf304ac81dfa6c5a41ae5d2b9",
         "summary": "8f71b54802ca3c4e1397f78ab3f082bb964a144a0e07c8661fc349881486be7e",
@@ -664,7 +665,7 @@
       }
     },
     "pay-your-annual-healthy-housing-fee-apartment-buildings": {
-      "contentHash": "72e5b7de53bed35a196e99f601bba31069e35f2efff3c68d3ec7be7549395645",
+      "contentHash": "67e1be3434b30afb907ceaa9600d0e68edb3c7e6c07607c6e84e4ba3af3e7fa1",
       "fieldHashes": {
         "primaryAgency": "8a2847f0ee854052d30378a2ef091f979c9737bbd8219086a1e04dc0abd84f9f",
         "sections.related-pages.heading": "a3aae40a974e7f32803330a6f1d580ad7223dbb71dbf6b5c50bd5ed71cd2efbe",
@@ -893,7 +894,7 @@
       }
     },
     "report-pigeon-droppings-nesting-or-feeding": {
-      "contentHash": "a6d3ee74a786dddc62b8a0b08df6af1cff217b612a37b586b6407e12d500071e",
+      "contentHash": "6673ca4ca10c7d462787b8c94ff19a64ee18e3ccc692c71a74556944fda92458",
       "fieldHashes": {
         "primaryAgency": "8a2847f0ee854052d30378a2ef091f979c9737bbd8219086a1e04dc0abd84f9f",
         "sections.other-ways-to-report.heading": "0e2a0c2ca790c2831dc7564e6dd687bcb0998fa4bc3cca10f4d7cb7982a278e9",
@@ -903,6 +904,7 @@
         "sections.what-to-do.heading": "f47f1edc44ed92664871471b0cf8f463813788468c23680c12f52a36c2827e26",
         "sections.while-you-wait-tips-to-help-with-the-problem.bullets.0": "4de142243569df90b44de127ae468dea9fe242a635653294d5965dd0f78e7ec8",
         "sections.while-you-wait-tips-to-help-with-the-problem.bullets.1": "d657cf58a72516e9b21dcf9ae8aa2d812977b64508bfc28114157d085e0f6d37",
+        "sections.while-you-wait-tips-to-help-with-the-problem.bullets.2": "504cfd2fa2b6e2644e81ec517756f9e5473d02874d975dd36585286c3d0b4a2d",
         "sections.while-you-wait-tips-to-help-with-the-problem.heading": "2a48c1f432e88393905002da6aa167655da242c845c0b5d3b6a2c5ac736416c1",
         "summary": "72d5a5e42283c75c4ddfd4d13b6e0d43ffaa456ec511c816f308c05d2c797f6f",
         "title": "47c9e93446b6e130a637166204be397237aec3c32afe460fd2c92885db237635"
@@ -1075,7 +1077,7 @@
       }
     },
     "what-to-expect-when-your-building-is-treated-for-pests": {
-      "contentHash": "13fbec84ed61a25068cefcf2a6acfbab7df8264e6d02c448eb7295d3f60e47b1",
+      "contentHash": "30f23ce0755b68c2d3cc739e9f4c4e6f173f7a422b9bbe149fba69e693e3492e",
       "fieldHashes": {
         "sections.before-the-visit.bullets.0": "8f6ff022addc2d31961e2300d75b487a3fc4ef6261ca5bde103ab64e01c8b889",
         "sections.before-the-visit.bullets.1": "220887098e4f888cea70100b098ed46bcd65ac091c964b8256c08130f96ce1e3",
@@ -1109,7 +1111,7 @@
         "sections.treatment-works-best-when-everyone-helps.paragraphs.0": "e631d1a74636d931d537fe523e220830f0d7da02ced1921e67df12419995dd03",
         "sections.treatment-works-best-when-everyone-helps.paragraphs.1": "ad5789fcbe7d882c483982191b30417d2abf9e8ac71b4dbbb47df85754285423",
         "sections.what-owners-and-managers-must-do.bullets.0": "4563bfefad508e5acb538989c72aebc2c6a43bd1df432aa3be2fae1e8ae2ac81",
-        "sections.what-owners-and-managers-must-do.bullets.1": "975b0d31632b394cf264df72a062bfcc72432d4d5c316281158556161ae329db",
+        "sections.what-owners-and-managers-must-do.bullets.1": "66dfaab71aaa13c06d0d8be542679b9f8edade06c953e5e098518e0b0c97fafe",
         "sections.what-owners-and-managers-must-do.bullets.2": "0c5ce88b215c2353f68ea345f8462265e82d80b0e195471b8dc1f960ae3718f5",
         "sections.what-owners-and-managers-must-do.bullets.3": "d44e4934cc32cc2ad4420fdafedc161c4a7287c4ff9526af1c4b062c2c4d2e7e",
         "sections.what-owners-and-managers-must-do.heading": "ac7fec3081a784e4beb8d4960eaff02d18372ad88d66033d1c3ee4458124e675",
