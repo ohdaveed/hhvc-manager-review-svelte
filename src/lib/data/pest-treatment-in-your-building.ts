@@ -112,12 +112,12 @@ export const pestTreatmentInfo = {
 			karl: "Maps to a Title and text block: Title = this heading, Text = the paragraph plus the bulleted list below. Each bullet carries a Link-tool External link folded into this block's rich text — the verified Information schema has no external-URL card, so links are kept inline rather than as cards.",
 			kind: 'placement',
 			paragraphs: [
-				'These guides come from the University of California Statewide Integrated Pest Management Program (UC IPM), the California Structural Pest Control Board, and SF Environment.'
+				'These guides come from the University of California pest management program, the California Structural Pest Control Board, and SF Environment.'
 			],
 			bullets: [
-				'[UC IPM: Hiring a pest control company](https://ipm.ucanr.edu/home-and-landscape/hiring-a-pest-control-company/). What to ask and what to expect.',
-				'[UC IPM: Understanding pesticides](https://ipm.ucanr.edu/home-and-landscape/understanding-pesticides/). How to read a label and lower your risk.',
-				'[UC IPM: Resources for multi-unit housing managers](https://ipm.ucanr.edu/home-and-landscape/resources-for-multi-unit-housing-managers/). For owners and building staff.',
+				'[University of California: Hiring a pest control company](https://ipm.ucanr.edu/home-and-landscape/hiring-a-pest-control-company/). What to ask and what to expect.',
+				'[University of California: Understanding pesticides](https://ipm.ucanr.edu/home-and-landscape/understanding-pesticides/). How to read a label and lower your risk.',
+				'[University of California: Resources for multi-unit housing managers](https://ipm.ucanr.edu/home-and-landscape/resources-for-multi-unit-housing-managers/). For owners and building staff.',
 				'[California Structural Pest Control Board](https://www.pestboard.ca.gov/). Check that a pest control company is licensed.',
 				'[SF Environment: Choosing a pest control company](https://www.sfenvironment.org/choosing-pest-control-company). How to check a license and find a company certified in integrated pest management.'
 			]

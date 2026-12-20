@@ -193,7 +193,7 @@ export const healthyHousingTopic = {
 					text: 'Simple steps to keep pests and mold out of your home.'
 				},
 				{
-					title: 'UC IPM resources for homes and buildings',
+					title: 'University of California pest resources for homes and buildings',
 					url: 'https://ipm.ucanr.edu/home-and-landscape/',
 					text: 'University of California guides to pests in homes and gardens. Learn ways to use fewer pesticides.'
 				}

@@ -90,7 +90,7 @@ export const ownerGuidance = {
 			kind: 'placement',
 			paragraphs: [
 				'Put pest prevention expectations in building policies, written plans, staff procedures, and lease materials. Clear expectations help residents, managers, maintenance staff, and pest control contractors respond consistently.',
-				'[UC IPM: Policies, plans, and templates](https://ipm.ucanr.edu/home-and-landscape/guide-for-property-managers/policies-plans-and-templates/)'
+				'[University of California: Policies, plans, and templates](https://ipm.ucanr.edu/home-and-landscape/guide-for-property-managers/policies-plans-and-templates/)'
 			],
 			bullets: [
 				'**Set a clear way** for residents to report pest activity.',
@@ -105,7 +105,7 @@ export const ownerGuidance = {
 			kind: 'placement',
 			paragraphs: [
 				'Prevent pest problems by fixing the conditions that let pests enter, hide, feed, or breed. Maintenance, landscape management, and sanitation are core parts of IPM.',
-				'[UC IPM: Pest prevention](https://ipm.ucanr.edu/home-and-landscape/guide-for-property-managers/pest-prevention/) and [SF Environment: Pest Prevention by Design](https://sfenvironment.org/download/pest-prevention-by-design-guidelines)'
+				'[University of California: Pest prevention](https://ipm.ucanr.edu/home-and-landscape/guide-for-property-managers/pest-prevention/) and [SF Environment: Pest Prevention by Design](https://sfenvironment.org/download/pest-prevention-by-design-guidelines)'
 			],
 			bullets: [
 				'**Seal gaps larger than 1/4 inch** around doors, windows, pipes, vents, and utility openings with rodent-proof materials. Examples include hardware cloth, copper mesh, sheet metal, concrete, mortar, or steel wool backed by sealant.',
@@ -121,7 +121,7 @@ export const ownerGuidance = {
 			kind: 'placement',
 			paragraphs: [
 				'Track pest activity so you can see patterns and respond before problems spread.',
-				'[UC IPM: Pest monitoring and recordkeeping](https://ipm.ucanr.edu/home-and-landscape/guide-for-property-managers/pest-monitoring-and-recordkeeping/)'
+				'[University of California: Pest monitoring and recordkeeping](https://ipm.ucanr.edu/home-and-landscape/guide-for-property-managers/pest-monitoring-and-recordkeeping/)'
 			],
 			bullets: [
 				'**Use one system to log complaints, repairs, sanitation work, and contractor visits.** You must keep a written log of vermin reports. It is not just good practice. See [Housing health rules for property owners](article11Compliance).',
@@ -137,7 +137,7 @@ export const ownerGuidance = {
 			kind: 'placement',
 			paragraphs: [
 				'Tenant cooperation is important, but pest prevention cannot depend on tenants alone. Give residents clear instructions, advance notification, and help those who need it.',
-				'[UC IPM: Outreach to residents](https://ipm.ucanr.edu/home-and-landscape/guide-for-property-managers/outreach-to-residents/)'
+				'[University of California: Outreach to residents](https://ipm.ucanr.edu/home-and-landscape/guide-for-property-managers/outreach-to-residents/)'
 			],
 			bullets: [
 				'**Explain how residents should report pest activity** in writing.',
@@ -160,12 +160,12 @@ export const ownerGuidance = {
 			karl: 'Maps to a Title and text block: Title = this heading, Text = the paragraph plus the bulleted list below. Added 2026-12-13 (consistency audit) so this page ends like its sibling pest guides, with a "Learn more about ..." block before Related. The three bullets were the external-link cards in "Use IPM to prevent pests" until then, kept word for word as link plus description: each link is a Link-tool External link folded into this block\'s rich text, because the verified Information schema has no external-URL card. The paragraph is the cockroach guide\'s sentence, word for word.',
 			kind: 'placement',
 			paragraphs: [
-				'These guides come from the University of California Statewide Integrated Pest Management Program (UC IPM) and SF Environment.'
+				'These guides come from the University of California pest management program and SF Environment.'
 			],
 			bullets: [
-				'[UC IPM: Guide for property managers](https://ipm.ucanr.edu/home-and-landscape/guide-for-property-managers/). Start here for the full UC ANR guide to integrated pest management in multi-unit housing. It covers policies, prevention, monitoring, and resident outreach.',
-				'[UC IPM: More multi-unit housing resources](https://ipm.ucanr.edu/home-and-landscape/resources-for-multi-unit-housing-managers/). Browse more UC ANR trainings, Pest Notes, and prevention publications for housing managers.',
-				'[SF Environment: Pestec IPM guidelines for multifamily housing](https://sfenvironment.org/article/integrated-pest-management-ipm-guidelines-for-multifamily-housing). SF-local operations manual for multi-unit buildings. Covers turnover proofing, resident toolkit gap sizes, and sample IPM plans.'
+				'[University of California: Guide for property managers](https://ipm.ucanr.edu/home-and-landscape/guide-for-property-managers/). Start here. It covers rules, prevention, monitoring, and tips for residents in buildings with many units.',
+				'[University of California: More multi-unit housing resources](https://ipm.ucanr.edu/home-and-landscape/resources-for-multi-unit-housing-managers/). More trainings, pest notes, and prevention tips for housing managers.',
+				'[SF Environment: Pestec pest management guidelines for multifamily housing](https://sfenvironment.org/article/integrated-pest-management-ipm-guidelines-for-multifamily-housing). A San Francisco manual for buildings with many units. It has sample pest plans and tips for sealing units between tenants.'
 			]
 		},
 		{
