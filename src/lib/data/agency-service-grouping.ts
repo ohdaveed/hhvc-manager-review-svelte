@@ -147,7 +147,7 @@ export const hhvcAgency = {
 					karl: 'Resources subsection entry -> SF.gov page link to the records lookup Transaction. The Look up building records collection it replaced folded into the Topic (2026-11-25).'
 				},
 				{
-					title: 'Health Code Article 11 in plain language',
+					title: 'San Francisco Health Code housing rules in plain language',
 					target: 'article11Guide',
 					karl: 'Resources subsection entry -> SF.gov page link to the Article 11 Report page.'
 				},

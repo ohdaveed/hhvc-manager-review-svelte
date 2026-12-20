@@ -106,7 +106,7 @@ export const healthyHousingTopic = {
 					target: 'tenantNoticeSteps'
 				},
 				{ title: 'Property owner responsibilities', target: 'ownerHub' },
-				{ title: 'Article 11 compliance for property owners', target: 'article11Compliance' },
+				{ title: 'Housing health rules for property owners', target: 'article11Compliance' },
 				{
 					title: 'Integrated pest management for property owners and managers',
 					target: 'ownerGuidance'
@@ -126,7 +126,10 @@ export const healthyHousingTopic = {
 				{ title: 'Report a pest problem, start to finish', target: 'stepPestReport' },
 				{ title: 'What happens after you report a housing or pest problem', target: 'afterReport' },
 				{ title: 'Tenant rights when reporting housing conditions', target: 'tenantRights' },
-				{ title: 'Health Code Article 11 in plain language', target: 'article11Guide' }
+				{
+					title: 'San Francisco Health Code housing rules in plain language',
+					target: 'article11Guide'
+				}
 			]
 		},
 		{

@@ -76,7 +76,7 @@ export const inspectionsAnnual = {
 			karl: 'Report Content → Body rich text, internal links: Heading 2 for this heading, then the bulleted list of links (Report has no Related panel and no page-card block in Karl; resolves D3 Row 14). Same tagging as article11Guide, whose cards Karl also publishes as internal links.',
 			kind: 'body',
 			bullets: [
-				'[Health Code Article 11 in plain language](article11Guide)',
+				'[San Francisco Health Code housing rules in plain language](article11Guide)',
 				'[Find complaints and inspection records](findRecords)',
 				'[Learn what Healthy Housing and Vector Control can inspect](scopeInfo)'
 			]

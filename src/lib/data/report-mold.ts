@@ -85,8 +85,9 @@ export const moldReport = {
 						'The [Health Code](https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_health/0-0-0-1890) lists visible mold inside a building as a public health nuisance. Fixing it means fixing the moisture source too.'
 					],
 					button: 'Report through 311',
-					buttonUrl: 'https://www.sf.gov/topics--311-online-services',
-					karl: 'what_to_do -> Section. Section title: "Start your report". Section specifics: Text block (these 2 paragraphs: the action, and the Article 11 line moved here from Tell the owner in writing on 2026-12-13) + Button link block ("Report through 311", SF.gov page: the 311 online services page, https://www.sf.gov/topics--311-online-services, the same destination as the "View 311 online services" button on the live sf.gov/report-health-nuisance-or-hazards page; it is not in this corpus, so it is written as its URL). The 311 phone lines are not repeated in this step: the Contact us block carries them, and "Other ways to report" is an accordion in Special cases (2026-12-13). The one-line SRO note every report page carried was removed on 2026-11-26 (owner). The who-can-report line was dropped on 2026-11-26: What happens after you report owns it.'
+					buttonUrl:
+						'https://sanfrancisco.form.us.empro.verintcloudservices.com/form/auto/cs_residential_building',
+					karl: 'what_to_do -> Section. Section title: "Start your report". Section specifics: Text block (these 2 paragraphs: the action, and the Article 11 line moved here from Tell the owner in writing on 2026-12-13) + Button link block ("Report through 311", URL: the 311 residential building online form, https://sanfrancisco.form.us.empro.verintcloudservices.com/form/auto/cs_residential_building, set by David on 2026-12-20; until then it went to the 311 online services page, https://www.sf.gov/topics--311-online-services). The 311 phone lines are not repeated in this step: the Contact us block carries them, and "Other ways to report" is an accordion in Special cases (2026-12-13). The one-line SRO note every report page carried was removed on 2026-11-26 (owner). The who-can-report line was dropped on 2026-11-26: What happens after you report owns it.'
 				}
 			]
 		},

@@ -69,8 +69,9 @@ export const pigeonReport = {
 						'Use 311 to report pigeon droppings, nesting, roosting, or feeding to the City. The [Health Code](https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_health/0-0-0-1890) does not allow pigeons to nest or roost on a property in ways that create a health hazard.'
 					],
 					button: 'Report through 311',
-					buttonUrl: 'https://www.sf.gov/topics--311-online-services',
-					karl: 'what_to_do -> Section. Section title: "Start your report". Section specifics: Text block (this paragraph) + Button link block ("Report through 311", SF.gov page: the 311 online services page, https://www.sf.gov/topics--311-online-services, the same destination as the "View 311 online services" button on the live sf.gov/report-health-nuisance-or-hazards page; it is not in this corpus, so it is written as its URL). The 311 phone lines are not repeated in this step: the Contact us block carries them, and "Other ways to report" is an accordion in Special cases (2026-12-13). The one-line SRO note every report page carried was removed on 2026-11-26 (owner). The Article 11 line was folded in on 2026-11-26 from the retired "What the Health Code requires" custom section (HHVC content standards Ch. 8.7.1-8.7.2), and the who-can-report line was dropped: What happens after you report owns it.'
+					buttonUrl:
+						'https://sanfrancisco.form.us.empro.verintcloudservices.com/form/auto/cs_residential_building',
+					karl: 'what_to_do -> Section. Section title: "Start your report". Section specifics: Text block (this paragraph) + Button link block ("Report through 311", URL: the 311 residential building online form, https://sanfrancisco.form.us.empro.verintcloudservices.com/form/auto/cs_residential_building, set by David on 2026-12-20; until then it went to the 311 online services page, https://www.sf.gov/topics--311-online-services). The 311 phone lines are not repeated in this step: the Contact us block carries them, and "Other ways to report" is an accordion in Special cases (2026-12-13). The one-line SRO note every report page carried was removed on 2026-11-26 (owner). The Article 11 line was folded in on 2026-11-26 from the retired "What the Health Code requires" custom section (HHVC content standards Ch. 8.7.1-8.7.2), and the who-can-report line was dropped: What happens after you report owns it.'
 				}
 			]
 		},

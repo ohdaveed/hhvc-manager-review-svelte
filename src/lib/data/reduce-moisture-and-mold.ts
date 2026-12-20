@@ -118,7 +118,7 @@ export const reduceMoisture = {
 				},
 				'**The City cannot help** with mold on personal items like furniture or clothing.',
 				'**If your landlord does not fix a leak or a mold problem, you can report it.** [Report mold](moldReport)',
-				'[Health Code Article 11 in plain language](article11Guide)'
+				'[San Francisco Health Code housing rules in plain language](article11Guide)'
 			]
 		},
 		{

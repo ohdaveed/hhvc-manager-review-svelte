@@ -82,7 +82,7 @@ export const payCitation = {
 					target: 'payFee'
 				},
 				{ title: 'Question a Notice of Violation', target: 'appealNotice' },
-				{ title: 'Article 11 compliance for property owners', target: 'article11Compliance' }
+				{ title: 'Housing health rules for property owners', target: 'article11Compliance' }
 			]
 		}
 	],

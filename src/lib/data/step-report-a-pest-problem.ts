@@ -95,7 +95,7 @@ export const stepPestReport = {
 					bullets: [
 						'[What happens after you report a housing or pest problem](afterReport)',
 						'A notice can name an owner, a manager, a tenant, or more than one party.',
-						'[Health Code Article 11 in plain language](article11Guide)'
+						'[San Francisco Health Code housing rules in plain language](article11Guide)'
 					],
 					karl: 'Step 4. Transaction link: none; afterReport is an Information page.'
 				},

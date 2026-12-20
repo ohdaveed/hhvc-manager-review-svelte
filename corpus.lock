@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "corpusHash": "7d5502f49dad9dc18eded1e07b5a0b6466b6d9392dc4386ea8c9061abc4796b5",
+  "corpusHash": "b814691070628ef54c4a8d27ec6be78c6e3fb2b7e034f926e2291c3c1c74ef6b",
   "pages": {
     "article-11-compliance-for-property-owners": {
-      "contentHash": "01a0367628f0c19625cc6cd64060520632eaa32f66931255b84c6769f38d9c01",
+      "contentHash": "986e58076710d45fc8bef65a093eca957b42c5665c3aa0d4958bbc782741c861",
       "fieldHashes": {
         "sections.contact-healthy-housing-and-vector-control.heading": "894fd5f4df753dfd3e6a91a16b05555a82f9340ef3a31198ed566d93ed7505c2",
         "sections.contact-healthy-housing-and-vector-control.paragraphs.0": "828a6f144909c96956f4ccc9dfad64ba06b8b178b0cbf5e179c2f8f32f36d8a7",
@@ -46,7 +46,7 @@
         "sections.who-this-information-is-for.bullets.0": "96898f2e46d953da91531836e1f9cdcaef1dfcb0f527d386159f2e015b377050",
         "sections.who-this-information-is-for.heading": "46c502c4c2c97e0ef59078280882f103e27790dbf304ac81dfa6c5a41ae5d2b9",
         "summary": "ec9ac1a9f1c7beed4085d4e8e39769d2a7a4d95c82d740bab74cb718434dc310",
-        "title": "9abf510ce30dd0b6fb199bcabe575d7588d9a1a2bc5110e1bd87b4fe301d4202"
+        "title": "41b16b2daf70a73278f0a56fd6e37f423217aef14caf8e07f23da00fdf62f725"
       }
     },
     "bed-bugs-prevent-find-and-prepare-for-treatment": {
@@ -116,7 +116,7 @@
       }
     },
     "correct-a-violation-and-close-your-case": {
-      "contentHash": "56c0eeb1bcea98c72312432176d1c1d7697a31c9e9a3ab71d938abb45ad633fa",
+      "contentHash": "d822118b756d5fe9d35f39dcaafba1460506cacfbdf294f43d6f54b4698cc17b",
       "fieldHashes": {
         "sections.what-to-do.heading": "f47f1edc44ed92664871471b0cf8f463813788468c23680c12f52a36c2827e26",
         "sections.who-this-information-is-for.bullets.0": "571b7a788578e4db4dceea1fe9f27697489128cce582e5697dff5200dcd46611",
@@ -129,7 +129,7 @@
       }
     },
     "departments--healthy-housing-and-vector-control": {
-      "contentHash": "3707db398fca446e504f5a17515330590938707607e3719f0d797fb6f3c36ead",
+      "contentHash": "fa1dc85e0325acf1e443c92e9b788aef1ef023ad23b92706ad7214d01183a95b",
       "fieldHashes": {
         "sections.about-healthy-housing-and-vector-control.bullets.0": "e37512c23166c962510967ef585876fec724eec3d3fea21d555aac60ae7667b3",
         "sections.about-healthy-housing-and-vector-control.heading": "b3a0da0297589220c360c0576541a7e4a1134dcf8060626c73f7264df3778cda",
@@ -147,7 +147,7 @@
       }
     },
     "departments--healthy-housing-and-vector-control--about": {
-      "contentHash": "719490de9bbd1814077f10bb390995f0eb3132620e36185492174b653e515c0d",
+      "contentHash": "10196f2bb67c35cccbdb0376dc46a50fb6575dbd9f4674cdae197ac7b3c898f4",
       "fieldHashes": {
         "sections.how-the-team-is-organized.bullets.0": "e9db4d36f817f3ba050f4840db47832038679f57873b87a911e6b745ef99d553",
         "sections.how-the-team-is-organized.bullets.1": "d515f44bc7c6e63af71792e719438070f670d746fb92e9fea5015db453fbae2e",
@@ -304,7 +304,7 @@
       }
     },
     "health-code-article-11-plain-language": {
-      "contentHash": "90b2037f989343bdf11b667e871dc14087cb75d478f45b695b721e9e7fef30d2",
+      "contentHash": "7a89844f742da11b9ee334a6164f029a77373e13a363d5dc0f702dcb060804dd",
       "fieldHashes": {
         "sections.animals-clutter-and-other-health-threats.heading": "62fb5ffe07e7caa1b200888205994b3495e6e4f1838c94901c33ece0e1e0b2eb",
         "sections.animals-clutter-and-other-health-threats.paragraphs.0": "f53e9ca11083b402bc4ba487ece43c0bc30cff310b2038d90846de867ad6159c",
@@ -328,11 +328,11 @@
         "sections.what-happens-after-hhvc-finds-a-violation.heading": "b6a37bbd23f7ca91ef33388bfa8ec7814e19b6f94c401062f7bd3a042a8d3897",
         "sections.what-happens-after-hhvc-finds-a-violation.paragraphs.0": "86dc2201312f66550bd13db94307a21e755116f507c4e07fc478537831b9d3ec",
         "sections.what-happens-after-hhvc-finds-a-violation.paragraphs.1": "11cbf0abe5f3cc078885a01cdf9488cd3c205f1430aa9afc9df448d68ff7c21d",
-        "title": "d586375566d0a2244988b147354e1ed44ef3c94545ac0e7150ac02a8f9602d7f"
+        "title": "ad20e5f4022ccf65f60c5deecdecaf7f4079768f6c85626124962065cd13e1f8"
       }
     },
     "healthy-housing-inspections-annual-summary": {
-      "contentHash": "aa5c9be9c9f86bd84bc815a8902bad4b09789ad28e41abd95787199e41bd2e9b",
+      "contentHash": "4714937718dc509a234499b27581ff0dd7a15a26ecf63e44ff601e4bae41f0ee",
       "fieldHashes": {
         "sections.about-these-figures.bullets.0": "248f1c1a28c3968e472d80be4fb8e28b617efa9cf23b65eb3c7a974ad4bcf263",
         "sections.about-these-figures.bullets.1": "d5dae9a4bb7b943d86ab48f3b4e93efb67ca2c6bb73dd55fe4fb0b7427d32164",
@@ -346,7 +346,7 @@
         "sections.how-to-read-these-numbers.heading": "5218f28d34b1a6a81b0a06ac7664991b0e4584bbe2ed5892e7681967258b41c8",
         "sections.how-to-read-these-numbers.paragraphs.0": "b57414e925c6d0336333323a01289889dfeba93c092e257381ee1b32015d4136",
         "sections.inspections-by-outcome.heading": "b52bbf58e4e4e182e4a1774470857e92afe855fb6e527c7c6b68717df32bf88f",
-        "sections.more-healthy-housing-resources.bullets.0": "1735297b8260f66c8b9103e647b60c43c3db3ec643071e25e8fb3c188d7650c4",
+        "sections.more-healthy-housing-resources.bullets.0": "ca1216d31a8aa811e68797fa273604200cd649cab74790d12809a8c73dd165d6",
         "sections.more-healthy-housing-resources.bullets.1": "1481a239fd9e18eda114950fea2d5d01e0859bf4097284e2255936e8757b761e",
         "sections.more-healthy-housing-resources.bullets.2": "57c41db1d7622086a2048ac435bb4128fff55a4c596dc9e18f51f59216519542",
         "sections.more-healthy-housing-resources.heading": "13ca9673cfddabc5ce9400b72a0bbe199634ef54c43adb7a05f9fc56abdcf683",
@@ -391,13 +391,13 @@
       }
     },
     "integrated-pest-management-for-property-owners-and-managers": {
-      "contentHash": "cc029b22059f855f8c430f2ea77a9b84a1b8b4afd011fe636d681bcf50d8503b",
+      "contentHash": "45c691f318b580c6b690d631e0fe199a9a63399104d708b373de45f74136fa3f",
       "fieldHashes": {
         "sections.1-follow-san-francisco-owner-responsibilities.bullets.0": "f5fdeba844e180f9455cfd6282b59158b0c7ec1c134f06badb3a46b16c2edad6",
         "sections.1-follow-san-francisco-owner-responsibilities.bullets.1": "00186bd4388db44deb61c6676244886a2b76abd1a057a165578f1883a9c23092",
         "sections.1-follow-san-francisco-owner-responsibilities.heading": "5d1425906d51118c765f574dc810c8aaf991eb4ddba1514281e1d477f171c624",
         "sections.1-follow-san-francisco-owner-responsibilities.paragraphs.0~2": "02125cf7068467fa18fbf770d1b5f129968bd2088817d33c5c4452e58116bf1f",
-        "sections.1-follow-san-francisco-owner-responsibilities.paragraphs.0": "c94b962301225b79dfcffe5ac72aaa5bf7d7dbf10c2475293a2d0f6cbc260052",
+        "sections.1-follow-san-francisco-owner-responsibilities.paragraphs.1": "18d8c487d7c635aaf54551658f9a45e70bddddbb34fc020c53172b97a554fa14",
         "sections.2-set-policies-plans-and-lease-expectations.bullets.0": "bb48ebf5fd0e909b3e2151f89e50a121504dee72095974c7f41edd32ec6cb441",
         "sections.2-set-policies-plans-and-lease-expectations.bullets.1": "3c6925d0cc3985b85f945b454f0fd27b14e8c627b12dc354f7e97b5509a5bad4",
         "sections.2-set-policies-plans-and-lease-expectations.bullets.2": "8d1a09bc2e0ccc00e70f70932202a1bae84b082c4ca288e967076dd29f65bed3",
@@ -413,7 +413,7 @@
         "sections.3-prevent-pests-and-seal-entry-points.heading": "7f0cf22285f8e63b93621b187766bee834b2f280da644d9c47f28999b0764f03",
         "sections.3-prevent-pests-and-seal-entry-points.paragraphs.0": "5ee7e4647634f2e4199f985b20b4304bebac88c3e39fda3dfd46899c6b9c1d82",
         "sections.3-prevent-pests-and-seal-entry-points.paragraphs.1": "26e464e6ae5f7f12f4d7403dd3f39cfb8cd7676067bd3234766bbe63e19131dc",
-        "sections.4-track-pest-activity-and-coordinate-treatments.bullets.0": "9d4c5e43154869f47f960c317755c8a8882e45cf54e26180bb9aa02c264bf2b4",
+        "sections.4-track-pest-activity-and-coordinate-treatments.bullets.0": "7a99bd8cf4f3e24e47e393270a431d682b0890653d7e609073959b4b7bca8297",
         "sections.4-track-pest-activity-and-coordinate-treatments.bullets.1": "cff4f14687dbdecae983d449d67a195199b71f93b8ace85705764d6155ec58df",
         "sections.4-track-pest-activity-and-coordinate-treatments.bullets.2": "a3c4a98047f8977fbcf02eedcbe18942e7a6c39dee99a63279e07d27e9303a09",
         "sections.4-track-pest-activity-and-coordinate-treatments.bullets.3": "984714be70b047f3ae5d8ee1cdaddddc0a39a2643114ae02f7acba8cc6ab5b37",
@@ -524,7 +524,7 @@
       }
     },
     "learn-what-hhvc-can-inspect": {
-      "contentHash": "35fd80a12935a151c89e70050a63bf5eee8be37bb01b50f37cc2f1ce5ec1c5ba",
+      "contentHash": "ac0b02b165306569a06dcee407790e11cec6ca9eb0e5dc8171e710682b44037c",
       "fieldHashes": {
         "sections.have-this-ready-when-you-report.bullets.0": "0ada99febc0d66588ce80c35d0e44a6adc092048167eaf3c935b2eed2ad6ba76",
         "sections.have-this-ready-when-you-report.bullets.1": "62a32de0fa2c16248fe057bc4bf0435e996baa49b5f0c86bc229147d27d5e075",
@@ -547,7 +547,7 @@
         "sections.other-conditions-hhvc-can-inspect.bullets.2": "ec954b98a9640c68aa4a1e535b17f78e6140b9582bda8f00c4b26554f665e399",
         "sections.other-conditions-hhvc-can-inspect.heading": "f74ef39af355b81ab2e01eade8fd2a08c37a5a09797ad9aba7da0277bf39da70",
         "sections.other-places-to-report-or-learn-more.bullets.0": "b741433513dd0cd048193156919e7a6f2c4f4abdbc7ceb1196cd220fd0a294d7",
-        "sections.other-places-to-report-or-learn-more.bullets.1": "044afd07a724c45f1dade2835948d3c230ab408bf789d1f23f4f1b54457115c5",
+        "sections.other-places-to-report-or-learn-more.bullets.1": "174d8f75e13e2f78f780d6fcd79870ddafd065251d89a105f401e885c37a41bb",
         "sections.other-places-to-report-or-learn-more.bullets.2": "d228cbf3513c5c579ca767cafee1cacff109892feda81c66bcba2344a931395a",
         "sections.other-places-to-report-or-learn-more.heading": "bb4e8ed539385074c9241e5bd631a94136733585283492948cdc17c33fb32d85",
         "sections.related-pages.heading": "a3aae40a974e7f32803330a6f1d580ad7223dbb71dbf6b5c50bd5ed71cd2efbe",
@@ -655,7 +655,7 @@
       }
     },
     "pay-healthy-housing-citation": {
-      "contentHash": "602319c3b986bb8eb8c66dced20a697f4f527784750488724a8772e2385366f7",
+      "contentHash": "3d93496d4f76f515a73bc530f660862567b7e3caab29fa9b3c933b2ec5e3a180",
       "fieldHashes": {
         "primaryAgency": "8a2847f0ee854052d30378a2ef091f979c9737bbd8219086a1e04dc0abd84f9f",
         "sections.related-pages.heading": "a3aae40a974e7f32803330a6f1d580ad7223dbb71dbf6b5c50bd5ed71cd2efbe",
@@ -675,7 +675,7 @@
       }
     },
     "property-owner-responsibilities-hhvc": {
-      "contentHash": "01755883bd5c7665ec621aacc9174d526187cb5f4e010d6b6803d14c41556130",
+      "contentHash": "29a14d5ce52d5d684d331d74cce8694e3297e9a33a2ec96d8bf92b9ef03c8451",
       "fieldHashes": {
         "sections.about-this-collection.heading": "4d07da7c322136cd91b01bf97e8ad975d8d8abdc6620e8bc46e7a1ba5c6d48e3",
         "sections.about-this-collection.paragraphs.0": "a58faf8cff678feeae67236a3de0b9035e5e0303a160d0384e1e032d1a280fb9",
@@ -689,7 +689,7 @@
       }
     },
     "question-notice-of-violation": {
-      "contentHash": "5ce12544bf4c4a7fab434e2ad72841d2ef9a9c2de6abe12428256b046fd20e90",
+      "contentHash": "3b4701ae7eb896c089c7a8b4614befb5ae918af91849245954eccf4aa25be3a1",
       "fieldHashes": {
         "primaryAgency": "8a2847f0ee854052d30378a2ef091f979c9737bbd8219086a1e04dc0abd84f9f",
         "sections.related-pages.heading": "a3aae40a974e7f32803330a6f1d580ad7223dbb71dbf6b5c50bd5ed71cd2efbe",
@@ -720,7 +720,7 @@
       }
     },
     "reduce-moisture-and-mold-in-your-home": {
-      "contentHash": "b9b21bab7a8da838023a52e355bc051de6b02ec8bccd3cd0f2d1956e395a0f40",
+      "contentHash": "a4ecb47d0e0f3a1736cd53702863e3d900b4e10b4e411a2c83ef20f09daacffb",
       "fieldHashes": {
         "sections.check-your-humidity.heading": "176d73e25a9b61ef5f05eba77fc7558e452eb30aebdad4d371d301af8205196d",
         "sections.check-your-humidity.paragraphs.0": "86cbcb02153e8e73185506baf3a91d44a9184591ac37449ca3844b8417d3c4b2",
@@ -756,7 +756,7 @@
         "sections.when-to-report-mold-to-the-city.bullets.0": "dcdc2727103c19450c2bff2aad3b920256f490b5d2fe7bcdbbcb9edf581bf14b",
         "sections.when-to-report-mold-to-the-city.bullets.1": "c56df5961297d37a0880ba31e19eea1e9d8b9db2cac20db107c0bd937c5044ee",
         "sections.when-to-report-mold-to-the-city.bullets.2": "0f3f8ec8d43bf493f9df7be3e9707eeac391039e6afb9e0b6d4affc8891b9862",
-        "sections.when-to-report-mold-to-the-city.bullets.3": "1735297b8260f66c8b9103e647b60c43c3db3ec643071e25e8fb3c188d7650c4",
+        "sections.when-to-report-mold-to-the-city.bullets.3": "ca1216d31a8aa811e68797fa273604200cd649cab74790d12809a8c73dd165d6",
         "sections.when-to-report-mold-to-the-city.heading": "ff85c48c5a5715395466d1c5f53a9440e69777c8af3ff07feee637753b8f30f7",
         "sections.when-to-report-mold-to-the-city.paragraphs.0": "12e8131d40bd05934e978ca661cfbeaf502b8b4e5b05763386fad2a78ae19292",
         "sections.where-the-water-comes-from.bullets.0": "05eeba94caa74fe57d05d7cd64d274298350ac511a1908ded22a088b70349eea",
@@ -772,7 +772,7 @@
       }
     },
     "report-a-pest-problem": {
-      "contentHash": "0e618a420f3f7886dae25abfc9072ac7e484162b3102fe53817768f565afb611",
+      "contentHash": "bfdd3a7ffc099a92d17338ddc7edbaca1bc195c6d155915fabc3bcc5c27e271b",
       "fieldHashes": {
         "sections.what-to-do.heading": "f47f1edc44ed92664871471b0cf8f463813788468c23680c12f52a36c2827e26",
         "sections.who-this-information-is-for.bullets.0": "a527b0db5457b8ba908158e4414bac4d656f0faaaebf9998a3a3127ad3e7a5dd",
@@ -785,7 +785,7 @@
       }
     },
     "report-animal-waste-on-property": {
-      "contentHash": "64a6fc43d955c9f82357a6cde47c8e0ae815663a5500c7b0e1e9e4a5e138837e",
+      "contentHash": "572b181e23bddfea4886b06bdcf6b87645ea7fbb70a049767c81d5ec1eca309d",
       "fieldHashes": {
         "primaryAgency": "8a2847f0ee854052d30378a2ef091f979c9737bbd8219086a1e04dc0abd84f9f",
         "sections.dangers-of-raccoon-feces-and-safe-cleanup.bullets.0": "4072f44093fbca2648e3de649296a5945eecd9cd9637fd8350c74975e0da9856",
@@ -809,7 +809,7 @@
       }
     },
     "report-bed-bugs": {
-      "contentHash": "e42248d8586f731fd83012d244ff0f4ac2eae6b360882ef34a02c43d18f57807",
+      "contentHash": "4867a4a7a50fc57a9d04648e78da781305ad90ab53c64545b3fbe5cb5a94c1bd",
       "fieldHashes": {
         "primaryAgency": "8a2847f0ee854052d30378a2ef091f979c9737bbd8219086a1e04dc0abd84f9f",
         "sections.other-ways-to-report.heading": "0e2a0c2ca790c2831dc7564e6dd687bcb0998fa4bc3cca10f4d7cb7982a278e9",
@@ -826,7 +826,7 @@
       }
     },
     "report-cockroaches-or-other-insects": {
-      "contentHash": "aec30d9596bf1e9fa16ca68296eda883d67512543af2e4ac1cd378e0821de19a",
+      "contentHash": "7b6deb70dc6ccb9e2f317292f4d24397fd47362ba60d194a204fb09741db6303",
       "fieldHashes": {
         "primaryAgency": "8a2847f0ee854052d30378a2ef091f979c9737bbd8219086a1e04dc0abd84f9f",
         "sections.other-ways-to-report.heading": "0e2a0c2ca790c2831dc7564e6dd687bcb0998fa4bc3cca10f4d7cb7982a278e9",
@@ -842,7 +842,7 @@
       }
     },
     "report-garbage-clutter-or-overgrown-plants": {
-      "contentHash": "19ce137708d8aceb32af4745a6c46fe2c8ac6c75e566710b3d0f15bf2507b5f7",
+      "contentHash": "c220fd21a489ab42615be57499237477f3de78ea4b7a6b4fbfb6a278c77a11b4",
       "fieldHashes": {
         "primaryAgency": "8a2847f0ee854052d30378a2ef091f979c9737bbd8219086a1e04dc0abd84f9f",
         "sections.other-ways-to-report.heading": "0e2a0c2ca790c2831dc7564e6dd687bcb0998fa4bc3cca10f4d7cb7982a278e9",
@@ -859,7 +859,7 @@
       }
     },
     "report-mold": {
-      "contentHash": "bde2e14773f530cbe6e8a785d5b4ba8c8786889b95f6246955de08ebd7a86861",
+      "contentHash": "9880ef0d64cc27f93c153b0fa16de4434586e468f4d9055a0f2e93cfc9b596ad",
       "fieldHashes": {
         "primaryAgency": "8a2847f0ee854052d30378a2ef091f979c9737bbd8219086a1e04dc0abd84f9f",
         "sections.other-ways-to-report.heading": "0e2a0c2ca790c2831dc7564e6dd687bcb0998fa4bc3cca10f4d7cb7982a278e9",
@@ -874,7 +874,7 @@
       }
     },
     "report-mosquitoes-or-standing-water": {
-      "contentHash": "74a58068eed9e03389335518b67b0c5018aaf3b5959ada985cda47946e2d8878",
+      "contentHash": "502b8c175df58ad724dde1ddc842689359069dad17677bfbff59e3a93c61db06",
       "fieldHashes": {
         "primaryAgency": "8a2847f0ee854052d30378a2ef091f979c9737bbd8219086a1e04dc0abd84f9f",
         "sections.other-ways-to-report.heading": "0e2a0c2ca790c2831dc7564e6dd687bcb0998fa4bc3cca10f4d7cb7982a278e9",
@@ -894,7 +894,7 @@
       }
     },
     "report-pigeon-droppings-nesting-or-feeding": {
-      "contentHash": "1029f1c79ea9c7aa04610574d6bb775d90d17dba79f0049b675363f357f47437",
+      "contentHash": "6673ca4ca10c7d462787b8c94ff19a64ee18e3ccc692c71a74556944fda92458",
       "fieldHashes": {
         "primaryAgency": "8a2847f0ee854052d30378a2ef091f979c9737bbd8219086a1e04dc0abd84f9f",
         "sections.other-ways-to-report.heading": "0e2a0c2ca790c2831dc7564e6dd687bcb0998fa4bc3cca10f4d7cb7982a278e9",
@@ -911,7 +911,7 @@
       }
     },
     "report-rats-or-mice": {
-      "contentHash": "885dc8cfe0907773a721ab9bd88d20d6aad02427dcc4f9674c2f90d1313e6dc9",
+      "contentHash": "02e7a95194fe75114d9da2e95a23b90a7d59ee03c838a3778de1c16a9748310a",
       "fieldHashes": {
         "primaryAgency": "8a2847f0ee854052d30378a2ef091f979c9737bbd8219086a1e04dc0abd84f9f",
         "sections.other-ways-to-report.heading": "0e2a0c2ca790c2831dc7564e6dd687bcb0998fa4bc3cca10f4d7cb7982a278e9",
@@ -929,7 +929,7 @@
       }
     },
     "report-sewage-leak-or-backup": {
-      "contentHash": "cdde6fd522b48c7f7445a1479fc8558e9aa4cb6fb0792b999258adc552daa36a",
+      "contentHash": "cac079e512363c4e0bde52e84b8c2e7a2d927d01223df20acd29f441937dd239",
       "fieldHashes": {
         "primaryAgency": "8a2847f0ee854052d30378a2ef091f979c9737bbd8219086a1e04dc0abd84f9f",
         "sections.other-ways-to-report.heading": "0e2a0c2ca790c2831dc7564e6dd687bcb0998fa4bc3cca10f4d7cb7982a278e9",
@@ -1011,7 +1011,7 @@
       }
     },
     "topics--healthy-housing-conditions": {
-      "contentHash": "ded78d8f30df8ec5d2f11d9766ddfca9386a58bbc1e3b27f5422a13715acc56c",
+      "contentHash": "bb51bf2051e45207c87ef23e5c0d94378078881d6c26576f5906dcd6e4b7b993",
       "fieldHashes": {
         "sections.for-property-owners.heading": "fca6336d9bef709786da917ca412021c730fa863ed15bf41988496491d349365",
         "sections.general-housing-issues.heading": "2e449dfec10b378d8e3fbaccd2386fd723c7652a174cdee05cf6ed98402a6929",

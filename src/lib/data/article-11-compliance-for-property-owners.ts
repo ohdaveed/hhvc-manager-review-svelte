@@ -1,7 +1,7 @@
 export const article11Compliance = {
 	slug: 'sf.gov/article-11-compliance-for-property-owners',
 	type: 'Information',
-	title: 'Article 11 compliance for property owners',
+	title: 'Housing health rules for property owners',
 	summary:
 		'See what landlords and managers must do under the Health Code, plus the yearly fee and who to call.',
 	reading: 'Grade 7',
@@ -141,7 +141,7 @@ export const article11Compliance = {
 			]
 		}
 	],
-	seoTitle: 'Article 11 compliance for property owners | SF.gov',
+	seoTitle: 'Housing health rules for property owners | SF.gov',
 	metaDescription:
-		'What San Francisco property owners must do under Health Code Article 11, including fees and response times.'
+		'What San Francisco landlords and property owners must do to keep housing free of pests, mold, and garbage.'
 };
