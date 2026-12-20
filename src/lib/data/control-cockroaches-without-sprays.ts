@@ -109,15 +109,15 @@ export const cockroachesPrevention = {
 			karl: 'Maps to a Title and text block: Title = this heading, Text = the two paragraphs plus the bulleted list below. Each bullet carries a Link-tool External link folded into this block\'s rich text — the verified Information schema has no external-URL card, so links are kept inline rather than as cards. "UC IPM: What is integrated pest management?" was removed on 2026-11-26, leaving 5 links: it was the least specific, and this page explains the approach itself. The SFDPH roach video (Children’s EHP SFDPH) joined on 2026-12-12 as a second paragraph, not a sixth bullet, to keep the list at 5; the Topic links the same video. Its Spanish and Chinese versions are on Guides in other languages.',
 			kind: 'placement',
 			paragraphs: [
-				'These guides come from the University of California Statewide Integrated Pest Management Program (UC IPM) and SF Environment.',
+				'These guides come from the University of California pest management program and SF Environment.',
 				"You can also watch the San Francisco Department of Public Health's video, [5 easy steps to keep roaches away](https://www.youtube.com/watch?v=S-aJzCk-rNQ)."
 			],
 			bullets: [
-				'[UC IPM: Cockroaches](https://ipm.ucanr.edu/home-and-landscape/cockroaches/). How to identify the kind you have and control it.',
-				'[UC IPM: Understanding pesticides](https://ipm.ucanr.edu/home-and-landscape/understanding-pesticides/). How to read a label and lower your risk.',
+				'[University of California: Cockroaches](https://ipm.ucanr.edu/home-and-landscape/cockroaches/). How to identify the kind you have and control it.',
+				'[University of California: Understanding pesticides](https://ipm.ucanr.edu/home-and-landscape/understanding-pesticides/). How to read a label and lower your risk.',
 				'[SF Environment: How can I control insect pests in my house?](https://www.sfenvironment.org/how-can-i-control-insect-pests-my-house)',
 				'[SF Environment: Pest management in your home (PDF)](https://www.sfenvironment.org/media/13819). A handout in English, Spanish, and Chinese.',
-				'[UC IPM: Recursos en español](https://ipm.ucanr.edu/IPMPROJECT/recursos-espanol.html). Guías sobre plagas en español.'
+				'[University of California: Recursos en español](https://ipm.ucanr.edu/IPMPROJECT/recursos-espanol.html). Guías sobre plagas en español.'
 			]
 		},
 		{

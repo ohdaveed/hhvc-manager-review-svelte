@@ -128,14 +128,14 @@ export const reduceMoisture = {
 			kind: 'placement',
 			paragraphs: [
 				'Damp homes also attract pests that need water to survive. These guides explain how to spot and prevent them.',
-				'[UC IPM: Recursos en español](https://ipm.ucanr.edu/IPMPROJECT/recursos-espanol.html). Guías sobre plagas en español.'
+				'[University of California: Recursos en español](https://ipm.ucanr.edu/IPMPROJECT/recursos-espanol.html). Guías sobre plagas en español.'
 			],
 			bullets: [
 				'[Video: Keep mold out of your home](https://www.youtube.com/watch?v=7A56JwN4cao). In this 2-minute video from the San Francisco Department of Public Health, a parent shows how airing out rooms and fixing leaks stops mold.',
 				'[CDC: Mold](https://www.cdc.gov/mold-health/about/index.html). How mold affects health.',
 				'[EPA: A brief guide to mold, moisture, and your home](https://www.epa.gov/mold/brief-guide-mold-moisture-and-your-home)',
-				'[UC IPM: Cockroaches](https://ipm.ucanr.edu/home-and-landscape/cockroaches/). Leaks and damp areas give cockroaches water.',
-				'[UC IPM: Moth or drain flies](https://ipm.ucanr.edu/home-and-landscape/moth-or-drain-flies/). Small flies that breed in wet, slimy drains.'
+				'[University of California: Cockroaches](https://ipm.ucanr.edu/home-and-landscape/cockroaches/). Leaks and damp areas give cockroaches water.',
+				'[University of California: Moth or drain flies](https://ipm.ucanr.edu/home-and-landscape/moth-or-drain-flies/). Small flies that breed in wet, slimy drains.'
 			]
 		},
 		{
