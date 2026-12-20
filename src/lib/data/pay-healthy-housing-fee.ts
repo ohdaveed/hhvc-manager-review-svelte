@@ -45,7 +45,12 @@ export const payFee = {
 						'If you own and live in the building, count the rental units. If you rent 3 or more units, you still need to pay.',
 						'If you rent fewer than 3 units, complete, sign, and return the certification on your invoice.',
 						'Vacant units and units occupied by relatives still count as rental units.',
-						'Condominium, commercial, and tenancy-in-common buildings do not pay this fee. Send the proof requested on your invoice.',
+						{
+							text: 'Condominium, commercial, and tenancy-in-common (TIC) buildings do not pay this fee. Mark your building type on the invoice and send proof, such as a condominium grand deed, business permits, or a TIC agreement.',
+							unverified: true,
+							unverifiedReason:
+								'Proof examples from the live sf.gov fee page (read 2026-12-20), which also accepts a Public Works condo conversion document, Assessor-Recorder records, a TIC property tax bill, or the Assessor notice for TIC units. Confirm the list with HHVC.'
+						},
 						'[Property owner responsibilities](ownerHub)'
 					],
 					karl: 'what_to_do -> Section. Section title: "Check your invoice and whether the fee applies". Section specifics: one Text block (two paragraphs plus five bullets, the last an Internal link to Property owner responsibilities). Leads with the decision that prevents an owner from starting a payment before knowing whether the annual program fee applies.'
@@ -101,7 +106,7 @@ export const payFee = {
 						'If the count is wrong because you live in a unit, include a copy of your most recent PG&E bill.',
 						'For an ownership change, provide the escrow date and the new owner’s name and mailing address.',
 						'For a mailing-address change, include the property address and block and lot number, or the invoice number.',
-						'Email healthyhousing@sf.gov or call 415-252-3800. Also report ownership changes to the Assessor-Recorder’s Office.'
+						'Email healthyhousing@sfdph.org or call 415-252-3800. Also report ownership changes to the Assessor-Recorder’s Office.'
 					],
 					karl: 'what_to_do -> Section. Section title: "Correct an invoice or update your information". Section specifics: one Text block (one intro paragraph and five bullets). Consolidates the live page’s scattered owner-occupied, unit-count, building-type, ownership, and mailing-address exceptions into one correction path.'
 				},

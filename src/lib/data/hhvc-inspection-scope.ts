@@ -76,7 +76,12 @@ export const scopeInfo = {
 			karl: 'Maps to a Title and text block: Title = this heading, Text = the bulleted list below. Plain-language pass on 2026-11-26: "harborage" became where pests nest or hide, and the Article 2, Section 92 rodent line left because "Rats or mice" above already covers droppings, gnaw marks and rodent access.',
 			kind: 'body',
 			bullets: [
-				'Shared kitchens, bathrooms, and garbage areas in single room occupancy (SRO) hotels',
+				{
+					text: 'Shared kitchens, bathrooms, and garbage areas in single room occupancy (SRO) hotels, tourist hotels, and shelters such as transitional homes, drop-in centers, and drug treatment centers',
+					unverified: true,
+					unverifiedReason:
+						'Hotel and shelter types from the live sf.gov page Healthy housing inspection programs (read 2026-12-20). Confirm the list is current.'
+				},
 				'Places where pests nest or hide, such as burrows, nesting materials, or wildlife dens, when they create a health hazard',
 				'Other conditions the Director of Health decides are a threat to public health or safety'
 			]

@@ -41,7 +41,7 @@ const fixture = {
 	],
 	contact: {
 		phone: ['311 (call or text)', '415-252-3800'],
-		email: ['healthyhousing@sf.gov'],
+		email: ['healthyhousing@sfdph.org'],
 		other: ['Environmental Health — Healthy Housing and Vector Control']
 	}
 };
@@ -123,7 +123,7 @@ describe('empty or absent data renders nothing', () => {
 
 	it('ContactSection renders only the channels that exist', () => {
 		const { container } = render(ContactSection, {
-			props: { contact: { email: ['healthyhousing@sf.gov'] } }
+			props: { contact: { email: ['healthyhousing@sfdph.org'] } }
 		});
 		const channels = [...container.querySelectorAll('[data-channel]')].map((n) =>
 			n.getAttribute('data-channel')

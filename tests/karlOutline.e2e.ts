@@ -94,7 +94,7 @@ const PILOTS = [
 		// Rollout step 6: Location. Every mapping is inferred (U26); the address
 		// and hours are placeholders, and belong in the Address snippet.
 		slug: 'environmental-health-office',
-		summary: '5 sections: 1 needs a fix, 4 unconfirmed. 5 details need a fix.',
+		summary: '5 sections: 1 needs a fix, 4 unconfirmed. 4 details need a fix.',
 		caveat: 'A Location’s address and opening hours come from its Address snippet',
 		sections: { 'needs-fix': 1, unconfirmed: 4 }
 	},
