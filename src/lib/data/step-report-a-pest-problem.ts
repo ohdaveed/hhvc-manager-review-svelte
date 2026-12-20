@@ -44,7 +44,7 @@ export const stepPestReport = {
 						'[Report mold](moldReport)',
 						'[Report garbage, clutter, or overgrown plants](garbageReport)',
 						'You can report a building you do not live in, and you can report on behalf of someone else.',
-						'If you rent, tell your landlord first, unless the problem is urgent. [Tenant rights when reporting housing conditions](tenantRights) explains how long to wait.'
+						'If you rent, tell your landlord first and give them 3 days to fix it, unless the problem is urgent. [Tenant rights when reporting housing conditions](tenantRights) explains more.'
 					],
 					karl: 'Step 1. Step description (one rich-text field, not a Text block) holds the paragraph and the bullets; its Link tool carries the nine condition report pages as Internal links (report regroup, 2026-11-25). Transaction link: the reporting page closest to the reader — set per case, or left blank because nine apply here.'
 				},

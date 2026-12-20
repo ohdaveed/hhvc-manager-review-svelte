@@ -10,7 +10,7 @@ So: create every page as a shell first, then paste.
 
 A shell has to save, and Karl checks required fields when you save a draft, not only when you publish: its help centre says an empty required field gives "an error message on saving" ([What’s new in 2026](https://sfdigitalservices.gitbook.io/karl-sf.gov-editor-help-center/welcome/whats-new-in-2026)). So each shell fills every field Karl requires to save, listed per page below, and nothing else.
 
-One thing this depends on is not confirmed, and the first real paste test should settle it: **whether Karl’s page search lists a page that is still a draft.** Karl’s help centre does not say. If it does not, pass 2 has to wait for each picked page to be published.
+Picking a page that is still a draft works: Karl’s page search lists drafts and lets you choose them (checked in Karl on 2026-12-19), so pass 2 does not have to wait for anything to be published.
 
 ## Pass 1: create the shells
 
@@ -65,3 +65,9 @@ Pages are listed by how many pages they pick, most first, so the pages with the 
 ## Pass 2: paste and pick
 
 For each page, paste its copy from Build in Karl, then work down the "After you paste" list at the end of its Markdown export. Every page on that list exists by now.
+
+Three things the paste tests on 2026-12-19 showed (a Transaction, an Information and a Step by step page):
+
+- **Links to other SF.gov pages paste as plain text.** Select the words and add the link with the Link tool, choosing the page. The "After you paste" list names each one.
+- **A field that is only one bullet pastes as a plain paragraph.** Turn on the bulleted list in the empty field first, then paste. A field with a paragraph and a list, or a list of two or more, pastes as it should.
+- **Karl numbers the steps on a Step by step page itself.** Paste each step's title and description into its own Step block; do not type the number.

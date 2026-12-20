@@ -47,7 +47,8 @@ export const moldReport = {
 				{
 					title: 'Tell the owner in writing',
 					text: [
-						'If you rent, tell the property owner or manager in writing as soon as you find the mold. Include the date, where the mold is, and where you think the moisture is coming from. Keep a copy of your message.'
+						'If you rent, tell the property owner or manager in writing as soon as you find the mold. Include the date, where the mold is, and where you think the moisture is coming from. Keep a copy of your message.',
+						'Give them at least 3 days (72 hours) to start fixing it. If it is not fixed, report it to 311.'
 					],
 					karl: 'what_to_do -> Section. Section title: "Tell the owner in writing". Section specifics: one Text block. Mold-specific, so it stays here; the general landlord notice lives on Tenant rights (Decided shared-content rule). The Article 11 line folded in here on 2026-11-26 moved to Start your report on 2026-12-13, where all 9 report pages carry it.'
 				},

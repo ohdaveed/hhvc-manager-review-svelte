@@ -23,7 +23,7 @@ export const afterReport = {
 				'You can report even if you are not the tenant. A friend, family member, advocate, or helper can report for someone else.',
 				'You can report a problem on a property you do not live on, like a neighbor’s yard or a building nearby.',
 				'You can ask 311 for help in your language.',
-				'If you rent, tell your landlord first, unless the problem is urgent. [Tenant rights when reporting housing conditions](tenantRights) explains how long to wait.'
+				'If you rent, tell your landlord first and give them 3 days to fix it, unless the problem is urgent. [Tenant rights when reporting housing conditions](tenantRights) explains more.'
 			]
 		},
 		{
@@ -33,7 +33,7 @@ export const afterReport = {
 			ordered: true,
 			bullets: [
 				'**You report through 311.** 311 receives the report and sends it to the right City department when possible.',
-				'**Environmental Health reviews the report.** Healthy Housing and Vector Control (HHVC) may review the complaint if it involves a housing or pest-related public health concern. 311 routes the complaint to Environmental Health, and HHVC assigns it to an inspector. This can take a few days. We process complaints on weekdays.',
+				'**We review your report.** If it is about pests, mold, garbage, sewage, or an unsanitary building, 311 sends it to Healthy Housing and Vector Control (HHVC), part of Environmental Health. We assign it to an inspector. This can take a few days, and we process reports on weekdays.',
 				{
 					text: '**Another agency may take it.** HHVC sends structural water leaks to the Department of Building Inspection (DBI), such as leaking roof frames, structural plumbing leaks, and broken water heaters. DBI handles these under the San Francisco Housing Code (2025). HHVC handles only moisture from condensation, humidity, or poor ventilation.',
 					unverified: true,

@@ -3,7 +3,7 @@ export const hhvcAgency = {
 	type: 'Agency',
 	title: 'Healthy Housing and Vector Control',
 	summary:
-		'Report a housing health issue, get help with pests, or find the right next step for your building.',
+		'We inspect homes for pests, mold, garbage, and sewage, and get problems fixed. Report a problem to 311.',
 	reading: 'Grade 6',
 	seoTitle: 'Healthy Housing and Vector Control | SF.gov',
 	metaDescription:

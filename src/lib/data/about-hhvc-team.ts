@@ -9,10 +9,11 @@ export const aboutHhvcTeam = {
 	sections: [
 		{
 			heading: 'Who we are',
-			karl: 'Maps to one entry in the repeatable Information stream (Title = this heading, rich text = the two paragraphs; one 4-sentence paragraph until 2026-11-26, split for SF.gov\'s 3-sentence limit). Confirmed live as the first Information block on sf.gov/departments--controllers-office--about ("Who we are").',
+			karl: 'Maps to one entry in the repeatable Information stream (Title = this heading, rich text = the paragraphs; one 4-sentence paragraph until 2026-11-26, split for SF.gov\'s 3-sentence limit. Since 2026-12-19 it leads with what the team does in everyday words, and says, under "What we do", what "vector control" means, because a resident reading this page may never have heard either name). Confirmed live as the first Information block on sf.gov/departments--controllers-office--about ("Who we are").',
 			kind: 'body',
 			paragraphs: [
-				'Healthy Housing and Vector Control is an Environmental Health team in San Francisco. We inspect housing conditions and respond to pest and vector reports.',
+				'We inspect homes and buildings in San Francisco for pests and health problems. These include rats, bed bugs, cockroaches, mold, garbage, and sewage.',
+				'When we find a problem, we tell the person responsible what to fix. Then we check that it gets done.',
 				'Our staff include Environmental Health Inspectors and Environmental Health Technicians. They investigate complaints, conduct inspections, and work with tenants and property owners to fix Health Code Article 11 violations.'
 			]
 		},
@@ -20,7 +21,9 @@ export const aboutHhvcTeam = {
 			heading: 'What we do',
 			karl: 'Maps to a second Information entry (Title = this heading, rich text = the intro sentence plus the bulleted list). Confirmed live as the pattern the reference page itself uses for its own "What we do" block.',
 			kind: 'body',
-			paragraphs: ['Our work covers:'],
+			paragraphs: [
+				'Vector control means controlling pests that can spread disease, like rats and mosquitoes. Our work covers:'
+			],
 			bullets: [
 				'Investigating reports of rats, mice, insects, garbage, and other housing health conditions',
 				'Inspecting apartments, hotels, and emergency shelters under Health Code Article 11',

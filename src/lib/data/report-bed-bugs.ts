@@ -35,7 +35,7 @@ export const bedBugReport = {
 				{
 					title: 'Tell the owner',
 					text: [
-						'If you rent, tell the property owner or manager about the bed bugs right away. Owners must look into pest reports from tenants. You do not have to wait for the owner before you report to 311.'
+						'If you rent, tell the property owner or manager about the bed bugs in writing right away. Owners must look into pest reports from tenants. Give them at least 3 days (72 hours) to start fixing it, then report to 311 if it is not fixed.'
 					],
 					bullets: [
 						{
