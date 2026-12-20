@@ -240,5 +240,5 @@ export const languageGuides = {
 	],
 	seoTitle: 'Guides in other languages | SF.gov',
 	metaDescription:
-		'Bed bug and mosquito guides, pest videos, and the tenant complaint form in Chinese, Gujarati, Hindi, Russian, Spanish, and Tagalog.'
+		'Bed bug and mosquito guides, pest videos, and a tenant complaint form in Chinese, Spanish, Tagalog, and more.'
 };

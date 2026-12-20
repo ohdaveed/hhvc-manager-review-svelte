@@ -66,7 +66,7 @@ export const article11Compliance = {
 			],
 			bullets: [
 				'Investigate tenant pest reports within 72 hours of receiving them.',
-				"Keep a written log of every report or sign of vermin: rodents, fleas, flies, bedbugs, spiders, cockroaches, wasps, and mosquitoes. Give the log to your pest control operator. Give tenants the City's [tenant complaint form (PDF, 161 KB)](https://api.sf.gov/documents/23130/BBComplaintReportForm_g120G9V.pdf) so they can report problems in writing. For bed bugs, you can use its [complaint response log (PDF, 93 KB)](https://api.sf.gov/documents/23133/BBComplaintResponseLog_Y07dW86.pdf).",
+				"Keep a written log of every report or sign of vermin: rodents, fleas, flies, bedbugs, spiders, cockroaches, wasps, and mosquitoes. Give it to your pest control operator. Give tenants the City's [tenant complaint form (PDF, 161 KB)](https://api.sf.gov/documents/23130/BBComplaintReportForm_g120G9V.pdf). For bed bugs, use its [complaint response log (PDF, 93 KB)](https://api.sf.gov/documents/23133/BBComplaintResponseLog_Y07dW86.pdf).",
 				'Hire only licensed pest control operators (PCOs) to apply pesticides or trap rats. Never use unlicensed staff or over-the-counter treatments for significant infestations.',
 				'Give tenants written notice before pesticide application, including the product name, date, and safety information.'
 			]
@@ -143,5 +143,5 @@ export const article11Compliance = {
 	],
 	seoTitle: 'Article 11 compliance for property owners | SF.gov',
 	metaDescription:
-		'What property owners and managers must do to comply with Health Code Article 11, including fees, response times, and required actions.'
+		'What San Francisco property owners must do under Health Code Article 11, including fees and response times.'
 };

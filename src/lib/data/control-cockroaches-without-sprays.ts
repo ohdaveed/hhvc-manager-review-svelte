@@ -144,5 +144,5 @@ export const cockroachesPrevention = {
 	],
 	seoTitle: 'Get rid of cockroaches without heavy pesticides | SF.gov',
 	metaDescription:
-		'Why sprays fail, how to take away food and water, and how San Francisco tenants can use cockroach baits safely.'
+		'Why sprays fail, how to remove food and water, and how San Francisco tenants can use cockroach baits safely.'
 };

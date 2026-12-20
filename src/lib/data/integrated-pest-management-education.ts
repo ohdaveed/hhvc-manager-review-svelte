@@ -145,5 +145,5 @@ export const ipmEducation = {
 	],
 	seoTitle: 'Free IPM education workshop for residents | SF.gov',
 	metaDescription:
-		'Request a free integrated pest management (IPM) education session for tenant groups and community organizations in San Francisco.'
+		'Request a free class on safer pest control for tenant groups and community organizations in San Francisco.'
 };

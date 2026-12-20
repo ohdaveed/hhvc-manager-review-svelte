@@ -264,5 +264,5 @@ export const healthyHousingTopic = {
 	],
 	seoTitle: 'Healthy housing conditions | SF.gov',
 	metaDescription:
-		'Report housing health problems in San Francisco, look up records, and find guides for preventing pests and mold.'
+		'Report housing health problems in San Francisco, look up records, and find guides to prevent pests and mold.'
 };
