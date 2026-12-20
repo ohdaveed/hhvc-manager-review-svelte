@@ -93,7 +93,7 @@ describe('rats report (Transaction pilot)', () => {
 		// a whole: three lines, one finding, one chip.
 		const page = {
 			...pagesByKey.afterReport,
-			contact: { phone: ['311', '415-252-3800'], email: ['healthyhousing@sf.gov'] }
+			contact: { phone: ['311', '415-252-3800'], email: ['healthyhousing@sfdph.org'] }
 		};
 		const g = placementsFor(page as never, null, pagesByKey);
 		const ids = ['contact.phone.0', 'contact.phone.1', 'contact.email.0'];

@@ -1,13 +1,13 @@
 {
   "version": 1,
-  "corpusHash": "c2e34f6c0b017dd5b7f0ff94a47d213fea137b299e962295fae48b0f77d34836",
+  "corpusHash": "602f2b7afabfdb1384c67e44bbc7eb8de5ce3ddb2e8ec3782d017aa0a2e6c12f",
   "pages": {
     "article-11-compliance-for-property-owners": {
-      "contentHash": "bcd99323d60b42b192ce64a438b50de9755c32df9b660ab63d505ea0fc68e71d",
+      "contentHash": "01a0367628f0c19625cc6cd64060520632eaa32f66931255b84c6769f38d9c01",
       "fieldHashes": {
         "sections.contact-healthy-housing-and-vector-control.heading": "894fd5f4df753dfd3e6a91a16b05555a82f9340ef3a31198ed566d93ed7505c2",
         "sections.contact-healthy-housing-and-vector-control.paragraphs.0": "828a6f144909c96956f4ccc9dfad64ba06b8b178b0cbf5e179c2f8f32f36d8a7",
-        "sections.contact-healthy-housing-and-vector-control.paragraphs.1": "2057ce1e24af5d86c1524581eb993b10d40ba31087375a29f561ac75eb5779d8",
+        "sections.contact-healthy-housing-and-vector-control.paragraphs.1": "83de983daa97bf5a85b670dd15dda854fde58f76816b8a8503c9058d8a5a43d6",
         "sections.fees-and-full-requirements.bullets.0": "131b77dea77b7171d760885b243930b75031a004dbd06d33f602ca4ac62091b0",
         "sections.fees-and-full-requirements.bullets.1": "ad646da1719af4ed78bf9192eb53e3cd5e2c3985e26ba9fa211e75a6c7eb7217",
         "sections.fees-and-full-requirements.bullets.2": "d682f6714674fd59d680250b986cf0cd0aa94219c850a20c8d60b0512555be7f",
@@ -170,7 +170,7 @@
       }
     },
     "environmental-health-office": {
-      "contentHash": "586a0b9e18a378b5975344d821b1ebf066124c5b8d855cd5d5b056b27292b733",
+      "contentHash": "696f902b3df98073fafd41cd4dbf39f006bdfb06027c33420c8d558df7ed878c",
       "fieldHashes": {
         "sections.address-and-hours.bullets.0": "6b28692e9ce20519ecda233546f8ed28c4c11c1263281a978ed192c86edbeaec",
         "sections.address-and-hours.bullets.1": "c0299aca3f8e5af8c12ce26413e13f96b56111a4b7cc6d9286eee231af1c467f",
@@ -356,7 +356,7 @@
       }
     },
     "integrated-pest-management-education": {
-      "contentHash": "40bbdfa5241661fe98a7551a16d4a8655209b4accde34ef9ecfe7d044ac1370c",
+      "contentHash": "f62ea66d9c3e6375d8f3f5432aa00fc87c6b3f7a049f45cabe3b9ffe1da33803",
       "fieldHashes": {
         "sections.grounded-in-san-francisco-health-code-and-uc-ipm-guidance.bullets.0": "62917ac28bf9593c2157e7377604ea83f2ac6ce563a8042f1da991eb7da123b7",
         "sections.grounded-in-san-francisco-health-code-and-uc-ipm-guidance.bullets.1": "b29d224889421ca854a05404d420a792f111786c3c5b95abbd283e987a3eb12b",
@@ -391,7 +391,7 @@
       }
     },
     "integrated-pest-management-for-property-owners-and-managers": {
-      "contentHash": "233d8a9ebaa5b0a2a6d5ab027d52b834c5d24b9557346546193d30bd1bc41e05",
+      "contentHash": "cc029b22059f855f8c430f2ea77a9b84a1b8b4afd011fe636d681bcf50d8503b",
       "fieldHashes": {
         "sections.1-follow-san-francisco-owner-responsibilities.bullets.0": "f5fdeba844e180f9455cfd6282b59158b0c7ec1c134f06badb3a46b16c2edad6",
         "sections.1-follow-san-francisco-owner-responsibilities.bullets.1": "00186bd4388db44deb61c6676244886a2b76abd1a057a165578f1883a9c23092",
@@ -439,7 +439,7 @@
         "sections.conditions-outside-and-in-shared-areas-that-attract-pests.heading": "3fba3eaa8da3d26457448a2c72b55cbf8daaababe996cb6381e1af521b244b6a",
         "sections.contact-healthy-housing-and-vector-control.heading": "894fd5f4df753dfd3e6a91a16b05555a82f9340ef3a31198ed566d93ed7505c2",
         "sections.contact-healthy-housing-and-vector-control.paragraphs.0": "828a6f144909c96956f4ccc9dfad64ba06b8b178b0cbf5e179c2f8f32f36d8a7",
-        "sections.contact-healthy-housing-and-vector-control.paragraphs.1": "2057ce1e24af5d86c1524581eb993b10d40ba31087375a29f561ac75eb5779d8",
+        "sections.contact-healthy-housing-and-vector-control.paragraphs.1": "83de983daa97bf5a85b670dd15dda854fde58f76816b8a8503c9058d8a5a43d6",
         "sections.learn-more-about-integrated-pest-management.bullets.0": "5de68c29d5aef050f87a4ebce7fde3a27eae8ffb61d2f36cd6ac15c7a2f2e42c",
         "sections.learn-more-about-integrated-pest-management.bullets.1": "ef5fbc4c516ada186b3f8b50da459a7b7b943f2f12d6f4de57967df59ee18381",
         "sections.learn-more-about-integrated-pest-management.bullets.2": "8a5fee263779e6212a7624a2ec02c693e32089a17227325e5f5c9de7301ce9e3",
@@ -664,7 +664,7 @@
       }
     },
     "pay-your-annual-healthy-housing-fee-apartment-buildings": {
-      "contentHash": "ddc88cb1b2eda55a70aa595ca905b145f413e9c87af15e6d05bf1bad1546fbe1",
+      "contentHash": "72e5b7de53bed35a196e99f601bba31069e35f2efff3c68d3ec7be7549395645",
       "fieldHashes": {
         "primaryAgency": "8a2847f0ee854052d30378a2ef091f979c9737bbd8219086a1e04dc0abd84f9f",
         "sections.related-pages.heading": "a3aae40a974e7f32803330a6f1d580ad7223dbb71dbf6b5c50bd5ed71cd2efbe",
@@ -688,7 +688,7 @@
       }
     },
     "question-notice-of-violation": {
-      "contentHash": "3dfe8a8a3edfc687454972296121b39de42d16c74e9c889b4768a4687ff0048a",
+      "contentHash": "5ce12544bf4c4a7fab434e2ad72841d2ef9a9c2de6abe12428256b046fd20e90",
       "fieldHashes": {
         "primaryAgency": "8a2847f0ee854052d30378a2ef091f979c9737bbd8219086a1e04dc0abd84f9f",
         "sections.related-pages.heading": "a3aae40a974e7f32803330a6f1d580ad7223dbb71dbf6b5c50bd5ed71cd2efbe",

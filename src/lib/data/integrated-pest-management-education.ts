@@ -9,7 +9,7 @@ export const ipmEducation = {
 	topicTag: 'Agency: Healthy Housing and Vector Control',
 	contact: {
 		phone: ['311 (call or text)'],
-		email: ['healthyhousing@sf.gov'],
+		email: ['healthyhousing@sfdph.org'],
 		other: ['Environmental Health — Healthy Housing and Vector Control']
 	},
 	sections: [
@@ -26,7 +26,7 @@ export const ipmEducation = {
 		},
 		{
 			heading: 'Questions before you request',
-			karl: 'Maps to Top facts: Facts title = this heading, and each fact below is one Fact item (Fact title = the short label, Fact text = the full detail). Sits directly after Spotlight 1 because that is where Karl renders Top facts (Spotlight 1, Top facts, Additional content, Spotlight 2); until 2026-12-13 it came after Spotlight 2, an order Karl cannot publish. Two things left this panel on 2026-12-13. The intro paragraph ("Contact Healthy Housing and Vector Control if you need help deciding…") went: Top facts has no intro field, and its point is already Spotlight 2\'s second paragraph and the Contact us panel. The "Contact" fact went too: it repeated the page-level contact (311 and healthyhousing@sf.gov), which is what Contact us publishes. Renders as a boxed Top facts panel.',
+			karl: 'Maps to Top facts: Facts title = this heading, and each fact below is one Fact item (Fact title = the short label, Fact text = the full detail). Sits directly after Spotlight 1 because that is where Karl renders Top facts (Spotlight 1, Top facts, Additional content, Spotlight 2); until 2026-12-13 it came after Spotlight 2, an order Karl cannot publish. Two things left this panel on 2026-12-13. The intro paragraph ("Contact Healthy Housing and Vector Control if you need help deciding…") went: Top facts has no intro field, and its point is already Spotlight 2\'s second paragraph and the Contact us panel. The "Contact" fact went too: it repeated the page-level contact (311 and healthyhousing@sfdph.org), which is what Contact us publishes. Renders as a boxed Top facts panel.',
 			kind: 'body',
 			component: 'top-facts',
 			facts: [
