@@ -63,7 +63,7 @@ export const mosquitoControl = {
 				'[Mosquito news, trap data, and West Nile tips at SFMosquito.org](https://www.sfmosquito.org/).',
 				'[California West Nile virus info](https://www.westnile.ca.gov/) — State guide on West Nile risk and control.',
 				'[Report a dead bird to the State](https://westnile.ca.gov/report) — dead birds help track West Nile. Report them to the State.',
-				'[University of California: Mosquitoes](https://ipm.ucanr.edu/home-and-landscape/mosquitoes/) — UC guide on cutting mosquitoes at home.'
+				'[University of California: Mosquitoes](https://ipm.ucanr.edu/home-and-landscape/mosquitoes/) — a guide to cutting down mosquitoes at home.'
 			]
 		},
 		{

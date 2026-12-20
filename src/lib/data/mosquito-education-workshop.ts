@@ -29,7 +29,7 @@ export const mosquitoWorkshop = {
 			kind: 'body',
 			component: 'spotlight',
 			paragraphs: [
-				'Healthy Housing and Vector Control (HHVC) offers a free mosquito education workshop for youth audiences in San Francisco.',
+				'Healthy Housing and Vector Control offers a free mosquito education workshop for youth audiences in San Francisco.',
 				'Our team sets up science stations where students look at mosquitoes up close, find out where they breed, and learn how avoiding bites helps prevent disease.',
 				'This is a free City service for eligible schools, summer camps, museums, and science fairs within San Francisco.'
 			]
@@ -69,7 +69,7 @@ export const mosquitoWorkshop = {
 				'Public and private schools',
 				'Summer camps and after-school programs',
 				'Museums and library science programs',
-				'Science fairs and youth STEM events'
+				'Science fairs and youth science events'
 			],
 			paragraphs: [
 				'Workshops are for elementary and middle school students. [Healthy Housing and Vector Control](hhvcAgency) can help you choose the right station setup for your group size and space.'
@@ -99,7 +99,7 @@ export const mosquitoWorkshop = {
 			paragraphs: [
 				'The activities support California’s science standards for life science and public health.',
 				'At each station, students make observations, use them as evidence, and explain how mosquitoes depend on their surroundings.',
-				'Teachers can ask HHVC for a summary of which standards the workshop covers.'
+				'Teachers can ask us for a summary of which standards the workshop covers.'
 			],
 			bullets: [
 				'Life cycles and habitats of mosquitoes',
@@ -115,7 +115,7 @@ export const mosquitoWorkshop = {
 			component: 'spotlight',
 			paragraphs: [
 				{
-					text: 'Use the online request form to tell us about your organization, audience, dates, and event space. HHVC will follow up about availability.',
+					text: 'Use the online request form to tell us about your organization, audience, dates, and event space. We will follow up about availability.',
 					unverified: true,
 					unverifiedReason:
 						'SME placeholder — the request form is illustrative example content for mockup review. No Fillout form has been built for this workshop yet, so the button below points at a REPLACE-ME sentinel URL rather than a live form. Confirm the production Fillout URL, the intake backend, and who receives submissions with HHVC before publication.'
@@ -137,7 +137,7 @@ export const mosquitoWorkshop = {
 					karl: 'Maps to a related_links entry (Link to = SF.gov page, Page = this target, Link text = this title).'
 				},
 				{
-					title: 'CDC: Preventing mosquito bites',
+					title: 'Centers for Disease Control and Prevention: Preventing mosquito bites',
 					url: 'https://www.cdc.gov/mosquitoes/prevention/index.html',
 					karl: 'Maps to a related_links entry (Link to = External URL, Link text = this title). Third-party CDC reference replaces the retired City prevention page (manager directive: do not reinvent the wheel).'
 				},
@@ -151,5 +151,5 @@ export const mosquitoWorkshop = {
 	],
 	seoTitle: 'Free mosquito education workshop for youth | SF.gov',
 	metaDescription:
-		'Request a free HHVC mosquito science workshop with microscopes and live larvae for San Francisco schools.'
+		'Request a free mosquito science workshop with microscopes and live larvae for San Francisco schools.'
 };

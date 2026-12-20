@@ -158,8 +158,8 @@ How a report moves through the City
 **Text:**
 
 1. **You report through 311.** 311 receives the report and sends it to the right City department when possible.
-2. **We review your report.** If it is about pests, mold, garbage, sewage, or an unsanitary building, 311 sends it to Healthy Housing and Vector Control (HHVC), part of Environmental Health. We assign it to an inspector. This can take a few days, and we process reports on weekdays.
-3. **Another agency may take it.** HHVC sends structural water leaks to the Department of Building Inspection (DBI), such as leaking roof frames, structural plumbing leaks, and broken water heaters. DBI handles these under the San Francisco Housing Code (2025). HHVC handles only moisture from condensation, humidity, or poor ventilation.
+2. **We review your report.** If it is about pests, mold, garbage, sewage, or an unsanitary building, 311 sends it to Healthy Housing and Vector Control, part of Environmental Health. We assign it to an inspector. This can take a few days, and we process reports on weekdays.
+3. **Another agency may take it.** We send structural water leaks to the Department of Building Inspection, such as leaking roof frames, structural plumbing leaks, and broken water heaters. Building Inspection handles these under the San Francisco Housing Code (2025). We handle only moisture from condensation, humidity, or poor ventilation.
 4. **An inspector may contact you.** If you gave contact information, an inspector may contact you to ask questions or schedule a visit.
 5. **An inspection may happen.** If you did not give contact information, an inspector may still visit without notice when they can get in. This is more likely for an urgent health or safety risk. To get ready, follow [Report a pest problem, start to finish](stepPestReport).
 
@@ -208,7 +208,7 @@ If a problem is found
 
 **Text:**
 
-If an inspection identifies a violation, Environmental Health will issue a Notice of Violation (NOV) to the responsible parties. The NOV lists what must be corrected and sets a deadline based on how serious the problem is.
+If an inspection identifies a violation, Environmental Health will issue a notice of violation to the responsible parties. The notice lists what must be corrected and sets a deadline based on how serious the problem is.
 
 The usual order is: your complaint, an inspection, a Notice of Violation, time to fix the problem, and a follow-up inspection. If the problem is still not fixed, the owner pays a reinspection fee and can get a citation or a Director's Hearing.
 
@@ -234,7 +234,7 @@ What to expect on timing and results
 
 **Text:**
 
-- HHVC cannot promise an exact time or date when an inspector will call you or arrive at your building.
+- We cannot promise an exact time or date when an inspector will call you or arrive at your building.
 - We cannot promise a specific inspection finding or guarantee that a Notice of Violation will be issued.
 - It does not replace a notice, citation, or legal document.
 
@@ -316,11 +316,11 @@ Raccoon droppings
 
 **Block 2 — Text:**
 
-Raccoon feces can carry roundworm eggs that cause severe brain, eye, or organ damage. Report them to 311 instead of cleaning them up without safety gear. [CDC: About raccoon roundworm](https://www.cdc.gov/baylisascaris/about/index.html)
+Raccoon feces can carry roundworm eggs that cause severe brain, eye, or organ damage. Report them to 311 instead of cleaning them up without safety gear. [Centers for Disease Control and Prevention: About raccoon roundworm](https://www.cdc.gov/baylisascaris/about/index.html)
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "CDC: About raccoon roundworm" → External link
+- "Centers for Disease Control and Prevention: About raccoon roundworm" → External link
 
 ### What to Do — \`what_to_do\` [TYPE] — page not approved
 
@@ -396,15 +396,15 @@ The eggs take 2 to 4 weeks to become harmful and can live in soil for years. Onc
 
 - **Keep people and pets away:** Block off raccoon waste areas and cover sandboxes.
 - **Do not dry-sweep:** Sweeping or blowing dry droppings puts roundworm eggs into the air.
-- **Follow CDC cleanup steps:** Wear gloves, rubber boots, and an N95 mask in tight spaces, and use boiling water to kill eggs. [CDC: Preventing raccoon roundworm](https://www.cdc.gov/baylisascaris/prevention/index.html)
-- **Read the CDC latrine guide:** Learn how to spot raccoon latrines and throw away waste safely. [CDC: Raccoon latrines identification and clean-up (PDF, 111 KB)](https://www.cdc.gov/parasites/baylisascaris/resources/raccoonlatrines.pdf)
-- **Learn the health risks:** Read how roundworm spreads and what signs to watch for. [CDC: About raccoon roundworm](https://www.cdc.gov/baylisascaris/about/index.html)
+- **Follow federal cleanup steps:** Wear gloves, rubber boots, and an N95 mask in tight spaces, and use boiling water to kill eggs. [Centers for Disease Control and Prevention: Preventing raccoon roundworm](https://www.cdc.gov/baylisascaris/prevention/index.html)
+- **Read the federal latrine guide:** Learn how to spot raccoon latrines and throw away waste safely. [Centers for Disease Control and Prevention: Raccoon latrines identification and clean-up (PDF, 111 KB)](https://www.cdc.gov/parasites/baylisascaris/resources/raccoonlatrines.pdf)
+- **Learn the health risks:** Read how roundworm spreads and what signs to watch for. [Centers for Disease Control and Prevention: About raccoon roundworm](https://www.cdc.gov/baylisascaris/about/index.html)
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "CDC: Preventing raccoon roundworm" → External link
-- "CDC: Raccoon latrines identification and clean-up (PDF, 111 KB)" → External link
-- "CDC: About raccoon roundworm" → External link
+- "Centers for Disease Control and Prevention: Preventing raccoon roundworm" → External link
+- "Centers for Disease Control and Prevention: Raccoon latrines identification and clean-up (PDF, 111 KB)" → External link
+- "Centers for Disease Control and Prevention: About raccoon roundworm" → External link
 
 ### Accordion title and text — \`supporting_information\` [TYPE] — page not approved
 
@@ -448,7 +448,7 @@ _Address is a snippet chooser referencing a stored Address record, not inline fi
 
 **Phone number:**
 
-TDD/TTY 711 if you are deaf, hard of hearing, or have a speech disability
+Dial 711 for relay service if you are deaf, hard of hearing, or have a speech disability
 
 ### Partner agencies — \`partner_agencies\` [CHOOSE] — page not approved
 
@@ -699,7 +699,7 @@ If you get a report or notice
 
 When a tenant reports a pest or housing health problem, owners and managers must start investigating within 72 hours.
 
-If Environmental Health finds a violation, they issue a notice of violation (NOV). It lists what you must correct and the deadline to do it.
+If Environmental Health finds a violation, they issue a notice of violation. It lists what you must correct and the deadline to do it.
 
 - [Correct a violation and close your case](stepCorrectViolation)
 - [What happens after you report](afterReport)
@@ -717,9 +717,9 @@ If you need more time or miss a deadline
 
 **Text:**
 
-Contact the inspector named on your notice before the deadline if you need more time. Healthy Housing and Vector Control (HHVC) may give you an extension.
+Contact the inspector named on your notice before the deadline if you need more time. Healthy Housing and Vector Control may give you an extension.
 
-If you miss the deadline, HHVC may charge reinspection fees. These are $256/hour for inspectors and $234/hour for technicians.
+If you miss the deadline, we may charge reinspection fees. These are $256/hour for inspectors and $234/hour for technicians.
 
 Invoices must be paid within 30 days. Unpaid bills get a $10 or $30 late penalty, and interest accrues at 1.5% per month.
 
@@ -733,11 +733,11 @@ Respond to pest reports
 
 **Text:**
 
-These requirements come from Article 11 and the San Francisco Department of Public Health (SFDPH) Director's Rules and Regulations.
+These requirements come from Article 11 and the San Francisco Department of Public Health Director's Rules and Regulations.
 
 - Investigate tenant pest reports within 72 hours of receiving them.
 - Keep a written log of every report or sign of vermin: rodents, fleas, flies, bedbugs, spiders, cockroaches, wasps, and mosquitoes. Give it to your pest control operator. Give tenants the City's [tenant complaint form (PDF, 161 KB)](https://api.sf.gov/documents/23130/BBComplaintReportForm_g120G9V.pdf). For bed bugs, use its [complaint response log (PDF, 93 KB)](https://api.sf.gov/documents/23133/BBComplaintResponseLog_Y07dW86.pdf).
-- Hire only licensed pest control operators (PCOs) to apply pesticides or trap rats. Never use unlicensed staff or over-the-counter treatments for significant infestations.
+- Hire only licensed pest control companies to apply pesticides or trap rats. Never use unlicensed staff or over-the-counter treatments for significant infestations.
 - Give tenants written notice before pesticide application, including the product name, date, and safety information.
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
@@ -789,10 +789,10 @@ Legal authority
 
 **Text:**
 
-Article 11 defines these requirements and how HHVC enforces them.
+Article 11 defines these requirements and how we enforce them.
 
 - **Sec. 581:** Defines the public health nuisances covered by this article, including pest, garbage, mold, and rodent conditions.
-- **Sec. 596:** Sets the complaint, inspection, and Notice of Violation (NOV) process.
+- **Sec. 596:** Sets the complaint, inspection, and notice of violation process.
 - **Sec. 600:** Authorizes criminal, civil, and administrative penalties of up to $1,000 per violation per day.
 - [View Health Code Article 11 on municode](https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_health/0-0-0-1890)
 - [See the full section-by-section mapping](article11Guide)
@@ -903,7 +903,7 @@ See which Article 11 rules apply to housing
 
 **Text:**
 
-Healthy Housing and Vector Control (HHVC) enforces Health Code Article 11, the City rules about public health nuisances. This guide explains the sections most often used for housing, pest, mold, garbage, and animal-related conditions.
+Healthy Housing and Vector Control enforces Health Code Article 11, the City rules about public health nuisances. This guide explains the sections most often used for housing, pest, mold, garbage, and animal-related conditions.
 
 The left column names the code section. The right column explains what that rule means in everyday language. A condition may involve more than one section, and an inspector reviews the facts of each case.
 
@@ -925,7 +925,7 @@ Article 11 sections at a glance
 | --- | --- | --- |
 | **Sec. 581(a)** | General responsibility for public nuisances | Do not allow a public health nuisance on property you own, occupy, or control. |
 | **Sec. 581(b)** | Specific conditions that are public health nuisances | This subsection lists conditions such as garbage, mold, pests, insects, and overgrown vegetation. |
-| **Sec. 596** | Complaints, notices, hearings, orders, and abatement procedures | HHVC can use a formal process to require correction after it finds a nuisance. |
+| **Sec. 596** | Complaints, notices, hearings, orders, and abatement procedures | We can use a formal process to require repairs after we find a nuisance. |
 | **Sec. 600** | Penalties for Article 11 violations | A person who does not correct a violation may face penalties under the code. |
 | **Sec. 605** | Poison oak and poison ivy removal | An owner may be ordered to remove poisonous plants from their property. |
 | **Sec. 609** | Healthy Housing inspection program fee | Owners of eligible apartment buildings pay an annual program fee based on rental units. |
@@ -1041,7 +1041,7 @@ Animals, clutter, and other health threats
 
 **Text:**
 
-Learn more about what conditions HHVC can inspect at [Find out if HHVC can inspect the problem](scopeInfo).
+[Find out what problems we can inspect](scopeInfo).
 
 | Health code | In plain language |
 | --- | --- |
@@ -1050,7 +1050,7 @@ Learn more about what conditions HHVC can inspect at [Find out if HHVC can inspe
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "Find out if HHVC can inspect the problem" → Internal link → “Learn what Healthy Housing and Vector Control can inspect”
+- "Find out what problems we can inspect" → Internal link → “Learn what Healthy Housing and Vector Control can inspect”
 
 ### Content — \`content\` [TYPE] — page not approved
 
@@ -1064,11 +1064,11 @@ _“What happens after you report” — Report Content -> Body rich text, inter
 
 **Body — Heading 2:**
 
-What happens after HHVC finds a violation
+What happens after we find a violation
 
 **Text:**
 
-If HHVC confirms a public health nuisance, the City may use the Article 11 enforcement process to require correction.
+If we confirm a public health nuisance, the City may use the Article 11 enforcement process to require correction.
 
 The notice for a specific case identifies:
 
@@ -1079,7 +1079,7 @@ The notice for a specific case identifies:
 
 | Health code | In plain language |
 | --- | --- |
-| **Sec. 596:** Complaint, notice, hearing, order, and abatement procedures. | HHVC may inspect after a complaint and issue a Notice of Violation when it finds a nuisance. Further steps may include follow-up inspection and enforcement if the condition is not corrected. |
+| **Sec. 596:** Complaint, notice, hearing, order, and abatement procedures. | We may inspect after a complaint and issue a notice of violation when we find a nuisance. Further steps may include follow-up inspection and enforcement if the condition is not corrected. |
 | **Sec. 600:** Penalties for Article 11 violations. | Not correcting a violation can lead to penalties under the code. Follow the directions and deadlines in the notice you receive. |
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
@@ -1283,7 +1283,7 @@ _Address is a snippet chooser referencing a stored Address record, not inline fi
 
 **Phone number:**
 
-TDD/TTY 711 if you are deaf, hard of hearing, or have a speech disability
+Dial 711 for relay service if you are deaf, hard of hearing, or have a speech disability
 
 ### Partner agencies — \`partner_agencies\` [CHOOSE] — page not approved
 
@@ -1353,7 +1353,7 @@ Who this information is for
 
 **Text:**
 
-- This page is for tenants, residents of SROs and shelters, and property owners and managers dealing with bed bugs.
+- This page is for tenants, residents of residential hotels and shelters, and property owners and managers dealing with bed bugs.
 
 ### Information section — \`information_section\` [TYPE] — page not approved
 
@@ -1527,13 +1527,13 @@ Learn more about bed bugs
 
 **Text:**
 
-These guides come from the University of California pest management program, the Centers for Disease Control and Prevention (CDC), the U.S. Environmental Protection Agency (EPA), and SF Environment.
+These guides come from the University of California pest management program, the Centers for Disease Control and Prevention, the U.S. Environmental Protection Agency, and SF Environment.
 
 [University of California: Recursos en español](https://ipm.ucanr.edu/IPMPROJECT/recursos-espanol.html). Guías sobre plagas en español.
 
 - [University of California: Bed bugs](https://ipm.ucanr.edu/home-and-landscape/bed-bugs/). How to identify, find, and control bed bugs.
-- [CDC: About bed bugs](https://www.cdc.gov/bed-bugs/about/index.html). Bites, health risks, and prevention.
-- [EPA: Bed bugs](https://www.epa.gov/bedbugs). Federal guidance on finding and treating bed bugs.
+- [Centers for Disease Control and Prevention: About bed bugs](https://www.cdc.gov/bed-bugs/about/index.html). Bites, health risks, and prevention.
+- [Environmental Protection Agency: Bed bugs](https://www.epa.gov/bedbugs). Federal guidance on finding and treating bed bugs.
 - [University of California: Hiring a pest control company](https://ipm.ucanr.edu/home-and-landscape/hiring-a-pest-control-company/). Questions to ask before you hire.
 - [SF Environment: Pest management in your home (PDF)](https://www.sfenvironment.org/media/13819). A handout in English, Spanish, and Chinese.
 
@@ -1541,8 +1541,8 @@ These guides come from the University of California pest management program, the
 
 - "University of California: Recursos en español" → External link
 - "University of California: Bed bugs" → External link
-- "CDC: About bed bugs" → External link
-- "EPA: Bed bugs" → External link
+- "Centers for Disease Control and Prevention: About bed bugs" → External link
+- "Environmental Protection Agency: Bed bugs" → External link
 - "University of California: Hiring a pest control company" → External link
 - "SF Environment: Pest management in your home (PDF)" → External link
 
@@ -1621,7 +1621,7 @@ Why cockroaches are a health risk
 
 **Text:**
 
-Cockroach droppings and shed skins get into the air and can trigger asthma, especially in children who live in apartment buildings. The U.S. Environmental Protection Agency (EPA) explains [how to control asthma triggers at home](https://www.epa.gov/asthma/asthma-triggers-gain-control).
+Cockroach droppings and shed skins get into the air and can trigger asthma, especially in children who live in apartment buildings. The U.S. Environmental Protection Agency explains [how to control asthma triggers at home](https://www.epa.gov/asthma/asthma-triggers-gain-control).
 
 The German cockroach is the most common kind in San Francisco homes. It lives indoors, near food and water, and spreads quickly.
 
@@ -1961,7 +1961,7 @@ Find residential hotel and shelter records
 
 **Description:**
 
-Look up inspection and program history for SROs and emergency shelters.
+Look up inspection records for residential hotels and shelters.
 
 ### Primary agency — \`primary_agency\` [CHOOSE] — page not approved
 
@@ -1985,7 +1985,7 @@ What this tool covers
 
 **Block 1 — Text:**
 
-This lookup covers residential hotels, SROs, and shelters. It is a separate dataset from the general complaints and inspection lookup.
+This lookup covers residential hotels and shelters. It is separate from the main complaints and inspection lookup.
 
 **Block 2 — Title:**
 
@@ -2054,7 +2054,7 @@ Find residential hotel and shelter records | SF.gov
 
 **Meta description (\`search_description\`):**
 
-Look up Environmental Health records for San Francisco residential hotels, SROs, and shelters.
+Look up Environmental Health records for San Francisco residential hotels and shelters.
 "
 `;
 
@@ -2111,7 +2111,7 @@ What you can look up
 
 **Block 2 — Text:**
 
-Search by street address, complaint ID, or location ID. You can see about five years of investigated complaints and inspections, violation history, and complaint status.
+Search by street address, complaint number, or location number. You can see about five years of investigated complaints and inspections, violation history, and complaint status.
 
 ### What to Do — \`what_to_do\` [TYPE] — page not approved
 
@@ -2342,7 +2342,7 @@ _Address is a snippet chooser referencing a stored Address record, not inline fi
 
 **Phone number:**
 
-TDD/TTY 711 if you are deaf, hard of hearing, or have a speech disability
+Dial 711 for relay service if you are deaf, hard of hearing, or have a speech disability
 
 ### Partner agencies — \`partner_agencies\` [CHOOSE] — page not approved
 
@@ -2675,7 +2675,7 @@ For pest control companies. What to put in the monthly bed bug report and why th
 
 **External link 4 — Title:**
 
-SFDPH Environmental Health Branch fee schedule (PDF)
+Environmental Health fee schedule (PDF)
 
 **External link 4 — URL:**
 
@@ -2876,7 +2876,7 @@ https://www.sf.gov/report-residential-building-concern
 
 **External link 3 — Description:**
 
-Report problems with a building or living conditions in a residential building or single room occupancy (SRO) hotel.
+Report problems with a building or living conditions in a residential building or residential hotel.
 
 1. Choose page: "Healthy housing conditions" (\`healthyHousingTopic\` → /sf.gov/topics--healthy-housing-conditions)
 
@@ -3113,7 +3113,7 @@ _Address is a snippet chooser referencing a stored Address record, not inline fi
 
 **Phone number:**
 
-TDD/TTY 711 if you are deaf, hard of hearing, or have a speech disability
+Dial 711 for relay service if you are deaf, hard of hearing, or have a speech disability
 
 ### Partner agencies — \`partner_agencies\` [CHOOSE] — page not approved
 
@@ -3465,9 +3465,9 @@ Learn how to prevent pests without heavy pesticide use
 
 **Spotlight description:**
 
-Healthy Housing and Vector Control offers free integrated pest management (IPM) education sessions in San Francisco. They are for tenants, resident groups, and community organizations.
+Healthy Housing and Vector Control offers free integrated pest management education sessions in San Francisco. They are for tenants, resident groups, and community organizations.
 
-IPM is a prevention-first approach. Instead of relying on heavy pesticide use, it focuses on sealing entry points and removing food and water sources. It also catches problems early.
+This approach prevents pests first. Instead of relying on heavy pesticide use, it focuses on sealing entry points and removing food and water sources. It also catches problems early.
 
 This is a free City service for eligible tenant groups, resident councils, and community organizations within San Francisco.
 
@@ -3543,7 +3543,7 @@ Sessions cover practical, low-cost steps residents can take themselves, and when
 
 **Title:**
 
-Grounded in San Francisco health code and UC IPM guidance
+Built on San Francisco and University of California guidance
 
 **Text:**
 
@@ -3551,7 +3551,7 @@ Session content follows the same integrated pest management guidance Healthy Hou
 
 See [Integrated pest management for property owners and managers](ownerGuidance) for the compliance-focused version of this guidance.
 
-- University of California Statewide IPM Program (UC IPM) prevention practices
+- University of California pest prevention practices
 - Article 11 tenant protections against unsafe or unsanitary conditions
 - When a property owner is responsible for fixing a pest problem
 
@@ -3573,7 +3573,7 @@ Request a session
 
 **Spotlight description:**
 
-Contact 311 to request a free IPM education session for your tenant group, resident council, or community organization. Tell them your group type, size, preferred dates, and meeting location.
+Contact 311 to request a free pest prevention session for your tenant group, resident council, or community organization. Tell them your group type, size, preferred dates, and meeting location.
 
 You can also reach the Healthy Housing and Vector Control program directly with questions before requesting a session.
 
@@ -3631,7 +3631,7 @@ sf.gov/integrated-pest-management-education
 
 **Title tag (\`seo_title\`):**
 
-Free IPM education workshop for residents | SF.gov
+Free pest prevention workshop for residents | SF.gov
 
 **Meta description (\`search_description\`):**
 
@@ -3736,7 +3736,7 @@ Bed bug guide for hotel managers in Chinese (PDF)
 
 **Entry 5 — Text:**
 
-For residential hotel (SRO) managers. How to prevent and control bed bugs.
+For residential hotel managers. How to prevent and control bed bugs.
 
 **Entry 5 — Document to upload (Document Picker):**
 
@@ -3778,7 +3778,7 @@ Bed bug guide for hotel managers in Gujarati (PDF)
 
 **Entry 2 — Text:**
 
-For residential hotel (SRO) managers. How to prevent and control bed bugs.
+For residential hotel managers. How to prevent and control bed bugs.
 
 **Entry 2 — Document to upload (Document Picker):**
 
@@ -3844,7 +3844,7 @@ Bed bug guide for hotel managers in Hindi (PDF)
 
 **Entry 3 — Text:**
 
-For residential hotel (SRO) managers. How to prevent and control bed bugs.
+For residential hotel managers. How to prevent and control bed bugs.
 
 **Entry 3 — Document to upload (Document Picker):**
 
@@ -4238,7 +4238,7 @@ _Address is a snippet chooser referencing a stored Address record, not inline fi
 
 **Phone number:**
 
-TDD/TTY 711 if you are deaf, hard of hearing, or have a speech disability
+Dial 711 for relay service if you are deaf, hard of hearing, or have a speech disability
 
 ### Partner agencies — \`partner_agencies\` [CHOOSE] — page not approved
 
@@ -4366,7 +4366,7 @@ More mosquito resources
 - [Mosquito news, trap data, and West Nile tips at SFMosquito.org](https://www.sfmosquito.org/).
 - [California West Nile virus info](https://www.westnile.ca.gov/) — State guide on West Nile risk and control.
 - [Report a dead bird to the State](https://westnile.ca.gov/report) — dead birds help track West Nile. Report them to the State.
-- [University of California: Mosquitoes](https://ipm.ucanr.edu/home-and-landscape/mosquitoes/) — UC guide on cutting mosquitoes at home.
+- [University of California: Mosquitoes](https://ipm.ucanr.edu/home-and-landscape/mosquitoes/) — a guide to cutting down mosquitoes at home.
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
@@ -4570,7 +4570,7 @@ _Address is a snippet chooser referencing a stored Address record, not inline fi
 
 **Phone number:**
 
-TDD/TTY 711 if you are deaf, hard of hearing, or have a speech disability
+Dial 711 for relay service if you are deaf, hard of hearing, or have a speech disability
 
 ### Partner agencies — \`partner_agencies\` [CHOOSE] — page not approved
 
@@ -4638,7 +4638,7 @@ Bring mosquito science to your students
 
 **Spotlight description:**
 
-Healthy Housing and Vector Control (HHVC) offers a free mosquito education workshop for youth audiences in San Francisco.
+Healthy Housing and Vector Control offers a free mosquito education workshop for youth audiences in San Francisco.
 
 Our team sets up science stations where students look at mosquitoes up close, find out where they breed, and learn how avoiding bites helps prevent disease.
 
@@ -4701,7 +4701,7 @@ Workshops are for elementary and middle school students. [Healthy Housing and Ve
 - Public and private schools
 - Summer camps and after-school programs
 - Museums and library science programs
-- Science fairs and youth STEM events
+- Science fairs and youth science events
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
@@ -4735,7 +4735,7 @@ The activities support California’s science standards for life science and pub
 
 At each station, students make observations, use them as evidence, and explain how mosquitoes depend on their surroundings.
 
-Teachers can ask HHVC for a summary of which standards the workshop covers.
+Teachers can ask us for a summary of which standards the workshop covers.
 
 - Life cycles and habitats of mosquitoes
 - How environmental conditions affect public health
@@ -4756,7 +4756,7 @@ Request a workshop
 
 **Spotlight description:**
 
-Use the online request form to tell us about your organization, audience, dates, and event space. HHVC will follow up about availability.
+Use the online request form to tell us about your organization, audience, dates, and event space. We will follow up about availability.
 
 You can also contact the Mosquito Control Program directly if you have questions before submitting the form.
 
@@ -4778,7 +4778,7 @@ Mosquito Control Program
 
 **Entry 2 — Link text:**
 
-CDC: Preventing mosquito bites
+Centers for Disease Control and Prevention: Preventing mosquito bites
 
 **Entry 2 — External URL:**
 
@@ -4820,7 +4820,7 @@ Free mosquito education workshop for youth | SF.gov
 
 **Meta description (\`search_description\`):**
 
-Request a free HHVC mosquito science workshop with microscopes and live larvae for San Francisco schools.
+Request a free mosquito science workshop with microscopes and live larvae for San Francisco schools.
 "
 `;
 
@@ -4886,13 +4886,13 @@ Children, older adults, and people with existing health conditions or weakened i
 
 **Title:**
 
-Use IPM to prevent pests
+Use integrated pest management to prevent pests
 
 **Text:**
 
-Integrated pest management (IPM) prevents pests first. It uses inspection, maintenance, sanitation, sealing entry points, monitoring, and targeted treatment, and limits heavy pesticide use.
+Integrated pest management prevents pests first. It uses inspection, maintenance, sanitation, sealing entry points, monitoring, and targeted treatment, and limits heavy pesticide use.
 
-Healthy Housing and Vector Control (HHVC) recommends the University of California IPM program (UC IPM) guide for multi-unit housing. It has policies, checklists, monitoring forms, and resident handouts. Where it differs from the San Francisco Health Code or SFDPH Director’s Rules, follow the San Francisco rules.
+Healthy Housing and Vector Control recommends the University of California pest guide for multi-unit housing. It has rules, checklists, forms, and handouts for residents. Where it differs from San Francisco rules, follow the San Francisco rules.
 
 ### Information section — \`information_section\` [TYPE] — page not approved
 
@@ -4974,7 +4974,7 @@ Put pest prevention expectations in building policies, written plans, staff proc
 
 **Text:**
 
-Prevent pest problems by fixing the conditions that let pests enter, hide, feed, or breed. Maintenance, landscape management, and sanitation are core parts of IPM.
+Prevent pest problems by fixing the conditions that let pests enter, hide, feed, or breed. Maintenance, landscape management, and sanitation are core parts of integrated pest management.
 
 [University of California: Pest prevention](https://ipm.ucanr.edu/home-and-landscape/guide-for-property-managers/pest-prevention/) and [SF Environment: Pest Prevention by Design](https://sfenvironment.org/download/pest-prevention-by-design-guidelines)
 
@@ -5086,11 +5086,11 @@ sf.gov/integrated-pest-management-for-property-owners-and-managers
 
 **Title tag (\`seo_title\`):**
 
-IPM for property owners and managers | SF.gov
+Pest management for property owners and managers | SF.gov
 
 **Meta description (\`search_description\`):**
 
-IPM for SF property owners and managers. UC ANR templates for prevention, monitoring, and resident outreach.
+Pest management for San Francisco property owners: templates for prevention, monitoring, and residents.
 "
 `;
 
@@ -5159,7 +5159,7 @@ Fee schedule
 
 **Entry 1 — Title:**
 
-SFDPH Environmental Health Branch fee schedule (PDF)
+Environmental Health fee schedule (PDF)
 
 **Entry 1 — Text:**
 
@@ -5427,7 +5427,7 @@ You need to pay if you own an apartment building with 3 or more rental units dur
 - If you own and live in the building, count the rental units. If you rent 3 or more units, you still need to pay.
 - If you rent fewer than 3 units, complete, sign, and return the certification on your invoice.
 - Vacant units and units occupied by relatives still count as rental units.
-- Condominium, commercial, and tenancy-in-common (TIC) buildings do not pay this fee. Mark your building type on the invoice and send proof, such as a condominium grand deed, business permits, or a TIC agreement.
+- Condominium, commercial, and tenancy-in-common buildings do not pay this fee. Mark your building type on the invoice and send proof, such as a condominium grand deed, business permits, or a tenancy-in-common agreement.
 - [Property owner responsibilities](ownerHub)
 
 **Section 2 — Section title:**
@@ -5794,7 +5794,7 @@ If someone is feeding pigeons
 
 Tell us where and when the feeding happens. The person feeding them may be a neighbor, not the property owner.
 
-PLACEHOLDER: what HHVC does when the person feeding pigeons is not the property owner.
+PLACEHOLDER: what we do when the person feeding pigeons is not the property owner.
 
 **Section 2 — Section title:**
 
@@ -5887,7 +5887,7 @@ _Address is a snippet chooser referencing a stored Address record, not inline fi
 
 **Phone number:**
 
-TDD/TTY 711 if you are deaf, hard of hearing, or have a speech disability
+Dial 711 for relay service if you are deaf, hard of hearing, or have a speech disability
 
 ### Partner agencies — \`partner_agencies\` [CHOOSE] — page not approved
 
@@ -6274,7 +6274,7 @@ Tiny mold spores are in every home. They only grow into visible mold when a surf
 
 Mold can trigger asthma and allergies, especially in children and people with breathing problems. Mold can start to grow in just a couple of days, so act quickly.
 
-The U.S. Environmental Protection Agency (EPA) lists [other asthma triggers at home](https://www.epa.gov/asthma/asthma-triggers-gain-control), such as dust mites and smoke.
+The U.S. Environmental Protection Agency lists [other asthma triggers at home](https://www.epa.gov/asthma/asthma-triggers-gain-control), such as dust mites and smoke.
 
 **Then add an Image block — file:**
 
@@ -6396,8 +6396,8 @@ Damp homes also attract pests that need water to survive. These guides explain h
 [University of California: Recursos en español](https://ipm.ucanr.edu/IPMPROJECT/recursos-espanol.html). Guías sobre plagas en español.
 
 - [Video: Keep mold out of your home](https://www.youtube.com/watch?v=7A56JwN4cao). In this 2-minute video from the San Francisco Department of Public Health, a parent shows how airing out rooms and fixing leaks stops mold.
-- [CDC: Mold](https://www.cdc.gov/mold-health/about/index.html). How mold affects health.
-- [EPA: A brief guide to mold, moisture, and your home](https://www.epa.gov/mold/brief-guide-mold-moisture-and-your-home)
+- [Centers for Disease Control and Prevention: Mold](https://www.cdc.gov/mold-health/about/index.html). How mold affects health.
+- [Environmental Protection Agency: A brief guide to mold, moisture, and your home](https://www.epa.gov/mold/brief-guide-mold-moisture-and-your-home)
 - [University of California: Cockroaches](https://ipm.ucanr.edu/home-and-landscape/cockroaches/). Leaks and damp areas give cockroaches water.
 - [University of California: Moth or drain flies](https://ipm.ucanr.edu/home-and-landscape/moth-or-drain-flies/). Small flies that breed in wet, slimy drains.
 
@@ -6405,8 +6405,8 @@ Damp homes also attract pests that need water to survive. These guides explain h
 
 - "University of California: Recursos en español" → External link
 - "Video: Keep mold out of your home" → External link
-- "CDC: Mold" → External link
-- "EPA: A brief guide to mold, moisture, and your home" → External link
+- "Centers for Disease Control and Prevention: Mold" → External link
+- "Environmental Protection Agency: A brief guide to mold, moisture, and your home" → External link
 - "University of California: Cockroaches" → External link
 - "University of California: Moth or drain flies" → External link
 
@@ -6568,7 +6568,7 @@ A mouse can squeeze through a hole about the size of a pencil (about 1/4 inch). 
 In a rental, sealing the building is the owner's responsibility. The owner should close holes with metal, concrete, or steel wool covered with caulk. Rats and mice chew through foam, rubber, plastic, and wood.
 
 - **You can fill small gaps inside your home yourself.** Stuff the gap tightly with steel wool or copper mesh, then seal it with caulk.
-- **Do not use spray foam.** Healthy Housing and Vector Control (HHVC) does not recommend it, because no one can see whether steel wool was packed in first.
+- **Do not use spray foam.** We do not recommend it, because no one can see whether steel wool was packed in first.
 
 ### Information section — \`information_section\` [TYPE] — page not approved
 
@@ -6626,13 +6626,13 @@ Learn more about rats and mice
 
 **Text:**
 
-These guides come from the University of California pest management program, the Centers for Disease Control and Prevention (CDC), and SF Environment.
+These guides come from the University of California pest management program, the Centers for Disease Control and Prevention, and SF Environment.
 
 [University of California: Recursos en español](https://ipm.ucanr.edu/IPMPROJECT/recursos-espanol.html). Guías sobre plagas en español.
 
 - [University of California: Rats](https://ipm.ucanr.edu/home-and-landscape/rats/). Signs, prevention, and trapping.
 - [University of California: House mouse](https://ipm.ucanr.edu/home-and-landscape/house-mouse/). How to keep mice out of buildings.
-- [CDC: How to clean up after rodents](https://www.cdc.gov/healthy-pets/rodent-control/clean-up.html). Step-by-step cleanup that keeps germs out of the air.
+- [Centers for Disease Control and Prevention: How to clean up after rodents](https://www.cdc.gov/healthy-pets/rodent-control/clean-up.html). Step-by-step cleanup that keeps germs out of the air.
 - [SF Environment: Managing pest problems without toxics](https://www.sfenvironment.org/managing-pest-problems-without-toxics). Simple do and do not tips for rodents and other pests.
 - [SF Environment: Rats and mice fact sheet](https://api.sf.gov/documents/52927/Integrated_Pest_Management_Rats_and_Mice_PpPaT5q.html). How to tell rats from mice, signs to look for, and how to set traps.
 
@@ -6641,7 +6641,7 @@ These guides come from the University of California pest management program, the
 - "University of California: Recursos en español" → External link
 - "University of California: Rats" → External link
 - "University of California: House mouse" → External link
-- "CDC: How to clean up after rodents" → External link
+- "Centers for Disease Control and Prevention: How to clean up after rodents" → External link
 - "SF Environment: Managing pest problems without toxics" → External link
 - "SF Environment: Rats and mice fact sheet" → External link
 
@@ -6836,7 +6836,7 @@ _Address is a snippet chooser referencing a stored Address record, not inline fi
 
 **Phone number:**
 
-TDD/TTY 711 if you are deaf, hard of hearing, or have a speech disability
+Dial 711 for relay service if you are deaf, hard of hearing, or have a speech disability
 
 ### Partner agencies — \`partner_agencies\` [CHOOSE] — page not approved
 
@@ -6906,7 +6906,7 @@ Who this information is for
 
 **Text:**
 
-- Anyone deciding whether to report a pest or housing health problem to Healthy Housing and Vector Control (HHVC).
+- Anyone deciding whether to report a pest or housing health problem to Healthy Housing and Vector Control.
 - Anyone who has been sent to the wrong department and needs to find the right one.
 
 ### Information section — \`information_section\` [TYPE] — page not approved
@@ -6936,9 +6936,9 @@ Have this ready when you report
 
 **Text:**
 
-You can make an HHVC report through 311. Having these details ready helps 311 send it to the right program.
+You can report a problem to us through 311. Having these details ready helps 311 send it to the right program.
 
-- The address and type of property, such as an apartment, single room occupancy (SRO) hotel, business, or shared area
+- The address and type of property, such as an apartment, residential hotel, business, or shared area
 - What you saw, where it is, and how long it has been happening
 - Your contact information if you want an inspector to contact you with questions
 
@@ -6946,7 +6946,7 @@ You can make an HHVC report through 311. Having these details ready helps 311 se
 
 **Title:**
 
-Pests HHVC can inspect
+Pests we can inspect
 
 **Text:**
 
@@ -6968,7 +6968,7 @@ Pests HHVC can inspect
 
 **Title:**
 
-Sanitation and moisture problems HHVC can inspect
+Sanitation and moisture problems we can inspect
 
 **Text:**
 
@@ -6988,11 +6988,11 @@ Sanitation and moisture problems HHVC can inspect
 
 **Title:**
 
-Other conditions HHVC can inspect
+Other conditions we can inspect
 
 **Text:**
 
-- Shared kitchens, bathrooms, and garbage areas in single room occupancy (SRO) hotels, tourist hotels, and shelters such as transitional homes, drop-in centers, and drug treatment centers
+- Shared kitchens, bathrooms, and garbage areas in residential hotels, tourist hotels, and shelters such as transitional homes, drop-in centers, and drug treatment centers
 - Places where pests nest or hide, such as burrows, nesting materials, or wildlife dens, when they create a health hazard
 - Other conditions the Director of Health decides are a threat to public health or safety
 
@@ -7022,14 +7022,14 @@ If your problem is not listed
 
 **Text:**
 
-- Some housing problems are handled by other City programs. For example, structural water intrusion, leaks, and major heating or utility failures go to the [Department of Building Inspection (DBI)](https://www.sf.gov/report-residential-building-concern). DBI handles these under the San Francisco Housing Code (2025).
+- Some housing problems are handled by other City programs. For example, structural water intrusion, leaks, and major heating or utility failures go to the [Department of Building Inspection](https://www.sf.gov/report-residential-building-concern). Building Inspection handles these under the San Francisco Housing Code (2025).
 - A fire hazard or a blocked exit goes to the Fire Department.
 - For lead, pesticides, water quality, food sanitation, or business hygiene, use the [Citywide health nuisance and hazards reporting service](https://www.sf.gov/report-health-nuisance-or-hazards).
-- If you are not sure whether HHVC can review your problem, it is still okay to report it. HHVC will look at it and decide whether it is a housing or pest health concern it handles.
+- If you are not sure whether we can review your problem, it is still okay to report it. We will look at it and decide whether it is a housing or pest health concern we handle.
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "Department of Building Inspection (DBI)" → External link
+- "Department of Building Inspection" → External link
 - "Citywide health nuisance and hazards reporting service" → External link
 
 ### Information section — \`information_section\` [TYPE] — page not approved
@@ -7043,7 +7043,7 @@ When more than one office is involved
 A building can have problems belonging to two offices at once. Report each one to the office that handles it rather than waiting for one report to cover both.
 
 - Reporting to one office does not open a case with another.
-- An HHVC inspection covers the conditions in Article 11, not everything wrong with a building.
+- Our inspection covers the conditions in Article 11, not everything wrong with a building.
 - [What happens after you report a housing or pest problem](afterReport)
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
@@ -7071,7 +7071,7 @@ sf.gov/learn-what-hhvc-can-inspect
 
 **Title tag (\`seo_title\`):**
 
-Learn what HHVC can inspect | SF.gov
+Learn what housing health problems we inspect | SF.gov
 
 **Meta description (\`search_description\`):**
 
@@ -7128,11 +7128,11 @@ A leak with no sewage
 
 **Block 2 — Text:**
 
-A leaking pipe with no sewage goes to the Department of Building Inspection. [Report a building concern to DBI](https://www.sf.gov/report-residential-building-concern)
+A leaking pipe with no sewage goes to the Department of Building Inspection. [Report a building concern to the Department of Building Inspection](https://www.sf.gov/report-residential-building-concern)
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "Report a building concern to DBI" → External link
+- "Report a building concern to the Department of Building Inspection" → External link
 
 ### What to Do — \`what_to_do\` [TYPE] — page not approved
 
@@ -7234,7 +7234,7 @@ _Address is a snippet chooser referencing a stored Address record, not inline fi
 
 **Phone number:**
 
-TDD/TTY 711 if you are deaf, hard of hearing, or have a speech disability
+Dial 711 for relay service if you are deaf, hard of hearing, or have a speech disability
 
 ### Partner agencies — \`partner_agencies\` [CHOOSE] — page not approved
 
@@ -7669,7 +7669,7 @@ Prepare your unit
 
 - Read your Notice of Violation to see which corrective actions are listed for your unit or a shared area.
 - Clear the area that needs treatment or repair so the work can be completed.
-- Follow any preparation instructions from your property owner, manager, or Healthy Housing and Vector Control (HHVC).
+- Follow any preparation instructions from your property owner, manager, or Healthy Housing and Vector Control.
 - Allow properly noticed access to your unit for scheduled treatment, repair work, or a follow-up inspection.
 
 ### Information section — \`information_section\` [TYPE] — page not approved
@@ -7850,12 +7850,12 @@ Where to get tenant help
 
 **Text:**
 
-- [SF Rent Board](https://www.sf.gov/departments--rent-board) — Get information about tenant rights, landlord rules, and rent-related questions.
+- [Rent Board](https://www.sf.gov/departments--rent-board) — Get information about tenant rights, landlord rules, and rent-related questions.
 - [Get tenant help](https://www.sf.gov/topics--housing) — Use tenant support resources if you are worried about retaliation or eviction.
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "SF Rent Board" → External link
+- "Rent Board" → External link
 - "Get tenant help" → External link
 
 ### Topics — \`topics\` [TYPE] — page not approved

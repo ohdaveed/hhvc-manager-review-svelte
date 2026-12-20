@@ -30,7 +30,7 @@ export const article11Compliance = {
 			kind: 'body',
 			paragraphs: [
 				'When a tenant reports a pest or housing health problem, owners and managers must start investigating within 72 hours.',
-				'If Environmental Health finds a violation, they issue a notice of violation (NOV). It lists what you must correct and the deadline to do it.'
+				'If Environmental Health finds a violation, they issue a notice of violation. It lists what you must correct and the deadline to do it.'
 			],
 			bullets: [
 				'[Correct a violation and close your case](stepCorrectViolation)',
@@ -42,8 +42,8 @@ export const article11Compliance = {
 			karl: 'Maps to the "If you need more time or miss a deadline" Title and text block: Title = this heading, Text = the paragraphs below. Moved on 2026-11-26 from "What happens after you report" (its Extensions bullet and "If a deadline is missed" section), which is written for the person who reported; what an owner must act on belongs here. Reinspection rates ($256/hour inspector, $234/hour technician) verified against the SFDPH Environmental Health Branch Fee Schedule, "Rates effective 7/1/26-6/30/27" (docs/source/hhvc-policy/2026-07-06-dph-ehb-fee-schedule-fy26-27.md). FLAG: the Director\'s Hearing / attorneys\' fees enforcement chain carries an Unverified pill (source-of-truth audit 2026-07-06) and needs legal confirmation.',
 			kind: 'body',
 			paragraphs: [
-				'Contact the inspector named on your notice before the deadline if you need more time. Healthy Housing and Vector Control (HHVC) may give you an extension.',
-				'If you miss the deadline, HHVC may charge reinspection fees. These are $256/hour for inspectors and $234/hour for technicians.',
+				'Contact the inspector named on your notice before the deadline if you need more time. Healthy Housing and Vector Control may give you an extension.',
+				'If you miss the deadline, we may charge reinspection fees. These are $256/hour for inspectors and $234/hour for technicians.',
 				'Invoices must be paid within 30 days. Unpaid bills get a $10 or $30 late penalty, and interest accrues at 1.5% per month.',
 				{
 					text: "Persistent violations can result in citations, civil liabilities, or a Director's Hearing to recover attorneys' fees and administrative abatement costs.",
@@ -62,12 +62,12 @@ export const article11Compliance = {
 			karl: 'Maps to the "Respond to pest reports" Title and text block: Title = this heading, Text = the intro paragraph plus the bulleted list below. Condensed from the owner-responsibility and PCO-requirement content in `article11Guide` (Director\'s Rules §V.2 and related citations) — not a full restatement; links out to the complete table. The vermin-log bullet and the 72-hour bullet above it are the two halves of ONE Director\'s Rules sentence (Residential Building Owner/Operator Guidelines for Vector Control, item 2) — the pest list is quoted from it verbatim, so do not trim it to a shorter set. It is deliberately separate from the 2-year records bullet that follows: that one is retention of complaints/inspections/treatments for DPH, this one is a running log handed to the PCO. The vermin-log bullet links two documents directly (2026-12-12), not the live resource collection it used to: that collection is to be retired and redirected to the Topic, which carries neither. Both are Document links (Choose a document) in Karl: pick each with the Document icon in the rich text toolbar rather than typing the file URL, which changes when the document is replaced (Help Center › Body, Main body, Text and title › Document). The transcript lists them as External links by URL. 23130 is the four-language Tenant Complaint Report Form the bed bug Director\'s Rules require owners to give tenants; it still prints the old 1390 Market St address and 415-252-3805/3930 numbers, so ask HHVC for an updated file before publishing. 23133 is a bed bug log laid out for hotels (Hotel DBA, room #), so the bullet offers it for bed bugs only; no general vermin log template exists. Split on 2026-11-26 into this section (reports, treatment, notice) and "Keep records and stay in compliance", from one 7-item list: SF.gov keeps a bulleted list to 3 to 5 items. The fieldKey keeps this section\'s original ids.',
 			kind: 'body',
 			paragraphs: [
-				"These requirements come from Article 11 and the San Francisco Department of Public Health (SFDPH) Director's Rules and Regulations."
+				"These requirements come from Article 11 and the San Francisco Department of Public Health Director's Rules and Regulations."
 			],
 			bullets: [
 				'Investigate tenant pest reports within 72 hours of receiving them.',
 				"Keep a written log of every report or sign of vermin: rodents, fleas, flies, bedbugs, spiders, cockroaches, wasps, and mosquitoes. Give it to your pest control operator. Give tenants the City's [tenant complaint form (PDF, 161 KB)](https://api.sf.gov/documents/23130/BBComplaintReportForm_g120G9V.pdf). For bed bugs, use its [complaint response log (PDF, 93 KB)](https://api.sf.gov/documents/23133/BBComplaintResponseLog_Y07dW86.pdf).",
-				'Hire only licensed pest control operators (PCOs) to apply pesticides or trap rats. Never use unlicensed staff or over-the-counter treatments for significant infestations.',
+				'Hire only licensed pest control companies to apply pesticides or trap rats. Never use unlicensed staff or over-the-counter treatments for significant infestations.',
 				'Give tenants written notice before pesticide application, including the product name, date, and safety information.'
 			]
 		},
@@ -98,10 +98,10 @@ export const article11Compliance = {
 			heading: 'Legal authority',
 			karl: 'Maps to the "Legal authority" Title and text block: Title = this heading, Text = the intro paragraph plus the bulleted list below, mirroring the citation pattern and municode URL already used in `health-code-article-11.js`\'s "Enforcement" section and Spotlight button.',
 			kind: 'body',
-			paragraphs: ['Article 11 defines these requirements and how HHVC enforces them.'],
+			paragraphs: ['Article 11 defines these requirements and how we enforce them.'],
 			bullets: [
 				'**Sec. 581:** Defines the public health nuisances covered by this article, including pest, garbage, mold, and rodent conditions.',
-				'**Sec. 596:** Sets the complaint, inspection, and Notice of Violation (NOV) process.',
+				'**Sec. 596:** Sets the complaint, inspection, and notice of violation process.',
 				'**Sec. 600:** Authorizes criminal, civil, and administrative penalties of up to $1,000 per violation per day.',
 				'[View Health Code Article 11 on municode](https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_health/0-0-0-1890)',
 				'[See the full section-by-section mapping](article11Guide)'

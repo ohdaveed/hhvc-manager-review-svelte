@@ -19,8 +19,8 @@ export const ipmEducation = {
 			kind: 'body',
 			component: 'spotlight',
 			paragraphs: [
-				'Healthy Housing and Vector Control offers free integrated pest management (IPM) education sessions in San Francisco. They are for tenants, resident groups, and community organizations.',
-				'IPM is a prevention-first approach. Instead of relying on heavy pesticide use, it focuses on sealing entry points and removing food and water sources. It also catches problems early.',
+				'Healthy Housing and Vector Control offers free integrated pest management education sessions in San Francisco. They are for tenants, resident groups, and community organizations.',
+				'This approach prevents pests first. Instead of relying on heavy pesticide use, it focuses on sealing entry points and removing food and water sources. It also catches problems early.',
 				'This is a free City service for eligible tenant groups, resident councils, and community organizations within San Francisco.'
 			]
 		},
@@ -88,7 +88,8 @@ export const ipmEducation = {
 			]
 		},
 		{
-			heading: 'Grounded in San Francisco health code and UC IPM guidance',
+			heading: 'Built on San Francisco and University of California guidance',
+			fieldKey: 'grounded-in-san-francisco-health-code-and-uc-ipm-guidance',
 			karl: 'Maps to a third Additional content → Accordion section block: Title = this heading, Accordion sidebar = the two paragraphs below (the Link tool carries the internal link), each bullet becomes one Accordion item. The second paragraph ("See Integrated pest management for property owners and managers…") was a callout until 2026-12-13; Accordion section has no callout field, so it moved to the end of the sidebar with its words unchanged. Renders as a collapsible accordion.',
 			kind: 'body',
 			component: 'supporting',
@@ -97,7 +98,7 @@ export const ipmEducation = {
 				'See [Integrated pest management for property owners and managers](ownerGuidance) for the compliance-focused version of this guidance.'
 			],
 			bullets: [
-				'University of California Statewide IPM Program (UC IPM) prevention practices',
+				'University of California pest prevention practices',
 				'Article 11 tenant protections against unsafe or unsanitary conditions',
 				'When a property owner is responsible for fixing a pest problem'
 			]
@@ -109,7 +110,7 @@ export const ipmEducation = {
 			component: 'spotlight',
 			paragraphs: [
 				{
-					text: 'Contact 311 to request a free IPM education session for your tenant group, resident council, or community organization. Tell them your group type, size, preferred dates, and meeting location.',
+					text: 'Contact 311 to request a free pest prevention session for your tenant group, resident council, or community organization. Tell them your group type, size, preferred dates, and meeting location.',
 					unverified: true,
 					unverifiedReason:
 						'SME placeholder — intake channel is illustrative example content for mockup review. Unlike the mosquito education workshop, this program has no dedicated online request form in this mockup; confirm the actual intake process (311, a direct program line, email, or a future dedicated form) with HHVC before publication.'
@@ -143,7 +144,7 @@ export const ipmEducation = {
 			]
 		}
 	],
-	seoTitle: 'Free IPM education workshop for residents | SF.gov',
+	seoTitle: 'Free pest prevention workshop for residents | SF.gov',
 	metaDescription:
 		'Request a free class on safer pest control for tenant groups and community organizations in San Francisco.'
 };

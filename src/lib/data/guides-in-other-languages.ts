@@ -47,7 +47,7 @@ export const languageGuides = {
 				},
 				{
 					title: 'Bed bug guide for hotel managers in Chinese (PDF)',
-					text: 'For residential hotel (SRO) managers. How to prevent and control bed bugs.',
+					text: 'For residential hotel managers. How to prevent and control bed bugs.',
 					url: 'https://www.sf.gov/sites/default/files/2024-02/ManagersGuideChinese.pdf'
 				},
 				{
@@ -70,7 +70,7 @@ export const languageGuides = {
 				},
 				{
 					title: 'Bed bug guide for hotel managers in Gujarati (PDF)',
-					text: 'For residential hotel (SRO) managers. How to prevent and control bed bugs.',
+					text: 'For residential hotel managers. How to prevent and control bed bugs.',
 					url: 'https://www.sf.gov/sites/default/files/2024-02/ManagersGuideGujarati.pdf'
 				},
 				{
@@ -103,7 +103,7 @@ export const languageGuides = {
 				},
 				{
 					title: 'Bed bug guide for hotel managers in Hindi (PDF)',
-					text: 'For residential hotel (SRO) managers. How to prevent and control bed bugs.',
+					text: 'For residential hotel managers. How to prevent and control bed bugs.',
 					url: 'https://www.sf.gov/sites/default/files/2024-02/ManagersGuideHindi.pdf'
 				},
 				{

@@ -39,7 +39,7 @@ export const reduceMoisture = {
 			paragraphs: [
 				'Tiny mold spores are in every home. They only grow into visible mold when a surface stays wet. Stop the water, and you stop the mold.',
 				'Mold can trigger asthma and allergies, especially in children and people with breathing problems. Mold can start to grow in just a couple of days, so act quickly.',
-				'The U.S. Environmental Protection Agency (EPA) lists [other asthma triggers at home](https://www.epa.gov/asthma/asthma-triggers-gain-control), such as dust mites and smoke.'
+				'The U.S. Environmental Protection Agency lists [other asthma triggers at home](https://www.epa.gov/asthma/asthma-triggers-gain-control), such as dust mites and smoke.'
 			]
 		},
 		{
@@ -132,8 +132,8 @@ export const reduceMoisture = {
 			],
 			bullets: [
 				'[Video: Keep mold out of your home](https://www.youtube.com/watch?v=7A56JwN4cao). In this 2-minute video from the San Francisco Department of Public Health, a parent shows how airing out rooms and fixing leaks stops mold.',
-				'[CDC: Mold](https://www.cdc.gov/mold-health/about/index.html). How mold affects health.',
-				'[EPA: A brief guide to mold, moisture, and your home](https://www.epa.gov/mold/brief-guide-mold-moisture-and-your-home)',
+				'[Centers for Disease Control and Prevention: Mold](https://www.cdc.gov/mold-health/about/index.html). How mold affects health.',
+				'[Environmental Protection Agency: A brief guide to mold, moisture, and your home](https://www.epa.gov/mold/brief-guide-mold-moisture-and-your-home)',
 				'[University of California: Cockroaches](https://ipm.ucanr.edu/home-and-landscape/cockroaches/). Leaks and damp areas give cockroaches water.',
 				'[University of California: Moth or drain flies](https://ipm.ucanr.edu/home-and-landscape/moth-or-drain-flies/). Small flies that breed in wet, slimy drains.'
 			]

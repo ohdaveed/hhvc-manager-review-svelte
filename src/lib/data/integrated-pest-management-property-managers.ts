@@ -38,13 +38,13 @@ export const ownerGuidance = {
 			}
 		},
 		{
-			heading: 'Use IPM to prevent pests',
+			heading: 'Use integrated pest management to prevent pests',
 			fieldKey: 'primary-source-uc-ipm-guide-for-property-managers',
 			karl: 'Maps to a Title and text block: Title = this heading, Text = the two paragraphs below. On 2026-11-26 (page review) the one-paragraph "Use IPM to prevent pests" section merged in here as the first paragraph, and the callout that described the sections below left: its one rule (follow San Francisco rules where UC IPM differs) is now the last sentence. The fieldKey keeps the ids of "Use the UC IPM guide for property managers". On 2026-12-13 (consistency audit) its three external-link cards, which had no Karl home (no Information block holds a card with an external URL), moved word for word into "Learn more about integrated pest management" as inline links.',
 			kind: 'placement',
 			paragraphs: [
-				'Integrated pest management (IPM) prevents pests first. It uses inspection, maintenance, sanitation, sealing entry points, monitoring, and targeted treatment, and limits heavy pesticide use.',
-				'Healthy Housing and Vector Control (HHVC) recommends the University of California IPM program (UC IPM) guide for multi-unit housing. It has policies, checklists, monitoring forms, and resident handouts. Where it differs from the San Francisco Health Code or SFDPH Director’s Rules, follow the San Francisco rules.'
+				'Integrated pest management prevents pests first. It uses inspection, maintenance, sanitation, sealing entry points, monitoring, and targeted treatment, and limits heavy pesticide use.',
+				'Healthy Housing and Vector Control recommends the University of California pest guide for multi-unit housing. It has rules, checklists, forms, and handouts for residents. Where it differs from San Francisco rules, follow the San Francisco rules.'
 			]
 		},
 		{
@@ -104,7 +104,7 @@ export const ownerGuidance = {
 			karl: 'Maps to a Title and text block: Title = this heading, Text = the paragraphs plus the bulleted list below. The two resource links were the first two bullets until 2026-11-26; they are a paragraph now, as in "2. Set policies, plans, and lease expectations", leaving a list of 5.',
 			kind: 'placement',
 			paragraphs: [
-				'Prevent pest problems by fixing the conditions that let pests enter, hide, feed, or breed. Maintenance, landscape management, and sanitation are core parts of IPM.',
+				'Prevent pest problems by fixing the conditions that let pests enter, hide, feed, or breed. Maintenance, landscape management, and sanitation are core parts of integrated pest management.',
 				'[University of California: Pest prevention](https://ipm.ucanr.edu/home-and-landscape/guide-for-property-managers/pest-prevention/) and [SF Environment: Pest Prevention by Design](https://sfenvironment.org/download/pest-prevention-by-design-guidelines)'
 			],
 			bullets: [
@@ -186,7 +186,7 @@ export const ownerGuidance = {
 			]
 		}
 	],
-	seoTitle: 'IPM for property owners and managers | SF.gov',
+	seoTitle: 'Pest management for property owners and managers | SF.gov',
 	metaDescription:
-		'IPM for SF property owners and managers. UC ANR templates for prevention, monitoring, and resident outreach.'
+		'Pest management for San Francisco property owners: templates for prevention, monitoring, and residents.'
 };

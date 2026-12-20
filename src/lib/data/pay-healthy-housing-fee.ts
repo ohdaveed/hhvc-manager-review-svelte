@@ -46,7 +46,7 @@ export const payFee = {
 						'If you rent fewer than 3 units, complete, sign, and return the certification on your invoice.',
 						'Vacant units and units occupied by relatives still count as rental units.',
 						{
-							text: 'Condominium, commercial, and tenancy-in-common (TIC) buildings do not pay this fee. Mark your building type on the invoice and send proof, such as a condominium grand deed, business permits, or a TIC agreement.',
+							text: 'Condominium, commercial, and tenancy-in-common buildings do not pay this fee. Mark your building type on the invoice and send proof, such as a condominium grand deed, business permits, or a tenancy-in-common agreement.',
 							unverified: true,
 							unverifiedReason:
 								'Proof examples from the live sf.gov fee page (read 2026-12-20), which also accepts a Public Works condo conversion document, Assessor-Recorder records, a TIC property tax bill, or the Assessor notice for TIC units. Confirm the list with HHVC.'
