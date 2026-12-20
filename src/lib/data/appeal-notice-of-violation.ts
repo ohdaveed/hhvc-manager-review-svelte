@@ -9,7 +9,7 @@ export const appealNotice = {
 	// details are on the notice; these are HHVC's published lines.
 	contact: {
 		phone: ['311 (call or text)', '415-252-3800'],
-		email: ['healthyhousing@sf.gov'],
+		email: ['healthyhousing@sfdph.org'],
 		other: ['Environmental Health — Healthy Housing and Vector Control']
 	},
 	reading: 'Grade 7',

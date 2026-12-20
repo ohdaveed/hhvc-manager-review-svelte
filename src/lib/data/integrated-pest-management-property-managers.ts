@@ -152,7 +152,7 @@ export const ownerGuidance = {
 			kind: 'body',
 			paragraphs: [
 				'Call or text 311.',
-				'Call Healthy Housing and Vector Control at 415-252-3800, or email healthyhousing@sf.gov.'
+				'Call Healthy Housing and Vector Control at 415-252-3800, or email healthyhousing@sfdph.org.'
 			]
 		},
 		{
