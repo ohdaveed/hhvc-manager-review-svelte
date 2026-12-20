@@ -62,7 +62,8 @@ export const garbageReport = {
 						'Poison oak is a noxious plant. When it is reported on private property, we require the property owner to remove it. If you see poison oak on public property, report it to Public Works.'
 					],
 					button: 'Report through 311',
-					buttonUrl: 'https://sanfrancisco.form.us.empro.verintcloudservices.com/form/auto/cs_residential_building',
+					buttonUrl:
+						'https://sanfrancisco.form.us.empro.verintcloudservices.com/form/auto/cs_residential_building',
 					karl: 'what_to_do -> Section. Section title: "Start your report". Section specifics: Text block (these two paragraphs; the poison oak one was added on 2026-11-26 from HHVC: owners must remove reported poison oak, and Public Works takes it on public property) + Button link block ("Report through 311", URL: the 311 residential building online form, https://sanfrancisco.form.us.empro.verintcloudservices.com/form/auto/cs_residential_building, set by David on 2026-12-20; until then it went to the 311 online services page, https://www.sf.gov/topics--311-online-services). The 311 phone lines are not repeated in this step: the Contact us block carries them, and "Other ways to report" is an accordion in Special cases (2026-12-13). The one-line SRO note every report page carried was removed on 2026-11-26 (owner). The Article 11 line was folded in on 2026-11-26 from the retired "What the Health Code requires" custom section (HHVC content standards Ch. 8.7.1-8.7.2), and the who-can-report line was dropped: What happens after you report owns it.'
 				}
 			]

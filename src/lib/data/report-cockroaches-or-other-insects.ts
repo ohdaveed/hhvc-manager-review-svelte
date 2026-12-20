@@ -72,7 +72,8 @@ export const insectsReport = {
 						'If you see cockroaches or other insects in a restaurant, grocery store, or other food business, still report through 311. Our [Food Safety program](https://www.sf.gov/departments--food-safety) inspects places that sell food.'
 					],
 					button: 'Report through 311',
-					buttonUrl: 'https://sanfrancisco.form.us.empro.verintcloudservices.com/form/auto/cs_residential_building',
+					buttonUrl:
+						'https://sanfrancisco.form.us.empro.verintcloudservices.com/form/auto/cs_residential_building',
 					karl: 'what_to_do -> Section. Section title: "Start your report". Section specifics: Text block (these 3 paragraphs: the food-business line, added 2026-12-19 with the Food Safety page checked live that day, comes last; the action with the Article 11 requirement, folded in on 2026-11-26 from the retired "What the Health Code requires" custom section per HHVC content standards Ch. 8.7.1-8.7.2, and the two pages that took over bed bugs and mosquitoes) + Button link block ("Report through 311", URL: the 311 residential building online form, https://sanfrancisco.form.us.empro.verintcloudservices.com/form/auto/cs_residential_building, set by David on 2026-12-20; until then it went to the 311 online services page, https://www.sf.gov/topics--311-online-services). The 311 phone lines are not repeated in this step: the Contact us block carries them, and "Other ways to report" is an accordion in Special cases (2026-12-13). The one-line SRO note every report page carried was removed on 2026-11-26 (owner).'
 				}
 			]
