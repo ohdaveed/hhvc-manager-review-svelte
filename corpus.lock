@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "corpusHash": "f9a5f557b4f7c59b1566fbbc0ad73cfefa4b527e26f0f4e8545b8fe885643fb4",
+  "corpusHash": "fd63b0001b53641910a79ba5316277bf2af2de26107b423619a8a4a26010fbc5",
   "pages": {
     "article-11-compliance-for-property-owners": {
       "contentHash": "bcd99323d60b42b192ce64a438b50de9755c32df9b660ab63d505ea0fc68e71d",
@@ -129,7 +129,7 @@
       }
     },
     "departments--healthy-housing-and-vector-control": {
-      "contentHash": "46543eb3f1ece45a75e3e836d3284a41516bf18514adc402d79c28acdf8716fb",
+      "contentHash": "3707db398fca446e504f5a17515330590938707607e3719f0d797fb6f3c36ead",
       "fieldHashes": {
         "sections.about-healthy-housing-and-vector-control.bullets.0": "e37512c23166c962510967ef585876fec724eec3d3fea21d555aac60ae7667b3",
         "sections.about-healthy-housing-and-vector-control.heading": "b3a0da0297589220c360c0576541a7e4a1134dcf8060626c73f7264df3778cda",
@@ -142,7 +142,7 @@
         "sections.other-city-housing-services.heading": "1a4479c2b149470bbfedf0494f0367af286097b0e6a0becc29acb4b8c3deeb34",
         "sections.public-records.bullets.0": "28b1531e3eec2916afa43dbf1105993e7b2a8a44fe53243ed62d5b7ff3ff2da8",
         "sections.public-records.heading": "eedfd56ac16a3b91b64b2752569440bd9389bc5166b7b7d547c4d4c8d11bbb0a",
-        "summary": "0a4545000de29af4f90ced55dd706bca68bb39b905ab5ab78c018ad279f66ec1",
+        "summary": "19ed675a1bbc57dad851f9a26d6354e14c1a20a7bcb43f854b383586e46e7a60",
         "title": "8a2847f0ee854052d30378a2ef091f979c9737bbd8219086a1e04dc0abd84f9f"
       }
     },
