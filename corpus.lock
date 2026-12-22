@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "corpusHash": "c432e8eb99fc55bee63e85dd7f54dcffa93f2947cd1edc4ad5113573f51e8f2f",
+  "corpusHash": "ff61147413e5f4bc2db758c38bf1dcaa1f654511b881fb6f04696f713e5e1724",
   "pages": {
     "article-11-compliance-for-property-owners": {
       "contentHash": "f5a32e7b90b8d70fe5b150a2b424ad1e47704eadb988278a40609e4efb1562a3",
@@ -129,12 +129,12 @@
       }
     },
     "departments--healthy-housing-and-vector-control": {
-      "contentHash": "e3e1e6cb44e1f2a8c3631932624c3625105e7c39eac99563e6cdd8bb7244054b",
+      "contentHash": "803b20654fa082c961158789447f7dd1ae39fbb6b99907849f740308cb99eadc",
       "fieldHashes": {
         "sections.about-healthy-housing-and-vector-control.bullets.0": "e37512c23166c962510967ef585876fec724eec3d3fea21d555aac60ae7667b3",
         "sections.about-healthy-housing-and-vector-control.heading": "b3a0da0297589220c360c0576541a7e4a1134dcf8060626c73f7264df3778cda",
         "sections.about-healthy-housing-and-vector-control.paragraphs.0": "0359ae9f299a92e88c5fd189176c9b0b37d655eb4abb46e05bfd1d03458dd3b9",
-        "sections.about-healthy-housing-and-vector-control.paragraphs.1": "5c7d9456417564686291bd0624b1b9b0d55e6c3a7447f8322152b7d862116c87",
+        "sections.about-healthy-housing-and-vector-control.paragraphs.1": "5660d340fed0aec29b1a82ea418f8d850f9fe2d04b385312e6a7c7472cff19ff",
         "sections.get-help-with-pests-mold-or-trash.heading": "0b6b87c3f7a456736035d688dca0d81564e54ab2a3850487f7b6fcea0c3cde01",
         "sections.if-you-own-or-manage-a-building.heading": "8108b33754cd36b8113570b4b6912aca645e19c4cfbc23dba1c75493a75336e8",
         "sections.if-you-rent.heading": "17ef362e8db7b8143bb4d9ce689d842ebf5786324a1d228b15ddf68d6e6e492f",
@@ -218,7 +218,7 @@
       }
     },
     "find-residential-hotel-and-shelter-records": {
-      "contentHash": "ac315175935b20d5b023759e24024ea1e2c1532f8964311950ffeaaf94d70f94",
+      "contentHash": "14c60479c393a8fb293cb1613187800a7e6d30dff173465a2c493c527b8c8855",
       "fieldHashes": {
         "primaryAgency": "8a2847f0ee854052d30378a2ef091f979c9737bbd8219086a1e04dc0abd84f9f",
         "sections.open-the-lookup-tool.heading": "f47f1edc44ed92664871471b0cf8f463813788468c23680c12f52a36c2827e26",
@@ -577,7 +577,7 @@
       }
     },
     "make-public-records-request-environmental-health": {
-      "contentHash": "a943ee9608ad16d7a16f13c30f2fa313c091da792edc41fa9bde1daf3a2ac4de",
+      "contentHash": "be128c2eb2e59e36f2ff8ae55f562ab81d6707509fb124ed8b5860b8d4cde9ea",
       "fieldHashes": {
         "primaryAgency": "8a2847f0ee854052d30378a2ef091f979c9737bbd8219086a1e04dc0abd84f9f",
         "sections.related-pages.heading": "a3aae40a974e7f32803330a6f1d580ad7223dbb71dbf6b5c50bd5ed71cd2efbe",
@@ -675,12 +675,12 @@
       }
     },
     "property-owner-responsibilities-hhvc": {
-      "contentHash": "30a6dae3d1ff279dd6a94bf787294fff83027d7d525f1ac2070a77ba8d787be0",
+      "contentHash": "718eb204d97df3d56ca8d86c7e1b0be8ea78e74ed4a443d644500f41d99c191f",
       "fieldHashes": {
         "sections.about-this-collection.heading": "4d07da7c322136cd91b01bf97e8ad975d8d8abdc6620e8bc46e7a1ba5c6d48e3",
         "sections.about-this-collection.paragraphs.0": "a58faf8cff678feeae67236a3de0b9035e5e0303a160d0384e1e032d1a280fb9",
         "sections.about-this-collection.paragraphs.1~2": "2510945e341ee81b11a1df8dfbf4dd952cf87609e6504cbcd5e513b00a9b276b",
-        "sections.about-this-collection.paragraphs.1": "bf83944bf43b70a3a663e99c91188ce509fda4650240c5979cc0bb009171e0e9",
+        "sections.about-this-collection.paragraphs.2": "8f987d1290042317d5c9d4a78cb9cfb626caec77c50cbb2f048ef19306a29c08",
         "sections.fee-schedule.heading": "3be0cc21b870545db27d2e81ce9039865bd230a6d86068be1026eb51db24938f",
         "sections.owner-obligations.heading": "8a64f1fb799563a4edd68ac78007b812b0ed6ed3e0832abefd4ddeecbfda8889",
         "sections.related-pages.heading": "a3aae40a974e7f32803330a6f1d580ad7223dbb71dbf6b5c50bd5ed71cd2efbe",
@@ -986,7 +986,7 @@
       }
     },
     "tenant-steps-after-notice-of-violation": {
-      "contentHash": "f866e00c9417eb0b713d7dc407f062b360e380eaa0b4cf870913a06404bc443b",
+      "contentHash": "2ecae01dc4d380a0587fd48289fa26140bca512a81ad536530e64b89b2f69dee",
       "fieldHashes": {
         "primaryAgency": "8a2847f0ee854052d30378a2ef091f979c9737bbd8219086a1e04dc0abd84f9f",
         "sections.if-nothing-happens-by-the-deadline.bullets.0": "75c8db5c704c29866cccd3477c90b00167b2d8933b0a74229846909433680ae8",
@@ -999,7 +999,7 @@
         "sections.know-your-rights-during-this-process.paragraphs.1": "5cc20b33f7ea3df279556af0cfe1b29d7816c65449c98b85279a460c9cf84bd1",
         "sections.prepare-your-unit.bullets.0": "33df65173b8d39bff535cf99533ad03cc36fd2ce84a970829c8ba0188b27b0f4",
         "sections.prepare-your-unit.bullets.1": "9272fcb90a0b78890e7f163943f03a60dbdfab78e05713176828345259c1b085",
-        "sections.prepare-your-unit.bullets.2": "4a15b31cb13a9e81cb4e6f4496e35cc911fc313b0d86a27030ef376eaa74e3cb",
+        "sections.prepare-your-unit.bullets.2": "a551f8f576609debef8832e53c70eccc7ba7d9604ec24dd8118991bb9b753423",
         "sections.prepare-your-unit.bullets.3": "e4394c8ecff9782c80ab5bdc907358019fd8562c719de70ba4e3fa3495cc341e",
         "sections.prepare-your-unit.heading": "bf18920b74c4b37fd48aad5a10cd38f2356b4911e51cac08c012e0ca1b394c96",
         "sections.related-pages.heading": "a3aae40a974e7f32803330a6f1d580ad7223dbb71dbf6b5c50bd5ed71cd2efbe",

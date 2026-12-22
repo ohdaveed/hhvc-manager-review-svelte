@@ -16,7 +16,7 @@ export const ownerHub = {
 			paragraphs: [
 				"If you own or manage a building, you must keep it free of pests, vectors, garbage, and other housing health nuisances. Article 11 covers these. The Director's Rules and the Article 11 Interpretation Guide set out what you must do.",
 				'Respond quickly to pest reports, document actions, and use qualified professionals when needed. Keep garbage areas clean and prevent conditions that support pests.',
-				'Use these pages to meet program requirements, respond to enforcement, and prevent problems before they spread.'
+				'These pages show you what you must do, what fees apply, and how to respond to a violation. They also help you prevent problems before they spread.'
 			]
 		},
 		{
