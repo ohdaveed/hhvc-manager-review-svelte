@@ -1796,7 +1796,7 @@ _U6 — supply the parent Agency page by hand. HHVC has its own Agency page as o
 
 **Description:**
 
-Visit, mail, or call the Healthy Housing and Vector Control team.
+Drop off paperwork, or get help reaching Healthy Housing and Vector Control.
 
 ### Body — \`body\` [TYPE] — page not approved
 
@@ -1835,12 +1835,16 @@ Address and hours
 
 **Text:**
 
-PLACEHOLDER: the street address, floor, and public counter hours are not confirmed. Supply them before this page is published. Do not publish the page with this paragraph in it.
+Environmental Health staff run this counter.
 
-- PLACEHOLDER: street address and floor
-- PLACEHOLDER: public counter hours, and whether an appointment is needed
+- **Visit:** Permit Center, 49 South Van Ness Ave, 2nd floor, San Francisco, CA 94103
+- **Hours:** [See Permit Center hours](https://www.sf.gov/location--san-francisco-permit-center)
 - **Mail to:** Department of Public Health, 49 South Van Ness Ave, Suite 600, San Francisco, CA 94103
 - PLACEHOLDER: accessible entrance and nearest transit
+
+**Links in this text — recreate each with the Link tool, do not paste them:**
+
+- "See Permit Center hours" → External link
 
 ### Body — \`body\` [CHOOSE] — page not approved
 
@@ -1865,11 +1869,14 @@ Who this information is for
 
 **Text:**
 
-Most Healthy Housing services do not need a visit. Report a problem through 311, and look up records online. Come here when something has to be handed over or posted.
+Most Healthy Housing services do not need a visit. Report a problem through 311, and look up records online.
 
-- Sending a document that cannot be filed online
-- Delivering proof that a violation was corrected
-- Speaking to staff in person
+We count your paperwork as received the day you drop it off. Write the property address and your case number on everything.
+
+- Drop off paperwork, such as proof that you corrected a violation.
+- Ask staff to contact Healthy Housing and Vector Control for you.
+- Do not bring samples. The counter cannot take them.
+- To meet with an inspector, call 415-252-3800 first.
 
 ### Services — \`services\` [CHOOSE] — page not approved
 
@@ -1930,7 +1937,7 @@ Environmental Health office | SF.gov
 
 **Meta description (\`search_description\`):**
 
-Visit, mail, or call the Healthy Housing and Vector Control team.
+Drop off paperwork, or get help reaching Healthy Housing and Vector Control.
 "
 `;
 
@@ -7380,6 +7387,9 @@ Photos, receipts, and pest treatment reports are what show the conditions were c
 
 - Keep records for every cited condition, not just the largest one.
 - Confirm every condition listed on the notice has been addressed, not only the ones that were easiest to fix.
+- You can drop off copies of your proof at the Environmental Health counter, 49 South Van Ness Ave, 2nd floor. We count it as received that day.
+- Dropping off proof does not close your case. The case closes when a follow-up inspection shows the conditions were corrected.
+- [Environmental Health office](ehOffice)
 
 **Step 6 — Title:**
 
@@ -7415,6 +7425,7 @@ Follow the instructions and deadlines in any later notice you receive.
 - "What to expect when your building is treated for pests" → Internal link → “What to expect when your building is treated for pests”
 - "What tenants need to do after a Notice of Violation" → Internal link → “What tenants need to do after a Notice of Violation”
 - "Tenant rights when reporting housing conditions" → Internal link → “Tenant rights when reporting housing conditions”
+- "Environmental Health office" → Internal link → “Environmental Health office”
 - "Question a Notice of Violation" → Internal link → “Question a Notice of Violation”
 - "Pay a Healthy Housing citation" → Internal link → “Pay a Healthy Housing citation”
 - "What happens after you report a housing or pest problem" → Internal link → “What happens after you report a housing or pest problem”
