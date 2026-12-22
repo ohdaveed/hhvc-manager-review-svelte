@@ -90,12 +90,12 @@ export const ipmEducation = {
 		{
 			heading: 'Built on San Francisco and University of California guidance',
 			fieldKey: 'grounded-in-san-francisco-health-code-and-uc-ipm-guidance',
-			karl: 'Maps to a third Additional content → Accordion section block: Title = this heading, Accordion sidebar = the two paragraphs below (the Link tool carries the internal link), each bullet becomes one Accordion item. The second paragraph ("See Integrated pest management for property owners and managers…") was a callout until 2026-12-13; Accordion section has no callout field, so it moved to the end of the sidebar with its words unchanged. Renders as a collapsible accordion.',
+			karl: 'Maps to a third Additional content → Accordion section block: Title = this heading, Accordion sidebar = the two paragraphs below (the Link tool carries the internal link), each bullet becomes one Accordion item. The second paragraph (the link to "Integrated pest management for property owners and managers") was a callout until 2026-12-13; Accordion section has no callout field, so it moved to the end of the sidebar. Renders as a collapsible accordion.',
 			kind: 'body',
 			component: 'supporting',
 			paragraphs: [
 				'Session content follows the same integrated pest management guidance Healthy Housing and Vector Control recommends to property owners and managers. That guidance sits under Article 11 of the San Francisco Health Code.',
-				'See [Integrated pest management for property owners and managers](ownerGuidance) for the compliance-focused version of this guidance.'
+				'If you own or manage property, see [Integrated pest management for property owners and managers](ownerGuidance). It focuses on how to follow the rules.'
 			],
 			bullets: [
 				'University of California pest prevention practices',

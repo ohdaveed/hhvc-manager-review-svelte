@@ -46,7 +46,7 @@ export const article11Compliance = {
 				'If you miss the deadline, we may charge reinspection fees. These are $256/hour for inspectors and $234/hour for technicians.',
 				'Invoices must be paid within 30 days. Unpaid bills get a $10 or $30 late penalty, and interest accrues at 1.5% per month.',
 				{
-					text: "Persistent violations can result in citations, civil liabilities, or a Director's Hearing to recover attorneys' fees and administrative abatement costs.",
+					text: "If violations continue, you could get a citation or face civil liability. There could also be a Director's Hearing to recover attorneys' fees and administrative abatement costs.",
 					unverified: true,
 					unverifiedReason:
 						"No tier-1 corroboration for this enforcement mechanism — the Director's Hearing / attorneys' fees / administrative abatement chain traces only to tier-3 material (source-of-truth audit 2026-07-06 — High). Confirm with HHVC/legal before publication."

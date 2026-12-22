@@ -219,7 +219,7 @@ export const healthyHousingTopic = {
 				{
 					title: 'Watch a video on safer cleaning products',
 					url: 'https://www.youtube.com/watch?v=i6qNpr8mURA',
-					text: 'A 14-minute SF Environment talk on how to choose safer cleaners and use disinfectants safely.'
+					text: 'A 14-minute talk from SF Environment. Learn how to choose safer cleaners and use disinfectants safely.'
 				}
 			]
 		},

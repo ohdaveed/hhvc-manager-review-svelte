@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "corpusHash": "ff61147413e5f4bc2db758c38bf1dcaa1f654511b881fb6f04696f713e5e1724",
+  "corpusHash": "0fd9befe5bba810bb8b8aa65eac403e96ec3a3923218689b8a2d44b3f91cbac0",
   "pages": {
     "article-11-compliance-for-property-owners": {
-      "contentHash": "f5a32e7b90b8d70fe5b150a2b424ad1e47704eadb988278a40609e4efb1562a3",
+      "contentHash": "81f3770c6868047c5d7bde410d9af241004955d6c6336fd3f1943007dbac3997",
       "fieldHashes": {
         "sections.contact-healthy-housing-and-vector-control.heading": "894fd5f4df753dfd3e6a91a16b05555a82f9340ef3a31198ed566d93ed7505c2",
         "sections.contact-healthy-housing-and-vector-control.paragraphs.0": "828a6f144909c96956f4ccc9dfad64ba06b8b178b0cbf5e179c2f8f32f36d8a7",
@@ -22,7 +22,7 @@
         "sections.if-you-need-more-time-or-miss-a-deadline.paragraphs.0": "e9c98232367eb1e84a575f3edd40234ab1758d67e978318a20680619e7244fe7",
         "sections.if-you-need-more-time-or-miss-a-deadline.paragraphs.1": "c9a31d607416150fb1d3438b04e90c0459cc9255ae118eb19a34e576f6991c3f",
         "sections.if-you-need-more-time-or-miss-a-deadline.paragraphs.2": "44c7dab0ffd8af4350b4c0b32a60cee768b174208ba0b0c1181fbe9e188962ab",
-        "sections.if-you-need-more-time-or-miss-a-deadline.paragraphs.3": "fd3a91d5216533a5df28ab9fcbb3a917699051ad1ba45809dc4270c6bd28967b",
+        "sections.if-you-need-more-time-or-miss-a-deadline.paragraphs.3": "40ff7e7a4210578533f4337bedb910ee68617a8d59790abd4442c93cc74a7d7e",
         "sections.keep-records-and-stay-in-compliance.bullets.0": "1bd13073d8730048e747cd74e8c8d1520c06b280e42e107ba4a551c5b687490b",
         "sections.keep-records-and-stay-in-compliance.bullets.1": "6803a53cf21243433361a0aafc172fb6252ff264827a7d7195aaa8d683a0abd8",
         "sections.keep-records-and-stay-in-compliance.bullets.2": "17533238601dcb466d5a57cda2a9e3112f33665ea4d7ee9bd5c9181d8ea40e52",
@@ -147,7 +147,7 @@
       }
     },
     "departments--healthy-housing-and-vector-control--about": {
-      "contentHash": "10196f2bb67c35cccbdb0376dc46a50fb6575dbd9f4674cdae197ac7b3c898f4",
+      "contentHash": "cf2ed82637cb007dbaf9146db7520ee6b77b4048b54b78111e5bf60da62e4722",
       "fieldHashes": {
         "sections.how-the-team-is-organized.bullets.0": "e9db4d36f817f3ba050f4840db47832038679f57873b87a911e6b745ef99d553",
         "sections.how-the-team-is-organized.bullets.1": "d515f44bc7c6e63af71792e719438070f670d746fb92e9fea5015db453fbae2e",
@@ -165,7 +165,7 @@
         "sections.who-we-are.heading": "696ab4d5bfb5383b32834cc7435b2425605f1535be8004319519b2d27cc90b99",
         "sections.who-we-are.paragraphs.0": "8ca2952032aeaed54281fd2e14a7d9bde8373fd21ca60bc753da9e1c25b272a1",
         "sections.who-we-are.paragraphs.1~2": "9561906c1590b33bb1c9f4adfd61143e5d4ac6a949aca09198e92554490ee10e",
-        "sections.who-we-are.paragraphs.1": "1e41ff23beb96be33c8febcd98febe71110d8a836ab658a946dc7cb2ebd74d7e",
+        "sections.who-we-are.paragraphs.2": "72457c27eb8a7ee130baf530e951b695fee66396b5c67912664fcd0a43ef6514",
         "title": "b3a0da0297589220c360c0576541a7e4a1134dcf8060626c73f7264df3778cda"
       }
     },
@@ -206,13 +206,13 @@
       }
     },
     "find-healthy-housing-inspector-by-neighborhood": {
-      "contentHash": "2db14985cccb423b2c7288e7dd93f8057173f63370dfeb18398721c3af00d712",
+      "contentHash": "656eb2ab52ec770fe6553f4319775390a1d1eeeb359fbe074bf87b60fac1ccf7",
       "fieldHashes": {
         "primaryAgency": "8a2847f0ee854052d30378a2ef091f979c9737bbd8219086a1e04dc0abd84f9f",
         "sections.open-the-lookup-tool.heading": "f47f1edc44ed92664871471b0cf8f463813788468c23680c12f52a36c2827e26",
         "sections.related-pages.heading": "a3aae40a974e7f32803330a6f1d580ad7223dbb71dbf6b5c50bd5ed71cd2efbe",
         "sections.what-this-tool-covers.heading": "c5ade2db4f81ddf0778c5ca244939adee0139501ddea961bfd8f8b9d6b3729bb",
-        "sections.what-this-tool-covers.paragraphs.0": "af4f1c199c538c685d3dd33536450aa0ff5855b92171ff7be86832fb4b471a68",
+        "sections.what-this-tool-covers.paragraphs.0": "4da5710579b4a8b675fa7f7e1c37f69429d93a891d1d61a03155abadb1e60081",
         "summary": "94a7fc956285c4816b0248163c63ff326aa3cf16d10522857f0a594705864c9c",
         "title": "6fd1e61883a2d6f634dc0f057c270cffb883f9a1a6d56d8e46ad8a8fed34fca5"
       }
@@ -356,14 +356,14 @@
       }
     },
     "integrated-pest-management-education": {
-      "contentHash": "c85a62d765f8c95ae0fee61feb0f96908fc918e6a2c58fe9a331f0b11a661a00",
+      "contentHash": "7e065189839a46b18f961d196e4d330e34020c3117693809fb3cbadb6f7476ce",
       "fieldHashes": {
         "sections.based-on-san-francisco-health-rules-and-university-of-california-guidance.bullets.0": "8232d834cc27ae2adf12c690e1355d3f53bec625bfb0f630d296693909c08336",
         "sections.grounded-in-san-francisco-health-code-and-uc-ipm-guidance.bullets.1": "b29d224889421ca854a05404d420a792f111786c3c5b95abbd283e987a3eb12b",
         "sections.grounded-in-san-francisco-health-code-and-uc-ipm-guidance.bullets.2": "6a56f7689dd8213050b3409f133e3b29cb2084dbe644895db7bd46d1bcaf2f43",
         "sections.grounded-in-san-francisco-health-code-and-uc-ipm-guidance.heading": "3a0968de822fb8db8ec9f88b529bb6d3b85e0ef19d42b9bf818d187efcacb4a2",
         "sections.grounded-in-san-francisco-health-code-and-uc-ipm-guidance.paragraphs.0": "38522abaa9281b723e5f62f159b466bf6d21c818fdd169bbef2a8a6579d55d72",
-        "sections.grounded-in-san-francisco-health-code-and-uc-ipm-guidance.callout.text": "7defce1ab4d21b8407b5fd32c516a1886f879c2ca4c283c5aa1aaf763c6f601b",
+        "sections.grounded-in-san-francisco-health-code-and-uc-ipm-guidance.paragraphs.1": "b20817189381248a87e68ebf652dd10fdd1c3d4712aeccd4bc7806bd7fafb10a",
         "sections.learn-how-to-prevent-pests-without-heavy-pesticide-use.heading": "6ba31df8697fbeba5d975799c91776f63be0d133bbde7a3570952e8c8338d38b",
         "sections.learn-how-to-prevent-pests-without-heavy-pesticide-use.paragraphs.0": "8ee5e1cd3aa85aa3612c1ceea765b1d092b176030204d9e7a094223375c4bf1e",
         "sections.learn-how-to-prevent-pests-without-heavy-pesticide-use.paragraphs.1": "ebe78a6f54c922811927a82abe9edb9c8dc8cb122b4bb40baa2e8fc7d05faebe",
@@ -947,12 +947,12 @@
       }
     },
     "tenant-rights-and-reporting-housing-conditions": {
-      "contentHash": "71469c9d2eb4cf7e5398063d46d1d666144d28076ff94fcc72e270fca078282f",
+      "contentHash": "46cfc81311be13de46c5ada32685681e63237dae94e1bd9b106fbfa75585971c",
       "fieldHashes": {
         "sections.related-pages.heading": "a3aae40a974e7f32803330a6f1d580ad7223dbb71dbf6b5c50bd5ed71cd2efbe",
         "sections.tenant-responsibilities.bullets.0": "786d4e6a0591fa52d5b48e6be046284df4d7cd66b107ae2f645422292354c76d",
         "sections.tenant-responsibilities.bullets.1": "45df63f9a9b189b2aff904382e9d1b33bd805bc5f460a46587e145177bb0cb6f",
-        "sections.tenant-responsibilities.bullets.2": "8b2ab4be82606e6ef6ec4571df9b37be9dcdf36ca40bc4b0bc77e000d36e0566",
+        "sections.tenant-responsibilities.bullets.2": "d1604918bdf2c5047f5e8884317997617adb5d3410c05675939628299f5ba59d",
         "sections.tenant-responsibilities.bullets.3": "139a36d9b6a90128c04af209d40462e8991b89e24b0adb67b4f39b915ed17219",
         "sections.tenant-responsibilities.bullets.4": "12b3c79f220381a22e1d30a43520a087859c56beb7bfd79fde8169d31fbe5027",
         "sections.tenant-responsibilities.callout.text": "06682ef1ab0c883c0b819b50488dcf62e9b5c08bf71858cf8cf716581a3b1d32",
@@ -1011,7 +1011,7 @@
       }
     },
     "topics--healthy-housing-conditions": {
-      "contentHash": "acfc8872021de62784f6182737fd5cd5f24867dc42e5dc5f93a94f87572819fa",
+      "contentHash": "ef5a320f8c95810691a39e9095cb04f26131559a56f115b55155c55e1e7bfc5c",
       "fieldHashes": {
         "sections.for-property-owners.heading": "fca6336d9bef709786da917ca412021c730fa863ed15bf41988496491d349365",
         "sections.general-housing-issues.heading": "2e449dfec10b378d8e3fbaccd2386fd723c7652a174cdee05cf6ed98402a6929",
