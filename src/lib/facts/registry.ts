@@ -362,10 +362,16 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
 	},
 	{
 		id: 'hhvc-mailing-address',
-		question:
-			'What is the current mailing address for Healthy Housing and Vector Control, and is it also the street address for visits?',
-		note: 'The live sf.gov fee page (read 2026-12-20) gives a Department of Public Health address on South Van Ness Ave for letters. The office page uses it as the mailing address only.',
+		question: 'Is the mailing address for Healthy Housing and Vector Control current?',
+		note: 'The live sf.gov fee page (read 2026-12-20) gives a Department of Public Health address on South Van Ness Ave for letters. The visit address was confirmed by HHVC staff on 2026-12-22, so only the mailing address is open.',
 		fields: [{ slug: 'sf.gov/environmental-health-office', path: 'sections.2.bullets.2' }]
+	},
+	{
+		id: 'environmental-health-counter-hours',
+		question:
+			'Does the Environmental Health counter at the Permit Center keep all posted Permit Center hours?',
+		note: 'The office page links to the posted Permit Center hours. HHVC confirmed the counter location on 2026-12-22, but not its hours.',
+		fields: [{ slug: 'sf.gov/environmental-health-office', path: 'sections.2.bullets.1' }]
 	},
 	{
 		id: 'pest-control-license-check-numbers',
