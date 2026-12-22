@@ -14,7 +14,7 @@ export const inspectionsAnnual = {
 			karl: 'Report Content → Title and text block. Placed before the tables so a reader knows what is counted before they read a count — the same ordering article11Guide uses for its disclaimer.',
 			kind: 'body',
 			paragraphs: [
-				'This summary covers Healthy Housing and Vector Control inspections carried out under Health Code Article 11. It counts inspections, not buildings: one building can be inspected more than once in a year.'
+				'This summary counts Healthy Housing and Vector Control inspections under Health Code Article 11. Each inspection visit counts once. A building can be inspected more than once in a year.'
 			],
 			bullets: [
 				'PLACEHOLDER: the reporting period this covers.',

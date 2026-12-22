@@ -1,7 +1,6 @@
 {
 	"readingOverTarget": {
 		"sf.gov/find-healthy-housing-inspector-by-neighborhood": 10,
-		"sf.gov/health-code-article-11-plain-language": 8,
 		"sf.gov/departments--healthy-housing-and-vector-control--about": 11,
 		"sf.gov/property-owner-responsibilities-hhvc": 11,
 		"sf.gov/make-public-records-request-environmental-health": 9,
@@ -15,8 +14,7 @@
 		"sf.gov/article-11-compliance-for-property-owners": 9,
 		"sf.gov/integrated-pest-management-for-property-owners-and-managers": 10,
 		"sf.gov/integrated-pest-management-education": 9,
-		"sf.gov/rat-free-blocks": 7,
-		"sf.gov/healthy-housing-inspections-annual-summary": 14
+		"sf.gov/healthy-housing-inspections-annual-summary": 13
 	},
 	"plainLanguageErrors": {
 		"sf.gov/article-11-compliance-for-property-owners": ["subheading-cadence"]

@@ -164,7 +164,7 @@ export const ownerGuidance = {
 			],
 			bullets: [
 				'[University of California: Guide for property managers](https://ipm.ucanr.edu/home-and-landscape/guide-for-property-managers/). Start here. It covers rules, prevention, monitoring, and tips for residents in buildings with many units.',
-				'[University of California: More multi-unit housing resources](https://ipm.ucanr.edu/home-and-landscape/resources-for-multi-unit-housing-managers/). More trainings, pest notes, and prevention tips for housing managers.',
+				'[University of California: More multi-unit housing resources](https://ipm.ucanr.edu/home-and-landscape/resources-for-multi-unit-housing-managers/). Find trainings, pest notes, and prevention tips made for building managers.',
 				'[SF Environment: Pestec pest management guidelines for multifamily housing](https://sfenvironment.org/article/integrated-pest-management-ipm-guidelines-for-multifamily-housing). A San Francisco manual for buildings with many units. It has sample pest plans and tips for sealing units between tenants.'
 			]
 		},
