@@ -209,7 +209,12 @@ export const hhvcAgency = {
 			bullets: ['[About Healthy Housing and Vector Control](aboutHhvcTeam)'],
 			paragraphs: [
 				'Healthy Housing and Vector Control is part of Environmental Health at the San Francisco Department of Public Health. We address pests, vectors, garbage, filth, animal waste, overgrown vegetation, and mold from humidity or condensation. Health Code Article 11 sets the rules for this work.',
-				'Another City program may handle some concerns. These include lead safety, water service, noise, asbestos, and structural construction. Call 311 to find the right program.'
+				{
+					text: 'Another City program may handle some concerns. These include lead safety, water service, noise, asbestos, and structural construction. Call 311 to find the right program.',
+					unverified: true,
+					unverifiedReason:
+						'No source in the repo confirms that 311 routes noise, asbestos, or structural construction concerns to the right City program. Existing pages send people to 311 for lead and water only. Confirm with HHVC before publication.'
+				}
 			]
 		},
 		{

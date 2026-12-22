@@ -122,6 +122,18 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
 		fields: [{ slug: 'sf.gov/report-animal-waste-on-property', path: 'sections.0.steps.1.text.1' }]
 	},
 	{
+		id: 'other-program-routing-311',
+		question:
+			'Is 311 the right referral for noise, asbestos, and structural construction concerns that HHVC does not handle?',
+		note: 'The line was added on Dec 22, 2026 (#410). Other pages already send people to 311 for lead and water.',
+		fields: [
+			{
+				slug: 'sf.gov/departments--healthy-housing-and-vector-control',
+				path: 'sections.5.paragraphs.1'
+			}
+		]
+	},
+	{
 		id: 'dbi-routing-citation',
 		question:
 			'What is the correct legal citation, if any, for routing structural water intrusion to DBI?',
