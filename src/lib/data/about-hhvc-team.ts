@@ -14,7 +14,7 @@ export const aboutHhvcTeam = {
 			paragraphs: [
 				'We inspect homes and buildings in San Francisco for pests and health problems. These include rats, bed bugs, cockroaches, mold, garbage, and sewage.',
 				'When we find a problem, we tell the person responsible what to fix. Then we check that it gets done.',
-				'Our staff include Environmental Health Inspectors and Environmental Health Technicians. They investigate complaints, conduct inspections, and work with tenants and property owners to fix Health Code Article 11 violations.'
+				'Our staff include Environmental Health Inspectors and Environmental Health Technicians. They look into complaints and do inspections. They also work with tenants and property owners to fix Health Code Article 11 violations.'
 			]
 		},
 		{
