@@ -74,7 +74,7 @@ export const article11Guide = {
 			karl: 'Report Content -> Table block. Covers the most common sanitation citations: Sec. 581(b)(1), (3), and (5). Pair each translation with an inline link to the consolidated garbage, filth, and mold reporting Transaction rather than adding a new reporting page.',
 			kind: 'body',
 			paragraphs: [
-				'Report trash or animal waste using [Report garbage, clutter, or overgrown plants](garbageReport) or [Report animal waste on a property](animalWasteReport).'
+				'Use [Report garbage, clutter, or overgrown plants](garbageReport) for trash and clutter. Use [Report animal waste on a property](animalWasteReport) for animal waste on a property.'
 			],
 			table: [
 				['Health code', 'In plain language'],

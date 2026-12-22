@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "corpusHash": "ae55aa18b05b76301251679dde267af99947e71d3a15c92ea6175a400389a1ad",
+  "corpusHash": "c432e8eb99fc55bee63e85dd7f54dcffa93f2947cd1edc4ad5113573f51e8f2f",
   "pages": {
     "article-11-compliance-for-property-owners": {
       "contentHash": "f5a32e7b90b8d70fe5b150a2b424ad1e47704eadb988278a40609e4efb1562a3",
@@ -196,7 +196,7 @@
       }
     },
     "find-complaints-and-inspection-records": {
-      "contentHash": "3b517f1a17a3b2c9ef6a68588ec85b1d0eda1f35e9b0e1a8e20da4b4b4d87eab",
+      "contentHash": "1c7a187884de6ec5be091b3b047223300b054509c50f77097238ff0093f52029",
       "fieldHashes": {
         "primaryAgency": "8a2847f0ee854052d30378a2ef091f979c9737bbd8219086a1e04dc0abd84f9f",
         "sections.open-the-lookup-tool.heading": "f47f1edc44ed92664871471b0cf8f463813788468c23680c12f52a36c2827e26",
@@ -304,7 +304,7 @@
       }
     },
     "health-code-article-11-plain-language": {
-      "contentHash": "4a7bb6689ce219b1380581d222435884b5537276b906407146ca1f6d70fcab21",
+      "contentHash": "b8d31f231745bbf5faf4776ecd923a8e04df05fc2f5b39ac62d0d0a6c4aada93",
       "fieldHashes": {
         "sections.animals-clutter-and-other-health-threats.heading": "62fb5ffe07e7caa1b200888205994b3495e6e4f1838c94901c33ece0e1e0b2eb",
         "sections.animals-clutter-and-other-health-threats.paragraphs.0": "31835d2660941c249d15464119507a6c1468e79be57872f08a138b4745abd305",
@@ -312,7 +312,7 @@
         "sections.annual-healthy-housing-fee.paragraphs.0": "2def24573499358718d640c830f659dd85443482b95799bd8a8b8f568555f93e",
         "sections.article-11-sections-at-a-glance.heading": "28dca83c3a2fe9cb13c6e469e9d1d3641ec5e82eb508011bdb1aba1e81044eac",
         "sections.garbage-filth-and-waste.heading": "8d5b69a5c6d373194d22ae91142ee578cd45f14ddf88c34c0ef12f02ad8b43e8",
-        "sections.garbage-filth-and-waste.paragraphs.0": "3d4fd0807f55a7b09578ccd97fdf295c0009568b2851b5ab1e19c3707fb4be75",
+        "sections.garbage-filth-and-waste.paragraphs.0": "f071f792ba37b037b2ce155d9048974dee8b390f44b0c5195c8d5011ffc22628",
         "sections.how-to-use-this-guide.heading": "417ddaa80deaff0e6712700b24fa655b35931d38f675a9230e0c0a45d4efad56",
         "sections.how-to-use-this-guide.paragraphs.0": "b791bdfafd8d52c103a624397c632c99947b7ff02434ab2068fb2a4998652f27",
         "sections.how-to-use-this-guide.paragraphs.1": "35b95a0fc903c07e3c8f6f4883ba6a0f606f70f9b6fd4a4b77f5f003ff07f3e0",
@@ -332,13 +332,13 @@
       }
     },
     "healthy-housing-inspections-annual-summary": {
-      "contentHash": "4714937718dc509a234499b27581ff0dd7a15a26ecf63e44ff601e4bae41f0ee",
+      "contentHash": "3af43ba6f3680963d49230f124f93cb1f1f508ab041fa0ce9416eed87d23449b",
       "fieldHashes": {
         "sections.about-these-figures.bullets.0": "248f1c1a28c3968e472d80be4fb8e28b617efa9cf23b65eb3c7a974ad4bcf263",
         "sections.about-these-figures.bullets.1": "d5dae9a4bb7b943d86ab48f3b4e93efb67ca2c6bb73dd55fe4fb0b7427d32164",
         "sections.about-these-figures.bullets.2": "8d2eff2b8ed0fa9c75a24b01ea26da3b232f984b73a217f23ef6f713bea1f068",
         "sections.about-these-figures.heading": "cf0e39d850fb261bc92fab1f29283538b3afbf3dbaa0913717f42002551b701e",
-        "sections.about-these-figures.paragraphs.0": "eee2ce7761966c6c8a3ce37ac76059360b545d77b1b764c603d495ec9a3e600e",
+        "sections.about-these-figures.paragraphs.0": "e42bd88e60af441d969b385e544a18e6a15fe9fbc2efb75a1a6af77dae25d164",
         "sections.how-to-read-these-numbers.bullets.0": "ab7fe1cc17094bc0b5a7acd8a597f44a200521e28fdebe839390504bcd5835f2",
         "sections.how-to-read-these-numbers.bullets.1": "68135cec5229d3d7c089db869be11b2703dee650d0509c18fd952aef04edb295",
         "sections.how-to-read-these-numbers.bullets.2": "5a83fc70a607215401a1ffca1608ab7bb219a1e7157613d33229eee8a5ea117e",
@@ -391,7 +391,7 @@
       }
     },
     "integrated-pest-management-for-property-owners-and-managers": {
-      "contentHash": "b6701e2de6f144e50559293f82ea22edc16a772d98a48a2f3811fa524fe3bf97",
+      "contentHash": "0e7d45f59cf9e92ac938f9e9fd3a648c03ae368b20d3f7e102a064faa139ded9",
       "fieldHashes": {
         "sections.1-follow-san-francisco-owner-responsibilities.bullets.0": "f5fdeba844e180f9455cfd6282b59158b0c7ec1c134f06badb3a46b16c2edad6",
         "sections.1-follow-san-francisco-owner-responsibilities.bullets.1": "00186bd4388db44deb61c6676244886a2b76abd1a057a165578f1883a9c23092",
@@ -441,7 +441,7 @@
         "sections.contact-healthy-housing-and-vector-control.paragraphs.0": "828a6f144909c96956f4ccc9dfad64ba06b8b178b0cbf5e179c2f8f32f36d8a7",
         "sections.contact-healthy-housing-and-vector-control.paragraphs.1": "83de983daa97bf5a85b670dd15dda854fde58f76816b8a8503c9058d8a5a43d6",
         "sections.learn-more-about-integrated-pest-management.bullets.0": "38a2a5c13f3e14b8af081fdc464aace810f08e1b67e56ca031525e29b5e3be85",
-        "sections.learn-more-about-integrated-pest-management.bullets.1": "00ab4132c2b2ac5aa9f6e3d70db95d85f4c47e868924c1ee8996cd23ad069b21",
+        "sections.learn-more-about-integrated-pest-management.bullets.1": "4d53617361c4c583b464bac156088d0630bb6d8e4a9b3df042a188baabef69e8",
         "sections.learn-more-about-integrated-pest-management.bullets.2": "9e418ffeb5e32271fabc67f25ba39e28874adc63c7b80a8f2ad4b534ec2929d2",
         "sections.learn-more-about-integrated-pest-management.heading": "657872f635be29f52eea80bd2d6f3020548544ea649aa298900398b8caf2f52b",
         "sections.learn-more-about-integrated-pest-management.paragraphs.0": "aa32b6d92715547aa004090e06eff085626930e6b6c506579519bc69efe0c98e",
@@ -619,7 +619,7 @@
       }
     },
     "mosquito-education-workshop": {
-      "contentHash": "819cfe0fbeed719bc45af588b473239e1e1f709b83bea8f241e2a775ca183d31",
+      "contentHash": "18d3b70bc029382e236946f396bb458958469a1249dca393eff1bbd8bf4d439d",
       "fieldHashes": {
         "sections.aligned-with-california-education-standards.bullets.0": "96c484416a37bb9ffe2c03febc6a78685d1e3b3124626728bfdf3f897cf82a97",
         "sections.aligned-with-california-education-standards.bullets.1": "11ffb777af0f6dba7b9242ae1d9b0967d79ac1d01530346fad90d49e943c2e75",
@@ -631,7 +631,7 @@
         "sections.aligned-with-california-education-standards.paragraphs.2": "f7e38fc9270d297b669f39a216b6f02680c1db1e44db58321652e76a8280d900",
         "sections.bring-mosquito-science-to-your-students.heading": "e2a8882460222245d7e77eec63257227f0bbea68e083c06a6d923d32238ef69a",
         "sections.bring-mosquito-science-to-your-students.paragraphs.0": "67df227bcc7f566587b473a35000137907462517088d994a487b30df7a10f851",
-        "sections.bring-mosquito-science-to-your-students.paragraphs.1": "a13e5cb28c89811961d4a412f11712eeba3552a0b2bc4a77fcb71b7dcbd74e90",
+        "sections.bring-mosquito-science-to-your-students.paragraphs.1": "383e24c22071158d6287d9416f87ab007340ef12b1f471d58d096ad3af19f5cb",
         "sections.bring-mosquito-science-to-your-students.callout.text": "5559063ff4ac31281ddb4d9f6b46bad33cc6db9095bedb3fad2c53d2f4f4305a",
         "sections.questions-before-you-apply.heading": "8f57f005692450c3632d7c84c2ffa5e77c493b73d3c0f0edf76d77b914806110",
         "sections.related-pages.heading": "a3aae40a974e7f32803330a6f1d580ad7223dbb71dbf6b5c50bd5ed71cd2efbe",
@@ -699,7 +699,7 @@
       }
     },
     "rat-free-blocks": {
-      "contentHash": "4e958ffc9089ac7cbf073a36a9ff47dff63dd0ae52f935c033a0885be17612b3",
+      "contentHash": "7a5d0a65d657bf505bd3a3a87487d7d6f3fbf9cd43795e1d6d83d2b1bbf44c26",
       "fieldHashes": {
         "sections.about-this-campaign.heading": "5d54006165017a68cd3e3ed65cb38d2867de0fa10b9e8341daa0796a89458197",
         "sections.about-this-campaign.paragraphs.0~2": "edb2d9aa01e3744b8aa366551c49bb562ff30592a80ac4467246f62de08303ca",
@@ -709,7 +709,7 @@
         "sections.related-pages.heading": "a3aae40a974e7f32803330a6f1d580ad7223dbb71dbf6b5c50bd5ed71cd2efbe",
         "sections.start-with-your-own-block.bullets.0": "a56db578eebed223aa9ab2243fa3667e2a906e63cee9bc6430ee8f6c1c090f33",
         "sections.start-with-your-own-block.bullets.1": "9ea1841369781e0f36cea1b80d021ecf32e432c952dbe4161d6e2a72109ad9c2",
-        "sections.start-with-your-own-block.bullets.2": "a88e1b4ca6a0869eaa03ca7a9a59d355ffafccb403080011c09c9b20b690eab1",
+        "sections.start-with-your-own-block.bullets.2": "f2e420a9dd4cd8cf2b8ee67badb0581b82ae6567718e782ee4664169cccd3758",
         "sections.start-with-your-own-block.bullets.3~2": "e10728021741bc0244c875c6fc264241b1133e682afa68229be714df0ceb031c",
         "sections.start-with-your-own-block.heading": "68fee6e0d0c0f99d45961fa36609c417bc2b37b8cd6f6271eb0273ca6838d5b5",
         "sections.start-with-your-own-block.paragraphs.0": "834bb2b79e854dd6deefd0eb786522e4d91f44adc56810c1dd64491f55238e0d",

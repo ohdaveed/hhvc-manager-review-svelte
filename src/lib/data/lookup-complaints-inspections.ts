@@ -27,7 +27,7 @@ export const findRecords = {
 			},
 			{
 				label: 'What you can look up',
-				text: 'Search by street address, complaint number, or location number. You can see about five years of investigated complaints and inspections, violation history, and complaint status.'
+				text: "Search by street address, complaint number, or location number. Results cover about 5 years of investigated complaints and inspections. You will also see each complaint's status and any violation history."
 			}
 		]
 	},

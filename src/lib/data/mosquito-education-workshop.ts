@@ -30,7 +30,7 @@ export const mosquitoWorkshop = {
 			component: 'spotlight',
 			paragraphs: [
 				'Healthy Housing and Vector Control offers a free mosquito education workshop for youth audiences in San Francisco.',
-				'Our team sets up science stations where students look at mosquitoes up close, find out where they breed, and learn how avoiding bites helps prevent disease.',
+				'We bring science stations to your location. Students examine real mosquitoes, learn where they breed, and find out how to prevent bites and disease.',
 				'This is a free City service for eligible schools, summer camps, museums, and science fairs within San Francisco.'
 			]
 		},
