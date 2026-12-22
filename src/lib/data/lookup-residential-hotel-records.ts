@@ -28,7 +28,7 @@ export const findHotelRecords = {
 			},
 			{
 				label: 'Use the general lookup for other buildings',
-				text: 'For a standard apartment, a mixed-use building, or a regular tourist hotel, use the general complaints and inspection lookup.'
+				text: 'Use the general lookup for a standard apartment, a mixed-use building, or a regular tourist hotel. It has complaint and inspection records.'
 			}
 		]
 	},

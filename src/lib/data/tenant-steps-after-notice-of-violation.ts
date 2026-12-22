@@ -31,7 +31,7 @@ export const tenantNoticeSteps = {
 						'What "ready" specifically requires (e.g. removing furniture, bagging belongings) has no tier-1 source. Confirm with HHVC before publication.'
 				},
 				{
-					text: 'Follow any preparation instructions from your property owner, manager, or Healthy Housing and Vector Control.',
+					text: 'Follow any instructions for preparing your unit. They may come from your property owner, manager, or Healthy Housing and Vector Control.',
 					unverified: true,
 					unverifiedReason:
 						'No tier-1 source confirms who is responsible for issuing unit-prep instructions in every case. Confirm with HHVC before publication.'

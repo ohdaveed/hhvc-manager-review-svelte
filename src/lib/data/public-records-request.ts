@@ -22,7 +22,7 @@ export const publicRecords = {
 		thingsToKnow: [
 			{
 				label: 'Check the lookup tools first',
-				text: 'Many complaint and inspection records are already in the online lookup tools. Check there first.'
+				text: 'The online lookup tools have many complaint and inspection records. Check there before you make a request.'
 			},
 			{
 				label: 'Before you request records',
