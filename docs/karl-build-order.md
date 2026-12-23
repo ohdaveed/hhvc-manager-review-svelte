@@ -21,11 +21,11 @@ The Agency page comes first because every other page picks it as Primary agency,
 | Healthy Housing and Vector Control | Agency | `sf.gov/departments--healthy-housing-and-vector-control` | Title, Section title 1, Section title 2, Public records, Slug | 40 | 22 |
 | Healthy housing conditions | Topic | `sf.gov/topics--healthy-housing-conditions` | Title, Primary agency, Slug | 9 | 38 |
 | Learn what Healthy Housing and Vector Control can inspect | Information | `sf.gov/learn-what-hhvc-can-inspect` | Page title, Primary agency, Slug | 21 | 13 |
+| Correct a violation and close your case | Step by step | `sf.gov/correct-a-violation-and-close-your-case` | Title, Primary agency, Slug | 9 | 12 |
 | San Francisco Health Code housing rules in plain language | Report | `sf.gov/health-code-article-11-plain-language` | Title, Primary agency, Slug | 10 | 11 |
 | Report cockroaches or other insects | Transaction | `sf.gov/report-cockroaches-or-other-insects` | Page title, Primary agency, Slug | 8 | 11 |
-| Correct a violation and close your case | Step by step | `sf.gov/correct-a-violation-and-close-your-case` | Title, Primary agency, Slug | 9 | 11 |
 | Housing health rules for property owners | Information | `sf.gov/article-11-compliance-for-property-owners` | Page title, Primary agency, Slug | 5 | 8 |
-| Environmental Health office | Location | `sf.gov/environmental-health-office` | Slug | 1 | 8 |
+| Environmental Health office | Location | `sf.gov/environmental-health-office` | Slug | 2 | 8 |
 | What to expect when your building is treated for pests | Information | `sf.gov/what-to-expect-when-your-building-is-treated-for-pests` | Page title, Primary agency, Slug | 4 | 8 |
 | Report rats or mice | Transaction | `sf.gov/report-rats-or-mice` | Page title, Primary agency, Slug | 13 | 8 |
 | Report a pest problem, start to finish | Step by step | `sf.gov/report-a-pest-problem` | Title, Primary agency, Slug | 3 | 8 |

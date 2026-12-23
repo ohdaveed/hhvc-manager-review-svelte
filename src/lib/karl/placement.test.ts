@@ -808,10 +808,15 @@ describe('Location', () => {
 		expect(s?.reasons.join(' ')).toMatch(/only related field takes Location pages/);
 	});
 
-	it('flags the placeholder address and hours', () => {
-		expect(p.fields.get('sections.address-and-hours.bullets.0')?.reasons).toEqual([
+	// The visit address was confirmed on 2026-12-22, so the accessible-entrance
+	// bullet is the one PLACEHOLDER left in Address and hours.
+	it('flags the placeholder entrance and transit, and not the confirmed address', () => {
+		expect(p.fields.get('sections.address-and-hours.bullets.3')?.reasons).toEqual([
 			'Still holds PLACEHOLDER text.'
 		]);
+		expect(p.fields.get('sections.address-and-hours.bullets.0')?.reasons ?? []).not.toContain(
+			'Still holds PLACEHOLDER text.'
+		);
 	});
 
 	it('says, before anything else, where address and hours really come from, and what was never captured', () => {

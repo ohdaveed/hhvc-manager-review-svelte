@@ -7,7 +7,7 @@ export const stepCorrectViolation = {
 	reading: 'Grade 7',
 	proposed: true,
 	editorNote:
-		'PROPOSED PAGE — not in the current 29. This is the sequence `design/HHVC Page Ideas.dc.html` says is "scattered across four Transaction pages" today, with the reader left to assemble it. It is the page the four proposed post-inspection Transactions attach to: "Ask for more time" and "Tell us your violation is fixed" are steps here rather than sibling pages, which is how Karl documents Step by step working — an overview whose Step blocks carry a Transaction link to the detail. NO DEADLINE OR INTERVAL IS STATED. Every correction period comes from the individual notice, and the corpus has no confirmed default; steps say what governs the date instead of naming one. Party responsibility is split per step rather than pooled into one list, because this is the page an owner reads under deadline pressure and a mixed list is where someone reads past the line that was theirs. MERGED 2026-11-25 (C1, decided Nov 24, 2026): Fix your Healthy Housing and Vector Control violation merged into this page, and Get ready for a follow-up inspection folded into Steps 5 and 6. Both pages are removed. Their facts this page lacked are carried with their unverified flags; the rest it already said.',
+		'PROPOSED PAGE — not in the current 29. This is the sequence `design/HHVC Page Ideas.dc.html` says is "scattered across four Transaction pages" today, with the reader left to assemble it. It is the page the four proposed post-inspection Transactions attach to: "Ask for more time" and "Tell us your violation is fixed" are steps here rather than sibling pages, which is how Karl documents Step by step working — an overview whose Step blocks carry a Transaction link to the detail. NO DEADLINE OR INTERVAL IS STATED. Every correction period comes from the individual notice, and the corpus has no confirmed default; steps say what governs the date instead of naming one. Party responsibility is split per step rather than pooled into one list, because this is the page an owner reads under deadline pressure and a mixed list is where someone reads past the line that was theirs. MERGED 2026-11-25 (C1, decided Nov 24, 2026): Fix your Healthy Housing and Vector Control violation merged into this page, and Get ready for a follow-up inspection folded into Steps 5 and 6. Both pages are removed. Their facts this page lacked are carried with their unverified flags; the rest it already said. DROP-OFF ADDED 2026-12-22 (David Arrizon, HHVC): the Environmental Health Branch staffs the public counter on the 2nd floor of the Permit Center, 49 South Van Ness Ave; counter staff can take paperwork and contact HHVC but cannot take samples; paperwork counts as received the day it is dropped off. Step 5 now says proof can be dropped off there and links the Environmental Health office page. These facts come from HHVC staff, not a document, so they are recorded here and not in VERIFIED_FACTS.',
 	editorStatus: 'needs-review',
 	sections: [
 		{
@@ -94,7 +94,10 @@ export const stepCorrectViolation = {
 							unverified: true,
 							unverifiedReason:
 								'No tier-1 source confirms whether a partial correction can close part of a multi-condition notice. Confirm with HHVC before publication.'
-						}
+						},
+						'You can drop off copies of your proof at the Environmental Health counter, 49 South Van Ness Ave, 2nd floor. We count it as received that day.',
+						'Dropping off proof does not close your case. The case closes when a follow-up inspection shows the conditions were corrected.',
+						'[Environmental Health office](ehOffice)'
 					],
 					karl: 'Step 5. Holds the follow-up page’s "Document your work" (C1): its records sentence was already this step’s text, and its "fully corrected" line is the second bullet, still flagged unverified. No retention period is stated: the corpus records a two-year figure elsewhere for a different obligation, and reusing it here would be an invention.'
 				},
