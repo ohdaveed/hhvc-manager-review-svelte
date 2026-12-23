@@ -225,15 +225,13 @@ describe('resolveField — extractCopy parity (Group D)', () => {
 
 	it('sections.<key>.cards.N.{title,text,url}, and leaves cards.N.target null', () => {
 		const page = findPage('sf.gov/departments--healthy-housing-and-vector-control');
-		const base = 'sections.need-another-city-housing-service.cards.1';
+		const base = 'sections.need-another-city-housing-service.cards.0';
 		expect(resolveField(page, `${base}.title`)!.value).toBe('Report a health nuisance or hazard');
 		expect(resolveField(page, `${base}.url`)!.value).toMatch(/^https:\/\/www\.sf\.gov/);
 		resolveField(page, `${base}.url`)!.set('https://example.com/updated');
 		expect(resolveField(page, `${base}.url`)!.value).toBe('https://example.com/updated');
 		// Structural routing id, deliberately unread by extractCopy.
-		expect(
-			resolveField(page, 'sections.need-another-city-housing-service.cards.0.target')
-		).toBeNull();
+		expect(resolveField(page, 'sections.if-you-rent.cards.0.target')).toBeNull();
 	});
 
 	it('sections.<key>.facts.N.{label,text}', () => {

@@ -795,6 +795,11 @@ function emitSection(context, panel, source, section, index) {
 		return;
 	}
 
+	if (context.type === 'Agency' && panel.rawName === 'quicklinks') {
+		emitQuickLinks(context, entry, section, index, heading.value);
+		return;
+	}
+
 	if (section.facts) {
 		entry.fields.push({ label: 'Facts title', value: String(heading.value || '') });
 		section.facts.forEach((fact, factIndex) => {
@@ -1018,6 +1023,63 @@ function emitAuthoredCards(context, panel, entry, section, index, scope, heading
 		}
 		if (card.karl) entry.notes.push(`${prefix} — ${card.karl}`);
 	});
+}
+
+/** The most Quick links an Agency page takes (Help Center, "Quick links on an Agency page"). */
+const QUICK_LINKS_MAX = 4;
+
+/**
+ * An Agency's Quick links: each card is one Quick link, typed as its link
+ * (an SF.gov page or an External link) and its own Title and Description.
+ * Unlike a Services or Resources Subsection entry, a Quick link does not
+ * inherit its words from the page it links to: the Help Center says "Add a
+ * title and description for your Quick link. This is what will display on
+ * the page." The panel has no heading field, so the section heading is not
+ * typed, and it has no text field, so prose beside the links is flagged.
+ */
+function emitQuickLinks(context, entry, section, index, heading) {
+	entry.notes.push(
+		`The mockup heading “${heading || ''}” is not typed anywhere — Karl’s Quick links panel has no heading field. Each card below becomes one Quick link.`
+	);
+	const cards = section.cards || [];
+	if (cards.length > QUICK_LINKS_MAX)
+		context.transcript.flags.push({
+			path: `sections.${index}.cards`,
+			reason: `Karl takes up to ${QUICK_LINKS_MAX} Quick links on an Agency page, and this section has ${cards.length}. Drop or move the extra links.`
+		});
+	cards.forEach((card, cardIndex) => {
+		const prefix = `Quick link ${cardIndex + 1}`;
+		if (card.target) {
+			entry.fields.push({
+				label: `${prefix} — Link`,
+				value: linkRepresentation(card.target, context.pages)
+			});
+		} else if (card.url) {
+			entry.fields.push({ label: `${prefix} — Link`, value: `External link → ${card.url}` });
+		} else {
+			context.transcript.flags.push({
+				path: `sections.${index}.cards.${cardIndex}`,
+				reason: `${prefix} “${card.title}” has no destination. A Quick link is an SF.gov page or an External link, so it needs one.`
+			});
+		}
+		entry.fields.push({ label: `${prefix} — Title`, value: String(card.title ?? '') });
+		entry.fields.push({ label: `${prefix} — Description`, value: String(card.text ?? '') });
+		if (card.karl) entry.notes.push(`${prefix} — ${card.karl}`);
+	});
+	claim(context, `sections.${index}.cards`);
+	for (const field of ['paragraphs', 'bullets']) {
+		const path = `sections.${index}.${field}`;
+		const { value } = resolveValue(context.page, context.reviewRecord, path);
+		claim(context, path);
+		if (!foldTextAndBullets(field === 'paragraphs' ? value : [], field === 'bullets' ? value : []))
+			continue;
+		context.transcript.flags.push({
+			path,
+			reason:
+				'Quick links has only a link, a Title and a Description for each entry, with no text field. Drop this text, or move it to the About field.'
+		});
+	}
+	context.transcript.entries.push(entry);
 }
 
 /** A section that maps to a Spotlight block. */

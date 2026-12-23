@@ -83,12 +83,12 @@ const PILOTS = [
 		sections: { placed: 6 }
 	},
 	{
-		// Rollout step 5: Agency. Four Subsection intro paragraphs have no field
-		// (U20); the sections themselves place. 7 since the Public records
-		// section filled its required panel (2026-12-13).
+		// Rollout step 5: Agency. 7 since the Public records section filled its
+		// required panel (2026-12-13); 9 since the redline rework (2026-12-22)
+		// added Quick links and split the cards into six Subsections.
 		slug: 'departments--healthy-housing-and-vector-control',
-		summary: '7 sections go into Karl.',
-		sections: { placed: 7 }
+		summary: '9 sections go into Karl.',
+		sections: { placed: 9 }
 	},
 	{
 		// Rollout step 6: Location. Every mapping is inferred (U26); the address

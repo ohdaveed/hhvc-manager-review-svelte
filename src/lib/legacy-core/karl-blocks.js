@@ -1296,9 +1296,15 @@ const KARL_PANELS = {
 			requiredDoc: 'no',
 			repeatableDoc: 'repeatable',
 			blockTypesDoc: 'link list (SF.gov page / External link)',
-			sourceDoc: '—',
+			// Added 2026-12-23 (redline change list, PR 2): each Quick link is an
+			// SF.gov page or External link plus its own Title and Description, up
+			// to 4 ("Quick links on an Agency page", Karl Help Center).
+			sourceDoc: "component: 'quicklinks' section",
 			source: {
-				kind: 'none'
+				kind: 'sections',
+				match: {
+					component: 'quicklinks'
+				}
 			},
 			docLine: 532
 		},
@@ -1563,7 +1569,7 @@ const KARL_PANELS = {
 			requiredDoc: 'no',
 			repeatableDoc: 'repeatable stream',
 			blockTypesDoc: 'default Contact block (4 sub-streams)',
-			sourceDoc: 'contact — unused here',
+			sourceDoc: 'contact',
 			source: {
 				kind: 'path',
 				path: 'contact'
