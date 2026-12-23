@@ -3,170 +3,161 @@ export const hhvcAgency = {
 	type: 'Agency',
 	title: 'Healthy Housing and Vector Control',
 	summary:
-		'We inspect homes for pests, mold, garbage, and sewage, and get problems fixed. Report a problem to 311.',
+		'Report rats, mold, garbage, or sewage to 311. Find inspection records and get help with a violation notice.',
 	reading: 'Grade 6',
 	seoTitle: 'Healthy Housing and Vector Control | SF.gov',
 	metaDescription:
 		'Report pests and housing health problems, get tenant help, and find resources for property owners.',
+	contact: {
+		phone: ['311 (to report a problem)', '415-252-3800'],
+		email: ['healthyhousing@sfdph.org'],
+		other: [
+			'Need help in person? Go to the Environmental Health counter at the Permit Center, 49 South Van Ness Ave, 2nd floor. Staff there can take paperwork and contact us for you. They cannot take samples.'
+		]
+	},
 	editorNote:
-		'Redesigned from the live Healthy housing and vector control topic preview and the empty "Get help with pests, mold, or trash" topic preview as a task-first HHVC Agency landing page. It uses the latter as the first service section rather than creating a duplicate topic with the same reporting paths. It preserves the live topic’s 311 entry point, core services, inspection-program route, fee path, resource collection, and Articles 1, 2, and 11 references, but organizes them by the visitor’s decision: report, rent, manage a building, then research. Lead safety, water service, noise, asbestos, and structural construction concerns remain outside HHVC / Article 11 scope and point to Citywide services rather than being duplicated here. CARD TITLES AND TEXT ON THIS PAGE ARE NOT AUTHORED — they are inherited. A Karl Services/Resources subsection entry is only "add an SF.gov page or External link": there is no label field and no description field, so each card renders the destination page\'s own Title and Description (confirmed in the Karl editor docs, and against the live Environmental Health Agency page, whose card text is verbatim each destination\'s summary). Every `title`/`text` pair below is therefore a COPY of the destination page, kept here so the mockup renders something, and editing one changes nothing in Karl. Keep them in sync with their destination pages; to change what a card says, change that page. External-link cards are the exception worth re-checking, since they have no SF.gov page to inherit from. Agency fields intentionally left empty in this mockup: Logo, Main image, Alert, Highlights, Quick links, Call to action, Meeting information, Spotlight 1, Spotlight 2, Divisions or subcommittees, People, Topics, Archive information. That list was previously missing Quick links, Call to action and Topics, which are real Agency fields — it is now checked against the field inventory in the Karl docs ("How an Agency page works"). Public records is NOT left empty (audit B5, 2026-12-13): Karl requires it, because "Agencies must include public record request contact information to comply with the Sunshine Ordinance" (Help Center, Public records and archive information: Link, Email or Phone). Fill it with a Link to the "Make a public records request" page (`publicRecords`), the same page the "Look up records and rules" subsection links. The "Public records" section at the end of this page maps to that panel. Two of those empties are worth revisiting rather than defaulting: Agency allows up to 2 Spotlights and both are unused, and Highlights takes exactly 2 or 3 entries, each REQUIRING an image of at least 350x200 plus a screenreader label — which on this tool means more inline WebP data URIs, so it is a real cost rather than a free win. Partner agencies to tag in Karl: 311, San Francisco Department of Public Health.',
+		'APPROVED FOR ITS OWN AGENCY PAGE (David Arrizon, HHVC, 2026-12-22). On the same date he confirmed that the Environmental Health Branch staffs the public counter on the 2nd floor of the Permit Center, 49 South Van Ness Ave; that counter staff can contact HHVC and take paperwork for it but cannot take samples; and that paperwork counts as received the day it is dropped off. These facts come from him, not a document, so they are recorded here and NOT in VERIFIED_FACTS; add them there once a written source exists. REWORKED 2026-12-22 (redline change list, PR 2) so the page routes people instead of repeating the Healthy housing conditions Topic: the nine report cards, the 311 card, both "Healthy housing conditions" cards, the Article 1 and Article 2 links and the public records card are gone from the Services and Resources subsections. Reporting now starts from the first Quick link, which goes to the Topic, where every report page is listed; the Public records panel still links the records request page. The unverified line saying 311 routes noise, asbestos and structural construction concerns was removed with its open question; the About field now names the Department of Building Inspection for leaks and leak-caused mold instead. PAGE CONTENTS, top to bottom: Quick links (4, authored); Services subsections "If you got a Notice of Violation", "If you rent" and "If you own or manage a building"; Resources subsections "Learn the rules", "More records and guides" and "Other City housing services"; About; Public records; Contact us. QUICK LINKS ARE AUTHORED; SUBSECTION CARDS ARE NOT. A Quick link carries its own Title and Description ("Add a title and description for your Quick link. This is what will display on the page.", Karl Help Center, Quick links on an Agency page), so the Quick links text below is real copy to review. A Services or Resources subsection entry is only "add an SF.gov page or External link": it has no label or description field, so each card renders the destination page’s own Title and Description (confirmed in the Karl editor docs, and against the live Environmental Health Agency page). Every subsection card `title` is therefore a COPY of the destination page, kept so the mockup renders something; to change what a subsection card says, change that page. The two External-link cards are the exception worth re-checking, since they have no SF.gov page to inherit from. Agency fields intentionally left empty in this mockup: Logo, Main image, Alert, Highlights, Call to action, Meeting information, Spotlight 1, Spotlight 2, Divisions or subcommittees, People, Topics, Archive information (checked against "How an Agency page works" in the Karl docs). Quick links and Contact us were on that list until 2026-12-22 and are now filled. Public records is NOT left empty (audit B5, 2026-12-13): Karl requires it, because "Agencies must include public record request contact information to comply with the Sunshine Ordinance" (Help Center, Public records and archive information: Link, Email or Phone). The "Public records" section at the end of this page fills it with a Link to "Make a public records request" (`publicRecords`). Two empties are worth revisiting rather than defaulting: Agency allows up to 2 Spotlights and both are unused, and Highlights takes exactly 2 or 3 entries, each REQUIRING an image of at least 350x200 plus a screenreader label, which on this tool means more inline WebP data URIs, so it is a real cost. Partner agencies to tag in Karl: 311, San Francisco Department of Public Health.',
 	sections: [
 		{
-			heading: 'Get help with pests, mold, or trash',
+			heading: 'Quick links',
+			component: 'quicklinks',
+			karl: 'Agency -> Quick links. Up to 4, at or near the top of the page (Karl Help Center, Quick links on an Agency page). Each card is one Quick link: an SF.gov page, plus a Title and Description the card authors itself, so unlike the subsection cards below this text is real copy. The panel has no heading field; the heading here only labels the block in the mockup.',
+			kind: 'body',
+			cardClass: 'authored',
+			cards: [
+				{
+					title: 'Report a problem',
+					text: 'Find the right 311 report for pests, mold, garbage, animal waste, or sewage.',
+					target: 'healthyHousingTopic',
+					karl: 'Quick link -> SF.gov page link to the Healthy housing conditions Topic, which lists every HHVC report page. The nine report cards left this page for it.'
+				},
+				{
+					title: 'Fix a violation',
+					text: 'See the steps from a Notice of Violation to a closed case, and who does each one.',
+					target: 'stepCorrectViolation',
+					karl: 'Quick link -> SF.gov page link to the Correct a violation Step by step.'
+				},
+				{
+					title: 'Find inspection records',
+					text: 'Look up complaints, inspections, and violations by address.',
+					target: 'findRecords',
+					karl: 'Quick link -> SF.gov page link to the records lookup Transaction.'
+				},
+				{
+					title: 'Find your inspector',
+					text: 'See which inspector covers your neighborhood.',
+					target: 'inspectorLookup',
+					karl: 'Quick link -> SF.gov page link to the inspector-by-neighborhood lookup.'
+				}
+			]
+		},
+		{
+			heading: 'If you got a Notice of Violation',
 			component: 'services',
-			karl: 'Agency -> Services. Use one Services subsection titled "Get help with pests, mold, or trash"; each card becomes an SF.gov page link or the Citywide 311 link. This supplies the otherwise empty live topic preview as the Agency page’s first service section, preserving its intended direct 311 route while letting visitors who know the condition choose a focused reporting path.',
+			karl: 'Agency -> Services. Use one Services subsection titled "If you got a Notice of Violation"; each card becomes an SF.gov page link. It puts the three things a person with a notice can do in one place: fix it, question it, or pay a citation.',
 			kind: 'body',
 			cardClass: 'inherits',
 			cards: [
 				{
-					title: 'Get help with pests, mold, or trash through 311',
-					text: 'Start a City service request when you are not sure which Healthy Housing and Vector Control report fits.',
-					url: 'https://www.sf.gov/topics--311-online-services',
-					karl: 'Services subsection entry -> external link to the live topic preview’s "contact 311" destination. This is the general entry point for the "Get help with pests, mold, or trash" topic; the nine condition report pages below remain available for people who know the condition.'
+					title: 'Correct a violation and close your case',
+					target: 'stepCorrectViolation',
+					karl: 'Services subsection entry -> SF.gov page link to `stepCorrectViolation`. Karl renders that page’s own Title and Description; see the page-level note.'
 				},
 				{
-					title: 'Report rats or mice',
-					target: 'rodentsReport',
-					karl: 'Services subsection entry -> SF.gov page link to the rats-or-mice report Transaction (report regroup, 2026-11-25). The description is a copy of the destination page Description, which is what Karl renders here; see the page-level note.'
+					title: 'Question a Notice of Violation',
+					target: 'appealNotice',
+					karl: 'Services subsection entry -> SF.gov page link to `appealNotice`. Karl renders that page’s own Title and Description; see the page-level note.'
 				},
 				{
-					title: 'Report animal waste on a property',
-					target: 'animalWasteReport',
-					karl: "Services subsection entry -> SF.gov page link to the animal waste report Transaction (report regroup, 2026-11-25). Listed high because animal waste is one of HHVC's largest complaint areas (Decided). The description is a copy of the destination page Description, which is what Karl renders here; see the page-level note."
-				},
-				{
-					title: 'Report bed bugs',
-					target: 'bedBugReport',
-					karl: 'Services subsection entry -> SF.gov page link to the bed bug report Transaction (report regroup, 2026-11-25). The description is a copy of the destination page Description, which is what Karl renders here; see the page-level note.'
-				},
-				{
-					title: 'Report cockroaches or other insects',
-					target: 'insectsReport',
-					karl: 'Services subsection entry -> SF.gov page link to the insects report Transaction (report regroup, 2026-11-25). The description is a copy of the destination page Description, which is what Karl renders here; see the page-level note.'
-				},
-				{
-					title: 'Report mosquitoes or standing water',
-					target: 'mosquitoReport',
-					karl: 'Services subsection entry -> SF.gov page link to the mosquito report Transaction (report regroup, 2026-11-25). Decided: move it up this list during mosquito season. The description is a copy of the destination page Description, which is what Karl renders here; see the page-level note.'
-				},
-				{
-					title: 'Report pigeon droppings, nesting, or feeding',
-					target: 'pigeonReport',
-					karl: 'Services subsection entry -> SF.gov page link to the pigeon report Transaction (report regroup, 2026-11-25). The description is a copy of the destination page Description, which is what Karl renders here; see the page-level note.'
-				},
-				{
-					title: 'Report a sewage leak or backup',
-					target: 'sewageReport',
-					karl: 'Services subsection entry -> SF.gov page link to the sewage report Transaction (report regroup, 2026-11-25). The description is a copy of the destination page Description, which is what Karl renders here; see the page-level note.'
-				},
-				{
-					title: 'Report mold',
-					target: 'moldReport',
-					karl: 'Services subsection entry -> SF.gov page link to the mold report Transaction (report regroup, 2026-11-25). The description is a copy of the destination page Description, which is what Karl renders here; see the page-level note.'
-				},
-				{
-					title: 'Report garbage, clutter, or overgrown plants',
-					target: 'garbageReport',
-					karl: 'Services subsection entry -> SF.gov page link to the garbage-and-clutter report Transaction (report regroup, 2026-11-25). The description is a copy of the destination page Description, which is what Karl renders here; see the page-level note.'
-				},
-				{
-					title: 'Healthy housing conditions',
-					target: 'healthyHousingTopic',
-					karl: 'Services subsection entry -> SF.gov page link to the Healthy housing conditions Topic, which the Healthy housing and pest resources collection folded into (Topic merge, 2026-11-25).'
-				},
-				{
-					title: 'Learn what Healthy Housing and Vector Control can inspect',
-					target: 'scopeInfo',
-					karl: 'Services subsection entry -> SF.gov page link to the inspection-scope Information page. This integrates the live topic’s "Healthy housing inspection programs" service and is also the safe route for a visitor who cannot identify their condition.'
-				},
-				{
-					title: 'Guides in other languages',
-					target: 'languageGuides',
-					karl: 'Services subsection entry -> SF.gov page link to the translated-guides Resource Collection (a PROPOSED page). Placed last under the reporting services so a visitor who does not read English finds it beside the reporting routes. As with every subsection entry, Karl renders the destination title and Description, so keep this title in sync with `languageGuides`.'
+					title: 'Pay a Healthy Housing citation',
+					target: 'payCitation',
+					karl: 'Services subsection entry -> SF.gov page link to `payCitation`. Karl renders that page’s own Title and Description; see the page-level note.'
 				}
 			]
 		},
 		{
 			heading: 'If you rent',
-			component: 'resources',
-			karl: 'Agency -> Resources. Use one Resources subsection titled "If you rent"; each card becomes an SF.gov page link. It puts tenant protections and reporting expectations where a renter can find them without scanning owner-only services.',
+			component: 'services',
+			karl: 'Agency -> Services. Use a second Services subsection titled "If you rent"; each card becomes an SF.gov page link. It keeps what a tenant needs after reporting, and after a notice, apart from owner-only services.',
 			kind: 'body',
 			cardClass: 'inherits',
 			cards: [
 				{
-					title: 'Tenant rights when reporting housing conditions',
-					target: 'tenantRights',
-					karl: 'Resources subsection entry -> SF.gov page link to the tenant-rights Information page.'
-				},
-				{
 					title: 'What happens after you report a housing or pest problem',
 					target: 'afterReport',
-					karl: 'Resources subsection entry -> SF.gov page link to the after-report Information page.'
+					karl: 'Services subsection entry -> SF.gov page link to `afterReport`. Karl renders that page’s own Title and Description; see the page-level note.'
 				},
 				{
-					title: 'Correct a violation and close your case',
-					target: 'stepCorrectViolation',
-					karl: 'Resources subsection entry -> SF.gov page link to the Correct a violation Step by step, which Fix your violation merged into (C1, decided Nov 24, 2026).'
+					title: 'Tenant rights when reporting housing conditions',
+					target: 'tenantRights',
+					karl: 'Services subsection entry -> SF.gov page link to `tenantRights`. Karl renders that page’s own Title and Description; see the page-level note.'
+				},
+				{
+					title: 'What tenants need to do after a Notice of Violation',
+					target: 'tenantNoticeSteps',
+					karl: 'Services subsection entry -> SF.gov page link to `tenantNoticeSteps`. Karl renders that page’s own Title and Description; see the page-level note.'
 				}
 			]
 		},
 		{
 			heading: 'If you own or manage a building',
-			component: 'resources',
-			karl: 'Agency -> Resources. Use a second Resources subsection titled "If you own or manage a building"; each card becomes an SF.gov page link. This makes owner compliance a distinct path instead of mixing it with a tenant’s urgent reporting choices.',
+			component: 'services',
+			karl: 'Agency -> Services. Use a third Services subsection titled "If you own or manage a building"; each card becomes an SF.gov page link. Owner compliance is its own path rather than mixed into a tenant’s choices.',
 			kind: 'body',
 			cardClass: 'inherits',
 			cards: [
 				{
 					title: 'Property owner responsibilities',
 					target: 'ownerHub',
-					karl: 'Resources subsection entry -> SF.gov page link to the owner Resource Collection.'
+					karl: 'Services subsection entry -> SF.gov page link to `ownerHub`. Karl renders that page’s own Title and Description; see the page-level note.'
 				},
 				{
 					title: 'Integrated pest management for property owners and managers',
 					target: 'ownerGuidance',
-					karl: 'Resources subsection entry -> SF.gov page link to the owner-guidance Information page.'
+					karl: 'Services subsection entry -> SF.gov page link to `ownerGuidance`. Karl renders that page’s own Title and Description; see the page-level note.'
 				},
 				{
 					title: 'Pay your annual Healthy Housing fee for apartment buildings',
 					target: 'payFee',
-					karl: 'Resources subsection entry -> SF.gov page link to the fee-payment Transaction.'
+					karl: 'Services subsection entry -> SF.gov page link to `payFee`. Karl renders that page’s own Title and Description; see the page-level note.'
 				}
 			]
 		},
 		{
-			heading: 'Look up records and rules',
+			heading: 'Learn the rules',
 			component: 'resources',
-			karl: 'Agency -> Resources. Use a third Resources subsection titled "Look up records and rules"; each card becomes an SF.gov page link or an external municipal-code link. Reference tasks follow action tasks so they do not obscure reporting choices. The three Health Code articles preserve the live topic’s code references while keeping Article 11’s plain-language guide first.',
+			karl: 'Agency -> Resources. Use one Resources subsection titled "Learn the rules"; each card becomes an SF.gov page link. What HHVC can inspect, and the Article 11 rules in plain language.',
 			kind: 'body',
 			cardClass: 'inherits',
 			cards: [
 				{
-					title: 'Find complaints and inspection records',
-					target: 'findRecords',
-					karl: 'Resources subsection entry -> SF.gov page link to the records lookup Transaction. The Look up building records collection it replaced folded into the Topic (2026-11-25).'
+					title: 'Learn what Healthy Housing and Vector Control can inspect',
+					target: 'scopeInfo',
+					karl: 'Resources subsection entry -> SF.gov page link to `scopeInfo`. Karl renders that page’s own Title and Description; see the page-level note.'
 				},
 				{
 					title: 'San Francisco Health Code housing rules in plain language',
 					target: 'article11Guide',
-					karl: 'Resources subsection entry -> SF.gov page link to the Article 11 Report page.'
+					karl: 'Resources subsection entry -> SF.gov page link to `article11Guide`. Karl renders that page’s own Title and Description; see the page-level note.'
+				}
+			]
+		},
+		{
+			heading: 'More records and guides',
+			component: 'resources',
+			karl: 'Agency -> Resources. Use a second Resources subsection titled "More records and guides"; each card becomes an SF.gov page link. The complaints and inspections lookup is a Quick link, so this holds the other records lookup and the translated guides.',
+			kind: 'body',
+			cardClass: 'inherits',
+			cards: [
+				{
+					title: 'Find residential hotel and shelter records',
+					target: 'findHotelRecords',
+					karl: 'Resources subsection entry -> SF.gov page link to `findHotelRecords`. Karl renders that page’s own Title and Description; see the page-level note.'
 				},
 				{
-					title: 'Health Code Article 1: Animals',
-					text: 'Read the City rules about keeping and feeding animals.',
-					url: 'https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_health/0-0-0-12',
-					karl: 'Resources subsection entry -> external municipal-code link from the live topic preview. Article 1 is relevant to animal-related public-health nuisances; do not summarize legal requirements here.'
-				},
-				{
-					title: 'Health Code Article 2: Communicable diseases',
-					text: 'Read the City rules on communicable-disease prevention and rodent control.',
-					url: 'https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_health/0-0-0-59718',
-					karl: 'Resources subsection entry -> external municipal-code link from the live topic preview. Article 2 includes the rodent-control provision HHVC may enforce through Article 11; do not summarize legal requirements here.'
-				},
-				{
-					title: 'Make a public records request',
-					target: 'publicRecords',
-					karl: 'Resources subsection entry -> SF.gov page link to the public-records Transaction.'
+					title: 'Guides in other languages',
+					target: 'languageGuides',
+					karl: 'Resources subsection entry -> SF.gov page link to `languageGuides`. Karl renders that page’s own Title and Description; see the page-level note. `languageGuides` is a PROPOSED page.'
 				}
 			]
 		},
@@ -178,43 +169,40 @@ export const hhvcAgency = {
 			// comment saved against them. The key is the ORIGINAL slug on purpose.
 			fieldKey: 'need-another-city-housing-service',
 			component: 'resources',
-			karl: 'Agency -> Resources. Use a final Resources subsection for out-of-scope referrals. These are a few links (the Topic by SF.gov page link, the two Citywide services as External links) rather than a parallel directory, so the HHVC page remains limited to Article 11 while still giving a visitor a clear next destination. Keep it that way: each addition here is a scope claim in reverse, and a section that grows past a handful stops reading as "not us, try here" and starts reading as a second, worse copy of the Citywide topic.',
+			karl: 'Agency -> Resources. Use a final Resources subsection for out-of-scope referrals, as two External links to Citywide services. Keep it to a few links: each addition here is a scope claim in reverse, and a section that grows past a handful stops reading as "not us, try here".',
 			kind: 'body',
 			cardClass: 'inherits',
 			cards: [
 				{
-					title: 'Healthy housing conditions',
-					target: 'healthyHousingTopic',
-					karl: 'Resources subsection entry -> SF.gov page link to the Healthy housing conditions Topic (`healthyHousingTopic`), which this mockup redesigns, so it is linked by corpus key rather than by URL (audit 2026-12-13). Karl renders the Topic\'s own Title and Description here. Its old authored text called it a route to services "outside HHVC", which is wrong for this corpus: the Topic lists HHVC\'s own report, lookup and guidance pages, and its editorNote records that the live page\'s lead content is not reproduced. Lead and the other non-Article-11 concerns are routed by "Report a health nuisance or hazard" below. The same Topic is also the last entry under "Get help with pests, mold, or trash"; whether it belongs in this out-of-scope list at all is a content decision left open.'
-				},
-				{
 					title: 'Report a health nuisance or hazard',
 					text: 'Use the Citywide 311 service for lead, water, food, pesticide, or business hygiene concerns.',
 					url: 'https://www.sf.gov/report-health-nuisance-or-hazards',
-					karl: 'Resources subsection entry -> External link to the Citywide Environmental Health reporting service. This integrates the broad 311 intake without duplicating its non-HHVC services in the Article 11 page model.'
+					karl: 'Resources subsection entry -> External link to the Citywide Environmental Health reporting service, for lead, water, food, pesticide, or business hygiene concerns that are not HHVC’s.'
 				},
 				{
 					title: 'Report a residential building concern',
 					text: 'Report problems with a building or living conditions in a residential building or residential hotel.',
 					url: 'https://www.sf.gov/report-residential-building-concern',
-					karl: 'Resources subsection entry -> External link to the Citywide residential-building reporting service. This is the FIRST service on the live "Healthy housing conditions" topic and the only one covering SRO habitability, but it spans structural and habitability problems well beyond Article 11, so it is a referral rather than an HHVC reporting path. It belongs here rather than in the Services section for that reason: a visitor whose problem is the building itself needs the door, and the HHVC page should not appear to own it.'
+					karl: 'Resources subsection entry -> External link to the Citywide residential-building reporting service. It spans structural and habitability problems well beyond Article 11, so it is a referral rather than an HHVC reporting path.'
 				}
 			]
 		},
 		{
 			heading: 'About Healthy Housing and Vector Control',
 			component: 'body',
-			karl: 'Agency -> About field. Its last paragraph is the scope line that used to introduce "Other City housing services": an Agency Resources subsection is links only, with no text of its own, so the line moved here (2026-11-26), as its own paragraph: on the end of the first one it made a 4-sentence paragraph, past SF.gov\'s 3. The two inline lists stay inline: this field is meant to stay short, and its one list is the About us link. Keep this short: the landing page should route tasks, not repeat a program overview. The closing link hands the overview to the About us page, which is otherwise reachable only from the office Location page.',
+			karl: 'Agency -> About field. Keep this short: the page routes tasks, and the About us page holds the program overview, linked from the first paragraph. The second paragraph names the Department of Building Inspection for leaks and leak-caused mold, which people often report to HHVC. The list says what HHVC takes reports about, in the plain words people use.',
 			kind: 'body',
-			bullets: ['[About Healthy Housing and Vector Control](aboutHhvcTeam)'],
 			paragraphs: [
-				'Healthy Housing and Vector Control is part of Environmental Health at the San Francisco Department of Public Health. We address pests, vectors, garbage, filth, animal waste, overgrown vegetation, and mold from humidity or condensation. Health Code Article 11 sets the rules for this work.',
-				{
-					text: 'Another City program may handle some concerns. These include lead safety, water service, noise, asbestos, and structural construction. Call 311 to find the right program.',
-					unverified: true,
-					unverifiedReason:
-						'No source in the repo confirms that 311 routes noise, asbestos, or structural construction concerns to the right City program. Existing pages send people to 311 for lead and water only. Confirm with HHVC before publication.'
-				}
+				'We are part of Environmental Health at the San Francisco Department of Public Health. San Francisco Health Code Article 11 sets the rules for our work. [About Healthy Housing and Vector Control](aboutHhvcTeam)',
+				'The Department of Building Inspection handles leaks from roofs and plumbing, and mold caused by a leak.',
+				'We handle reports about these problems in and around housing:'
+			],
+			bullets: [
+				'Rats, mice, insects, and pigeons',
+				'Mold',
+				'Garbage and overgrown plants',
+				'Animal waste',
+				'Sewage'
 			]
 		},
 		{

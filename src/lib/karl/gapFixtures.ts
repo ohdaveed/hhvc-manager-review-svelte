@@ -129,8 +129,8 @@ const healthyHousingTopic: Page = {
 
 /** U20: Agency subsections hold a title and links only, no intro text. */
 const SUBSECTION_INTROS: Record<string, string> = {
-	'Get help with pests, mold, or trash':
-		'Report a pest, mold, trash, or housing health issue through 311. If you know the type of condition, choose a focused reporting path below.',
+	'If you got a Notice of Violation':
+		'Fix the problems on your notice, ask a question about it, or pay a citation.',
 	'If you rent':
 		'You can ask the City for help with housing health problems. Learn how to report, what may happen next, and where to get tenant support.',
 	'If you own or manage a building':

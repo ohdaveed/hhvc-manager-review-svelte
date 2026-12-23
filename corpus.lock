@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "corpusHash": "72ae74196407b875188d9aec91ab6ac59c76aa2d6cd18e97651bbad00dcc2331",
+  "corpusHash": "60cacf887d917255c5a45678b5c94a272e5524eb008efecd846c893bdb2aeb58",
   "pages": {
     "article-11-compliance-for-property-owners": {
       "contentHash": "81f3770c6868047c5d7bde410d9af241004955d6c6336fd3f1943007dbac3997",
@@ -129,20 +129,27 @@
       }
     },
     "departments--healthy-housing-and-vector-control": {
-      "contentHash": "803b20654fa082c961158789447f7dd1ae39fbb6b99907849f740308cb99eadc",
+      "contentHash": "a6574bcbd7435287c5477586cfd2b61b692c4905bc14d9e0c42363c86f3357c6",
       "fieldHashes": {
-        "sections.about-healthy-housing-and-vector-control.bullets.0": "e37512c23166c962510967ef585876fec724eec3d3fea21d555aac60ae7667b3",
+        "sections.about-healthy-housing-and-vector-control.bullets.0": "81260fc985cd853a2874e3df5feb0a56089357945a8db5d32169faab4eaa4f2f",
+        "sections.about-healthy-housing-and-vector-control.bullets.1": "e6d591384e5f8a431c1e367ea5b981f780bcbe69d9af0f42f8674d697f963315",
+        "sections.about-healthy-housing-and-vector-control.bullets.2": "a274c93c93a1585413f71770c3ce4a41b642918cc2a0187d0c88cbd7b48bc212",
+        "sections.about-healthy-housing-and-vector-control.bullets.3": "cf6682adf72f9dc3413e89f5fdf20440e295bcf60bae8aeddc92ac7c16e68ead",
+        "sections.about-healthy-housing-and-vector-control.bullets.4": "533ebec76819b40654ec6efcb220ff80ab7f8eae17bea23edd0ec7c1b3abd6d1",
         "sections.about-healthy-housing-and-vector-control.heading": "b3a0da0297589220c360c0576541a7e4a1134dcf8060626c73f7264df3778cda",
-        "sections.about-healthy-housing-and-vector-control.paragraphs.0": "0359ae9f299a92e88c5fd189176c9b0b37d655eb4abb46e05bfd1d03458dd3b9",
-        "sections.about-healthy-housing-and-vector-control.paragraphs.1": "5660d340fed0aec29b1a82ea418f8d850f9fe2d04b385312e6a7c7472cff19ff",
-        "sections.get-help-with-pests-mold-or-trash.heading": "0b6b87c3f7a456736035d688dca0d81564e54ab2a3850487f7b6fcea0c3cde01",
+        "sections.about-healthy-housing-and-vector-control.paragraphs.0": "67156cd8b133f23250a5c47ea732b2c1370e0ba57aa323f3baefd3a6f1a59f96",
+        "sections.about-healthy-housing-and-vector-control.paragraphs.1": "b171b1fbc4e094a7b112cd07cb99e86ece6dbb8178e255400f180133b45e4e75",
+        "sections.about-healthy-housing-and-vector-control.paragraphs.2": "039db7d0c720b72a52791699802f6c39c8cb71d6ed8410d32b89c14490e988f3",
+        "sections.if-you-got-a-notice-of-violation.heading": "227eba802bd9e6dfe2a528017ef5ba0d805b7a1144e465137e9634676e6d2e47",
         "sections.if-you-own-or-manage-a-building.heading": "8108b33754cd36b8113570b4b6912aca645e19c4cfbc23dba1c75493a75336e8",
         "sections.if-you-rent.heading": "17ef362e8db7b8143bb4d9ce689d842ebf5786324a1d228b15ddf68d6e6e492f",
-        "sections.look-up-records-and-rules.heading": "155530329a9fe00962e15b10e21979da70f305ffd3ff0943caf2e0728d623a34",
+        "sections.learn-the-rules.heading": "83a2817525017e724ca1a9d1b97246e95fd9718f6f8898d82ae1bf5957c83569",
+        "sections.more-records-and-guides.heading": "79a0d0b8d421198a9a3807e4d02ab15138f8117c7c5cc736735178200b751b96",
         "sections.other-city-housing-services.heading": "1a4479c2b149470bbfedf0494f0367af286097b0e6a0becc29acb4b8c3deeb34",
         "sections.public-records.bullets.0": "28b1531e3eec2916afa43dbf1105993e7b2a8a44fe53243ed62d5b7ff3ff2da8",
         "sections.public-records.heading": "eedfd56ac16a3b91b64b2752569440bd9389bc5166b7b7d547c4d4c8d11bbb0a",
-        "summary": "19ed675a1bbc57dad851f9a26d6354e14c1a20a7bcb43f854b383586e46e7a60",
+        "sections.quick-links.heading": "3cbfe44ebc2194d2083a9b8ebefb4f33abe95246f1f98c25692b6aa5ece8cd59",
+        "summary": "703cf2fdae61a6d91c9f9ac9a0ab4b4da4ae000359f9483032433f3c2fb293ea",
         "title": "8a2847f0ee854052d30378a2ef091f979c9737bbd8219086a1e04dc0abd84f9f"
       }
     },

@@ -145,7 +145,10 @@ const sectionComponentSchema = z.enum([
 	// tags for Resource Collection's Custom section and Agency's required Public
 	// records panel, which karl-blocks.js maps by component.
 	'custom',
-	'public-records'
+	'public-records',
+	// Local divergence (2026-12-23): the tag for Agency's Quick links panel,
+	// which karl-blocks.js maps by component.
+	'quicklinks'
 ]);
 
 const sectionSchema = z.object({

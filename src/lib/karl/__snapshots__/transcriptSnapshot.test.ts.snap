@@ -2736,7 +2736,67 @@ Healthy Housing and Vector Control
 
 **Description:**
 
-We inspect homes for pests, mold, garbage, and sewage, and get problems fixed. Report a problem to 311.
+Report rats, mold, garbage, or sewage to 311. Find inspection records and get help with a violation notice.
+
+### Quick links — \`quicklinks\` [TYPE] — page not approved
+
+_The mockup heading “Quick links” is not typed anywhere — Karl’s Quick links panel has no heading field. Each card below becomes one Quick link._
+
+_Quick link 1 — Quick link -> SF.gov page link to the Healthy housing conditions Topic, which lists every HHVC report page. The nine report cards left this page for it._
+
+_Quick link 2 — Quick link -> SF.gov page link to the Correct a violation Step by step._
+
+_Quick link 3 — Quick link -> SF.gov page link to the records lookup Transaction._
+
+_Quick link 4 — Quick link -> SF.gov page link to the inspector-by-neighborhood lookup._
+
+**Quick link 1 — Link:**
+
+Internal link → “Healthy housing conditions”
+
+**Quick link 1 — Title:**
+
+Report a problem
+
+**Quick link 1 — Description:**
+
+Find the right 311 report for pests, mold, garbage, animal waste, or sewage.
+
+**Quick link 2 — Link:**
+
+Internal link → “Correct a violation and close your case”
+
+**Quick link 2 — Title:**
+
+Fix a violation
+
+**Quick link 2 — Description:**
+
+See the steps from a Notice of Violation to a closed case, and who does each one.
+
+**Quick link 3 — Link:**
+
+Internal link → “Find complaints and inspection records”
+
+**Quick link 3 — Title:**
+
+Find inspection records
+
+**Quick link 3 — Description:**
+
+Look up complaints, inspections, and violations by address.
+
+**Quick link 4 — Link:**
+
+Internal link → “Find your Healthy Housing inspector by neighborhood”
+
+**Quick link 4 — Title:**
+
+Find your inspector
+
+**Quick link 4 — Description:**
+
+See which inspector covers your neighborhood.
 
 ### Section title 1 — \`services_title\` [TYPE] — page not approved
 
@@ -2746,38 +2806,41 @@ _Required, and the Help Center is wrong that it defaults to blank — the form p
 
 Services
 
-### Subsection — \`services\` [TYPE] — page not approved
+### Subsection — \`services\` [CHOOSE] — page not approved
 
 _This block publishes the destination page’s title and its summary. Choose the page and type no description — anything typed here cannot appear._
 
 **Subsection — Title:**
 
-Get help with pests, mold, or trash
+If you got a Notice of Violation
 
-**External link 1 — Title:**
+1. Choose page: "Correct a violation and close your case" (\`stepCorrectViolation\` → /sf.gov/correct-a-violation-and-close-your-case)
+2. Choose page: "Question a Notice of Violation" (\`appealNotice\` → /sf.gov/question-notice-of-violation)
+3. Choose page: "Pay a Healthy Housing citation" (\`payCitation\` → /sf.gov/pay-healthy-housing-citation)
 
-Get help with pests, mold, or trash through 311
+### Subsection — \`services\` [CHOOSE] — page not approved
 
-**External link 1 — URL:**
+_This block publishes the destination page’s title and its summary. Choose the page and type no description — anything typed here cannot appear._
 
-https://www.sf.gov/topics--311-online-services
+**Subsection — Title:**
 
-**External link 1 — Description:**
+If you rent
 
-Start a City service request when you are not sure which Healthy Housing and Vector Control report fits.
+1. Choose page: "What happens after you report a housing or pest problem" (\`afterReport\` → /sf.gov/what-happens-after-you-report-housing-pest-problem)
+2. Choose page: "Tenant rights when reporting housing conditions" (\`tenantRights\` → /sf.gov/tenant-rights-and-reporting-housing-conditions)
+3. Choose page: "What tenants need to do after a Notice of Violation" (\`tenantNoticeSteps\` → /sf.gov/tenant-steps-after-notice-of-violation)
 
-1. Choose page: "Report rats or mice" (\`rodentsReport\` → /sf.gov/report-rats-or-mice)
-2. Choose page: "Report animal waste on a property" (\`animalWasteReport\` → /sf.gov/report-animal-waste-on-property)
-3. Choose page: "Report bed bugs" (\`bedBugReport\` → /sf.gov/report-bed-bugs)
-4. Choose page: "Report cockroaches or other insects" (\`insectsReport\` → /sf.gov/report-cockroaches-or-other-insects)
-5. Choose page: "Report mosquitoes or standing water" (\`mosquitoReport\` → /sf.gov/report-mosquitoes-or-standing-water)
-6. Choose page: "Report pigeon droppings, nesting, or feeding" (\`pigeonReport\` → /sf.gov/report-pigeon-droppings-nesting-or-feeding)
-7. Choose page: "Report a sewage leak or backup" (\`sewageReport\` → /sf.gov/report-sewage-leak-or-backup)
-8. Choose page: "Report mold" (\`moldReport\` → /sf.gov/report-mold)
-9. Choose page: "Report garbage, clutter, or overgrown plants" (\`garbageReport\` → /sf.gov/report-garbage-clutter-or-overgrown-plants)
-10. Choose page: "Healthy housing conditions" (\`healthyHousingTopic\` → /sf.gov/topics--healthy-housing-conditions)
-11. Choose page: "Learn what Healthy Housing and Vector Control can inspect" (\`scopeInfo\` → /sf.gov/learn-what-hhvc-can-inspect)
-12. Choose page: "Guides in other languages" (\`languageGuides\` → /sf.gov/guides-in-other-languages)
+### Subsection — \`services\` [CHOOSE] — page not approved
+
+_This block publishes the destination page’s title and its summary. Choose the page and type no description — anything typed here cannot appear._
+
+**Subsection — Title:**
+
+If you own or manage a building
+
+1. Choose page: "Property owner responsibilities" (\`ownerHub\` → /sf.gov/property-owner-responsibilities-hhvc)
+2. Choose page: "Integrated pest management for property owners and managers" (\`ownerGuidance\` → /sf.gov/integrated-pest-management-for-property-owners-and-managers)
+3. Choose page: "Pay your annual Healthy Housing fee for apartment buildings" (\`payFee\` → /sf.gov/pay-your-annual-healthy-housing-fee-apartment-buildings)
 
 ### Section title 2 — \`resources_title\` [TYPE] — page not approved
 
@@ -2793,61 +2856,23 @@ _This block publishes the destination page’s title and its summary. Choose the
 
 **Subsection — Title:**
 
-If you rent
+Learn the rules
 
-1. Choose page: "Tenant rights when reporting housing conditions" (\`tenantRights\` → /sf.gov/tenant-rights-and-reporting-housing-conditions)
-2. Choose page: "What happens after you report a housing or pest problem" (\`afterReport\` → /sf.gov/what-happens-after-you-report-housing-pest-problem)
-3. Choose page: "Correct a violation and close your case" (\`stepCorrectViolation\` → /sf.gov/correct-a-violation-and-close-your-case)
-
-### Subsection — \`resources\` [CHOOSE] — page not approved
-
-_This block publishes the destination page’s title and its summary. Choose the page and type no description — anything typed here cannot appear._
-
-**Subsection — Title:**
-
-If you own or manage a building
-
-1. Choose page: "Property owner responsibilities" (\`ownerHub\` → /sf.gov/property-owner-responsibilities-hhvc)
-2. Choose page: "Integrated pest management for property owners and managers" (\`ownerGuidance\` → /sf.gov/integrated-pest-management-for-property-owners-and-managers)
-3. Choose page: "Pay your annual Healthy Housing fee for apartment buildings" (\`payFee\` → /sf.gov/pay-your-annual-healthy-housing-fee-apartment-buildings)
-
-### Subsection — \`resources\` [CHOOSE] — page not approved
-
-_This block publishes the destination page’s title and its summary. Choose the page and type no description — anything typed here cannot appear._
-
-**Subsection — Title:**
-
-Look up records and rules
-
-**External link 3 — Title:**
-
-Health Code Article 1: Animals
-
-**External link 3 — URL:**
-
-https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_health/0-0-0-12
-
-**External link 3 — Description:**
-
-Read the City rules about keeping and feeding animals.
-
-**External link 4 — Title:**
-
-Health Code Article 2: Communicable diseases
-
-**External link 4 — URL:**
-
-https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_health/0-0-0-59718
-
-**External link 4 — Description:**
-
-Read the City rules on communicable-disease prevention and rodent control.
-
-1. Choose page: "Find complaints and inspection records" (\`findRecords\` → /sf.gov/find-complaints-and-inspection-records)
+1. Choose page: "Learn what Healthy Housing and Vector Control can inspect" (\`scopeInfo\` → /sf.gov/learn-what-hhvc-can-inspect)
 2. Choose page: "San Francisco Health Code housing rules in plain language" (\`article11Guide\` → /sf.gov/health-code-article-11-plain-language)
-3. Choose page: "Make a public records request" (\`publicRecords\` → /sf.gov/make-public-records-request-environmental-health)
 
 ### Subsection — \`resources\` [CHOOSE] — page not approved
+
+_This block publishes the destination page’s title and its summary. Choose the page and type no description — anything typed here cannot appear._
+
+**Subsection — Title:**
+
+More records and guides
+
+1. Choose page: "Find residential hotel and shelter records" (\`findHotelRecords\` → /sf.gov/find-residential-hotel-and-shelter-records)
+2. Choose page: "Guides in other languages" (\`languageGuides\` → /sf.gov/guides-in-other-languages)
+
+### Subsection — \`resources\` [TYPE] — page not approved
 
 _This block publishes the destination page’s title and its summary. Choose the page and type no description — anything typed here cannot appear._
 
@@ -2855,31 +2880,29 @@ _This block publishes the destination page’s title and its summary. Choose the
 
 Other City housing services
 
-**External link 2 — Title:**
+**External link 1 — Title:**
 
 Report a health nuisance or hazard
 
-**External link 2 — URL:**
+**External link 1 — URL:**
 
 https://www.sf.gov/report-health-nuisance-or-hazards
 
-**External link 2 — Description:**
+**External link 1 — Description:**
 
 Use the Citywide 311 service for lead, water, food, pesticide, or business hygiene concerns.
 
-**External link 3 — Title:**
+**External link 2 — Title:**
 
 Report a residential building concern
 
-**External link 3 — URL:**
+**External link 2 — URL:**
 
 https://www.sf.gov/report-residential-building-concern
 
-**External link 3 — Description:**
+**External link 2 — Description:**
 
 Report problems with a building or living conditions in a residential building or residential hotel.
-
-1. Choose page: "Healthy housing conditions" (\`healthyHousingTopic\` → /sf.gov/topics--healthy-housing-conditions)
 
 ### About — \`about_description\` [TYPE] — page not approved
 
@@ -2889,11 +2912,17 @@ About Healthy Housing and Vector Control
 
 **Text:**
 
-Healthy Housing and Vector Control is part of Environmental Health at the San Francisco Department of Public Health. We address pests, vectors, garbage, filth, animal waste, overgrown vegetation, and mold from humidity or condensation. Health Code Article 11 sets the rules for this work.
+We are part of Environmental Health at the San Francisco Department of Public Health. San Francisco Health Code Article 11 sets the rules for our work. [About Healthy Housing and Vector Control](aboutHhvcTeam)
 
-Another City program may handle some concerns. These include lead safety, water service, noise, asbestos, and structural construction. Call 311 to find the right program.
+The Department of Building Inspection handles leaks from roofs and plumbing, and mold caused by a leak.
 
-- [About Healthy Housing and Vector Control](aboutHhvcTeam)
+We handle reports about these problems in and around housing:
+
+- Rats, mice, insects, and pigeons
+- Mold
+- Garbage and overgrown plants
+- Animal waste
+- Sewage
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
@@ -2914,6 +2943,26 @@ Public records
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
 - "Make a public records request" → Internal link → “Make a public records request”
+
+### Contact us — \`contact\` [TYPE] — page not approved
+
+_Address is a snippet chooser referencing a stored Address record, not inline fields, and Phone number’s first field is labelled "Owner" rather than "Name"._
+
+**Phone number:**
+
+311 (to report a problem)
+
+**Phone number:**
+
+415-252-3800
+
+**Email:**
+
+healthyhousing@sfdph.org
+
+**Additional info:**
+
+Need help in person? Go to the Environmental Health counter at the Permit Center, 49 South Van Ness Ave, 2nd floor. Staff there can take paperwork and contact us for you. They cannot take samples.
 
 ### Redirect this page to — \`agency_redirect\` [TYPE] — page not approved
 

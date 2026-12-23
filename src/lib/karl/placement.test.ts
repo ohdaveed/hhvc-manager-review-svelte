@@ -737,12 +737,12 @@ describe('Agency', () => {
 	const p = of('hhvcAgency');
 
 	it('tells the two Subsection panels apart by the section they sit under', () => {
-		expect(p.sections.get('get-help-with-pests-mold-or-trash')?.label).toBe(
-			'Services · Subsection'
+		expect(p.sections.get('if-you-got-a-notice-of-violation')?.label).toBe(
+			'Services · Subsection 1'
 		);
-		expect(p.sections.get('if-you-rent')?.label).toBe('Resources · Subsection 1');
-		expect(p.fields.get('sections.look-up-records-and-rules.heading')?.label).toBe(
-			'Resources · Subsection 3 · Title'
+		expect(p.sections.get('if-you-rent')?.label).toBe('Services · Subsection 2');
+		expect(p.fields.get('sections.more-records-and-guides.heading')?.label).toBe(
+			'Resources · Subsection 2 · Title'
 		);
 		expect(p.panels.filter((x) => x.label.endsWith('Subsection')).map((x) => x.label)).toEqual([
 			'Services · Subsection',
@@ -758,7 +758,7 @@ describe('Agency', () => {
 		expect(f?.reasons[0]).toMatch(/Title and a list of links/);
 		expect(g.sections.get('if-you-rent')?.status).toBe('placed');
 		expect(g.unplaced.map((u) => u.subject)).toEqual([
-			'“Get help with pests, mold, or trash”',
+			'“If you got a Notice of Violation”',
 			'“If you rent”',
 			'“If you own or manage a building”',
 			'“Other City housing services”'
@@ -777,6 +777,15 @@ describe('Agency', () => {
 			required: true,
 			filled: true
 		});
+	});
+
+	it('fills Quick links from its tagged section, at the top of the page', () => {
+		expect(p.panels.find((x) => x.rawName === 'quicklinks')).toMatchObject({ filled: true });
+		expect(p.sections.get('quick-links')).toMatchObject({
+			label: 'Quick links',
+			status: 'placed'
+		});
+		expect(p.fields.get('sections.quick-links.cards.0.text')?.label).toBe('Quick links · Item 1');
 	});
 
 	it('doubts resource tiles on Agency, and the URL', () => {
