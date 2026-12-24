@@ -62,6 +62,10 @@ const FEE_SCHEDULE = {
 	title: 'DPH-EHB fee schedule FY26-27',
 	location: 'docs/source/hhvc-policy/2026-07-06-dph-ehb-fee-schedule-fy26-27.pdf'
 };
+const FEE_CERTIFICATION = {
+	title: "Controller's Office Fee Certification FY 2026-27 (May 20, 2026)",
+	location: 'https://media.api.sf.gov/documents/Fee_Certification_-_FY_2026-27_5.20.26.pdf'
+};
 
 export const VERIFIED_FACTS: VerifiedFact[] = [
 	{
@@ -78,6 +82,32 @@ export const VERIFIED_FACTS: VerifiedFact[] = [
 		source: FEE_SCHEDULE,
 		checkedOn: '2026-07-06',
 		checkedBy: AUDIT
+	},
+	{
+		id: 'annual-fee-7-to-10-units',
+		claim: 'The FY26-27 annual Healthy Housing fee for a building with 7 to 10 units is $175.',
+		source: FEE_CERTIFICATION,
+		checkedOn: '2026-12-24',
+		checkedBy: 'Content review against the published certification'
+	},
+	{
+		id: 'reinspection-half-hour-rates',
+		claim:
+			'When a reinspection takes more than one hour, the FY26-27 fee for each additional half hour is $128 for inspectors and $115 for technicians.',
+		source: FEE_CERTIFICATION,
+		checkedOn: '2026-12-24',
+		checkedBy: 'Content review against the published certification'
+	},
+	{
+		id: 'case-close-needs-fees-paid',
+		claim:
+			'A case does not close until the owner has paid any reinspection fees and late penalties.',
+		source: {
+			title: 'San Francisco Health Code Sec. 596(f)',
+			location: 'https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_health/0-0-0-1890'
+		},
+		checkedOn: '2026-12-24',
+		checkedBy: 'Content review against the code; practice confirmed by the site owner'
 	}
 ];
 
@@ -217,15 +247,21 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
 
 	// --- Fees
 	{
-		id: 'fee-7-to-10-units',
-		question: 'What is the FY26-27 annual Healthy Housing fee for a building with 7 to 10 units?',
-		note: 'Posted worksheet says $174; the Controller fee-adjustment table rounds $174.50 to $175.',
+		id: 'citation-appeal-route',
+		question:
+			'How does someone appeal a Healthy Housing citation: who receives the appeal, by when, and with what form and deposit?',
+		note: 'The mockup follows the code: appeal to the Controller within 30 days of service, with the full fine as a deposit or a hardship waiver (Health Code Sec. 596.5(b); Administrative Code Secs. 100.8 and 100.9). HHVC has not confirmed that its citations use this route or include a form.',
 		fields: [
-			{
-				slug: 'sf.gov/pay-your-annual-healthy-housing-fee-apartment-buildings',
-				path: 'sections.0.steps.1.bullets.2'
-			}
+			{ slug: 'sf.gov/pay-healthy-housing-citation', path: 'sections.0.steps.3.text.0' },
+			{ slug: 'sf.gov/pay-healthy-housing-citation', path: 'sections.0.steps.3.bullets.0' },
+			{ slug: 'sf.gov/pay-healthy-housing-citation', path: 'sections.0.steps.3.bullets.1' }
 		]
+	},
+	{
+		id: 'reinspection-late-penalty',
+		question: 'What late penalty does HHVC charge on an unpaid reinspection invoice?',
+		note: 'Health Code Sec. 609.1(b) says $40 after 30 days. The FY26-27 certification lists only the annual fee penalty ($10 after 30 days, $30 after 60 days, Sec. 609(d)). No page states a reinspection late penalty, so this question names no field.',
+		fields: []
 	},
 
 	// --- Mosquito Control and IPM education
@@ -333,18 +369,6 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
 			{
 				slug: 'sf.gov/what-to-expect-when-your-building-is-treated-for-pests',
 				path: 'sections.2.bullets.0'
-			}
-		]
-	},
-	{
-		id: 'reinspection-half-hour-fees',
-		question:
-			'What are the FY 2026-27 additional half-hour reinspection fees for an Environmental Health Inspector and a Technician?',
-		note: 'The fee page callout quotes $128 (Inspector) and $115 (Technician) per additional half-hour alongside the confirmed $256/$234 hourly rates; confirm against the FY 2026-27 fee schedule (C7b).',
-		fields: [
-			{
-				slug: 'sf.gov/pay-your-annual-healthy-housing-fee-apartment-buildings',
-				path: 'sections.0.steps.1.callout'
 			}
 		]
 	},

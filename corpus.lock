@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "corpusHash": "60cacf887d917255c5a45678b5c94a272e5524eb008efecd846c893bdb2aeb58",
+  "corpusHash": "79d355c0341c75934b37a3ff40abaa2dd8ca7ab2d63676fa5f8dd7a15455e361",
   "pages": {
     "article-11-compliance-for-property-owners": {
-      "contentHash": "81f3770c6868047c5d7bde410d9af241004955d6c6336fd3f1943007dbac3997",
+      "contentHash": "9bd567833b5dd1fe4dd5db274434d0793656a55f09a4ca70b65cd51f884a03ed",
       "fieldHashes": {
         "sections.contact-healthy-housing-and-vector-control.heading": "894fd5f4df753dfd3e6a91a16b05555a82f9340ef3a31198ed566d93ed7505c2",
         "sections.contact-healthy-housing-and-vector-control.paragraphs.0": "828a6f144909c96956f4ccc9dfad64ba06b8b178b0cbf5e179c2f8f32f36d8a7",
@@ -20,8 +20,8 @@
         "sections.if-you-get-a-report-or-notice.paragraphs.1": "aafcd5e2eab9db75e6af544155d6eee786dbe96302352f29c9b8ddbcad323b91",
         "sections.if-you-need-more-time-or-miss-a-deadline.heading": "b8968ab75393dfeda5306fed78a1ed1679da106ece644cd7073c3049d9ef1930",
         "sections.if-you-need-more-time-or-miss-a-deadline.paragraphs.0": "e9c98232367eb1e84a575f3edd40234ab1758d67e978318a20680619e7244fe7",
-        "sections.if-you-need-more-time-or-miss-a-deadline.paragraphs.1": "c9a31d607416150fb1d3438b04e90c0459cc9255ae118eb19a34e576f6991c3f",
-        "sections.if-you-need-more-time-or-miss-a-deadline.paragraphs.2": "44c7dab0ffd8af4350b4c0b32a60cee768b174208ba0b0c1181fbe9e188962ab",
+        "sections.if-you-need-more-time-or-miss-a-deadline.paragraphs.1": "aa9a0c044bba66bbc25334eba781303ed064efdd11740d926699e632d90c1e14",
+        "sections.if-you-need-more-time-or-miss-a-deadline.paragraphs.2": "b8ba1df21ba07255443d57fd29cb866cdf8f2a2cb2a414cd3f647ec05d7a20b5",
         "sections.if-you-need-more-time-or-miss-a-deadline.paragraphs.3": "40ff7e7a4210578533f4337bedb910ee68617a8d59790abd4442c93cc74a7d7e",
         "sections.keep-records-and-stay-in-compliance.bullets.0": "1bd13073d8730048e747cd74e8c8d1520c06b280e42e107ba4a551c5b687490b",
         "sections.keep-records-and-stay-in-compliance.bullets.1": "6803a53cf21243433361a0aafc172fb6252ff264827a7d7195aaa8d683a0abd8",
@@ -29,7 +29,7 @@
         "sections.keep-records-and-stay-in-compliance.heading": "6c3ec1c4806d74ff4c3fc2b3c7ee3c269acd3423af2da72bcb494dc0c9ac8558",
         "sections.legal-authority.bullets.0": "c75bf23d92bf2062ac0f8c1547d3313941460bdbb5ae8e32fdf1f5cc7be2d51c",
         "sections.legal-authority.bullets.1": "a82f1d36bd8dda80b6551acd38c18afc8f048967c4dd830a7d7e973a3435c82a",
-        "sections.legal-authority.bullets.2": "363739958a8c27200ff2b565882dda60884e8b791bad15ff67f78cf679764fe6",
+        "sections.legal-authority.bullets.2": "e4d28ca7151f08220a4c3a6f869c67dda4a937cbbb2bf1b922474fd9e988d605",
         "sections.legal-authority.bullets.3": "bf5f74390b12c130d177b850441816eb1662cac579e23160de84a1e635fff5b5",
         "sections.legal-authority.bullets.4": "bb998aae1e967a2e73239bd8a18dce23f30ac3d71321087bec0b90a0c6f922a0",
         "sections.legal-authority.heading": "6963444260630d2818f9414a0b6936d3bdeed913b77ccab9223f3097f8864417",
@@ -116,7 +116,7 @@
       }
     },
     "correct-a-violation-and-close-your-case": {
-      "contentHash": "a0d4f506ba58edaec2e67c9747d2737c6597cbad5a00e879569b0c3d07fcf119",
+      "contentHash": "d5a1a1283eb3255a1a50f65cc2e596afea37deb939f3ba45ebe856fd8044a677",
       "fieldHashes": {
         "sections.what-to-do.heading": "f47f1edc44ed92664871471b0cf8f463813788468c23680c12f52a36c2827e26",
         "sections.who-this-information-is-for.bullets.0": "571b7a788578e4db4dceea1fe9f27697489128cce582e5697dff5200dcd46611",
@@ -664,7 +664,7 @@
       }
     },
     "pay-healthy-housing-citation": {
-      "contentHash": "3d93496d4f76f515a73bc530f660862567b7e3caab29fa9b3c933b2ec5e3a180",
+      "contentHash": "387abac5a7ae8de3e74466b2cd7b416ec6f1284d811b7cd353d0700d6feb7b2e",
       "fieldHashes": {
         "primaryAgency": "8a2847f0ee854052d30378a2ef091f979c9737bbd8219086a1e04dc0abd84f9f",
         "sections.related-pages.heading": "a3aae40a974e7f32803330a6f1d580ad7223dbb71dbf6b5c50bd5ed71cd2efbe",
@@ -674,7 +674,7 @@
       }
     },
     "pay-your-annual-healthy-housing-fee-apartment-buildings": {
-      "contentHash": "6b4a23ceabf9efe2e001942417e05858c76ef996a9eb5ce879d3ae1e1f19422f",
+      "contentHash": "e95457e7eee17e6e452202aa040aaa80f5db4f0988d2336ea3458c30d3a471e3",
       "fieldHashes": {
         "primaryAgency": "8a2847f0ee854052d30378a2ef091f979c9737bbd8219086a1e04dc0abd84f9f",
         "sections.related-pages.heading": "a3aae40a974e7f32803330a6f1d580ad7223dbb71dbf6b5c50bd5ed71cd2efbe",
@@ -781,7 +781,7 @@
       }
     },
     "report-a-pest-problem": {
-      "contentHash": "bfdd3a7ffc099a92d17338ddc7edbaca1bc195c6d155915fabc3bcc5c27e271b",
+      "contentHash": "25d8a0947dd1ef4396c8307bcd4f462a7541ad64b93678693b7e3936fe107c70",
       "fieldHashes": {
         "sections.what-to-do.heading": "f47f1edc44ed92664871471b0cf8f463813788468c23680c12f52a36c2827e26",
         "sections.who-this-information-is-for.bullets.0": "a527b0db5457b8ba908158e4414bac4d656f0faaaebf9998a3a3127ad3e7a5dd",
@@ -1041,7 +1041,7 @@
       }
     },
     "what-happens-after-you-report-housing-pest-problem": {
-      "contentHash": "72d0a1a55f11b6905b5d8044032cee4b630fbb222f241a603792dca704cff3ab",
+      "contentHash": "c12ad01e5f0c86d64fd9083e770cf4b494722dd779aee116ecaa121e00ddc924",
       "fieldHashes": {
         "sections.deadlines-to-fix-a-violation.bullets.0": "401e9605fea8a86213ceac57dfc20be14c31e4327cbd3a0bc0f71c4095f45d44",
         "sections.deadlines-to-fix-a-violation.bullets.1": "b4f2be3fc116bd90dc3944bea7ff36a91cc4d57f9b967bf318dcc2067e13b344",
@@ -1062,7 +1062,7 @@
         "sections.how-to-follow-up-on-your-report.paragraphs.0": "855aca1a91b42c28711d76fd263561133cfbedacb3199a2231f914ee383aa6a6",
         "sections.if-a-problem-is-found.heading": "9895baa9750e1a0711e781788a6520e394a8f5917dc1a115b19ccd31b08866f4",
         "sections.if-a-problem-is-found.paragraphs.0": "66e933ed97965ed12eac7a98b41ed9915a9eb03fa0f94d09eb124e26c018e4ec",
-        "sections.if-a-problem-is-found.paragraphs.1": "df82484a4b3714bcd61967934df253e0cab45dbf8fd3589016628e115627c9cc",
+        "sections.if-a-problem-is-found.paragraphs.1": "4abdd3c1e3cf0ac05f04ed398ef12e7170c956466d87d13391c758cb8a1e34fc",
         "sections.related-pages.heading": "a3aae40a974e7f32803330a6f1d580ad7223dbb71dbf6b5c50bd5ed71cd2efbe",
         "sections.tenant-rights-and-retaliation.bullets.0": "81d65eef6f25855d5cb58a295dec6de2992e44622225325d2dd2cafe97aa62eb",
         "sections.tenant-rights-and-retaliation.heading": "cf8cd5d9cb1ea992c332b1f8c67589f274774f39b5df5ee06d1957248dae9d56",

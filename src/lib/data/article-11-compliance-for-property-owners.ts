@@ -39,12 +39,12 @@ export const article11Compliance = {
 		},
 		{
 			heading: 'If you need more time or miss a deadline',
-			karl: 'Maps to the "If you need more time or miss a deadline" Title and text block: Title = this heading, Text = the paragraphs below. Moved on 2026-11-26 from "What happens after you report" (its Extensions bullet and "If a deadline is missed" section), which is written for the person who reported; what an owner must act on belongs here. Reinspection rates ($256/hour inspector, $234/hour technician) verified against the SFDPH Environmental Health Branch Fee Schedule, "Rates effective 7/1/26-6/30/27" (docs/source/hhvc-policy/2026-07-06-dph-ehb-fee-schedule-fy26-27.md). FLAG: the Director\'s Hearing / attorneys\' fees enforcement chain carries an Unverified pill (source-of-truth audit 2026-07-06) and needs legal confirmation.',
+			karl: 'Maps to the "If you need more time or miss a deadline" Title and text block: Title = this heading, Text = the paragraphs below. Moved on 2026-11-26 from "What happens after you report" (its Extensions bullet and "If a deadline is missed" section), which is written for the person who reported; what an owner must act on belongs here. Reinspection rates ($256/hour inspector, $234/hour technician) verified against the SFDPH Environmental Health Branch Fee Schedule, "Rates effective 7/1/26-6/30/27" (docs/source/hhvc-policy/2026-07-06-dph-ehb-fee-schedule-fy26-27.md). The first reinspection is covered under Health Code Sec. 609.1(c). The $10 and $30 penalties are certified for the annual fee only (Sec. 609(d)); do not apply them to reinspection invoices. FLAG: the Director\'s Hearing / attorneys\' fees enforcement chain carries an Unverified pill (source-of-truth audit 2026-07-06) and needs legal confirmation.',
 			kind: 'body',
 			paragraphs: [
 				'Contact the inspector named on your notice before the deadline if you need more time. Healthy Housing and Vector Control may give you an extension.',
-				'If you miss the deadline, we may charge reinspection fees. These are $256/hour for inspectors and $234/hour for technicians.',
-				'Invoices must be paid within 30 days. Unpaid bills get a $10 or $30 late penalty, and interest accrues at 1.5% per month.',
+				'If you pay the annual Healthy Housing fee, it covers the first reinspection. You pay for each one after that. The cost is $256 per hour for an inspector or $234 per hour for a technician.',
+				'Pay each invoice within 30 days of its due date. If your annual fee is late, you owe a $10 penalty after 30 days, or $30 after 60 days. The City can also charge 1.5% interest per month and place a lien on your property.',
 				{
 					text: "If violations continue, you could get a citation or face civil liability. There could also be a Director's Hearing to recover attorneys' fees and administrative abatement costs.",
 					unverified: true,
@@ -102,7 +102,7 @@ export const article11Compliance = {
 			bullets: [
 				'**Sec. 581:** Defines the public health nuisances covered by this article, including pest, garbage, mold, and rodent conditions.',
 				'**Sec. 596:** Sets the complaint, inspection, and notice of violation process.',
-				'**Sec. 600:** Authorizes criminal, civil, and administrative penalties of up to $1,000 per violation per day.',
+				'**Sec. 600:** Sets the penalties. Civil and administrative penalties can be up to $1,000 per violation per day. A violation is also a crime (a misdemeanor). If a court convicts you, you could pay a fine of $100 to $1,000, go to jail for 10 days to 3 months, or both.',
 				'[View Health Code Article 11 on municode](https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_health/0-0-0-1890)',
 				'[See the full section-by-section mapping](article11Guide)'
 			]

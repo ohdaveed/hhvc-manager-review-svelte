@@ -61,13 +61,27 @@ export const payCitation = {
 				{
 					title: 'If you think the citation is wrong',
 					text: [
-						'Contact the investigator named on your notice if you disagree. Do not simply withhold payment.'
+						{
+							text: 'You can appeal a citation. The Controller must get your appeal within 30 days of the date the citation was served. If you miss that date, the citation is final.',
+							unverified: true,
+							unverifiedReason:
+								'From Health Code Sec. 596.5(b) and Administrative Code Ch. 100 (Secs. 100.8 and 100.9). Confirm with HHVC that its citations follow this route before publication.'
+						}
 					],
 					bullets: [
-						'[Question a Notice of Violation](appealNotice)',
-						'Contact the investigator named on your notice before the due date.'
+						{
+							text: 'Use the appeal form that came with your citation.',
+							unverified: true,
+							unverifiedReason: 'Confirm with HHVC that its citations come with an appeal form.'
+						},
+						{
+							text: 'Send the full fine as a deposit with your appeal. If you cannot afford it, apply for a hardship waiver instead.',
+							unverified: true,
+							unverifiedReason:
+								'From Administrative Code Ch. 100 (Secs. 100.8 and 100.9). Confirm the deposit and waiver process with HHVC before publication.'
+						}
 					],
-					karl: 'Section 4. No dispute deadline is stated. HHVC confirmed on 2026-08-31 that there is no appeal route for a notice — questions go to the investigator named on it — so this step routes there rather than describing a process.'
+					karl: 'Section 4. Covers a citation, not a notice. HHVC confirmed on 2026-08-31 that a Notice of Violation has no appeal route, so the link to Question a Notice of Violation is not in this step. The citation route comes from the code and is flagged until HHVC confirms it.'
 				}
 			]
 		},

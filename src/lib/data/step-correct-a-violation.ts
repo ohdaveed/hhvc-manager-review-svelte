@@ -96,7 +96,7 @@ export const stepCorrectViolation = {
 								'No tier-1 source confirms whether a partial correction can close part of a multi-condition notice. Confirm with HHVC before publication.'
 						},
 						'You can drop off copies of your proof at the Environmental Health counter, 49 South Van Ness Ave, 2nd floor. We count it as received that day.',
-						'Dropping off proof does not close your case. The case closes when a follow-up inspection shows the conditions were corrected.',
+						'Dropping off proof does not close your case. We must confirm that the conditions were corrected. The owner must also pay any reinspection fees and late penalties.',
 						'[Environmental Health office](ehOffice)'
 					],
 					karl: 'Step 5. Holds the follow-up page’s "Document your work" (C1): its records sentence was already this step’s text, and its "fully corrected" line is the second bullet, still flagged unverified. No retention period is stated: the corpus records a two-year figure elsewhere for a different obligation, and reusing it here would be an invention.'
@@ -104,7 +104,7 @@ export const stepCorrectViolation = {
 				{
 					title: 'Pass the re-inspection',
 					text: [
-						'A follow-up inspection checks whether the cited conditions were corrected. The case closes when they have been.'
+						'A follow-up inspection checks whether the cited conditions were corrected. The owner must also pay any reinspection fees and late penalties before the case can close.'
 					],
 					bullets: [
 						{

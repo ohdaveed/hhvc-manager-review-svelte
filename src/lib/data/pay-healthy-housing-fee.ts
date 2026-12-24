@@ -25,7 +25,7 @@ export const payFee = {
 			},
 			{
 				label: 'Annual fee vs. reinspection fees',
-				text: 'The annual fee is separate from reinspection fees, which only apply if an inspection finds an uncorrected violation.'
+				text: 'Your annual fee covers the first reinspection after a violation. If we need to come back again, you pay a separate reinspection fee each time.'
 			}
 		]
 	},
@@ -63,25 +63,17 @@ export const payFee = {
 					bullets: [
 						'3 units: $103',
 						'4-6 units: $129',
-						{
-							text: '7-10 units: $175',
-							unverified: true,
-							unverifiedReason:
-								"DPH-EHB's own posted fee worksheet (docs/source/hhvc-policy/2026-07-06-dph-ehb-fee-schedule-fy26-27.pdf / 2026-07-07-fy27-website-fees.pdf, same file exported twice) states $174 for this tier. A Controller's Office FY26-27 fee-adjustment table (docs/source/hhvc-policy/2026-08-07-controllers-office-fy26-27-fee-adjustment-healthy-housing.png) shows unrounded $174.50 rounding to $175, consistent with the same-series FY25-26 Controller certification this repo already trusts. $175 is kept here as the better-supported figure, but confirm with HHVC/DPH-EHB before publication — the worksheet PDF may simply not yet reflect this cycle's Controller adjustment."
-						},
+						'7-10 units: $175',
 						'11-15 units: $350',
 						'16-20 units: $485',
 						'21-30 units: $688',
 						'More than 30 units: $808'
 					],
 					callout: {
-						text: '**Annual fee and reinspection fees are different:** the annual fee supports Healthy Housing inspections. Inspectors look at common areas, yards, garbage storage areas, and lobbies. They check for conditions that may support pests or create housing health hazards. If an inspection finds an uncorrected violation, a separate reinspection fee may apply. It is $256 per hour for an Environmental Health Inspector, or $234 per hour for a Technician. Additional half-hours cost $128 and $115.',
-						unverified: true,
-						unverifiedReason:
-							'Confirm the additional half-hour reinspection fees ($128 Inspector, $115 Technician) against the FY 2026-27 Environmental Health Branch fee schedule (C7b, reopened 2026-11-26).',
+						text: '**Annual fee and reinspection fees are different:** the annual fee covers regular inspections, the first inspection after a complaint, and the first reinspection. Inspectors look at common areas, yards, garbage storage areas, and lobbies. They check for conditions that may support pests or create housing health hazards. If the violation is not fixed by the first reinspection, you pay for each one after that. The fee is $256 per hour for an Environmental Health Inspector, or $234 per hour for a Technician. Additional half-hours cost $128 and $115.',
 						karl: 'A Callout block in this Section’s Section specifics, a sibling of the Text block rather than part of it; Karl has one callout style and no callout title. Keep the reinspection rates separate from the annual tier list so a reviewer does not mistake a potential enforcement cost for the amount due on the annual invoice. Rates are from the FY 2026-27 Environmental Health Branch fee schedule.'
 					},
-					karl: 'what_to_do -> Section. Section title: "Confirm your annual fee". Section specifics: one Text block (intro plus seven fee-tier bullets) + one Callout block. The Callout is a single rich text field with no title field, so the distinction is the bolded lead-in of that one field -- retype it exactly, bold included. The tier rates are from the FY 2026-27 Environmental Health Branch fee schedule; recheck against a newly certified schedule before publication.'
+					karl: 'what_to_do -> Section. Section title: "Confirm your annual fee". Section specifics: one Text block (intro plus seven fee-tier bullets) + one Callout block. The Callout is a single rich text field with no title field, so the distinction is the bolded lead-in of that one field -- retype it exactly, bold included. The tier rates match the Controller\'s FY 2026-27 Fee Certification (May 20, 2026). The Environmental Health fee schedule posted September 1, 2026 still lists $174 for 7-10 units; the certified fee is $175. Recheck against a newly certified schedule before publication.'
 				},
 				{
 					title: 'Pay online, in person, or by mail',
