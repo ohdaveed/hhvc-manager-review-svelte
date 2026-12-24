@@ -422,7 +422,9 @@ describe('extractFields/extractCopy coverage of the real corpus', () => {
 	const NON_COPY_STEP = ['karl'];
 
 	const COPY_ONLY_STEP_CALLOUT = ['title', 'text'];
-	const NON_COPY_STEP_CALLOUT = ['karl', 'unverified', 'unverifiedReason'];
+	// `unverified` and `unverifiedReason` left this list on 2026-12-24, when the
+	// fee callout, the last one flagged, was checked against the fee certification.
+	const NON_COPY_STEP_CALLOUT = ['karl'];
 
 	// The `{ text, unverified, unverifiedReason }` wrapper an entry in
 	// `paragraphs`/`bullets`/`steps[].text`/`steps[].bullets` can take instead
