@@ -161,12 +161,26 @@ Also check:
 
 ### 7. Local/Remote Sync
 
-After merge, sync local `main` to remote:
+After merge, check the state before moving local `main`. Other sessions may share this checkout:
 
 ```sh
 git fetch origin
-git reset --hard origin/main
+git worktree list    # where is main checked out?
+git status --short   # any uncommitted work, yours or a peer's?
+git rev-list --left-right --count main...origin/main   # "0 N" = no local-only commits
 ```
+
+If the first number is 0, use the command that fits:
+
+```sh
+# main is checked out here and the tree is clean
+git merge --ff-only origin/main
+
+# main is not checked out in any worktree
+git branch -f main origin/main
+```
+
+If the first number is not 0, or the tree has changes, stop. Find out whose they are and where else those commits exist. Run `git reset --hard` only after following the `hhvc-shared-checkout-coordination` skill.
 
 ### 8. Retrospective: Follow-Up Work
 
@@ -237,7 +251,7 @@ git show origin/<branch>:src/file.ts | grep "expected_string"
 
 - **Branch protection**: Direct push to `main` is refused. The PR → CI → merge workflow is required.
 - **Netlify auto-deploys on merge to `main`** — confirm your fix is production-ready before merging.
-- **Local `main` can drift** if other sessions move the ref. Always `git reset --hard origin/main` after merge.
+- **Local `main` can drift** if other sessions move the ref. Sync it after merge with the checks in step 7, not an automatic `git reset --hard`, which discards uncommitted work and local-only commits.
 - **Squash merge loses granular history** — check reflog if you need per-commit recovery.
 - **`bun run verify` is trustworthy only from `819d914` onward** — earlier versions reported green even on test failure.
 - **Review feedback doesn't require acceptance** — explain non-obvious decisions with evidence so the owner can review the reasoning.
