@@ -111,7 +111,7 @@ export const stepPestReport = {
 				{
 					title: 'Confirm the work is done',
 					text: [
-						'A case closes when the cited conditions are corrected and that has been confirmed. A follow-up inspection may be needed first.'
+						'A case can close after we confirm the cited conditions are corrected. The owner must also pay any reinspection fees and late penalties.'
 					],
 					bullets: [
 						'Steps 5 and 6 of [Correct a violation and close your case](stepCorrectViolation) cover proof of the work and the re-inspection.'

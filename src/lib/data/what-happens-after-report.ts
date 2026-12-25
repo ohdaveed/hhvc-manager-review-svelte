@@ -75,7 +75,7 @@ export const afterReport = {
 			kind: 'body',
 			paragraphs: [
 				'If an inspection identifies a violation, Environmental Health will issue a notice of violation to the responsible parties. The notice lists what must be corrected and sets a deadline based on how serious the problem is.',
-				"The usual order is: your complaint, an inspection, a Notice of Violation, time to fix the problem, and a follow-up inspection. If the problem is still not fixed, the owner pays a reinspection fee and can get a citation or a Director's Hearing."
+				"The usual order is: your complaint, an inspection, a Notice of Violation, time to fix the problem, and a follow-up inspection. If the problem is still not fixed, the owner may have to pay for more inspections. The owner can also get a citation or a Director's Hearing."
 			]
 		},
 		{
