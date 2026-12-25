@@ -12,6 +12,7 @@
         "@supabase/supabase-js": "^2.120.0",
         "@thisux/sveltednd": "^0.8.0",
         "bits-ui": "^2.22.0",
+        "hemingway-ai": "^0.1.0",
         "pg": "^8.23.1",
         "zod": "4.6.7",
       },
@@ -670,6 +671,8 @@
     "graceful-fs": ["graceful-fs@4.2.11", "", {}, "sha512-RbJ5/jmFcNNCcDV5o9eTnBLJ/HszWV0P73bc+Ff4nS/rJj+YaS6IGyiOL0VoBYX+l1Wrl3k63h/KrH+nhJ0XvQ=="],
 
     "hashery": ["hashery@1.5.1", "", { "dependencies": { "hookified": "^1.15.0" } }, "sha512-iZyKG96/JwPz1N55vj2Ie2vXbhu440zfUfJvSwEqEbeLluk7NnapfGqa7LH0mOsnDxTF85Mx8/dyR6HfqcbmbQ=="],
+
+    "hemingway-ai": ["hemingway-ai@0.1.0", "", { "peerDependencies": { "react": "^18.0.0 || ^19.0.0" }, "optionalPeers": ["react"], "bin": { "hemingway-ai": "bin/hemingway.mjs" } }, "sha512-Xa94JHNM1GpjHInqmoAEsATI72+z4qcNm/ajgwJb8V1h/NiWXUcbsbAxM8ikKJ7eDnFDVA3w1GguWryx3FVNaA=="],
 
     "hookified": ["hookified@1.15.1", "", {}, "sha512-MvG/clsADq1GPM2KGo2nyfaWVyn9naPiXrqIe4jYjXNZQt238kWyOGrsyc/DmRAQ+Re6yeo6yX/yoNCG5KAEVg=="],
 
