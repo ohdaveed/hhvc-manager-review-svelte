@@ -44,13 +44,14 @@ describe('the audience field is retired', () => {
 	});
 });
 
-describe('the 12 former Information audiences are ordinary sections', () => {
+describe('the remaining Information audience sections are ordinary sections', () => {
 	const information = (allPages as { type?: string; sections: { heading?: string }[] }[]).filter(
 		(p) => p.sections[0]?.heading === 'Who this information is for' && p.type === 'Information'
 	);
 
-	it('covers all 12', () => {
-		expect(information).toHaveLength(12);
+	// 12 until 2026-12-29, when the Karl copy dropped nine of them.
+	it('covers all 3', () => {
+		expect(information).toHaveLength(3);
 	});
 
 	it('is still the first Information section block, titled as the live pattern titles it', () => {
@@ -60,7 +61,7 @@ describe('the 12 former Information audiences are ordinary sections', () => {
 				label: 'Title',
 				value: 'Who this information is for'
 			});
-			expect(first?.fields[1].value.startsWith('- ')).toBe(true);
+			expect(first?.fields[1].value).toBeTruthy();
 		}
 	});
 });

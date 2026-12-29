@@ -16,6 +16,8 @@ import { sewageReport } from './report-sewage-leak-or-backup';
 import { animalWasteReport } from './report-animal-waste-on-property';
 import { tenantNoticeSteps } from './tenant-steps-after-notice-of-violation';
 import { insectsReport } from './report-cockroaches-or-other-insects';
+import { otherPestsReport } from './report-flies-fleas-mites-wasps-spiders';
+import { moldInMyHome } from './report-mold-in-my-home';
 import { tenantRights } from './tenant-rights-reporting';
 import { findRecords } from './lookup-complaints-inspections';
 import { mosquitoWorkshop } from './mosquito-education-workshop';
@@ -77,12 +79,14 @@ export const pagesByKey = {
 	rodentsReport,
 	mosquitoReport,
 	moldReport,
+	moldInMyHome,
 	bedBugReport,
 	pigeonReport,
 	sewageReport,
 	animalWasteReport,
 	tenantNoticeSteps,
 	insectsReport,
+	otherPestsReport,
 	tenantRights,
 	findRecords,
 	mosquitoWorkshop,

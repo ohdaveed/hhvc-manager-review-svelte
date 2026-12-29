@@ -116,7 +116,7 @@ describe('rats report (Transaction pilot)', () => {
 			'summary',
 			'sections.what-to-do.heading',
 			'sections.what-to-do.steps.0.callout.text',
-			'sections.while-you-wait-tips-to-help-with-the-problem.heading',
+			'sections.if-you-need-to-clean-up-droppings.heading',
 			'sections.related-pages.cards.0.title'
 		])
 			expect(statusOf(p, id), id).toBe('placed');
@@ -145,7 +145,7 @@ describe('what happens after you report (Information pilot)', () => {
 	const p = of('afterReport');
 
 	it('places the report sequence as one Information section block', () => {
-		expect(p.sections.get('how-a-report-moves-through-the-city')).toMatchObject({
+		expect(p.sections.get('how-your-report-moves-through-the-city')).toMatchObject({
 			rawName: 'information_section',
 			status: 'placed'
 		});
@@ -154,38 +154,48 @@ describe('what happens after you report (Information pilot)', () => {
 
 	it('reports a steps section as unplaced (U3), heading included', () => {
 		const g = gap('afterReport');
-		const s = g.sections.get('how-a-report-moves-through-the-city');
+		const s = g.sections.get('how-your-report-moves-through-the-city');
 		expect(s?.status).toBe('unplaced');
 		expect(s?.reasons[0]).toBe(
 			'Steps on an Information page have no place in Karl: Information has no What to do container.'
 		);
-		expect(statusOf(g, 'sections.how-a-report-moves-through-the-city.heading')).toBe('unplaced');
-		const tray = g.unplaced.find((u) => u.subject.includes('How a report moves'));
-		expect(tray?.fieldIds[0]).toBe('sections.how-a-report-moves-through-the-city.heading');
+		expect(statusOf(g, 'sections.how-your-report-moves-through-the-city.heading')).toBe('unplaced');
+		const tray = g.unplaced.find((u) => u.subject.includes('How your report moves'));
+		expect(tray?.fieldIds[0]).toBe('sections.how-your-report-moves-through-the-city.heading');
 	});
 
 	// "Who this information is for" is an ordinary first section since the
 	// audience field was retired, so Information blocks number as the mockup's
 	// sections do.
 	it('places “Who this information is for” as Information section 1 and numbers the rest after it', () => {
-		expect(p.fields.get('sections.who-this-information-is-for.bullets.0')).toMatchObject({
+		expect(p.fields.get('sections.who-this-information-is-for.paragraphs.0')).toMatchObject({
 			rawName: 'information_section',
 			label: 'Information section 1 · Text',
 			status: 'placed'
 		});
-		// The report sequence is one block since the 2026-11-26 audit, so the
-		// follow-up section sits one slot later than when the steps had no panel.
-		expect(p.fields.get('sections.how-to-follow-up-on-your-report.heading')?.label).toBe(
-			'Information section 4 · Title'
+		expect(p.fields.get('sections.check-on-your-report.heading')?.label).toBe(
+			'Information section 6 · Title'
 		);
-		// Two slots later again since "If a problem is found" split into three
-		// sections on 2026-11-26, then one back when "If a deadline is missed" moved to the owner page.
-		expect(p.sections.get('what-this-page-does-not-promise')?.label).toBe('Information section 8');
+		expect(p.sections.get('what-this-page-does-not-promise')?.label).toBe('Information section 5');
 		expect(p.unplaced).toEqual([]);
 	});
 
 	it('places Related, which Information has', () => {
-		expect(p.sections.get('related-pages')).toMatchObject({ rawName: 'related', status: 'placed' });
+		// No Information draft in Karl uses Related since 2026-12-29, so add one.
+		const withRelated = {
+			...pagesByKey.afterReport,
+			sections: [
+				...pagesByKey.afterReport.sections,
+				{
+					heading: 'Related pages',
+					kind: 'placement',
+					cardClass: 'title-only',
+					cards: [{ title: 'Report mold', target: 'moldReport' }]
+				}
+			]
+		};
+		const q = placementsFor(withRelated as never, null, pagesByKey);
+		expect(q.sections.get('related-pages')).toMatchObject({ rawName: 'related', status: 'placed' });
 	});
 
 	it('marks the URL unconfirmed: Karl gives two patterns', () => {
@@ -280,10 +290,10 @@ describe('as-shown copy (the outline over the mockup)', () => {
 
 describe('section keys', () => {
 	it('joins a section with a pinned fieldKey by its key, not its heading', () => {
-		const p = of('article11Compliance');
-		expect(p.sections.has('what-you-re-required-to-do')).toBe(true);
-		expect(p.sections.has('what-you-must-do')).toBe(false);
-		expect(p.fields.get('sections.what-you-re-required-to-do.heading')?.rawName).toBe(
+		const p = of('afterReport');
+		expect(p.sections.has('what-this-page-does-not-promise')).toBe(true);
+		expect(p.sections.has('what-we-cannot-promise')).toBe(false);
+		expect(p.fields.get('sections.what-this-page-does-not-promise.heading')?.rawName).toBe(
 			'information_section'
 		);
 	});
@@ -316,16 +326,12 @@ describe('the page object the app renders', () => {
 
 describe('outline summary', () => {
 	it('counts sections and things that will not carry over, not strings', () => {
-		// 5, not 4, since "Other ways to report" became an accordion (2026-12-13).
 		expect(outlineSummary(gap('rodentsReport'))).toBe(
 			'5 sections: 4 go into Karl, 1 unconfirmed. 1 thing won’t carry over to Karl.'
 		);
-		// 3 once the Health Code section folded into What to know (2026-11-26);
-		// 4 since "Other ways to report" became an accordion (2026-12-13).
 		expect(outlineSummary(of('rodentsReport'))).toBe('4 sections go into Karl.');
-		// 8: "If a problem is found" split into three (2026-11-26), then "If a deadline is missed" moved to the owner page.
 		expect(outlineSummary(gap('afterReport'))).toBe(
-			'8 sections go into Karl. 1 thing won’t carry over to Karl.'
+			'6 sections go into Karl. 1 thing won’t carry over to Karl.'
 		);
 		expect(outlineSummary(of('ownerHub'))).toBe('4 sections: 3 go into Karl, 1 needs a fix.');
 	});
@@ -507,20 +513,31 @@ describe('status labels', () => {
 
 describe('Topic', () => {
 	const p = of('healthyHousingTopic');
+	// The Karl draft has no Spotlight since 2026-12-29, so the rules run on one put back.
+	const spotlight = {
+		heading: 'Report a housing health issue',
+		kind: 'body',
+		component: 'spotlight',
+		paragraphs: ['Contact 311.'],
+		button: 'Start a report',
+		buttonTarget: 'rodentsReport'
+	};
+	const withSpotlight = {
+		...pagesByKey.healthyHousingTopic,
+		sections: [spotlight, ...pagesByKey.healthyHousingTopic.sections]
+	};
+	const lit = placementsFor(withSpotlight as never, null, pagesByKey);
 
 	it('names the stream and the block, never the stream alone', () => {
 		expect([...p.sections.values()].map((s) => s.label)).toEqual([
-			// Five Services and seven Resources blocks. On 2026-12-13 Services kept
-			// only Transaction and Step by step pages (Help Center: Topic Services),
-			// the rest moving to a new "More for owners and tenants" Resources
-			// block, and "Guides and forms" split in three. Numbered in page order
-			// even past ten sections.
-			'Child topics · Spotlight block',
+			// The page opens with Karl's Content top block (2026-12-29).
+			'Child topics · Content block',
 			'Child topics · Services block 1',
 			'Child topics · Services block 2',
 			'Child topics · Services block 3',
 			'Child topics · Services block 4',
 			'Child topics · Services block 5',
+			'Child topics · Services block 6',
 			'Child topics · Resources block 1',
 			'Child topics · Resources block 2',
 			'Child topics · Resources block 3',
@@ -532,18 +549,16 @@ describe('Topic', () => {
 	});
 
 	it('doubts the spotlight button: Karl’s pages disagree on it', () => {
-		const button = p.fields.get('sections.report-a-housing-health-issue.button');
+		const button = lit.fields.get('sections.report-a-housing-health-issue.button');
 		expect(button?.status).toBe('unconfirmed');
 		expect(button?.reasons).toEqual([
 			'Karl’s own pages disagree on whether a Topic page’s spotlight can have a button.'
 		]);
-		expect(p.sections.get('report-a-housing-health-issue')?.status).toBe('placed');
+		expect(lit.sections.get('report-a-housing-health-issue')?.status).toBe('placed');
 	});
 
 	it('needs a fix when a second spotlight appears', () => {
-		const page = pagesByKey.healthyHousingTopic as unknown as {
-			sections: { component?: string }[];
-		};
+		const page = withSpotlight as unknown as { sections: { component?: string }[] };
 		const twice = {
 			...page,
 			sections: page.sections.map((s, i) => (i === 1 ? { ...s, component: 'spotlight' } : s))
@@ -622,7 +637,7 @@ describe('Campaign', () => {
 		).toEqual([]);
 	});
 
-	it('places the About section and partner agencies, and flags the About placeholder', () => {
+	it('places the About section, and flags the About placeholder', () => {
 		const p = of('ratFreeBlocks');
 		expect(p.sections.get('about-this-campaign')).toMatchObject({
 			rawName: 'about_campaign',
@@ -632,7 +647,7 @@ describe('Campaign', () => {
 			rawName: 'related_links',
 			status: 'placed'
 		});
-		expect(p.fields.get('partnerAgencies.0.title')?.rawName).toBe('partner_agencies');
+		expect(of('ratFreeBlocks').fields.has('partnerAgencies.0.title')).toBe(false);
 		expect(p.fields.get('sections.about-this-campaign.paragraphs.0')?.reasons).toEqual([]);
 		expect(p.fields.get('sections.about-this-campaign.paragraphs.1')?.reasons).toEqual([
 			'Still holds PLACEHOLDER text.'
@@ -672,7 +687,7 @@ describe('Campaign', () => {
 			'7 sections go into Karl. 1 detail is unconfirmed. 1 thing won’t carry over to Karl.'
 		);
 		expect(outlineSummary(gap('ipmEducation'))).toBe(
-			'7 sections go into Karl. 1 detail is unconfirmed. 1 thing won’t carry over to Karl.'
+			'6 sections go into Karl. 1 detail is unconfirmed. 1 thing won’t carry over to Karl.'
 		);
 		expect(outlineSummary(gap('ratFreeBlocks'))).toBe(
 			'5 sections go into Karl. 1 detail needs a fix. 2 things won’t carry over to Karl.'
@@ -685,7 +700,7 @@ describe('Report', () => {
 	const annual = of('inspectionsAnnual');
 
 	it('names Report’s Content blocks: Body and Table', () => {
-		expect(guide.fields.get('sections.article-11-sections-at-a-glance.table.1.0')?.label).toBe(
+		expect(guide.fields.get('sections.garbage-and-waste.table.1.0')?.label).toBe(
 			'Content 2 · Table'
 		);
 		expect(annual.fields.get('sections.about-these-figures.heading')?.label).toBe(
@@ -738,11 +753,11 @@ describe('Agency', () => {
 
 	it('tells the two Subsection panels apart by the section they sit under', () => {
 		expect(p.sections.get('if-you-got-a-notice-of-violation')?.label).toBe(
-			'Services · Subsection 1'
+			'Services · Subsection 2'
 		);
-		expect(p.sections.get('if-you-rent')?.label).toBe('Services · Subsection 2');
+		expect(p.sections.get('if-you-rent')?.label).toBe('Services · Subsection 3');
 		expect(p.fields.get('sections.more-records-and-guides.heading')?.label).toBe(
-			'Resources · Subsection 2 · Title'
+			'Resources · Subsection 4 · Title'
 		);
 		expect(p.panels.filter((x) => x.label.endsWith('Subsection')).map((x) => x.label)).toEqual([
 			'Services · Subsection',
@@ -761,7 +776,7 @@ describe('Agency', () => {
 			'“If you got a Notice of Violation”',
 			'“If you rent”',
 			'“If you own or manage a building”',
-			'“Other City housing services”'
+			'“Problems other City teams handle”'
 		]);
 	});
 
@@ -798,13 +813,25 @@ describe('Location', () => {
 	const p = of('ehOffice');
 
 	it('labels fields with the groups Karl’s guide puts them in', () => {
-		expect(p.sections.get('who-this-information-is-for')?.label).toBe('Getting here · Intro');
+		expect(p.sections.get('getting-here')?.label).toBe('Getting here · Intro 1');
 		expect(p.sections.get('before-you-come-in')?.label).toBe('Essential information · Body 1');
 		expect(p.panels.map((x) => x.label)).toContain('Essential information · Image');
 	});
 
 	it('questions an audience section in Getting here, which Karl describes as transport text', () => {
-		const s = p.sections.get('who-this-information-is-for');
+		const real = pagesByKey.ehOffice;
+		const audience = {
+			heading: 'Who this information is for',
+			kind: 'body',
+			component: 'intro',
+			paragraphs: ['Anyone with a notice.']
+		};
+		const q = placementsFor(
+			{ ...real, sections: [audience, ...real.sections] } as never,
+			null,
+			pagesByKey
+		);
+		const s = q.sections.get('who-this-information-is-for');
 		expect(s?.status).toBe('unconfirmed');
 		expect(s?.reasons).toContain(
 			'Karl puts Intro under “Getting here”, which is for transportation and getting to the location; check this text belongs there.'
@@ -812,20 +839,26 @@ describe('Location', () => {
 	});
 
 	it('says why the Related list lands in Body: Related locations takes Location pages only', () => {
-		const s = p.sections.get('related-pages');
+		const real = pagesByKey.ehOffice;
+		const related = {
+			heading: 'Related pages',
+			kind: 'body',
+			cardClass: 'title-only',
+			cards: [{ title: 'About Healthy Housing and Vector Control', target: 'aboutHhvcTeam' }]
+		};
+		const q = placementsFor(
+			{ ...real, sections: [...real.sections, related] } as never,
+			null,
+			pagesByKey
+		);
+		const s = q.sections.get('related-pages');
 		expect(s?.status).toBe('needs-fix');
 		expect(s?.reasons.join(' ')).toMatch(/only related field takes Location pages/);
 	});
 
-	// The visit address was confirmed on 2026-12-22, so the accessible-entrance
-	// bullet is the one PLACEHOLDER left in Address and hours.
-	it('flags the placeholder entrance and transit, and not the confirmed address', () => {
-		expect(p.fields.get('sections.address-and-hours.bullets.3')?.reasons).toEqual([
-			'Still holds PLACEHOLDER text.'
-		]);
-		expect(p.fields.get('sections.address-and-hours.bullets.0')?.reasons ?? []).not.toContain(
-			'Still holds PLACEHOLDER text.'
-		);
+	it('holds no PLACEHOLDER text since the Karl copy filled the entrance and transit', () => {
+		const reasons = [...p.fields.values()].flatMap((f) => f.reasons);
+		expect(reasons).not.toContain('Still holds PLACEHOLDER text.');
 	});
 
 	it('says, before anything else, where address and hours really come from, and what was never captured', () => {
@@ -849,12 +882,11 @@ describe('Location', () => {
 describe('About us', () => {
 	const p = of('aboutHhvcTeam');
 
-	it('places the Information and Resources sections', () => {
+	it('places the Information sections', () => {
 		expect([...p.sections.values()].map((s) => [s.label, s.status])).toEqual([
 			['Information 1', 'placed'],
 			['Information 2', 'placed'],
-			['Information 3', 'placed'],
-			['Resources', 'placed']
+			['Information 3', 'placed']
 		]);
 	});
 
@@ -873,11 +905,11 @@ describe('About us', () => {
 	});
 
 	it('keeps a summary unplaced (no Description, U21) and the URL unconfirmed', () => {
-		expect(outlineSummary(p)).toBe('4 sections go into Karl.');
+		expect(outlineSummary(p)).toBe('3 sections go into Karl.');
 		const g = gap('aboutHhvcTeam');
 		expect(g.unplaced.map((u) => u.subject)).toContain('The summary under the title');
 		expect(p.url?.status).toBe('unconfirmed');
-		expect(outlineSummary(g)).toBe('4 sections go into Karl. 1 thing won’t carry over to Karl.');
+		expect(outlineSummary(g)).toBe('3 sections go into Karl. 1 thing won’t carry over to Karl.');
 	});
 });
 

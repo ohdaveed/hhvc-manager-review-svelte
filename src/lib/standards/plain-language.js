@@ -385,6 +385,9 @@ const plainLanguage = (function initPlainLanguage() {
 			(section.bullets || []).forEach((entry, index) => {
 				addItem(`${base}.bullets[${index}]`, 'bullet', entry, { prose: true });
 			});
+			(section.after || []).forEach((entry, index) => {
+				addItem(`${base}.after[${index}]`, 'paragraph', entry, { prose: true });
+			});
 			(section.steps || []).forEach((step, stepIndex) => {
 				const stepBase = `${base}.steps[${stepIndex}]`;
 				add(`${stepBase}.title`, 'step-title', step.title, { heading: true });

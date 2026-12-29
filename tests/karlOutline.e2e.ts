@@ -28,11 +28,9 @@ const PILOTS = [
 	},
 	{
 		slug: 'what-happens-after-you-report-housing-pest-problem',
-		// 6 sections since "Who can report" took the shared report text (2026-11-25);
-		// 10 since "If a problem is found" split into three sections (2026-11-26);
-		// 9 since "If a deadline is missed" moved to the owner page (2026-11-26).
-		summary: '9 sections go into Karl.',
-		sections: { placed: 9, unplaced: 0 }
+		// 7 since the Karl draft was copied in (2026-12-29).
+		summary: '7 sections go into Karl.',
+		sections: { placed: 7, unplaced: 0 }
 	},
 	{
 		slug: 'property-owner-responsibilities-hhvc',
@@ -55,9 +53,11 @@ const PILOTS = [
 		// Programs and workshops split out of Learn more (2026-11-26); 13 since
 		// Services kept only Transaction and Step by step pages and "Guides and
 		// forms" split in three (2026-12-13).
-		summary: '13 sections go into Karl. 1 detail is unconfirmed.',
+		// 14 since the Karl draft was copied in: no Spotlight, a Content top block
+		// and one more Services block (2026-12-29).
+		summary: '14 sections go into Karl.',
 		caveat: 'Only SF.gov Digital Services can create a new Topic page.',
-		sections: { placed: 13, unplaced: 0 }
+		sections: { placed: 14, unplaced: 0 }
 	},
 	{
 		// Rollout step 3: Campaign. About PLACEHOLDER text needs a fix (the
@@ -71,8 +71,8 @@ const PILOTS = [
 		// Contact us unconfirmed. The two callouts Karl has no Campaign
 		// component for moved into the Spotlight and Accordion text (2026-12-13).
 		slug: 'integrated-pest-management-education',
-		summary: '7 sections go into Karl. 1 detail is unconfirmed.',
-		sections: { placed: 7 }
+		summary: '6 sections go into Karl. 1 detail is unconfirmed.',
+		sections: { placed: 6 }
 	},
 	{
 		// Rollout step 4: Report. "More Healthy Housing resources" folded into
@@ -85,27 +85,27 @@ const PILOTS = [
 	{
 		// Rollout step 5: Agency. 7 since the Public records section filled its
 		// required panel (2026-12-13); 9 since the redline rework (2026-12-22)
-		// added Quick links and split the cards into six Subsections.
+		// added Quick links and split the cards into six Subsections; 12 since the
+		// Karl draft was copied in (2026-12-29).
 		slug: 'departments--healthy-housing-and-vector-control',
-		summary: '9 sections go into Karl.',
-		sections: { placed: 9 }
+		summary: '12 sections go into Karl.',
+		sections: { placed: 12 }
 	},
 	{
 		// Rollout step 6: Location. Every mapping is inferred (U26); the address
-		// and hours belong in the Address snippet. Since the visit address was
-		// confirmed (2026-12-22) the entrance and transit bullet is the one
-		// PLACEHOLDER detail left.
+		// and hours belong in the Address snippet. The Karl draft (2026-12-29) has
+		// no PLACEHOLDER text and no Related list.
 		slug: 'environmental-health-office',
-		summary: '5 sections: 1 needs a fix, 4 unconfirmed. 1 detail needs a fix.',
+		summary: '6 sections: 6 unconfirmed.',
 		caveat: 'A Location’s address and opening hours come from its Address snippet',
-		sections: { 'needs-fix': 1, unconfirmed: 4 }
+		sections: { unconfirmed: 6 }
 	},
 	{
 		// Rollout step 7: About us, the last type the corpus uses.
 		slug: 'departments--healthy-housing-and-vector-control--about',
-		summary: '4 sections go into Karl.',
+		summary: '3 sections go into Karl.',
 		caveat: 'Karl adds a button to this department’s Agency page that links here automatically',
-		sections: { placed: 4 }
+		sections: { placed: 3 }
 	}
 ] as const;
 

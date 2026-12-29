@@ -12,11 +12,13 @@ const pages = pagesByKey as unknown as Record<
 	string,
 	CorpusPage & { sections: { cards?: { target: string }[] }[] }
 >;
-// The nine condition pages (report regroup, Decided, completed 2026-11-25).
+// The condition pages (report regroup, completed 2026-11-25). Cockroaches and
+// the other pests split into two pages on 2026-12-29.
 const CONDITION_PAGES = [
 	'rodentsReport',
 	'bedBugReport',
 	'insectsReport',
+	'otherPestsReport',
 	'mosquitoReport',
 	'pigeonReport',
 	'sewageReport',
@@ -25,7 +27,8 @@ const CONDITION_PAGES = [
 	'garbageReport'
 ];
 const REPORT_PAGES = CONDITION_PAGES;
-const CONFIDENTIALITY = 'We never share your name or contact information.';
+const CONFIDENTIALITY =
+	'If you share your name, email, or phone number, we keep it private as much as the law allows.';
 const SHARED = [
 	/\*\*Review time:\*\*/,
 	/\*\*If you gave contact information:\*\*/,
@@ -42,8 +45,10 @@ describe('shared report text', () => {
 	});
 
 	it.each(REPORT_PAGES)('%s links What happens after you report', (key) => {
+		// A card or an inline link: Report mold links it from an accordion.
 		const targets = pages[key].sections.flatMap((s) => s.cards ?? []).map((c) => c.target);
-		expect(targets).toContain('afterReport');
+		const inline = Object.values(extractCopy(pages[key])).some((t) => t.includes('](afterReport)'));
+		expect(inline || targets.includes('afterReport')).toBe(true);
 	});
 
 	// Decided: one confidentiality sentence, the same on every page, said once.

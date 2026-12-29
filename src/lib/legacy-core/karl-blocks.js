@@ -1173,6 +1173,12 @@ const KARL_PANELS = {
 					match: {
 						component: 'spotlight'
 					}
+				},
+				{
+					kind: 'sections',
+					match: {
+						component: 'content'
+					}
 				}
 			],
 			docLine: 483
@@ -1503,13 +1509,15 @@ const KARL_PANELS = {
 			requiredDoc: 'no',
 			repeatableDoc: 'repeatable',
 			blockTypesDoc: 'page chooser (Agency only)',
-			sourceDoc: 'partnerAgencies[] — unused here',
+			sourceDoc: 'partnerAgencies[] (1 page, `hhvcAgency`; mapped 2026-12-29)',
 			source: {
 				kind: 'path',
 				path: 'partnerAgencies'
 			},
 			docLine: 544,
-			subPanelOf: 'about_description'
+			// Under About on Karl's form, but it is a field of its own, so it is typed
+			// as its own entry rather than skipped with the sub-panels.
+			note: 'Karl keeps this field inside the About panel.'
 		},
 		{
 			uiLabel: 'People',

@@ -4,7 +4,7 @@ _Generated from the corpus by `src/lib/karl/afterPaste.ts`; `src/lib/karl/afterP
 
 ## Why it takes two passes
 
-Karl links to an SF.gov page by picking it, so a page has to exist in Karl before anything can link to it. 41 of the 41 pages reach each other through those picks in one loop: the Agency page lists the services, and every page picks the Agency as its required Primary agency. No order builds them one at a time with every link ready.
+Karl links to an SF.gov page by picking it, so a page has to exist in Karl before anything can link to it. 36 of the 43 pages reach each other through those picks in one loop: the Agency page lists the services, and every page picks the Agency as its required Primary agency. No order builds them one at a time with every link ready.
 
 So: create every page as a shell first, then paste.
 
@@ -18,47 +18,49 @@ The Agency page comes first because every other page picks it as Primary agency,
 
 | Page | Type | Slug | Fill to save | Picked by | Picks |
 | --- | --- | --- | --- | --- | --- |
-| Healthy Housing and Vector Control | Agency | `sf.gov/departments--healthy-housing-and-vector-control` | Title, Section title 1, Section title 2, Public records, Slug | 40 | 15 |
-| Healthy housing conditions | Topic | `sf.gov/topics--healthy-housing-conditions` | Title, Primary agency, Slug | 8 | 38 |
-| Learn what Healthy Housing and Vector Control can inspect | Information | `sf.gov/learn-what-hhvc-can-inspect` | Page title, Primary agency, Slug | 21 | 13 |
-| Correct a violation and close your case | Step by step | `sf.gov/correct-a-violation-and-close-your-case` | Title, Primary agency, Slug | 9 | 12 |
-| San Francisco Health Code housing rules in plain language | Report | `sf.gov/health-code-article-11-plain-language` | Title, Primary agency, Slug | 10 | 11 |
-| Report cockroaches or other insects | Transaction | `sf.gov/report-cockroaches-or-other-insects` | Page title, Primary agency, Slug | 7 | 11 |
-| Housing health rules for property owners | Information | `sf.gov/article-11-compliance-for-property-owners` | Page title, Primary agency, Slug | 5 | 8 |
-| Environmental Health office | Location | `sf.gov/environmental-health-office` | Slug | 2 | 8 |
-| What to expect when your building is treated for pests | Information | `sf.gov/what-to-expect-when-your-building-is-treated-for-pests` | Page title, Primary agency, Slug | 4 | 8 |
-| Report rats or mice | Transaction | `sf.gov/report-rats-or-mice` | Page title, Primary agency, Slug | 12 | 8 |
-| Report a pest problem, start to finish | Step by step | `sf.gov/report-a-pest-problem` | Title, Primary agency, Slug | 3 | 8 |
-| Property owner responsibilities | Resource Collection | `sf.gov/property-owner-responsibilities-hhvc` | Page title, Primary agency, Slug | 6 | 7 |
-| Rat-free blocks | Campaign | `sf.gov/rat-free-blocks` | Title, Primary agency, Slug | 2 | 7 |
+| Healthy Housing and Vector Control | Agency | `sf.gov/departments--healthy-housing-and-vector-control` | Title, Section title 1, Section title 2, Public records, Slug | 42 | 33 |
+| Get help with pests, mold, or trash | Topic | `sf.gov/topics--healthy-housing-conditions` | Title, Primary agency, Slug | 3 | 34 |
+| Health Code rules for housing in plain language | Report | `sf.gov/health-code-article-11-plain-language` | Title, Primary agency, Slug | 7 | 13 |
+| Pest and housing problems we inspect | Information | `sf.gov/learn-what-hhvc-can-inspect` | Page title, Primary agency, Slug | 6 | 12 |
+| Correct a violation and close your case | Step by step | `sf.gov/correct-a-violation-and-close-your-case` | Title, Primary agency, Slug | 10 | 10 |
+| Report flies, fleas, mites, wasps, or black widow spiders | Transaction | `sf.gov/report-flies-fleas-mites-wasps-or-black-widow-spiders` | Page title, Primary agency, Slug | 6 | 9 |
+| Property owner responsibilities | Resource Collection | `sf.gov/property-owner-responsibilities-hhvc` | Page title, Primary agency, Slug | 12 | 7 |
+| What to expect when your building is treated for pests | Information | `sf.gov/what-to-expect-when-your-building-is-treated-for-pests` | Page title, Primary agency, Slug | 5 | 7 |
+| Report a pest problem, start to finish | Step by step | `sf.gov/report-a-pest-problem` | Title, Primary agency, Slug | 4 | 7 |
 | Report animal waste on a property | Transaction | `sf.gov/report-animal-waste-on-property` | Page title, Primary agency, Slug | 8 | 6 |
-| Report bed bugs | Transaction | `sf.gov/report-bed-bugs` | Page title, Primary agency, Slug | 4 | 6 |
-| Report mosquitoes or standing water | Transaction | `sf.gov/report-mosquitoes-or-standing-water` | Page title, Primary agency, Slug | 4 | 6 |
-| Integrated pest management for property owners and managers | Information | `sf.gov/integrated-pest-management-for-property-owners-and-managers` | Page title, Primary agency, Slug | 10 | 6 |
-| Pay a Healthy Housing citation | Transaction | `sf.gov/pay-healthy-housing-citation` | Page title, Primary agency, Slug | 4 | 6 |
-| About Healthy Housing and Vector Control | About us | `sf.gov/departments--healthy-housing-and-vector-control--about` | Title, Primary agency, Slug | 2 | 5 |
-| Question a Notice of Violation | Transaction | `sf.gov/question-notice-of-violation` | Page title, Primary agency, Slug | 4 | 5 |
-| Find residential hotel and shelter records | Transaction | `sf.gov/find-residential-hotel-and-shelter-records` | Page title, Primary agency, Slug | 3 | 5 |
-| Find complaints and inspection records | Transaction | `sf.gov/find-complaints-and-inspection-records` | Page title, Primary agency, Slug | 7 | 5 |
-| Report garbage, clutter, or overgrown plants | Transaction | `sf.gov/report-garbage-clutter-or-overgrown-plants` | Page title, Primary agency, Slug | 7 | 5 |
-| Healthy Housing inspections: annual summary | Report | `sf.gov/healthy-housing-inspections-annual-summary` | Title, Primary agency, Slug | 1 | 5 |
+| Rat-free blocks | Campaign | `sf.gov/rat-free-blocks` | Title, Primary agency, Slug | 0 | 6 |
+| Environmental Health counter at the Permit Center | Location | `sf.gov/environmental-health-office` | Slug | 3 | 5 |
+| Report cockroaches | Transaction | `sf.gov/report-cockroaches-or-other-insects` | Page title, Primary agency, Slug | 8 | 5 |
+| Healthy Housing inspections: annual summary | Report | `sf.gov/healthy-housing-inspections-annual-summary` | Title, Primary agency, Slug | 0 | 5 |
 | Guides in other languages | Resource Collection | `sf.gov/guides-in-other-languages` | Page title, Primary agency, Slug | 2 | 5 |
-| Report mold | Transaction | `sf.gov/report-mold` | Page title, Primary agency, Slug | 4 | 5 |
-| Report pigeon droppings, nesting, or feeding | Transaction | `sf.gov/report-pigeon-droppings-nesting-or-feeding` | Page title, Primary agency, Slug | 4 | 5 |
-| Keep rats and mice out of your home | Information | `sf.gov/keep-rats-and-mice-out-of-your-home` | Page title, Primary agency, Slug | 3 | 5 |
-| What happens after you report a housing or pest problem | Information | `sf.gov/what-happens-after-you-report-housing-pest-problem` | Page title, Primary agency, Slug | 21 | 4 |
-| Bed bugs: prevent them, find them, and get ready for treatment | Information | `sf.gov/bed-bugs-prevent-find-and-prepare-for-treatment` | Page title, Primary agency, Slug | 3 | 4 |
-| Get rid of cockroaches without heavy pesticides | Information | `sf.gov/get-rid-of-cockroaches-without-heavy-pesticides` | Page title, Primary agency, Slug | 3 | 4 |
-| Free integrated pest management workshop for residents | Campaign | `sf.gov/integrated-pest-management-education` | Title, Primary agency, Slug | 4 | 4 |
-| Reduce moisture and mold in your home | Information | `sf.gov/reduce-moisture-and-mold-in-your-home` | Page title, Primary agency, Slug | 2 | 4 |
-| Report a sewage leak or backup | Transaction | `sf.gov/report-sewage-leak-or-backup` | Page title, Primary agency, Slug | 2 | 4 |
-| What tenants need to do after a Notice of Violation | Information | `sf.gov/tenant-steps-after-notice-of-violation` | Page title, Primary agency, Slug | 4 | 4 |
-| Find your Healthy Housing inspector by neighborhood | Transaction | `sf.gov/find-healthy-housing-inspector-by-neighborhood` | Page title, Primary agency, Slug | 3 | 3 |
-| Mosquito Control Program | Information | `sf.gov/mosquito-control-program` | Page title, Primary agency, Slug | 4 | 3 |
-| Pay your annual Healthy Housing fee for apartment buildings | Transaction | `sf.gov/pay-your-annual-healthy-housing-fee-apartment-buildings` | Page title, Primary agency, Slug | 7 | 3 |
-| Make a public records request | Transaction | `sf.gov/make-public-records-request-environmental-health` | Page title, Primary agency, Slug | 4 | 3 |
-| Tenant rights when reporting housing conditions | Information | `sf.gov/tenant-rights-and-reporting-housing-conditions` | Page title, Primary agency, Slug | 22 | 3 |
-| Free mosquito education workshop for youth | Campaign | `sf.gov/mosquito-education-workshop` | Title, Primary agency, Slug | 4 | 2 |
+| Report mosquitoes or standing water | Transaction | `sf.gov/report-mosquitoes-or-standing-water` | Page title, Primary agency, Slug | 5 | 5 |
+| Report pigeon droppings, nesting, or feeding | Transaction | `sf.gov/report-pigeon-droppings-nesting-or-feeding` | Page title, Primary agency, Slug | 5 | 5 |
+| Report rats or mice | Transaction | `sf.gov/report-rats-or-mice` | Page title, Primary agency, Slug | 11 | 5 |
+| Report a sewage leak or backup | Transaction | `sf.gov/report-sewage-leak-or-backup` | Page title, Primary agency, Slug | 4 | 5 |
+| Fees and penalties for property owners | Information | `sf.gov/article-11-compliance-for-property-owners` | Page title, Primary agency, Slug | 6 | 4 |
+| Report bed bugs | Transaction | `sf.gov/report-bed-bugs` | Page title, Primary agency, Slug | 6 | 4 |
+| Free pest prevention workshop for residents | Campaign | `sf.gov/integrated-pest-management-education` | Title, Primary agency, Slug | 3 | 4 |
+| Prevent pests in your building: a guide for owners and managers | Information | `sf.gov/integrated-pest-management-for-property-owners-and-managers` | Page title, Primary agency, Slug | 6 | 4 |
+| Pay a Healthy Housing invoice | Transaction | `sf.gov/pay-healthy-housing-citation` | Page title, Primary agency, Slug | 0 | 4 |
+| Reduce moisture and mold in your home | Information | `sf.gov/reduce-moisture-and-mold-in-your-home` | Page title, Primary agency, Slug | 3 | 4 |
+| Tenants: what to do after a Notice of Violation | Information | `sf.gov/tenant-steps-after-notice-of-violation` | Page title, Primary agency, Slug | 4 | 4 |
+| What happens after you report a housing or pest problem | Information | `sf.gov/what-happens-after-you-report-housing-pest-problem` | Page title, Primary agency, Slug | 19 | 3 |
+| Question a Notice of Violation | Transaction | `sf.gov/question-notice-of-violation` | Page title, Primary agency, Slug | 1 | 3 |
+| Bed bugs: prevent them, find them, and get ready for treatment | Information | `sf.gov/bed-bugs-prevent-find-and-prepare-for-treatment` | Page title, Primary agency, Slug | 6 | 3 |
+| Find hotel and shelter inspection records | Transaction | `sf.gov/find-residential-hotel-and-shelter-records` | Page title, Primary agency, Slug | 3 | 3 |
+| Report garbage, clutter, or overgrown plants | Transaction | `sf.gov/report-garbage-clutter-or-overgrown-plants` | Page title, Primary agency, Slug | 6 | 3 |
+| Report mold | Transaction | `sf.gov/report-mold` | Page title, Primary agency, Slug | 5 | 3 |
+| Pay your annual Healthy Housing fee for apartment buildings | Transaction | `sf.gov/pay-your-annual-healthy-housing-fee-apartment-buildings` | Page title, Primary agency, Slug | 6 | 3 |
+| Make a public records request | Transaction | `sf.gov/make-public-records-request-environmental-health` | Page title, Primary agency, Slug | 5 | 3 |
+| Keep rats and mice out of your home | Information | `sf.gov/keep-rats-and-mice-out-of-your-home` | Page title, Primary agency, Slug | 3 | 3 |
+| Get rid of cockroaches without heavy pesticides | Information | `sf.gov/get-rid-of-cockroaches-without-heavy-pesticides` | Page title, Primary agency, Slug | 3 | 2 |
+| Stop mosquitoes around your home | Information | `sf.gov/mosquito-control-program` | Page title, Primary agency, Slug | 4 | 2 |
+| Free mosquito education workshop for youth | Campaign | `sf.gov/mosquito-education-workshop` | Title, Primary agency, Slug | 3 | 2 |
+| Tenant rights when reporting housing conditions | Information | `sf.gov/tenant-rights-and-reporting-housing-conditions` | Page title, Primary agency, Slug | 12 | 2 |
+| About Healthy Housing and Vector Control | About us | `sf.gov/departments--healthy-housing-and-vector-control--about` | Title, Primary agency, Slug | 0 | 1 |
+| Find complaints and inspection records | Transaction | `sf.gov/find-complaints-and-inspection-records` | Page title, Primary agency, Slug | 6 | 1 |
+| Find your Healthy Housing inspector by neighborhood | Transaction | `sf.gov/find-healthy-housing-inspector-by-neighborhood` | Page title, Primary agency, Slug | 0 | 1 |
+| Report mold in my home | Transaction | `sf.gov/report-mold-in-my-home` | Page title, Primary agency, Slug | 0 | 1 |
 
 Pages are listed by how many pages they pick, most first, so the pages with the most linking to do in pass 2 are at the top.
 

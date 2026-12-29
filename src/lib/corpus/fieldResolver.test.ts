@@ -226,7 +226,7 @@ describe('resolveField — extractCopy parity (Group D)', () => {
 	it('sections.<key>.cards.N.{title,text,url}, and leaves cards.N.target null', () => {
 		const page = findPage('sf.gov/departments--healthy-housing-and-vector-control');
 		const base = 'sections.need-another-city-housing-service.cards.0';
-		expect(resolveField(page, `${base}.title`)!.value).toBe('Report a health nuisance or hazard');
+		expect(resolveField(page, `${base}.title`)!.value).toBe('Report a health nuisance or hazards');
 		expect(resolveField(page, `${base}.url`)!.value).toMatch(/^https:\/\/www\.sf\.gov/);
 		resolveField(page, `${base}.url`)!.set('https://example.com/updated');
 		expect(resolveField(page, `${base}.url`)!.value).toBe('https://example.com/updated');
@@ -236,7 +236,7 @@ describe('resolveField — extractCopy parity (Group D)', () => {
 
 	it('sections.<key>.facts.N.{label,text}', () => {
 		const page = findPage('sf.gov/mosquito-education-workshop');
-		const base = 'sections.questions-before-you-apply.facts.0';
+		const base = 'sections.before-you-request-a-workshop.facts.0';
 		expect(resolveField(page, `${base}.label`)!.value).toBe('Service area');
 		expect(resolveField(page, `${base}.text`)!.value).toMatch(/schools, camps, museums/);
 		resolveField(page, `${base}.text`)!.set('Updated service area.');
@@ -245,18 +245,18 @@ describe('resolveField — extractCopy parity (Group D)', () => {
 
 	it('sections.<key>.table.R.C', () => {
 		const page = findPage('sf.gov/health-code-article-11-plain-language');
-		const id = 'sections.article-11-sections-at-a-glance.table.1.0';
-		expect(resolveField(page, id)!.value).toBe('**Sec. 581(a)**');
-		resolveField(page, id)!.set('Sec. 581(a)');
-		expect(resolveField(page, id)!.value).toBe('Sec. 581(a)');
+		const id = 'sections.garbage-and-waste.table.1.0';
+		expect(resolveField(page, id)!.value).toBe('**581(b)(1):** Garbage and filth');
+		resolveField(page, id)!.set('581(b)(1)');
+		expect(resolveField(page, id)!.value).toBe('581(b)(1)');
 	});
 
 	it('sections.<key>.{button,buttonUrl}, and leaves the sibling buttonStyle null', () => {
-		const page = findPage('sf.gov/mosquito-education-workshop');
-		const buttonId = 'sections.request-a-workshop.button';
-		const urlId = 'sections.request-a-workshop.buttonUrl';
-		expect(resolveField(page, buttonId)!.value).toBe('Request a workshop online');
-		expect(resolveField(page, urlId)!.value).toMatch(/fillout\.com/);
+		const page = findPage('sf.gov/integrated-pest-management-education');
+		const buttonId = 'sections.request-a-session.button';
+		const urlId = 'sections.request-a-session.buttonUrl';
+		expect(resolveField(page, buttonId)!.value).toBe('Request through 311');
+		expect(resolveField(page, urlId)!.value).toMatch(/sf311\.org/);
 		resolveField(page, buttonId)!.set('Request now');
 		expect(resolveField(page, buttonId)!.value).toBe('Request now');
 
@@ -279,11 +279,22 @@ describe('resolveField — extractCopy parity (Group D)', () => {
 	});
 
 	it('sections.<key>.steps.N.text.J keeps the unverified flag through a write', () => {
-		const page = findPage('sf.gov/report-animal-waste-on-property');
-		const id = 'sections.what-to-do.steps.1.text.1';
+		// The corpus has no flagged step text since 2026-12-29, so this is synthetic.
+		const page = {
+			slug: 'sf.gov/synthetic',
+			sections: [
+				{
+					fieldKey: 'what-to-do',
+					heading: 'What to do',
+					steps: [
+						{ text: [{ text: 'A claim.', unverified: true, unverifiedReason: 'No source.' }] }
+					]
+				}
+			]
+		};
+		const id = 'sections.what-to-do.steps.0.text.0';
 
 		const before = resolveField(page, id)!;
-		expect(before.value).toMatch(/dog waste on a sidewalk/);
 		expect(before.unverified).toBe(true);
 		expect(before.unverifiedReason).toBeTruthy();
 
@@ -298,7 +309,7 @@ describe('resolveField — extractCopy parity (Group D)', () => {
 	it('sections.<key>.steps.N.bullets.J', () => {
 		const page = findPage('sf.gov/report-a-pest-problem');
 		const id = 'sections.what-to-do.steps.2.bullets.2';
-		expect(resolveField(page, id)!.value).toMatch(/photos of the condition/);
+		expect(resolveField(page, id)!.value).toMatch(/nearby areas that could be related/);
 		resolveField(page, id)!.set('Rewritten bullet.');
 		expect(resolveField(page, id)!.value).toBe('Rewritten bullet.');
 	});
@@ -343,7 +354,7 @@ describe('resolveField — extractCopy parity (Group D)', () => {
 	it('spotlight.{title,paragraphs.N,button,buttonUrl}', () => {
 		const page = findPage('sf.gov/health-code-article-11-plain-language');
 		expect(resolveField(page, 'spotlight.title')!.value).toBe('Read the full Health Code');
-		expect(resolveField(page, 'spotlight.paragraphs.0')!.value).toMatch(/plain-language summary/);
+		expect(resolveField(page, 'spotlight.paragraphs.0')!.value).toMatch(/This guide is a summary/);
 		// Compared against the corpus's own value, not a literal: this test is
 		// about the RESOLVER, and pinning copy here means an editorial change
 		// breaks a resolver test. It just did -- this button was shortened to fit
@@ -364,17 +375,19 @@ describe('resolveField — extractCopy parity (Group D)', () => {
 	});
 
 	it('partnerAgencies.N.{title,url}', () => {
-		const page = findPage('sf.gov/find-complaints-and-inspection-records');
-		expect(resolveField(page, 'partnerAgencies.0.title')!.value).toBe('Environmental Health');
+		const page = findPage('sf.gov/report-rats-or-mice');
+		expect(resolveField(page, 'partnerAgencies.0.title')!.value).toBe(
+			'311 Customer Service Center'
+		);
 		resolveField(page, 'partnerAgencies.0.url')!.set('https://example.com/dph');
 		expect(resolveField(page, 'partnerAgencies.0.url')!.value).toBe('https://example.com/dph');
 	});
 
 	it('page-level metaDescription, reportDate, seoTitle, topicTag', () => {
 		const article11 = findPage('sf.gov/health-code-article-11-plain-language');
-		expect(resolveField(article11, 'reportDate')!.value).toBe('August 7, 2026');
+		expect(resolveField(article11, 'reportDate')!.value).toBe('December 28, 2026');
 		expect(resolveField(article11, 'seoTitle')!.value).toBe(
-			'Health Code housing rules in plain language | SF.gov'
+			'Health Code rules for housing in plain language | SF.gov'
 		);
 		resolveField(article11, 'metaDescription')!.set('Updated description.');
 		expect(resolveField(article11, 'metaDescription')!.value).toBe('Updated description.');

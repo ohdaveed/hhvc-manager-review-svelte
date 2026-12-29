@@ -111,26 +111,23 @@ export const VERIFIED_FACTS: VerifiedFact[] = [
 	}
 ];
 
-const HAPPENS = 'sf.gov/what-happens-after-you-report-housing-pest-problem';
 // C1 (decided Nov 24, 2026): the two get-ready pages folded into step-by-step
 // steps and tenant steps became an Information page, so their unverified lines
 // are tracked where they now live.
 const FIRST = 'sf.gov/report-a-pest-problem';
 const FOLLOWUP = 'sf.gov/correct-a-violation-and-close-your-case';
-const TENANT = 'sf.gov/tenant-steps-after-notice-of-violation';
 const MOSQUITO_WS = 'sf.gov/mosquito-education-workshop';
 const IPM_ED = 'sf.gov/integrated-pest-management-education';
-// The missed-deadline paragraphs moved from HAPPENS to the owner page on
-// 2026-11-26: they are what an owner must act on, not what a reporter waits for.
-const OWNER_COMPLIANCE = 'sf.gov/article-11-compliance-for-property-owners';
-
+// 2026-12-29: page copy was replaced with the Karl drafts. A question with an
+// empty `fields` list lost its flagged sentence in that copy. It stays here
+// until someone records the answer with a source.
 export const OPEN_QUESTIONS: OpenQuestion[] = [
 	// --- Reporting and routing
 	{
 		id: 'mold-test-kits',
 		question:
 			'Should residents be told not to rely on third-party mold test kits when they report?',
-		fields: [{ slug: 'sf.gov/report-mold', path: 'sections.0.steps.2.bullets.6' }]
+		fields: []
 	},
 	// The SRO intake question was answered (Decided, Nov 24, 2026: one clerk
 	// takes every report), and the SRO report page it was flagged on is removed.
@@ -139,27 +136,21 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
 		question:
 			'Must an owner or manager start professional bed bug treatment within a set time after bed bugs are confirmed, and if so, how long?',
 		note: 'The drafts say 2 working days (writing audit row 132); the Nov 24 decisions record lists it under To confirm.',
-		fields: [
-			{ slug: 'sf.gov/report-bed-bugs', path: 'sections.0.steps.0.bullets.0' },
-			{ slug: HAPPENS, path: 'sections.6.bullets.2' }
-		]
+		fields: []
 	},
 	{
 		id: 'public-dog-waste-311',
 		question:
 			'Which 311 service takes reports of dog waste on public sidewalks and streets, which HHVC does not handle?',
 		note: 'Decided Nov 24, 2026: likely Public Works street cleaning; the agency is still to confirm.',
-		fields: [{ slug: 'sf.gov/report-animal-waste-on-property', path: 'sections.0.steps.1.text.1' }]
+		fields: []
 	},
 	{
 		id: 'dbi-routing-citation',
 		question:
 			'What is the correct legal citation, if any, for routing structural water intrusion to DBI?',
 		note: '"San Francisco Housing Code (2025)" has no tier-1 source. If there is no citation, the copy should say it "may be routed to DBI".',
-		fields: [
-			{ slug: HAPPENS, path: 'sections.2.bullets.2' },
-			{ slug: 'sf.gov/learn-what-hhvc-can-inspect', path: 'sections.7.bullets.0' }
-		]
+		fields: []
 	},
 	{
 		id: 'inspector-territories',
@@ -181,19 +172,19 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
 	{
 		id: 'inspection-photos',
 		question: 'Do photos help an inspection, and does HHVC prefer any format?',
-		fields: [{ slug: FIRST, path: 'sections.1.steps.2.bullets.2' }]
+		fields: []
 	},
 	{
 		id: 'prior-communication',
 		question:
 			'Does HHVC use earlier tenant-to-owner communication about the problem during an inspection?',
-		fields: [{ slug: FIRST, path: 'sections.1.steps.2.bullets.3' }]
+		fields: [{ slug: FIRST, path: 'sections.1.steps.2.bullets.1' }]
 	},
 	{
 		id: 'inspection-scope',
 		question:
 			'Does an inspector look at areas near the reported condition, or only the condition reported?',
-		fields: [{ slug: FIRST, path: 'sections.1.steps.2.bullets.4' }]
+		fields: [{ slug: FIRST, path: 'sections.1.steps.2.bullets.2' }]
 	},
 
 	// --- After a Notice of Violation
@@ -201,19 +192,19 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
 		id: 'standard-correction-window',
 		question: 'Is there a standard correction window for violations, and how long is it?',
 		note: 'Mockup says 30 days. The only tier-1 "30 days" is the fee late-payment period.',
-		fields: [{ slug: HAPPENS, path: 'sections.6.bullets.1' }]
+		fields: []
 	},
 	{
 		id: 'sewage-correction-window',
 		question: 'Is there a shorter correction window for sewage backups, and how long is it?',
 		note: 'Mockup says 48 to 72 hours; no tier-1 source mentions sewage backups.',
-		fields: [{ slug: HAPPENS, path: 'sections.6.bullets.0' }]
+		fields: []
 	},
 	{
 		id: 'enforcement-chain',
 		question:
 			"Can persistent violations lead to citations, civil liability, or a Director's Hearing that recovers attorneys' fees and abatement costs?",
-		fields: [{ slug: OWNER_COMPLIANCE, path: 'sections.3.paragraphs.3' }]
+		fields: []
 	},
 	{
 		id: 'partial-correction',
@@ -231,18 +222,18 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
 		id: 'unit-prep-requirements',
 		question:
 			'What must a tenant do to have a unit ready for treatment or repair (move furniture, bag belongings)?',
-		fields: [{ slug: TENANT, path: 'sections.1.bullets.1' }]
+		fields: []
 	},
 	{
 		id: 'unit-prep-instructions',
 		question: 'Who issues unit-preparation instructions: the owner or manager, HHVC, or either?',
-		fields: [{ slug: TENANT, path: 'sections.1.bullets.2' }]
+		fields: []
 	},
 	{
 		id: 'entry-notice-period',
 		question:
 			'How much notice must an owner give a tenant before entering for treatment, repair or a follow-up inspection?',
-		fields: [{ slug: TENANT, path: 'sections.1.bullets.3' }]
+		fields: []
 	},
 
 	// --- Fees
@@ -251,11 +242,7 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
 		question:
 			'How does someone appeal a Healthy Housing citation: who receives the appeal, by when, and with what form and deposit?',
 		note: 'The mockup follows the code: appeal to the Controller within 30 days of service, with the full fine as a deposit or a hardship waiver (Health Code Sec. 596.5(b); Administrative Code Secs. 100.8 and 100.9). HHVC has not confirmed that its citations use this route or include a form.',
-		fields: [
-			{ slug: 'sf.gov/pay-healthy-housing-citation', path: 'sections.0.steps.3.text.0' },
-			{ slug: 'sf.gov/pay-healthy-housing-citation', path: 'sections.0.steps.3.bullets.0' },
-			{ slug: 'sf.gov/pay-healthy-housing-citation', path: 'sections.0.steps.3.bullets.1' }
-		]
+		fields: []
 	},
 	{
 		id: 'reinspection-late-penalty',
@@ -275,7 +262,7 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
 		id: 'mosquito-workshop-request',
 		question: 'How does a group request a mosquito education workshop?',
 		note: 'No request form exists yet; the button is a placeholder.',
-		fields: [{ slug: MOSQUITO_WS, path: 'sections.5.paragraphs.0' }]
+		fields: []
 	},
 	{
 		id: 'mosquito-workshop-capacity',
@@ -293,7 +280,7 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
 		id: 'ipm-session-request',
 		question: 'How does a group request an IPM education session?',
 		note: 'Mockup placeholder: through 311.',
-		fields: [{ slug: IPM_ED, path: 'sections.5.paragraphs.0' }]
+		fields: []
 	},
 	{
 		id: 'ipm-session-capacity',
@@ -313,98 +300,62 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
 		question:
 			'Must an owner have a licensed pest control company inspect the unit and the units next to it within a set time after a bed bug report, and if so, how long?',
 		note: "The bed bug education page says 2 working days, from Director's Rules Owner 2.4-2.6. Distinct from bed-bug-treatment-deadline, which is about starting treatment. Confirm against the v4 Director's Rules draft.",
-		fields: [
-			{
-				slug: 'sf.gov/bed-bugs-prevent-find-and-prepare-for-treatment',
-				path: 'sections.9.bullets.0'
-			}
-		]
+		fields: []
 	},
 	{
 		id: 'bed-bug-disability-accommodation',
 		question:
 			'What reasonable-accommodation duty does an owner have toward tenants with a documented disability during bed bug treatment?',
 		note: 'The bed bug education page says owners must arrange accommodations such as help preparing the room or a different treatment method, citing Director\'s Rules Owner 3.5 ("to the extent required by applicable ... law"). Confirm scope with HHVC and the City Attorney.',
-		fields: [
-			{
-				slug: 'sf.gov/bed-bugs-prevent-find-and-prepare-for-treatment',
-				path: 'sections.8.bullets.2'
-			}
-		]
+		fields: []
 	},
 	{
 		id: 'bed-bug-history-disclosure',
 		question:
 			"Must an owner give a prospective tenant the unit's bed bug history for the last 2 years, in writing, if they ask, and is SFDPH's disclosure form still the one to use?",
 		note: 'The bed bug education page says so, quoting the SFDPH disclosure form (api.sf.gov/documents/23711), which cites Health Code §§620-623 in force from December 14, 2012. Confirm against the current Health Code.',
-		fields: [
-			{
-				slug: 'sf.gov/bed-bugs-prevent-find-and-prepare-for-treatment',
-				path: 'sections.8.bullets.4'
-			}
-		]
+		fields: []
 	},
 	{
 		id: 'mold-action-threshold',
 		question:
 			'Should a minimum mold area at which the City can act be published, and if so, what is it?',
 		note: 'The moisture and mold page says 10 square feet of walls or ceilings, from internal SFDPH program guidance rather than a cited Health Code section.',
-		fields: [
-			{
-				slug: 'sf.gov/reduce-moisture-and-mold-in-your-home',
-				path: 'sections.7.bullets.0'
-			}
-		]
+		fields: []
 	},
 	{
 		id: 'owner-pest-investigation-window',
 		question:
 			'Within what time must an owner look into a tenant pest report, and must a licensed pest control company be used?',
 		note: "The rodent and pest-treatment education pages say 72 hours, from the Owner/Operator Guidelines for Vector Control (Director's Rules excerpt, items 2-3). Confirm against the v4 Director's Rules draft.",
-		fields: [
-			{
-				slug: 'sf.gov/keep-rats-and-mice-out-of-your-home',
-				path: 'sections.9.bullets.1'
-			},
-			{
-				slug: 'sf.gov/what-to-expect-when-your-building-is-treated-for-pests',
-				path: 'sections.2.bullets.0'
-			}
-		]
+		fields: []
 	},
 	{
 		id: 'hhvc-mailing-address',
 		question: 'Is the mailing address for Healthy Housing and Vector Control current?',
 		note: 'The live sf.gov fee page (read 2026-12-20) gives a Department of Public Health address on South Van Ness Ave for letters. The visit address was confirmed by HHVC staff on 2026-12-22, so only the mailing address is open.',
-		fields: [{ slug: 'sf.gov/environmental-health-office', path: 'sections.2.bullets.2' }]
+		fields: []
 	},
 	{
 		id: 'environmental-health-counter-hours',
 		question:
 			'Does the Environmental Health counter at the Permit Center keep all posted Permit Center hours?',
 		note: 'The office page links to the posted Permit Center hours. HHVC confirmed the counter location on 2026-12-22, but not its hours.',
-		fields: [{ slug: 'sf.gov/environmental-health-office', path: 'sections.2.bullets.1' }]
+		fields: []
 	},
 	{
 		id: 'pest-control-license-check-numbers',
 		question:
 			'Which phone numbers should owners use to check a pest control license and to report a company that cannot show proof?',
 		note: 'The live sf.gov page Keeping your building free of vermin (read 2026-12-20) gives a Structural Pest Control Board number and an HHVC number that is not the main line.',
-		fields: [
-			{
-				slug: 'sf.gov/what-to-expect-when-your-building-is-treated-for-pests',
-				path: 'sections.2.bullets.1'
-			}
-		]
+		fields: []
 	},
 	{
 		id: 'pigeon-control-limits',
 		question:
 			'Which pigeon control methods are not allowed, and must owners ask the Fire Department before installing netting?',
 		note: 'From the live sf.gov page Keeping your building free of vermin (read 2026-12-20).',
-		fields: [
-			{ slug: 'sf.gov/report-pigeon-droppings-nesting-or-feeding', path: 'sections.1.bullets.2' }
-		]
+		fields: []
 	},
 	{
 		id: 'fee-exemption-proof',
@@ -422,6 +373,6 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
 		id: 'hotel-and-shelter-types-inspected',
 		question: 'Which types of hotels and shelters does Healthy Housing and Vector Control inspect?',
 		note: 'From the live sf.gov page Healthy housing inspection programs (read 2026-12-20).',
-		fields: [{ slug: 'sf.gov/learn-what-hhvc-can-inspect', path: 'sections.5.bullets.0' }]
+		fields: []
 	}
 ];

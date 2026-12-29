@@ -123,7 +123,7 @@ export const payFee = {
 			cardClass: 'title-only',
 			cards: [
 				{
-					title: 'Healthy housing conditions',
+					title: 'Get help with pests, mold, or trash',
 					target: 'healthyHousingTopic',
 					karl: 'Related panel page chooser entry.'
 				}

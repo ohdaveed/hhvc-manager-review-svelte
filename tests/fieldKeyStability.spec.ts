@@ -48,7 +48,8 @@ describe('corpus field keys', () => {
 	// the edits filed under it are orphaned rather than moved.
 	it.each([
 		['sf.gov/departments--healthy-housing-and-vector-control', 'need-another-city-housing-service'],
-		['sf.gov/article-11-compliance-for-property-owners', 'what-you-re-required-to-do'],
+		// article-11-compliance's `what-you-re-required-to-do` left this list on
+		// 2026-12-29: the Karl draft replaced that section with fees and penalties.
 		['sf.gov/integrated-pest-management-education', 'what-you-ll-learn'],
 		// Meta headings rewritten as tasks, per Karl's heading guidance.
 		['sf.gov/property-owner-responsibilities-hhvc', 'about-this-collection'],

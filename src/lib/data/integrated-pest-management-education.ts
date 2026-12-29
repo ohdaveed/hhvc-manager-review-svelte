@@ -1,21 +1,20 @@
 export const ipmEducation = {
 	slug: 'sf.gov/integrated-pest-management-education',
 	type: 'Campaign',
-	title: 'Free integrated pest management workshop for residents',
+	title: 'Free pest prevention workshop for residents',
+	contact: {
+		phone: ['311 (Call 311)'],
+		email: ['healthyhousing@sfdph.org (Healthy Housing and Vector Control)']
+	},
 	reading: 'Grade 6',
-	editorNote:
-		'Campaign page mock, modeled directly on mosquito-education-workshop.js\'s structure and karl-annotation style (see docs/wagtail-content-mapping.md, "Verified against the real Karl Campaign add-page form"). Deliberately distinct from the existing Information-type ownerGuidance page ("Integrated pest management for property owners and managers"): that page is compliance guidance for owners/managers/staff citing Director\'s Rules obligations; this page is a free educational program for tenants, resident groups, and community organizations, with no compliance-obligation framing. Spotlight, Additional-content Accordion sections, and Top facts now render as their own real-Karl-matching components (verified live against sf.gov/shop-dine-sf and sf.gov/1865-til-infinity) — remaining Campaign page-level fields with no mockup equivalent: Primary agency, Logo, Background header image, Color theme (no source image assets exist for this illustrative program). Unlike mosquitoWorkshop, this program has no dedicated request form in forms/ — the CTA below routes through 311 (https://www.sf311.org/) as an illustrative placeholder; confirm the actual intake channel (311, a direct program line, email, or a future dedicated form) with HHVC before publication. Session capacity and lead-time figures are illustrative example content for mockup review; confirm actual values with HHVC before publication.',
 	editorStatus: 'placeholder',
 	topicTag: 'Agency: Healthy Housing and Vector Control',
-	contact: {
-		phone: ['311 (call or text)'],
-		email: ['healthyhousing@sfdph.org'],
-		other: ['Environmental Health — Healthy Housing and Vector Control']
-	},
+	editorNote:
+		'COPIED FROM KARL 2026-12-29. The copy on this page is the unpublished Karl draft, page 112284, revision 1080503 (api.sf.gov/admin/pages/112284/edit/, address there: free-pest-prevention-workshop-for-residents). The slug here is unchanged so saved decisions and edits stay attached. NOTES FROM BEFORE THE COPY, which may describe wording no longer here: Campaign page mock, modeled directly on mosquito-education-workshop.js\'s structure and karl-annotation style (see docs/wagtail-content-mapping.md, "Verified against the real Karl Campaign add-page form"). Deliberately distinct from the existing Information-type ownerGuidance page ("Integrated pest management for property owners and managers"): that page is compliance guidance for owners/managers/staff citing Director\'s Rules obligations; this page is a free educational program for tenants, resident groups, and community organizations, with no compliance-obligation framing. Spotlight, Additional-content Accordion sections, and Top facts now render as their own real-Karl-matching components (verified live against sf.gov/shop-dine-sf and sf.gov/1865-til-infinity) — remaining Campaign page-level fields with no mockup equivalent: Primary agency, Logo, Background header image, Color theme (no source image assets exist for this illustrative program). Unlike mosquitoWorkshop, this program has no dedicated request form in forms/ — the CTA below routes through 311 (https://www.sf311.org/) as an illustrative placeholder; confirm the actual intake channel (311, a direct program line, email, or a future dedicated form) with HHVC before publication. Session capacity and lead-time figures are illustrative example content for mockup review; confirm actual values with HHVC before publication.',
 	sections: [
 		{
 			heading: 'Learn how to prevent pests without heavy pesticide use',
-			karl: 'Maps to Spotlight 1: Spotlight title = this heading, Spotlight description = the paragraphs below. The last paragraph ("This is a free City service…") was a callout until 2026-12-13; Spotlight has no callout field, so it moved to the end of the Spotlight description with its words unchanged. Spotlight requires a Spotlight image (min 1080×350px) with no mockup equivalent — flag for Digital Services. No button set here; the request CTA lives in Spotlight 2 ("Request a session" section below) instead. Renders as a light-blue Spotlight box, confirmed live against sf.gov/shop-dine-sf and sf.gov/1865-til-infinity.',
+			karl: 'Maps to Spotlight 1: Spotlight title = this heading, Spotlight description = the paragraphs, nested Button link = the button if there is one.',
 			kind: 'body',
 			component: 'spotlight',
 			paragraphs: [
@@ -26,7 +25,7 @@ export const ipmEducation = {
 		},
 		{
 			heading: 'Questions before you request',
-			karl: 'Maps to Top facts: Facts title = this heading, and each fact below is one Fact item (Fact title = the short label, Fact text = the full detail). Sits directly after Spotlight 1 because that is where Karl renders Top facts (Spotlight 1, Top facts, Additional content, Spotlight 2); until 2026-12-13 it came after Spotlight 2, an order Karl cannot publish. Two things left this panel on 2026-12-13. The intro paragraph ("Contact Healthy Housing and Vector Control if you need help deciding…") went: Top facts has no intro field, and its point is already Spotlight 2\'s second paragraph and the Contact us panel. The "Contact" fact went too: it repeated the page-level contact (311 and healthyhousing@sfdph.org), which is what Contact us publishes. Renders as a boxed Top facts panel.',
+			karl: 'Maps to Top facts: Facts title = this heading, and each fact is one Fact item.',
 			kind: 'body',
 			component: 'top-facts',
 			facts: [
@@ -52,27 +51,22 @@ export const ipmEducation = {
 		},
 		{
 			heading: 'Who can request a session',
-			karl: "Maps to an Additional content → Accordion section block: Title = this heading, Accordion sidebar (rich text) = the paragraph below, and each bullet below becomes one Accordion item (Title = group type, Body = elaboration — this mockup's bullets are single-line, so item bodies would need light rewriting to fit the Title+Body shape). Renders as a collapsible accordion, reusing the same component Transaction's Supporting information already uses.",
+			karl: 'Maps to Additional content -> Image with text: Title = this heading, Description = the copy below.',
 			kind: 'body',
 			component: 'supporting',
+			paragraphs: [
+				'Sessions are for adult residents and community members. Healthy Housing and Vector Control can help you choose the right format for your group size and space.'
+			],
 			bullets: [
 				'Tenant associations and resident councils',
 				'Community centers, senior centers, and nonprofits',
 				'Neighborhood associations and community groups',
 				'Building resident meetings organized by tenants, not by property management'
-			],
-			paragraphs: [
-				'Sessions are for adult residents and community members. [Healthy Housing and Vector Control](hhvcAgency) can help you choose the right format for your group size and space.'
 			]
 		},
 		{
 			heading: 'What the session covers',
-			// Pinned: this heading was reworded by the plain-language audit, and the
-			// derived key is a slug of the heading -- so leaving it derived would have
-			// re-keyed every `sections.<key>.*` id below and orphaned any edit or
-			// comment saved against them. The key is the ORIGINAL slug on purpose.
-			fieldKey: 'what-you-ll-learn',
-			karl: 'Maps to a second Additional content → Accordion section block: Title = this heading, Accordion sidebar = the paragraph below, each bullet below becomes one Accordion item (topic name as Title, elaboration as Body). Renders as a collapsible accordion.',
+			karl: 'Maps to Additional content -> Image with text: Title = this heading, Description = the copy below.',
 			kind: 'body',
 			component: 'supporting',
 			paragraphs: [
@@ -81,40 +75,20 @@ export const ipmEducation = {
 			bullets: [
 				'How to seal small gaps and cracks that let pests inside',
 				'Safe food and garbage storage that does not attract rodents or insects',
-				'Pick up pet waste daily. It feeds rats.',
+				'Why to pick up pet waste: it can attract rats',
 				'Early signs of rats, mice, cockroaches, and bed bugs',
 				'When to notify your landlord and when to report a problem to the City',
 				'Least-toxic tools you can use yourself, and which pesticides to avoid indoors'
-			]
-		},
-		{
-			heading: 'Built on San Francisco and University of California guidance',
-			fieldKey: 'grounded-in-san-francisco-health-code-and-uc-ipm-guidance',
-			karl: 'Maps to a third Additional content → Accordion section block: Title = this heading, Accordion sidebar = the two paragraphs below (the Link tool carries the internal link), each bullet becomes one Accordion item. The second paragraph (the link to "Integrated pest management for property owners and managers") was a callout until 2026-12-13; Accordion section has no callout field, so it moved to the end of the sidebar. Renders as a collapsible accordion.',
-			kind: 'body',
-			component: 'supporting',
-			paragraphs: [
-				'Session content follows the same integrated pest management guidance Healthy Housing and Vector Control recommends to property owners and managers. That guidance sits under Article 11 of the San Francisco Health Code.',
-				'If you own or manage property, see [Integrated pest management for property owners and managers](ownerGuidance). It focuses on how to follow the rules.'
 			],
-			bullets: [
-				'University of California pest prevention practices',
-				'Article 11 tenant protections against unsafe or unsanitary conditions',
-				'When a property owner is responsible for fixing a pest problem'
-			]
+			fieldKey: 'what-you-ll-learn'
 		},
 		{
 			heading: 'Request a session',
-			karl: 'Maps to Spotlight 2: Spotlight title = this heading, Spotlight description = the paragraphs below, and "Request through 311" becomes Spotlight 2\'s nested Button link (Link text = button label, target = buttonUrl). Spotlight also needs a Spotlight image with no mockup equivalent — flag for Digital Services. SME placeholder: routing session requests through 311 is illustrative; confirm the actual intake channel with HHVC before publication (sectionSchema has no top-level unverified flag, so this caveat lives here rather than on the button itself).',
+			karl: 'Maps to Spotlight 2: Spotlight title = this heading, Spotlight description = the paragraphs, nested Button link = the button if there is one.',
 			kind: 'body',
 			component: 'spotlight',
 			paragraphs: [
-				{
-					text: 'Contact 311 to request a free pest prevention session for your tenant group, resident council, or community organization. Tell them your group type, size, preferred dates, and meeting location.',
-					unverified: true,
-					unverifiedReason:
-						'SME placeholder — intake channel is illustrative example content for mockup review. Unlike the mosquito education workshop, this program has no dedicated online request form in this mockup; confirm the actual intake process (311, a direct program line, email, or a future dedicated form) with HHVC before publication.'
-				},
+				"Contact 311 to request a free pest prevention session for your tenant group, resident council, or community organization. Tell 311 your group's name, the meeting address, 2 dates that work, and how many people will come.",
 				'You can also reach the Healthy Housing and Vector Control program directly with questions before requesting a session.'
 			],
 			button: 'Request through 311',
@@ -122,24 +96,21 @@ export const ipmEducation = {
 		},
 		{
 			heading: 'Related pages',
-			karl: "Maps to Campaign's Related field (raw name `related_links`, a repeatable StreamField — confirmed via live admin, 2026-07-06; each entry is a Page block: Link to radio SF.gov page/External URL/None, Page chooser, Link text). All 3 cards below map directly to separate related_links entries (Link to = SF.gov page, Page = target, Link text = title). The Healthy Housing and Vector Control card that ended this list is now an Internal link in the “Who can request” accordion sidebar (2026-11-26): the Help Center's Related page lists only Transaction, Information, Campaign and Topic pages, and whether that rule binds a Campaign's `related_links` is unconfirmed, so the link moved rather than wait on it. Tagged `kind: 'placement'` with no `component` on 2026-12-13, the convention most Related sections in the corpus use and now the same on all three Campaigns (it carried `component: 'related'` here).",
+			karl: "Maps to Campaign's related_links: each card is one entry with a Link text.",
 			kind: 'placement',
 			cardClass: 'title-only',
 			cards: [
 				{
-					title: 'Integrated pest management for property owners and managers',
-					target: 'ownerGuidance',
-					karl: 'Maps to a related_links entry (Link to = SF.gov page, Page = this target, Link text = this title).'
+					title: 'Prevent pests in your building: a guide for owners and managers',
+					target: 'ownerGuidance'
 				},
 				{
 					title: 'Free mosquito education workshop for youth',
-					target: 'mosquitoWorkshop',
-					karl: 'Maps to a related_links entry (Link to = SF.gov page, Page = this target, Link text = this title).'
+					target: 'mosquitoWorkshop'
 				},
 				{
 					title: 'Report rats or mice',
-					target: 'rodentsReport',
-					karl: 'Maps to a related_links entry (Link to = SF.gov page, Page = this target, Link text = this title).'
+					target: 'rodentsReport'
 				}
 			]
 		}

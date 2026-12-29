@@ -1,21 +1,30 @@
 /**
- * The Decisions tab (docs/reviews/2026-11-24-karl-review-all-tabs.md): HHVC
- * never shares a reporter's identity, so every page uses one sentence, once.
+ * Legal approved "private as much as the law allows" on 2026-12-28. It replaces
+ * the "We never share" promise from the Nov 24 Decisions tab. Every page that
+ * makes the claim uses one sentence, once.
  */
 import { describe, expect, it } from 'vitest';
 import { allPages } from '#lib/data/index.ts';
 import { extractCopy, type CorpusPage } from '#lib/corpus/fields.ts';
 
-const SENTENCE = 'We never share your name or contact information.';
+const SENTENCE =
+	'If you share your name, email, or phone number, we keep it private as much as the law allows.';
 /** The same claim, for a page whose reader is not the reporter (the records lookup). */
-const THIRD_PERSON = 'We never share the name or contact information of the person who reported.';
+const THIRD_PERSON =
+	'We keep the name and contact information of the person who reported private as much as the law allows.';
 /** Copy that makes a claim about sharing who reported. */
 const IDENTITY_CLAIM =
-	/\b(share|shared)\b[^.]*\b(name|identit\w*)\b|\bidentit\w*\b[^.]*\bshared\b/i;
+	/\b(share|shared)\b[^.]*\b(name|identit\w*)\b|\bidentit\w*\b[^.]*\bshared\b|\bname\b[^.]*\bprivate\b/i;
 
 const pages = allPages as unknown as (CorpusPage & { slug: string })[];
 
 describe('confidentiality wording', () => {
+	it('no longer promises that a name is never shared', () => {
+		for (const page of pages)
+			for (const text of Object.values(extractCopy(page)))
+				expect(text, page.slug).not.toMatch(/We never share/);
+	});
+
 	it('drops the City Attorney line', () => {
 		for (const page of pages)
 			for (const text of Object.values(extractCopy(page)))
