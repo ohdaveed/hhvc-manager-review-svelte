@@ -12,6 +12,7 @@ type Section = {
 	heading?: unknown;
 	paragraphs?: unknown;
 	bullets?: unknown;
+	after?: unknown;
 	callout?: Callout;
 	button?: unknown;
 	buttonUrl?: unknown;
@@ -90,6 +91,11 @@ export function extractFields(page: CorpusPage): FieldMap {
 		list(section.bullets).forEach((entry, i) => {
 			const text = entryText(entry);
 			if (text !== null) fields[`sections.${key}.bullets.${i}`] = text;
+		});
+
+		list(section.after).forEach((entry, i) => {
+			const text = entryText(entry);
+			if (text !== null) fields[`sections.${key}.after.${i}`] = text;
 		});
 
 		const calloutTitle = str(section.callout?.title);

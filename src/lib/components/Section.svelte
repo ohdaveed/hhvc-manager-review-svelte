@@ -140,6 +140,10 @@
 			{@render bulletsSnippet(section.bullets)}
 		{/if}
 
+		{#if section.after && !section.table}
+			{@render afterSnippet(section.after)}
+		{/if}
+
 		{#if section.callout}
 			{@render calloutSnippet(section.callout)}
 		{/if}
@@ -187,6 +191,10 @@
 			<TableBlock table={section.table} caption={section.heading} sectionKey={key} {label} />
 		{/if}
 
+		{#if section.after && section.table}
+			{@render afterSnippet(section.after)}
+		{/if}
+
 		{#if section.button}
 			<ButtonBlock
 				text={section.button}
@@ -227,6 +235,19 @@
 			/>
 		{/each}
 	</svelte:element>
+{/snippet}
+
+{#snippet afterSnippet(after: unknown[])}
+	<!-- Closing paragraphs: Karl's rich text can carry text below a list or a
+	     table, and `paragraphs` always renders above both. Mirrors `step.after`. -->
+	{#each after as p, i (i)}
+		<EditTarget
+			name={`${label} · Closing paragraph ${i + 1}`}
+			fieldId={`sections.${key}.after.${i}`}
+			value={entryText(p)}
+			unverified={entryUnverified(p)}
+		/>
+	{/each}
 {/snippet}
 
 {#snippet calloutSnippet(callout: { title?: string; text: string })}

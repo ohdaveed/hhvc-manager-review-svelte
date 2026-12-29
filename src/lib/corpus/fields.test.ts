@@ -347,7 +347,7 @@ describe('extractCopy', () => {
 describe('extractFields/extractCopy coverage of the real corpus', () => {
 	// Keys `extractFields` actually reads, per level of the page shape.
 	const HANDLED_TOP = ['title', 'summary', 'primaryAgency', 'sections'];
-	const HANDLED_SECTION = ['heading', 'paragraphs', 'bullets', 'callout'];
+	const HANDLED_SECTION = ['heading', 'paragraphs', 'bullets', 'after', 'callout'];
 	const HANDLED_CALLOUT = ['title', 'text'];
 
 	// Copy-bearing keys that are not an edit target, but are read by
@@ -400,10 +400,10 @@ describe('extractFields/extractCopy coverage of the real corpus', () => {
 		'fieldKey',
 		'karl',
 		'kind',
-		'open',
 		'ordered'
 	];
-	const NON_COPY_CALLOUT = ['karl', 'variant'];
+	// No section callout carries a note of its own since the 2026-12-29 Karl copy.
+	const NON_COPY_CALLOUT: string[] = [];
 
 	// Deeper levels `extractCopy` walks into that `extractFields` never
 	// visits at all -- so there is no HANDLED bucket for these, only
@@ -414,14 +414,13 @@ describe('extractFields/extractCopy coverage of the real corpus', () => {
 	const COPY_ONLY_FACT = ['label', 'text'];
 	const NON_COPY_FACT = ['unverified', 'unverifiedReason'];
 
-	// `after` left this list on 2026-12-13, when the last report step that
-	// used it lost its line (the 311 lines moved to an accordion). extractCopy,
-	// resolveField and StepsBlock still read it, so a step that has one keeps
-	// working; the list only records what the corpus exercises.
-	const COPY_ONLY_STEP = ['title', 'text', 'button', 'buttonUrl', 'callout', 'bullets'];
+	// `after` came back on 2026-12-29 with the Karl copy: "By phone" sits below
+	// the 311 button.
+	const COPY_ONLY_STEP = ['title', 'text', 'button', 'buttonUrl', 'callout', 'bullets', 'after'];
 	const NON_COPY_STEP = ['karl'];
 
-	const COPY_ONLY_STEP_CALLOUT = ['title', 'text'];
+	// `title` (always `false`) left with the 2026-12-29 Karl copy.
+	const COPY_ONLY_STEP_CALLOUT = ['text'];
 	// `unverified` and `unverifiedReason` left this list on 2026-12-24, when the
 	// fee callout, the last one flagged, was checked against the fee certification.
 	const NON_COPY_STEP_CALLOUT = ['karl'];

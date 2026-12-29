@@ -267,13 +267,14 @@ export function resolveField(
 		};
 	}
 
-	if (rest.length === 2 && (rest[0] === 'paragraphs' || rest[0] === 'bullets')) {
+	if (rest.length === 2 && ['paragraphs', 'bullets', 'after'].includes(rest[0])) {
 		const list = section[rest[0]];
 		const i = Number(rest[1]);
 		if (!Array.isArray(list) || !Number.isInteger(i)) return null;
 		const entry = readEntry(list[i]);
 		if (!entry) return null;
-		const kind = rest[0] === 'paragraphs' ? 'Paragraph' : 'Bullet';
+		const kind =
+			rest[0] === 'paragraphs' ? 'Paragraph' : rest[0] === 'after' ? 'Closing paragraph' : 'Bullet';
 		return {
 			name: `${label} · ${kind} ${i + 1}`,
 			value: entry.text,

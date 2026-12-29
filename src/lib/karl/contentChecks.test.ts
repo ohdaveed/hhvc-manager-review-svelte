@@ -13,7 +13,14 @@ import { pagesByKey } from '#lib/data/index.ts';
 import { contentCheckFindings } from './contentChecks';
 import { transcriptFor, type Corpus, type Transcript } from './transcript';
 
-const KNOWN: string[] = [];
+// Copied from the Karl drafts on 2026-12-29. Fix these in Karl, then here.
+const KNOWN: string[] = [
+	'moldInMyHome · p-as-heading · **Landlord Responsibilities:**',
+	'moldInMyHome · p-as-heading · **Notify your landlord**',
+	'article11Compliance · pdf-link-unlabelled · See all Environmental Health fees (PDF)',
+	'ownerGuidance · pdf-link-unlabelled · complaint response log (PDF)',
+	'stepPestReport · p-as-heading · **Who this guide is for:**'
+];
 
 const corpus = pagesByKey as unknown as Corpus;
 

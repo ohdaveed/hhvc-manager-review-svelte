@@ -5,10 +5,12 @@ export const tenantRights = {
 	summary:
 		'Learn about tenant protections and where to get help if you are worried about retaliation.',
 	reading: 'Grade 7',
+	editorNote:
+		'COPIED FROM KARL 2026-12-29. The copy on this page is the unpublished Karl draft, page 112278, revision 1078441 (api.sf.gov/admin/pages/112278/edit/, address there: tenant-rights-and-reporting-housing-conditions). The slug here is unchanged so saved decisions and edits stay attached.',
 	sections: [
 		{
 			heading: 'Who this information is for',
-			karl: 'Maps to the first "Information section" → Title and text block: Title = this heading, Text = the bulleted list. The heading is the one sf.gov/manage-covid-19-schools-childcare-and-youth-programs gives an audience list (an H3 over bullets). This was the page-level `audience` field until 2026-11-26, when that field was retired; the transcript used to supply this block itself, so what goes into Karl is unchanged.',
+			karl: 'Maps to information_section -> Title and text: Title = this heading, Text = the copy below. A callout under it is the next Callout block.',
 			kind: 'body',
 			bullets: [
 				'Tenants, and anyone helping a tenant, worried about retaliation for reporting a housing problem.'
@@ -16,39 +18,32 @@ export const tenantRights = {
 		},
 		{
 			heading: 'You can ask the City for help',
-			karl: 'Maps to an "Information section" → Title and text block: Title = this heading, Text = the paragraph below. A second sentence, "Retaliation can include trying to evict you, raising rent, reducing services, or threatening you because you reported a condition.", was removed on 2026-11-26: "What retaliation can look like" below lists all four, plus a fifth. The second paragraph, the rule itself, moved here on 2026-11-26 from afterReport, which had it while this page — the one about retaliation — did not.',
+			karl: 'Maps to information_section -> Title and text: Title = this heading, Text = the copy below. A callout under it is the next Callout block.',
 			kind: 'body',
 			paragraphs: [
 				'You have rights when you ask for repairs or report housing conditions to the City.',
 				'A property owner or manager cannot retaliate because you report a housing condition to 311 or a health department.'
 			],
 			callout: {
-				karl: "Maps to its own Callout stream item (a sibling of the Title and text item above, not nested inside it — Information section's three block types are top-level stream siblings). Single rich text field only, no separate title field, which this mockup callout already lacks, so no mismatch here. Verify wording before publication.",
 				text: 'This page gives general information, not legal advice. Contact the Rent Board or a tenant support organization for help with your situation.'
 			}
 		},
 		{
-			heading: 'Tenant responsibilities',
-			karl: 'Added from the Article 11 Interpretation Guide v1.0. Maps to a Title and text block with bulleted list.',
+			heading: 'Your privacy when you report',
+			karl: 'Maps to information_section -> Title and text: Title = this heading, Text = the copy below. A callout under it is the next Callout block.',
 			kind: 'body',
 			paragraphs: [
-				"You also have responsibilities under Article 11 and the Director's Rules for keeping your home free of pests."
-			],
-			bullets: [
-				'**Keep your home clean:** Regular cleaning, taking out trash, and not letting food or garbage build up helps prevent pests.',
-				'**Report pest signs early:** Tell your landlord in writing when you see droppings, gnaw marks, live pests, or damage.',
-				'**Cooperate with inspections and treatments:** Give reasonable access for scheduled visits. Let in pest control professionals, inspectors, and maintenance workers.',
-				"**Prepare for treatment:** Follow the pest control operator's instructions before treatment. Move furniture, cover food, and clear access areas.",
-				'**Reduce clutter:** Clutter gives pests places to hide and makes inspections and treatments less effective.'
+				'You can report without giving your name. If you do, we cannot follow up with you. If you share your name, email, or phone number, we keep it private as much as the law allows.',
+				'Someone else can report for you, like a friend, family member, or advocate.',
+				'[What happens after you report a housing or pest problem](afterReport)'
 			],
 			callout: {
-				text: 'Notify your property owner or manager first, and allow at least 72 hours for them to begin fixing it. If the problem continues or the owner does not respond, report the issue through 311. Do not delay reporting immediate health or safety hazards.',
-				karl: 'Callout block: standard 72-hour tenant notification and reporting pattern for tenant-facing pages.'
+				text: 'Tell your landlord in writing first when you can. Give them 72 hours to respond. This is not a legal requirement. If they do not respond, report the problem to 311.\nFor an immediate health or safety hazard, report right away. For rats or mice, this includes when someone was bitten, or when they are near a baby or a person with a serious health condition.'
 			}
 		},
 		{
 			heading: 'What retaliation can look like',
-			karl: 'Maps to the "What retaliation can look like" Title and text block: Title = this heading, Text = the paragraph plus the bulleted list below. General information, not legal advice.',
+			karl: 'Maps to information_section -> Title and text: Title = this heading, Text = the copy below. A callout under it is the next Callout block.',
 			kind: 'body',
 			paragraphs: [
 				'Retaliation is when a property owner or manager punishes you for reporting a condition. It can include:'
@@ -63,7 +58,7 @@ export const tenantRights = {
 		},
 		{
 			heading: 'What you can do',
-			karl: 'Maps to the "What you can do" Title and text block: Title = this heading, Text = the paragraph plus the bulleted list below. General information, not legal advice.',
+			karl: 'Maps to information_section -> Title and text: Title = this heading, Text = the copy below. A callout under it is the next Callout block.',
 			kind: 'body',
 			paragraphs: [
 				'These steps can help protect you if you are worried about reporting a housing condition.'
@@ -78,7 +73,7 @@ export const tenantRights = {
 		},
 		{
 			heading: 'Where to get tenant help',
-			karl: 'Maps to the "Where to get tenant help" Title and text block: Title = this heading, Text = the bulleted list below. Each bullet\'s link is a Link-tool "Internal link" (page tree) to an sf.gov page: the Rent Board department page and the Housing topic. Neither page is in this corpus, so the transcript lists them as External links by URL; in Karl, pick them in the page tree. Until 2026-12-13 the two links were drawn as tiles (authored cards), but an Information section offers only Title and text, Image and Callout, so Karl publishes them as links in this block\'s rich text, and the mockup now shows them that way (2026-12-13 consistency audit). The same day the URLs moved from the slash form (sf.gov/departments/rent-board, sf.gov/topics/housing), which 308-redirects, to the `--` form sf.gov serves (both 200 on 2026-12-13). Verify the Housing topic is the right destination for tenant help before publication.',
+			karl: 'Maps to information_section -> Title and text: Title = this heading, Text = the copy below. A callout under it is the next Callout block.',
 			kind: 'body',
 			bullets: [
 				'[Rent Board](https://www.sf.gov/departments--rent-board) — Get information about tenant rights, landlord rules, and rent-related questions.',
@@ -86,20 +81,18 @@ export const tenantRights = {
 			]
 		},
 		{
-			heading: 'Related pages',
-			karl: 'Maps to the Related field: a generic unrestricted "Page" chooser, repeatable.',
-			kind: 'placement',
-			cardClass: 'title-only',
-			cards: [
-				{
-					title: 'What happens after you report a housing or pest problem',
-					target: 'afterReport'
-				},
-
-				{
-					title: 'Learn what Healthy Housing and Vector Control can inspect',
-					target: 'scopeInfo'
-				}
+			heading: 'Tenant responsibilities',
+			karl: 'Maps to information_section -> Title and text: Title = this heading, Text = the copy below. A callout under it is the next Callout block.',
+			kind: 'body',
+			paragraphs: [
+				"You also have responsibilities under Article 11 and the Director's Rules for keeping your home free of pests."
+			],
+			bullets: [
+				'**Keep your home clean:** Regular cleaning, taking out trash, and not letting food or garbage build up helps prevent pests.',
+				'**Report pest signs early:** Tell your landlord in writing when you see droppings, gnaw marks, live pests, or damage.',
+				'**Cooperate with inspections and treatments:** Allow reasonable access for pest control professionals, inspectors, and maintenance workers when scheduled.',
+				"**Prepare for treatment:** Follow the pest control operator's instructions before treatment. Move furniture, cover food, and clear access areas.",
+				'**Reduce clutter:** Clutter gives pests places to hide and makes inspections and treatments less effective.'
 			]
 		}
 	],

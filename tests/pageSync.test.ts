@@ -26,7 +26,9 @@ const { fieldCopy } = await import('#lib/review/fieldCopy.svelte.ts');
 const { pageFieldKey } = await import('#lib/review/fieldCopy.ts');
 
 const page = pageStore.pages.find((p) => p.id === 'report-rats-or-mice')!;
-const paragraph = Object.keys(extractCopy(page as never)).find((k) => /\.paragraphs\.0$/.test(k))!;
+const paragraph = Object.keys(extractCopy(page as never)).find((k) =>
+	/\.(paragraphs|text)\.0$/.test(k)
+)!;
 const live = [{ id: 'row-1', path: page.id }] as ReviewPage[];
 const edit = (over: Partial<Edit> = {}): Edit => ({
 	id: 'e1',

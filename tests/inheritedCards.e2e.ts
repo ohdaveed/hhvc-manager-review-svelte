@@ -3,9 +3,9 @@ import { gotoSignedIn } from './signedIn';
 
 /**
  * An inherited card draws the linked page's words, read-only (decision D2).
- * The Agency page's Services subsections are `inherits`: "If you got a Notice
- * of Violation" links "Pay a Healthy Housing citation" as an internal page,
- * and "Other City housing services" opens with an external link. Its Quick
+ * The Agency page's Services subsections are `inherits`: "If you own
+ * or manage a building" links "Fees and penalties for property owners" as an
+ * internal page, and "Problems other City teams handle" opens with an external link. Its Quick
  * links are `authored`: each one's Title and Description are its own words.
  *
  * Signed in, because signed out nothing on the mockup is editable, and "has no
@@ -13,21 +13,23 @@ import { gotoSignedIn } from './signedIn';
  */
 const PAGE = '/review/departments--healthy-housing-and-vector-control';
 const SUMMARY =
-	'Pay a penalty issued after an uncorrected Notice of Violation or a missed re-inspection.';
+	'For owners and managers. See what you pay for reinspections, late bills, and violations that are not fixed.';
 
 test('an inherited Services card shows its linked page’s summary and cannot be edited', async ({
 	page
 }) => {
 	await gotoSignedIn(page, PAGE);
 	const mock = page.locator('#mockPage');
-	const card = mock.locator('.cards-block-item', { hasText: 'Pay a Healthy Housing citation' });
+	const card = mock.locator('.cards-block-item', {
+		hasText: 'Fees and penalties for property owners'
+	});
 
 	await expect(card).toHaveCount(1);
 	await expect(card).toContainText(SUMMARY);
 	await expect(card.locator('[data-rewrite-field]')).toHaveCount(0);
 	await expect(card.getByRole('link', { name: 'From the linked page' })).toHaveAttribute(
 		'href',
-		'/review/pay-healthy-housing-citation'
+		'/review/article-11-compliance-for-property-owners'
 	);
 
 	// An external card keeps its own words, editable.

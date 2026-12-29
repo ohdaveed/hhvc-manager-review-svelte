@@ -361,7 +361,7 @@ test.describe('Blueprint', () => {
 	}) => {
 		await context.grantPermissions(['clipboard-read', 'clipboard-write']);
 		await page.setViewportSize({ width: 1440, height: 900 });
-		await gotoSignedIn(page, '/review/report-rats-or-mice');
+		await gotoSignedIn(page, '/review/report-cockroaches-or-other-insects');
 		await openBlueprint(page);
 
 		const title = page.locator('[data-karl-panel="title"]');
@@ -375,19 +375,18 @@ test.describe('Blueprint', () => {
 		// A formatted value is shown, and copied, as the text it stands for: no
 		// markdown brackets or asterisks on screen or on the clipboard. The
 		// clipboard carries bare HTML too, with the outside link as a real link.
-		// Since 2026-12-13 the Health Code line sits in "Start your report"
-		// (What to do), and no value on the page carries both kinds of link, so
-		// the internal one is read from the "While you wait" accordion.
+		// The outside link is the Food Safety program under "Report to 311"; the
+		// internal one is in the "While you wait" accordion.
 		const rich = page
 			.locator('[data-karl-panel="what_to_do"] .bp-value')
-			.filter({ hasText: 'The Health Code requires' })
+			.filter({ hasText: 'Restaurants and food businesses' })
 			.first();
-		await expect(rich.locator('.bp-value-text')).toContainText('The Health Code requires');
+		await expect(rich.locator('.bp-value-text')).toContainText('Restaurants and food businesses');
 		await expect(rich.locator('.bp-value-text')).not.toContainText('](');
 		await expect(rich.getByRole('list', { name: /^Links in / })).toContainText(/External link/);
 		const internal = page
 			.locator('[data-karl-panel="supporting_information"] .bp-value')
-			.filter({ hasText: 'Report animal waste on a property' })
+			.filter({ hasText: 'Get rid of cockroaches without heavy pesticides' })
 			.first();
 		await expect(internal.getByRole('list', { name: /^Links in / })).toContainText(
 			/Internal link\s*choose the page/
@@ -401,9 +400,9 @@ test.describe('Blueprint', () => {
 			const read = async (type: string) => (await item.getType(type)).text();
 			return { plain: await read('text/plain'), html: await read('text/html') };
 		});
-		expect(clip.plain).toContain('The Health Code requires');
+		expect(clip.plain).toContain('Restaurants and food businesses');
 		expect(clip.plain).not.toMatch(/\]\(|\*\*/);
-		expect(clip.html).toContain('<a href="https://codelibrary.amlegal.com/');
+		expect(clip.html).toContain('<a href="https://www.sf.gov/departments--food-safety');
 		// The SF.gov page is chosen in Karl: its words travel, a link does not.
 		expect(clip.html).not.toContain('/review/');
 

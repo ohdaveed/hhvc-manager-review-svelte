@@ -68,9 +68,9 @@ const rodentsReport: Page = (() => {
 /** U3: steps on an Information page. */
 const afterReport: Page = withSection(
 	base('afterReport'),
-	'How a report moves through the City',
+	'How your report moves through the City',
 	(s) => ({
-		...without(s, 'bullets'),
+		...without(s, 'bullets', 'after', 'ordered'),
 		steps: [
 			{
 				title: 'You report through 311',
@@ -135,7 +135,7 @@ const SUBSECTION_INTROS: Record<string, string> = {
 		'You can ask the City for help with housing health problems. Learn how to report, what may happen next, and where to get tenant support.',
 	'If you own or manage a building':
 		'Use these resources to prevent pest problems, meet Article 11 responsibilities, and respond to a notice or fee.',
-	'Other City housing services':
+	'Problems other City teams handle':
 		'Lead safety, water service, noise, asbestos, and structural construction concerns may be handled by another City program.'
 };
 const hhvcAgency: Page = Object.entries(SUBSECTION_INTROS).reduce(

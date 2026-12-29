@@ -22,7 +22,7 @@ const RULES = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
 const SHOTS = process.env.PRESENT_SHOTS;
 
 test('Present shows the page as SF.gov would: accordions and links work', async ({ page }) => {
-	await gotoSignedIn(page, '/review/report-bed-bugs');
+	await gotoSignedIn(page, '/review/report-mosquitoes-or-standing-water');
 	const toggle = page.getByTestId('present-toggle');
 	await toggle.click();
 	await expect(toggle).toHaveAttribute('aria-pressed', 'true');
@@ -46,14 +46,14 @@ test('Present shows the page as SF.gov would: accordions and links work', async 
 	expect(results.violations.map((v) => `${v.id}: ${v.help}`)).toEqual([]);
 
 	// External: off-site, new tab. Not clicked -- the test must not leave the app.
-	const external = page.locator('#mockPage a', { hasText: 'Health Code' }).first();
-	await expect(external).toHaveAttribute('href', /^https:\/\/codelibrary\.amlegal\.com\//);
+	const external = page.locator('#mockPage a', { hasText: 'Report a dead bird' }).first();
+	await expect(external).toHaveAttribute('href', /^https:\/\/westnile\.ca\.gov\//);
 	await expect(external).toHaveAttribute('target', '_blank');
 	await expect(external).toHaveAttribute('rel', /noopener/);
 
 	// Internal: opens that page's review.
-	await details.locator('a', { hasText: 'Bed bugs: prevent them' }).click();
-	await expect(page).toHaveURL(/\/review\/bed-bugs-prevent-find-and-prepare-for-treatment$/);
+	await details.locator('a', { hasText: 'Stop mosquitoes around your home' }).click();
+	await expect(page).toHaveURL(/\/review\/mosquito-control-program$/);
 
 	// Leaving Present makes the copy editable and the accordion open chrome again.
 	await toggle.click();

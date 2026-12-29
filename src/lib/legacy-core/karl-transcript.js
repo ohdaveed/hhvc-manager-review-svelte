@@ -72,6 +72,7 @@ const SECTION_CONTENT_FIELDS = [
 	'heading',
 	'paragraphs',
 	'bullets',
+	'after',
 	'table',
 	'cards',
 	'steps',
@@ -1135,6 +1136,22 @@ function emitSectionProse(context, entry, section, index, options) {
 		collectLinks(context, entry, text);
 		claim(context, paragraphsPath);
 		claim(context, bulletsPath);
+	}
+
+	// `after`: text below the list or table, in the same rich-text field.
+	const afterPath = `sections.${index}.after`;
+	const after = resolveValue(context.page, context.reviewRecord, afterPath);
+	const afterText = foldTextAndBullets(after.value, []);
+	if (afterText) {
+		entry.fields.push({
+			label: section.table
+				? 'Body — Text after the table'
+				: `${options.textLabel || 'Text'} (after the list)`,
+			value: afterText
+		});
+		entry.overlaid = entry.overlaid || after.overlaid;
+		collectLinks(context, entry, afterText);
+		claim(context, afterPath);
 	}
 
 	if (section.table) {
