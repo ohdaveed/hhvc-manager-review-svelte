@@ -19,9 +19,6 @@ const height = (page: import('@playwright/test').Page, selector: string) =>
 
 test('the tabs and the decision footer stay inside their budget', async ({ page }) => {
 	expect(await height(page, '#reviewWorkspace header')).toBeLessThanOrEqual(56);
-	// The budget is for the footer at rest. This page has three Things to know,
-	// one over Karl's advice, so a notice row sits above the buttons by design.
-	await page.addStyleTag({ content: '#decision-readiness { display: none; }' });
 	expect(await height(page, '#reviewPanel footer')).toBeLessThanOrEqual(136);
 });
 

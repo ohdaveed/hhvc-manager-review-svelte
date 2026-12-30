@@ -12,7 +12,7 @@ export const garbageReport = {
 	},
 	reading: 'Grade 6',
 	editorNote:
-		'COPIED FROM KARL 2026-12-29. The copy on this page is the unpublished Karl draft, page 112262, revision 1081019 (api.sf.gov/admin/pages/112262/edit/, address there: report-garbage-clutter-or-overgrown-plants). The slug here is unchanged so saved decisions and edits stay attached. NOTES FROM BEFORE THE COPY, which may describe wording no longer here: Report regroup (Decided, Nov 24, 2026), built 2026-11-25. New page, one of the 9 condition pages. Scope is the Decided one: garbage, excessive materials and overgrown vegetation, with links to Adult Protective Services and the Fire Marshal, phrased as offers of help rather than threats of enforcement. Both link targets were checked live on 2026-11-25: the APS page answers 200, and the fire safety page redirects to the Fire Department\'s own report form. Text is carried from "Report garbage, mold, and overgrown vegetation", which was retired once pigeons and animal waste got their own pages (2026-11-25). Shared report text lives on What happens after you report and Tenant rights.',
+		'COPIED FROM KARL 2026-12-30. The copy on this page is the unpublished Karl draft, page 112262, revision 1081207 (api.sf.gov/admin/pages/112262/edit/, address there: report-garbage-clutter-or-overgrown-plants). The slug here is unchanged so saved decisions and edits stay attached. NOTES FROM BEFORE THE COPY, which may describe wording no longer here: Report regroup (Decided, Nov 24, 2026), built 2026-11-25. New page, one of the 9 condition pages. Scope is the Decided one: garbage, excessive materials and overgrown vegetation, with links to Adult Protective Services and the Fire Marshal, phrased as offers of help rather than threats of enforcement. Both link targets were checked live on 2026-11-25: the APS page answers 200, and the fire safety page redirects to the Fire Department\'s own report form. Text is carried from "Report garbage, mold, and overgrown vegetation", which was retired once pigeons and animal waste got their own pages (2026-11-25). Shared report text lives on What happens after you report and Tenant rights.',
 	whatToKnow: {
 		thingsToKnow: [
 			{
@@ -22,10 +22,6 @@ export const garbageReport = {
 			{
 				label: 'Streets and sidewalks',
 				text: 'Public Works handles garbage on streets and sidewalks. [Request street or sidewalk cleaning](https://www.sf.gov/request-street-or-sidewalk-cleaning)'
-			},
-			{
-				label: 'Your privacy',
-				text: 'You can report without giving your name. If you do, we cannot follow up with you. If you share your name, email, or phone number, we keep it private as much as the law allows.'
 			}
 		]
 	},
@@ -45,7 +41,8 @@ export const garbageReport = {
 						'**What you see:** Garbage, stored items, overgrown plants, or poison oak. Tell us if you see rats, mice, or other pests.',
 						'**When:** When it started, and whether it is getting worse.',
 						'**Access:** How an inspector can get in.',
-						'**If you rent:** Whether you told the owner or manager, and when.'
+						'**If you rent:** Whether you told the owner or manager, and when.',
+						'**Your privacy:** You can report without giving your name. If you do, we cannot follow up with you. If you share your name, email, or phone number, we keep it private as much as the law allows.'
 					],
 					callout: {
 						text: '**If you rent,** tell your landlord in writing first when you can. Give them 72 hours to respond. This is not a legal requirement.'

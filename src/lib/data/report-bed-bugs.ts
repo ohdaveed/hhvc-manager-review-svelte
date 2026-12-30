@@ -12,7 +12,7 @@ export const bedBugReport = {
 	},
 	reading: 'Grade 6',
 	editorNote:
-		'COPIED FROM KARL 2026-12-29. The copy on this page is the unpublished Karl draft, page 112261, revision 1081017 (api.sf.gov/admin/pages/112261/edit/, address there: report-bed-bugs). The slug here is unchanged so saved decisions and edits stay attached. NOTES FROM BEFORE THE COPY, which may describe wording no longer here: Report regroup (Decided, Nov 24, 2026), built 2026-11-25. New page, one of the 9 condition pages. Scope is the Decided one: bed bugs in a unit or building, including owner duties, unit prep and adjacent units. Text is carried from the bed bug lines of "Report cockroaches, mosquitoes, and other insects". The 2-working-day treatment rule comes from the drafts (writing audit row 132) and is still on the To confirm list, so it is flagged unverified. Unit prep links the existing Step by step rather than repeating it; that page cannot go in Related, which takes only Transaction, Information, Campaign and Topic pages. 2026-11-26 (page review): What to know now holds only the confidentiality sentence, placed before the 311 step because fear of retaliation stops people filing; Cost is left blank (optional in Karl, and the live SF.gov 311 report pages omit it); Nearby units moved into Tell the owner as its second bullet and Get your unit ready into While you wait; the UC IPM and EPA links moved to the Information page. 2026-12-13 (consistency audit): the confidentiality sentence moved back into the shared Callout in Gather your details, as on the other 8 report pages, What to know now holds the response time (moved out of the While you wait accordion), and the Health Code line moved to Start your report.',
+		'COPIED FROM KARL 2026-12-30. The copy on this page is the unpublished Karl draft, page 112261, revision 1081205 (api.sf.gov/admin/pages/112261/edit/, address there: report-bed-bugs). The slug here is unchanged so saved decisions and edits stay attached. NOTES FROM BEFORE THE COPY, which may describe wording no longer here: Report regroup (Decided, Nov 24, 2026), built 2026-11-25. New page, one of the 9 condition pages. Scope is the Decided one: bed bugs in a unit or building, including owner duties, unit prep and adjacent units. Text is carried from the bed bug lines of "Report cockroaches, mosquitoes, and other insects". The 2-working-day treatment rule comes from the drafts (writing audit row 132) and is still on the To confirm list, so it is flagged unverified. Unit prep links the existing Step by step rather than repeating it; that page cannot go in Related, which takes only Transaction, Information, Campaign and Topic pages. 2026-11-26 (page review): What to know now holds only the confidentiality sentence, placed before the 311 step because fear of retaliation stops people filing; Cost is left blank (optional in Karl, and the live SF.gov 311 report pages omit it); Nearby units moved into Tell the owner as its second bullet and Get your unit ready into While you wait; the UC IPM and EPA links moved to the Information page. 2026-12-13 (consistency audit): the confidentiality sentence moved back into the shared Callout in Gather your details, as on the other 8 report pages, What to know now holds the response time (moved out of the While you wait accordion), and the Health Code line moved to Start your report.',
 	whatToKnow: {
 		thingsToKnow: [
 			{
@@ -22,10 +22,6 @@ export const bedBugReport = {
 			{
 				label: 'What the owner must do',
 				text: "Within 2 working days of a tenant's report, the owner or manager must hire a licensed pest control company to check for bed bugs.\nIf the company finds them, the owner must hire a licensed company to treat them within 2 working days."
-			},
-			{
-				label: 'Your privacy',
-				text: 'You can report without giving your name. If you do, we cannot follow up with you. If you share your name, email, or phone number, we keep it private as much as the law allows.'
 			}
 		]
 	},
@@ -46,7 +42,8 @@ export const bedBugReport = {
 						'**When:** When it started.',
 						'**Other homes:** Whether your neighbors have them too.',
 						'**Access:** How an inspector can get in.',
-						'**If you rent:** When you told the owner or manager, and whether a pest control company has come.'
+						'**If you rent:** When you told the owner or manager, and whether a pest control company has come.',
+						'**Your privacy:** You can report without giving your name. If you do, we cannot follow up with you. If you share your name, email, or phone number, we keep it private as much as the law allows.'
 					],
 					callout: {
 						text: '**If you rent,** tell your landlord in writing today. You can report to 311 at any time. If your landlord does not respond within 2 working days, report it.'
