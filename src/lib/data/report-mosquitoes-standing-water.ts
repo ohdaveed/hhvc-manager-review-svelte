@@ -13,7 +13,7 @@ export const mosquitoReport = {
 	},
 	reading: 'Grade 6',
 	editorNote:
-		'COPIED FROM KARL 2026-12-29. The copy on this page is the unpublished Karl draft, page 112263, revision 1080461 (api.sf.gov/admin/pages/112263/edit/, address there: report-mosquitoes-or-standing-water). The slug here is unchanged so saved decisions and edits stay attached. NOTES FROM BEFORE THE COPY, which may describe wording no longer here: Report regroup (Decided, Nov 24, 2026), built 2026-11-25. New page, one of the 9 condition pages: HHVC finds water sources and treats them, so mosquitoes get their own Transaction. The dead-bird West Nile referral moves here from the insects page, and Mosquito Control Program now links here instead of holding its own report section. Things to know follows the Decided order: item 1 is what HHVC checks, item 2 is access. The old insects page was rebuilt as "Report cockroaches or other insects" without its mosquito content (2026-11-25). Decided: move this page up in the Topic and Agency lists during mosquito season. Shared report text lives on What happens after you report and Tenant rights.',
+		'COPIED FROM KARL 2026-12-30. The copy on this page is the unpublished Karl draft, page 112263, revision 1081249 (api.sf.gov/admin/pages/112263/edit/, address there: report-mosquitoes-or-standing-water). The slug here is unchanged so saved decisions and edits stay attached. NOTES FROM BEFORE THE COPY, which may describe wording no longer here: Report regroup (Decided, Nov 24, 2026), built 2026-11-25. New page, one of the 9 condition pages: HHVC finds water sources and treats them, so mosquitoes get their own Transaction. The dead-bird West Nile referral moves here from the insects page, and Mosquito Control Program now links here instead of holding its own report section. Things to know follows the Decided order: item 1 is what HHVC checks, item 2 is access. The old insects page was rebuilt as "Report cockroaches or other insects" without its mosquito content (2026-11-25). Decided: move this page up in the Topic and Agency lists during mosquito season. Shared report text lives on What happens after you report and Tenant rights.',
 	whatToKnow: {
 		thingsToKnow: [
 			{
@@ -23,10 +23,6 @@ export const mosquitoReport = {
 			{
 				label: 'Mosquito traps',
 				text: 'We may ask to put a mosquito trap on your property. Traps help us find where mosquitoes breed.'
-			},
-			{
-				label: 'Your privacy',
-				text: 'You can report without giving your name. If you do, we cannot follow up with you. If you share your name, email, or phone number, we keep it private as much as the law allows.'
 			}
 		]
 	},
@@ -46,7 +42,8 @@ export const mosquitoReport = {
 						'**What you see:** Mosquitoes, or tiny worms wiggling in the water.',
 						'**When and where you get bitten:** Day or night, and indoors or outdoors.',
 						'**Access:** How an inspector can get in.',
-						'**If you rent:** Whether you told the owner or manager, and when.'
+						'**If you rent:** Whether you told the owner or manager, and when.',
+						'**Your privacy:** You can report without giving your name. If you do, we cannot follow up with you. If you share your name, email, or phone number, we keep it private as much as the law allows.'
 					],
 					callout: {
 						text: '**If you rent,** tell your landlord in writing first when you can. Give them 72 hours to respond. This is not a legal requirement.'
