@@ -273,14 +273,6 @@ Streets and sidewalks
 
 We do not handle waste on streets or sidewalks. [Request street or sidewalk cleaning](https://www.sf.gov/request-street-or-sidewalk-cleaning)
 
-**Block 3 — Title:**
-
-Your privacy
-
-**Block 3 — Text:**
-
-You can report without giving your name. If you do, we cannot follow up with you. If you share your name, email, or phone number, we keep it private as much as the law allows.
-
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
 - "Request street or sidewalk cleaning" → External link
@@ -305,6 +297,7 @@ Share what you can. You do not need every answer.
 - **When:** When it started and how often it happens.
 - **Access:** How an inspector can get in.
 - **If you rent:** Whether you told the owner or manager, and when.
+- **Your privacy:** You can report without giving your name. If you do, we cannot follow up with you. If you share your name, email, or phone number, we keep it private as much as the law allows.
 
 **Callout (rich text, no title field):**
 
@@ -4593,14 +4586,6 @@ Mosquito traps
 
 We may ask to put a mosquito trap on your property. Traps help us find where mosquitoes breed.
 
-**Block 3 — Title:**
-
-Your privacy
-
-**Block 3 — Text:**
-
-You can report without giving your name. If you do, we cannot follow up with you. If you share your name, email, or phone number, we keep it private as much as the law allows.
-
 ### What to Do — \`what_to_do\` [TYPE] — page not approved
 
 _The mockup heading “What to do” is not typed anywhere — Karl’s What to Do panel carries its own label. Each step below becomes one Section block._
@@ -4621,6 +4606,7 @@ Share what you can. You do not need every answer.
 - **When and where you get bitten:** Day or night, and indoors or outdoors.
 - **Access:** How an inspector can get in.
 - **If you rent:** Whether you told the owner or manager, and when.
+- **Your privacy:** You can report without giving your name. If you do, we cannot follow up with you. If you share your name, email, or phone number, we keep it private as much as the law allows.
 
 **Callout (rich text, no title field):**
 
@@ -7438,28 +7424,6 @@ How fast we act
 
 We try to contact you or visit the site within 48 hours of getting your report.
 
-**Block 3 — Title:**
-
-What we do not handle
-
-**Block 3 — Text:**
-
-- Sewage on a street: [Report flooding, water leaks, sewer backup, or odor issues](https://www.sf.gov/report-flooding-water-leaks-sewer-backup-or-odor-issues)
-- A leak with no sewage: [Report a building concern to the Department of Building Inspection](https://www.sf.gov/report-residential-building-concern)
-
-**Block 4 — Title:**
-
-Your privacy
-
-**Block 4 — Text:**
-
-You can report without giving your name. If you do, we cannot follow up with you. If you share your name, email, or phone number, we keep it private as much as the law allows.
-
-**Links in this text — recreate each with the Link tool, do not paste them:**
-
-- "Report flooding, water leaks, sewer backup, or odor issues" → External link
-- "Report a building concern to the Department of Building Inspection" → External link
-
 ### What to Do — \`what_to_do\` [TYPE] — page not approved
 
 _The mockup heading “What to do” is not typed anywhere — Karl’s What to Do panel carries its own label. Each step below becomes one Section block._
@@ -7471,6 +7435,10 @@ _A step with text, a button and a callout becomes one Section block whose Sectio
 Call 311 right away
 
 **Section 1 — Section specifics → Text:**
+
+We do not handle sewage on a street. [Report flooding, water leaks, sewer backup, or odor issues](https://www.sf.gov/report-flooding-water-leaks-sewer-backup-or-odor-issues)
+
+We do not handle leaks with no sewage. [Report a building concern to the Department of Building Inspection](https://www.sf.gov/report-residential-building-concern)
 
 Call 311 any time, day or night. You can get help in over 160 languages. The online form does not list sewage.
 
@@ -7494,6 +7462,7 @@ Share what you can. You do not need every answer.
 - **When:** When it started, and if it is still flowing.
 - **Access:** How an inspector can get in.
 - **Your phone number or email:** So we can reach you quickly. This is optional.
+- **Your privacy:** You can report without giving your name. If you do, we cannot follow up with you. If you share your name, email, or phone number, we keep it private as much as the law allows.
 
 **Section 3 — Section title:**
 
@@ -7507,6 +7476,8 @@ Use it to check on your report with 311. If we find a violation, we send a notic
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
+- "Report flooding, water leaks, sewer backup, or odor issues" → External link
+- "Report a building concern to the Department of Building Inspection" → External link
 - "What happens after you report a housing or pest problem" → Internal link → “What happens after you report a housing or pest problem”
 
 ### Accordion title and text — \`supporting_information\` [TYPE] — page not approved

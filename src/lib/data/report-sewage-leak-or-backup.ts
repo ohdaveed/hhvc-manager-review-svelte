@@ -12,7 +12,7 @@ export const sewageReport = {
 	},
 	reading: 'Grade 6',
 	editorNote:
-		"COPIED FROM KARL 2026-12-29. The copy on this page is the unpublished Karl draft, page 112265, revision 1081016 (api.sf.gov/admin/pages/112265/edit/, address there: report-sewage-leak-or-backup). The slug here is unchanged so saved decisions and edits stay attached. NOTES FROM BEFORE THE COPY, which may describe wording no longer here: Report regroup (Decided, Nov 24, 2026), built 2026-11-25. New page, one of the 9 condition pages. Content is the Decided \"Sewage page\" record: sewage from a drain, toilet, cleanout or pipe, inside or outside a building, including yards and shared areas; HHVC responds within 48 hours of the complaint, so the page says to report right away; the owner hires a plumber and HHVC confirms the sewage is removed and the area sanitized; a leaking pipe with no sewage goes to DBI. The 48-to-72-hour correction window on What happens after you report is the owner's deadline, not HHVC's response time. STILL OPEN, and not on this page: sewage at the property line (the building's sewer line vs. the public sewer, likely SFPUC). No Article 11 line: the plain-language guide in this mockup cites no sewage section, so none is quoted rather than guessing one.",
+		"COPIED FROM KARL 2026-12-30. The copy on this page is the unpublished Karl draft, page 112265, revision 1081250 (api.sf.gov/admin/pages/112265/edit/, address there: report-sewage-leak-or-backup). The slug here is unchanged so saved decisions and edits stay attached. NOTES FROM BEFORE THE COPY, which may describe wording no longer here: Report regroup (Decided, Nov 24, 2026), built 2026-11-25. New page, one of the 9 condition pages. Content is the Decided \"Sewage page\" record: sewage from a drain, toilet, cleanout or pipe, inside or outside a building, including yards and shared areas; HHVC responds within 48 hours of the complaint, so the page says to report right away; the owner hires a plumber and HHVC confirms the sewage is removed and the area sanitized; a leaking pipe with no sewage goes to DBI. The 48-to-72-hour correction window on What happens after you report is the owner's deadline, not HHVC's response time. STILL OPEN, and not on this page: sewage at the property line (the building's sewer line vs. the public sewer, likely SFPUC). No Article 11 line: the plain-language guide in this mockup cites no sewage section, so none is quoted rather than guessing one.",
 	whatToKnow: {
 		thingsToKnow: [
 			{
@@ -22,14 +22,6 @@ export const sewageReport = {
 			{
 				label: 'How fast we act',
 				text: 'We try to contact you or visit the site within 48 hours of getting your report.'
-			},
-			{
-				label: 'What we do not handle',
-				text: '- Sewage on a street: [Report flooding, water leaks, sewer backup, or odor issues](https://www.sf.gov/report-flooding-water-leaks-sewer-backup-or-odor-issues)\n- A leak with no sewage: [Report a building concern to the Department of Building Inspection](https://www.sf.gov/report-residential-building-concern)'
-			},
-			{
-				label: 'Your privacy',
-				text: 'You can report without giving your name. If you do, we cannot follow up with you. If you share your name, email, or phone number, we keep it private as much as the law allows.'
 			}
 		]
 	},
@@ -43,6 +35,8 @@ export const sewageReport = {
 					title: 'Call 311 right away',
 					karl: 'what_to_do -> Section. Section title: "Call 311 right away". Section specifics holds the text, callout and button below as separate blocks.',
 					text: [
+						'We do not handle sewage on a street. [Report flooding, water leaks, sewer backup, or odor issues](https://www.sf.gov/report-flooding-water-leaks-sewer-backup-or-odor-issues)',
+						'We do not handle leaks with no sewage. [Report a building concern to the Department of Building Inspection](https://www.sf.gov/report-residential-building-concern)',
 						'Call 311 any time, day or night. You can get help in over 160 languages. The online form does not list sewage.',
 						'Outside San Francisco, call 415-701-2311. For TTY, dial 711.'
 					],
@@ -60,7 +54,8 @@ export const sewageReport = {
 						'**Where it comes from:** A drain, toilet, cleanout, or pipe, if you know.',
 						'**When:** When it started, and if it is still flowing.',
 						'**Access:** How an inspector can get in.',
-						'**Your phone number or email:** So we can reach you quickly. This is optional.'
+						'**Your phone number or email:** So we can reach you quickly. This is optional.',
+						'**Your privacy:** You can report without giving your name. If you do, we cannot follow up with you. If you share your name, email, or phone number, we keep it private as much as the law allows.'
 					]
 				},
 				{
