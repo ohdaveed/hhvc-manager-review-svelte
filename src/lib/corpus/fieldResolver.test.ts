@@ -112,7 +112,7 @@ describe('resolveField', () => {
 
 	it('round-trips a write back into the page object', () => {
 		const page = withKeys(allPages[0]);
-		const id = expectedIds(page).find((x) => x.includes('.paragraphs.'))!;
+		const id = expectedIds(page).find((x) => /\.(paragraphs|bullets)\.0$/.test(x))!;
 
 		const before = resolveField(page, id)!;
 		expect(typeof before.value).toBe('string');

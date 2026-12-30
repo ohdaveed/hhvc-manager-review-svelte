@@ -13,12 +13,12 @@ export const moldReport = {
 	},
 	reading: 'Grade 6',
 	editorNote:
-		'COPIED FROM KARL 2026-12-29. The copy on this page is the unpublished Karl draft, page 112267, revision 1080365 (api.sf.gov/admin/pages/112267/edit/, address there: report-mold). The slug here is unchanged so saved decisions and edits stay attached. NOTES FROM BEFORE THE COPY, which may describe wording no longer here: Report regroup (Decided, Nov 24, 2026), built 2026-11-25. New page, one of the 9 condition pages. Scope is the Decided one: visible mold, the 10 sq ft threshold, the moisture source, and a referral to DBI for leaks. C8 (decided Nov 24, 2026): the Department of Building Inspection handles mold caused by a leak, so the leak referral names DBI. Text is carried from the mold half of "Report garbage, mold, and overgrown vegetation", which was retired once all 9 condition pages existed (2026-11-25). That page stated the 10 sq ft rule three times; here it is stated once, in Things to know. The third-party test-kit line stays flagged unverified, as it was there.',
+		'COPIED FROM KARL 2026-12-29. The copy on this page is the unpublished Karl draft, page 112267, revision 1081014 (api.sf.gov/admin/pages/112267/edit/, address there: report-mold). The slug here is unchanged so saved decisions and edits stay attached. NOTES FROM BEFORE THE COPY, which may describe wording no longer here: Report regroup (Decided, Nov 24, 2026), built 2026-11-25. New page, one of the 9 condition pages. Scope is the Decided one: visible mold, the 10 sq ft threshold, the moisture source, and a referral to DBI for leaks. C8 (decided Nov 24, 2026): the Department of Building Inspection handles mold caused by a leak, so the leak referral names DBI. Text is carried from the mold half of "Report garbage, mold, and overgrown vegetation", which was retired once all 9 condition pages existed (2026-11-25). That page stated the 10 sq ft rule three times; here it is stated once, in Things to know. The third-party test-kit line stays flagged unverified, as it was there.',
 	whatToKnow: {
 		thingsToKnow: [
 			{
 				label: 'When we can act',
-				text: 'For mold on a wall or ceiling, we can act when the affected area totals at least 10 square feet. It may take us a few weekdays to get back to you.'
+				text: 'For mold on a wall or ceiling, we can act when the affected area totals at least 10 square feet.'
 			},
 			{
 				label: 'Mold from a leak',
@@ -102,16 +102,6 @@ export const moldReport = {
 			component: 'supporting',
 			paragraphs: [
 				'**Reduce indoor moisture:** Open windows or run fans in kitchens and bathrooms to slow mold growth.'
-			]
-		},
-		{
-			heading: 'Other ways to report',
-			karl: 'Maps to supporting_information (Accordions), one Accordion item: Title = this heading, Text = the copy below.',
-			kind: 'body',
-			component: 'supporting',
-			paragraphs: [
-				'Download our mobile app to report a problem and track your request. Available on [Android](https://play.google.com/store/apps/details?id=org.sfgov.sf311) or [iOS](https://apps.apple.com/us/app/sf311/id666635420).',
-				'[Learn more about the SF311 mobile app](https://www.sf.gov/sf311-mobile-app)'
 			]
 		},
 		{

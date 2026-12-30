@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "corpusHash": "2653e9e398d1dbc92e1df9cb19005eeb073b4876b190af2e4aa188138325076d",
+  "corpusHash": "c8c74758fafb0b8204cca081d75ddd18e310af2eb8ed589dce97477850fefbf6",
   "pages": {
     "article-11-compliance-for-property-owners": {
       "contentHash": "1ee77452d927653f0d0da96c851b5b5c1e867c2fa844a5ea636099f75045d5d5",
@@ -793,17 +793,14 @@
       }
     },
     "report-bed-bugs": {
-      "contentHash": "d35580dd8e00445dfc9fa87f4ba7592c93608995166b4994e955bab3022b3f63",
+      "contentHash": "1f5a5fd8b5c2c069b2adb62e08bb511ba8b93da9919ed88ccfd3300410e08510",
       "fieldHashes": {
         "primaryAgency": "8a2847f0ee854052d30378a2ef091f979c9737bbd8219086a1e04dc0abd84f9f",
-        "sections.other-ways-to-report.heading": "0e2a0c2ca790c2831dc7564e6dd687bcb0998fa4bc3cca10f4d7cb7982a278e9",
-        "sections.other-ways-to-report.paragraphs.1": "f4a01fef704e9f7a586d5e4054387f89658d87e04fe4a2f61c26fcb644f924ae",
-        "sections.other-ways-to-report.paragraphs.2": "1a086ccaeb6d337a4691b2fe40ee2cb09547a403b6b17d04ec520d17bf4e5b03",
         "sections.related-pages.heading": "a3aae40a974e7f32803330a6f1d580ad7223dbb71dbf6b5c50bd5ed71cd2efbe",
         "sections.what-to-do.heading": "f47f1edc44ed92664871471b0cf8f463813788468c23680c12f52a36c2827e26",
         "sections.while-you-wait-tips-to-help-with-the-problem.bullets.0": "34a56d2db71aa94566b31eb78aa01b9044a520d5027cbf24bb24ae093618fc38",
         "sections.while-you-wait-tips-to-help-with-the-problem.bullets.1": "04c573ad7adc930ac9662b25d85bcb6b156b4d310600fe7eb784dad0849eb2cd",
-        "sections.while-you-wait-tips-to-help-with-the-problem.bullets.2": "8035cb0bce544cf8e9963a9ee98af1b45e16773273e9791e8f68f4a95e8945f0",
+        "sections.while-you-wait-tips-to-help-with-the-problem.bullets.2": "cb107509f2f2fb5ba0c0df4bdc59f02d12eda1d696bcb23c3d1d32024da463f2",
         "sections.while-you-wait-tips-to-help-with-the-problem.heading": "2a48c1f432e88393905002da6aa167655da242c845c0b5d3b6a2c5ac736416c1",
         "summary": "191180a7d7b1c2bd9d2f6161c61b4f2597604ac1c82ef59eb291ee8a46519dd2",
         "title": "2f3c7cefe0b5a94ed5e9bfc7a14da99df743a6098a13bdd48b1d87473332aee8"
@@ -862,12 +859,9 @@
       }
     },
     "report-garbage-clutter-or-overgrown-plants": {
-      "contentHash": "ee8de240a5970006ffc6bef77fe2a6a8866a6a6b674e40f9b57ff4fd50ff9020",
+      "contentHash": "e5c48c02f644994be36fac869d68c369f9b6f6c2f19efd198d6f2bd191c4358c",
       "fieldHashes": {
         "primaryAgency": "8a2847f0ee854052d30378a2ef091f979c9737bbd8219086a1e04dc0abd84f9f",
-        "sections.other-ways-to-report.heading": "0e2a0c2ca790c2831dc7564e6dd687bcb0998fa4bc3cca10f4d7cb7982a278e9",
-        "sections.other-ways-to-report.paragraphs.1": "f4a01fef704e9f7a586d5e4054387f89658d87e04fe4a2f61c26fcb644f924ae",
-        "sections.other-ways-to-report.paragraphs.2": "1a086ccaeb6d337a4691b2fe40ee2cb09547a403b6b17d04ec520d17bf4e5b03",
         "sections.related-pages.heading": "a3aae40a974e7f32803330a6f1d580ad7223dbb71dbf6b5c50bd5ed71cd2efbe",
         "sections.what-to-do.heading": "f47f1edc44ed92664871471b0cf8f463813788468c23680c12f52a36c2827e26",
         "sections.while-you-wait-tips-to-help-with-the-problem.bullets.0": "2aba7b76bf3b1577d3afb8057f8f10f7968f90630db765a81e7a036d4c7070f3",
@@ -879,12 +873,9 @@
       }
     },
     "report-mold": {
-      "contentHash": "4e0d04ab72896111627b989d2a2b9fa480bc6999788500c574bac6ba7656cb9a",
+      "contentHash": "aed74f343c620d6ee5894d6957b478531d1e60dfa35c0f0ed474a7589177dc47",
       "fieldHashes": {
         "primaryAgency": "8a2847f0ee854052d30378a2ef091f979c9737bbd8219086a1e04dc0abd84f9f",
-        "sections.other-ways-to-report.heading": "0e2a0c2ca790c2831dc7564e6dd687bcb0998fa4bc3cca10f4d7cb7982a278e9",
-        "sections.other-ways-to-report.paragraphs.1": "f4a01fef704e9f7a586d5e4054387f89658d87e04fe4a2f61c26fcb644f924ae",
-        "sections.other-ways-to-report.paragraphs.2": "1a086ccaeb6d337a4691b2fe40ee2cb09547a403b6b17d04ec520d17bf4e5b03",
         "sections.related-pages.heading": "a3aae40a974e7f32803330a6f1d580ad7223dbb71dbf6b5c50bd5ed71cd2efbe",
         "sections.what-happens-after-you-report.heading": "01011c085c5b9a92e1c377b67bbb32f13dfff23766a1c05e1dbefda14d50c758",
         "sections.what-happens-after-you-report.paragraphs.0": "f618847f3c7663d50989fb243d0e6caf6d091612b792cc7ec8def7709dedfffa",
@@ -963,7 +954,7 @@
       }
     },
     "report-sewage-leak-or-backup": {
-      "contentHash": "7f9bc277be0c0b9af03c60e8116d7b9bb8387427ddcf9241f26fca8dbcc79e3b",
+      "contentHash": "0f16abe4bdd4b6f3d48c1d9d1696bd4923f678b48dc3e570a7187c77a78fe64e",
       "fieldHashes": {
         "primaryAgency": "8a2847f0ee854052d30378a2ef091f979c9737bbd8219086a1e04dc0abd84f9f",
         "sections.if-you-need-to-clean-up-a-small-amount.after.0": "9a5eb5e82f5c5db638a8242c0bda46326f41baa491f1f96649b15732901f07dc",

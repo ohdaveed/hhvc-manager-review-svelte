@@ -12,7 +12,7 @@ export const sewageReport = {
 	},
 	reading: 'Grade 6',
 	editorNote:
-		"COPIED FROM KARL 2026-12-29. The copy on this page is the unpublished Karl draft, page 112265, revision 1080466 (api.sf.gov/admin/pages/112265/edit/, address there: report-sewage-leak-or-backup). The slug here is unchanged so saved decisions and edits stay attached. NOTES FROM BEFORE THE COPY, which may describe wording no longer here: Report regroup (Decided, Nov 24, 2026), built 2026-11-25. New page, one of the 9 condition pages. Content is the Decided \"Sewage page\" record: sewage from a drain, toilet, cleanout or pipe, inside or outside a building, including yards and shared areas; HHVC responds within 48 hours of the complaint, so the page says to report right away; the owner hires a plumber and HHVC confirms the sewage is removed and the area sanitized; a leaking pipe with no sewage goes to DBI. The 48-to-72-hour correction window on What happens after you report is the owner's deadline, not HHVC's response time. STILL OPEN, and not on this page: sewage at the property line (the building's sewer line vs. the public sewer, likely SFPUC). No Article 11 line: the plain-language guide in this mockup cites no sewage section, so none is quoted rather than guessing one.",
+		"COPIED FROM KARL 2026-12-29. The copy on this page is the unpublished Karl draft, page 112265, revision 1081016 (api.sf.gov/admin/pages/112265/edit/, address there: report-sewage-leak-or-backup). The slug here is unchanged so saved decisions and edits stay attached. NOTES FROM BEFORE THE COPY, which may describe wording no longer here: Report regroup (Decided, Nov 24, 2026), built 2026-11-25. New page, one of the 9 condition pages. Content is the Decided \"Sewage page\" record: sewage from a drain, toilet, cleanout or pipe, inside or outside a building, including yards and shared areas; HHVC responds within 48 hours of the complaint, so the page says to report right away; the owner hires a plumber and HHVC confirms the sewage is removed and the area sanitized; a leaking pipe with no sewage goes to DBI. The 48-to-72-hour correction window on What happens after you report is the owner's deadline, not HHVC's response time. STILL OPEN, and not on this page: sewage at the property line (the building's sewer line vs. the public sewer, likely SFPUC). No Article 11 line: the plain-language guide in this mockup cites no sewage section, so none is quoted rather than guessing one.",
 	whatToKnow: {
 		thingsToKnow: [
 			{
@@ -131,5 +131,5 @@ export const sewageReport = {
 	],
 	seoTitle: 'Report a sewage leak or backup | SF.gov',
 	metaDescription:
-		'Report sewage from a drain, toilet, or pipe at a San Francisco home or building. We respond within 48 hours.'
+		'Report sewage from a drain, toilet, or pipe in San Francisco. We try to contact you or visit within 48 hours.'
 };

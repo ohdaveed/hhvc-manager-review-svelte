@@ -1042,16 +1042,6 @@ _U6, narrowed — the mockup names the agency as text, not as a page reference, 
 
 _Optional, and this page leaves it out. If the form has inserted a Cost block, remove it: its radio is required only while the block exists._
 
-### Things to Know — \`things_to_know\` [TYPE] — page not approved
-
-**Block 1 — Title:**
-
-How fast we respond
-
-**Block 1 — Text:**
-
-It may take us a few weekdays to get back to you.
-
 ### What to Do — \`what_to_do\` [TYPE] — page not approved
 
 _The mockup heading “What to do” is not typed anywhere — Karl’s What to Do panel carries its own label. Each step below becomes one Section block._
@@ -1121,25 +1111,11 @@ While you wait: tips to help with the problem
 
 - **Keep your furniture:** Do not throw out furniture before treatment. Moving it can spread the bugs.
 - **Wash on high heat:** Wash and dry bedding and clothes on the hottest setting they can take. Dry them for at least 30 minutes.
-- **Get your unit ready:** Treatment works only if the unit is ready. Bed bugs: prevent them, find them, and get ready for treatment explains what to wash, bag, and leave in place.
-
-### Accordion title and text — \`supporting_information\` [TYPE] — page not approved
-
-**Title:**
-
-Other ways to report
-
-**Text:**
-
-Download our mobile app to report a problem and track your request. Available on [Android](https://play.google.com/store/apps/details?id=org.sfgov.sf311) or [iOS](https://apps.apple.com/us/app/sf311/id666635420).
-
-[Learn more about the SF311 mobile app](https://www.sf.gov/sf311-mobile-app)
+- **Get your unit ready:** Treatment works only if the unit is ready. [Bed bugs: prevent them, find them, and get ready for treatment](bedBugsInfo) explains what to wash, bag, and leave in place.
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
-- "Android" → External link
-- "iOS" → External link
-- "Learn more about the SF311 mobile app" → External link
+- "Bed bugs: prevent them, find them, and get ready for treatment" → Internal link → “Bed bugs: prevent them, find them, and get ready for treatment”
 
 ### Related — \`related\` [CHOOSE] — page not approved
 
@@ -2079,17 +2055,9 @@ _Optional, and this page leaves it out. If the form has inserted a Cost block, r
 
 **Block 1 — Title:**
 
-How fast we respond
-
-**Block 1 — Text:**
-
-It may take us a few weekdays to get back to you.
-
-**Block 2 — Title:**
-
 If someone may need support
 
-**Block 2 — Text:**
+**Block 1 — Text:**
 
 Adult Protective Services can help an older or dependent adult who is living with a lot of stored items. [Get help from Adult Protective Services](https://www.sf.gov/recognize-and-get-help-for-elder-abuse-in-san-francisco).
 If stored items block an exit or could start a fire, the Fire Marshal can help make the building safe. [Report a fire safety concern](https://www.sf.gov/report-fire-life-safety-issue).
@@ -2158,24 +2126,6 @@ While you wait: tips to help with the problem
 - **Contain garbage:** Bag garbage before you toss it, and keep bin lids fully closed.
 - **Trim plants:** Cut back overgrown plants and brush, especially where they touch buildings or fences.
 - **Store items off the ground:** Keep stored items on shelves or pallets so pests cannot hide under them.
-
-### Accordion title and text — \`supporting_information\` [TYPE] — page not approved
-
-**Title:**
-
-Other ways to report
-
-**Text:**
-
-Download our mobile app to report a problem and track your request. Available on [Android](https://play.google.com/store/apps/details?id=org.sfgov.sf311) or [iOS](https://apps.apple.com/us/app/sf311/id666635420).
-
-[Learn more about the SF311 mobile app](https://www.sf.gov/sf311-mobile-app)
-
-**Links in this text — recreate each with the Link tool, do not paste them:**
-
-- "Android" → External link
-- "iOS" → External link
-- "Learn more about the SF311 mobile app" → External link
 
 ### Related — \`related\` [CHOOSE] — page not approved
 
@@ -4188,7 +4138,7 @@ When we can act
 
 **Block 1 — Text:**
 
-For mold on a wall or ceiling, we can act when the affected area totals at least 10 square feet. It may take us a few weekdays to get back to you.
+For mold on a wall or ceiling, we can act when the affected area totals at least 10 square feet.
 
 **Block 2 — Title:**
 
@@ -4302,24 +4252,6 @@ While you wait: tips to help with the problem
 **Text:**
 
 **Reduce indoor moisture:** Open windows or run fans in kitchens and bathrooms to slow mold growth.
-
-### Accordion title and text — \`supporting_information\` [TYPE] — page not approved
-
-**Title:**
-
-Other ways to report
-
-**Text:**
-
-Download our mobile app to report a problem and track your request. Available on [Android](https://play.google.com/store/apps/details?id=org.sfgov.sf311) or [iOS](https://apps.apple.com/us/app/sf311/id666635420).
-
-[Learn more about the SF311 mobile app](https://www.sf.gov/sf311-mobile-app)
-
-**Links in this text — recreate each with the Link tool, do not paste them:**
-
-- "Android" → External link
-- "iOS" → External link
-- "Learn more about the SF311 mobile app" → External link
 
 ### Related — \`related\` [CHOOSE] — page not approved
 
@@ -7596,7 +7528,7 @@ Report a sewage leak or backup | SF.gov
 
 **Meta description (\`search_description\`):**
 
-Report sewage from a drain, toilet, or pipe at a San Francisco home or building. We respond within 48 hours.
+Report sewage from a drain, toilet, or pipe in San Francisco. We try to contact you or visit within 48 hours.
 "
 `;
 
