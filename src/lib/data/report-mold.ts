@@ -12,24 +12,16 @@ export const moldReport = {
 	},
 	reading: 'Grade 6',
 	editorNote:
-		'COPIED FROM KARL 2026-12-29. The copy on this page is the unpublished Karl draft, page 112267, revision 1081018 (api.sf.gov/admin/pages/112267/edit/, address there: report-mold). The slug here is unchanged so saved decisions and edits stay attached. NOTES FROM BEFORE THE COPY, which may describe wording no longer here: Report regroup (Decided, Nov 24, 2026), built 2026-11-25. New page, one of the 9 condition pages. Scope is the Decided one: visible mold, the 10 sq ft threshold, the moisture source, and a referral to DBI for leaks. C8 (decided Nov 24, 2026): the Department of Building Inspection handles mold caused by a leak, so the leak referral names DBI. Text is carried from the mold half of "Report garbage, mold, and overgrown vegetation", which was retired once all 9 condition pages existed (2026-11-25). That page stated the 10 sq ft rule three times; here it is stated once, in Things to know. The third-party test-kit line stays flagged unverified, as it was there.',
+		'COPIED FROM KARL 2026-12-30. The copy on this page is the unpublished Karl draft, page 112267, revision 1081206 (api.sf.gov/admin/pages/112267/edit/, address there: report-mold). The slug here is unchanged so saved decisions and edits stay attached. NOTES FROM BEFORE THE COPY, which may describe wording no longer here: Report regroup (Decided, Nov 24, 2026), built 2026-11-25. New page, one of the 9 condition pages. Scope is the Decided one: visible mold, the 10 sq ft threshold, the moisture source, and a referral to DBI for leaks. C8 (decided Nov 24, 2026): the Department of Building Inspection handles mold caused by a leak, so the leak referral names DBI. Text is carried from the mold half of "Report garbage, mold, and overgrown vegetation", which was retired once all 9 condition pages existed (2026-11-25). That page stated the 10 sq ft rule three times; here it is stated once, in Things to know. The third-party test-kit line stays flagged unverified, as it was there.',
 	whatToKnow: {
 		thingsToKnow: [
 			{
 				label: 'What we inspect',
-				text: 'Mold on walls or ceilings from damp air. We can act when it covers at least 10 square feet in total. That is about 3 feet by 3 feet.\nWe cannot help with mold on furniture, clothing, or other personal items.'
+				text: 'Mold on walls or ceilings from damp air. We can act when it covers at least 10 square feet in total. That is about 3 feet by 3 feet. The inspection is free.\nWe cannot help with mold on furniture, clothing, or other personal items.'
 			},
 			{
 				label: 'Mold from a leak',
 				text: 'The Department of Building Inspection handles mold from a leaking pipe, roof, or window. [Report a building concern to the Department of Building Inspection](https://www.sf.gov/report-residential-building-concern)'
-			},
-			{
-				label: 'Cost',
-				text: 'The inspection is free.'
-			},
-			{
-				label: 'Your privacy',
-				text: 'You can report without giving your name. If you do, we cannot follow up with you. If you share your name, email, or phone number, we keep it private as much as the law allows.'
 			}
 		]
 	},
@@ -50,7 +42,8 @@ export const moldReport = {
 						'**What may cause it:** For example, a broken fan or a window that does not open.',
 						'**When:** When you first saw it.',
 						'**Access:** How an inspector can get in.',
-						'**If you rent:** Whether you told the owner or manager, and when.'
+						'**If you rent:** Whether you told the owner or manager, and when.',
+						'**Your privacy:** You can report without giving your name. If you do, we cannot follow up with you. If you share your name, email, or phone number, we keep it private as much as the law allows.'
 					],
 					after: ['You do not need a mold test. We do not accept the results.'],
 					callout: {
