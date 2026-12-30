@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "corpusHash": "c8c74758fafb0b8204cca081d75ddd18e310af2eb8ed589dce97477850fefbf6",
+  "corpusHash": "41b31422e1af2dfd498793ffc5e9dc1f96042fc3861a99531cd9274cff058dfe",
   "pages": {
     "article-11-compliance-for-property-owners": {
       "contentHash": "1ee77452d927653f0d0da96c851b5b5c1e867c2fa844a5ea636099f75045d5d5",
@@ -793,16 +793,17 @@
       }
     },
     "report-bed-bugs": {
-      "contentHash": "1f5a5fd8b5c2c069b2adb62e08bb511ba8b93da9919ed88ccfd3300410e08510",
+      "contentHash": "56fac9efd888ad7d2fc7123a1e42e34981c594181437d8e68a432b72442c2431",
       "fieldHashes": {
         "primaryAgency": "8a2847f0ee854052d30378a2ef091f979c9737bbd8219086a1e04dc0abd84f9f",
         "sections.related-pages.heading": "a3aae40a974e7f32803330a6f1d580ad7223dbb71dbf6b5c50bd5ed71cd2efbe",
         "sections.what-to-do.heading": "f47f1edc44ed92664871471b0cf8f463813788468c23680c12f52a36c2827e26",
-        "sections.while-you-wait-tips-to-help-with-the-problem.bullets.0": "34a56d2db71aa94566b31eb78aa01b9044a520d5027cbf24bb24ae093618fc38",
-        "sections.while-you-wait-tips-to-help-with-the-problem.bullets.1": "04c573ad7adc930ac9662b25d85bcb6b156b4d310600fe7eb784dad0849eb2cd",
-        "sections.while-you-wait-tips-to-help-with-the-problem.bullets.2": "cb107509f2f2fb5ba0c0df4bdc59f02d12eda1d696bcb23c3d1d32024da463f2",
-        "sections.while-you-wait-tips-to-help-with-the-problem.heading": "2a48c1f432e88393905002da6aa167655da242c845c0b5d3b6a2c5ac736416c1",
-        "summary": "191180a7d7b1c2bd9d2f6161c61b4f2597604ac1c82ef59eb291ee8a46519dd2",
+        "sections.while-you-wait.after.0": "3955d2aac0d0c77609b21110ae66ffa30039e72c4c53526634382d387ea5a5b6",
+        "sections.while-you-wait.bullets.0": "118f96c8c1691e38e39e1864889de2911e4afdf2b8bfe4d3e0cd59fe3894b477",
+        "sections.while-you-wait.bullets.1": "3c0dda382990f9a6760a5d60ba4421aa696206ecfc5b1ff360a3a5082d08121f",
+        "sections.while-you-wait.bullets.2": "82a3ef8121966ab96e02c0084770ffe80adead1835e27d79e11aade2c8774f5b",
+        "sections.while-you-wait.heading": "8fdd323aba92a15548dedee8cbb734132d46a7fba89adc024bae52acc4f60c0f",
+        "summary": "841bf553ae6b1ad34b66a1c106031403ed532f36d1cb0072675dbcf56a833c51",
         "title": "2f3c7cefe0b5a94ed5e9bfc7a14da99df743a6098a13bdd48b1d87473332aee8"
       }
     },
@@ -859,32 +860,39 @@
       }
     },
     "report-garbage-clutter-or-overgrown-plants": {
-      "contentHash": "e5c48c02f644994be36fac869d68c369f9b6f6c2f19efd198d6f2bd191c4358c",
+      "contentHash": "0b2e26d62b8120aace3788015cfe6956e3beec996baa6b4efacfa1f02568faaa",
       "fieldHashes": {
         "primaryAgency": "8a2847f0ee854052d30378a2ef091f979c9737bbd8219086a1e04dc0abd84f9f",
+        "sections.if-someone-needs-help-with-clutter.bullets.0": "4aeb65c34de77df85f699268d6da6ccd836cf5d1198cb2bb3ea516c0e3dabfcb",
+        "sections.if-someone-needs-help-with-clutter.bullets.1": "0f9fab2632e9d75afc268fc84ce6625b0e3409fcd3822781729764af237e7b58",
+        "sections.if-someone-needs-help-with-clutter.bullets.2": "ba8551be6ee639fd47f2d26ff178f2bfe9d68d931472ce92a006e9303a4ba2ef",
+        "sections.if-someone-needs-help-with-clutter.heading": "009d26891d60c7c599078ebfe5f4fe0f6675974bd54df360b95a62a83d4ec857",
+        "sections.if-you-see-poison-oak.heading": "90403a02fe91d4002a177cea927d3321acfef27364e8f97ff7c90678b7be4f07",
+        "sections.if-you-see-poison-oak.paragraphs.0": "fe787cdcc19ed4486cec61f8aa71d9f41973a25db967f07889420ee0d94d2bc8",
         "sections.related-pages.heading": "a3aae40a974e7f32803330a6f1d580ad7223dbb71dbf6b5c50bd5ed71cd2efbe",
         "sections.what-to-do.heading": "f47f1edc44ed92664871471b0cf8f463813788468c23680c12f52a36c2827e26",
-        "sections.while-you-wait-tips-to-help-with-the-problem.bullets.0": "2aba7b76bf3b1577d3afb8057f8f10f7968f90630db765a81e7a036d4c7070f3",
-        "sections.while-you-wait-tips-to-help-with-the-problem.bullets.1": "74023fe6b7398ebb926b7d3a99112677143467d55324bc09e3addb8c54190ce9",
-        "sections.while-you-wait-tips-to-help-with-the-problem.bullets.2": "dd50218b17c3629107b18e553f2c29c4a663b593ca1e2a1fe379df18721e4efe",
-        "sections.while-you-wait-tips-to-help-with-the-problem.heading": "2a48c1f432e88393905002da6aa167655da242c845c0b5d3b6a2c5ac736416c1",
-        "summary": "6c8ec9205f5c773e0ca0a8b3947fd27006621fe7089c2efc107c948e6c2183d6",
+        "sections.while-you-wait.bullets.0": "a4d1af5839b959ba4e352c841c4cd039263199dba8882e42c9d583c321bb52fb",
+        "sections.while-you-wait.bullets.1": "2d0f043d8c21f11dcd1feda9578daa52a4d37af4ff42dd81d17f717bfdd22332",
+        "sections.while-you-wait.heading": "8fdd323aba92a15548dedee8cbb734132d46a7fba89adc024bae52acc4f60c0f",
+        "summary": "6215d7e3d19bb41c61e5143521e968824bb954b3d779bbb39a0bbd2a3a7c3c2c",
         "title": "53dc8d1239129eb28d981cc0a2485a1013eb1a5d0342840c6817ceb565b5a7fe"
       }
     },
     "report-mold": {
-      "contentHash": "aed74f343c620d6ee5894d6957b478531d1e60dfa35c0f0ed474a7589177dc47",
+      "contentHash": "3444997a6d30de694c6130fdb2d98d0776e7b63ea1b168a96fe6289b671f38cc",
       "fieldHashes": {
         "primaryAgency": "8a2847f0ee854052d30378a2ef091f979c9737bbd8219086a1e04dc0abd84f9f",
+        "sections.if-the-water-came-from-sewage.heading": "9d51e53b531efd0a982121993f86d790ebdb195a06c5c70e51a6327b4645df92",
+        "sections.if-the-water-came-from-sewage.paragraphs.0": "076f515007b8625cc65eaf7d9cbb374d3d0b9a303cdad968795ff11b42e2efaa",
         "sections.related-pages.heading": "a3aae40a974e7f32803330a6f1d580ad7223dbb71dbf6b5c50bd5ed71cd2efbe",
-        "sections.what-happens-after-you-report.heading": "01011c085c5b9a92e1c377b67bbb32f13dfff23766a1c05e1dbefda14d50c758",
-        "sections.what-happens-after-you-report.paragraphs.0": "f618847f3c7663d50989fb243d0e6caf6d091612b792cc7ec8def7709dedfffa",
-        "sections.what-happens-after-you-report.paragraphs.1": "03423cc7f66ff1969682c44ac857699896707338a1390b8040f16e5fdd72d72c",
-        "sections.what-happens-after-you-report.paragraphs.2": "75c8db5c704c29866cccd3477c90b00167b2d8933b0a74229846909433680ae8",
+        "sections.what-the-inspector-looks-for.heading": "bdec004166a69d0e11b417da3187e3e6866e0cf13da4e0a04bfe53dac85b09c7",
+        "sections.what-the-inspector-looks-for.paragraphs.0": "d2217243f9dd16c52c18034101f880762e6c9eb6fe57d8bb2ffe46ce219ba9c6",
         "sections.what-to-do.heading": "f47f1edc44ed92664871471b0cf8f463813788468c23680c12f52a36c2827e26",
-        "sections.while-you-wait-tips-to-help-with-the-problem.heading": "2a48c1f432e88393905002da6aa167655da242c845c0b5d3b6a2c5ac736416c1",
-        "sections.while-you-wait-tips-to-help-with-the-problem.bullets.0": "1fedaced99120f3846827664185f848bbc91edbeb8a209dc7280ca35974b6cd3",
-        "summary": "19e23cfd2759b79eb15ec4548f650eb765a8abc1d52b68ab25fc8830a2fdf4ef",
+        "sections.while-you-wait.after.0": "231b9b8c7f15704657d45cdeb30746d71ef402b104746f7c5379deb42c06de2f",
+        "sections.while-you-wait.bullets.0": "495777590ed49d2af6b7b50b4a553eecf763fb27661fae7ff89a907b5295906b",
+        "sections.while-you-wait.bullets.1": "fbbddc4b3c608b2ae8941ebe14a003ee21bc98a6b4128ce976023050288e9406",
+        "sections.while-you-wait.heading": "8fdd323aba92a15548dedee8cbb734132d46a7fba89adc024bae52acc4f60c0f",
+        "summary": "a38a6b94da1b2f8ff6780f5a4bc647e7bb6f71138ec21d0d042f8ec4ada81149",
         "title": "954ba9e675de4829baa527f56789f46aed400a73b43fafeb80e9e4517f326cbe"
       }
     },
