@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "corpusHash": "2852d893c125ba45f086e4f57a3738efdd0de8630f4107676c0b27d7f3b51aaa",
+  "corpusHash": "5c137c6e042529dba6137ceccf4ad5a10e1184735185744a0713fbb87afe3b46",
   "pages": {
     "article-11-compliance-for-property-owners": {
       "contentHash": "1ee77452d927653f0d0da96c851b5b5c1e867c2fa844a5ea636099f75045d5d5",
@@ -218,7 +218,7 @@
       }
     },
     "get-rid-of-cockroaches-without-heavy-pesticides": {
-      "contentHash": "21ca78bbd0545794a72a79e7523650d7ee2dc288b5b80576d2bb56ce0c8e6b06",
+      "contentHash": "32524b3723242dff587817f04b6c330cbc19936da40bf3819c94f26301e9acdc",
       "fieldHashes": {
         "sections.learn-more-about-cockroaches.bullets.0": "4abd1c9be2dfe897bc8ca5186dc82c3651d2057503a8a97cee96241b84888a68",
         "sections.learn-more-about-cockroaches.bullets.1": "d5d8e4b7dfdb6e63dd60e7a63452121b3f91e2151614938656720218b976ebc5",
@@ -230,10 +230,17 @@
         "sections.learn-more-about-cockroaches.paragraphs.1": "c9e2fa3baf0a08a246511b063504b590bbf05e20b18be7deeae64e93033d4fe9",
         "sections.rent-your-home-tell-your-landlord-now.heading": "f7bc039c8e88024fafa52167f2a271107d3395c0f46b938257fa15852c34ff32",
         "sections.rent-your-home-tell-your-landlord-now.paragraphs.0": "19e77c05171f044dacbaffa931918b244fb93a72f723b837fcbb7e045bb7c55d",
-        "sections.rent-your-home-tell-your-landlord-now.paragraphs.1": "c78d0dd45a6b3d061cd603e532b5a618bddb7b0a1dfb6eb37d2c9dbfd548f658",
+        "sections.rent-your-home-tell-your-landlord-now.paragraphs.1": "d0ecfe9db251434147f16f7f490336aba079e839bcc2fcacaa419ea26bf7126e",
+        "sections.rent-your-home-tell-your-landlord-now.paragraphs.2": "02ae48200aee9fb1bde602b3da8a4f5c93ae5daec68f95c9d2a33d3fc62bfab9",
         "sections.seal-small-gaps.heading": "916a4a197c35972ae9d08c5efb87da08bbec28e3c3165347474da172237e29c2",
         "sections.seal-small-gaps.paragraphs.0": "db58499108949c8743b33cb0abb8cdbc777017b2cd2497533bab2306d49b0343",
         "sections.seal-small-gaps.paragraphs.1": "e33de2f9c826daa6c1e992a157ac3ce8e2f12d4c8a780c7600f0f19722db6712",
+        "sections.signs-of-cockroaches.bullets.0": "0b51298e13cfa1cbe08a713752a6f1d47603c09f401bb9ced450aa82ffe1886f",
+        "sections.signs-of-cockroaches.bullets.1": "5003341c35524f83f807a28ae7de98395f51e3265d37b78b8b3ae31590d867b8",
+        "sections.signs-of-cockroaches.bullets.2": "477427df2ea4bb64a7ac31f8996fb070c683496b8645fe02825c90621d4b2e3e",
+        "sections.signs-of-cockroaches.bullets.3": "e8be346ed74c7e7f209d39d4daf38aa0cf3690c4d39fe621067248502c0a7c66",
+        "sections.signs-of-cockroaches.heading": "2c77f9bd5cd986d782c2f27a0cb8daa5cce3cafba5b6923be2d41198a5ab1d48",
+        "sections.signs-of-cockroaches.paragraphs.0": "fb5a49e627848871c279033fc531504c95888546310c98d10c0f9f8f68f2c807",
         "sections.take-away-food-water-and-hiding-places.bullets.0": "fa5785d9890f8f8e4329926fc6e99286b1660800221a88c3273993e6846b241b",
         "sections.take-away-food-water-and-hiding-places.bullets.1": "e3b78b2af116fa35266e3a15f1a6f9e0b0d5d357d0d731cbcea735fae6c30601",
         "sections.take-away-food-water-and-hiding-places.bullets.2": "70a3f935e7c615cf64da21c0400bd39196bbd2ff6d7b060404947370057b708a",
@@ -242,7 +249,7 @@
         "sections.take-away-food-water-and-hiding-places.heading": "4888302c55327427c4460287ecf6e72572078ff813d7f8430c2ccc1636bda0bb",
         "sections.take-away-food-water-and-hiding-places.paragraphs.0": "7d5415c6c4085dfe96c4524b66dea8fe2c5abd23071f338f99f4a173c3ef2329",
         "sections.take-away-hiding-places.bullets.0": "6ff7b94a7874a4d8268e03af2798975ce8e2c745169a22220860e6fcf71f43d5",
-        "sections.take-away-hiding-places.bullets.1": "fbacb808916e25313bafb79cc056a27ef54f2654ea228aa2d8b7c4b2d81a90c1",
+        "sections.take-away-hiding-places.bullets.1": "2612a304b0df71b739da4bc6827717f0fc593a4bf73c9c06810ed33c936af906",
         "sections.take-away-hiding-places.bullets.2": "226cbc15065e8b4750a6e767ac4fd27ad119bf2faf4d513447239b6213504be4",
         "sections.take-away-hiding-places.bullets.3": "9d7f80bd2296a506bc0d1aa67e3c081d42b6adaa70ad993159deda06075ef86e",
         "sections.take-away-hiding-places.bullets.4": "2041baac18b8ea8a1c4a452b3f9c25c49475a68ab9ead30e145d945160abfb5d",
@@ -252,18 +259,19 @@
         "sections.use-baits-and-traps-instead-of-sprays.bullets.2": "65d0dee4ce730ebf6474e4c9f01ae382a491374c4816a898f21374cc1d510614",
         "sections.use-baits-and-traps-instead-of-sprays.bullets.3": "3d5e085929d4b560881bd2e36a0d5d5c09c84aac2e00113fe0f096397731d3c2",
         "sections.use-baits-and-traps-instead-of-sprays.bullets.4": "deb5387124ee250fba16bf52c31dbb394088e9788cc87c3415b147a2c105c3bd",
-        "sections.use-baits-and-traps-instead-of-sprays.bullets.5": "39f1906dd69bacdf9732a509a21dc0580706074dde576a7d862b3717af8039b6",
         "sections.use-baits-and-traps-instead-of-sprays.heading": "2f44729ffd45443fb62a9c9ce2468080c9796982b6fd5df0b3935e5a1b92ae12",
-        "sections.use-baits-and-traps-instead-of-sprays.paragraphs.0": "62fdf2099959acbcccec02d804eb4a9d8ef0682991d6054f058f1978043f4ecd",
+        "sections.use-baits-and-traps-instead-of-sprays.paragraphs.0": "ecf06497598bc940f16789b5bdb66df0c9743712ea4fd626299f3a7554bade0e",
+        "sections.use-baits-and-traps-instead-of-sprays.bullets.5": "39f1906dd69bacdf9732a509a21dc0580706074dde576a7d862b3717af8039b6",
         "sections.use-products-safely.bullets.0": "ed47569372b94b8f399c32221b13a2d3ed8c82aebf87efa9cc90ed5b4248d184",
         "sections.use-products-safely.bullets.1": "2242b8bc41b758a6787e7b62822ffdb797d277cafe3a884f8784ae1bde6b3e36",
         "sections.use-products-safely.heading": "0f5668bd22506bfc21b66753e09d88cde686c338a0db2f415cfed4df94e05514",
         "sections.why-cockroaches-matter.heading": "5f18c54ffcd5be1f629bf4e4c45b1ba372b908365bb4a6453f185fa0b200fcd4",
-        "sections.why-cockroaches-matter.paragraphs.0": "0fc91f3746ec3456b8c06e4c82b7925276853903090bf9d3ede4a00ca1c5921c",
+        "sections.why-cockroaches-matter.paragraphs.0": "259c8129b1ba80aa12118c322fa5063e9295350c849b768e430fba4a32d1260a",
         "sections.why-cockroaches-matter.paragraphs.1": "53805510fc8a3b49a3fa92f403a310cf176ce1fc01fa5ee20fe27aab47f61c9f",
         "sections.why-sprays-and-foggers-make-it-worse.heading": "154c1dd6fe4d6db5f7234259f7ce2ba2743f6d257d03f2822f23011e6d8b6f4b",
         "sections.why-sprays-and-foggers-make-it-worse.paragraphs.0": "0e439bc38329408fa96a229f06d2a0d740a81a8a5c71635a373adcc4f7f696b1",
         "sections.why-sprays-and-bug-bombs-make-it-worse.paragraphs.1": "7299e9985456a02afce80b8051466cf9bbcd303c7f29e210fe3550cbcf1d1d4e",
+        "sections.why-sprays-and-foggers-make-it-worse.paragraphs.2": "87bd4d2a3029d20ca2568c5d4f3dd6b7b726c88c7d447366c8f2248143845d56",
         "summary": "a07e2256424c65a8a08772a1ead6e90920b4ec2853d21a12a33bab13bbeb119d",
         "title": "6f7e20fd4ba6f258bff79e8129b7d1ac1db18d8d41695fdbe5711b9d56967851"
       }
