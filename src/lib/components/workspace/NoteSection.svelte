@@ -59,10 +59,17 @@
 	// in the last 500ms before navigating. Flush it instead.
 	let pendingNote: { pageId: string; value: string } | null = null;
 
-	$effect(() => () => {
+	const flushPendingNote = () => {
+		if (!pendingNote) return;
 		clearTimeout(debounceTimeout);
+		const { pageId, value } = pendingNote;
+		pendingNote = null;
+		void updatePageNotes(pageId, value);
+	};
+
+	$effect(() => () => {
+		flushPendingNote();
 		clearTimeout(savedTimeout);
-		if (pendingNote) updatePageNotes(pendingNote.pageId, pendingNote.value);
 	});
 
 	let lastSyncedNotes = $state('');
@@ -74,11 +81,11 @@
 		const id = liveRecord?.id;
 		const remoteNotes = liveRecord?.manager_notes ?? '';
 		if (id !== lastRecordId) {
+			flushPendingNote();
 			lastRecordId = id;
 			lastSyncedNotes = remoteNotes;
 			notesValue = remoteNotes;
 			notesError = false;
-			pendingNote = null;
 			// A write still in flight for the page just left must not report
 			// "Saved" here; the guards below also check `lastRecordId`.
 			clearTimeout(savedTimeout);
