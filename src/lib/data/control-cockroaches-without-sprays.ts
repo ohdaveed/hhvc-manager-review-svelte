@@ -8,17 +8,31 @@ export const cockroachesPrevention = {
 	editorStatus: 'needs-review',
 	topicTag: 'Agency: Healthy Housing and Vector Control',
 	editorNote:
-		'COPIED FROM KARL 2026-12-29. The copy on this page is the unpublished Karl draft, page 112296, revision 1080343 (api.sf.gov/admin/pages/112296/edit/, address there: get-rid-of-cockroaches-without-heavy-pesticides). The slug here is unchanged so saved decisions and edits stay attached. NOTES FROM BEFORE THE COPY, which may describe wording no longer here: New community-education Information page. Sources: UC IPM Pest Notes: Cockroaches (rev. December 2019) — asthma risk in multi-unit housing, sprays repel and disperse cockroaches, sanitation, sticky-trap monitoring, bait placement; and the SF Environment / Pestec IPM Guidelines for Multifamily Housing (prohibit over-the-counter sprays, foggers, and bug bombs; seal cockroach gaps of 1/8 inch). Gives the ipmEducation Campaign page something to point residents to. UC IPM links verified 200 on 2026-11-26. GAP (2026-12-13 consistency audit): unlike the rat, bed bug and mold guides, this page has no signs section and no photo; the shared order leaves their place (after the health risk) empty rather than inventing one. A signs section needs sourced signs (droppings, egg cases, odor; UC IPM Pest Notes: Cockroaches is the likely source) and a photo that meets Karl\'s image rules; HHVC to decide. The SEO title now matches the page title ("heavy pesticides", not "sprays"); the file name control-cockroaches-without-sprays.ts is unchanged.',
+		'EDITED HERE 2027-01-01, AI-assisted; not yet in Karl. Checked against UC IPM Pest Notes: Cockroaches (rev. December 2019), EPA fogger safety precautions, and EPA cockroach and asthma advice. Adds the signs section the 2026-12-13 audit asked for; it still has no photo. COPIED FROM KARL 2026-12-29. The copy on this page is the unpublished Karl draft, page 112296, revision 1080343 (api.sf.gov/admin/pages/112296/edit/, address there: get-rid-of-cockroaches-without-heavy-pesticides). The slug here is unchanged so saved decisions and edits stay attached. NOTES FROM BEFORE THE COPY, which may describe wording no longer here: New community-education Information page. Sources: UC IPM Pest Notes: Cockroaches (rev. December 2019) — asthma risk in multi-unit housing, sprays repel and disperse cockroaches, sanitation, sticky-trap monitoring, bait placement; and the SF Environment / Pestec IPM Guidelines for Multifamily Housing (prohibit over-the-counter sprays, foggers, and bug bombs; seal cockroach gaps of 1/8 inch). Gives the ipmEducation Campaign page something to point residents to. UC IPM links verified 200 on 2026-11-26. GAP (2026-12-13 consistency audit): unlike the rat, bed bug and mold guides, this page has no signs section and no photo; the shared order leaves their place (after the health risk) empty rather than inventing one. A signs section needs sourced signs (droppings, egg cases, odor; UC IPM Pest Notes: Cockroaches is the likely source) and a photo that meets Karl\'s image rules; HHVC to decide. The SEO title now matches the page title ("heavy pesticides", not "sprays"); the file name control-cockroaches-without-sprays.ts is unchanged.',
 	sections: [
 		{
 			heading: 'Why cockroaches are a health risk',
 			karl: 'Maps to information_section -> Title and text: Title = this heading, Text = the copy below. A callout under it is the next Callout block.',
 			kind: 'body',
 			paragraphs: [
-				'Cockroach droppings and shed skins get into the air and can trigger asthma, especially in children who live in apartment buildings. The U.S. Environmental Protection Agency explains [how to control asthma triggers at home](https://www.epa.gov/asthma/asthma-triggers-gain-control).',
+				'Cockroaches can make asthma worse, especially in children. Their droppings and shed skins get into the air you breathe. The US Environmental Protection Agency explains [how to control asthma triggers at home](https://www.epa.gov/asthma/asthma-triggers-gain-control).',
 				'The German cockroach is the most common kind in San Francisco homes. It lives indoors, near food and water, and spreads quickly.'
 			],
 			fieldKey: 'why-cockroaches-matter'
+		},
+		{
+			heading: 'Signs of cockroaches',
+			karl: 'Maps to information_section -> Title and text: Title = this heading, Text = the copy below. A callout under it is the next Callout block.',
+			kind: 'body',
+			paragraphs: [
+				'Cockroaches hide during the day. Check at night with a flashlight, under sinks and behind the fridge and stove.'
+			],
+			bullets: [
+				'**Live or dead cockroaches.** The most common kind indoors is light brown and about half an inch long.',
+				'**Droppings** that look like dark spots or smears',
+				'**Egg cases**, which are small, brown, and about a quarter inch long',
+				'**Shed skins**'
+			]
 		},
 		{
 			heading: 'Rent your home? Tell your landlord now',
@@ -26,7 +40,8 @@ export const cockroachesPrevention = {
 			kind: 'body',
 			paragraphs: [
 				'Tell your landlord in writing where you see cockroaches. Cockroaches move between homes, so cleaning only yours may not be enough.',
-				'Owners must keep buildings free of pests. They must look into pest reports within 72 hours. If nothing starts, report it. [Report cockroaches](insectsReport)'
+				'Owners must keep buildings free of pests. They must look into pest reports within 72 hours.',
+				'If nothing starts, report it. [Report cockroaches](insectsReport)'
 			]
 		},
 		{
@@ -51,7 +66,7 @@ export const cockroachesPrevention = {
 			kind: 'body',
 			bullets: [
 				'Get rid of cardboard boxes, paper bags, and piles of paper. Cockroaches hide and lay eggs in them.',
-				'Vacuum cracks and corners. Use a vacuum with a HEPA filter if you can. It helps keep allergens out of the air. Seal the vacuum bag and throw it out.',
+				'Vacuum cracks and corners. Use a vacuum with a HEPA filter if you can. It helps keep allergens out of the air. Seal the vacuum bag and throw it out. If someone has asthma, keep them away while you vacuum.',
 				'Do not vacuum if you see rat or mouse droppings.',
 				'Unplug small appliances, like toasters. Vacuum and wipe them. Let them dry fully before you plug them in.',
 				'Check used appliances and furniture before you bring them home.'
@@ -63,7 +78,8 @@ export const cockroachesPrevention = {
 			kind: 'body',
 			paragraphs: [
 				"Sprays and foggers (bug bombs) only kill the cockroaches they touch. They also drive the rest deeper into walls and into your neighbors' homes, and the cockroaches come back later.",
-				'Many cockroaches no longer die from the chemicals in common store-bought sprays.'
+				'Many cockroaches no longer die from the chemicals in common store-bought sprays.',
+				'Foggers can also catch fire or explode if you use them wrong, and the chemicals can make you sick.'
 			]
 		},
 		{
@@ -71,15 +87,15 @@ export const cockroachesPrevention = {
 			karl: 'Maps to information_section -> Title and text: Title = this heading, Text = the copy below. A callout under it is the next Callout block.',
 			kind: 'body',
 			paragraphs: [
-				'Baits work slowly, but they work. Cockroaches eat the bait and carry it back to where they hide. It can take a week or two to see full results.'
+				'Baits work slowly, but they work. Cockroaches eat the bait and carry it back to where they hide. It can take a week or more to see results.',
+				'Follow the label. It tells you when to replace the bait.'
 			],
 			bullets: [
 				'Put bait stations under the sink and behind the fridge and stove.',
 				'Put baits where children and pets cannot reach them. If you have children or pets, use closed bait stations, not open gel.',
 				'Put small drops of gel only inside cracks, about 12 inches apart. Keep bait off shelves, dishes, and food.',
 				'Do not spray near baits. Spray keeps cockroaches away from the bait.',
-				'Use sticky traps to see where they are. Move baits to the busiest spots.',
-				'Follow the label. It tells you when to replace the bait.'
+				'Use sticky traps to see where they are. Move baits to the busiest spots.'
 			]
 		},
 		{
