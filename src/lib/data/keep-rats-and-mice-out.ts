@@ -3,12 +3,12 @@ export const rodentsPrevention = {
 	type: 'Information',
 	title: 'Keep rats and mice out of your home',
 	summary:
-		'Learn the signs of rats and mice, how to cut off food and hiding places, and what your landlord must fix.',
+		'Spot the signs, take away food and hiding places, and know what your landlord must fix.',
 	reading: 'Grade 4–6',
 	editorStatus: 'needs-review',
 	topicTag: 'Agency: Healthy Housing and Vector Control',
 	editorNote:
-		'COPIED FROM KARL 2026-12-29. The copy on this page is the unpublished Karl draft, page 112295, revision 1078474 (api.sf.gov/admin/pages/112295/edit/, address there: keep-rats-and-mice-out-of-your-home). The slug here is unchanged so saved decisions and edits stay attached. NOTES FROM BEFORE THE COPY, which may describe wording no longer here: New community-education Information page: the renter-facing companion to ownerGuidance. Sources: UC IPM Pest Notes: Rats (rev. June 2024) and House Mouse (rev. July 2025); the Residential Building Owner/Operator Guidelines for Vector Control (owner 72-hour investigation, licensed PCO, rodent-proof garbage containers; tenant housekeeping duty); and the renter rodent playbook notes, using only the items those notes mark "safe to adopt" (written notice, 72-hour wait). The playbook\'s repair-and-deduct and retaliation-window items are deliberately left out per those notes. Cleanup and trapping wording matches rodentsReport\'s "While you wait" tips. UC IPM links verified 200 on 2026-11-26.',
+		'EDITED HERE 2026-12-31, AI-assisted; not yet in Karl and not yet checked by HHVC. Health facts checked against CDC rodent control, UC IPM Pest Notes, and the SF Environment fact sheet. Confirm before publishing: the 72-hour landlord window, and how long to leave rat traps unset. COPIED FROM KARL 2026-12-29. The copy on this page is the unpublished Karl draft, page 112295, revision 1078474 (api.sf.gov/admin/pages/112295/edit/, address there: keep-rats-and-mice-out-of-your-home). The slug here is unchanged so saved decisions and edits stay attached. NOTES FROM BEFORE THE COPY, which may describe wording no longer here: New community-education Information page: the renter-facing companion to ownerGuidance. Sources: UC IPM Pest Notes: Rats (rev. June 2024) and House Mouse (rev. July 2025); the Residential Building Owner/Operator Guidelines for Vector Control (owner 72-hour investigation, licensed PCO, rodent-proof garbage containers; tenant housekeeping duty); and the renter rodent playbook notes, using only the items those notes mark "safe to adopt" (written notice, 72-hour wait). The playbook\'s repair-and-deduct and retaliation-window items are deliberately left out per those notes. Cleanup and trapping wording matches rodentsReport\'s "While you wait" tips. UC IPM links verified 200 on 2026-11-26.',
 	sections: [
 		{
 			heading: 'Who this information is for',
@@ -23,8 +23,8 @@ export const rodentsPrevention = {
 			karl: 'Maps to information_section -> Title and text: Title = this heading, Text = the copy below. A callout under it is the next Callout block.',
 			kind: 'body',
 			paragraphs: [
-				'Rats and mice can spread germs through their droppings, urine, and nests. Mouse urine is also a common cause of allergies and can trigger asthma in children.',
-				'They chew through food containers and electrical wires. A small problem grows fast, so act at the first sign.'
+				'Rats and mice can make you sick. They spread germs through their droppings, urine, nests, and bites. Mouse urine can also cause allergies and trigger asthma, especially in children.',
+				'A small problem grows fast. At the first sign, put food away and clean up safely. If you rent, tell your landlord.'
 			]
 		},
 		{
@@ -32,7 +32,7 @@ export const rodentsPrevention = {
 			karl: 'Maps to information_section -> Title and text: Title = this heading, Text = the copy below. A callout under it is the next Callout block.',
 			kind: 'body',
 			bullets: [
-				'**Droppings** about the size and shape of a grain of rice, often near food, under sinks, or along walls',
+				'**Droppings**, often near food, under sinks, or along walls. Mouse droppings are about the size of a grain of rice. Rat droppings are bigger.',
 				'**Chewed food packages** or gnaw marks on wood and plastic',
 				'**Greasy rub marks** along walls where they travel',
 				'**Scratching sounds** in walls or ceilings, mostly at night',
@@ -97,7 +97,7 @@ export const rodentsPrevention = {
 			],
 			bullets: [
 				'**You can fill small gaps inside your home yourself.** Stuff the gap tightly with steel wool or copper mesh, then seal it with caulk.',
-				'**Do not use spray foam.** We do not recommend it, because no one can see whether steel wool was packed in first.'
+				'**Do not use spray foam.** Rats and mice can chew through it.'
 			]
 		},
 		{
@@ -108,11 +108,11 @@ export const rodentsPrevention = {
 				'**Use snap traps indoors.** Put them along walls and in corners, out of reach of children and pets.',
 				'**Leave traps unset for the first day.** Bait them but do not set them, so rats and mice get used to them. Then set them.',
 				'**Check traps every day.** Keep trapping until you catch nothing for a full week.',
-				'**Do not use glue traps.** They are inhumane.',
+				'**Do not use glue traps.** Scared rats and mice urinate, and that can spread germs. Glue traps are also inhumane.',
 				'**Do not use poison.** It can harm children, pets, and wildlife.'
 			],
 			callout: {
-				text: 'Traps help, but they do not fix the problem. Rats and mice will keep coming back until food, hiding places, and holes are taken care of.'
+				text: 'Traps alone will not fix the problem. Rats and mice keep coming back until the food, hiding places, and holes are gone.'
 			},
 			fieldKey: 'trap-and-clean-up-safely'
 		},
@@ -125,11 +125,12 @@ export const rodentsPrevention = {
 				'Put on rubber or plastic gloves.',
 				'Spray the droppings with disinfectant until they are very wet. Wait 5 minutes, or as long as the label says.',
 				'Wipe them up with paper towels. Put the towels in a covered garbage can.',
-				'Clean the area with disinfectant. Wash your hands.'
+				'Clean the area with disinfectant. Wash your gloves before you take them off. Then wash your hands with soap and warm water.'
 			],
 			ordered: true,
 			after: [
-				'Do not sweep or vacuum droppings. That puts germs into the air you breathe. If you are pregnant or have a weak immune system, ask someone else to clean.'
+				'Do not sweep or vacuum droppings. That puts germs into the air you breathe. If you are pregnant or have a weak immune system, ask someone else to clean.',
+				'Clean up a dead rat or mouse the same way. Spray it, wait 5 minutes, then seal it in 2 plastic bags. Put the bags in a covered garbage can.'
 			]
 		},
 		{
@@ -137,7 +138,8 @@ export const rodentsPrevention = {
 			karl: 'Maps to information_section -> Title and text: Title = this heading, Text = the copy below. A callout under it is the next Callout block.',
 			kind: 'body',
 			paragraphs: [
-				'If you rent, tell your landlord in writing first when you can. List the signs you see and any holes you find. Your landlord is responsible for sealing the building and arranging treatment when it is needed. They must look into your report within 72 hours.',
+				'If you rent, tell your landlord in writing first when you can. List the signs you see and any holes you find.',
+				'Your landlord is responsible for sealing the building and arranging any treatment it needs. They must look into your report within 72 hours.',
 				'We ask you to give your landlord those 72 hours before you report. This is not a legal requirement for you. If they do not respond, report it.',
 				'Report right away if:'
 			],
@@ -155,7 +157,6 @@ export const rodentsPrevention = {
 			karl: 'Maps to information_section -> Title and text: Title = this heading, Text = the copy below. A callout under it is the next Callout block.',
 			kind: 'body',
 			paragraphs: [
-				'These guides come from the University of California pest management program, the Centers for Disease Control and Prevention, and SF Environment.',
 				'[University of California: Recursos en español](https://ipm.ucanr.edu/IPMPROJECT/recursos-espanol.html). Guías sobre plagas en español.'
 			],
 			bullets: [
