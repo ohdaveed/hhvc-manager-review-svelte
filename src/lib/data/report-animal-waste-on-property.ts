@@ -12,7 +12,7 @@ export const animalWasteReport = {
 	},
 	reading: 'Grade 6',
 	editorNote:
-		"COPIED FROM KARL 2026-12-30. The copy on this page is the unpublished Karl draft, page 112266, revision 1081248 (api.sf.gov/admin/pages/112266/edit/, address there: report-animal-waste-on-property). The slug here is unchanged so saved decisions and edits stay attached. NOTES FROM BEFORE THE COPY, which may describe wording no longer here: Report regroup (Decided, Nov 24, 2026), built 2026-11-25. New page, one of the 9 condition pages, and one of HHVC's largest complaint areas, so it is listed high in the Topic and Agency report groups (Decided). The description is the Decided search-words example. Private property only, said at the top (Decided): HHVC does not respond to dog waste on sidewalks or streets. Raccoon droppings are cited here because of the roundworm egg risk: What to know warns of the hazard, and a dedicated supporting section explains the dangers of raccoon feces and links CDC pages for safe cleanup. Pigeon droppings moved to their own page, which this one links. TO CONFIRM: which 311 service takes dog waste on public property (likely Public Works street cleaning), so that line is flagged unverified; and whether HHVC cites the owner in every raccoon latrine case (§596 also allows a manager or whoever created the condition), so the page does not say who is cited.",
+		"EDITED HERE 2026-12-31, not yet in Karl: 72 hours changed to 3 business days, per David Arrizon. COPIED FROM KARL 2026-12-30. The copy on this page is the unpublished Karl draft, page 112266, revision 1081248 (api.sf.gov/admin/pages/112266/edit/, address there: report-animal-waste-on-property). The slug here is unchanged so saved decisions and edits stay attached. NOTES FROM BEFORE THE COPY, which may describe wording no longer here: Report regroup (Decided, Nov 24, 2026), built 2026-11-25. New page, one of the 9 condition pages, and one of HHVC's largest complaint areas, so it is listed high in the Topic and Agency report groups (Decided). The description is the Decided search-words example. Private property only, said at the top (Decided): HHVC does not respond to dog waste on sidewalks or streets. Raccoon droppings are cited here because of the roundworm egg risk: What to know warns of the hazard, and a dedicated supporting section explains the dangers of raccoon feces and links CDC pages for safe cleanup. Pigeon droppings moved to their own page, which this one links. TO CONFIRM: which 311 service takes dog waste on public property (likely Public Works street cleaning), so that line is flagged unverified; and whether HHVC cites the owner in every raccoon latrine case (§596 also allows a manager or whoever created the condition), so the page does not say who is cited.",
 	whatToKnow: {
 		thingsToKnow: [
 			{
@@ -45,7 +45,7 @@ export const animalWasteReport = {
 						'**Your privacy:** You can report without giving your name. If you do, we cannot follow up with you. If you share your name, email, or phone number, we keep it private as much as the law allows.'
 					],
 					callout: {
-						text: '**If you rent,** tell your landlord in writing first when you can. Give them 72 hours to respond. This is not a legal requirement.'
+						text: '**If you rent,** tell your landlord in writing first when you can. Give them 3 business days to respond. This is not a legal requirement.'
 					}
 				},
 				{

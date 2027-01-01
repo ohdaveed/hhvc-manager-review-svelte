@@ -327,7 +327,7 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
 		id: 'owner-pest-investigation-window',
 		question:
 			'Within what time must an owner look into a tenant pest report, and must a licensed pest control company be used?',
-		note: "The rodent and pest-treatment education pages say 72 hours, from the Owner/Operator Guidelines for Vector Control (Director's Rules excerpt, items 2-3). Confirm against the v4 Director's Rules draft.",
+		note: "The rodent and pest-treatment education pages say 72 hours, from the Owner/Operator Guidelines for Vector Control (Director's Rules excerpt, items 2-3). David Arrizon says it is 3 business days from being notified, 2026-12-31, which differs from the 72 hours in that source. Still needed: the rule to cite from the v4 Director's Rules draft, and the licensed-company answer.",
 		fields: []
 	},
 	{

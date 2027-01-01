@@ -7,7 +7,7 @@ export const stepPestReport = {
 	proposed: true,
 	editorStatus: 'needs-review',
 	editorNote:
-		'PROPOSED PAGE — COPIED FROM KARL 2026-12-29. The copy on this page is the unpublished Karl draft, page 112270, revision 1078484 (api.sf.gov/admin/pages/112270/edit/, address there: report-a-pest-problem). The slug here is unchanged so saved decisions and edits stay attached. NOTES FROM BEFORE THE COPY, which may describe wording no longer here: not in the current 29. Drafted from `design/HHVC Page Ideas.dc.html`, which argues this is one of the four that change the most for a reader. Step by step is the type Karl documents for "a process that unfolds over weeks with a deadline at each stage", and it is the only type whose Step block carries a Transaction link chooser — which is what lets this page stay an overview and send the detail to the existing Transaction pages rather than restating them. Nothing here states a timeline the corpus has not already established: the 72-hour landlord wait is linked to Tenant rights rather than restated, and no inspection, correction or re-inspection interval is given a number, because none is confirmed. Every step that names a duration says what governs it instead. Step by step has no page-level cost and no things_to_know, so the audience sits in Intro rather than in a What-to-know entry.',
+		'PROPOSED PAGE — EDITED HERE 2026-12-31, not yet in Karl: 72 hours changed to 3 business days, per David Arrizon. COPIED FROM KARL 2026-12-29. The copy on this page is the unpublished Karl draft, page 112270, revision 1078484 (api.sf.gov/admin/pages/112270/edit/, address there: report-a-pest-problem). The slug here is unchanged so saved decisions and edits stay attached. NOTES FROM BEFORE THE COPY, which may describe wording no longer here: not in the current 29. Drafted from `design/HHVC Page Ideas.dc.html`, which argues this is one of the four that change the most for a reader. Step by step is the type Karl documents for "a process that unfolds over weeks with a deadline at each stage", and it is the only type whose Step block carries a Transaction link chooser — which is what lets this page stay an overview and send the detail to the existing Transaction pages rather than restating them. Nothing here states a timeline the corpus has not already established: the 72-hour landlord wait is linked to Tenant rights rather than restated, and no inspection, correction or re-inspection interval is given a number, because none is confirmed. Every step that names a duration says what governs it instead. Step by step has no page-level cost and no things_to_know, so the audience sits in Intro rather than in a What-to-know entry.',
 	sections: [
 		{
 			heading: 'Who this information is for',
@@ -38,7 +38,7 @@ export const stepPestReport = {
 					bullets: [
 						'[Find the 311 report that matches your pest or housing problem](scopeInfo)',
 						'You can report a building you do not live in, and you can report on behalf of someone else.',
-						'If you rent, tell your landlord first and give them 72 hours to start fixing it, unless the problem is urgent, like a sewage leak or backup. [Tenant rights when reporting housing conditions](tenantRights) explains more.'
+						'If you rent, tell your landlord first and give them 3 business days to start fixing it, unless the problem is urgent, like a sewage leak or backup. [Tenant rights when reporting housing conditions](tenantRights) explains more.'
 					]
 				},
 				{

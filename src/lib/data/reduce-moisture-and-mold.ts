@@ -8,7 +8,7 @@ export const reduceMoisture = {
 	editorStatus: 'needs-review',
 	topicTag: 'Agency: Healthy Housing and Vector Control',
 	editorNote:
-		'COPIED FROM KARL 2026-12-29. The copy on this page is the unpublished Karl draft, page 112294, revision 1078486 (api.sf.gov/admin/pages/112294/edit/, address there: reduce-moisture-and-mold-in-your-home). The slug here is unchanged so saved decisions and edits stay attached. NOTES FROM BEFORE THE COPY, which may describe wording no longer here: New community-education Information page, planned in the source register as `reduceMoisture` (Phase 2 Information; docs/source/hhvc-policy/2026-07-02-mold-moisture-guidance.md and 2026-07-02-mold-tenants-landlords-guidance.md). The two SFDPH sources disagree slightly on the humidity target (below 55%, ideally 40-50%, versus below about 40-50%) and on furniture spacing (6 inches); this page uses "below 50%" and 6 inches — confirm with HHVC. UC ANR publishes no indoor-mold guidance (searched 2026-11-26), so the UC IPM links here cover pests that thrive in damp homes, and the general mold link is EPA. All external links verified 200 on 2026-11-26.',
+		'EDITED HERE 2026-12-31, not yet in Karl: 72 hours changed to 3 business days, per David Arrizon. COPIED FROM KARL 2026-12-29. The copy on this page is the unpublished Karl draft, page 112294, revision 1078486 (api.sf.gov/admin/pages/112294/edit/, address there: reduce-moisture-and-mold-in-your-home). The slug here is unchanged so saved decisions and edits stay attached. NOTES FROM BEFORE THE COPY, which may describe wording no longer here: New community-education Information page, planned in the source register as `reduceMoisture` (Phase 2 Information; docs/source/hhvc-policy/2026-07-02-mold-moisture-guidance.md and 2026-07-02-mold-tenants-landlords-guidance.md). The two SFDPH sources disagree slightly on the humidity target (below 55%, ideally 40-50%, versus below about 40-50%) and on furniture spacing (6 inches); this page uses "below 50%" and 6 inches — confirm with HHVC. UC ANR publishes no indoor-mold guidance (searched 2026-11-26), so the UC IPM links here cover pests that thrive in damp homes, and the general mold link is EPA. All external links verified 200 on 2026-11-26.',
 	sections: [
 		{
 			heading: 'See a leak?',
@@ -109,7 +109,7 @@ export const reduceMoisture = {
 			karl: 'Maps to information_section -> Title and text: Title = this heading, Text = the copy below. A callout under it is the next Callout block.',
 			kind: 'body',
 			bullets: [
-				'Tell your landlord in writing first when you can. Give them 72 hours to respond. This is not a legal requirement.',
+				'Tell your landlord in writing first when you can. Give them 3 business days to respond. This is not a legal requirement.',
 				'If they do not fix a mold problem, report it. [Report mold](moldReport)',
 				'We can act when mold on walls or ceilings covers at least 10 square feet in total.',
 				'We cannot help with mold on personal items, like furniture or clothing.',

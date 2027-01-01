@@ -8,7 +8,7 @@ export const rodentsPrevention = {
 	editorStatus: 'needs-review',
 	topicTag: 'Agency: Healthy Housing and Vector Control',
 	editorNote:
-		'EDITED HERE 2026-12-31, AI-assisted; not yet in Karl and not yet checked by HHVC. Health facts checked against CDC rodent control, UC IPM Pest Notes, and the SF Environment fact sheet. Confirm before publishing: the 72-hour landlord window, and how long to leave rat traps unset. COPIED FROM KARL 2026-12-29. The copy on this page is the unpublished Karl draft, page 112295, revision 1078474 (api.sf.gov/admin/pages/112295/edit/, address there: keep-rats-and-mice-out-of-your-home). The slug here is unchanged so saved decisions and edits stay attached. NOTES FROM BEFORE THE COPY, which may describe wording no longer here: New community-education Information page: the renter-facing companion to ownerGuidance. Sources: UC IPM Pest Notes: Rats (rev. June 2024) and House Mouse (rev. July 2025); the Residential Building Owner/Operator Guidelines for Vector Control (owner 72-hour investigation, licensed PCO, rodent-proof garbage containers; tenant housekeeping duty); and the renter rodent playbook notes, using only the items those notes mark "safe to adopt" (written notice, 72-hour wait). The playbook\'s repair-and-deduct and retaliation-window items are deliberately left out per those notes. Cleanup and trapping wording matches rodentsReport\'s "While you wait" tips. UC IPM links verified 200 on 2026-11-26.',
+		'EDITED HERE 2026-12-31, AI-assisted; not yet in Karl. Health facts checked against CDC rodent control, UC IPM Pest Notes, and the SF Environment fact sheet. Confirmed by David Arrizon 2026-12-31: owners have 3 business days from being notified (the older sources say 72 hours), and traps stay unset until the first bait is taken. COPIED FROM KARL 2026-12-29. The copy on this page is the unpublished Karl draft, page 112295, revision 1078474 (api.sf.gov/admin/pages/112295/edit/, address there: keep-rats-and-mice-out-of-your-home). The slug here is unchanged so saved decisions and edits stay attached. NOTES FROM BEFORE THE COPY, which may describe wording no longer here: New community-education Information page: the renter-facing companion to ownerGuidance. Sources: UC IPM Pest Notes: Rats (rev. June 2024) and House Mouse (rev. July 2025); the Residential Building Owner/Operator Guidelines for Vector Control (owner 72-hour investigation, licensed PCO, rodent-proof garbage containers; tenant housekeeping duty); and the renter rodent playbook notes, using only the items those notes mark "safe to adopt" (written notice, 72-hour wait). The playbook\'s repair-and-deduct and retaliation-window items are deliberately left out per those notes. Cleanup and trapping wording matches rodentsReport\'s "While you wait" tips. UC IPM links verified 200 on 2026-11-26.',
 	sections: [
 		{
 			heading: 'Who this information is for',
@@ -106,7 +106,7 @@ export const rodentsPrevention = {
 			kind: 'body',
 			bullets: [
 				'**Use snap traps indoors.** Put them along walls and in corners, out of reach of children and pets.',
-				'**Leave traps unset for the first day.** Bait them but do not set them, so rats and mice get used to them. Then set them.',
+				'**Bait traps, but do not set them at first.** Wait until a rat or mouse takes the bait. Then add fresh bait and set the trap.',
 				'**Check traps every day.** Keep trapping until you catch nothing for a full week.',
 				'**Do not use glue traps.** Scared rats and mice urinate, and that can spread germs. Glue traps are also inhumane.',
 				'**Do not use poison.** It can harm children, pets, and wildlife.'
@@ -139,8 +139,8 @@ export const rodentsPrevention = {
 			kind: 'body',
 			paragraphs: [
 				'If you rent, tell your landlord in writing first when you can. List the signs you see and any holes you find.',
-				'Your landlord is responsible for sealing the building and arranging any treatment it needs. They must look into your report within 72 hours.',
-				'We ask you to give your landlord those 72 hours before you report. This is not a legal requirement for you. If they do not respond, report it.',
+				'Your landlord is responsible for sealing the building and arranging any treatment it needs. They must look into the problem within 3 business days of when you tell them.',
+				'We ask you to give your landlord those 3 business days before you report. This is not a legal requirement for you. If they do not respond, report it.',
 				'Report right away if:'
 			],
 			bullets: [
