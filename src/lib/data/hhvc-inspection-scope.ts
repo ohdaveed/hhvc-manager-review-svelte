@@ -5,7 +5,7 @@ export const scopeInfo = {
 	summary: 'For renters, neighbors, and owners. Find your problem, then report it to 311.',
 	reading: 'Grade 7',
 	editorNote:
-		'EDITED HERE 2026-12-31, not yet in Karl: 72 hours changed to 3 business days, per David Arrizon. COPIED FROM KARL 2026-12-29. The copy on this page is the unpublished Karl draft, page 112285, revision 1080468 (api.sf.gov/admin/pages/112285/edit/, address there: pest-and-housing-problems-we-inspect). The slug here is unchanged so saved decisions and edits stay attached.',
+		'COPIED FROM KARL 2026-12-29. The copy on this page is the unpublished Karl draft, page 112285, revision 1080468 (api.sf.gov/admin/pages/112285/edit/, address there: pest-and-housing-problems-we-inspect). The slug here is unchanged so saved decisions and edits stay attached.',
 	sections: [
 		{
 			fieldKey: 'opening-callout',
@@ -69,7 +69,7 @@ export const scopeInfo = {
 			karl: 'Maps to information_section -> Title and text: Title = this heading, Text = the copy below. A callout under it is the next Callout block.',
 			kind: 'body',
 			paragraphs: [
-				'If you rent, tell your landlord in writing first when you can. Give them 3 business days to respond. This is not a legal requirement.',
+				'If you rent, tell your landlord in writing first when you can. Give them 72 hours to respond. This is not a legal requirement.',
 				'Report right away if:'
 			],
 			bullets: [

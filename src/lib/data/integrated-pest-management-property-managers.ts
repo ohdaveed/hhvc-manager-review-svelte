@@ -8,7 +8,7 @@ export const ownerGuidance = {
 	editorStatus: 'needs-review',
 	topicTag: 'Agency: Healthy Housing and Vector Control',
 	editorNote:
-		'EDITED HERE 2026-12-31, not yet in Karl: 72 hours changed to 3 business days, per David Arrizon. COPIED FROM KARL 2026-12-29. The copy on this page is the unpublished Karl draft, page 112283, revision 1080467 (api.sf.gov/admin/pages/112283/edit/, address there: prevent-pests-in-your-building). The slug here is unchanged so saved decisions and edits stay attached. NOTES FROM BEFORE THE COPY, which may describe wording no longer here: Information page for property owners and managers. UC ANR IPM guide is the primary external source — verify link stability and whether HHVC wants additional SFDPH Director’s Rules citations before publication. 2026-12-13 (consistency audit): given the needs-review status its sibling pest pages carry; bullets normalised to the bold lead-in, full-stop style those pages use; the three external resource cards moved into a closing "Learn more about integrated pest management" block, as on the sibling guides; the Property owner responsibilities card became an inline link; and the program name is spelled out at its first use.',
+		'COPIED FROM KARL 2026-12-29. The copy on this page is the unpublished Karl draft, page 112283, revision 1080467 (api.sf.gov/admin/pages/112283/edit/, address there: prevent-pests-in-your-building). The slug here is unchanged so saved decisions and edits stay attached. NOTES FROM BEFORE THE COPY, which may describe wording no longer here: Information page for property owners and managers. UC ANR IPM guide is the primary external source — verify link stability and whether HHVC wants additional SFDPH Director’s Rules citations before publication. 2026-12-13 (consistency audit): given the needs-review status its sibling pest pages carry; bullets normalised to the bold lead-in, full-stop style those pages use; the three external resource cards moved into a closing "Learn more about integrated pest management" block, as on the sibling guides; the Property owner responsibilities card became an inline link; and the program name is spelled out at its first use.',
 	sections: [
 		{
 			heading: 'If a tenant just reported pests',
@@ -16,7 +16,7 @@ export const ownerGuidance = {
 			kind: 'body',
 			bullets: [
 				'Write the report in your log.',
-				'Look into it within 3 business days.',
+				'Look into it within 72 hours.',
 				'If you find pests, hire a licensed pest control company. For bed bugs, hire one within 2 working days of the report. [Bed bugs: prevent them, find them, and get ready for treatment](bedBugsInfo)',
 				'When a unit is infested, have the company check the units next to it, and treat them if needed.',
 				'Make sure tenants get written notice before pesticide is used.',

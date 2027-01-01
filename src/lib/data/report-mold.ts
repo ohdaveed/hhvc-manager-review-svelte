@@ -12,7 +12,7 @@ export const moldReport = {
 	},
 	reading: 'Grade 6',
 	editorNote:
-		'EDITED HERE 2026-12-31, not yet in Karl: 72 hours changed to 3 business days, per David Arrizon. COPIED FROM KARL 2026-12-30. The copy on this page is the unpublished Karl draft, page 112267, revision 1081206 (api.sf.gov/admin/pages/112267/edit/, address there: report-mold). The slug here is unchanged so saved decisions and edits stay attached. NOTES FROM BEFORE THE COPY, which may describe wording no longer here: Report regroup (Decided, Nov 24, 2026), built 2026-11-25. New page, one of the 9 condition pages. Scope is the Decided one: visible mold, the 10 sq ft threshold, the moisture source, and a referral to DBI for leaks. C8 (decided Nov 24, 2026): the Department of Building Inspection handles mold caused by a leak, so the leak referral names DBI. Text is carried from the mold half of "Report garbage, mold, and overgrown vegetation", which was retired once all 9 condition pages existed (2026-11-25). That page stated the 10 sq ft rule three times; here it is stated once, in Things to know. The third-party test-kit line stays flagged unverified, as it was there.',
+		'COPIED FROM KARL 2026-12-30. The copy on this page is the unpublished Karl draft, page 112267, revision 1081206 (api.sf.gov/admin/pages/112267/edit/, address there: report-mold). The slug here is unchanged so saved decisions and edits stay attached. NOTES FROM BEFORE THE COPY, which may describe wording no longer here: Report regroup (Decided, Nov 24, 2026), built 2026-11-25. New page, one of the 9 condition pages. Scope is the Decided one: visible mold, the 10 sq ft threshold, the moisture source, and a referral to DBI for leaks. C8 (decided Nov 24, 2026): the Department of Building Inspection handles mold caused by a leak, so the leak referral names DBI. Text is carried from the mold half of "Report garbage, mold, and overgrown vegetation", which was retired once all 9 condition pages existed (2026-11-25). That page stated the 10 sq ft rule three times; here it is stated once, in Things to know. The third-party test-kit line stays flagged unverified, as it was there.',
 	whatToKnow: {
 		thingsToKnow: [
 			{
@@ -47,7 +47,7 @@ export const moldReport = {
 					],
 					after: ['You do not need a mold test. We do not accept the results.'],
 					callout: {
-						text: '**If you rent,** tell your landlord in writing first when you can. Give them 3 business days to respond. This is not a legal requirement.'
+						text: '**If you rent,** tell your landlord in writing first when you can. Give them 72 hours to respond. This is not a legal requirement.'
 					}
 				},
 				{
@@ -79,7 +79,7 @@ export const moldReport = {
 			kind: 'body',
 			component: 'supporting',
 			paragraphs: [
-				'Stay away from it. Do not wait 3 business days. [Report a sewage leak or backup](sewageReport)'
+				'Stay away from it. Do not wait 72 hours. [Report a sewage leak or backup](sewageReport)'
 			]
 		},
 		{

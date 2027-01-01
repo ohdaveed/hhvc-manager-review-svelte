@@ -12,7 +12,7 @@ export const insectsReport = {
 	},
 	reading: 'Grade 6',
 	editorNote:
-		'EDITED HERE 2026-12-31, not yet in Karl: 72 hours changed to 3 business days, per David Arrizon. COPIED FROM KARL 2026-12-29. The copy on this page is the unpublished Karl draft, page 112268, revision 1080326 (api.sf.gov/admin/pages/112268/edit/, address there: report-cockroaches). The slug here is unchanged so saved decisions and edits stay attached. NOTES FROM BEFORE THE COPY, which may describe wording no longer here: Report regroup (Decided, Nov 24, 2026), built 2026-11-25. Replaces "Report cockroaches, mosquitoes, and other insects" in place, so its review status, notes and edits carry over: this page is one of the 9 condition pages. Bed bugs and mosquitoes moved to their own pages. Each insect is routed by how HHVC handles it (Decided): flies are cited but usually point to a garbage or animal waste problem, so they link there and get drain fly and fruit fly tips; mites usually come with rats or pigeons, so those pages name them too; for wasps HHVC confirms the nest and refers a nest on public property to Public Works, replacing the old "until it is treated" line. Fleas are added, since Article 11 §581(b)(8) names them. STILL OPEN: what HHVC does after confirming a nest on private property; the step holds PLACEHOLDER text until HHVC answers. Shared report text lives on What happens after you report and Tenant rights.',
+		'COPIED FROM KARL 2026-12-29. The copy on this page is the unpublished Karl draft, page 112268, revision 1080326 (api.sf.gov/admin/pages/112268/edit/, address there: report-cockroaches). The slug here is unchanged so saved decisions and edits stay attached. NOTES FROM BEFORE THE COPY, which may describe wording no longer here: Report regroup (Decided, Nov 24, 2026), built 2026-11-25. Replaces "Report cockroaches, mosquitoes, and other insects" in place, so its review status, notes and edits carry over: this page is one of the 9 condition pages. Bed bugs and mosquitoes moved to their own pages. Each insect is routed by how HHVC handles it (Decided): flies are cited but usually point to a garbage or animal waste problem, so they link there and get drain fly and fruit fly tips; mites usually come with rats or pigeons, so those pages name them too; for wasps HHVC confirms the nest and refers a nest on public property to Public Works, replacing the old "until it is treated" line. Fleas are added, since Article 11 §581(b)(8) names them. STILL OPEN: what HHVC does after confirming a nest on private property; the step holds PLACEHOLDER text until HHVC answers. Shared report text lives on What happens after you report and Tenant rights.',
 	whatToKnow: {
 		thingsToKnow: [
 			{
@@ -45,7 +45,7 @@ export const insectsReport = {
 						'**If you rent:** Whether you told the owner or manager, and when.'
 					],
 					callout: {
-						text: '**If you rent,** tell your landlord in writing first when you can. Give them 3 business days to respond. This is not a legal requirement.'
+						text: '**If you rent,** tell your landlord in writing first when you can. Give them 72 hours to respond. This is not a legal requirement.'
 					}
 				},
 				{

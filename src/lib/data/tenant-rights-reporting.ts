@@ -6,7 +6,7 @@ export const tenantRights = {
 		'Learn about tenant protections and where to get help if you are worried about retaliation.',
 	reading: 'Grade 7',
 	editorNote:
-		'EDITED HERE 2026-12-31, not yet in Karl: 72 hours changed to 3 business days, per David Arrizon. COPIED FROM KARL 2026-12-29. The copy on this page is the unpublished Karl draft, page 112278, revision 1078441 (api.sf.gov/admin/pages/112278/edit/, address there: tenant-rights-and-reporting-housing-conditions). The slug here is unchanged so saved decisions and edits stay attached.',
+		'COPIED FROM KARL 2026-12-29. The copy on this page is the unpublished Karl draft, page 112278, revision 1078441 (api.sf.gov/admin/pages/112278/edit/, address there: tenant-rights-and-reporting-housing-conditions). The slug here is unchanged so saved decisions and edits stay attached.',
 	sections: [
 		{
 			heading: 'Who this information is for',
@@ -38,7 +38,7 @@ export const tenantRights = {
 				'[What happens after you report a housing or pest problem](afterReport)'
 			],
 			callout: {
-				text: 'Tell your landlord in writing first when you can. Give them 3 business days to respond. This is not a legal requirement. If they do not respond, report the problem to 311.\nFor an immediate health or safety hazard, report right away. For rats or mice, this includes when someone was bitten, or when they are near a baby or a person with a serious health condition.'
+				text: 'Tell your landlord in writing first when you can. Give them 72 hours to respond. This is not a legal requirement. If they do not respond, report the problem to 311.\nFor an immediate health or safety hazard, report right away. For rats or mice, this includes when someone was bitten, or when they are near a baby or a person with a serious health condition.'
 			}
 		},
 		{

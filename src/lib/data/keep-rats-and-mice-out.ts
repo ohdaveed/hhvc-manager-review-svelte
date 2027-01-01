@@ -8,7 +8,7 @@ export const rodentsPrevention = {
 	editorStatus: 'needs-review',
 	topicTag: 'Agency: Healthy Housing and Vector Control',
 	editorNote:
-		'EDITED HERE 2026-12-31, AI-assisted; not yet in Karl. Health facts checked against CDC rodent control, UC IPM Pest Notes, and the SF Environment fact sheet. Confirmed by David Arrizon 2026-12-31: owners have 3 business days from being notified (the older sources say 72 hours), and traps stay unset until the first bait is taken. COPIED FROM KARL 2026-12-29. The copy on this page is the unpublished Karl draft, page 112295, revision 1078474 (api.sf.gov/admin/pages/112295/edit/, address there: keep-rats-and-mice-out-of-your-home). The slug here is unchanged so saved decisions and edits stay attached. NOTES FROM BEFORE THE COPY, which may describe wording no longer here: New community-education Information page: the renter-facing companion to ownerGuidance. Sources: UC IPM Pest Notes: Rats (rev. June 2024) and House Mouse (rev. July 2025); the Residential Building Owner/Operator Guidelines for Vector Control (owner 72-hour investigation, licensed PCO, rodent-proof garbage containers; tenant housekeeping duty); and the renter rodent playbook notes, using only the items those notes mark "safe to adopt" (written notice, 72-hour wait). The playbook\'s repair-and-deduct and retaliation-window items are deliberately left out per those notes. Cleanup and trapping wording matches rodentsReport\'s "While you wait" tips. UC IPM links verified 200 on 2026-11-26.',
+		'EDITED HERE 2026-12-31, AI-assisted; not yet in Karl. Health facts checked against CDC rodent control, UC IPM Pest Notes, and the SF Environment fact sheet. Checked 2027-01-01 against the Director\'s Rules for Vector Control (09/2007, edited 12/2019, api.sf.gov/documents/23116): owners have 72 hours to investigate (V.2), a licensed technician is recommended for rats (XI), and mouse droppings are smaller than a grain of rice (IX). The 2026 owner guidelines (api.sf.gov/documents/52936, item 3) say 48 hours instead; HHVC to confirm. Traps stay unset until the first bait is taken, per David Arrizon and the SF Environment fact sheet. COPIED FROM KARL 2026-12-29. The copy on this page is the unpublished Karl draft, page 112295, revision 1078474 (api.sf.gov/admin/pages/112295/edit/, address there: keep-rats-and-mice-out-of-your-home). The slug here is unchanged so saved decisions and edits stay attached. NOTES FROM BEFORE THE COPY, which may describe wording no longer here: New community-education Information page: the renter-facing companion to ownerGuidance. Sources: UC IPM Pest Notes: Rats (rev. June 2024) and House Mouse (rev. July 2025); the Residential Building Owner/Operator Guidelines for Vector Control (owner 72-hour investigation, licensed PCO, rodent-proof garbage containers; tenant housekeeping duty); and the renter rodent playbook notes, using only the items those notes mark "safe to adopt" (written notice, 72-hour wait). The playbook\'s repair-and-deduct and retaliation-window items are deliberately left out per those notes. Cleanup and trapping wording matches rodentsReport\'s "While you wait" tips. UC IPM links verified 200 on 2026-11-26.',
 	sections: [
 		{
 			heading: 'Who this information is for',
@@ -32,7 +32,7 @@ export const rodentsPrevention = {
 			karl: 'Maps to information_section -> Title and text: Title = this heading, Text = the copy below. A callout under it is the next Callout block.',
 			kind: 'body',
 			bullets: [
-				'**Droppings**, often near food, under sinks, or along walls. Mouse droppings are about the size of a grain of rice. Rat droppings are bigger.',
+				'**Droppings**, often near food, under sinks, or along walls. Mouse droppings are smaller than a grain of rice. Rat droppings are bigger.',
 				'**Chewed food packages** or gnaw marks on wood and plastic',
 				'**Greasy rub marks** along walls where they travel',
 				'**Scratching sounds** in walls or ceilings, mostly at night',
@@ -105,7 +105,7 @@ export const rodentsPrevention = {
 			karl: 'Maps to information_section -> Title and text: Title = this heading, Text = the copy below. A callout under it is the next Callout block.',
 			kind: 'body',
 			bullets: [
-				'**Use snap traps indoors.** Put them along walls and in corners, out of reach of children and pets.',
+				'**Use snap traps indoors.** Put them along walls and in corners, out of reach of children and pets. For rats, we recommend a licensed pest control company.',
 				'**Bait traps, but do not set them at first.** Wait until a rat or mouse takes the bait. Then add fresh bait and set the trap.',
 				'**Check traps every day.** Keep trapping until you catch nothing for a full week.',
 				'**Do not use glue traps.** Scared rats and mice urinate, and that can spread germs. Glue traps are also inhumane.',
@@ -139,8 +139,8 @@ export const rodentsPrevention = {
 			kind: 'body',
 			paragraphs: [
 				'If you rent, tell your landlord in writing first when you can. List the signs you see and any holes you find.',
-				'Your landlord is responsible for sealing the building and arranging any treatment it needs. They must look into the problem within 3 business days of when you tell them.',
-				'We ask you to give your landlord those 3 business days before you report. This is not a legal requirement for you. If they do not respond, report it.',
+				'Your landlord is responsible for sealing the building and arranging any treatment it needs. They must look into the problem within 72 hours of when you tell them.',
+				'We ask you to give your landlord those 72 hours before you report. This is not a legal requirement for you. If they do not respond, report it.',
 				'Report right away if:'
 			],
 			bullets: [

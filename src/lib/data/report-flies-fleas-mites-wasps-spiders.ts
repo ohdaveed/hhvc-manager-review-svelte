@@ -12,7 +12,7 @@ export const otherPestsReport = {
 	},
 	reading: 'Grade 6',
 	editorNote:
-		'EDITED HERE 2026-12-31, not yet in Karl: 72 hours changed to 3 business days, per David Arrizon. COPIED FROM KARL 2026-12-29. The copy on this page is the unpublished Karl draft, page 112678, revision 1080337 (api.sf.gov/admin/pages/112678/edit/, address there: report-flies-fleas-mites-wasps-or-black-widow-spiders). The slug here is unchanged so saved decisions and edits stay attached.',
+		'COPIED FROM KARL 2026-12-29. The copy on this page is the unpublished Karl draft, page 112678, revision 1080337 (api.sf.gov/admin/pages/112678/edit/, address there: report-flies-fleas-mites-wasps-or-black-widow-spiders). The slug here is unchanged so saved decisions and edits stay attached.',
 	whatToKnow: {
 		thingsToKnow: [
 			{
@@ -60,7 +60,7 @@ export const otherPestsReport = {
 						'**If you rent:** Whether you told the owner or manager, and when.'
 					],
 					callout: {
-						text: '**If you rent,** tell your landlord in writing first when you can. Give them 3 business days to respond. This is not a legal requirement.'
+						text: '**If you rent,** tell your landlord in writing first when you can. Give them 72 hours to respond. This is not a legal requirement.'
 					}
 				},
 				{

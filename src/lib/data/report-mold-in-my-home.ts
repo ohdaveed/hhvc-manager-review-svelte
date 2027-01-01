@@ -11,7 +11,7 @@ export const moldInMyHome = {
 	reading: 'Grade 6',
 	editorStatus: 'placeholder',
 	editorNote:
-		'EDITED HERE 2026-12-31, not yet in Karl: 72 hours changed to 3 business days, per David Arrizon. COPIED FROM KARL 2026-12-29. The copy on this page is the unpublished Karl draft, page 97578, revision 1078437 (api.sf.gov/admin/pages/97578/edit/, address there: report-mold-in-my-home). The slug here is unchanged so saved decisions and edits stay attached. NOTES FROM BEFORE THE COPY, which may describe wording no longer here: Duplicate of Report mold. HHVC decided on 2026-12-28 to merge this page into Report mold, so do not publish it. It is here because every Karl draft was copied.',
+		'COPIED FROM KARL 2026-12-29. The copy on this page is the unpublished Karl draft, page 97578, revision 1078437 (api.sf.gov/admin/pages/97578/edit/, address there: report-mold-in-my-home). The slug here is unchanged so saved decisions and edits stay attached. NOTES FROM BEFORE THE COPY, which may describe wording no longer here: Duplicate of Report mold. HHVC decided on 2026-12-28 to merge this page into Report mold, so do not publish it. It is here because every Karl draft was copied.',
 	whatToKnow: {
 		cost: 'Free. If you have a large patch of mold on the walls or ceiling of your home, the city will inspect your unit free of charge.',
 		thingsToKnow: [
@@ -71,7 +71,7 @@ export const moldInMyHome = {
 						'3. Tell them where the mold is.',
 						'4. Ask them to fix the mold and any leaks.',
 						'5. Keep a copy of your letter.',
-						'6. Wait 3 business days for them to answer.'
+						'6. Wait 72 hours for them to answer.'
 					],
 					after: ['**Notify your landlord**']
 				},

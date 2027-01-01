@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "corpusHash": "e30a08070cb75c1a4377532ef639e0beac682338942fcf1eb7aed9c039dc209b",
+  "corpusHash": "3e028a10d7eebbb3e4b5f06c8cf4b746ca1b80d7ac159d3d9a87cad3fa40a147",
   "pages": {
     "article-11-compliance-for-property-owners": {
       "contentHash": "1ee77452d927653f0d0da96c851b5b5c1e867c2fa844a5ea636099f75045d5d5",
@@ -218,7 +218,7 @@
       }
     },
     "get-rid-of-cockroaches-without-heavy-pesticides": {
-      "contentHash": "583716d70fbdb3b53e4d335c733cde2ed4c058e79daca7a8ed4ec8317b77572d",
+      "contentHash": "21ca78bbd0545794a72a79e7523650d7ee2dc288b5b80576d2bb56ce0c8e6b06",
       "fieldHashes": {
         "sections.learn-more-about-cockroaches.bullets.0": "4abd1c9be2dfe897bc8ca5186dc82c3651d2057503a8a97cee96241b84888a68",
         "sections.learn-more-about-cockroaches.bullets.1": "d5d8e4b7dfdb6e63dd60e7a63452121b3f91e2151614938656720218b976ebc5",
@@ -230,7 +230,7 @@
         "sections.learn-more-about-cockroaches.paragraphs.1": "c9e2fa3baf0a08a246511b063504b590bbf05e20b18be7deeae64e93033d4fe9",
         "sections.rent-your-home-tell-your-landlord-now.heading": "f7bc039c8e88024fafa52167f2a271107d3395c0f46b938257fa15852c34ff32",
         "sections.rent-your-home-tell-your-landlord-now.paragraphs.0": "19e77c05171f044dacbaffa931918b244fb93a72f723b837fcbb7e045bb7c55d",
-        "sections.rent-your-home-tell-your-landlord-now.paragraphs.1": "59d372e49c8ce8c73249cd159e59d4b545660e054d2339d53048165903c08fde",
+        "sections.rent-your-home-tell-your-landlord-now.paragraphs.1": "c78d0dd45a6b3d061cd603e532b5a618bddb7b0a1dfb6eb37d2c9dbfd548f658",
         "sections.seal-small-gaps.heading": "916a4a197c35972ae9d08c5efb87da08bbec28e3c3165347474da172237e29c2",
         "sections.seal-small-gaps.paragraphs.0": "db58499108949c8743b33cb0abb8cdbc777017b2cd2497533bab2306d49b0343",
         "sections.seal-small-gaps.paragraphs.1": "e33de2f9c826daa6c1e992a157ac3ce8e2f12d4c8a780c7600f0f19722db6712",
@@ -295,7 +295,7 @@
       }
     },
     "health-code-article-11-plain-language": {
-      "contentHash": "a1056293458d4b81194f28abd686cd4b4002fcce7a228102daf09a46244ee75d",
+      "contentHash": "9574310b25e3f833b472dfd6ca50dddccc12107308ea6270ef059b5d3c618bab",
       "fieldHashes": {
         "sections.annual-fee.heading": "c5adf90800417fb022457050367e87451188162918212c4b4ce3ce315c6d03e7",
         "sections.annual-fee.paragraphs.0": "c802446d71f496a4e1d6b0b0dd25a439b6d023ee8cfe22fcdda9f62554deff12",
@@ -381,7 +381,7 @@
       }
     },
     "integrated-pest-management-for-property-owners-and-managers": {
-      "contentHash": "51a5423c328e289b0a10108abc522ebaadc180e3455ff36d0af6f9837e869148",
+      "contentHash": "6519ede04fe666f38e442bf97ceffa9be8519878c995e218742b989b9ac2c557",
       "fieldHashes": {
         "sections.contact-healthy-housing-and-vector-control.heading": "894fd5f4df753dfd3e6a91a16b05555a82f9340ef3a31198ed566d93ed7505c2",
         "sections.contact-healthy-housing-and-vector-control.paragraphs.0": "7d4afe6a020a25546d439c66ae16d71d62753fa0e10709a992a5d40f7bd86ddd",
@@ -392,7 +392,7 @@
         "sections.help-your-residents.heading": "bc2933113586426fc6671381b90654d8b0c9b65cb96aa91ae7d6cc0dce14739c",
         "sections.help-your-residents.paragraphs.0": "cbfc0fee65fb359273a4cd6294a555cc9c5f372f80823cdb575dec7791b6a43e",
         "sections.if-a-tenant-just-reported-pests.bullets.0": "191638b4046aba7f31ed6a970a0fab3659aa6edc282fdc30bfae8881098e3672",
-        "sections.if-a-tenant-just-reported-pests.bullets.1": "47ef66c51b031a0e1aac6d48367b49e1f9015cc0e93bc95d286e9b1496204145",
+        "sections.if-a-tenant-just-reported-pests.bullets.1": "544c945bade8030910f5bfb5eb8c718eda8f31fbebbb71a5ddf294445fc21ea2",
         "sections.if-a-tenant-just-reported-pests.bullets.2": "d4656fedb41c749f98be4692aa047d2751ea46e7d959b244fb1c1832aa6117aa",
         "sections.if-a-tenant-just-reported-pests.bullets.3": "ccd37f76c13248ced0e585e83be89f7d29cb08a28b94316cec952dabb9455894",
         "sections.if-a-tenant-just-reported-pests.bullets.4": "809bdde65988f18004e1fd0e08bc8162875f638f16f2e8c0fa1875143417c90f",
@@ -443,7 +443,7 @@
       }
     },
     "keep-rats-and-mice-out-of-your-home": {
-      "contentHash": "3a962f6f27d2bfb78b85c542d11ef25a67131f7806de1827c78f29cef95d9f4a",
+      "contentHash": "cfa81fe02047b22aa384942ed0cab09af95f2a286b4ed798c1a876aff7830e45",
       "fieldHashes": {
         "sections.clean-up-droppings-safely.after.0": "e83fa60ab73a99d319cf7d904a3b1a54dffeca8baaf6b393f2a49c43f5337916",
         "sections.clean-up-droppings-safely.after.1": "084bdb82565b8b9d13e720442f3487e49c667139b5ae914d702f3198a02425a3",
@@ -476,7 +476,7 @@
         "sections.seal-holes-and-gaps.heading": "ef3f83e4477c0dc519d5a9a730669322faa21afbdf1f74790699f59e7a2ad260",
         "sections.seal-holes-and-gaps.paragraphs.0": "c4b2885708facc35379434befe5d76470f175f007f0538f4ef268c409db5d07d",
         "sections.seal-holes-and-gaps.paragraphs.1": "7ed96e527cfcdc319259a9d59e58d47373aa0a858259c45e79d0cceaad07210e",
-        "sections.signs-of-rats-and-mice.bullets.0": "e69dc7391ed2c14400157343e28b9323ca27fbbb6b23ebd5a8b17fadfdd8ed49",
+        "sections.signs-of-rats-and-mice.bullets.0": "3cf11d69a185c4d2c181a59a3fdfa26df5162159599612c4efd4c9c279ad248f",
         "sections.signs-of-rats-and-mice.bullets.1": "7c9cbc02fdbd6d5e4c58473b1e4f7d49d839557e48c04874588ff57bc676cee0",
         "sections.signs-of-rats-and-mice.bullets.2": "c8e31961081d2f26e277470464c7d48788f9858487ccfb6ffa43f9acbc95da7b",
         "sections.signs-of-rats-and-mice.bullets.3": "b45ea2731ff6cedce68b00c4ac2945fee43366503613fed5e3a08cea54792959",
@@ -492,10 +492,10 @@
         "sections.tell-your-landlord-and-report-it.callout.text": "f33b75ef082e7bd7fde9e7e1d5c14fcf5148a4735bde5ed052df74feabd02191",
         "sections.tell-your-landlord-and-report-it.heading": "ff85c48c5a5715395466d1c5f53a9440e69777c8af3ff07feee637753b8f30f7",
         "sections.tell-your-landlord-and-report-it.paragraphs.0": "170d3383e47c6b8e9cdd10c597323ed14945a936ce6a739841cc8a9db50a5756",
-        "sections.tell-your-landlord-and-report-it.paragraphs.1": "9e4354dba159360600355730e7b4500a227a4b557c4605dcfde8d87409201d80",
-        "sections.tell-your-landlord-and-report-it.paragraphs.2~2": "2fc125f9774618bcedd1244a00214758e0e4eb4866e492bb74296c9fa3fbc64a",
+        "sections.tell-your-landlord-and-report-it.paragraphs.1": "ec5fd6db43f6bf7fc74de16ffdced0ef9a5a9e9d55e910ef6469140ab6134fca",
+        "sections.tell-your-landlord-and-report-it.paragraphs.2~2": "372528d28fa677dbd7cbe61101c91dece9ac47b3b6b48e7658aacf71faee8800",
         "sections.tell-your-landlord-and-report-it.paragraphs.2": "b3c56977ea96905d1a35176454c603e129d0471c8262f9faf11de01d5f27c5de",
-        "sections.trap-and-clean-up-safely.bullets.0": "88b7e5f7abcac9e8f8f034ddf6a6dd14c7886cb3dcec1b910579bfa859373dd5",
+        "sections.trap-and-clean-up-safely.bullets.0": "9a71a7efa3245db3783f4272cbd1ddbd76a7288bd8cec2ef38473d913c423487",
         "sections.trap-and-clean-up-safely.bullets.1": "3b7efeebbef6de8c4f601f0cf4a96c84642ba66da5f7e960140ba57b0b072355",
         "sections.trap-and-clean-up-safely.bullets.2": "0f4977d291c7d0ceeed5313a91e9e464b84794de055d10d806b80359576e83ce",
         "sections.trap-and-clean-up-safely.bullets.3": "83e622ee414a093666c34bc650990c7d28be2139c22fed3ac96654946d33a6b2",
@@ -512,13 +512,13 @@
       }
     },
     "learn-what-hhvc-can-inspect": {
-      "contentHash": "f3284e1ab82700aedadcb30972c3fa7e0832ee2f5c2184ff4f33f73fd5c6b0a2",
+      "contentHash": "38f0fc13aee864deb7c71f90d9ac393a1cc24a40fd1f23b6d226055eedb63a26",
       "fieldHashes": {
         "sections.before-you-report.bullets.0": "a8f8da0a1b20f4f5b12c6bd342ac34cd4371fe3826b9c6db298302f8f287b33b",
         "sections.before-you-report.bullets.1": "5a9bc7466900f156cf0a1a175c3d08de7c849f9cf11694c04b86128c4d4a9b4f",
         "sections.before-you-report.bullets.2": "416ee44f6e7bd0ca5fdd2bb4e657154f7bf648152fd16c33022aa156f052e394",
         "sections.before-you-report.heading": "fe9560c4ae8fc7a74f04815eea121b138e33b78fb0b6684fa03c7479e0eb3079",
-        "sections.before-you-report.paragraphs.0": "36d86bd31defef551280e4f6d158e3e225d9d8c31a17d73774cff2138140b345",
+        "sections.before-you-report.paragraphs.0": "bf7751697caf43870a1f463936cc19c6e1787e4d88efbbe3e10f2f68cadd9e0b",
         "sections.before-you-report.paragraphs.1": "b3c56977ea96905d1a35176454c603e129d0471c8262f9faf11de01d5f27c5de",
         "sections.how-to-choose-the-right-page.heading": "9dcedd202000dd84258191ff8352feb36a0eaecff57d86f2883924c73b581db8",
         "sections.how-to-choose-the-right-page.paragraphs.0": "0cb74d6fd9fecccc54591f58736b7b2c4f959b574300276478edcddb4f18250c",
@@ -705,7 +705,7 @@
       }
     },
     "reduce-moisture-and-mold-in-your-home": {
-      "contentHash": "a5673a69d8944d1cf48f118a8f32a96d981c7ec95a806ce402fb4ba4db939ad3",
+      "contentHash": "24e6673e46c51b7444e3282aa04c41365da812551a6d6cfc5985577a6ced253d",
       "fieldHashes": {
         "sections.check-your-humidity.heading": "176d73e25a9b61ef5f05eba77fc7558e452eb30aebdad4d371d301af8205196d",
         "sections.check-your-humidity.paragraphs.0": "8dcb91f470e5ac42de1266577376ce561b475d759726b478e0309a794b41596d",
@@ -740,7 +740,7 @@
         "sections.mold-is-a-moisture-problem.paragraphs.1": "861e0ab9a21b0b02244954864a72615dad1fe371bdeea06963c0e2890d759b70",
         "sections.see-a-leak.heading": "fce70de843c0c20b2495a18c2234728a37804bc15c9ef9bd07cd3707cec0bd26",
         "sections.see-a-leak.paragraphs.0": "81c0377024d19482f0a0ebdcec438c24eb5482021e012245627aeb409b71e0d0",
-        "sections.when-to-report-mold-to-the-city.bullets.0": "dc72c263ef09a34823c3e5cd769b334854b447d841912b16c4465acfea027c5b",
+        "sections.when-to-report-mold-to-the-city.bullets.0": "1c424de2ae730f34cc0f128a67cf93284ccc9da5d31cbec3139e06d393631768",
         "sections.when-to-report-mold-to-the-city.bullets.1": "376576279499382e5a1b882e5bf7e378b80470d6ea3b144a082ad07f3ab128c5",
         "sections.when-to-report-mold-to-the-city.bullets.2": "20655a501863aff3440eec7e355f99c8278b839611b752ddcfdbff0606a0aafe",
         "sections.when-to-report-mold-to-the-city.bullets.3": "3b7d8b8479ef5e108f8572553fc853b626e3a622d2c310724829ac973e9337e4",
@@ -756,7 +756,7 @@
       }
     },
     "report-a-pest-problem": {
-      "contentHash": "f0b8d379d13ce63c9d71d15fb8416c6abb117bb364bef3d08276f0c53faa088c",
+      "contentHash": "3d3ac46191096e6bcf0a3b3b1d1f7cd3b395210c0434038be6617523e4b0a332",
       "fieldHashes": {
         "sections.what-to-do.heading": "f47f1edc44ed92664871471b0cf8f463813788468c23680c12f52a36c2827e26",
         "sections.who-this-information-is-for.bullets.0": "a527b0db5457b8ba908158e4414bac4d656f0faaaebf9998a3a3127ad3e7a5dd",
@@ -770,7 +770,7 @@
       }
     },
     "report-animal-waste-on-property": {
-      "contentHash": "4605724f59608e59cad3d26a5906650a2988c030f3fc4664406ae212e89c67e3",
+      "contentHash": "592d9648c7ea4a89eb8c3c3efd6c4782e0cd093e1dd17e5f1344b454244d986a",
       "fieldHashes": {
         "primaryAgency": "8a2847f0ee854052d30378a2ef091f979c9737bbd8219086a1e04dc0abd84f9f",
         "sections.if-you-clean-up-raccoon-waste-outside.after.0": "50d1959397792ccf62dc2b3ee94db76389ea4d57f3f004a5e85db93c66a8dcd5",
@@ -809,7 +809,7 @@
       }
     },
     "report-cockroaches-or-other-insects": {
-      "contentHash": "9f7dd09b70eaf5992ec5400079b456e74ede8391d03c8644812678d23259a4cf",
+      "contentHash": "f07e6719b5c4ae10af30cc1c04e42bf8bcd5aa7cf91ea2c9f849b0a35f4a6db3",
       "fieldHashes": {
         "primaryAgency": "8a2847f0ee854052d30378a2ef091f979c9737bbd8219086a1e04dc0abd84f9f",
         "sections.related-pages.heading": "a3aae40a974e7f32803330a6f1d580ad7223dbb71dbf6b5c50bd5ed71cd2efbe",
@@ -829,7 +829,7 @@
       }
     },
     "report-flies-fleas-mites-wasps-or-black-widow-spiders": {
-      "contentHash": "3199fa1c7591b3742a407b0f4c625b25acc6c4144c73fca9c2699a813c64edd4",
+      "contentHash": "edf082635e38ecb81a5adf22f5a5527bd5c825658b7f29e41c439ba76a136d2e",
       "fieldHashes": {
         "primaryAgency": "8a2847f0ee854052d30378a2ef091f979c9737bbd8219086a1e04dc0abd84f9f",
         "sections.if-a-black-widow-bites-you.after.0": "940db167024726cbb2ae4e93bde2b0d9e9553f5d2f4b90afddd9650dabab1104",
@@ -861,7 +861,7 @@
       }
     },
     "report-garbage-clutter-or-overgrown-plants": {
-      "contentHash": "b02004c625760e849607a24224d80b941650f4e0a25bfda4fec57c73ea712d0d",
+      "contentHash": "b9bff75f248b9c19fdaf62ab3448a2cafb7d41a4fbe3b741545af0c9ef8580d1",
       "fieldHashes": {
         "primaryAgency": "8a2847f0ee854052d30378a2ef091f979c9737bbd8219086a1e04dc0abd84f9f",
         "sections.if-someone-needs-help-with-clutter.bullets.0": "4aeb65c34de77df85f699268d6da6ccd836cf5d1198cb2bb3ea516c0e3dabfcb",
@@ -880,11 +880,11 @@
       }
     },
     "report-mold": {
-      "contentHash": "8fec1b7a56a2479f077ad9e75a5a02da6d7f5db63855dd41a3fcefb49c4978ea",
+      "contentHash": "f3f520dbe5cf1fcef250da76c81bc07db30c910d923d64db0bb798b0b473947a",
       "fieldHashes": {
         "primaryAgency": "8a2847f0ee854052d30378a2ef091f979c9737bbd8219086a1e04dc0abd84f9f",
         "sections.if-the-water-came-from-sewage.heading": "9d51e53b531efd0a982121993f86d790ebdb195a06c5c70e51a6327b4645df92",
-        "sections.if-the-water-came-from-sewage.paragraphs.0": "96fee966c84678854095bd3543aa507c0f02a5088973d1ae7553d9d597c0b59b",
+        "sections.if-the-water-came-from-sewage.paragraphs.0": "076f515007b8625cc65eaf7d9cbb374d3d0b9a303cdad968795ff11b42e2efaa",
         "sections.related-pages.heading": "a3aae40a974e7f32803330a6f1d580ad7223dbb71dbf6b5c50bd5ed71cd2efbe",
         "sections.what-the-inspector-looks-for.heading": "bdec004166a69d0e11b417da3187e3e6866e0cf13da4e0a04bfe53dac85b09c7",
         "sections.what-the-inspector-looks-for.paragraphs.0": "d2217243f9dd16c52c18034101f880762e6c9eb6fe57d8bb2ffe46ce219ba9c6",
@@ -898,7 +898,7 @@
       }
     },
     "report-mold-in-my-home": {
-      "contentHash": "81635d2d1f96b596458979078c1f688d5334d7bb66e6caadeb48ac301caa7c71",
+      "contentHash": "2695a04cfda184d7eae2e24a672b77b18ea002ce138b5580c95858efc341d9db",
       "fieldHashes": {
         "primaryAgency": "8a2847f0ee854052d30378a2ef091f979c9737bbd8219086a1e04dc0abd84f9f",
         "sections.what-to-do.heading": "f47f1edc44ed92664871471b0cf8f463813788468c23680c12f52a36c2827e26",
@@ -907,7 +907,7 @@
       }
     },
     "report-mosquitoes-or-standing-water": {
-      "contentHash": "44c65d061af51afe73af3d218fa4d1289bacb5c25f7e5f388607ad3ced4e16ff",
+      "contentHash": "af7e63818078850d86d9a476ee37983b26bf3fe0b295e07bed820c5e68b26c90",
       "fieldHashes": {
         "primaryAgency": "8a2847f0ee854052d30378a2ef091f979c9737bbd8219086a1e04dc0abd84f9f",
         "sections.if-you-find-a-dead-bird.heading": "9abcb8db0fc22c7e665402a967b7054052971bfbe988892fe7ded4b3b7b77723",
@@ -924,7 +924,7 @@
       }
     },
     "report-pigeon-droppings-nesting-or-feeding": {
-      "contentHash": "234100b55fb4b6fb6f5f0e9d1c4d24083c2048832d62e3fe51dc38dd554a7ed3",
+      "contentHash": "d5c265b13ae3447be2400e247323703e3e745029963700c59593f6376cf6248b",
       "fieldHashes": {
         "primaryAgency": "8a2847f0ee854052d30378a2ef091f979c9737bbd8219086a1e04dc0abd84f9f",
         "sections.if-someone-is-feeding-pigeons.heading": "b1f754566a12040247867a2b92a1558b7813967d2d89723be08fc553c262acab",
@@ -941,7 +941,7 @@
       }
     },
     "report-rats-or-mice": {
-      "contentHash": "22dae0828b7aea2a37c3e43cb3729c5b55f710eaa47e44f7735b4705b2f2ccfd",
+      "contentHash": "1419fa4c92f9ba49d9e5ab5ad0ba889d97fff75d13618533c26a32df1f5890f3",
       "fieldHashes": {
         "primaryAgency": "8a2847f0ee854052d30378a2ef091f979c9737bbd8219086a1e04dc0abd84f9f",
         "sections.if-someone-was-bitten-or-feels-sick.after.0": "99a06e5ebf45c4c2e55bbc30c15aad9f5ab849cef512eb5b74152632cfcab814",
@@ -981,7 +981,7 @@
       }
     },
     "tenant-rights-and-reporting-housing-conditions": {
-      "contentHash": "e2eed31369c7fa6d15866de4c939d2d81ba7ec31cf7b96ef0f787678587f6a3e",
+      "contentHash": "fc64eff999fae92d696e4d797eb75f9f83a17ad29ab2f1b316585a42d92b7c2e",
       "fieldHashes": {
         "sections.tenant-responsibilities.bullets.0": "786d4e6a0591fa52d5b48e6be046284df4d7cd66b107ae2f645422292354c76d",
         "sections.tenant-responsibilities.bullets.1": "45df63f9a9b189b2aff904382e9d1b33bd805bc5f460a46587e145177bb0cb6f",
@@ -1013,7 +1013,7 @@
         "sections.you-can-ask-the-city-for-help.heading": "7ada1941cb1a7d9fd8322ccd998dda6e17a3b82519e2145504d0ae101ed254dc",
         "sections.you-can-ask-the-city-for-help.paragraphs.0": "9d473d04cc804a349869824ecd2236f603963ecabfd8618214b08092c21558ce",
         "sections.you-can-ask-the-city-for-help.paragraphs.1": "5e52ee5b909f2bd3bba2da1880d186b566afebb1e6fe2b21b19e400b8ffe14d2",
-        "sections.your-privacy-when-you-report.callout.text": "4263dd5d1c02b804fdbee1fac6d7600004a154f530c9cce73c2840cc8364ae6c",
+        "sections.your-privacy-when-you-report.callout.text": "4448e151240963108e76525db3028f0c317aa361158f091f72522bba3054de19",
         "sections.your-privacy-when-you-report.heading": "9ab18ae9e2e47ebbdb95d537e9f601c198ce238edd220c8f331b5da3df567521",
         "sections.your-privacy-when-you-report.paragraphs.0": "f33b75ef082e7bd7fde9e7e1d5c14fcf5148a4735bde5ed052df74feabd02191",
         "sections.your-privacy-when-you-report.paragraphs.1": "7c0b9aeabb12d7b1abd396211a6b8e37832291745b799d1a352b720b1265401e",
@@ -1055,7 +1055,7 @@
       }
     },
     "topics--healthy-housing-conditions": {
-      "contentHash": "1fcc95312c4c1a4d3074585ce49d8c68fc985d04e7afbfb0cf177206a9b213bc",
+      "contentHash": "c3d842de9da3d8a86ce90a08df159b8eef147bafcf0063743fc147f756fe4ffe",
       "fieldHashes": {
         "sections.after-you-report.heading": "d6f67d067a866b58afadbceba5e64ad08914c054720a0790f4564a8ff33c857f",
         "sections.for-property-owners.heading": "fca6336d9bef709786da917ca412021c730fa863ed15bf41988496491d349365",
@@ -1070,7 +1070,7 @@
         "sections.how-we-can-help.bullets.2": "416ee44f6e7bd0ca5fdd2bb4e657154f7bf648152fd16c33022aa156f052e394",
         "sections.how-we-can-help.heading": "ffebbefbd03cee7faa8645c05119d178ec62c4bec0dd972d7fd1f9cb98bf2eb9",
         "sections.how-we-can-help.paragraphs.0": "75ea10d5daf9d19e3379542a246390bb88d07320f4123b7fd98395a6e6172f95",
-        "sections.how-we-can-help.paragraphs.1": "a591d3419f4cb0d72eb1161e1fe5351a58ef5a989fcf253b4382284e662339f0",
+        "sections.how-we-can-help.paragraphs.1": "911e8c699939e633fd11608a3c869377cf2153f2ab6de2aa3abcae3929a588f1",
         "sections.if-you-got-a-notice.heading": "a568ec4eae7cec46f44e1f7c143e7b15ff07362b0d2c0af18b0049d7282a1316",
         "sections.look-up-records.heading": "0446a03ec8ff2c31ed88bf9e015f7c28fc2d464eb095db32234a28e57ddd882f",
         "sections.more-for-owners-and-tenants.heading": "05bd8bf1bb5b17d2ea0cc22b79aa0e0fee6b53559a3016811496f691fb51031a",
@@ -1115,7 +1115,7 @@
       }
     },
     "what-to-expect-when-your-building-is-treated-for-pests": {
-      "contentHash": "32bee0ca1385267c8e209d0f94232f1552480fc8b805e7f5ec266079b411ee5e",
+      "contentHash": "a3016e1d3f394344ee48405a885714fc495a9c027adc40f34b1ee3bb8308cfb6",
       "fieldHashes": {
         "sections.before-the-visit.bullets.0": "a4709d91189d7b46a983558f3f16cfdaeda3e31d5042304380a9d2c1aec076da",
         "sections.before-the-visit.bullets.1": "885378dd05922f47f068cd6731d624d01759b20dcb7cd68286ff1fac040e6ff0",
@@ -1149,7 +1149,7 @@
         "sections.treatment-works-best-when-everyone-helps.heading": "a588192b4005fb597203a281754550ec889037df4c7998bbf7b9812298dd7d02",
         "sections.treatment-works-best-when-everyone-helps.paragraphs.0": "e631d1a74636d931d537fe523e220830f0d7da02ced1921e67df12419995dd03",
         "sections.treatment-works-best-when-everyone-helps.paragraphs.1": "ad5789fcbe7d882c483982191b30417d2abf9e8ac71b4dbbb47df85754285423",
-        "sections.what-owners-and-managers-must-do.bullets.0": "2b1947cd30e0e2cd4dffbaa7ec1d28028846c3c70717a75c275b8f17e32ea9d8",
+        "sections.what-owners-and-managers-must-do.bullets.0": "f5c2166e15ec5664f81ef30ab2a95af61733078b316ef0b2edca575c425c6859",
         "sections.what-owners-and-managers-must-do.bullets.1": "b3542e3f835c757f31751f8f82e01ab36ff1e6277c74734213765b62e3261b06",
         "sections.what-owners-and-managers-must-do.bullets.2": "b417679815219c5cf85f4780f885d1fcd2f7fef1de5a33bba5b3ce7fa5a342eb",
         "sections.what-owners-and-managers-must-do.bullets.3": "32972c98bb98ba5e171d4ee8cd2369eb44e499789fd49e7520348c5d51d2ae51",
