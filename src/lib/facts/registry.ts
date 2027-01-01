@@ -327,7 +327,7 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
 		id: 'owner-pest-investigation-window',
 		question:
 			'Within what time must an owner look into a tenant pest report, and must a licensed pest control company be used?',
-		note: "The rodent and pest-treatment education pages say 72 hours, from the Owner/Operator Guidelines for Vector Control (Director's Rules excerpt, items 2-3). Confirm against the v4 Director's Rules draft.",
+		note: "The rodent and pest-treatment education pages say 72 hours, from the Owner/Operator Guidelines for Vector Control (Director's Rules excerpt, items 2-3). Checked 2027-01-01: the Director's Rules for Vector Control on SF.gov (09/2007, edited 12/2019, V.2) say 72 hours, and so does the live SF.gov owner page. The 2026 owner guidelines on SF.gov (item 3) say 48 hours. Still needed: HHVC to say which applies, and the licensed-company answer.",
 		fields: []
 	},
 	{
