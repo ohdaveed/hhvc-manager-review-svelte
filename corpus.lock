@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "corpusHash": "3e028a10d7eebbb3e4b5f06c8cf4b746ca1b80d7ac159d3d9a87cad3fa40a147",
+  "corpusHash": "2852d893c125ba45f086e4f57a3738efdd0de8630f4107676c0b27d7f3b51aaa",
   "pages": {
     "article-11-compliance-for-property-owners": {
       "contentHash": "1ee77452d927653f0d0da96c851b5b5c1e867c2fa844a5ea636099f75045d5d5",
@@ -443,10 +443,10 @@
       }
     },
     "keep-rats-and-mice-out-of-your-home": {
-      "contentHash": "cfa81fe02047b22aa384942ed0cab09af95f2a286b4ed798c1a876aff7830e45",
+      "contentHash": "15cb4bd7952317cda90dc2edeb529a9303ed861b708e79335212166cc61875e5",
       "fieldHashes": {
         "sections.clean-up-droppings-safely.after.0": "e83fa60ab73a99d319cf7d904a3b1a54dffeca8baaf6b393f2a49c43f5337916",
-        "sections.clean-up-droppings-safely.after.1": "084bdb82565b8b9d13e720442f3487e49c667139b5ae914d702f3198a02425a3",
+        "sections.clean-up-droppings-safely.after.1": "8cca54d3061dbf75a3d5c5699e34a47724ee64787582137c606d558dc1984969",
         "sections.clean-up-droppings-safely.bullets.0": "2e587fa389f4799f328d02649eb5bb190dd637cf5cc3b797f26b7daa4c302825",
         "sections.clean-up-droppings-safely.bullets.1": "d50783d460821a08e5a38d5065dc6898d2a7dbc5116df5f870bc2fbebca274e7",
         "sections.clean-up-droppings-safely.bullets.2": "0647d5b7f8ea10d056c270b3bcc8768ff1befcdb6ff4d2a4e424ad9abfaeb83e",

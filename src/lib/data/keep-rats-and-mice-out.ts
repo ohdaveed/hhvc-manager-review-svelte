@@ -130,7 +130,7 @@ export const rodentsPrevention = {
 			ordered: true,
 			after: [
 				'Do not sweep or vacuum droppings. That puts germs into the air you breathe. If you are pregnant or have a weak immune system, ask someone else to clean.',
-				'Clean up a dead rat or mouse the same way. Spray it, wait 5 minutes, then seal it in 2 plastic bags. Put the bags in a covered garbage can.'
+				'Clean up a dead rat or mouse the same way. Spray it and wait 5 minutes, or as long as the label says. Then seal it in 2 plastic bags and put them in a covered garbage can.'
 			]
 		},
 		{
