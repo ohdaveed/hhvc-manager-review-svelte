@@ -64,7 +64,12 @@ if [[ ! -x "$BIN" ]]; then
 	echo "local-tool.sh: fetching ${TOOL} ${VERSION}…" >&2
 	curl -sSfL -o "${tmp}/archive.tar.gz" "$URL"
 
-	echo "${SHA256}  ${tmp}/archive.tar.gz" | sha256sum -c - >/dev/null
+	# macOS 14 and older ship shasum but not sha256sum.
+	if [[ "$(uname -s)" == Darwin ]]; then
+		echo "${SHA256}  ${tmp}/archive.tar.gz" | shasum -a 256 -c - >/dev/null
+	else
+		echo "${SHA256}  ${tmp}/archive.tar.gz" | sha256sum -c - >/dev/null
+	fi
 
 	# Extract everything and find the binary rather than naming a member: typos
 	# ships `./typos` alongside doc/ and LICENSE, and a member name has to match
