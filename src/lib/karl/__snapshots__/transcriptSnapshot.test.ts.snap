@@ -7464,7 +7464,7 @@ Stay away from sewage
 
 **Block 1 — Text:**
 
-Keep children and pets away too. Do not use the sink, toilet, or drain that is backing up.
+Keep children and pets away too. Do not use the sink, toilet, or drain that is backing up. Do not step in water near outlets or plugged-in appliances.
 
 **Block 2 — Title:**
 
@@ -7486,17 +7486,17 @@ Call 311 right away
 
 **Section 1 — Section specifics → Text:**
 
-We do not handle sewage on a street. [Report flooding, water leaks, sewer backup, or odor issues](https://www.sf.gov/report-flooding-water-leaks-sewer-backup-or-odor-issues)
-
-We do not handle leaks with no sewage. [Report a building concern to the Department of Building Inspection](https://www.sf.gov/report-residential-building-concern)
-
 Call 311 any time, day or night. You can get help in over 160 languages. The online form does not list sewage.
 
 Outside San Francisco, call 415-701-2311. For TTY, dial 711.
 
+For sewage on a street, use a different page. [Report flooding, water leaks, sewer backup, or odor issues](https://www.sf.gov/report-flooding-water-leaks-sewer-backup-or-odor-issues)
+
+For a leak with no sewage, use a different page. [Report a building concern to the Department of Building Inspection](https://www.sf.gov/report-residential-building-concern)
+
 **Callout (rich text, no title field):**
 
-**If you rent,** you do not need to wait for your landlord. Report sewage right away, and tell your landlord too.
+**If you rent,** do not wait for your landlord. Report sewage right away, and tell your landlord too.
 
 **Section 2 — Section title:**
 
@@ -7520,7 +7520,9 @@ Keep your service request number
 
 **Section 3 — Section specifics → Text:**
 
-Use it to check on your report with 311. If we find a violation, we send a notice to the people responsible for fixing it. The owner has 48 hours to fix the problem after we issue the notice. We check that the sewage is gone and the area is cleaned and sanitized.
+Use it to [track your report online](https://www.sf.gov/track-your-311-cases), or call 311.
+
+If we find a violation, we send a notice to the people who must fix it. The owner has 48 hours to fix the problem after we issue the notice. Then we check that the sewage is gone and the area is clean and sanitized.
 
 [What happens after you report a housing or pest problem](afterReport)
 
@@ -7528,6 +7530,7 @@ Use it to check on your report with 311. If we find a violation, we send a notic
 
 - "Report flooding, water leaks, sewer backup, or odor issues" → External link
 - "Report a building concern to the Department of Building Inspection" → External link
+- "track your report online" → External link
 - "What happens after you report a housing or pest problem" → Internal link → “What happens after you report a housing or pest problem”
 
 ### Accordion title and text — \`supporting_information\` [TYPE] — page not approved
@@ -7550,17 +7553,42 @@ If you need to clean up a small amount
 
 1. Wear rubber gloves, rubber boots, and goggles. Cover any cuts with a waterproof bandage.
 2. Keep children and pets out until you finish.
-3. Wash your hands with soap and water. Wash your clothes in hot water, apart from other laundry.
+3. Throw out things you cannot wash and dry quickly, like rugs, pillows, and books.
+4. Clean floors, sinks, and other hard surfaces with hot water and dish or laundry soap. If you use bleach, open the windows. Never mix bleach with other cleaners.
+5. Wash your hands with soap and water. Wash your clothes in hot water, apart from other laundry.
 
 **Text (after the list):**
 
 For a large amount, the owner should hire a professional.
 
-Source: [CDC: Clean up safely after a natural disaster](https://www.cdc.gov/natural-disasters/psa-toolkit/clean-up-safely-after-a-natural-disaster.html)
+Sources: [CDC: Clean up safely after a natural disaster](https://www.cdc.gov/natural-disasters/psa-toolkit/clean-up-safely-after-a-natural-disaster.html) and [CDC: Guidelines for cleaning safely after a disaster](https://www.cdc.gov/natural-disasters/safety/index.html)
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
 - "CDC: Clean up safely after a natural disaster" → External link
+- "CDC: Guidelines for cleaning safely after a disaster" → External link
+
+### Accordion title and text — \`supporting_information\` [TYPE] — page not approved
+
+**Title:**
+
+Who fixes the sewer pipe
+
+**Text:**
+
+The owner must maintain the pipe from the building to the City sewer under the street.
+
+- **If sewage backs up inside:** The owner should hire a licensed plumber to find the problem.
+- **If the plumber finds damage between the curb and the City sewer:** The owner should call 311. The San Francisco Public Utilities Commission (SFPUC) will inspect the pipe. In most cases, it makes the repair at no extra cost.
+- **To help prevent backups:** Flush only toilet paper and human waste. Do not pour grease or oil down the drain.
+
+**Text (after the list):**
+
+Source: [SFPUC: Sewer laterals](https://www.sfpuc.gov/learning/emergency-preparedness/sewer-laterals)
+
+**Links in this text — recreate each with the Link tool, do not paste them:**
+
+- "SFPUC: Sewer laterals" → External link
 
 ### Related — \`related\` [CHOOSE] — page not approved
 
