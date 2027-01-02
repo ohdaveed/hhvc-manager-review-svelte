@@ -11,18 +11,11 @@
 		"sf.gov/healthy-housing-inspections-annual-summary": 14
 	},
 	"plainLanguageErrors": {
-		"sf.gov/what-happens-after-you-report-housing-pest-problem": ["paragraph-length"],
 		"sf.gov/property-owner-responsibilities-hhvc": ["descriptive-links"],
 		"sf.gov/report-mold-in-my-home": ["contractions"],
-		"sf.gov/report-sewage-leak-or-backup": ["paragraph-length"],
-		"sf.gov/report-animal-waste-on-property": ["paragraph-length"],
-		"sf.gov/report-flies-fleas-mites-wasps-or-black-widow-spiders": ["seo-title"],
 		"sf.gov/topics--healthy-housing-conditions": ["paragraph-length"],
 		"sf.gov/article-11-compliance-for-property-owners": ["paragraph-length"],
 		"sf.gov/environmental-health-office": ["paragraph-length"],
-		"sf.gov/guides-in-other-languages": ["descriptive-links"],
-		"sf.gov/bed-bugs-prevent-find-and-prepare-for-treatment": ["paragraph-length"],
-		"sf.gov/keep-rats-and-mice-out-of-your-home": ["paragraph-length"],
-		"sf.gov/get-rid-of-cockroaches-without-heavy-pesticides": ["paragraph-length"]
+		"sf.gov/guides-in-other-languages": ["descriptive-links"]
 	}
 }

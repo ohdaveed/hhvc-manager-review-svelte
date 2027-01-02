@@ -1,7 +1,7 @@
 # AGENTS.md
 
 Repository guidance for AI coding agents (`agy` and other `AGENTS.md` readers).
-The full architectural, Supabase, Karl schema, and deployment reference lives in [CLAUDE.md](CLAUDE.md) (~55 KB — read specific sections on demand; do not `@`-include it here, since `agy` caps rule files at 24 KB).
+The full architectural, Supabase, Karl schema, and deployment reference lives in [CLAUDE.md](CLAUDE.md) and the files it points to (`scripts/`, `supabase/`, `src/lib/review/` and `src/lib/server/ai/` each have a `CLAUDE.md`; deployment is `.claude/skills/hhvc-deploy/SKILL.md`) (~33 KB — read specific sections on demand; do not `@`-include it here, since `agy` caps rule files at 24 KB).
 
 ## Package Manager & Commands
 

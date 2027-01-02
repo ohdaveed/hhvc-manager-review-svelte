@@ -12,7 +12,7 @@ export const animalWasteReport = {
 	},
 	reading: 'Grade 6',
 	editorNote:
-		"COPIED FROM KARL 2026-12-30. The copy on this page is the unpublished Karl draft, page 112266, revision 1081248 (api.sf.gov/admin/pages/112266/edit/, address there: report-animal-waste-on-property). The slug here is unchanged so saved decisions and edits stay attached. NOTES FROM BEFORE THE COPY, which may describe wording no longer here: Report regroup (Decided, Nov 24, 2026), built 2026-11-25. New page, one of the 9 condition pages, and one of HHVC's largest complaint areas, so it is listed high in the Topic and Agency report groups (Decided). The description is the Decided search-words example. Private property only, said at the top (Decided): HHVC does not respond to dog waste on sidewalks or streets. Raccoon droppings are cited here because of the roundworm egg risk: What to know warns of the hazard, and a dedicated supporting section explains the dangers of raccoon feces and links CDC pages for safe cleanup. Pigeon droppings moved to their own page, which this one links. TO CONFIRM: which 311 service takes dog waste on public property (likely Public Works street cleaning), so that line is flagged unverified; and whether HHVC cites the owner in every raccoon latrine case (§596 also allows a manager or whoever created the condition), so the page does not say who is cited.",
+		"COPIED FROM KARL 2026-12-30. The copy on this page is the unpublished Karl draft, page 112266, revision 1081248 (api.sf.gov/admin/pages/112266/edit/, address there: report-animal-waste-on-property). The slug here is unchanged so saved decisions and edits stay attached. NOTES FROM BEFORE THE COPY, which may describe wording no longer here: Report regroup (Decided, Nov 24, 2026), built 2026-11-25. New page, one of the 9 condition pages, and one of HHVC's largest complaint areas, so it is listed high in the Topic and Agency report groups (Decided). The description is the Decided search-words example. Private property only, said at the top (Decided): HHVC does not respond to dog waste on sidewalks or streets. Raccoon droppings are cited here because of the roundworm egg risk: What to know warns of the hazard, and a dedicated supporting section explains the dangers of raccoon feces and links CDC pages for safe cleanup. Pigeon droppings moved to their own page, which this one links. ANSWERED 2027-01-01: the SF.gov street and sidewalk cleaning service takes animal waste on public property, and What to know links it. DECIDED 2027-01-01: the raccoon cleanup steps stay, with a CDC link for more information. This replaces the Nov 24, 2026 decision to link CDC and give no steps. TO CONFIRM: whether HHVC cites the owner in every raccoon latrine case (§596 also allows a manager or whoever created the condition), so the page does not say who is cited.",
 	whatToKnow: {
 		thingsToKnow: [
 			{
@@ -60,7 +60,8 @@ export const animalWasteReport = {
 					title: 'Keep your service request number',
 					karl: 'what_to_do -> Section. Section title: "Keep your service request number". Section specifics holds the text, callout and button below as separate blocks.',
 					text: [
-						'Use it to check on your report with 311. If we find a violation, we send a notice to the people responsible for fixing it. The notice says what to fix and by when.',
+						'Use it to [track your report online](https://www.sf.gov/track-your-311-cases), or call 311.',
+						'If we find a violation, we send a notice to the people who must fix it. The notice says what to fix and by when.',
 						'[What happens after you report a housing or pest problem](afterReport)'
 					]
 				}
@@ -73,7 +74,10 @@ export const animalWasteReport = {
 			component: 'supporting',
 			bullets: [
 				'Pick up waste every day. It can attract rats and flies.',
-				'Put it in a bag, then in a garbage bin with a tight lid.'
+				'Put it in a bag, then in your landfill bin. Keep the lid closed. Do not put it in the compost bin.'
+			],
+			after: [
+				'Source: [Recology: What goes where](https://www.recology.com/recology-san-francisco/what-goes-where/)'
 			]
 		},
 		{
@@ -82,9 +86,16 @@ export const animalWasteReport = {
 			kind: 'body',
 			component: 'supporting',
 			paragraphs: [
-				'Raccoon waste can carry roundworm eggs. Infection is rare, but it can badly harm the brain, eyes, and organs. Young children are most at risk. Keep children and pets away, and cover sandboxes.',
-				'**If you think someone swallowed raccoon waste, get medical care right away.** Say it was raccoon waste.',
-				'Source: [CDC: About raccoon roundworm](https://www.cdc.gov/baylisascaris/about/index.html)'
+				'Raccoon waste can carry roundworm eggs. Infection is rare, but it can badly harm the brain, eyes, and organs. Most infections are in children.',
+				'**If you think someone swallowed raccoon waste, get medical care right away.** Say it was raccoon waste.'
+			],
+			bullets: [
+				'**What it looks like:** Usually dark and shaped like a tube, often with seeds or bits of food in it.',
+				'**Where to look:** Roofs, decks, attics, garages, and around trees.',
+				'**How to stay safe:** Keep children and pets away. Cover sandboxes when no one is using them.'
+			],
+			after: [
+				'Sources: [CDC: About raccoon roundworm](https://www.cdc.gov/baylisascaris/about/index.html) and [CDC: Preventing raccoon roundworm](https://www.cdc.gov/baylisascaris/prevention/index.html)'
 			]
 		},
 		{
@@ -92,16 +103,19 @@ export const animalWasteReport = {
 			karl: 'Maps to supporting_information (Accordions), one Accordion item: Title = this heading, Text = the copy below.',
 			kind: 'body',
 			component: 'supporting',
+			paragraphs: [
+				'Clean it up as soon as you can. The eggs can start to cause infection after 2 to 4 weeks.'
+			],
 			bullets: [
-				'Put on disposable gloves and rubber boots. In a tight space, wear an N95 mask.',
+				'Put on disposable gloves and rubber boots you can scrub. In a tight space, wear an N95 mask.',
 				'Spray the waste lightly with water to keep dust down. Do not sweep it dry.',
-				'Put the waste in a bag, then in the garbage.',
+				'Put the waste in a bag, then in your landfill bin.',
 				'Carefully pour boiling water on the surface. Bleach and most cleaners do not kill the eggs.',
 				'Wash your hands with soap and warm water. Wash your clothes in hot water.'
 			],
 			ordered: true,
 			after: [
-				'For waste inside a building, follow the CDC steps: [CDC: Preventing raccoon roundworm](https://www.cdc.gov/baylisascaris/prevention/index.html)'
+				'For more information, and for waste inside a building, see [CDC: Preventing raccoon roundworm](https://www.cdc.gov/baylisascaris/prevention/index.html)'
 			]
 		},
 		{

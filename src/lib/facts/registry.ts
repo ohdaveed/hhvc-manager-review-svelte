@@ -108,6 +108,17 @@ export const VERIFIED_FACTS: VerifiedFact[] = [
 		},
 		checkedOn: '2026-12-24',
 		checkedBy: 'Content review against the code; practice confirmed by the site owner'
+	},
+	{
+		id: 'public-animal-waste-service',
+		claim:
+			'The City street and sidewalk cleaning service takes reports of animal waste on public streets and sidewalks.',
+		source: {
+			title: 'SF.gov: Request street or sidewalk cleaning',
+			location: 'https://www.sf.gov/request-street-or-sidewalk-cleaning'
+		},
+		checkedOn: '2027-01-01',
+		checkedBy: 'Content review against the SF.gov page'
 	}
 ];
 
@@ -135,14 +146,7 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
 		id: 'bed-bug-treatment-deadline',
 		question:
 			'Must an owner or manager start professional bed bug treatment within a set time after bed bugs are confirmed, and if so, how long?',
-		note: 'The drafts say 2 working days (writing audit row 132); the Nov 24 decisions record lists it under To confirm.',
-		fields: []
-	},
-	{
-		id: 'public-dog-waste-311',
-		question:
-			'Which 311 service takes reports of dog waste on public sidewalks and streets, which HHVC does not handle?',
-		note: 'Decided Nov 24, 2026: likely Public Works street cleaning; the agency is still to confirm.',
+		note: "The drafts say 2 working days (writing audit row 132); the Nov 24 decisions record lists it under To confirm. Checked 2027-01-01: Owner 3.1 of the bed bug Director's Rules on SF.gov (2012, api.sf.gov/documents/23123) says to hire a company for treatment within 2 working days of a report confirming bed bugs. Still needed: HHVC to confirm the 2012 rules are current.",
 		fields: []
 	},
 	{
@@ -191,19 +195,20 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
 	{
 		id: 'standard-correction-window',
 		question: 'Is there a standard correction window for violations, and how long is it?',
-		note: 'Mockup says 30 days. The only tier-1 "30 days" is the fee late-payment period.',
+		note: 'Mockup says up to 30 days. Checked 2027-01-01: Health Code Sec. 596(e)(1) says the notice sets the deadline, which cannot be more than 30 days unless the Director extends it. Still needed: whether HHVC uses a standard window within that limit.',
 		fields: []
 	},
 	{
 		id: 'sewage-correction-window',
 		question: 'Is there a shorter correction window for sewage backups, and how long is it?',
-		note: 'Mockup says 48 to 72 hours; no tier-1 source mentions sewage backups.',
+		note: 'Mockup says 48 hours after the notice is issued. Checked 2027-01-01: Health Code Sec. 596 sets no separate sewage deadline, and no other public source was found.',
 		fields: []
 	},
 	{
 		id: 'enforcement-chain',
 		question:
 			"Can persistent violations lead to citations, civil liability, or a Director's Hearing that recovers attorneys' fees and abatement costs?",
+		note: "Checked 2027-01-01: Health Code Sec. 596(f) to (i) covers the hearing and abatement costs, Sec. 596.5 citations, Sec. 600 civil penalties, and Sec. 610 attorneys' fees. Still needed: which of these HHVC uses in practice.",
 		fields: []
 	},
 	{
@@ -299,7 +304,7 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
 		id: 'bed-bug-inspection-deadline',
 		question:
 			'Must an owner have a licensed pest control company inspect the unit and the units next to it within a set time after a bed bug report, and if so, how long?',
-		note: "The bed bug education page says 2 working days, from Director's Rules Owner 2.4-2.6. Distinct from bed-bug-treatment-deadline, which is about starting treatment. Confirm against the v4 Director's Rules draft.",
+		note: "The bed bug education page says 2 working days, from Director's Rules Owner 2.4-2.6. Distinct from bed-bug-treatment-deadline, which is about starting treatment. Checked 2027-01-01: Owner 2.4 of the bed bug Director's Rules on SF.gov (2012, api.sf.gov/documents/23123) says 2 working days to hire a company to inspect. Confirm against the v4 Director's Rules draft.",
 		fields: []
 	},
 	{
@@ -327,7 +332,7 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
 		id: 'owner-pest-investigation-window',
 		question:
 			'Within what time must an owner look into a tenant pest report, and must a licensed pest control company be used?',
-		note: "The rodent and pest-treatment education pages say 72 hours, from the Owner/Operator Guidelines for Vector Control (Director's Rules excerpt, items 2-3). Confirm against the v4 Director's Rules draft.",
+		note: "The rodent and pest-treatment education pages say 72 hours, from the Owner/Operator Guidelines for Vector Control (Director's Rules excerpt, items 2-3). Checked 2027-01-01: the Director's Rules for Vector Control on SF.gov (09/2007, edited 12/2019, V.2) say 72 hours, and so does the live SF.gov owner page. The 2026 owner guidelines on SF.gov (item 3) say 48 hours. Still needed: HHVC to say which applies, and the licensed-company answer.",
 		fields: []
 	},
 	{

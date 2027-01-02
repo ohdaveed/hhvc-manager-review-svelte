@@ -12,12 +12,12 @@ export const sewageReport = {
 	},
 	reading: 'Grade 6',
 	editorNote:
-		"COPIED FROM KARL 2026-12-30. The copy on this page is the unpublished Karl draft, page 112265, revision 1081250 (api.sf.gov/admin/pages/112265/edit/, address there: report-sewage-leak-or-backup). The slug here is unchanged so saved decisions and edits stay attached. NOTES FROM BEFORE THE COPY, which may describe wording no longer here: Report regroup (Decided, Nov 24, 2026), built 2026-11-25. New page, one of the 9 condition pages. Content is the Decided \"Sewage page\" record: sewage from a drain, toilet, cleanout or pipe, inside or outside a building, including yards and shared areas; HHVC responds within 48 hours of the complaint, so the page says to report right away; the owner hires a plumber and HHVC confirms the sewage is removed and the area sanitized; a leaking pipe with no sewage goes to DBI. The 48-to-72-hour correction window on What happens after you report is the owner's deadline, not HHVC's response time. STILL OPEN, and not on this page: sewage at the property line (the building's sewer line vs. the public sewer, likely SFPUC). No Article 11 line: the plain-language guide in this mockup cites no sewage section, so none is quoted rather than guessing one.",
+		"COPIED FROM KARL 2026-12-30. The copy on this page is the unpublished Karl draft, page 112265, revision 1081250 (api.sf.gov/admin/pages/112265/edit/, address there: report-sewage-leak-or-backup). The slug here is unchanged so saved decisions and edits stay attached. NOTES FROM BEFORE THE COPY, which may describe wording no longer here: Report regroup (Decided, Nov 24, 2026), built 2026-11-25. New page, one of the 9 condition pages. Content is the Decided \"Sewage page\" record: sewage from a drain, toilet, cleanout or pipe, inside or outside a building, including yards and shared areas; HHVC responds within 48 hours of the complaint, so the page says to report right away; the owner hires a plumber and HHVC confirms the sewage is removed and the area sanitized; a leaking pipe with no sewage goes to DBI. The 48-to-72-hour correction window on What happens after you report is the owner's deadline, not HHVC's response time. ANSWERED 2027-01-01 from SFPUC's sewer lateral page, and now under Who fixes the sewer pipe: the owner maintains the pipe from the building to the City sewer, and SFPUC inspects the part past the curb when the owner calls 311. No Article 11 line: the plain-language guide in this mockup cites no sewage section, so none is quoted rather than guessing one.",
 	whatToKnow: {
 		thingsToKnow: [
 			{
 				label: 'Stay away from sewage',
-				text: 'Keep children and pets away too. Do not use the sink, toilet, or drain that is backing up.'
+				text: 'Keep children and pets away too. Do not use the sink, toilet, or drain that is backing up. Do not step in water near outlets or plugged-in appliances.'
 			},
 			{
 				label: 'How fast we act',
@@ -35,13 +35,13 @@ export const sewageReport = {
 					title: 'Call 311 right away',
 					karl: 'what_to_do -> Section. Section title: "Call 311 right away". Section specifics holds the text, callout and button below as separate blocks.',
 					text: [
-						'We do not handle sewage on a street. [Report flooding, water leaks, sewer backup, or odor issues](https://www.sf.gov/report-flooding-water-leaks-sewer-backup-or-odor-issues)',
-						'We do not handle leaks with no sewage. [Report a building concern to the Department of Building Inspection](https://www.sf.gov/report-residential-building-concern)',
 						'Call 311 any time, day or night. You can get help in over 160 languages. The online form does not list sewage.',
-						'Outside San Francisco, call 415-701-2311. For TTY, dial 711.'
+						'Outside San Francisco, call 415-701-2311. For TTY, dial 711.',
+						'For sewage on a street, use a different page. [Report flooding, water leaks, sewer backup, or odor issues](https://www.sf.gov/report-flooding-water-leaks-sewer-backup-or-odor-issues)',
+						'For a leak with no sewage, use a different page. [Report a building concern to the Department of Building Inspection](https://www.sf.gov/report-residential-building-concern)'
 					],
 					callout: {
-						text: '**If you rent,** you do not need to wait for your landlord. Report sewage right away, and tell your landlord too.'
+						text: '**If you rent,** do not wait for your landlord. Report sewage right away, and tell your landlord too.'
 					}
 				},
 				{
@@ -62,7 +62,8 @@ export const sewageReport = {
 					title: 'Keep your service request number',
 					karl: 'what_to_do -> Section. Section title: "Keep your service request number". Section specifics holds the text, callout and button below as separate blocks.',
 					text: [
-						'Use it to check on your report with 311. If we find a violation, we send a notice to the people responsible for fixing it. The owner has 48 hours to fix the problem after we issue the notice. We check that the sewage is gone and the area is cleaned and sanitized.',
+						'Use it to [track your report online](https://www.sf.gov/track-your-311-cases), or call 311.',
+						'If we find a violation, we send a notice to the people who must fix it. The owner has 48 hours to fix the problem after we issue the notice. Then we check that the sewage is gone and the area is clean and sanitized.',
 						'[What happens after you report a housing or pest problem](afterReport)'
 					]
 				}
@@ -85,12 +86,31 @@ export const sewageReport = {
 			bullets: [
 				'Wear rubber gloves, rubber boots, and goggles. Cover any cuts with a waterproof bandage.',
 				'Keep children and pets out until you finish.',
+				'Throw out things you cannot wash and dry quickly, like rugs, pillows, and books.',
+				'Clean floors, sinks, and other hard surfaces with hot water and dish or laundry soap. If you use bleach, open the windows. Never mix bleach with other cleaners.',
 				'Wash your hands with soap and water. Wash your clothes in hot water, apart from other laundry.'
 			],
 			ordered: true,
 			after: [
 				'For a large amount, the owner should hire a professional.',
-				'Source: [CDC: Clean up safely after a natural disaster](https://www.cdc.gov/natural-disasters/psa-toolkit/clean-up-safely-after-a-natural-disaster.html)'
+				'Sources: [CDC: Clean up safely after a natural disaster](https://www.cdc.gov/natural-disasters/psa-toolkit/clean-up-safely-after-a-natural-disaster.html) and [CDC: Guidelines for cleaning safely after a disaster](https://www.cdc.gov/natural-disasters/safety/index.html)'
+			]
+		},
+		{
+			heading: 'Who fixes the sewer pipe',
+			karl: 'Maps to supporting_information (Accordions), one Accordion item: Title = this heading, Text = the copy below.',
+			kind: 'body',
+			component: 'supporting',
+			paragraphs: [
+				'The owner must maintain the pipe from the building to the City sewer under the street.'
+			],
+			bullets: [
+				'**If sewage backs up inside:** The owner should hire a licensed plumber to find the problem.',
+				'**If the plumber finds damage between the curb and the City sewer:** The owner should call 311. The San Francisco Public Utilities Commission (SFPUC) will inspect the pipe. In most cases, it makes the repair at no extra cost.',
+				'**To help prevent backups:** Flush only toilet paper and human waste. Do not pour grease or oil down the drain.'
+			],
+			after: [
+				'Source: [SFPUC: Sewer laterals](https://www.sfpuc.gov/learning/emergency-preparedness/sewer-laterals)'
 			]
 		},
 		{

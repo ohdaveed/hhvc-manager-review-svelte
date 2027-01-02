@@ -85,6 +85,31 @@ describe('ReviewPanel', () => {
 		expect(screen.queryByText('Saved')).toBeNull();
 	});
 
+	it('keeps both notes when the reviewer types on the next page before the debounce ends', async () => {
+		const nextPath = 'next-page';
+		pagesStore.update(([first]) => [first, { ...first, id: 'row-2', path: nextPath }]);
+		saveNotes.mockImplementation(async (id, notes) => {
+			pagesStore.update((pages) =>
+				pages.map((page) => (page.id === id ? { ...page, manager_notes: notes } : page))
+			);
+			return true;
+		});
+		const { rerender } = render(ReviewPanel, { pageData: { id: PATH } });
+
+		await typeNote('First page note');
+		await vi.advanceTimersByTimeAsync(100);
+		await rerender({ pageData: { id: nextPath } });
+		await typeNote('Next page note');
+		await vi.advanceTimersByTimeAsync(500);
+		await rerender({ pageData: { id: PATH } });
+
+		expect((screen.getByLabelText('Notes') as HTMLTextAreaElement).value).toBe('First page note');
+		expect(saveNotes.mock.calls).toEqual([
+			['row-1', 'First page note'],
+			['row-2', 'Next page note']
+		]);
+	});
+
 	it('still offers retry when the write fails, and does not claim Saved', async () => {
 		saveNotes.mockResolvedValue(false);
 		render(ReviewPanel, { pageData: { id: PATH } });

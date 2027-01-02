@@ -462,7 +462,7 @@ export async function updatePageStatus(
  * Saves page decision notes optimistically
  */
 export async function updatePageNotes(pageId: string, notes: string): Promise<boolean> {
-	const previousPages = get(pagesStore);
+	const previousNotes = get(pagesStore).find((p) => p.id === pageId)?.manager_notes;
 	pagesStore.update((pages) =>
 		pages.map((p) => (p.id === pageId ? { ...p, manager_notes: notes } : p))
 	);
@@ -471,7 +471,13 @@ export async function updatePageNotes(pageId: string, notes: string): Promise<bo
 
 	if (error) {
 		console.error('Failed to update notes:', error);
-		pagesStore.set(previousPages);
+		if (previousNotes !== undefined) {
+			pagesStore.update((pages) =>
+				pages.map((p) =>
+					p.id === pageId && p.manager_notes === notes ? { ...p, manager_notes: previousNotes } : p
+				)
+			);
+		}
 		// Reported so the caller can tell the reviewer. Rolling the store back on
 		// its own is invisible while the same page is open: the textarea keeps
 		// showing text that was never saved.
