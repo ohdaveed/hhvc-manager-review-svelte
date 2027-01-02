@@ -1,6 +1,5 @@
 <script lang="ts">
 	import { tick, untrack } from 'svelte';
-	import { warnBeforeLeaving } from '#lib/stores/leaveGuard.ts';
 	import { page } from '$app/state';
 	import { afterNavigate, goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
@@ -280,10 +279,6 @@
 		}
 	};
 
-	function handleBeforeUnload(e: BeforeUnloadEvent) {
-		warnBeforeLeaving(e, pageStore.unsavedChangeCount());
-	}
-
 	function collapseOrCloseQueue() {
 		if (pageStore.mobileSheet === 'queue') closeSheet();
 		else pageStore.toggleRail('queue');
@@ -394,7 +389,7 @@
 	});
 </script>
 
-<svelte:window onkeydown={onWindowKeydown} onbeforeunload={handleBeforeUnload} />
+<svelte:window onkeydown={onWindowKeydown} />
 
 <CommandPalette bind:open={paletteOpen} items={paletteItems} />
 
