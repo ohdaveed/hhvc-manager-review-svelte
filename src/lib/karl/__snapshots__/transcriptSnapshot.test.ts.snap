@@ -333,12 +333,15 @@ Keep your service request number
 
 **Section 3 — Section specifics → Text:**
 
-Use it to check on your report with 311. If we find a violation, we send a notice to the people responsible for fixing it. The notice says what to fix and by when.
+Use it to [track your report online](https://www.sf.gov/track-your-311-cases), or call 311.
+
+If we find a violation, we send a notice to the people who must fix it. The notice says what to fix and by when.
 
 [What happens after you report a housing or pest problem](afterReport)
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
+- "track your report online" → External link
 - "What happens after you report a housing or pest problem" → Internal link → “What happens after you report a housing or pest problem”
 
 ### Accordion title and text — \`supporting_information\` [TYPE] — page not approved
@@ -350,7 +353,15 @@ If you have a pet
 **Text:**
 
 - Pick up waste every day. It can attract rats and flies.
-- Put it in a bag, then in a garbage bin with a tight lid.
+- Put it in a bag, then in your landfill bin. Keep the lid closed. Do not put it in the compost bin.
+
+**Text (after the list):**
+
+Source: [Recology: What goes where](https://www.recology.com/recology-san-francisco/what-goes-where/)
+
+**Links in this text — recreate each with the Link tool, do not paste them:**
+
+- "Recology: What goes where" → External link
 
 ### Accordion title and text — \`supporting_information\` [TYPE] — page not approved
 
@@ -360,15 +371,22 @@ If you find raccoon waste
 
 **Text:**
 
-Raccoon waste can carry roundworm eggs. Infection is rare, but it can badly harm the brain, eyes, and organs. Young children are most at risk. Keep children and pets away, and cover sandboxes.
+Raccoon waste can carry roundworm eggs. Infection is rare, but it can badly harm the brain, eyes, and organs. Most infections are in children.
 
 **If you think someone swallowed raccoon waste, get medical care right away.** Say it was raccoon waste.
 
-Source: [CDC: About raccoon roundworm](https://www.cdc.gov/baylisascaris/about/index.html)
+- **What it looks like:** Usually dark and shaped like a tube, often with seeds or bits of food in it.
+- **Where to look:** Roofs, decks, attics, garages, and around trees.
+- **How to stay safe:** Keep children and pets away. Cover sandboxes when no one is using them.
+
+**Text (after the list):**
+
+Sources: [CDC: About raccoon roundworm](https://www.cdc.gov/baylisascaris/about/index.html) and [CDC: Preventing raccoon roundworm](https://www.cdc.gov/baylisascaris/prevention/index.html)
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
 - "CDC: About raccoon roundworm" → External link
+- "CDC: Preventing raccoon roundworm" → External link
 
 ### Accordion title and text — \`supporting_information\` [TYPE] — page not approved
 
@@ -378,15 +396,17 @@ If you clean up raccoon waste outside
 
 **Text:**
 
-1. Put on disposable gloves and rubber boots. In a tight space, wear an N95 mask.
+Clean it up as soon as you can. The eggs can start to cause infection after 2 to 4 weeks.
+
+1. Put on disposable gloves and rubber boots you can scrub. In a tight space, wear an N95 mask.
 2. Spray the waste lightly with water to keep dust down. Do not sweep it dry.
-3. Put the waste in a bag, then in the garbage.
+3. Put the waste in a bag, then in your landfill bin.
 4. Carefully pour boiling water on the surface. Bleach and most cleaners do not kill the eggs.
 5. Wash your hands with soap and warm water. Wash your clothes in hot water.
 
 **Text (after the list):**
 
-For waste inside a building, follow the CDC steps: [CDC: Preventing raccoon roundworm](https://www.cdc.gov/baylisascaris/prevention/index.html)
+For more information, and for waste inside a building, see [CDC: Preventing raccoon roundworm](https://www.cdc.gov/baylisascaris/prevention/index.html)
 
 **Links in this text — recreate each with the Link tool, do not paste them:**
 
