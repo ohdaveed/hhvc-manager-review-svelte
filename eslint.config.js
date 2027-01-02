@@ -42,6 +42,8 @@ export default defineConfig(
 	// holds `start-secrets/`, which is not somewhere a linter should be
 	// reading at all.
 	{ ignores: ['supabase/.temp/**'] },
+	// Third-party code the Impeccable installer writes. It is not ours to fix.
+	{ ignores: ['.claude/skills/impeccable/**'] },
 	js.configs.recommended,
 	ts.configs.recommended,
 	svelte.configs.recommended,
