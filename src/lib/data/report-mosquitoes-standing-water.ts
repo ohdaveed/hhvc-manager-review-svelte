@@ -66,8 +66,8 @@ export const mosquitoReport = {
 					title: 'Keep your service request number',
 					karl: 'what_to_do -> Section. Section title: "Keep your service request number". Section specifics holds the text, callout and button below as separate blocks.',
 					text: [
-						'Use it to check on your report with 311. If we find a violation, we send a notice to the people responsible for fixing it. The notice says what to fix and by when.',
-						'[What happens after you report a housing or pest problem](afterReport)'
+						'Use it to [track your report online](https://www.sf.gov/track-your-311-cases), or call 311.',
+						'If we find a violation, we send a notice to the people who must fix it. The notice says what to fix and by when. [What happens after you report a housing or pest problem](afterReport)'
 					]
 				}
 			]
