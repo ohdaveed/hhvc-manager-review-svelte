@@ -135,7 +135,7 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
 		id: 'bed-bug-treatment-deadline',
 		question:
 			'Must an owner or manager start professional bed bug treatment within a set time after bed bugs are confirmed, and if so, how long?',
-		note: 'The drafts say 2 working days (writing audit row 132); the Nov 24 decisions record lists it under To confirm.',
+		note: "The drafts say 2 working days (writing audit row 132); the Nov 24 decisions record lists it under To confirm. Checked 2027-01-01: Owner 3.1 of the bed bug Director's Rules on SF.gov (2012, api.sf.gov/documents/23123) says to hire a company for treatment within 2 working days of a report confirming bed bugs. Still needed: HHVC to confirm the 2012 rules are current.",
 		fields: []
 	},
 	{
@@ -299,7 +299,7 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
 		id: 'bed-bug-inspection-deadline',
 		question:
 			'Must an owner have a licensed pest control company inspect the unit and the units next to it within a set time after a bed bug report, and if so, how long?',
-		note: "The bed bug education page says 2 working days, from Director's Rules Owner 2.4-2.6. Distinct from bed-bug-treatment-deadline, which is about starting treatment. Confirm against the v4 Director's Rules draft.",
+		note: "The bed bug education page says 2 working days, from Director's Rules Owner 2.4-2.6. Distinct from bed-bug-treatment-deadline, which is about starting treatment. Checked 2027-01-01: Owner 2.4 of the bed bug Director's Rules on SF.gov (2012, api.sf.gov/documents/23123) says 2 working days to hire a company to inspect. Confirm against the v4 Director's Rules draft.",
 		fields: []
 	},
 	{

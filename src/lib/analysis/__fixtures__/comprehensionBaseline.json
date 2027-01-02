@@ -20,7 +20,6 @@
 		"sf.gov/topics--healthy-housing-conditions": ["paragraph-length"],
 		"sf.gov/article-11-compliance-for-property-owners": ["paragraph-length"],
 		"sf.gov/environmental-health-office": ["paragraph-length"],
-		"sf.gov/guides-in-other-languages": ["descriptive-links"],
-		"sf.gov/bed-bugs-prevent-find-and-prepare-for-treatment": ["paragraph-length"]
+		"sf.gov/guides-in-other-languages": ["descriptive-links"]
 	}
 }
