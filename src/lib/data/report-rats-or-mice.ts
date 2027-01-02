@@ -13,12 +13,12 @@ export const rodentsReport = {
 	},
 	reading: 'Grade 6',
 	editorNote:
-		'COPIED FROM KARL 2026-12-29. The copy on this page is the unpublished Karl draft, page 102818, revision 1080254 (api.sf.gov/admin/pages/102818/edit/, address there: report-rats-or-mice). The slug here is unchanged so saved decisions and edits stay attached. NOTES FROM BEFORE THE COPY, which may describe wording no longer here: Report regroup (Decided, Nov 24, 2026), built 2026-11-25. Replaces "Report rats, mice, and other four-legged problems" in place, so its review status, notes and edits carry over: this page is one of the 9 condition pages. Scope is the Decided one: rats and mice, their droppings and burrows, and the mites that come with them. Live raccoons are named only in a one-line scope note in What to know (we inspect for rats and mice, not live wildlife). Raccoon droppings belong to the animal waste page, which is not built yet. Bats are left out on purpose (owner, Nov 25, 2026): the old page covered them, but bat reports are rare. Shared report text (reporting anonymously, the landlord notice, reporting for someone else, language help) now lives on What happens after you report and Tenant rights, per the Decided shared-content rule. The "While you wait" section is the Supporting information block requested by the manager. Restructured 2026-11-26 from a reading-flow review: What to know now leads with If you rent and holds who can report and when to report now (Karl allows 2 Things to know items), the standalone Health Code section folded into that item, and While you wait is collapsed and cut to immediate tips. 2026-12-13 (consistency audit): the landlord-notice and report-for-someone-else lines left What to know, matching the other 8 report pages (Tenant rights and What happens after you report carry them), the Health Code line moved to Start your report, and the response time moved out of While you wait into What to know.',
+		'EDITED HERE 2027-01-01, AI-assisted; not yet in Karl. Health advice checked against CDC pages on rat-bite fever, hantavirus, and cleaning up after rodents. Added then: the owner duty, the mites that come with rats (Nov 24, 2026 scope), and the 8-week window for hantavirus. TO CONFIRM: the 72-hour wait, because the 2026 owner guidelines (api.sf.gov/documents/52936, item 3) say 48 hours. COPIED FROM KARL 2026-12-29. The copy on this page is the unpublished Karl draft, page 102818, revision 1080254 (api.sf.gov/admin/pages/102818/edit/, address there: report-rats-or-mice). The slug here is unchanged so saved decisions and edits stay attached. NOTES FROM BEFORE THE COPY, which may describe wording no longer here: Report regroup (Decided, Nov 24, 2026), built 2026-11-25. Replaces "Report rats, mice, and other four-legged problems" in place, so its review status, notes and edits carry over: this page is one of the 9 condition pages. Scope is the Decided one: rats and mice, their droppings and burrows, and the mites that come with them. Live raccoons are named only in a one-line scope note in What to know (we inspect for rats and mice, not live wildlife). Raccoon droppings belong to the animal waste page, which is not built yet. Bats are left out on purpose (owner, Nov 25, 2026): the old page covered them, but bat reports are rare. Shared report text (reporting anonymously, the landlord notice, reporting for someone else, language help) now lives on What happens after you report and Tenant rights, per the Decided shared-content rule. The "While you wait" section is the Supporting information block requested by the manager. Restructured 2026-11-26 from a reading-flow review: What to know now leads with If you rent and holds who can report and when to report now (Karl allows 2 Things to know items), the standalone Health Code section folded into that item, and While you wait is collapsed and cut to immediate tips. 2026-12-13 (consistency audit): the landlord-notice and report-for-someone-else lines left What to know, matching the other 8 report pages (Tenant rights and What happens after you report carry them), the Health Code line moved to Start your report, and the response time moved out of While you wait into What to know.',
 	whatToKnow: {
 		thingsToKnow: [
 			{
 				label: 'What we inspect',
-				text: 'Rats, mice, and signs of them, like droppings, holes, and gnaw marks. We do not handle live wildlife, like raccoons.'
+				text: 'Rats, mice, and signs of them, like droppings, holes, and gnaw marks. We also check for the biting mites that can come with them. We do not handle live wildlife, like raccoons.'
 			},
 			{
 				label: 'Your privacy',
@@ -45,7 +45,7 @@ export const rodentsReport = {
 						'**If you rent:** Whether you told the owner or manager, and when.'
 					],
 					callout: {
-						text: '**If you rent,** tell your landlord in writing first when you can. Give them 72 hours to respond. This is not a legal requirement.\nReport right away if:\n- Someone was bitten\n- Rats or mice are near a baby or a person with a serious health condition'
+						text: '**If you rent,** the property owner must keep the building free of rats and mice. Tell your landlord in writing first when you can. Give them 72 hours to respond. This is not a legal requirement.\nReport right away if:\n- Someone was bitten\n- Rats or mice are near a baby or a person with a serious health condition'
 					}
 				},
 				{
@@ -79,11 +79,13 @@ export const rodentsReport = {
 			component: 'supporting',
 			bullets: [
 				'Wash bites and scratches with soap and water.',
-				'Get medical care right away if you get a fever, rash, or joint pain in the next 3 weeks. Say you were near rats or mice.',
-				'If you have a fever and trouble breathing, get medical care right away. In an emergency, call 911.'
+				'For the next 3 weeks, get medical care right away if you get a fever, rash, or joint pain.',
+				'For 8 weeks after you were near rats or mice, or their droppings, get medical care right away if you get a fever, muscle aches, or a cough.',
+				'If you have trouble breathing, call 911.'
 			],
 			after: [
-				'Source: [CDC: About rat-bite fever](https://www.cdc.gov/rat-bite-fever/about/index.html) and [CDC: About hantavirus](https://www.cdc.gov/hantavirus/about/index.html)'
+				'Tell the doctor you were near rats or mice. The signs can look like the flu.',
+				'Sources: [CDC: About rat-bite fever](https://www.cdc.gov/rat-bite-fever/about/index.html) and [CDC: About hantavirus](https://www.cdc.gov/hantavirus/about/index.html)'
 			]
 		},
 		{
@@ -94,13 +96,14 @@ export const rodentsReport = {
 			bullets: [
 				'Open doors and windows. Leave the area for 30 minutes.',
 				'Put on rubber or plastic gloves.',
-				'Spray the droppings with disinfectant until they are very wet. Wait 5 minutes, or as long as the label says.',
+				'Spray the droppings and urine with disinfectant until they are very wet. Wait 5 minutes, or as long as the label says.',
 				'Wipe them up with paper towels. Put the towels in a covered garbage can.',
-				'Clean the area with disinfectant. Wash your hands.'
+				'Clean the area with disinfectant. Wash your gloves before you take them off. Then wash your hands with soap and warm water.'
 			],
 			ordered: true,
 			after: [
-				'Do not sweep or vacuum droppings. If you are pregnant or have a weak immune system, ask someone else to clean.'
+				'Do not sweep or vacuum droppings. That puts germs into the air you breathe. If you are pregnant or have a weak immune system, ask someone else to clean.',
+				'For a dead rat or mouse, follow the steps in [Keep rats and mice out of your home](rodentsPrevention). Source: [CDC: How to clean up after rodents](https://www.cdc.gov/healthy-pets/rodent-control/clean-up.html)'
 			]
 		},
 		{
