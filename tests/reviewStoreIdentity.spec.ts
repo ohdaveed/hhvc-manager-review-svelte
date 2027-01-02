@@ -171,6 +171,33 @@ describe('every writer replaces the store value', () => {
 		expect(get(pagesStore)[0].manager_notes).toBe('Newer');
 	});
 
+	it('sends one note save at a time, so an older one cannot land last', async () => {
+		const first = Promise.withResolvers<{ error: unknown }>();
+		db.updatePage.mockReturnValueOnce(first.promise);
+		const older = updatePageNotes('live-1', 'Older');
+		const newer = updatePageNotes('live-1', 'Newer');
+		expect(get(pagesStore)[0].manager_notes).toBe('Newer');
+		await new Promise((r) => setTimeout(r));
+		expect(db.updatePage).toHaveBeenCalledTimes(1);
+
+		first.resolve({ error: null });
+		expect(await older).toBe(true);
+		expect(await newer).toBe(true);
+		expect(db.updatePage).toHaveBeenCalledTimes(2);
+		expect(get(pagesStore)[0].manager_notes).toBe('Newer');
+	});
+
+	it('goes back to the last saved note when two overlapping saves both fail', async () => {
+		await updatePageNotes('live-1', 'Saved note');
+		db.updatePage.mockResolvedValue({ error: { message: 'refused' } });
+		const results = await Promise.all([
+			updatePageNotes('live-1', 'First try'),
+			updatePageNotes('live-1', 'Second try')
+		]);
+		expect(results).toEqual([false, false]);
+		expect(get(pagesStore)[0].manager_notes).toBe('Saved note');
+	});
+
 	it('a realtime page update and a realtime page insert', async () => {
 		await replaces(pagesStore, () =>
 			realtime('pages', 'UPDATE')({ new: { id: 'live-1', status: 'revise' } })

@@ -9,6 +9,7 @@ Loads when working under `src/lib/review/`. The two state systems these modules 
 | `review`        | The review squared with the corpus: `rows`, `unreviewed`, `total`, `decided`, `counts`, `order`, `resume`, `nextUndecided`.                                              |
 | `fieldCopy`     | Reading a field: the copy as recorded, edit statuses, the review record, `syncStatus`.                                                                                   |
 | `unsavedChange` | Writing a field: type, accept, reject, undo, cancel, save, ask the assistant.                                                                                            |
+| `unsavedNotes`  | Saving a page's note, and keeping the text of one that failed until it saves. `updatePageNotes` has one caller, this module.                                             |
 | `queueSteps`    | Previous / next: the queue's order HELD while its membership is unchanged, `around(id)` for the toolbar, `blueprintPages` and `aroundInBlueprint(id)` for Build in Karl. |
 | `reviewLoad`    | Loading the review for one mounted page and letting go of it: `ReviewLoad`, one per mount, `state` of `loading`, `ready`, `failed` or `retrying`.                        |
 | `buildDeepLink` | The `?view=build` (plus `?view=walkthrough` alias) handshake as a state machine: `BuildDeepLink`, one per mounted review layout.                                         |

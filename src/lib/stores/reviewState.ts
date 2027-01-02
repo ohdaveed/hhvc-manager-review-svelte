@@ -459,31 +459,57 @@ export async function updatePageStatus(
 }
 
 /**
+ * Note saves in flight, by page id. Each waits for the one before it, so an
+ * older note cannot reach the database last. `saved` is the last note the
+ * database accepted, which is what a failed save goes back to.
+ */
+type NoteQueue = { pending: number; tail?: Promise<unknown>; saved: string | null | undefined };
+const noteSaves = new Map<string, NoteQueue>();
+
+/**
  * Saves page decision notes optimistically
  */
-export async function updatePageNotes(pageId: string, notes: string): Promise<boolean> {
-	const previousNotes = get(pagesStore).find((p) => p.id === pageId)?.manager_notes;
+export function updatePageNotes(pageId: string, notes: string): Promise<boolean> {
+	const queue: NoteQueue = noteSaves.get(pageId) ?? {
+		pending: 0,
+		saved: get(pagesStore).find((p) => p.id === pageId)?.manager_notes
+	};
+	queue.pending++;
+	noteSaves.set(pageId, queue);
 	pagesStore.update((pages) =>
 		pages.map((p) => (p.id === pageId ? { ...p, manager_notes: notes } : p))
 	);
 
-	const { error } = await supabase.from('pages').update({ manager_notes: notes }).eq('id', pageId);
-
-	if (error) {
-		console.error('Failed to update notes:', error);
-		if (previousNotes !== undefined) {
-			pagesStore.update((pages) =>
-				pages.map((p) =>
-					p.id === pageId && p.manager_notes === notes ? { ...p, manager_notes: previousNotes } : p
-				)
-			);
+	const send = async () => {
+		try {
+			const { error } = await supabase
+				.from('pages')
+				.update({ manager_notes: notes })
+				.eq('id', pageId);
+			if (!error) {
+				queue.saved = notes;
+				return true;
+			}
+			console.error('Failed to update notes:', error);
+			const { saved } = queue;
+			if (saved !== undefined) {
+				pagesStore.update((pages) =>
+					pages.map((p) =>
+						p.id === pageId && p.manager_notes === notes ? { ...p, manager_notes: saved } : p
+					)
+				);
+			}
+			// Reported so the caller can tell the reviewer. Rolling the store back on
+			// its own is invisible while the same page is open: the textarea keeps
+			// showing text that was never saved.
+			return false;
+		} finally {
+			if (--queue.pending === 0) noteSaves.delete(pageId);
 		}
-		// Reported so the caller can tell the reviewer. Rolling the store back on
-		// its own is invisible while the same page is open: the textarea keeps
-		// showing text that was never saved.
-		return false;
-	}
-	return true;
+	};
+	const save = queue.tail ? queue.tail.then(send) : send();
+	queue.tail = save.catch(() => {});
+	return save;
 }
 
 /**
