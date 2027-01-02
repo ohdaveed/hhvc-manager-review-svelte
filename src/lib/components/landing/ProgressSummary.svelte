@@ -94,7 +94,7 @@
 				aria-label="Show pages by decision"
 			>
 				{#each legend as entry (entry.status)}
-					{@const label = STATUS_LABELS[entry.status].label}
+					{const label = $derived(STATUS_LABELS[entry.status].label)}
 					<li>
 						<button
 							type="button"

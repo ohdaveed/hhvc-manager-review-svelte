@@ -38,7 +38,7 @@
 <!-- Caller-supplied external SF.gov hrefs (or `#` specimen placeholders); re-scope if internal routes are added. -->
 <!-- eslint-disable svelte/no-navigation-without-resolve -->
 
-<header class="ds-header {className}" class:has-image={!!image}>
+<header class={['ds-header', className, { 'has-image': !!image }]}>
 	{#if image}
 		<img
 			src={image}

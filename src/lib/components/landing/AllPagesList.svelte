@@ -256,7 +256,7 @@
 				<p class="px-4 pt-1 pb-2 text-[0.8125rem] font-semibold text-slate-700">Themes</p>
 				<ul>
 					{#each themes as theme (theme.id)}
-						{@const progress = decidedIn(theme.paths)}
+						{const progress = $derived(decidedIn(theme.paths))}
 						<li>
 							<button
 								type="button"
@@ -330,7 +330,7 @@
 
 		{#each visibleState.visible as section (section.id)}
 			{#if section.heading}
-				{@const progress = decidedIn(section.paths)}
+				{const progress = $derived(decidedIn(section.paths))}
 				<!-- Native `<details>`, the same mechanism as the review guide, so the
 			     page has one disclosure pattern rather than two keyboard behaviours. -->
 				<details

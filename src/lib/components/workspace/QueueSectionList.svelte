@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { fromAction } from 'svelte/attachments';
 	import { draggable, droppable, type DragDropState } from '@thisux/sveltednd';
 	import GripVertical from '@lucide/svelte/icons/grip-vertical';
 	import DraftBadge from './DraftBadge.svelte';
@@ -39,7 +40,7 @@
 		/>
 		<ul
 			class="min-h-6 space-y-0.5 rounded-[3px]"
-			use:droppable={{
+			{@attach fromAction(droppable<DragItem>, () => ({
 				container: `section:${section.id}`,
 				containerGroup: DRAG_GROUP,
 				disabled: filtering,
@@ -47,7 +48,7 @@
 					dragOverClass: 'bg-sfds-blue-l1/40 outline-1 outline-dashed outline-sfds-action/60'
 				},
 				callbacks: { onDrop }
-			}}
+			}))}
 		>
 			{#if section.rows.length === 0}
 				<li
@@ -59,7 +60,7 @@
 			{#each section.rows as row (row.path)}
 				<li
 					class="group flex items-center gap-0.5 rounded-[3px]"
-					use:draggable={{
+					{@attach fromAction(draggable, () => ({
 						container: `row:${section.id}:${row.path}`,
 						containerGroup: DRAG_GROUP,
 						dragData: { path: row.path },
@@ -67,14 +68,14 @@
 						disabled: filtering,
 						keyboard: !filtering,
 						attributes: { draggingClass: 'opacity-45 bg-sfds-blue-l1/50' }
-					}}
-					use:droppable={{
+					}))}
+					{@attach fromAction(droppable<DragItem>, () => ({
 						container: `row:${section.id}:${row.path}`,
 						containerGroup: DRAG_GROUP,
 						disabled: filtering,
 						attributes: { dragOverClass: 'bg-sfds-blue-l1/30' },
 						callbacks: { onDrop }
-					}}
+					}))}
 				>
 					{#if !filtering}
 						<span

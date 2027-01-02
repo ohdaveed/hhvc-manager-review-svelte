@@ -40,11 +40,11 @@
      line under it, and a tinted pill for a decision. -->
 <ul>
 	{#each paths as path (path)}
-		{@const s = statusOf(path)}
-		{@const m = metaFor(path)}
-		{@const type = typeOf(path)}
-		{@const noted = hasNotes(path)}
-		{@const title = titleFor(path)}
+		{const s = $derived(statusOf(path))}
+		{const m = $derived(metaFor(path))}
+		{const type = $derived(typeOf(path))}
+		{const noted = $derived(hasNotes(path))}
+		{const title = $derived(titleFor(path))}
 		<!-- The stretched link: ONE anchor whose `::after` covers the row, so
 		     the hit area is the row and not the words, and a list of 39 pages
 		     is 39 tab stops. Only the Karl walkthrough link sits above it

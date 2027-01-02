@@ -88,11 +88,11 @@
 				/>
 			{/each}
 		{/if}
-		<div class="link-grid-list cols-{columns}" class:headed={heading}>
+		<div class={[`link-grid-list cols-${columns}`, { headed: heading }]}>
 			{#each items as item, i (i)}
 				<div class="link-grid-cell">
 					{#if inheritedOf(item)}
-						{@const linked = linkedPageCopy(item.target)}
+						{const linked = $derived(linkedPageCopy(item.target))}
 						<!-- Present: the title is the link live draws (`MockupLink`), and
 						     the provenance note goes -- it is review chrome, not page copy. -->
 						<div class="link-grid-title">

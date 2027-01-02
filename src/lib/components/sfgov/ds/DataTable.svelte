@@ -85,7 +85,7 @@
 <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 <div role="region" aria-label={caption} tabindex="0" class="ds-table-wrap {className}">
 	<table class="ds-table">
-		<caption class="ds-caption" class:sr-only={captionHidden}>{caption}</caption>
+		<caption class={['ds-caption', { 'sr-only': captionHidden }]}>{caption}</caption>
 
 		{#if layout === 'column'}
 			<thead>

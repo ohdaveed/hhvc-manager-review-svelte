@@ -107,7 +107,7 @@
      which also puts both anchors out of reach of the next-line form. -->
 <!-- eslint-disable svelte/no-navigation-without-resolve -->
 <!-- prettier-ignore -->
-{#each parts as part, i (i)}{#if part.kind === 'text'}{#if part.text.includes('\n')}<span class="md-lines">{part.text}</span>{:else}{part.text}{/if}{:else if part.kind === 'strong'}<strong>{part.text}</strong>{:else if part.kind === 'anchor'}{#if part.external}<!-- eslint-disable-next-line svelte/no-navigation-without-resolve --><a href={part.href} title={part.title} target="_blank" rel="noopener noreferrer">{part.text}</a>{:else}<a href={part.href} title={part.title}>{part.text}</a>{/if}{:else}<span class="md-link" class:md-link-unset={part.unset} title={part.title}>{part.text}</span>{/if}{/each}
+{#each parts as part, i (i)}{#if part.kind === 'text'}{#if part.text.includes('\n')}<span class="md-lines">{part.text}</span>{:else}{part.text}{/if}{:else if part.kind === 'strong'}<strong>{part.text}</strong>{:else if part.kind === 'anchor'}{#if part.external}<!-- eslint-disable-next-line svelte/no-navigation-without-resolve --><a href={part.href} title={part.title} target="_blank" rel="noopener noreferrer">{part.text}</a>{:else}<a href={part.href} title={part.title}>{part.text}</a>{/if}{:else}<span class={['md-link', { 'md-link-unset': part.unset }]} title={part.title}>{part.text}</span>{/if}{/each}
 
 <style>
 	/* A callout or a Things to know item is one string; Karl breaks it into lines. */

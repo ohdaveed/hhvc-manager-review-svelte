@@ -80,7 +80,7 @@
 	const hasAffix = $derived(Boolean(prefix) || Boolean(suffix));
 </script>
 
-<div class="ds-field flex flex-col gap-2 {className}" class:is-disabled={disabled}>
+<div class={['ds-field flex flex-col gap-2', className, { 'is-disabled': disabled }]}>
 	<label for={uid} class="ds-label text-base leading-6 font-bold">
 		{label}{#if required}<span class="ds-req" aria-hidden="true"> *</span>{/if}
 	</label>
@@ -90,10 +90,10 @@
 	{/if}
 
 	<div
-		class="ds-control flex items-center gap-3"
-		class:is-error={!!error}
-		class:is-mobile={mobile}
-		class:has-affix={hasAffix}
+		class={[
+			'ds-control flex items-center gap-3',
+			{ 'is-error': !!error, 'is-mobile': mobile, 'has-affix': hasAffix }
+		]}
 	>
 		{#if prefix}
 			<span class="ds-affix ds-affix-start flex items-center self-stretch">{@render prefix()}</span>

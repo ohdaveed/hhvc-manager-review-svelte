@@ -136,7 +136,7 @@
 														{/if}
 													</span>
 													{#if offender.fieldId}
-														{@const fieldId = offender.fieldId}
+														{const fieldId = $derived(offender.fieldId)}
 														<Button
 															variant="outline"
 															size="sm"

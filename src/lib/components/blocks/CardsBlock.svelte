@@ -55,7 +55,7 @@
 	{#each cards as card, i (i)}
 		<li class="cards-block-item">
 			{#if inheritedOf(card)}
-				{@const linked = linkedPageCopy(card.target)}
+				{const linked = $derived(linkedPageCopy(card.target))}
 				<!-- Present: the title is the link live draws (`MockupLink`), and the
 				     provenance note goes -- it is review chrome, not page copy. -->
 				<h3 class="cards-block-title">

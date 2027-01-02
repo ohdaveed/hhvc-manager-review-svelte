@@ -42,9 +42,11 @@
 	data-variant={variant}
 	data-demo-state={demoState}
 	data-on-dark={onDark ? 'true' : undefined}
-	class="ds-btn inline-flex flex-none items-center justify-center gap-2 rounded-[4px] border
-	       text-sm leading-5 font-medium whitespace-nowrap {className}"
-	class:icon-only={iconOnly}
+	class={[
+		'ds-btn inline-flex flex-none items-center justify-center gap-2 rounded-[4px] border text-sm leading-5 font-medium whitespace-nowrap',
+		className,
+		{ 'icon-only': iconOnly }
+	]}
 >
 	{@render children()}
 </button>
