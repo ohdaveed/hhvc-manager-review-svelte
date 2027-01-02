@@ -12,7 +12,7 @@ export const otherPestsReport = {
 	},
 	reading: 'Grade 6',
 	editorNote:
-		'COPIED FROM KARL 2026-12-29. The copy on this page is the unpublished Karl draft, page 112678, revision 1080337 (api.sf.gov/admin/pages/112678/edit/, address there: report-flies-fleas-mites-wasps-or-black-widow-spiders). The slug here is unchanged so saved decisions and edits stay attached.',
+		'COPIED FROM KARL 2026-12-29. The copy on this page is the unpublished Karl draft, page 112678, revision 1080337 (api.sf.gov/admin/pages/112678/edit/, address there: report-flies-fleas-mites-wasps-or-black-widow-spiders). The slug here is unchanged so saved decisions and edits stay attached. CHECKED 2027-01-01 against University of California, MedlinePlus, CDC and California Department of Public Health pages. Added then: what to do after a wasp sting, and the drain fly and fruit fly tips decided on Nov 24, 2026. TO CONFIRM: what HHVC does after it confirms a wasp nest on private property.',
 	whatToKnow: {
 		thingsToKnow: [
 			{
@@ -93,7 +93,29 @@ export const otherPestsReport = {
 			kind: 'body',
 			component: 'supporting',
 			paragraphs: [
-				'We confirm the nest. If it is on public property, we send it to Public Works. If it is on private property, the property owner is responsible for dealing with it.'
+				'We confirm the nest. If it is on public property, we send it to Public Works. If it is on private property, the property owner is responsible for dealing with it.',
+				'Do not spray or move a nest yourself. It is safest to hire a licensed pest control company. If wasps start to sting, leave the area quickly.'
+			],
+			after: [
+				'Source: [University of California: Yellowjackets and other social wasps](https://ipm.ucanr.edu/home-and-landscape/yellowjackets-and-other-social-wasps/)'
+			]
+		},
+		{
+			heading: 'If a wasp stings you',
+			karl: 'Maps to supporting_information (Accordions), one Accordion item: Title = this heading, Text = the copy below.',
+			kind: 'body',
+			component: 'supporting',
+			paragraphs: [
+				'**Call 911 right away** if you have trouble breathing, feel dizzy, or pass out, or if your lips, tongue, or throat swell. These are signs of a serious allergic reaction.',
+				'If you have epinephrine for a sting allergy, use it right away. Do not wait to see if you feel better.'
+			],
+			bullets: [
+				'Get medical care right away for a sting on the neck or in the mouth. Swelling there can block your breathing.',
+				'If you have many stings, talk to a doctor, even if you feel fine.',
+				'For other stings, wash the area with soap and water. A cold pack can help with pain.'
+			],
+			after: [
+				'Sources: [University of California: Bee and wasp stings](https://ipm.ucanr.edu/home-and-landscape/bee-and-wasp-stings/), [MedlinePlus: Wasp sting](https://medlineplus.gov/ency/article/002857.htm), and [MedlinePlus: Anaphylaxis](https://medlineplus.gov/anaphylaxis.html)'
 			]
 		},
 		{
@@ -107,7 +129,20 @@ export const otherPestsReport = {
 				'For advice, call Poison Control at 1-800-222-1222.'
 			],
 			after: [
-				'Source: [University of California: Widow spiders](https://ipm.ucanr.edu/home-and-landscape/widow-spiders-and-their-relatives/)'
+				'Sources: [University of California: Widow spiders](https://ipm.ucanr.edu/home-and-landscape/widow-spiders-and-their-relatives/) and [MedlinePlus: Black widow spider](https://medlineplus.gov/ency/article/002858.htm)'
+			]
+		},
+		{
+			heading: 'If you have small flies inside',
+			karl: 'Maps to supporting_information (Accordions), one Accordion item: Title = this heading, Text = the copy below.',
+			kind: 'body',
+			component: 'supporting',
+			bullets: [
+				'**Drain flies:** Small, dark flies that rest on walls near a drain. Scrub the slime out of the drain with a stiff brush. Boiling water and bleach do not solve the problem.',
+				'**Fruit flies:** They lay eggs in old, rotting fruit. Throw the fruit out, and wash the area with soapy water.'
+			],
+			after: [
+				'Sources: [University of California: Drain flies](https://ipm.ucanr.edu/home-and-landscape/moth-or-drain-flies/) and [University of California: Nuisance flies in the home](https://ucanr.edu/blog/pests-urban-landscape/article/nuisance-flies-home)'
 			]
 		},
 		{
@@ -120,7 +155,7 @@ export const otherPestsReport = {
 			],
 			bullets: [
 				'**Where ticks live:** Grass, brush, fallen leaves, and wooded areas.',
-				'**After you hike:** Check your skin, hair, and clothes.',
+				'**After you hike:** Check your skin, hair, and clothes. Take a shower within 2 hours if you can.',
 				'**If you have a dog:** Check your dog every day. Feel for small bumps around the ears, under the collar, and between the toes. Ask your vet how to prevent ticks.'
 			]
 		},
@@ -129,10 +164,12 @@ export const otherPestsReport = {
 			karl: 'Maps to supporting_information (Accordions), one Accordion item: Title = this heading, Text = the copy below. Karl holds this as a subheading inside the block above, not as a block of its own.',
 			kind: 'body',
 			component: 'supporting',
+			paragraphs: ['Take it out right away. Do not wait to see a doctor.'],
 			bullets: [
-				'Hold the tick with tweezers, as close to the skin as you can.',
-				'Pull it straight out. Do not twist.',
-				'Wash the bite and your hands.'
+				'Hold the tick with tweezers, as close to the skin as you can. If you have no tweezers, use your fingers, but do not squeeze the tick.',
+				'Pull it straight out, slowly and steadily. Do not twist.',
+				'Flush the tick down the toilet, or wrap it tightly in tape and throw it out. Do not crush it with your fingers.',
+				'Wash the bite and your hands with soap and water.'
 			],
 			ordered: true,
 			after: [
@@ -146,7 +183,7 @@ export const otherPestsReport = {
 			kind: 'body',
 			component: 'supporting',
 			bullets: [
-				'[California Department of Public Health: Prevent tick bites](https://www.cdph.ca.gov/Programs/CID/DCDC/Pages/TickBorneDiseasePrevention.aspx)',
+				'[California Department of Public Health: Prevent tick bites](https://www.cdph.ca.gov/cid/dcdc/tickbornediseaseprevention/)',
 				'[CDC: What to do after a tick bite](https://www.cdc.gov/ticks/after-a-tick-bite/)',
 				'[CDC: Preventing ticks on pets](https://www.cdc.gov/ticks/prevention/preventing-ticks-on-pets.html)'
 			]
@@ -186,7 +223,7 @@ export const otherPestsReport = {
 			url: 'https://www.sf.gov/departments--311-customer-service-center'
 		}
 	],
-	seoTitle: 'Report flies, fleas, mites, wasps, or black widow spiders | SF.gov',
+	seoTitle: 'Report flies, fleas, wasps, and other pests | SF.gov',
 	metaDescription:
 		'Report flies, fleas, mites, wasps, or black widow spiders in San Francisco, and learn what to do about ticks.'
 };
