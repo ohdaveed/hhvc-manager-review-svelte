@@ -191,19 +191,20 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
 	{
 		id: 'standard-correction-window',
 		question: 'Is there a standard correction window for violations, and how long is it?',
-		note: 'Mockup says 30 days. The only tier-1 "30 days" is the fee late-payment period.',
+		note: 'Mockup says up to 30 days. Checked 2027-01-01: Health Code Sec. 596(e)(1) says the notice sets the deadline, which cannot be more than 30 days unless the Director extends it. Still needed: whether HHVC uses a standard window within that limit.',
 		fields: []
 	},
 	{
 		id: 'sewage-correction-window',
 		question: 'Is there a shorter correction window for sewage backups, and how long is it?',
-		note: 'Mockup says 48 to 72 hours; no tier-1 source mentions sewage backups.',
+		note: 'Mockup says 48 hours after the notice is issued. Checked 2027-01-01: Health Code Sec. 596 sets no separate sewage deadline, and no other public source was found.',
 		fields: []
 	},
 	{
 		id: 'enforcement-chain',
 		question:
 			"Can persistent violations lead to citations, civil liability, or a Director's Hearing that recovers attorneys' fees and abatement costs?",
+		note: "Checked 2027-01-01: Health Code Sec. 596(f) to (i) covers the hearing and abatement costs, Sec. 596.5 citations, Sec. 600 civil penalties, and Sec. 610 attorneys' fees. Still needed: which of these HHVC uses in practice.",
 		fields: []
 	},
 	{
