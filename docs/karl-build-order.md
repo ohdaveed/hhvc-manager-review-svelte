@@ -40,13 +40,13 @@ The Agency page comes first because every other page picks it as Primary agency,
 | Report pigeon droppings, nesting, or feeding | Transaction | `sf.gov/report-pigeon-droppings-nesting-or-feeding` | Page title, Primary agency, Slug | 5 | 5 |
 | Report rats or mice | Transaction | `sf.gov/report-rats-or-mice` | Page title, Primary agency, Slug | 11 | 5 |
 | Report a sewage leak or backup | Transaction | `sf.gov/report-sewage-leak-or-backup` | Page title, Primary agency, Slug | 5 | 5 |
+| What happens after you report a housing or pest problem | Information | `sf.gov/what-happens-after-you-report-housing-pest-problem` | Page title, Primary agency, Slug | 19 | 4 |
 | Fees and penalties for property owners | Information | `sf.gov/article-11-compliance-for-property-owners` | Page title, Primary agency, Slug | 6 | 4 |
 | Free pest prevention workshop for residents | Campaign | `sf.gov/integrated-pest-management-education` | Title, Primary agency, Slug | 3 | 4 |
 | Prevent pests in your building: a guide for owners and managers | Information | `sf.gov/integrated-pest-management-for-property-owners-and-managers` | Page title, Primary agency, Slug | 6 | 4 |
 | Pay a Healthy Housing invoice | Transaction | `sf.gov/pay-healthy-housing-citation` | Page title, Primary agency, Slug | 0 | 4 |
 | Reduce moisture and mold in your home | Information | `sf.gov/reduce-moisture-and-mold-in-your-home` | Page title, Primary agency, Slug | 3 | 4 |
 | Tenants: what to do after a Notice of Violation | Information | `sf.gov/tenant-steps-after-notice-of-violation` | Page title, Primary agency, Slug | 4 | 4 |
-| What happens after you report a housing or pest problem | Information | `sf.gov/what-happens-after-you-report-housing-pest-problem` | Page title, Primary agency, Slug | 19 | 3 |
 | Question a Notice of Violation | Transaction | `sf.gov/question-notice-of-violation` | Page title, Primary agency, Slug | 1 | 3 |
 | Bed bugs: prevent them, find them, and get ready for treatment | Information | `sf.gov/bed-bugs-prevent-find-and-prepare-for-treatment` | Page title, Primary agency, Slug | 6 | 3 |
 | Find hotel and shelter inspection records | Transaction | `sf.gov/find-residential-hotel-and-shelter-records` | Page title, Primary agency, Slug | 3 | 3 |
@@ -58,7 +58,7 @@ The Agency page comes first because every other page picks it as Primary agency,
 | Free mosquito education workshop for youth | Campaign | `sf.gov/mosquito-education-workshop` | Title, Primary agency, Slug | 3 | 2 |
 | Tenant rights when reporting housing conditions | Information | `sf.gov/tenant-rights-and-reporting-housing-conditions` | Page title, Primary agency, Slug | 15 | 2 |
 | About Healthy Housing and Vector Control | About us | `sf.gov/departments--healthy-housing-and-vector-control--about` | Title, Primary agency, Slug | 0 | 1 |
-| Find complaints and inspection records | Transaction | `sf.gov/find-complaints-and-inspection-records` | Page title, Primary agency, Slug | 6 | 1 |
+| Find complaints and inspection records | Transaction | `sf.gov/find-complaints-and-inspection-records` | Page title, Primary agency, Slug | 7 | 1 |
 | Find your Healthy Housing inspector by neighborhood | Transaction | `sf.gov/find-healthy-housing-inspector-by-neighborhood` | Page title, Primary agency, Slug | 0 | 1 |
 | Report mold in my home | Transaction | `sf.gov/report-mold-in-my-home` | Page title, Primary agency, Slug | 0 | 1 |
 
