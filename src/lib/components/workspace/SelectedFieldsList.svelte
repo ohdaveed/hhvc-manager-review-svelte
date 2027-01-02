@@ -51,9 +51,9 @@
 
 <ol class="space-y-3 px-5 py-3" aria-label="Selected fields">
 	{#each selected as { fieldId, field }, i (fieldId)}
-		{@const inputId = `${uid}-edit-${i}`}
-		{@const dirty = pageStore.hasUnsavedChange(pageId, fieldId)}
-		{@const error = errorFor(fieldId)}
+		{const inputId = $derived(`${uid}-edit-${i}`)}
+		{const dirty = $derived(pageStore.hasUnsavedChange(pageId, fieldId))}
+		{const error = $derived(errorFor(fieldId))}
 		<li class="text-[0.8125rem]">
 			<label for={inputId} class="flex items-start gap-2">
 				<span

@@ -64,7 +64,7 @@
 		{/if}
 
 		{#each whatToKnow.thingsToKnow ?? [] as entry, i (i)}
-			{@const obj = typeof entry === 'string' ? null : entry}
+			{const obj = $derived(typeof entry === 'string' ? null : entry)}
 			<section>
 				{#if typeof entry === 'string'}
 					<EditTarget

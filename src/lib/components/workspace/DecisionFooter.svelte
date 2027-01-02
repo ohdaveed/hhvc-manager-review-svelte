@@ -400,7 +400,7 @@
 		disabled={!liveRecord || locked}
 	>
 		{#each decisions as decision (decision.value)}
-			{@const Glyph = decision.glyph}
+			{const Glyph = $derived(decision.glyph)}
 			<ToggleGroup.Item
 				value={decision.value}
 				aria-label={decision.label}

@@ -31,7 +31,7 @@
 </script>
 
 {#snippet suggestionCard([fieldId, suggestion]: SuggestionEntry)}
-	{@const badge = pageStore.badgeNumber(fieldId)}
+	{const badge = $derived(pageStore.badgeNumber(fieldId))}
 	<li class="rounded-[4px] border p-3">
 		<div class="flex items-center gap-2">
 			{#if badge > 0}

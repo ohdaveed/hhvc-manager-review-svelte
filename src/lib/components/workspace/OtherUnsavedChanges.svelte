@@ -36,8 +36,9 @@
 	</h3>
 	<ul class="mt-1.5 space-y-2">
 		{#each changes as change (change.fieldId)}
-			{@const name =
-				resolveFields(pageData as never, [change.fieldId])[0]?.field.name ?? change.fieldId}
+			{const name = $derived(
+				resolveFields(pageData as never, [change.fieldId])[0]?.field.name ?? change.fieldId
+			)}
 			<li class="text-xs leading-[1.0625rem] text-sfds-black">
 				<span class="font-semibold">{name}:</span>
 				<span class="line-clamp-2">{change.value}</span>

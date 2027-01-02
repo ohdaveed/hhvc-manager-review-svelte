@@ -88,7 +88,9 @@
 	{/if}
 
 	{#each options as option (option.value)}
-		<label class="ds-row flex items-center gap-3" class:is-disabled={option.disabled || disabled}>
+		<label
+			class={['ds-row flex items-center gap-3', { 'is-disabled': option.disabled || disabled }]}
+		>
 			{#if type === 'radio'}
 				<input
 					type="radio"

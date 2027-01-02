@@ -58,7 +58,7 @@
 	const describedBy = $derived([helpId, errorId].filter(Boolean).join(' ') || undefined);
 </script>
 
-<div class="ds-field flex flex-col gap-2 {className}" class:is-disabled={disabled}>
+<div class={['ds-field flex flex-col gap-2', className, { 'is-disabled': disabled }]}>
 	<label for={uid} class="ds-label text-base leading-6 font-bold">
 		{label}{#if required}<span class="ds-req" aria-hidden="true"> *</span>{/if}
 	</label>
@@ -79,8 +79,7 @@
 		bind:value
 		aria-describedby={describedBy}
 		aria-invalid={error ? 'true' : undefined}
-		class="ds-textarea"
-		class:is-error={!!error}></textarea>
+		class={['ds-textarea', { 'is-error': !!error }]}></textarea>
 
 	{#if error}
 		<ErrorMessage id={errorId}>{error}</ErrorMessage>

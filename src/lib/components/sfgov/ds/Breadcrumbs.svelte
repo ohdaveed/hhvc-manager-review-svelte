@@ -57,7 +57,7 @@
 <!-- eslint-disable svelte/no-navigation-without-resolve -->
 
 {#if compact}
-	<nav aria-label="Breadcrumb" class="ds-crumbs {className}" class:on-dark={onDark}>
+	<nav aria-label="Breadcrumb" class={['ds-crumbs', className, { 'on-dark': onDark }]}>
 		<a href={parent?.href ?? '#'} class="ds-crumb-link inline-flex items-center gap-2">
 			<svg
 				width="14"
@@ -73,7 +73,7 @@
 		</a>
 	</nav>
 {:else}
-	<nav aria-label="Breadcrumb" class="ds-crumbs {className}" class:on-dark={onDark}>
+	<nav aria-label="Breadcrumb" class={['ds-crumbs', className, { 'on-dark': onDark }]}>
 		<ol class="flex flex-wrap items-center gap-3">
 			{#each shown as item, i (item?.href ?? i)}
 				<li class="flex items-center gap-3">

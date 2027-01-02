@@ -61,9 +61,7 @@
 	aria-hidden={decorative ? 'true' : undefined}
 	width={size}
 	height={size}
-	class="ds-icon block flex-none {className}"
-	class:is-invert={invert}
-	class:is-muted={muted}
+	class={['ds-icon block flex-none', className, { 'is-invert': invert, 'is-muted': muted }]}
 	style:width="{size}px"
 	style:height="{size}px"
 />

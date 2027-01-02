@@ -101,9 +101,13 @@
 
 	{#if slot.flag && (slot.flag.severity === 'advisory' || slot.filled || !slot.required || slot.flag.notes.length > 0)}
 		<div
-			class="bp-flag"
-			class:bp-flag-blocking={slot.flag.severity === 'blocking'}
-			class:bp-flag-advisory={slot.flag.severity === 'advisory'}
+			class={[
+				'bp-flag',
+				{
+					'bp-flag-blocking': slot.flag.severity === 'blocking',
+					'bp-flag-advisory': slot.flag.severity === 'advisory'
+				}
+			]}
 		>
 			{#if slot.flag.severity === 'blocking'}
 				{#if slot.filled || !slot.required}

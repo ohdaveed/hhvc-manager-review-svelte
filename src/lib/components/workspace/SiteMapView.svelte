@@ -142,7 +142,7 @@
 											disabled={!link.live}
 											onclick={() => open(link.id)}
 										>
-											<span class="link-title" class:link-dead={!link.live}>{link.title}</span>
+											<span class={['link-title', { 'link-dead': !link.live }]}>{link.title}</span>
 											<span class="link-meta">
 												{link.sectionHeading}
 											</span>

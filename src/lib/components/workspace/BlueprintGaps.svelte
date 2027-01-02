@@ -42,7 +42,7 @@
 </script>
 
 {#snippet place(path: string)}
-	{@const named = placeOf(path)}
+	{const named = $derived(placeOf(path))}
 	{#if named}“{named}”{:else}<code>{path}</code>{/if}
 {/snippet}
 
@@ -57,7 +57,7 @@
 		<h3 id="bp-stale-title" class="bp-gap-title">Saved edits that need a decision</h3>
 		<ul class="bp-gap-list">
 			{#each stale as edit (edit.fieldId)}
-				{@const label = placeOf(edit.fieldId) ?? edit.fieldId}
+				{const label = $derived(placeOf(edit.fieldId) ?? edit.fieldId)}
 				<li class="bp-gap-item">
 					<p class="bp-gap-body">
 						{@render place(edit.fieldId)}: {staleMessage(edit)}
@@ -83,7 +83,7 @@
 		<h3 id="bp-flags-title" class="bp-gap-title">Resolve before saving</h3>
 		<ul class="bp-gap-list">
 			{#each flags as flag, i (`${flag.path}:${i}`)}
-				{@const label = placeOf(flag.path) ?? flag.path}
+				{const label = $derived(placeOf(flag.path) ?? flag.path)}
 				<li class="bp-gap-item">
 					<p class="bp-gap-body">
 						{@render place(flag.path)}: {@render reasonText(flag.reason)}

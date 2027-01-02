@@ -77,11 +77,11 @@
 
 <ul class="bp-values">
 	{#each slot.values as v, i (i)}
-		{@const key = `${slot.rawName}:${i}`}
-		{@const same = v.label === slot.label}
-		{@const what = same ? slot.label : `${slot.label}, ${v.label}`}
-		{@const blocks = parseRichValue(v.value)}
-		{@const links = linksOf(blocks)}
+		{const key = $derived(`${slot.rawName}:${i}`)}
+		{const same = $derived(v.label === slot.label)}
+		{const what = $derived(same ? slot.label : `${slot.label}, ${v.label}`)}
+		{const blocks = $derived(parseRichValue(v.value))}
+		{const links = $derived(linksOf(blocks))}
 		<li class="bp-value">
 			<div class="bp-value-body">
 				{#if !same}<span class="bp-value-label">{v.label}</span>{/if}

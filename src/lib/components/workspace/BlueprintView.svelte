@@ -389,12 +389,13 @@
 				     copies it instead of working it out from "sf.gov/[slug]" (critique,
 				     2026-12-01). A slug with "--" flattens a nested path and is not a
 				     URL anyone types, so those pages keep only the pattern. -->
-				{@const own =
+				{const own = $derived(
 					typeof page.slug === 'string' &&
-					/^sf\.gov\/[a-z0-9-]+$/.test(page.slug) &&
-					!page.slug.includes('--')
+						/^sf\.gov\/[a-z0-9-]+$/.test(page.slug) &&
+						!page.slug.includes('--')
 						? page.slug
-						: null}
+						: null
+				)}
 				<p class="bp-url">
 					<strong>URL:</strong>
 					{#if own}

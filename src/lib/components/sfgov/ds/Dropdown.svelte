@@ -96,7 +96,7 @@
 	{/if}
 {/snippet}
 
-<div class="ds-field flex flex-col gap-2 {className}" class:is-disabled={disabled}>
+<div class={['ds-field flex flex-col gap-2', className, { 'is-disabled': disabled }]}>
 	<label for={uid} class="ds-label text-base leading-6 font-bold">
 		{label}{#if required}<span class="ds-req" aria-hidden="true"> *</span>{/if}
 	</label>
@@ -114,10 +114,7 @@
 		bind:value
 		aria-describedby={describedBy}
 		aria-invalid={error ? 'true' : undefined}
-		class="ds-select"
-		class:is-error={!!error}
-		class:is-mobile={mobile}
-		class:is-placeholder={!value}
+		class={['ds-select', { 'is-error': !!error, 'is-mobile': mobile, 'is-placeholder': !value }]}
 	>
 		<option value="" disabled selected={!value}>{placeholder}</option>
 		{#each options as option, i (i)}

@@ -48,8 +48,7 @@
 
 			<div
 				id="mockPage"
-				class="mock-page"
-				class:karl-outline-on={outlinePlacements}
+				class={['mock-page', { 'karl-outline-on': outlinePlacements }]}
 				data-presenting={presenting ? '' : undefined}
 			>
 				{#if outlinePlacements}

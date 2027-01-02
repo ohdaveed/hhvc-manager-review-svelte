@@ -11,8 +11,7 @@
 </script>
 
 <section
-	class="bp-tray"
-	class:bp-tray-clear={unplaced.length === 0}
+	class={['bp-tray', { 'bp-tray-clear': unplaced.length === 0 }]}
 	aria-labelledby="bp-tray-title"
 >
 	<h3 id="bp-tray-title" class="bp-tray-title">Won’t carry over to Karl</h3>
