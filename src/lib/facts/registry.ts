@@ -108,6 +108,17 @@ export const VERIFIED_FACTS: VerifiedFact[] = [
 		},
 		checkedOn: '2026-12-24',
 		checkedBy: 'Content review against the code; practice confirmed by the site owner'
+	},
+	{
+		id: 'public-animal-waste-service',
+		claim:
+			'The City street and sidewalk cleaning service takes reports of animal waste on public streets and sidewalks.',
+		source: {
+			title: 'SF.gov: Request street or sidewalk cleaning',
+			location: 'https://www.sf.gov/request-street-or-sidewalk-cleaning'
+		},
+		checkedOn: '2027-01-01',
+		checkedBy: 'Content review against the SF.gov page'
 	}
 ];
 
@@ -136,13 +147,6 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
 		question:
 			'Must an owner or manager start professional bed bug treatment within a set time after bed bugs are confirmed, and if so, how long?',
 		note: "The drafts say 2 working days (writing audit row 132); the Nov 24 decisions record lists it under To confirm. Checked 2027-01-01: Owner 3.1 of the bed bug Director's Rules on SF.gov (2012, api.sf.gov/documents/23123) says to hire a company for treatment within 2 working days of a report confirming bed bugs. Still needed: HHVC to confirm the 2012 rules are current.",
-		fields: []
-	},
-	{
-		id: 'public-dog-waste-311',
-		question:
-			'Which 311 service takes reports of dog waste on public sidewalks and streets, which HHVC does not handle?',
-		note: 'Decided Nov 24, 2026: likely Public Works street cleaning; the agency is still to confirm.',
 		fields: []
 	},
 	{
