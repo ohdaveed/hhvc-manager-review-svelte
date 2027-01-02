@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "corpusHash": "0397aa9d9e98920652605c7208873a454b179b966f623a46b44f777658629747",
+  "corpusHash": "bfc9fb27d95e739aa6195701caddbec59173b3e27ee4ebd9e61077e90cbbda71",
   "pages": {
     "article-11-compliance-for-property-owners": {
       "contentHash": "1ee77452d927653f0d0da96c851b5b5c1e867c2fa844a5ea636099f75045d5d5",
@@ -811,7 +811,7 @@
       }
     },
     "report-bed-bugs": {
-      "contentHash": "3e4ae153e6d8ff50ab850945442e6d217a3ae867ad6f6aa9f7f1aa14da8a480b",
+      "contentHash": "0638e208ac6bc3084f18490b02d359f76ce0f262ff2c06e163abdcea5d8764cc",
       "fieldHashes": {
         "primaryAgency": "8a2847f0ee854052d30378a2ef091f979c9737bbd8219086a1e04dc0abd84f9f",
         "sections.related-pages.heading": "a3aae40a974e7f32803330a6f1d580ad7223dbb71dbf6b5c50bd5ed71cd2efbe",
@@ -826,7 +826,7 @@
       }
     },
     "report-cockroaches-or-other-insects": {
-      "contentHash": "f07e6719b5c4ae10af30cc1c04e42bf8bcd5aa7cf91ea2c9f849b0a35f4a6db3",
+      "contentHash": "796035a154dfa8de3bc7b268c46e36e61b4788f7962bca50f3afbc0d946e076a",
       "fieldHashes": {
         "primaryAgency": "8a2847f0ee854052d30378a2ef091f979c9737bbd8219086a1e04dc0abd84f9f",
         "sections.related-pages.heading": "a3aae40a974e7f32803330a6f1d580ad7223dbb71dbf6b5c50bd5ed71cd2efbe",
@@ -846,7 +846,7 @@
       }
     },
     "report-flies-fleas-mites-wasps-or-black-widow-spiders": {
-      "contentHash": "edf082635e38ecb81a5adf22f5a5527bd5c825658b7f29e41c439ba76a136d2e",
+      "contentHash": "2c6c3e93474049c0fa8be230e3b0eb90570e8052021dfcc60b1855e3faac6144",
       "fieldHashes": {
         "primaryAgency": "8a2847f0ee854052d30378a2ef091f979c9737bbd8219086a1e04dc0abd84f9f",
         "sections.if-a-black-widow-bites-you.after.0": "940db167024726cbb2ae4e93bde2b0d9e9553f5d2f4b90afddd9650dabab1104",
@@ -878,7 +878,7 @@
       }
     },
     "report-garbage-clutter-or-overgrown-plants": {
-      "contentHash": "b9bff75f248b9c19fdaf62ab3448a2cafb7d41a4fbe3b741545af0c9ef8580d1",
+      "contentHash": "2c2fb76d09c10fa3d3b973a8183006b00796458561955027bc6b9a37dcd64597",
       "fieldHashes": {
         "primaryAgency": "8a2847f0ee854052d30378a2ef091f979c9737bbd8219086a1e04dc0abd84f9f",
         "sections.if-someone-needs-help-with-clutter.bullets.0": "4aeb65c34de77df85f699268d6da6ccd836cf5d1198cb2bb3ea516c0e3dabfcb",
@@ -897,7 +897,7 @@
       }
     },
     "report-mold": {
-      "contentHash": "f3f520dbe5cf1fcef250da76c81bc07db30c910d923d64db0bb798b0b473947a",
+      "contentHash": "15de1a67201d36c04cdd038087a3ae2aefcb86810d936a23ccef01ff2a102d17",
       "fieldHashes": {
         "primaryAgency": "8a2847f0ee854052d30378a2ef091f979c9737bbd8219086a1e04dc0abd84f9f",
         "sections.if-the-water-came-from-sewage.heading": "9d51e53b531efd0a982121993f86d790ebdb195a06c5c70e51a6327b4645df92",
@@ -924,7 +924,7 @@
       }
     },
     "report-mosquitoes-or-standing-water": {
-      "contentHash": "af7e63818078850d86d9a476ee37983b26bf3fe0b295e07bed820c5e68b26c90",
+      "contentHash": "400b59aa297a69bba9092504f9e4428f705d44b6dec98f215f1acdfa4feecd23",
       "fieldHashes": {
         "primaryAgency": "8a2847f0ee854052d30378a2ef091f979c9737bbd8219086a1e04dc0abd84f9f",
         "sections.if-you-find-a-dead-bird.heading": "9abcb8db0fc22c7e665402a967b7054052971bfbe988892fe7ded4b3b7b77723",
@@ -941,7 +941,7 @@
       }
     },
     "report-pigeon-droppings-nesting-or-feeding": {
-      "contentHash": "d5c265b13ae3447be2400e247323703e3e745029963700c59593f6376cf6248b",
+      "contentHash": "167ad443b7e7d70de05d68f50b2ea10767870c5c226de82d872da804d37bcb49",
       "fieldHashes": {
         "primaryAgency": "8a2847f0ee854052d30378a2ef091f979c9737bbd8219086a1e04dc0abd84f9f",
         "sections.if-someone-is-feeding-pigeons.heading": "b1f754566a12040247867a2b92a1558b7813967d2d89723be08fc553c262acab",
@@ -958,7 +958,7 @@
       }
     },
     "report-rats-or-mice": {
-      "contentHash": "1419fa4c92f9ba49d9e5ab5ad0ba889d97fff75d13618533c26a32df1f5890f3",
+      "contentHash": "a941251dd346d8e094fcd8070689e1c63f78ca7e42cfaeb3772229ba4aeba489",
       "fieldHashes": {
         "primaryAgency": "8a2847f0ee854052d30378a2ef091f979c9737bbd8219086a1e04dc0abd84f9f",
         "sections.if-someone-was-bitten-or-feels-sick.after.0": "99a06e5ebf45c4c2e55bbc30c15aad9f5ab849cef512eb5b74152632cfcab814",
