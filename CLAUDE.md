@@ -33,56 +33,13 @@ bun run env:local        # point it at the local stack (values read from `supaba
 bun run env:hosted       # point it at the hosted project (values from Doppler, else `.env.hosted`)
 ```
 
-### Choosing a Supabase target
+### Supabase target and scripts
 
-`scripts/env-target.ts` rewrites the three target variables in `.env.local` and reports what is active. Run `env:status` before assuming which database you are developing against — the failure it exists for is silent.
-
-Pointed at the hosted project, `ensureDevSession()` signs in with the local seed's password, the hosted project rejects it (`captcha protection: request disallowed`), and with no session every `TO authenticated` policy denies every read. `loadReview()` then finds nothing, so the queue, decisions, notes and checks are all inert **while the mockups still render from the static corpus** — the app looks like it is working. The only symptom is `No review found: null` in the console.
-
-Four properties worth keeping if this script is ever changed:
-
-- **Local values come from `supabase status` at switch time, never stored.** They change when the stack is recreated, and a stored copy goes stale silently.
-- **Hosted values come from Doppler (`hhvc-svelte/prd`), and `.env.hosted` is only the fallback.** `doppler secrets get <the four keys> --json` is tried first — by name, because `secrets download` fails outright when any secret in the config is restricted, and `hhvc-svelte/prd` holds one unrelated to these four; the gitignored profile is read when Doppler cannot answer — not installed, not logged in, offline, project or config renamed — or when Doppler is missing any of the four keys, and the switch fails outright when neither source has them. The script prints which source supplied the values, because "it worked" and "it worked from the file you meant to retire" are different outcomes. `SUPABASE_DB_URL` is why Doppler owns these: the service-role key bypasses RLS through the API, but the connection string is DDL, so keeping it out of a plaintext file in the working tree is the point.
-- **Two script credentials switch with the two `SVELTE_PUBLIC_*` vars — four variables in all.** `SUPABASE_SERVICE_ROLE_KEY` is what `scripts/sync-checks.ts` authenticates with, and it bypasses RLS. `SUPABASE_DB_URL` is the direct Postgres connection `corpus:import` uses, since `import_corpus_version` moved to the `private` schema where PostgREST cannot reach it — that script no longer uses the service-role key at all. Moving only some of them leaves the app reading local while those scripts write to production — `env:status` reports that state as `SPLIT TARGET`, and it is the state this repo was in before the script existed. `credentialsAgree` reads the project ref out of the connection string's host (`db.<ref>.supabase.co`) or its username (`postgres.<ref>@…pooler…`), so a mismatched connection string is caught rather than merely carried along; the string itself is never printed, because unlike the API URL it carries the database password.
-- **No key is printed.** Targets are named by URL and project ref.
-
-`SVELTE_PUBLIC_*` are `static` public variables in `src/env.ts`, inlined at build time, so **a running dev server keeps serving the old target until restarted**. The script says so when it sees something on :5173.
+Run `bun run env:status` before assuming which database you are developing against: pointed at the wrong one, the app still renders its mockups and looks like it works. Before switching targets or running `corpus:import` or `audit:privileges`, read `scripts/CLAUDE.md`. Never "fix" a database TLS error with `rejectUnauthorized: false`.
 
 `verify` writes full output to `$TMPDIR/hhvc-verify.log` and prints only a summary — read the log only when a line says FAIL. `SITE_URL=...` retargets the live probes.
 
-**`verify`'s result is trustworthy again as of `819d914`, and was not before.** Its `quiet()` helper ended the brace group with `echo`, so the group's status was always `0`: both gates printed PASS unconditionally and the script exited `0` whatever happened. It reported "all local gates green" over a failing unit test for as long as that test had been broken. If you are reading a `verify` result from a commit older than that fix, it means nothing. The one visible symptom was the count rendering as `(? passed)` — the regex expects `Tests N passed` and a failing run prints `Tests 1 failed | 12 passed`, so a `?` there is worth chasing.
-
 The same gates run in CI on every PR (`.github/workflows/pr.yml`), and `main` requires them — see Branch protection below. Running `verify` locally is the fast check; it is not what decides whether a PR can merge.
-
-### `audit:privileges`
-
-`bun run audit:privileges --local` audits the local stack; without `--local` it
-reads `SUPABASE_DB_URL` and audits whatever that points at. It needs a **direct
-Postgres connection** because `pg_proc.proacl` is not reachable through
-PostgREST, and it names the target by hostname only — the connection string
-carries the database password.
-
-**Both direct-Postgres scripts (`audit:privileges`, `corpus:import`) need Supabase's
-root CA to reach a hosted project.** The database and pooler hosts present a chain
-ending at "Supabase Root 2021 CA", which no public trust store holds, so strict
-verification with no `ca` fails every time with `SELF_SIGNED_CERT_IN_CHAIN`
-(measured 2026-12-16). `scripts/dbSsl.ts` reads the root from `SUPABASE_DB_CA_CERT`
-(a path), else `supabase/prod-ca-2021.crt`, and refuses to connect without it.
-Download it from the dashboard (Project Settings → Database → SSL Configuration),
-not from a server's own chain. Do not "fix" a TLS error with
-`rejectUnauthorized: false`: that accepts any certificate and hands the database
-password to whoever answers.
-
-It exists because `20260823130000` closed the anon-EXECUTE hole **for one
-function**, and the hosted projects' `ALTER DEFAULT PRIVILEGES` grant EXECUTE to
-`anon` and `authenticated` by name, so every new function arrives
-anon-executable and reachable at `/rest/v1/rpc/<name>`. Prevention was rejected
-twice: a `DO` block in a migration runs once and cannot see a function added two
-migrations later, and a schema-wide default revoke would 403 the first RPC
-someone genuinely wants callable. It also flags any `SECURITY DEFINER` function
-with no pinned `search_path`. The allowlist in the script is empty and a test
-asserts it stays that way — adding a name is meant to need a justification, not
-a drive-by edit.
 
 ### Vitest project split
 
@@ -134,80 +91,21 @@ These are separate and easy to confuse:
 
 **Writing goes through `#lib/review/unsavedChange`**, the other half of that join. Everything a reviewer does to a field — type, accept or reject a suggestion, undo, cancel, save, ask the assistant — is a rule in `#lib/review/unsavedChange.ts` (`createUnsavedChanges`, with the book of changes, the insert, the hash and the assistant call handed in), and `unsavedChange` in `#lib/review/unsavedChange.svelte.ts` is the face components call. `pageStore` keeps the unsaved changes and suggestions; no component assigns to `pageStore.unsavedChanges`, `pageStore.suggestions` or `pageStore.agentRec`. Saving is the only step that records an edit, and `saveInlineEdit` has exactly one caller, that module.
 
-**`#lib/review/` is the map of who owns what**, each a pure core (`x.ts`, tested on its own) and a thin runes face (`x.svelte.ts`) that components call with ids:
-
-| Module          | Owns                                                                                                                                                                     |
-| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `review`        | The review squared with the corpus: `rows`, `unreviewed`, `total`, `decided`, `counts`, `order`, `resume`, `nextUndecided`.                                              |
-| `fieldCopy`     | Reading a field: the copy as recorded, edit statuses, the review record, `syncStatus`.                                                                                   |
-| `unsavedChange` | Writing a field: type, accept, reject, undo, cancel, save, ask the assistant.                                                                                            |
-| `queueSteps`    | Previous / next: the queue's order HELD while its membership is unchanged, `around(id)` for the toolbar, `blueprintPages` and `aroundInBlueprint(id)` for Build in Karl. |
-| `reviewLoad`    | Loading the review for one mounted page and letting go of it: `ReviewLoad`, one per mount, `state` of `loading`, `ready`, `failed` or `retrying`.                        |
-| `buildDeepLink` | The `?view=build` (plus `?view=walkthrough` alias) handshake as a state machine: `BuildDeepLink`, one per mounted review layout.                                         |
-
-Three things about the last three that are easy to undo by accident:
-
-- **`queueSteps.order` is the same array until a page joins or leaves the queue**; `review.order` is a fresh one on every store emission. Derive from the held one, or a note typed in the decision panel rebuilds whatever you derived. The hold is also what keeps a decision from moving Previous / Next, should grouping ever depend on status again (`src/lib/review/queueSteps.test.ts` pins both).
-- **A review loads once per mount.** `loadReview` replaces `editsStore` wholesale, so a second load while a save is in flight can drop the row that save is about to confirm. `ReviewLoad.retry` runs only from `failed` and is not re-entrant; do not add a reload of a review that is `ready`. The guard is per mount, not per session: `pagesStore` and `editsStore` are module singletons and every mount still calls `loadReview`, so navigating between the review layout and the landing page while a save is in flight can still drop the confirmed row until the realtime echo or a reload restores it. `src/routes/review/+layout.svelte` and `src/routes/+page.svelte` each make their own `ReviewLoad`, and differ on purpose: the layout loads on mount whether or not anyone is signed in and shows a retry as loading, while the landing page loads only once signed in and keeps its failed card up during a retry.
-- **The deep link does not open Build in Karl until `arm()`**, which the layout calls at the end of the `onMount` that reads rail state from `localStorage` — `showBlueprint` captures that state to restore on exit. It replaced a rule about the order of two registrations in the layout's script.
-
-What is left in `src/routes/review/+layout.svelte` is what needs the component: the three effects that keep `pageStore` in step with the review (`$effect.pre` for `enterPage`, `fieldCopy.syncStatus()`, `pageStore.hydrate`) — their order and their tracked reads are load-bearing, so leave them where they are — the Karl placements it puts in the outline context, the router calls for the deep link, and DOM work (highlight and scroll, sheets and focus, keyboard, media queries, the preview frame).
-
-**What the stores hold during a save.** `saveInlineEdit` appends an optimistic row (id prefixed `temp-`) beside the field's older rows and swaps it for the confirmed row, or takes it back by id — never by restoring a snapshot of the store. So `editsStore` can hold several rows for one field, as it does whenever another reviewer saves (realtime appends), and every reader folds: `overlayEdits` is the newest **confirmed** row per field, which makes the copy as recorded, the review record and `statusOf` keep describing the older confirmed edit until the new one lands. The mockup shows the new wording throughout because the unsaved change stays on its field until the save settles and hydration holds back any field that has one. Do not count or export `$editsStore` rows directly; `fieldCopy.savedEditsOn` is the fold.
+**Before editing anything in `src/lib/review/`, `src/routes/review/+layout.svelte` or `src/routes/+page.svelte`, read `src/lib/review/CLAUDE.md`**: which module owns what, and what the stores hold during a save. Three rules from it: do not reorder the layout's three effects, do not reload a review that is `ready`, and do not count or export `$editsStore` rows directly (`fieldCopy.savedEditsOn` is the fold).
 
 ### AI proxy
 
-Browser never holds the model key. `#lib/review/unsavedChange` (for the Fields panel), and `#lib/stores/draftPages` (drafted pages) call `#lib/ai/generate`'s `requestGeneration()`, which attaches the caller's Supabase access token; `src/routes/api/ai/generate/+server.ts` verifies that token, caps the body at 64KB (413), validates it against `generateRequestSchema` (8,000-char `fieldText`, 16,000-char `prompt`, 2,000-char `instruction` → 400 naming the field), then calls **Gemini directly** with `GEMINI_API_KEY` server-side. No key → 501.
-
-**There is no Railway backend any more.** The route used to forward to one (`web-production-9bb3b.up.railway.app`); that service went dark (Railway's 404 `Application not found`, measured 2026-11-22) and was retired rather than revived. Its AI layer now lives in `src/lib/server/ai/`:
-
-- `vendor/` — the backend's prompts, request/output schemas and `validate-output`, **converted CommonJS → ESM mechanically and kept diffable** against `HHVC_manager_review_current_tool_package`. The plain-language standards `validate-output` depends on are vendored the same way but live at `src/lib/standards/plain-language.js`, outside `#lib/server`, because the Analysis panel runs them in the browser too. Fix them upstream-first or note the divergence; don't restyle them. `style/` is the 28 KB SF.gov style corpus the system prompts inline, bundled with `?raw` because a Netlify function has no `docs/` to read.
-- `gemini.ts` — REST `generateContent` (no `@google/genai`): structured JSON via `responseJsonSchema`, one retry on 408/429/5xx, the caller's abort signal passed through, and no call outliving the request's deadline. `GEMINI_MODEL` picks the model (default `gemini-3.1-flash-lite`); `GEMINI_THINKING_LEVEL` the thinking level (default `low`; `default` sends none); `GEMINI_BASE_URL` points it at a stub.
-- `generate.ts` — validate each draft and retry once with the failures named, exactly as the backend's `index.js` did. Responses keep the backend's envelope (`result`, `valid`, `issues`, `attempts`, `model`, `disclosure`).
-- **Everything runs inside a 55s budget** (`GEMINI_DEADLINE_MS`), because Netlify kills a synchronous function at **60s, not configurable** — and a killed request is Netlify's own error with no draft. Measured 2026-11-22 on `gemini-3.8-flash`: a field rewrite ~10s, a whole-page `content` draft **~46s**. So a page retry rarely fits: a retry starts only with ≥15s left, and a retry that runs out of time keeps the first draft. Either way the reviewer gets that draft with `valid: false` and its `issues`, rather than a timeout. Only a first attempt that overruns answers 504. **Thinking and model choice decide whether a whole-page `content` draft works at all** (measured 2026-11-22 on the section Rethink, which sent that request then; it has since been removed; `content` now serves drafted pages): at the model's default thinking level `gemini-3.8-flash` spent 13.5k tokens thinking, took 138s and was cut off at `MAX_TOKENS` — production answered 504 on every one. With thinking `low`, `gemini-3.8-flash` ran 27s/55s/103s/28s (one run ballooned to 15.9k output tokens) while `gemini-3.1-flash-lite` ran 9–16s with every draft valid, which is why it is the default. `gemini-3.5-flash-lite` was faster (7s) but emptied required callouts, and `gemini-2.5-*` is closed to new keys. Re-run that comparison before changing either setting.
-
-Gemini is the only provider: the request schema rejects `provider: 'claude'`, and the old Claude-first fallback is gone. `compliance-audit` answers 400 — it needed the backend's retrieval index, which did not move.
-
-Call the endpoint through `requestGeneration()`. A bare `fetch('/api/ai/generate')` will 401.
-
-Note the error handling: failures map to the statuses the backend used and the panels key on — refusal 422, timeout 504, Cancel 499, a Gemini HTTP error or unusable output 502 — and anything else is a **generic** 500, because echoing `err.message` would leak a network address. The auth check sits _outside_ the try — a SvelteKit `HttpError` is not an `Error` instance, so a catch-all would flatten a 401 into a 500.
+The browser never holds the model key. Call `/api/ai/generate` through `requestGeneration()` in `#lib/ai/generate`; a bare `fetch` will 401. The route calls Gemini directly and there is no Railway backend any more. Before changing the route, the prompts, the model, the thinking level or the 55s budget, read `src/lib/server/ai/CLAUDE.md`.
 
 ### Supabase
 
-**`import_corpus_version` lives in the `private` schema, not `public`.** PostgREST serves only the schemas in `[api] schemas` (`supabase/config.toml`: `public`, `graphql_public`), so nothing in `private` is reachable over the Data API at any grant level — verified against the local stack: an anon `POST /rest/v1/rpc/import_corpus_version` returns **404**, and forcing it with `Content-Profile: private` returns **406**, while an anon read of the exposed `corpus_versions` returns 401 (the control that says the key and request path are fine). That is why `scripts/corpus-import.ts` connects with `pg` rather than `supabase.rpc()`. The alternative — leaving it in `public` and revoking per function — is what `20260823130000` had to do, and it has to be remembered on every new function; this removes the category instead. `bun run audit:privileges` still guards `public`, which now holds no functions at all.
+Before writing a migration, policy or database function, read `supabase/CLAUDE.md`. RLS is on for all five tables: everyone signed in reads everything, `edits` is append-only, and `reviews` and `draft_pages` have no client write policy. `import_corpus_version` lives in the `private` schema on purpose; a new function in `public` is callable by `anon` unless revoked.
 
 Client-side only. Sessions live in the browser and there is no `event.locals`; each API route verifies the bearer token itself through `requireUser` in `src/lib/server/apiRequest.ts`, which the three routes share and which uses a per-request client (`persistSession: false`). Schema is `supabase/migrations/`: `reviews`, `pages`, `comments`, `edits`, `draft_pages`.
 
 `src/hooks.server.ts` does exist, but it is Sentry's and nothing else — `sequence(sentryHandle())` plus `handleErrorWithSentry()`. It establishes no session and populates no `locals`, so it is not a place to reach for auth: adding one there would put a server-side session beside the browser-side one and give two answers to who the caller is.
 
 **Sentry is on v11, and two things in its setup are load-bearing.** First, SvelteKit 3 passes every error to `handleError`, including your own `error(4xx)` (`kind: 'app'`) and its 404s (`kind: 'framework'`), which SvelteKit 2 never did; Sentry 11 reads `kind` and neither reports nor logs those, so only `'unknown'` errors and 5xx reach it. Sentry 10 could not tell (it read a top-level `status` SvelteKit 3 sets only in dev), which is why `isExpectedError` wrapped both hooks until the upgrade; do not drop back to 10 without it. Second, **Sentry 11 collects every `dataCollection` category by default** -- cookies, headers, bodies, gen-AI inputs and outputs -- where Sentry 10 collected almost none. `#lib/sentryDataCollection.ts` states all of them at Sentry 10's level and both inits import it. A category left out of it would be collected, so the object `satisfies` a type that requires every category but three left at the default on purpose: a category a later Sentry adds fails `svelte-check` there until someone decides. `src/hooks.server.test.ts` pins the first half against a real Sentry client.
-
-The local stack is usable from a clean `supabase start` + `supabase db reset`
-with no hand-patching. Two things had to be fixed for that and are worth knowing
-if either regresses: the seed writes `''` into the eight `auth.users` token
-columns GoTrue scans as Go `string` rather than `*string` (a NULL there is a 500
-`Database error querying schema`, not "no token"), and
-`20260823140000_grant_table_privileges.sql` states the table privileges instead
-of inheriting them. The hosted project gets those grants from Supabase's own
-`ALTER DEFAULT PRIVILEGES`; a local Postgres does not, so before that migration
-the app worked against the hosted database and could not work against a local
-one.
-
-RLS is enabled on all five tables (`reviews`, `pages`, `edits`, `comments`, `draft_pages`) and the policies are **scoped per operation**, not blanket. `20260822030000_scope_rls_policies.sql` replaced the original `FOR ALL TO authenticated USING (true)` set; the model is read-everything, write-only-your-own:
-
-| Table         | SELECT | INSERT | UPDATE | DELETE |
-| ------------- | ------ | ------ | ------ | ------ |
-| `reviews`     | all    | —      | —      | —      |
-| `pages`       | all    | —      | any    | —      |
-| `edits`       | all    | own    | —      | —      |
-| `comments`    | all    | own    | own    | own    |
-| `draft_pages` | all    | —      | —      | —      |
-
-Two shapes there are deliberate rather than oversights. `edits` has no UPDATE or DELETE policy at all — the table is append-only, last-write-wins, which is how `#lib/karl/reviewRecord` folds it, so an UPDATE path would contradict the reader. `pages.status`/`manager_notes` are writable by any reviewer because a decision is a property of the page, not of whoever recorded it.
-
-Authorship is recorded and enforced: `edits.user_id` and `comments.user_id` are both `NOT NULL REFERENCES auth.users`, and the own-row policies compare against `(select auth.uid())` — wrapped in a subquery so the initplan runs once per statement rather than once per row.
-
-**Supabase's security advisor reports nothing about any of this.** Its linter checks whether RLS is on and whether policies exist, not whether they are permissive — the old blanket policies passed both tests. Don't read a clean advisor as evidence the policies are scoped; read the migration.
 
 ### Legacy port
 
@@ -251,93 +149,13 @@ The ratchet passes `--tsconfig`, which bounds svelte-check to `tsconfig.json`'s 
 
 ## Deployment
 
-Netlify, site `redline-desk` (production `https://redline-desk.netlify.app`), **Git-connected and deploying automatically**. Merging to `main` publishes production, and every PR gets a deploy preview at `deploy-preview-<n>--redline-desk.netlify.app` — both build on Netlify, so builds do consume Netlify minutes. Netlify's build settings are overridden by `netlify.toml` in this repo, which is where the command and publish directory actually come from. Env vars are set on the Netlify site; `GEMINI_API_KEY` belongs there as a secret.
+Netlify site `redline-desk` (`https://redline-desk.netlify.app`) deploys automatically: merging to `main` publishes production and every PR gets a preview. Read the `hhvc-deploy` skill (`.claude/skills/hhvc-deploy/SKILL.md`) before any deploy, environment variable, auth URL or migration work. What to know even without it:
 
-`netlify deploy --build --prod` still works and builds locally, but it is a manual override, not the normal path: the deploy it uploads carries no `commit_ref`, so it supersedes the commit-linked release and the published deploy can no longer be traced to a SHA. Reach for it only when Netlify's own build is unavailable.
-
-**A deploy being `ready` at your commit does not mean it is the one being served.** A locked or pinned deploy keeps the published one fixed while new merges keep building green behind it — `getSite.published_deploy.locked` is the field that says so, and `listSiteDeploys` will happily show a `ready` production deploy at the right SHA while an older one is what visitors get. This state held for three merges (#49, #53, #54) between 2026-08-24 and 2026-08-25 without a single status code changing; it was unlocked and `54160a5` published with `netlify api unlockDeploy` then `netlify api restoreSiteDeploy`.
-
-**Builds can also be switched off, and that looks like a stall.** With the site's `build_settings.stop_builds` true, pushes and PRs trigger nothing -- no production build, no deploy preview -- while the site keeps serving its last deploy. It was set on 2026-11-30 at 03:34Z, the day after a 50%-of-credits alert, and for the next fourteen hours production moved only by manual CLI deploys titled "Git builds stalled", with no deploy previews at all, until it was turned back off. Stopping builds saves no credits: a manual production deploy costs the same as a Git one, and it skips `scripts/netlify-ignore.sh`, which is what actually avoids spending them. Read the setting before diagnosing a missing build: `GET /api/v1/sites/<id>` → `build_settings.stop_builds`; the team audit log names who changed it.
-
-That is why `verify:live` asserts the **published commit** first. `vite.config.ts` stamps the build's commit into SvelteKit's `version.name` — Netlify's `COMMIT_REF`, else Actions' `GITHUB_SHA`, else `git rev-parse HEAD` — so it is served at `/_app/version.json`, and the check reads it back out of the artifact rather than trusting the control plane. The expected side comes from `git ls-remote origin refs/heads/main`, not `git rev-parse origin/main` — the local tracking ref is only as fresh as your last fetch, and a clone that is behind would agree with a stale deploy and report PASS. Against a preview, set `EXPECT_COMMIT` too, or the gate compares that deploy against `main` and correctly reports a mismatch.
-
-CI runs separately in `.github/workflows/pr.yml` — unit tests, build and e2e block, while prettier/eslint/svelte-check report without blocking. A green Netlify preview says the site built; it does not say the tests passed.
-
-`supabase/.temp/` is CLI scratch state and is **not tracked** — that is the
-CLI's own `supabase/.gitignore` template, added because `supabase start` writes
-`start-secrets/.../env/docker.env` (service-role key, DB URL, JWT secret) into
-that directory. The consequence: a fresh clone has no `project-ref`, so
-hosted-project commands need `supabase link --project-ref <ref>` first. Local
-development (`supabase start`, `db reset`) needs no link — `config.toml` is
-enough.
-
-Supabase auth URLs must include any new origin, or magic links redirect to a dead URL. The hosted allow-list covers production, `localhost:5173`, and Netlify preview hostnames; `supabase/config.toml` covers the local stack.
-
-**Renaming the Netlify site is a new origin.** The site was renamed from `hhvc-manager-review` to `sfhealthyhousing` on 2026-11-22, in the Netlify dashboard, and again to `redline-desk` on 2026-12-02, so the address no longer names the program (done through the Netlify API, with `site_url` and the allow-list switched in the same sitting: the new host added first, the old host and its preview wildcard removed after the rename). Netlify does not redirect a renamed site, so `hhvc-manager-review.netlify.app` and `sfhealthyhousing.netlify.app` both return 404. After the first rename, production's `site_url` and both projects' `uri_allow_list` still named the old host, so a magic link would have fallen back to a dead URL. Two consequences if it is ever renamed again:
-
-- **Update `site_url` and `uri_allow_list` on both Supabase projects** (Dashboard → Authentication → URL Configuration, or `PATCH /v1/projects/<ref>/config/auth`), plus `SITE_URL` in `scripts/verify.sh`. `verify:live` is the one that notices: it probes the old host and gets a 404.
-- **Remove the old host from the allow-lists. Do not just add the new one.** A released `*.netlify.app` name can be claimed by anyone, and magic-link redirects carry the session in the URL fragment, so a stale entry would hand sign-in tokens to whoever registers it.
-
-### One hosted Supabase project, shared by every deploy context
-
-Every Netlify deploy context talks to the production project:
-
-| Context                    | Supabase project             | Ref                    |
-| -------------------------- | ---------------------------- | ---------------------- |
-| `production`               | `hhvc-manager-review-svelte` | `kiynekyzqxneepjipqhg` |
-| `deploy-preview`           | `hhvc-manager-review-svelte` | `kiynekyzqxneepjipqhg` |
-| `branch-deploy`            | `hhvc-manager-review-svelte` | `kiynekyzqxneepjipqhg` |
-| `dev` (`netlify dev` only) | `hhvc-manager-review-svelte` | `kiynekyzqxneepjipqhg` |
-
-**A deploy preview reads and writes the production database.** A reviewer editing copy on a PR preview is editing the real review. That is accepted, not overlooked: the production database still holds only mockup review data, so a separate preview database buys little. Revisit this if production ever holds data that matters.
-
-There used to be a staging project, `hhvc-manager-review-staging` (`aplbsgacqnxhzjuquvft`), that previews and branch deploys read. **It is gone**: measured 2026-11-26, it was absent from `supabase projects list`, its API host answered nothing, and `db.aplbsgacqnxhzjuquvft.supabase.co` no longer resolved. So every preview was building against a database that did not exist. The `deploy-preview` and `branch-deploy` values of `SVELTE_PUBLIC_SUPABASE_URL`, `SVELTE_PUBLIC_SUPABASE_ANON_KEY` and `SUPABASE_SERVICE_ROLE_KEY` were then pointed at production on the Netlify site. To split them again, create a project, run `supabase db push`, `supabase/seed.hosted.sql` and `bun run corpus:import` against it, and set those three variables per context.
-
-`SVELTE_PUBLIC_*` are inlined at **build time**, so the context is fixed when the build runs. You cannot tell which database a deploy uses by looking at it at runtime, and a preview built before a variable changed keeps the old target until it is rebuilt. To check, build under a context and read the bundle:
-
-```sh
-netlify build --context deploy-preview
-grep -rhoE 'https://[a-z0-9]+\.supabase\.co' build/   # expect kiynekyz…
-```
-
-**Magic links from a preview need production's allow-list to cover preview hosts** (`https://*--redline-desk.netlify.app/**`), since previews now sign in against production's `auth.users`.
-
-**`GEMINI_API_KEY` is shared across every context**, so a preview's AI rewrites spend the production key.
-
-### Merging to `main` applies migrations to production
-
-A merge to `main` does not only deploy the frontend. The **Supabase GitHub App**
-(`app.slug` is `supabase`) applies pending migrations to the **production**
-project on the merge commit. Nothing in `.github/` does this — `grep -rn supabase
-.github/` finds only `pr.yml`'s placeholder env vars — so the only visible trace
-is the `Supabase Preview` check, which behaves differently on the two commits:
-
-| Commit                 | Conclusion | Check target                                |
-| ---------------------- | ---------- | ------------------------------------------- |
-| PR head                | `skipped`  | `.../project/kiynekyzqxneepjipqhg/branches` |
-| merge commit on `main` | `success`  | `.../project/kiynekyzqxneepjipqhg`          |
-
-Measured on PR #64: `20260827110000_latest_edits_view.sql` was pushed by hand
-**only** to the local stack, and appeared in production's
-`supabase_migrations.schema_migrations` immediately after the merge.
-
-Two consequences worth knowing before merging anything with a migration in it:
-
-- **The merge is the apply.** Check what is pending against production _before_
-  merging rather than after, because the merge changes the production schema
-  with nobody running a command — a wider blast radius than the Netlify deploy
-  it arrives alongside.
-- **Previews see the migration only after the merge.** They read production,
-  so a PR's preview runs its new frontend against a schema that does not yet
-  have that PR's migrations. A preview that depends on a new table, column or
-  view will fail to read until the merge applies it.
-
-`verify:live` cannot see any of this. Its gates passed against a frontend
-querying `latest_edits`, and would have passed identically had the view been
-missing from the database, because a failed edits hydration logs to the console
-and leaves the app rendering.
-
-Note that `supabase link` sets `supabase/.temp/project-ref` for the whole checkout, so whichever project you linked last is what `supabase db push` targets — there is no per-command project flag in that path. Check it before pushing.
+- **A deploy preview reads and writes the production database**, and its AI rewrites spend the production `GEMINI_API_KEY`.
+- **Merging to `main` applies pending migrations to production.** Check what is pending before merging, not after.
+- **`supabase db push` targets whichever project was linked last.** Check `supabase/.temp/project-ref` first.
+- **Never leave a released `*.netlify.app` host in the Supabase auth allow-lists.** Anyone can claim the name, and magic-link redirects carry the session.
+- **A `ready` deploy is not proof that it is being served.** `bun run verify:live` checks the published commit.
 
 ## Branch protection
 
@@ -359,20 +177,6 @@ Consequences worth knowing before working here:
 - A red PR cannot be merged, including by the owner, so the workflow is a gate rather than a report.
 - The escape hatch is editing or disabling the ruleset at `github.com/ohdaveed/hhvc-manager-review-svelte/rules` — a deliberate, visible act. Prefer fixing the build.
 - Stacked PRs targeting another branch are unaffected; the ruleset only covers the default branch. Note that GitHub requires the async merge endpoint (`PUT /repos/{owner}/{repo}/pulls/{n}/merge-async`) for a PR that is part of a stack — `gh pr merge` fails on those with a stack error.
-
-<!-- FABLIZE:BEGIN — run Opus like Fable (always-on router). Verified procedures only. Install/update: fablize setup.sh -->
-
-## Operating mode (always on — auto-route by task signal)
-
-Apply what the task signals; with no signal, baseline only. Read each pack only when needed. Routing: smallest matching discipline only, overlap only when genuinely multi-category, mimic observable behavior only.
-
-- **[always]** Lead with the outcome · stay within the requested scope (no incidental refactors) · ground completion claims in this session's tool results · confirm before destructive or hard-to-reverse actions.
-- **[2+ sequential stories]** Invoke the `fablize:fablize` skill and follow its multi-story loop (§1): create → next → checkpoint (with evidence) → final verification gate (no completion without `--verify-cmd` and `--verify-evidence`). Run from the repo root; state in `./.fablize/` (resume with `status`). Skip for single-step tasks.
-- **[debugging / test failure / unknown cause / review]** Invoke `fablize:fablize` and follow its investigation protocol (§2): reproduce first → 3+ competing hypotheses → evidence per hypothesis → full causal chain → verify before/after → report rejected hypotheses.
-- **[render/executable artifact: HTML, SVG, game, UI, chart]** Invoke `fablize:fablize` and follow its verification-grounding loop (§3): run it in the real renderer → observe the output → fix what you see → re-run. A static check is not observation.
-- **[hard or ambiguous task]** Adaptive thinking scales with difficulty automatically. To go higher, recommend `/effort xhigh` to the user. Depth (capability) cannot be raised: if stuck 2+ times or out-of-spec discovery is needed, report the limit honestly and escalate.
-
-<!-- FABLIZE:END -->
 
 <!-- antislop:start -->
 
