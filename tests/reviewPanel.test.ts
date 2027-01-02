@@ -127,6 +127,57 @@ describe('ReviewPanel', () => {
 		expect(screen.getByText('Saved')).toBeTruthy();
 	});
 
+	it('keeps a note that fails after the reviewer leaves, and says which page it is on', async () => {
+		const nextPath = 'next-page';
+		pagesStore.update(([first]) => [first, { ...first, id: 'row-2', path: nextPath }]);
+		let finish: (ok: boolean) => void = () => {};
+		saveNotes.mockReturnValueOnce(new Promise((r) => (finish = r)));
+		const { rerender } = render(ReviewPanel, { pageData: { id: PATH } });
+		const notes = () => screen.getByLabelText('Notes') as HTMLTextAreaElement;
+
+		await typeNote('First page note');
+		await rerender({ pageData: { id: nextPath } });
+		finish(false);
+		await vi.advanceTimersByTimeAsync(0);
+		expect(notes().value).toBe('');
+		expect(screen.queryByRole('button', { name: 'Not saved. Retry' })).toBeNull();
+		const notice = screen.getByRole('alert');
+		expect(notice.textContent).toContain('was not saved');
+		expect(notice.querySelector('a')?.getAttribute('href')).toContain(`/review/${PATH}`);
+
+		await rerender({ pageData: { id: PATH } });
+		expect(screen.queryByRole('alert')).toBeNull();
+		expect(notes().value).toBe('First page note');
+		expect(notes().closest('details')?.open).toBe(true);
+
+		saveNotes.mockResolvedValue(true);
+		await fireEvent.click(screen.getByRole('button', { name: 'Not saved. Retry' }));
+		await vi.advanceTimersByTimeAsync(0);
+		expect(saveNotes).toHaveBeenLastCalledWith('row-1', 'First page note');
+		expect(screen.queryByRole('button', { name: 'Not saved. Retry' })).toBeNull();
+	});
+
+	it('keeps the typed note when its save fails just after the reviewer comes back', async () => {
+		const nextPath = 'next-page';
+		pagesStore.update(([first]) => [first, { ...first, id: 'row-2', path: nextPath }]);
+		const show = (manager_notes: string | null) =>
+			pagesStore.update(([first, next]) => [{ ...first, manager_notes }, next]);
+		let fail: () => void = () => {};
+		saveNotes.mockImplementationOnce((_id, notes) => {
+			show(notes);
+			return new Promise((r) => (fail = () => (show(null), r(false))));
+		});
+		const { rerender } = render(ReviewPanel, { pageData: { id: PATH } });
+
+		await typeNote('First page note');
+		await rerender({ pageData: { id: nextPath } });
+		await rerender({ pageData: { id: PATH } });
+		fail();
+		await vi.advanceTimersByTimeAsync(0);
+		expect((screen.getByLabelText('Notes') as HTMLTextAreaElement).value).toBe('First page note');
+		expect(screen.getByRole('button', { name: 'Not saved. Retry' })).toBeTruthy();
+	});
+
 	it('does not announce Saved for a page the reviewer has left', async () => {
 		let finish: (ok: boolean) => void = () => {};
 		saveNotes.mockReturnValue(new Promise((r) => (finish = r)));

@@ -2,7 +2,7 @@
 	import { Textarea } from '#lib/components/ui/textarea/index.js';
 	import { tick } from 'svelte';
 	import { fieldCopy } from '#lib/review/fieldCopy.svelte.ts';
-	import { updatePageNotes } from '#lib/stores/reviewState.ts';
+	import { unsavedNotes } from '#lib/review/unsavedNotes.svelte.ts';
 
 	let {
 		pageData,
@@ -23,7 +23,7 @@
 	let notesValue = $state('');
 	let debounceTimeout: ReturnType<typeof setTimeout> | undefined;
 	let lastRecordId = $state<string | undefined>(undefined);
-	let notesError = $state(false);
+	const notesError = $derived(unsavedNotes.get(liveRecord?.id) !== undefined);
 	// Success feedback for the autosave. Failures already had `notesError`;
 	// before this a successful save showed nothing at all.
 	let notesStatus = $state<'idle' | 'saving' | 'saved'>('idle');
@@ -40,6 +40,11 @@
 		if (!missing || !id || askedFor === id) return;
 		askedFor = id;
 		open = true;
+	});
+
+	// Retry is inside the section, so a failed note opens it.
+	$effect(() => {
+		if (notesError) open = true;
 	});
 
 	/** Open the section and put the cursor in the note. */
@@ -64,7 +69,7 @@
 		clearTimeout(debounceTimeout);
 		const { pageId, value } = pendingNote;
 		pendingNote = null;
-		void updatePageNotes(pageId, value);
+		void unsavedNotes.save(pageId, value);
 	};
 
 	$effect(() => () => {
@@ -80,16 +85,21 @@
 	$effect(() => {
 		const id = liveRecord?.id;
 		const remoteNotes = liveRecord?.manager_notes ?? '';
+		const failedNotes = unsavedNotes.get(id);
 		if (id !== lastRecordId) {
 			flushPendingNote();
 			lastRecordId = id;
 			lastSyncedNotes = remoteNotes;
-			notesValue = remoteNotes;
-			notesError = false;
+			notesValue = unsavedNotes.get(id) ?? remoteNotes;
 			// A write still in flight for the page just left must not report
 			// "Saved" here; the guards below also check `lastRecordId`.
 			clearTimeout(savedTimeout);
 			notesStatus = 'idle';
+		} else if (failedNotes !== undefined) {
+			// The rollback has already put the older note back in the store. Keep
+			// showing what the reviewer typed, which is what Retry sends.
+			lastSyncedNotes = remoteNotes;
+			if (!pendingNote) notesValue = failedNotes;
 		} else if (remoteNotes !== lastSyncedNotes) {
 			lastSyncedNotes = remoteNotes;
 			if (!pendingNote && notesStatus !== 'saving') {
@@ -98,19 +108,20 @@
 		}
 	});
 
-	/** Re-send the note the debounce already gave up on. */
-	const retryNotes = async () => {
-		const id = liveRecord?.id;
-		if (!id) return;
-		notesError = false;
-		notesStatus = 'saving';
-		const saved = await updatePageNotes(id, notesValue);
-		if (lastRecordId !== id) return;
+	const save = async (id: string, value: string) => {
+		const saved = await unsavedNotes.save(id, value);
+		// Only report if this is still the page on screen and the reviewer has
+		// not typed since; otherwise a newer write owns the field.
+		if (lastRecordId !== id || notesValue !== value) return;
 		if (saved) markSaved();
-		else {
-			notesError = true;
-			notesStatus = 'idle';
-		}
+		else notesStatus = 'idle';
+	};
+
+	/** Re-send the note the debounce already gave up on. */
+	const retryNotes = () => {
+		if (!liveRecord) return;
+		notesStatus = 'saving';
+		void save(liveRecord.id, notesValue);
 	};
 
 	const setNotes = (value: string) => {
@@ -125,21 +136,9 @@
 		clearTimeout(savedTimeout);
 		notesStatus = 'saving';
 		pendingNote = { pageId: capturedId, value: capturedValue };
-		debounceTimeout = setTimeout(async () => {
-			if (!capturedId) return;
+		debounceTimeout = setTimeout(() => {
 			pendingNote = null;
-			notesError = false;
-			const saved = await updatePageNotes(capturedId, capturedValue);
-			// Only surface the failure if this is still the page on screen and the
-			// reviewer has not typed since; otherwise a newer write owns the field.
-			// The same guard decides whether "Saved" is ours to announce.
-			if (lastRecordId === capturedId && notesValue === capturedValue) {
-				if (saved) markSaved();
-				else {
-					notesError = true;
-					notesStatus = 'idle';
-				}
-			}
+			void save(capturedId, capturedValue);
 		}, 500);
 	};
 

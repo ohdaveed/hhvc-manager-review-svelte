@@ -13,6 +13,7 @@
 	import { draftsStore } from '#lib/stores/draftPages.ts';
 	import { pageTitleFor } from '#lib/corpus/pageTitle.ts';
 	import { fieldCopy } from '#lib/review/fieldCopy.svelte.ts';
+	import { unsavedNotes } from '#lib/review/unsavedNotes.svelte.ts';
 	import { pageStore } from '#lib/stores/pageData.svelte.ts';
 	import { sessionStore } from '#lib/stores/session.svelte.ts';
 	import { STATUS_LABELS } from '#lib/review/statusLabels.ts';
@@ -69,6 +70,12 @@
 
 	// Find the live record in the store matching the static corpus id
 	let liveRecord = $derived(fieldCopy.liveRow(pageData?.id));
+
+	// Notes that failed to save on pages the reviewer has left. This page's own
+	// failure is shown, with Retry, in the Note section.
+	const failedElsewhere = $derived(
+		$pagesStore.filter((p) => p.id !== liveRecord?.id && unsavedNotes.rowIds.includes(p.id))
+	);
 
 	// A corpus page with no row can be added to the review from here, as from
 	// the queue's "Not in the review yet" list. `review.unreviewed` is exactly
@@ -456,6 +463,19 @@
 			</button>
 		{/if}
 	</div>
+
+	{#each failedElsewhere as row (row.id)}
+		<p role="alert" class="text-xs text-destructive">
+			Your note on
+			<a
+				href={resolve(reviewHrefFor(row.path))}
+				class="font-semibold underline underline-offset-2 max-lg:inline-flex max-lg:min-h-11 max-lg:items-center"
+			>
+				{pageTitleFor(row.path, pageStore.pages, $draftsStore)}
+			</a>
+			was not saved. Open that page to try again.
+		</p>
+	{/each}
 
 	<!-- Note and Skip share one 44px row, so the footer stays near its budget. -->
 	<div class="flex items-start justify-between gap-2">

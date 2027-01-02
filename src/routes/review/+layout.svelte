@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { tick, untrack } from 'svelte';
 	import { warnBeforeLeaving } from '#lib/stores/leaveGuard.ts';
+	import { unsavedNotes } from '#lib/review/unsavedNotes.svelte.ts';
 	import { page } from '$app/state';
 	import { afterNavigate, goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
@@ -281,7 +282,7 @@
 	};
 
 	function handleBeforeUnload(e: BeforeUnloadEvent) {
-		warnBeforeLeaving(e, pageStore.unsavedChangeCount());
+		warnBeforeLeaving(e, pageStore.unsavedChangeCount() + unsavedNotes.count);
 	}
 
 	function collapseOrCloseQueue() {
