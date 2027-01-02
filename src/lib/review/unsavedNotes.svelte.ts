@@ -1,4 +1,5 @@
 import { SvelteMap } from 'svelte/reactivity';
+import { guardUnsaved } from '#lib/stores/leaveGuard.ts';
 import { updatePageNotes } from '#lib/stores/reviewState.ts';
 
 /**
@@ -38,3 +39,5 @@ export const unsavedNotes = {
 		return saved;
 	}
 };
+
+guardUnsaved(() => unsavedNotes.count);

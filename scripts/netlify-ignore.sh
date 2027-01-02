@@ -33,7 +33,9 @@ NON_BUILD=(
 	.env.example corpus.lock .gitattributes .gitignore
 )
 
-pathspecs=(. ':(exclude,glob)*.md')
+# CLAUDE.md is agent guidance at any depth. Other Markdown under src/ still
+# builds: the AI prompts bundle some of it.
+pathspecs=(. ':(exclude,glob)*.md' ':(exclude,glob)**/CLAUDE.md')
 for p in "${NON_BUILD[@]}"; do
 	pathspecs+=(":(exclude)$p")
 done

@@ -7,6 +7,7 @@ import { extractCopy, type CopyMap, type CorpusPage } from '#lib/corpus/fields.t
 import { pageFieldKey } from '#lib/corpus/overlay.ts';
 import { inheritedFieldIds } from '#lib/karl/inheritedCards.ts';
 import { hydrateMockup, type EditLike } from './applySavedEdits';
+import { guardUnsaved } from './leaveGuard.ts';
 import {
 	isChanged,
 	type AgentRec,
@@ -815,3 +816,4 @@ class PageStore {
 }
 
 export const pageStore = new PageStore();
+guardUnsaved(() => pageStore.unsavedChangeCount());

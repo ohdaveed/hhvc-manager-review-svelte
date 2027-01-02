@@ -50,6 +50,7 @@ describe('netlify-ignore.sh between two commits', () => {
 	it.each([
 		['tests/a.spec.ts'],
 		['PLAN.md'],
+		['src/lib/review/CLAUDE.md'],
 		['.claude/settings.json', '.github/workflows/pr.yml'],
 		['supabase/migrations/1_x.sql', 'scripts/verify.sh', 'docs/notes.md'],
 		['corpus.lock', 'lefthook.yml', 'eslint.config.js']
