@@ -106,7 +106,8 @@ export const otherPestsReport = {
 			kind: 'body',
 			component: 'supporting',
 			paragraphs: [
-				'**Call 911 right away** if you have trouble breathing, feel dizzy, or pass out. These are signs of a serious allergic reaction.'
+				'**Call 911 right away** if you have trouble breathing, feel dizzy, or pass out, or if your lips, tongue, or throat swell. These are signs of a serious allergic reaction.',
+				'If you have epinephrine for a sting allergy, use it right away. Do not wait to see if you feel better.'
 			],
 			bullets: [
 				'Get medical care right away for a sting on the neck or in the mouth. Swelling there can block your breathing.',
@@ -114,7 +115,7 @@ export const otherPestsReport = {
 				'For other stings, wash the area with soap and water. A cold pack can help with pain.'
 			],
 			after: [
-				'Source: [University of California: Bee and wasp stings](https://ipm.ucanr.edu/home-and-landscape/bee-and-wasp-stings/)'
+				'Sources: [University of California: Bee and wasp stings](https://ipm.ucanr.edu/home-and-landscape/bee-and-wasp-stings/), [MedlinePlus: Wasp sting](https://medlineplus.gov/ency/article/002857.htm), and [MedlinePlus: Anaphylaxis](https://medlineplus.gov/anaphylaxis.html)'
 			]
 		},
 		{

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "corpusHash": "2b8d859500d2c324e0683fbbb00b41aabcaed22e60130da205a759b79fbce03a",
+  "corpusHash": "f92f236cc7a1d4c6b487718347b9eed61cdf819345c6fb8a890af5b40f91309f",
   "pages": {
     "article-11-compliance-for-property-owners": {
       "contentHash": "1ee77452d927653f0d0da96c851b5b5c1e867c2fa844a5ea636099f75045d5d5",
@@ -846,7 +846,7 @@
       }
     },
     "report-flies-fleas-mites-wasps-or-black-widow-spiders": {
-      "contentHash": "c9d6984c3bc3ac75af1fc955dc4dcc67479feb2a45ea683178c7d9a3051c6813",
+      "contentHash": "105c814497a5ea128e336dd406fd399a758cd68380e602c1f4a2dc612fe6b9b4",
       "fieldHashes": {
         "primaryAgency": "8a2847f0ee854052d30378a2ef091f979c9737bbd8219086a1e04dc0abd84f9f",
         "sections.if-a-black-widow-bites-you.after.0": "74986299738b0bea43e9e4827ead0f607459ae9d5977da9fc615413a633abe38",
@@ -862,12 +862,13 @@
         "sections.if-a-tick-is-attached.bullets.3": "b2b4d00f0bc9d511b7be512f562fbbd4ab068c5cfee73161f48528b2a8ab7e37",
         "sections.if-a-tick-is-attached.heading": "28de4b1a609ef59bf309b4dd41731142b58303a96d25b9480fabd8d1960a4e05",
         "sections.if-a-tick-is-attached.paragraphs.0": "bff90a5c832bf96fe095330b45fd1024b49f0fc8458d8cdc98663ad46d208444",
-        "sections.if-a-wasp-stings-you.after.0": "262e19abeec5ccef60344a2a28cbe255c674f6a1b9835c1badcee2af4dd78094",
+        "sections.if-a-wasp-stings-you.after.0": "b3a114dd11f6d5bbc39f119fb49fe0a7af756e55a05645e09a17ae7dd0d6b321",
         "sections.if-a-wasp-stings-you.bullets.0": "e723b2510bdff4e5cb52023d7b396edff2046a58fca6605f68b5533553663392",
         "sections.if-a-wasp-stings-you.bullets.1": "a9dda19a15070ebde6064d33a4af22c1575129960d06cf9acd082d84b6f4dfd5",
         "sections.if-a-wasp-stings-you.bullets.2": "9870891ca6b858fcdc114af3690f0c7c3d6645b922974b8252258705a2b9021e",
         "sections.if-a-wasp-stings-you.heading": "3b6c6500d191874f9abd84a24ef2bf3b48bfbc292cfabe3bf1d631934d94dde1",
-        "sections.if-a-wasp-stings-you.paragraphs.0": "c39252ac1056f8824501c974737454f24878c684d39fd2972582de2953b21e9c",
+        "sections.if-a-wasp-stings-you.paragraphs.0": "9db5c3ac3d5aef10ed6dbf7c5ebf16a98d0dea6448868d4270133ce8920d9ec9",
+        "sections.if-a-wasp-stings-you.paragraphs.1": "0754fccf53c54a98526f19345597a03493d78cf231d45cae1153d6ae8402213d",
         "sections.if-you-find-a-wasp-nest.after.0": "aa66d8bee4a775fcb1ec469b022817c5d537a63cdf3740c5251d8953d2bb2d49",
         "sections.if-you-find-a-wasp-nest.heading": "ca2527a1ad17ab4afa32047d65cd2b22c14d1256315a6468ececb83729e23d39",
         "sections.if-you-find-a-wasp-nest.paragraphs.0": "b2ed8363b98ee7e29c2ec8d7c502920588ef5e0817570079e23dee93af7f3bc8",
