@@ -15,7 +15,7 @@ import { get, type Writable } from 'svelte/store';
 type Answer = { data: unknown; error: unknown };
 const db = vi.hoisted(() => ({
 	/** What the next `pages` update answers. */
-	updateError: null as unknown,
+	updatePage: vi.fn<() => Promise<{ error: unknown }>>(),
 	inserts: [] as { row: Record<string, unknown>; answer: (a: Answer) => void }[],
 	listeners: [] as {
 		filter: { event: string; table: string };
@@ -44,7 +44,7 @@ vi.mock('#lib/supabase.ts', () => {
 			then: (resolve: (v: unknown) => void) =>
 				// A fresh array per query, as a real response is.
 				resolve({ data: structuredClone(rows[table] ?? []), error: null }),
-			update: () => ({ eq: async () => ({ error: db.updateError }) }),
+			update: () => ({ eq: db.updatePage }),
 			insert: (row: Record<string, unknown>) => ({
 				select: () => ({
 					single: () => new Promise<Answer>((answer) => db.inserts.push({ row, answer }))
@@ -98,7 +98,7 @@ describe('every writer replaces the store value', () => {
 	let stop: () => void;
 	let logged: ReturnType<typeof vi.spyOn>;
 	beforeEach(async () => {
-		db.updateError = null;
+		db.updatePage.mockReset().mockResolvedValue({ error: null });
 		db.inserts.length = 0;
 		db.listeners.length = 0;
 		logged = vi.spyOn(console, 'error').mockImplementation(() => {});
@@ -120,7 +120,7 @@ describe('every writer replaces the store value', () => {
 		expect(await replaces(pagesStore, () => updatePageStatus('live-1', 'approved'))).toBe(true);
 		expect(get(pagesStore)[0].status).toBe('approved');
 
-		db.updateError = { message: 'refused' };
+		db.updatePage.mockResolvedValueOnce({ error: { message: 'refused' } });
 		// Two writes: the optimistic one, then the rollback to the array before it.
 		const before = get(pagesStore);
 		const seen: unknown[] = [];
@@ -138,15 +138,37 @@ describe('every writer replaces the store value', () => {
 		expect(
 			await replaces(pagesStore, () => updatePageNotes('live-1', 'Check the phone number.'))
 		).toBe(true);
-		db.updateError = { message: 'refused' };
+		db.updatePage.mockResolvedValueOnce({ error: { message: 'refused' } });
 		const seen: unknown[] = [];
 		const unsubscribe = pagesStore.subscribe((value) => seen.push(value));
 		expect(await updatePageNotes('live-1', 'Not saved.')).toBe(false);
 		unsubscribe();
-		// The value before, the optimistic array, and the one before put back.
 		expect(seen).toHaveLength(3);
 		expect(seen[1]).not.toBe(seen[0]);
-		expect(seen[2]).toBe(seen[0]);
+		expect(seen[2]).not.toBe(seen[1]);
+		expect(seen[2]).toEqual(seen[0]);
+	});
+
+	it('keeps an accepted approval when a pending note save is refused', async () => {
+		await updatePageNotes('live-1', 'Saved note');
+		const refusal = Promise.withResolvers<{ status: number; error: unknown }>();
+		db.updatePage.mockReturnValueOnce(refusal.promise);
+		const save = updatePageNotes('live-1', 'Unsaved note');
+		expect(get(pagesStore)[0].manager_notes).toBe('Unsaved note');
+		expect(await updatePageStatus('live-1', 'approved')).toBe(true);
+		expect(get(pagesStore)[0].status).toBe('approved');
+
+		refusal.resolve({ status: 403, error: { code: '42501', message: 'permission denied' } });
+		expect(await save).toBe(false);
+		expect(get(pagesStore)[0]).toMatchObject({ status: 'approved', manager_notes: 'Saved note' });
+	});
+
+	it('keeps newer realtime notes when an earlier save fails', async () => {
+		db.updatePage.mockResolvedValueOnce({ error: { message: 'refused' } });
+		const save = updatePageNotes('live-1', 'Rejected');
+		realtime('pages', 'UPDATE')({ new: { id: 'live-1', manager_notes: 'Newer' } });
+		expect(await save).toBe(false);
+		expect(get(pagesStore)[0].manager_notes).toBe('Newer');
 	});
 
 	it('a realtime page update and a realtime page insert', async () => {
